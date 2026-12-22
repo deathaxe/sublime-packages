@@ -4306,8 +4306,8 @@ contexts:
 
   mysql-assignment-operators-constants:
     - include: assignment-operators
-    - match: \b{{unquoted_option_values}}\b
-      scope: string.unquoted.mysql
+    - match: \b{{format_names}}\b
+      scope: constant.language.sql
 
   statement-terminators:
     # $$ as custom statement delimiter, see <delimiter command>
@@ -4474,12 +4474,12 @@ variables:
     | inplace | copy | nocopy | instant | exclusive | shared )
   # reserved words in expressions (other keywords may be names)
   expression_keywords: (?i:cursor|for|with)
+  format_names: (?i:tree|traditional|json)
   fulltext_search_modes: (?i:natural|language|boolean)
   time_units: |-
     (?xi: year(?: _month )? | day(?: _hour | _minute | _second | _microsecond )?
     | hour(?: _minute | _second  | _microsecond )? | minute(?: _second | _microsecond )?
     | second(?: _microsecond )? | quarter | month | week )
-  unquoted_option_values: (?i:utf8|utf8mb\d|tree|traditional|json)
 
 ###[ FUNCTIONS ]###############################################################
 

@@ -12463,7 +12463,7 @@ DESCRIBE FORMAT = TRADITIONAL SELECT 1;
 -- ^^^^^ keyword.other.verb.sql
 --       ^^^^^^ variable.parameter.explain.sql
 --              ^ keyword.operator.assignment.sql
---                ^^^^^^^^^^^ string.unquoted.mysql
+--                ^^^^^^^^^^^ constant.language.sql
 --                            ^^^^^^ keyword.other.verb.sql
 --                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                    ^ punctuation.terminator.statement.sql
@@ -13210,7 +13210,7 @@ EXPLAIN FORMAT=JSON INTO @myselect
 -- ^^^^ keyword.other.verb.sql
 --      ^^^^^^ variable.parameter.explain.sql
 --            ^ keyword.operator.assignment.sql
---             ^^^^ string.unquoted.mysql
+--             ^^^^ constant.language.sql
 --                  ^^^^ keyword.other.sql
 --                       ^ variable.other.sql punctuation.definition.variable.sql
 --                        ^^^^^^^^ variable.other.sql
@@ -13246,7 +13246,7 @@ EXPLAIN FORMAT=TREE FOR SCHEMA s1 SELECT * FROM t WHERE c2 > 50;
 -- ^^^^ keyword.other.verb.sql
 --      ^^^^^^ variable.parameter.explain.sql
 --            ^ keyword.operator.assignment.sql
---             ^^^^ string.unquoted.mysql
+--             ^^^^ constant.language.sql
 --                  ^^^ keyword.other.sql
 --                      ^^^^^^ keyword.other.sql
 --                             ^^ meta.database-name.sql
@@ -13317,7 +13317,7 @@ EXPLAIN ANALYZE FORMAT=TREE SELECT * FROM t3 WHERE pk > 17;
 --      ^^^^^^^ keyword.other.sql
 --              ^^^^^^ variable.parameter.explain.sql
 --                    ^ keyword.operator.assignment.sql
---                     ^^^^ string.unquoted.mysql
+--                     ^^^^ constant.language.sql
 --                          ^^^^^^ keyword.other.verb.sql
 --                                 ^ constant.other.wildcard.asterisk.sql
 --                                   ^^^^ keyword.other.sql
@@ -13338,7 +13338,7 @@ EXPLAIN ANALYZE FORMAT = JSON INTO @v SELECT 1;
 --      ^^^^^^^ keyword.other.sql
 --              ^^^^^^ variable.parameter.explain.sql
 --                     ^ keyword.operator.assignment.sql
---                       ^^^^ string.unquoted.mysql
+--                       ^^^^ constant.language.sql
 --                            ^^^^ keyword.other.sql
 --                                 ^ variable.other.sql punctuation.definition.variable.sql
 --                                  ^ variable.other.sql
@@ -13453,7 +13453,7 @@ EXPLAIN
 -- ^^^^^^^^^^^^ meta.statement.explain.sql
 -- ^^^^^ variable.parameter.explain.sql
 --       ^ keyword.operator.assignment.sql
---         ^^^^ string.unquoted.mysql
+--         ^^^^ constant.language.sql
   SELECT 1;
 -- <- meta.statement.explain.sql - meta.statement.select
 -- ^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
