@@ -880,7 +880,7 @@ contexts:
         - maybe-if-exists-clause
 
   mysql-inside-alter-table-add-index-action:
-    - include: column-name-lists
+    - include: mysql-key-part-lists
     - include: column-reference-definitions
     - include: mysql-comment-keywords
     - include: mysql-index-clustering-options
@@ -890,6 +890,22 @@ contexts:
     - include: literals-and-variables
     - include: operators
     - include: else-pop
+
+  mysql-key-part-lists:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: mysql-inside-key-part-list
+
+  mysql-inside-key-part-list:
+    # see <key part>
+    - meta_scope: meta.group.table-columns.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: sort-order-keywords
+    # (before functions: a function call is only valid as ( <expression> ))
+    - include: column-names
+    - include: expressions
+    - include: reserved-words
 
   mysql-alter-table-add-partition:
     - match: \b(?i:partition)\b

@@ -3357,6 +3357,22 @@ ALTER TABLE t DISCARD PARTITION p0 TABLESPACE TABLESPACE;
 --                                 ^^^^^^^^^^ keyword.other.noun.sql
 --                                            ^^^^^^^^^^ - keyword.other.noun
 
+-- ALTER TABLE <table name> ADD INDEX <index name> ( <column name> ( <length> ) DESC , <column name> ASC )
+ALTER TABLE t ADD INDEX i (a(10) DESC, b ASC);
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                        ^^ meta.statement.alter.sql meta.table.sql meta.group.table-columns.sql - meta.function-call - meta.group meta.group
+--                          ^^^^ meta.statement.alter.sql meta.table.sql meta.group.table-columns.sql meta.group.sql - meta.function-call
+--                              ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                           ^ - meta.statement
+--                         ^ meta.column-name.sql
+--                           ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                               ^^^^ keyword.other.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^ meta.column-name.sql
+--                                       ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -11051,6 +11067,44 @@ CREATE TABLE t (FOREIGN, c INT);
 --              ^^^^^^^ keyword.other.sql
 --                       ^ meta.column-name.sql variable.other.member.declaration.sql
 --                         ^^^ storage.type.sql
+
+-- CREATE TABLE <table name> ( INDEX <index name> ( <column name> ( <length> ) DESC , ( <expression> ) ASC ) )
+CREATE TABLE t (INDEX i (a(10) DESC, (b + 1) ASC));
+-- <- meta.statement.create.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                      ^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql - meta.group meta.group meta.group - meta.function-call
+--                        ^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql meta.group.sql - meta.function-call
+--                            ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql - meta.group meta.group meta.group
+--                                   ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql meta.group.sql
+--                                          ^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql - meta.group meta.group meta.group
+--                                               ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                ^ - meta.statement
+--              ^^^^^ keyword.other.noun.sql
+--                    ^ meta.index-name.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^ meta.column-name.sql
+--                        ^ punctuation.section.group.begin.sql
+--                         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^ punctuation.section.group.end.sql
+--                             ^^^^ keyword.other.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                    ^ meta.column-name.sql
+--                                           ^^^ keyword.other.sql
+--                                              ^ punctuation.section.group.end.sql
+
+-- CREATE TABLE <table name> ( UNIQUE KEY ( <column name> , <reserved word> ) , <column definition> )
+CREATE TABLE t (UNIQUE KEY (a, JOIN), c INT);
+--                          ^ meta.column-name.sql
+--                             ^^^^ keyword.other.sql - meta.column-name
+--                                    ^ meta.column-name.sql variable.other.member.declaration.sql
+
+-- CREATE TABLE <table name> ( INDEX <index name> ( <column name> (unterminated list)
+CREATE TABLE t (INDEX i (a;
+--                        ^ punctuation.terminator.statement.sql - meta.group
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
