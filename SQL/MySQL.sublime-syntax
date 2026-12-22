@@ -537,6 +537,7 @@ contexts:
     - include: mysql-alter-instance
     - include: mysql-alter-event
     - include: mysql-alter-library
+    - include: mysql-alter-resource-group
     - include: mysql-alter-tablespace
     - include: mysql-alter-user
     - include: mysql-alter-view
@@ -684,6 +685,43 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
+
+###[ DDL ALTER RESOURCE GROUP STATEMENTS ]#####################################
+
+  mysql-alter-resource-group:
+    # <alter resource group statement> ::= ALTER RESOURCE GROUP <group name>
+    #   [ VCPU [ = ] <vcpu spec> [ , ... ] ] [ THREAD_PRIORITY [ = ] <number> ]
+    #   [ ENABLE | DISABLE [ FORCE ] ]
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-resource-group.html
+    - match: \b(?i:resource)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-alter-resource-group-keyword
+
+  mysql-maybe-alter-resource-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-resource-group-meta
+        - mysql-inside-alter-resource-group-statement
+        - maybe-other-name
+    - include: else-pop
+
+  mysql-inside-alter-resource-group-statement:
+    - match: \b(?i:enable|disable)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:force)\b
+      scope: keyword.other.sql
+    - match: \b(?i:vcpu|thread_priority)\b
+      scope: variable.parameter.sql
+    - include: equals-assignment-operators
+    - include: comma-separators
+    - include: operators
+    - include: inside-alter-common-statement
+
+  mysql-resource-group-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.resource-group.sql
+    - include: immediately-pop
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 

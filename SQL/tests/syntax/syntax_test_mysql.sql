@@ -3162,6 +3162,17 @@ ALTER INSTANCE RELOAD TLS FOR CHANNEL c NO ROLLBACK ON ERROR;
 --                                         ^^^^^^^^ keyword.other.sql - keyword.other.verb
 --                                                     ^^^^^ keyword.other.sql - keyword.other.verb
 
+-- ALTER RESOURCE GROUP <group name> VCPU = <number> THREAD_PRIORITY = <number> DISABLE FORCE
+ALTER RESOURCE GROUP g VCPU = 0-3 THREAD_PRIORITY = 5 DISABLE FORCE;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                                 ^ - meta.statement
+--             ^^^^^ keyword.other.sql - keyword.other.verb
+--                   ^ meta.other-name.sql
+--                     ^^^^ variable.parameter.sql
+--                                ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                    ^^^^^^^ keyword.other.verb.sql
+--                                                            ^^^^^ keyword.other.sql - keyword.other.verb
+
 -- ALTER TABLE <table name> ENABLE (incomplete) , FORCE
 ALTER TABLE t ENABLE, FORCE;
 --                    ^^^^^ keyword.other.verb.sql
@@ -3188,6 +3199,22 @@ ALTER INSTANCE RELOAD KEYRING;
 -- ^^^ meta.statement.alter.sql - meta.instance
 --    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.instance.sql
 --                           ^ - meta.statement - meta.instance
+
+-- ALTER RESOURCE GROUP <group name> VCPU = <vcpu spec> , ... (scopes)
+ALTER RESOURCE GROUP g VCPU = 1, 2;
+-- ^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-group
+--             ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-group.sql
+--                                ^ - meta.statement - meta.resource-group
+--    ^^^^^^^^ keyword.other.sql
+--                          ^ keyword.operator.assignment.sql
+--                             ^ punctuation.separator.sequence.sql
+--                            ^ constant.numeric.value.sql
+--                               ^ constant.numeric.value.sql
+
+-- ALTER RESOURCE (incomplete)
+ALTER RESOURCE
+SELECT 1;
+-- <- keyword.other.verb.sql - meta.statement.alter
 
 -- ALTER USER <role name> DROP <factor> FACTOR split over lines
 ALTER USER u DROP
