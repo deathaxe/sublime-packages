@@ -231,12 +231,12 @@ ALTER DATABASE d WITH CONNECTION LIMIT 10 ALLOW_CONNECTIONS false IS_TEMPLATE tr
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.database-name.sql
 --               ^^^^ keyword.other.sql
---                    ^^^^^^^^^^ keyword.other.sql
---                               ^^^^^ storage.modifier.psql
+--                    ^^^^^^^^^^ variable.parameter.sql
+--                               ^^^^^ variable.parameter.sql
 --                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                        ^^^^^^^^^^^^^^^^^ storage.modifier.psql
+--                                        ^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                          ^^^^^ constant.language.boolean.false.sql
---                                                                ^^^^^^^^^^^ storage.modifier.psql
+--                                                                ^^^^^^^^^^^ variable.parameter.sql
 --                                                                            ^^^^ constant.language.boolean.true.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
@@ -249,8 +249,8 @@ ALTER DATABASE d CONNECTION LIMIT 10;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.database-name.sql
---               ^^^^^^^^^^ keyword.other.sql
---                          ^^^^^ storage.modifier.psql
+--               ^^^^^^^^^^ variable.parameter.sql
+--                          ^^^^^ variable.parameter.sql
 --                                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.terminator.statement.sql
 
@@ -1626,12 +1626,12 @@ ALTER ROLE r WITH SUPERUSER LOGIN PASSWORD 'x' VALID UNTIL 'infinity';
 --           ^^^^ keyword.other.sql
 --                ^^^^^^^^^ storage.modifier.psql
 --                          ^^^^^ storage.modifier.psql
---                                ^^^^^^^^ storage.modifier.psql
+--                                ^^^^^^^^ variable.parameter.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                          ^ meta.string.sql string.quoted.single.sql
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                             ^^^^^ storage.modifier.psql
---                                                   ^^^^^ storage.modifier.psql
+--                                             ^^^^^ variable.parameter.sql
+--                                                   ^^^^^ variable.parameter.sql
 --                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                          ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -1647,8 +1647,8 @@ ALTER USER u NOLOGIN CONNECTION LIMIT 5;
 --    ^^^^ keyword.other.sql
 --         ^ meta.role-name.sql
 --           ^^^^^^^ storage.modifier.psql
---                   ^^^^^^^^^^ keyword.other.sql
---                              ^^^^^ storage.modifier.psql
+--                   ^^^^^^^^^^ variable.parameter.sql
+--                              ^^^^^ variable.parameter.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.terminator.statement.sql
 
@@ -5025,9 +5025,9 @@ CREATE DATABASE mydb OWNER bob TEMPLATE template0;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^^ entity.name.struct.database.sql
---                   ^^^^^ storage.modifier.psql
+--                   ^^^^^ variable.parameter.sql
 --                         ^^^ meta.role-name.sql
---                             ^^^^^^^^ storage.modifier.psql
+--                             ^^^^^^^^ variable.parameter.sql
 --                                               ^ punctuation.terminator.statement.sql
 
 -- <create database statement> ::= CREATE DATABASE <database name>
@@ -5052,13 +5052,13 @@ CREATE DATABASE d WITH OWNER bob ENCODING 'UTF8' IS_TEMPLATE true;
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.database.sql
 --                ^^^^ keyword.other.sql
---                     ^^^^^ storage.modifier.psql
+--                     ^^^^^ variable.parameter.sql
 --                           ^^^ meta.role-name.sql
---                               ^^^^^^^^ storage.modifier.psql
+--                               ^^^^^^^^ variable.parameter.sql
 --                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                         ^^^^ meta.string.sql string.quoted.single.sql
 --                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                               ^^^^^^^^^^^ storage.modifier.psql
+--                                               ^^^^^^^^^^^ variable.parameter.sql
 --                                                           ^^^^ constant.language.boolean.true.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
@@ -5074,14 +5074,14 @@ CREATE DATABASE d WITH OWNER = bob ENCODING 'UTF8' TABLESPACE = fast;
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.database.sql
 --                ^^^^ keyword.other.sql
---                     ^^^^^ storage.modifier.psql
+--                     ^^^^^ variable.parameter.sql
 --                           ^ keyword.operator.assignment.sql
 --                             ^^^ meta.role-name.sql
---                                 ^^^^^^^^ storage.modifier.psql
+--                                 ^^^^^^^^ variable.parameter.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                           ^^^^ meta.string.sql string.quoted.single.sql
 --                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                 ^^^^^^^^^^ storage.modifier.psql
+--                                                 ^^^^^^^^^^ variable.parameter.sql
 --                                                            ^ keyword.operator.assignment.sql
 --                                                              ^^^^ meta.other-name.sql
 --                                                                  ^ punctuation.terminator.statement.sql
@@ -5095,8 +5095,8 @@ CREATE DATABASE d CONNECTION LIMIT 5;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.database.sql
---                ^^^^^^^^^^ keyword.other.sql
---                           ^^^^^ storage.modifier.psql
+--                ^^^^^^^^^^ variable.parameter.sql
+--                           ^^^^^ variable.parameter.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.terminator.statement.sql
 
@@ -8530,7 +8530,7 @@ CREATE MATERIALIZED VIEW mv USING heap TABLESPACE fast AS SELECT 1;
 --                       ^^ entity.name.struct.other.sql
 --                          ^^^^^ keyword.other.sql
 --                                ^^^^ meta.other-name.sql
---                                     ^^^^^^^^^^ storage.modifier.psql
+--                                     ^^^^^^^^^^ variable.parameter.sql
 --                                                ^^^^ meta.other-name.sql
 --                                                     ^^ keyword.operator.assignment.as.sql
 --                                                        ^^^^^^ keyword.other.verb.sql
@@ -9230,12 +9230,12 @@ CREATE ROLE bob WITH LOGIN NOSUPERUSER PASSWORD 'x' VALID UNTIL '2030-01-01';
 --              ^^^^ keyword.other.sql
 --                   ^^^^^ storage.modifier.psql
 --                         ^^^^^^^^^^^ storage.modifier.psql
---                                     ^^^^^^^^ storage.modifier.psql
+--                                     ^^^^^^^^ variable.parameter.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^ meta.string.sql string.quoted.single.sql
 --                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                  ^^^^^ storage.modifier.psql
---                                                        ^^^^^ storage.modifier.psql
+--                                                  ^^^^^ variable.parameter.sql
+--                                                        ^^^^^ variable.parameter.sql
 --                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                               ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -9253,7 +9253,7 @@ CREATE ROLE r WITH LOGIN PASSWORD 'x';
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^ storage.modifier.psql
---                       ^^^^^^^^ storage.modifier.psql
+--                       ^^^^^^^^ variable.parameter.sql
 --                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                 ^ meta.string.sql string.quoted.single.sql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -9299,8 +9299,8 @@ CREATE ROLE r SUPERUSER CREATEDB NOCREATEROLE INHERIT BYPASSRLS CONNECTION LIMIT
 --                               ^^^^^^^^^^^^ storage.modifier.psql
 --                                            ^^^^^^^ storage.modifier.psql
 --                                                    ^^^^^^^^^ storage.modifier.psql
---                                                              ^^^^^^^^^^ keyword.other.sql
---                                                                         ^^^^^ storage.modifier.psql
+--                                                              ^^^^^^^^^^ variable.parameter.sql
+--                                                                         ^^^^^ variable.parameter.sql
 --                                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
@@ -9313,12 +9313,12 @@ CREATE ROLE r ENCRYPTED PASSWORD 'x' SYSID 1;
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
---            ^^^^^^^^^ storage.modifier.psql
---                      ^^^^^^^^ storage.modifier.psql
+--            ^^^^^^^^^ variable.parameter.sql
+--                      ^^^^^^^^ variable.parameter.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                ^ meta.string.sql string.quoted.single.sql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                   ^^^^^ storage.modifier.psql
+--                                   ^^^^^ variable.parameter.sql
 --                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -9331,7 +9331,7 @@ CREATE ROLE r PASSWORD NULL;
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
---            ^^^^^^^^ storage.modifier.psql
+--            ^^^^^^^^ variable.parameter.sql
 --                     ^^^^ constant.language.null.sql
 --                         ^ punctuation.terminator.statement.sql
 
@@ -9345,8 +9345,8 @@ CREATE ROLE r ENCRYPTED PASSWORD 'x' IN ROLE a, b ROLE c ADMIN d VALID UNTIL 'in
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
---            ^^^^^^^^^ storage.modifier.psql
---                      ^^^^^^^^ storage.modifier.psql
+--            ^^^^^^^^^ variable.parameter.sql
+--                      ^^^^^^^^ variable.parameter.sql
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                ^ meta.string.sql string.quoted.single.sql
 --                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -9359,8 +9359,8 @@ CREATE ROLE r ENCRYPTED PASSWORD 'x' IN ROLE a, b ROLE c ADMIN d VALID UNTIL 'in
 --                                                     ^ meta.role-name.sql
 --                                                       ^^^^^ storage.modifier.psql
 --                                                             ^ meta.role-name.sql
---                                                               ^^^^^ storage.modifier.psql
---                                                                     ^^^^^ storage.modifier.psql
+--                                                               ^^^^^ variable.parameter.sql
+--                                                                     ^^^^^ variable.parameter.sql
 --                                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                            ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -9390,18 +9390,18 @@ CREATE ROLE r CONNECTION
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
---            ^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^ variable.parameter.sql
     LIMIT 5 VALID
 -- <- meta.statement.create.sql meta.role.sql
 --^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
---  ^^^^^ storage.modifier.psql
+--  ^^^^^ variable.parameter.sql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---          ^^^^^ storage.modifier.psql
+--          ^^^^^ variable.parameter.sql
     UNTIL 'infinity';
 -- <- meta.statement.create.sql meta.role.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                  ^ - meta.statement
---  ^^^^^ storage.modifier.psql
+--  ^^^^^ variable.parameter.sql
 --        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --         ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql

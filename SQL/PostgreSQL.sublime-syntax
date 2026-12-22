@@ -783,9 +783,11 @@ contexts:
         - expect-grantee
     # VALID UNTIL <timestamp>
     - match: \b(?i:valid)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: pgsql-maybe-valid-until-keyword
     - include: pgsql-connection-limit-clauses
+    - match: \b{{role_settings}}\b
+      scope: variable.parameter.sql
     - match: \b{{role_options}}\b
       scope: storage.modifier.psql
 
@@ -809,7 +811,7 @@ contexts:
 
   pgsql-maybe-valid-until-keyword:
     - match: \b(?i:until)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       pop: 1
     - include: else-pop
 
@@ -920,7 +922,7 @@ contexts:
 
   pgsql-create-database-options:
     - match: \b(?i:owner)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: pgsql-option-user-name
     - include: pgsql-tablespace-clauses
     - include: pgsql-alter-database-options
@@ -928,7 +930,7 @@ contexts:
   pgsql-alter-database-options:
     - include: pgsql-connection-limit-clauses
     - match: \b{{database_options}}\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
 
   pgsql-connection-limit-clauses:
     # <connection limit clause> ::= CONNECTION LIMIT [ = ] <connection limit>
@@ -936,12 +938,12 @@ contexts:
     # (CREATE | ALTER ROLE, CREATE | ALTER DATABASE)
     # https://www.postgresql.org/docs/current/sql-createdatabase.html
     - match: \b(?i:connection)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       push: pgsql-maybe-connection-limit-keyword
 
   pgsql-maybe-connection-limit-keyword:
     - match: \b(?i:limit)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       pop: 1
     - include: else-pop
 
@@ -954,7 +956,7 @@ contexts:
     # (CREATE DATABASE, CREATE MATERIALIZED VIEW)
     # https://www.postgresql.org/docs/current/sql-createdatabase.html
     - match: \b(?i:tablespace)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: pgsql-maybe-option-other-name
 
   pgsql-maybe-option-other-name:
@@ -4595,8 +4597,9 @@ variables:
   # WITH { ADMIN | INHERIT | SET } OPTION, REVOKE { GRANT | ADMIN | INHERIT | SET } OPTION FOR
   grant_option_kinds: (?i:grant|admin|inherit|set)
   role_options: |-
-    (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls)
-    | encrypted | password | sysid )
+    (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls) )
+  # options followed by a value
+  role_settings: (?i:encrypted|password|sysid)
 
 ###[ DATA DEFINITION ]#########################################################
 
