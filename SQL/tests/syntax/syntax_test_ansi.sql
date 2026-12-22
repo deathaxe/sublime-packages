@@ -14366,6 +14366,58 @@ SELECT * FROM a INNER JOIN b ON a.x = b.x LEFT OUTER JOIN c ON b.y = c.y;
 --                                                                     ^ meta.column-name.sql
 --                                                                      ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM <table name> PARTITION BY ( <column name list> ) LEFT JOIN <table name> AS <table alias> PARTITION BY ( <column name list> ) ON <search condition>
+SELECT * FROM a PARTITION BY (x, y) LEFT JOIN b AS c PARTITION BY (z) ON a.x = b.x;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call - meta.alias
+--                           ^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                 ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                 ^ meta.statement.select.sql meta.alias.table.sql
+--                                                  ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call - meta.alias
+--                                                                ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                                                   ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                                ^ - meta.statement
+--            ^ meta.table-name.sql
+--              ^^^^^^^^^ keyword.other.sql
+--                        ^^ keyword.other.sql
+--                            ^ meta.column-name.sql
+--                               ^ meta.column-name.sql
+--                                  ^^^^ keyword.other.sql
+--                                       ^^^^ keyword.other.sql
+--                                            ^ meta.table-name.sql
+--                                                   ^^^^^^^^^ keyword.other.sql
+--                                                             ^^ keyword.other.sql
+--                                                                 ^ meta.column-name.sql
+--                                                                    ^^ keyword.control.conditional.sql
+
+-- SELECT * FROM <derived table> AS <table alias> ( <column name list> ) PARTITION BY ( <column name list> ) NATURAL LEFT JOIN <table name>
+SELECT * FROM (SELECT 1) AS s (c) PARTITION BY (x) NATURAL LEFT JOIN b;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--                            ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                               ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call
+--                                             ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                                ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                    ^ - meta.statement
+--                          ^ meta.alias.table.sql
+--                             ^ meta.column-name.sql
+--                                ^^^^^^^^^ keyword.other.sql
+--                                          ^^ keyword.other.sql
+--                                              ^ meta.column-name.sql
+--                                                 ^^^^^^^ keyword.other.sql
+
+-- SELECT * FROM <table name> RIGHT JOIN <table name> PARTITION BY ( <column name list> ) ON <search condition>
+SELECT * FROM a RIGHT JOIN b PARTITION BY (z) ON a.x = b.x;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call - meta.alias
+--                                        ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                           ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                        ^ - meta.statement
+--                         ^ meta.table-name.sql
+--                           ^^^^^^^^^ keyword.other.sql
+--                                     ^^ keyword.other.sql
+--                                         ^ meta.column-name.sql
+--                                            ^^ keyword.control.conditional.sql
+
 -- SELECT * FROM <table reference> RIGHT JOIN <table reference> USING ( <join column list> )
 --   NATURAL LEFT JOIN <table factor>
 SELECT * FROM a RIGHT JOIN b USING (x) NATURAL LEFT JOIN c;

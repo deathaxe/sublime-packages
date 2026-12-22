@@ -142,6 +142,18 @@ contexts:
     - meta_prepend: true
     - include: json-table-function
 
+  maybe-table-alias:
+    - meta_prepend: true
+    - include: partitioned-join-clauses
+
+###[ OBJECTS ]#################################################################
+
+  maybe-after-table-alias-name:
+    # (the column names of the alias precede the clause)
+    - meta_prepend: true
+    - include: column-name-lists
+    - include: partitioned-join-clauses
+
 ###[ IDENTIFIERS ]#############################################################
 
   identifier-part:

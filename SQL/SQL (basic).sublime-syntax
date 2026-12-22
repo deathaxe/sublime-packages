@@ -7709,6 +7709,17 @@ contexts:
       set: [maybe-after-table-alias-name, table-alias-name-meta, single-identifier]
     - include: else-pop
 
+  partitioned-join-clauses:
+    # used by ANSI SQL
+    # <partitioned join clause> ::= PARTITION BY ( <column reference> [ , ... ] )
+    # <partitioned join table> ::= <table factor> <partitioned join clause>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#partitioned-join-table
+    - match: \b(?i:partition)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-column-name-list
+        - maybe-by-keyword
+
   row-pattern-recognition-clauses:
     # <row pattern recognition clause> ::= MATCH_RECOGNIZE ( [ PARTITION BY ... ] [ ORDER BY ... ]
     #   [ MEASURES ... ] [ ONE ROW PER MATCH | ALL ROWS PER MATCH ... ] [ AFTER MATCH SKIP ... ]
