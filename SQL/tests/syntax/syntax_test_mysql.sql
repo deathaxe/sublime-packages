@@ -1257,6 +1257,15 @@ ALTER EVENT e
 -- ^^^^^^ keyword.other.sql
 --       ^ punctuation.terminator.statement.sql
 
+-- DEFINER without user, the object type follows
+ALTER DEFINER EVENT e ENABLE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ variable.parameter.sql
+--            ^^^^^ keyword.other.noun.sql
+--                    ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER FUNCTION statements
 -- ----------------------------------------------------------------------------
@@ -3340,6 +3349,14 @@ ALTER TABLE t ADD FOREIGN (a);
 --                ^^^^^^^ keyword.other.sql
 --                        ^ punctuation.section.group.begin.sql
 
+-- DISCARD PARTITION <partition name> TABLESPACE  (the word repeated)
+ALTER TABLE t DISCARD PARTITION p0 TABLESPACE TABLESPACE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                      ^ punctuation.terminator.statement.sql - meta.statement
+--                                 ^^^^^^^^^^ keyword.other.noun.sql
+--                                            ^^^^^^^^^^ - keyword.other.noun
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -3481,6 +3498,24 @@ DROP TABLE t;
 --   ^^^^^ keyword.other.noun.sql
 --         ^ meta.table-name.sql
 --          ^ punctuation.terminator.statement.sql
+
+-- SET { ACTIVE | INACTIVE }  (the word repeated is no state)
+ALTER UNDO TABLESPACE ts SET ACTIVE ACTIVE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                        ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^^^^^^ constant.language.sql
+--                                  ^^^^^^ - keyword - storage - constant - variable.parameter
+
+-- SET without a state ends before the next option
+ALTER UNDO TABLESPACE ts SET ENGINE = x;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement
+--                       ^^^ keyword.other.verb.sql
+--                           ^^^^^^ variable.parameter.sql
+--                                  ^ keyword.operator.assignment.sql
+--                                    ^ constant.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -3934,6 +3969,48 @@ ALTER USER u PASSWORD REQUIRE CURRENT DEFAULT;
 --                                    ^^^^^^^ constant.language.default.sql
 --                                           ^ punctuation.terminator.statement.sql
 
+-- ALTER USER <role name> <authentication option> , <role name>
+ALTER USER u IDENTIFIED BY 'x', v;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--           ^^^^^^^^^^ keyword.other.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^ meta.role-name.sql
+
+-- ALTER USER <role name> ATTRIBUTE <string literal>
+ALTER USER u ATTRIBUTE "{}";
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                         ^ punctuation.terminator.statement.sql - meta.statement
+--           ^^^^^^^^^ variable.parameter.sql
+--                      ^^ string.quoted.double.sql
+
+-- PASSWORD EXPIRE NEVER  (the word repeated is no constant)
+ALTER USER u PASSWORD EXPIRE NEVER NEVER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^^^^^ constant.language.sql
+--                                 ^^^^^ - keyword - storage - constant - variable.parameter
+
+-- RETAIN CURRENT PASSWORD  (PASSWORD repeated starts an option)
+ALTER USER u RETAIN CURRENT PASSWORD PASSWORD;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement
+--                          ^^^^^^^^ storage.modifier.mysql
+--                                   ^^^^^^^^ variable.parameter.sql
+
+-- RETAIN without CURRENT PASSWORD, account lock follows
+ALTER USER u RETAIN ACCOUNT LOCK;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement
+--           ^^^^^^ keyword.other.sql
+--                  ^^^^^^^ keyword.other.sql
+--                          ^^^^ storage.modifier.mysql
+
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
 -- ----------------------------------------------------------------------------
@@ -4071,6 +4148,14 @@ ALTER DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v AS SELECT 1;
 --                                                             ^^^^^^ keyword.other.verb.sql
 --                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                     ^ punctuation.terminator.statement.sql
+
+-- DEFINER without user, the object type follows
+ALTER DEFINER VIEW v;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^ variable.parameter.sql
+--            ^^^^ keyword.other.noun.sql
 
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
@@ -4890,6 +4975,15 @@ CREATE EVENT e ON SCHEDULE EVERY 1 DAY DISABLE ON REPLICA DO SELECT 1;
 --                                                           ^^^^^^ keyword.other.verb.sql
 --                                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                   ^ punctuation.terminator.statement.sql
+
+-- DEFINER without user, the object type follows
+CREATE DEFINER EVENT e;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                    ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^ variable.parameter.sql
+--             ^^^^^ keyword.other.noun.sql
+--                   ^ entity.name.event.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements
@@ -10844,6 +10938,89 @@ CREATE TABLE 1t (2c int);
 -- <- meta.statement.create.sql keyword.other.verb.sql
 --               ^^ meta.column-name.sql variable.other.member.declaration.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> ) INSERT_METHOD = LAST  (the word repeated)
+CREATE TABLE t (a int) INSERT_METHOD = LAST LAST;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                              ^ punctuation.terminator.statement.sql - meta.statement
+--                                     ^^^^ constant.language.sql
+--                                          ^^^^ - keyword - storage - constant - variable.parameter
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) DATA DIRECTORY  (the word repeated)
+CREATE TABLE t (a int) DATA DIRECTORY DIRECTORY;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                             ^ punctuation.terminator.statement.sql - meta.statement
+--                          ^^^^^^^^^ variable.parameter.sql
+--                                    ^^^^^^^^^ - keyword - storage - constant - variable.parameter
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) STATS_PERSISTENT = DEFAULT
+CREATE TABLE t (a int) STATS_PERSISTENT = DEFAULT;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                               ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                        ^^^^^^^ constant.language.default.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) ENGINE = <engine name>  (comment right after the name)
+CREATE TABLE t (a int) ENGINE = InnoDB/* c */;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement
+--                              ^^^^^^ constant.other.sql
+--                                       ^ comment.block.sql - constant.other
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) TABLESPACE <tablespace name> STORAGE DISK  (the word repeated)
+CREATE TABLE t (a int) TABLESPACE ts STORAGE DISK DISK;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement
+--                                           ^^^^ constant.language.sql
+--                                                ^^^^ - keyword - storage - constant - variable.parameter
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) INSERT_METHOD without value, next option follows
+CREATE TABLE t (a int) INSERT_METHOD = ENGINE = InnoDB;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^^^^^^^^^^^ variable.parameter.sql
+--                                     ^^^^^^ variable.parameter.sql
+--                                              ^^^^^^ constant.other.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) CHARACTER without SET, next option follows
+CREATE TABLE t (a int) CHARACTER ENGINE = InnoDB;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                              ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^^^^^^^ variable.parameter.sql
+--                               ^^^^^^ variable.parameter.sql
+--                                        ^^^^^^ constant.other.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) STORAGE without medium, next option follows
+CREATE TABLE t (a int) TABLESPACE ts STORAGE ENGINE = InnoDB;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                          ^ punctuation.terminator.statement.sql - meta.statement
+--                                   ^^^^^^^ variable.parameter.sql
+--                                           ^^^^^^ variable.parameter.sql
+--                                                    ^^^^^^ constant.other.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) ENGINE = without name
+CREATE TABLE t (a int) ENGINE =;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                             ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^^^^ variable.parameter.sql
+--                            ^ keyword.operator.assignment.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) STATS_PERSISTENT DEFAULT  (without =)
+CREATE TABLE t (a int) STATS_PERSISTENT DEFAULT;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                             ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                      ^^^^^^^ constant.language.default.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -11616,6 +11793,41 @@ CREATE USER 'u'@"%";
 --                ^ entity.name.role.sql punctuation.definition.identifier.end.sql
 --                 ^ punctuation.terminator.statement.sql
 
+-- IDENTIFIED BY RANDOM PASSWORD  (PASSWORD repeated starts an option)
+CREATE USER u IDENTIFIED BY RANDOM PASSWORD PASSWORD;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                                  ^ punctuation.terminator.statement.sql - meta.statement
+--                                 ^^^^^^^^ storage.modifier.sql
+--                                          ^^^^^^^^ variable.parameter.sql
+
+-- IDENTIFIED without method, TLS requirement follows
+CREATE USER u IDENTIFIED REQUIRE SSL;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                  ^ punctuation.terminator.statement.sql - meta.statement
+--            ^^^^^^^^^^ keyword.other.sql
+--                       ^^^^^^^ keyword.other.sql
+--                               ^^^ storage.modifier.mysql
+
+-- DEFAULT without ROLE, TLS requirement follows
+CREATE USER u DEFAULT REQUIRE SSL;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--            ^^^^^^^ keyword.other.sql
+--                    ^^^^^^^ keyword.other.sql
+--                            ^^^ storage.modifier.mysql
+
+-- IDENTIFIED BY RANDOM without PASSWORD, TLS requirement follows
+CREATE USER u IDENTIFIED BY RANDOM REQUIRE SSL;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                            ^ punctuation.terminator.statement.sql - meta.statement
+--                          ^^^^^^ storage.modifier.mysql
+--                                 ^^^^^^^ keyword.other.sql
+--                                         ^^^ storage.modifier.mysql
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------
@@ -11881,6 +12093,16 @@ CREATE ALGORITHM = MERGE DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v A
 --                                                                                ^^^^^^ keyword.other.verb.sql
 --                                                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                        ^ punctuation.terminator.statement.sql
+
+-- DEFINER without user, SQL SECURITY follows
+CREATE DEFINER SQL SECURITY INVOKER VIEW v;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                                        ^ punctuation.terminator.statement.sql - meta.statement
+--             ^^^ variable.parameter.sql
+--                 ^^^^^^^^ variable.parameter.sql
+--                          ^^^^^^^ constant.language.sql
+--                                  ^^^^ keyword.other.noun.sql
 
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
@@ -15479,6 +15701,28 @@ LOCK
 -- ^^^ constant.language.lock-type.mysql
 --    ^ punctuation.terminator.statement.sql
 
+-- LOCK without a target ends at the terminator
+LOCK BINLOG;
+-- <- meta.statement.lock.sql keyword.other.verb.sql
+--  ^^^^^^^ meta.statement.lock.sql
+--         ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^ - keyword - storage - constant - variable.parameter
+
+-- UNLOCK without a target ends at the terminator
+UNLOCK BINLOG;
+-- <- meta.statement.lock.sql keyword.other.verb.sql
+--    ^^^^^^^ meta.statement.lock.sql
+--           ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^ - keyword - storage - constant - variable.parameter
+
+-- UNLOCK INSTANCE  (the word repeated is no keyword)
+UNLOCK INSTANCE INSTANCE;
+-- <- meta.statement.lock.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
+--                      ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^ keyword.other.noun.sql
+--              ^^^^^^^^ - keyword - storage - constant - variable.parameter
+
 -- ----------------------------------------------------------------------------
 -- PIPE statements
 -- ----------------------------------------------------------------------------
@@ -16090,6 +16334,21 @@ REVOKE SELECT ON db.* FROM u
 --    ^ - meta.statement
 -- ^^^ keyword.other.noun.sql
 --    ^ punctuation.terminator.statement.sql
+
+-- IGNORE UNKNOWN USER  (USER repeated is no keyword)
+REVOKE r FROM u IGNORE UNKNOWN USER USER;
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement
+--                             ^^^^ keyword.other.noun.sql
+--                                  ^^^^ - keyword - storage - constant - variable.parameter
+
+-- IGNORE without UNKNOWN USER
+REVOKE r FROM u IGNORE;
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                    ^ punctuation.terminator.statement.sql - meta.statement
+--              ^^^^^^ storage.modifier.mysql
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements
@@ -18717,6 +18976,42 @@ SET a$ = @b$c, @@$d = 1;
 --        ^^^ variable.other.sql
 --               ^^ variable.language.sql
 
+-- SELECT * FROM ( <table name> LEFT JOIN <table name> ON <search condition> )
+SELECT * FROM (a LEFT JOIN b ON 1);
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement
+--               ^^^^ keyword.other.sql
+--                    ^^^^ keyword.other.sql
+--                           ^^ keyword.control.conditional.sql
+
+-- USE INDEX FOR JOIN  (JOIN repeated)
+SELECT * FROM t USE INDEX FOR JOIN JOIN (i);
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+--                        ^^^ keyword.other.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^^^^ keyword.other.sql
+
+-- CURRENT_USER_IN ( <user name>  (unterminated argument list)
+SELECT CURRENT_USER_IN(a;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                      ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^^^^^^^^ support.function.sql
+--                     ^ meta.role-name.sql
+
+-- SELECT * FROM ( <table name> JOIN <table name> USING ( <column name> ) LEFT JOIN <table name> )
+SELECT * FROM (a JOIN b USING (x) LEFT JOIN c);
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                            ^ punctuation.terminator.statement.sql - meta.statement
+--               ^^^^ keyword.other.sql
+--                      ^^^^^ keyword.other.sql
+--                                ^^^^ keyword.other.sql
+--                                     ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -19411,6 +19706,32 @@ SET 1a = 1;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --  ^^ variable.other.sql
 --     ^ keyword.operator.assignment.sql
+
+-- SET PASSWORD REPLACE <current password>  (no new password)
+SET PASSWORD REPLACE 'a';
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                      ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^^^ variable.parameter.sql
+--           ^^^^^^^ keyword.other.sql
+--                    ^ string.quoted.single.sql
+
+-- SET PASSWORD TO RANDOM  (the word repeated is no modifier)
+SET PASSWORD TO RANDOM RANDOM;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement
+--              ^^^^^^ storage.modifier.mysql
+--                     ^^^^^^ - keyword - storage - constant - variable.parameter
+
+-- SET PASSWORD TO without RANDOM, RETAIN follows
+SET PASSWORD TO RETAIN CURRENT PASSWORD;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement
+--           ^^ keyword.other.sql
+--              ^^^^^^ keyword.other.sql
+--                     ^^^^^^^ storage.modifier.mysql
 
 -- ----------------------------------------------------------------------------
 -- SHOW statements
