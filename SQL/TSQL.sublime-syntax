@@ -6763,6 +6763,22 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/permissions-database-engine
     - match: \b(?i:receive|send)\b
       scope: keyword.other.verb.sql
+    # permissions named after statements (they must not start one):
+    # KILL DATABASE CONNECTION, CHECKPOINT, BACKUP { DATABASE | LOG }
+    - match: \b(?i:kill|checkpoint|backup)\b
+      scope: keyword.other.verb.sql
+      push: maybe-privilege-target-keyword
+    # ADMINISTER [ DATABASE ] BULK OPERATIONS
+    - match: \b(?i:administer)\b
+      scope: keyword.other.sql
+      push: maybe-privilege-target-keyword
+    # UNSAFE ASSEMBLY, EXTERNAL ACCESS ASSEMBLY
+    - match: \b(?i:external|unsafe)\b
+      scope: keyword.other.noun.sql
+      push: maybe-privilege-target-keyword
+    # SELECT ALL USER SECURABLES, VIEW SECURITY DEFINITION
+    - match: \b(?i:securables|security|user)\b
+      scope: keyword.other.noun.sql
     # ANY of privileges which are no statements (VIEW ANY DEFINITION, CONNECT ANY DATABASE)
     - match: \b(?i:any)\b
       scope: keyword.other.sql
@@ -6787,16 +6803,19 @@ contexts:
     # ALTER | CREATE | EXECUTE ANY <securable class>
     - match: \b(?i:any)\b
       scope: keyword.other.sql
+    # ALTER RESOURCES, ALTER SETTINGS
+    - match: \b(?i:resources|settings)\b
+      scope: constant.language.sql
     - match: |-
-        (?xi)\b(?: audit | binding | column | classification | configuration | contract | data | ddl | default
-          | encryption
-          | endpoint | event | external | file | format | job | language | library | master
-          | message | model | notification | policy | queue | remote | route | script | security | sensitivity
+        (?xi)\b(?: access | audit | binding | bulk | classification | column | configuration
+          | connection | contract | data | ddl | default | encryption | endpoint | event | external
+          | file | format | job | language | library | log | mask | master | message | model
+          | notification | operations | policy | queue | remote | route | script | security | sensitivity
           | service | session | source | stream | trace | xml | collection )\b
       scope: keyword.other.noun.sql
     # (DATABASE AUDIT | DDL | EVENT, XML SCHEMA COLLECTION: DATABASE and SCHEMA alone are
     # schemas and end the object type)
-    - match: \b(?i:database(?=\s+(?:audit|ddl|event)\b)|schema(?=\s+collection\b))\b
+    - match: \b(?i:database(?=\s+(?:audit|bulk|connection|ddl|event)\b)|schema(?=\s+collection\b))\b
       scope: keyword.other.noun.sql
     # CREATE AVAILABILITY GROUP, ALTER ANY AVAILABILITY GROUP
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
@@ -8097,7 +8116,7 @@ variables:
   # permissions which are no statements
   additional_privilege_keywords: |-
     (?xi: authenticate | connect | control | definition | impersonate | notifications
-    | ownership | query | server | showplan | state | subscribe | take | view )
+    | ownership | query | server | showplan | state | subscribe | take | unmask | view )
 
 ###[ DATA DEFINITION ]#########################################################
 

@@ -19767,6 +19767,94 @@ GRANT ALTER ANY SENSITIVITY CLASSIFICATION TO a;
 --                          ^^^^^^^^^^^^^^ keyword.other.noun.sql - meta.role-name
 --                                            ^ meta.role-name.sql
 
+-- GRANT { KILL DATABASE CONNECTION | CHECKPOINT | BACKUP LOG } TO <role name>
+GRANT KILL DATABASE CONNECTION, CHECKPOINT, BACKUP LOG TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                         ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^ keyword.other.verb.sql
+--         ^^^^^^^^ keyword.other.noun.sql
+--                  ^^^^^^^^^^ keyword.other.noun.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^^^^^^^^^^ keyword.other.verb.sql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^^^^^^ keyword.other.verb.sql
+--                                                 ^^^ keyword.other.noun.sql
+--                                                     ^^ keyword.other.sql
+--                                                        ^ meta.role-name.sql
+
+-- GRANT { ADMINISTER [ DATABASE ] BULK OPERATIONS | UNMASK } TO <role name>
+GRANT ADMINISTER DATABASE BULK OPERATIONS, UNMASK TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^^^^ keyword.other.sql
+--               ^^^^^^^^ keyword.other.noun.sql
+--                        ^^^^ keyword.other.noun.sql
+--                             ^^^^^^^^^^ keyword.other.noun.sql
+--                                       ^ punctuation.separator.sequence.sql
+--                                         ^^^^^^ keyword.other.sql
+--                                                ^^ keyword.other.sql
+--                                                   ^ meta.role-name.sql
+
+-- GRANT ADMINISTER BULK OPERATIONS TO <role name>
+GRANT ADMINISTER BULK OPERATIONS TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                   ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^^^^ keyword.other.sql
+--               ^^^^ keyword.other.noun.sql
+--                    ^^^^^^^^^^ keyword.other.noun.sql
+--                               ^^ keyword.other.sql
+--                                  ^ meta.role-name.sql
+
+-- GRANT { UNSAFE ASSEMBLY | EXTERNAL ACCESS ASSEMBLY } TO <role name>
+GRANT UNSAFE ASSEMBLY, EXTERNAL ACCESS ASSEMBLY TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                  ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^ keyword.other.noun.sql
+--           ^^^^^^^^ keyword.other.noun.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^^^^^^^^ keyword.other.noun.sql
+--                              ^^^^^^ keyword.other.noun.sql
+--                                     ^^^^^^^^ keyword.other.noun.sql
+--                                              ^^ keyword.other.sql
+--                                                 ^ meta.role-name.sql
+
+-- GRANT { SELECT ALL USER SECURABLES | ALTER ANY MASK | VIEW SECURITY DEFINITION } TO <role name>
+GRANT SELECT ALL USER SECURABLES, ALTER ANY MASK, VIEW SECURITY DEFINITION TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                             ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^ keyword.other.verb.sql
+--           ^^^ keyword.other.sql
+--               ^^^^ keyword.other.noun.sql
+--                    ^^^^^^^^^^ keyword.other.noun.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^^^^^ keyword.other.verb.sql
+--                                      ^^^ keyword.other.sql
+--                                          ^^^^ keyword.other.noun.sql
+--                                              ^ punctuation.separator.sequence.sql
+--                                                ^^^^ keyword.other.sql
+--                                                     ^^^^^^^^ keyword.other.noun.sql
+--                                                              ^^^^^^^^^^ keyword.other.sql
+--                                                                         ^^ keyword.other.sql
+--                                                                            ^ meta.role-name.sql
+
+-- GRANT { ALTER RESOURCES | ALTER SETTINGS } TO <role name>
+GRANT ALTER RESOURCES, ALTER SETTINGS TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                        ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^ keyword.other.verb.sql
+--          ^^^^^^^^^ constant.language.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^^^^^ keyword.other.verb.sql
+--                           ^^^^^^^^ constant.language.sql
+--                                    ^^ keyword.other.sql
+--                                       ^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- IF statements
 -- ----------------------------------------------------------------------------
