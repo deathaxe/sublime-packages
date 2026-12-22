@@ -426,8 +426,7 @@ contexts:
     - include: mysql-maybe-create-view-security
 
   mysql-maybe-create-view-security:
-    # <sql security clause> ::= SQL SECURITY { DEFINER | INVOKER }
-    # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
+    # see <sql security clause>
     - match: \b(?i:sql)\b
       scope: variable.parameter.sql
       set:
@@ -693,8 +692,9 @@ contexts:
 
   mysql-alter-resource-group:
     # <alter resource group statement> ::= ALTER RESOURCE GROUP <group name>
-    #   [ VCPU [ = ] <vcpu spec> [ , ... ] ] [ THREAD_PRIORITY [ = ] <number> ]
-    #   [ ENABLE | DISABLE [ FORCE ] ]
+    #   [ VCPU [ = ] <vcpu specification> [ , ... ] ]
+    #   [ THREAD_PRIORITY [ = ] [ - ] <n> ] [ ENABLE | DISABLE [ FORCE ] ]
+    # <vcpu specification> ::= <n> | <n> - <n>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-resource-group.html
     - match: \b(?i:resource)\b
       scope: keyword.other.noun.sql
@@ -749,8 +749,14 @@ contexts:
     #   | RENAME COLUMN <column name> TO <column name>
     #   | RENAME { INDEX | KEY } <index name> TO <index name> | RENAME [ TO | AS ] <table name>
     #   | ALGORITHM [ = ] { DEFAULT | INSTANT | INPLACE | COPY }
-    #   | LOCK [ = ] { DEFAULT | NONE | SHARED | EXCLUSIVE } | ...
+    #   | LOCK [ = ] { DEFAULT | NONE | SHARED | EXCLUSIVE }
+    #   | { DISABLE | ENABLE } KEYS | FORCE | UPGRADE PARTITIONING
+    #   | CONVERT TO CHARACTER SET <character set name> [ COLLATE <collation name> ]
+    #   | ORDER BY <column name> [ , ... ]
+    #   | CONVERT PARTITION <partition name> TO TABLE <table name>
+    #   | CONVERT TABLE <table name> TO <partition definition> | ...
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
     - meta_prepend: true
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
@@ -767,11 +773,7 @@ contexts:
     - match: \b(?i:rename)\b
       scope: keyword.other.verb.sql
       push: mysql-alter-table-rename-target
-    # <alter option> ::= { DISABLE | ENABLE } KEYS | FORCE | UPGRADE PARTITIONING
-    #   | CONVERT TO CHARACTER SET <charset name> [ COLLATE <collation name> ]
-    #   | ORDER BY <column name> [ , ... ]
-    #   | CONVERT PARTITION <partition name> TO TABLE <table name>
-    #   | CONVERT TABLE <table name> TO <partition definition>
+    # see <alter option>: { DISABLE | ENABLE } KEYS, FORCE, UPGRADE, CONVERT, ORDER BY
     - match: \b(?i:enable|disable)\b
       scope: keyword.other.verb.sql
       push: mysql-maybe-keys-keyword
@@ -1140,7 +1142,7 @@ contexts:
         - maybe-if-exists-clause
 
   mysql-inside-alter-user-statement:
-    # <alter option> ::= DISCARD OLD PASSWORD
+    # <alter user option> ::= DISCARD OLD PASSWORD
     #   | { ADD | MODIFY } <factor> FACTOR <authentication option> | DROP <factor> FACTOR
     #   | <factor> FACTOR { INITIATE REGISTRATION | UNREGISTER
     #   | FINISH REGISTRATION SET CHALLENGE_RESPONSE AS <string literal> }

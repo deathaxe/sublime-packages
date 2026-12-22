@@ -4808,13 +4808,14 @@ contexts:
         - tsql-maybe-filegroup
         - with-clause-meta
         - tsql-inside-alter-table-with-clause
-    # <switch action> ::= SWITCH [ PARTITION <source partition number> ] TO <target table>
-    #   [ PARTITION <target partition number> ] [ WITH ( <low priority lock wait> ) ]
+    # <switch action> ::= SWITCH [ PARTITION <partition number> ] TO <target table>
+    #   [ PARTITION <partition number> ] [ WITH ( <low priority lock wait> ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:switch)\b
       scope: keyword.other.verb.sql
       push: tsql-inside-alter-table-switch-clause
     # <check action> ::= { CHECK | NOCHECK } CONSTRAINT { ALL | <constraint name> [ , ... ] }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:nocheck|check)\b
       scope: keyword.other.verb.sql
     # (CHECK after a comma is a table constraint of the ADD list)
@@ -4823,14 +4824,18 @@ contexts:
       push: tsql-maybe-table-check-constraint
     # <enable action> ::= { ENABLE | DISABLE } { TRIGGER { ALL | <trigger name> [ , ... ] }
     #   | CHANGE_TRACKING | FILETABLE_NAMESPACE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:enable|disable)\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-alter-table-feature
     # <rebuild action> ::= REBUILD [ PARTITION = { ALL | <partition number> } ] [ WITH ( ... ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:rebuild)\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-rebuild-partition
     # <set action> ::= SET ( <table option> [ , ... ] )
+    # <table option> ::= <option>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-alter-table-set-group
@@ -5319,8 +5324,9 @@ contexts:
 
   inside-with-clause:
     - meta_prepend: true
-    # <other with clause> ::= <table hint clause> | <option list>
-    # see <table hint clause> (WITH at the end of a line, options on the next one)
+    # <other with clause> ::= <table hint clause> | WITH ( <option> [ , ... ] )
+    # (WITH at the end of a line, options on the next one)
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table
     - include: tsql-with-group
     # ADD SIGNATURE ... WITH { PASSWORD | SIGNATURE } = ... (a statement without rules)
     - match: (?=\b(?i:password|signature)\b)
@@ -7826,7 +7832,9 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: tsql-computed-column-definition
-    # <cursor type> ::= CURSOR (variables and procedure parameters)
+    # <cursor type> ::= CURSOR
+    # (variables and procedure parameters)
+    # https://learn.microsoft.com/en-us/sql/t-sql/data-types/cursor-transact-sql
     - match: \b(?i:cursor)\b
       scope: keyword.other.noun.sql
       pop: 1

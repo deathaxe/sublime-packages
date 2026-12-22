@@ -2632,8 +2632,8 @@ contexts:
     - match: \b(?i:attach)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-table-attach-action
-    # MERGE PARTITIONS ( <partition name> , ... ) INTO <partition name>
-    # | SPLIT PARTITION <partition name> INTO ( PARTITION <partition name> <bound> , ... )
+    # see <alter table merge action>
+    # SPLIT PARTITION <partition name> INTO ( PARTITION <partition name> <bound> , ... )
     - match: \b(?i:merge)\b
       scope: keyword.other.verb.sql
       push: pgsql-maybe-alter-table-merge-action
@@ -2793,6 +2793,10 @@ contexts:
         - maybe-into
 
   pgsql-inside-alter-table-merge-action:
+    # <alter table merge action> ::= MERGE PARTITIONS ( <partition name> [ , ... ] )
+    #   INTO <partition name>
+    # (missing in the reference pages of PostgreSQL 17 to 19)
+    # https://github.com/postgres/postgres/commit/f2e4cc42795
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: pgsql-inside-merge-partition-group

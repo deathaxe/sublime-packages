@@ -800,8 +800,15 @@ contexts:
     #   [ <schema element> ... ]
     # <schema name clause> ::= <schema name> | AUTHORIZATION <role name>
     #   | <schema name> AUTHORIZATION <role name>
+    # <schema element> ::= <create table statement> | <create view statement> | <domain definition>
+    #   | <character set definition> | <collation definition> | <transliteration definition>
+    #   | <assertion definition> | <create trigger statement> | <create type statement>
+    #   | <user-defined cast definition> | <user-defined ordering definition>
+    #   | <transform definition> | <schema routine> | <sequence generator definition>
+    #   | <grant statement> | <role definition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name-clause
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-element
     # (DATABASE is a schema in MySQL, PostgreSQL and T-SQL, KEYSPACE in CQL; dialects
     # listing the word in ddl_target_other prepend their options)
     - match: \b{{schema_object_types}}\b
@@ -1612,7 +1619,7 @@ contexts:
 
   routine-body:
     # <routine body> ::= <SQL routine specification> | <external body reference>
-    # <SQL routine specification> ::= [ <rights clause> ] <SQL routine body>
+    # <SQL routine specification> ::= [ <sql security clause> ] <SQL routine body>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-body
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-routine-spec
     - include: statement-labels
@@ -3954,6 +3961,7 @@ contexts:
         - inside-with-clause
 
   inside-with-clause:
+    # see <with clause>
     # a known word or a bracket is left to the host, any other name is a <query name>
     # (clauses whose words may follow on later lines, which their hosts miss)
     - match: \b(?i:ordinality)\b
@@ -6883,7 +6891,6 @@ contexts:
     # <returned result sets characteristic> ::= DYNAMIC RESULT SETS <maximum returned result sets>
     # <maximum returned result sets> ::= <unsigned integer>
     # <savepoint level indication> ::= NEW SAVEPOINT LEVEL | OLD SAVEPOINT LEVEL
-    # <rights clause> ::= SQL SECURITY INVOKER | SQL SECURITY DEFINER
     # <null-call clause> ::= RETURNS NULL ON NULL INPUT | CALLED ON NULL INPUT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deterministic-characteristic
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-data-access-indication
@@ -6891,7 +6898,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-style
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returned-result-sets-characteristic
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#savepoint-level-indication
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rights-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-call-clause
     # settings followed by a value
     - match: \b(?i:parameter)\b
@@ -7113,7 +7119,8 @@ contexts:
     - include: else-pop
 
   sql-security-clauses:
-    # SQL SECURITY { INVOKER | DEFINER }
+    # <sql security clause> ::= SQL SECURITY { INVOKER | DEFINER }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rights-clause
     - match: \b(?i:sql)\b
       scope: variable.parameter.sql
       push: maybe-sql-security-keyword
