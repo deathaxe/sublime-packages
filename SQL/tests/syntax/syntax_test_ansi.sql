@@ -2095,16 +2095,26 @@ CALL p()
 -- <- meta.statement.call.sql keyword.other.verb.sql
 --^^^^^^ meta.statement.call.sql
 WITH x AS (SELECT 1) SELECT * FROM x;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql - meta.group - meta.statement.call
---^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
---        ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---         ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                 ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                  ^ meta.statement.select.sql meta.clause.with.sql - meta.group
---                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.call
+-- <- meta.statement.call.sql meta.clause.with.sql keyword.other.sql - meta.group - meta.statement.select meta.clause.with
+--^^^^^^^^ meta.statement.call.sql meta.clause.with.sql - meta.group - meta.statement.select meta.clause.with
+--        ^ meta.statement.call.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.select meta.clause.with meta.group
+--         ^^^^^^^^ meta.statement.call.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
+--                 ^ meta.statement.call.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.select meta.clause.with meta.group
+--                  ^ meta.statement.call.sql meta.clause.with.sql - meta.statement.select - meta.group - meta.statement.select meta.clause.with
+--                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.call - meta.clause.with
 --                                  ^ - meta.statement
---  ^^^^^^^^^^^^^^^^ - meta.statement.call
---^^ keyword.other.sql - meta.statement.call
+--^^ keyword.other.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^^ keyword.other.verb.sql
+--                          ^ constant.other.wildcard.asterisk.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^ meta.table-name.sql
+--                                  ^ punctuation.terminator.statement.sql
 
 -- CALL <schema name> . ; (incomplete)
 CALL s.;
@@ -8762,9 +8772,9 @@ CREATE VIEW w AS WITH c AS (SELECT 1 AS x) SELECT x FROM c;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
 --^^^^^ meta.statement.create.sql - meta.clause - meta.statement.select - meta.view
 --     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.clause - meta.statement.select
---               ^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
---                          ^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                                       ^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
+--               ^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.select - meta.statement.create meta.view meta.statement.select meta.clause.with
+--                          ^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.create meta.view meta.statement.select meta.clause.with meta.group meta.statement.select
+--                                       ^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.select - meta.statement.create meta.view meta.statement.select meta.clause.with
 --                                         ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql - meta.clause
 --                                                        ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -8926,9 +8936,9 @@ DEALLOCATE SQL DESCRIPTOR 'd' ;
 DECLARE cur CURSOR FOR WITH c AS (SELECT 1) SELECT * FROM c;
 -- <- meta.statement.declare.sql keyword.declaration.sql - meta.statement.select - meta.clause.with
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select - meta.clause.with
---                     ^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql meta.clause.with.sql
---                                ^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
---                                        ^^ meta.statement.declare.sql meta.statement.select.sql meta.clause.with.sql
+--                     ^^^^^^^^^^^ meta.statement.declare.sql meta.clause.with.sql - meta.statement.declare meta.statement.select meta.clause.with
+--                                ^^^^^^^^ meta.statement.declare.sql meta.clause.with.sql meta.statement.select.sql - meta.statement.declare meta.statement.select meta.clause.with meta.statement.select
+--                                        ^^ meta.statement.declare.sql meta.clause.with.sql - meta.statement.declare meta.statement.select meta.clause.with
 --                                          ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql - meta.clause.with
 --                                                         ^ - meta.statement
 --^^^^^ keyword.declaration.sql
@@ -9180,10 +9190,10 @@ DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ON COMMIT PRESERVE ROWS ;
 
 -- WITH <query name> AS <table subquery> <delete statement: searched>
 WITH c AS (SELECT 1 AS a) DELETE FROM t WHERE a IN (SELECT a FROM c);
--- <- meta.statement.delete.sql meta.clause.with.sql keyword.other.sql - meta.statement.select
---^^^^^^^^^ meta.statement.delete.sql meta.clause.with.sql - meta.statement.select
---         ^^^^^^^^^^^^^ meta.statement.delete.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                      ^^ meta.statement.delete.sql meta.clause.with.sql - meta.statement.select
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement.select - meta.statement
+--^^^^^^^^^ meta.clause.with.sql - meta.statement.select - meta.statement
+--         ^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.delete meta.clause.with meta.group meta.statement.select
+--                      ^^ meta.clause.with.sql - meta.statement.select - meta.statement
 --                        ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.clause - meta.statement.delete meta.statement.delete
 --                                                 ^ meta.statement.delete.sql meta.group.sql - meta.clause - meta.statement.select
 --                                                  ^^^^^^^^^^^^^^^ meta.statement.delete.sql meta.group.sql meta.statement.select.sql - meta.clause
@@ -9195,14 +9205,14 @@ WITH c AS (SELECT 1 AS a) DELETE FROM t WHERE a IN (SELECT a FROM c);
 
 -- WITH <query name> AS <table subquery> <delete statement: searched>  (line breaks)
 WITH
--- <- meta.statement.delete.sql meta.clause.with.sql keyword.other.sql
---^^ meta.statement.delete.sql meta.clause.with.sql
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^ meta.clause.with.sql - meta.statement
 --^^ keyword.other.sql
     c AS (SELECT 1)
--- <- meta.statement.delete.sql meta.clause.with.sql - meta.statement.select
---^^^^^^^^ meta.statement.delete.sql meta.clause.with.sql - meta.statement.select
---        ^^^^^^^^ meta.statement.delete.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                ^ meta.statement.delete.sql meta.clause.with.sql - meta.statement.select
+-- <- meta.clause.with.sql - meta.statement.select - meta.statement
+--^^^^^^^^ meta.clause.with.sql - meta.statement.select - meta.statement
+--        ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.delete meta.clause.with meta.group meta.statement.select
+--                ^ meta.clause.with.sql - meta.statement.select - meta.statement
 DELETE FROM t;
 -- <- meta.statement.delete.sql keyword.other.verb.sql - meta.clause - meta.statement.delete meta.statement.delete
 --^^^^^^^^^^^ meta.statement.delete.sql - meta.clause - meta.statement.delete meta.statement.delete
@@ -9379,16 +9389,26 @@ DELETE FROM t FOR PORTION OF p FROM CAST(d AS DATE) TO LOCALTIMESTAMP;
 -- DELETE FROM <table name> (unterminated) WITH <query name> AS ( <query expression> ) <query expression>
 DELETE FROM t
 WITH x AS (SELECT 1) SELECT * FROM x;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql - meta.group - meta.statement.delete
---^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
---        ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---         ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                 ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                  ^ meta.statement.select.sql meta.clause.with.sql - meta.group
---                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.delete
+-- <- meta.statement.delete.sql meta.clause.with.sql keyword.other.sql - meta.group - meta.statement.select meta.clause.with
+--^^^^^^^^ meta.statement.delete.sql meta.clause.with.sql - meta.group - meta.statement.select meta.clause.with
+--        ^ meta.statement.delete.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.select meta.clause.with meta.group
+--         ^^^^^^^^ meta.statement.delete.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
+--                 ^ meta.statement.delete.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.select meta.clause.with meta.group
+--                  ^ meta.statement.delete.sql meta.clause.with.sql - meta.statement.select - meta.group - meta.statement.select meta.clause.with
+--                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.delete - meta.clause.with
 --                                  ^ - meta.statement
---  ^^^^^^^^^^^^^^^^ - meta.statement.delete
---^^ keyword.other.sql - meta.statement.delete
+--^^ keyword.other.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^^ keyword.other.verb.sql
+--                          ^ constant.other.wildcard.asterisk.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^ meta.table-name.sql
+--                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DESCRIBE statements
@@ -10945,21 +10965,31 @@ VALUES;
 -- INSERT INTO <table name> VALUES ( <value> ) (unterminated) WITH <query name> AS ( <query expression> ) <query expression>
 INSERT INTO t VALUES (1)
 WITH x AS (SELECT 1) SELECT * FROM x;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql - meta.group - meta.statement.insert
---^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
---        ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---         ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                 ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                  ^ meta.statement.select.sql meta.clause.with.sql - meta.group
---                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.insert
+-- <- meta.statement.insert.sql meta.clause.with.sql keyword.other.sql - meta.group - meta.statement.select meta.clause.with
+--^^^^^^^^ meta.statement.insert.sql meta.clause.with.sql - meta.group - meta.statement.select meta.clause.with
+--        ^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.select meta.clause.with meta.group
+--         ^^^^^^^^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
+--                 ^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.select meta.clause.with meta.group
+--                  ^ meta.statement.insert.sql meta.clause.with.sql - meta.statement.select - meta.group - meta.statement.select meta.clause.with
+--                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.insert - meta.clause.with
 --                                  ^ - meta.statement
---  ^^^^^^^^^^^^^^^^ - meta.statement.insert
---^^ keyword.other.sql - meta.statement.insert
+--^^ keyword.other.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^^ keyword.other.verb.sql
+--                          ^ constant.other.wildcard.asterisk.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^ meta.table-name.sql
+--                                  ^ punctuation.terminator.statement.sql
 
 -- INSERT INTO <table name> WITH <query name> AS ( <query expression> ) <query expression>
 INSERT INTO t WITH x AS (SELECT 1) SELECT * FROM x;
 -- <- meta.statement.insert.sql keyword.other.verb.sql
---            ^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql meta.clause.with.sql
+--            ^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.clause.with.sql - meta.statement.insert meta.statement.select meta.clause.with
 --                                 ^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql - meta.clause
 
 -- ----------------------------------------------------------------------------
@@ -10968,10 +10998,10 @@ INSERT INTO t WITH x AS (SELECT 1) SELECT * FROM x;
 
 -- WITH <query name> AS <table subquery> <merge statement>
 WITH c AS (SELECT 1 AS a) MERGE INTO t USING c ON t.a = c.a WHEN MATCHED THEN DELETE;
--- <- meta.statement.merge.sql meta.clause.with.sql keyword.other.sql - meta.statement.select
---^^^^^^^^^ meta.statement.merge.sql meta.clause.with.sql - meta.statement.select
---         ^^^^^^^^^^^^^ meta.statement.merge.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                      ^^ meta.statement.merge.sql meta.clause.with.sql - meta.statement.select
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement.select - meta.statement
+--^^^^^^^^^ meta.clause.with.sql - meta.statement.select - meta.statement
+--         ^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.merge meta.clause.with meta.group meta.statement.select
+--                      ^^ meta.clause.with.sql - meta.statement.select - meta.statement
 --                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.clause - meta.statement.merge meta.statement.merge
 --                                                                                  ^ - meta.statement
 --^^ keyword.other.sql
@@ -17636,10 +17666,10 @@ TRUNCATE TABLE t RESTART
 
 -- WITH <query name> AS <table subquery> <update statement: searched>
 WITH c AS (SELECT 1 AS a) UPDATE t SET a = 1;
--- <- meta.statement.update.sql meta.clause.with.sql keyword.other.sql - meta.statement.select
---^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql - meta.statement.select
---         ^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                      ^^ meta.statement.update.sql meta.clause.with.sql - meta.statement.select
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement.select - meta.statement
+--^^^^^^^^^ meta.clause.with.sql - meta.statement.select - meta.statement
+--         ^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.update meta.clause.with meta.group meta.statement.select
+--                      ^^ meta.clause.with.sql - meta.statement.select - meta.statement
 --                        ^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.clause - meta.statement.update meta.statement.update
 --                                          ^ - meta.statement
 --^^ keyword.other.sql
@@ -17816,16 +17846,26 @@ UPDATE t FOR PORTION OF p FROM (DATE '2024-01-01') TO CURRENT_DATE + INTERVAL '1
 -- UPDATE <table name> SET <column name> = <value> (unterminated) WITH <query name> AS ( <query expression> ) <query expression>
 UPDATE t SET a = 1
 WITH x AS (SELECT 1) SELECT * FROM x;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql - meta.group - meta.statement.update
---^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
---        ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---         ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                 ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                  ^ meta.statement.select.sql meta.clause.with.sql - meta.group
---                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.update
+-- <- meta.statement.update.sql meta.clause.with.sql keyword.other.sql - meta.group - meta.statement.select meta.clause.with
+--^^^^^^^^ meta.statement.update.sql meta.clause.with.sql - meta.group - meta.statement.select meta.clause.with
+--        ^ meta.statement.update.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.select meta.clause.with meta.group
+--         ^^^^^^^^ meta.statement.update.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
+--                 ^ meta.statement.update.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.select meta.clause.with meta.group
+--                  ^ meta.statement.update.sql meta.clause.with.sql - meta.statement.select - meta.group - meta.statement.select meta.clause.with
+--                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.update - meta.clause.with
 --                                  ^ - meta.statement
---  ^^^^^^^^^^^^^^^^ - meta.statement.update
---^^ keyword.other.sql - meta.statement.update
+--^^ keyword.other.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^^ keyword.other.verb.sql
+--                          ^ constant.other.wildcard.asterisk.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^ meta.table-name.sql
+--                                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- VALUES statements
@@ -17861,8 +17901,8 @@ VALUES (1, 'a'), (2, 'b');
 -- WITH RECURSIVE <query name> ( <with column list> ) AS ( <query expression> ) ,
 --   <query name> AS ( <query expression> ) <query expression>
 WITH RECURSIVE tree (id, parent) AS (
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement
 --   ^^^^^^^^^ storage.modifier.sql
 --             ^^^^ meta.cte-table-name.sql
 --                  ^^^^^^^^^^^^ meta.group
@@ -17874,9 +17914,9 @@ WITH RECURSIVE tree (id, parent) AS (
 --                               ^^ keyword.operator.assignment.as.sql
 --                                  ^ punctuation.section.group.begin.sql
     SELECT id, parent FROM nodes
--- <- meta.statement.select.sql meta.clause.with.sql
---^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+-- <- meta.clause.with.sql - meta.statement
+--^^ meta.clause.with.sql - meta.statement.select - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
 --  ^^^^^^ keyword.other.verb.sql
 --         ^^ meta.column-name.sql
 --           ^ punctuation.separator.sequence.sql
@@ -17884,12 +17924,12 @@ WITH RECURSIVE tree (id, parent) AS (
 --                    ^^^^ keyword.other.sql
 --                         ^^^^^ meta.table-name.sql
 )
--- <- meta.statement.select.sql meta.clause.with.sql punctuation.section.group.end.sql
+-- <- meta.clause.with.sql punctuation.section.group.end.sql - meta.statement
 , other AS (SELECT 1)
--- <- meta.statement.select.sql meta.clause.with.sql punctuation.separator.sequence.cte.sql
---^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
---          ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                  ^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
+-- <- meta.clause.with.sql punctuation.separator.sequence.cte.sql - meta.statement
+--^^^^^^^^^^ meta.clause.with.sql - meta.statement.select - meta.statement
+--          ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
+--                  ^ meta.clause.with.sql - meta.statement.select - meta.statement
 --^^^^^ meta.cte-table-name.sql
 --      ^^ keyword.operator.assignment.as.sql
 --         ^ punctuation.section.group.begin.sql
@@ -17907,10 +17947,10 @@ SELECT * FROM tree;
 
 -- WITH <query name> AS <table subquery> <query expression>
 WITH c AS (SELECT 1) SELECT * FROM c;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
---         ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                 ^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^ meta.clause.with.sql - meta.statement.select - meta.statement
+--         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
+--                 ^^ meta.clause.with.sql - meta.statement.select - meta.statement
 --                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.statement.select meta.statement.select
 --                                  ^ - meta.statement - meta.clause.with
 --^^ keyword.other.sql
@@ -17928,12 +17968,12 @@ WITH c AS (SELECT 1) SELECT * FROM c;
 
 -- WITH <query name> AS <table subquery> <query expression>  (nested subqueries)
 WITH c AS (SELECT * FROM (SELECT 1) AS x) SELECT * FROM c WHERE a IN (SELECT a FROM c);
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
---         ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.group meta.statement.select meta.group meta.statement.select
---                        ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                                ^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.group meta.statement.select meta.group meta.statement.select
---                                      ^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^ meta.clause.with.sql - meta.statement.select - meta.statement
+--         ^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.group meta.statement.select meta.group meta.statement.select - meta.statement.select meta.clause.with meta.group meta.statement.select
+--                        ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.group meta.statement.select
+--                                ^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.group meta.statement.select meta.group meta.statement.select - meta.statement.select meta.clause.with meta.group meta.statement.select
+--                                      ^^ meta.clause.with.sql - meta.statement.select - meta.statement
 --                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.statement.select meta.statement.select
 --                                                                    ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.clause.with
 --                                                                                   ^ meta.statement.select.sql - meta.clause.with - meta.statement.select meta.statement.select
@@ -17972,10 +18012,10 @@ WITH c AS (SELECT * FROM (SELECT 1) AS x) SELECT * FROM c WHERE a IN (SELECT a F
 
 -- WITH RECURSIVE <with list element> <search clause> <cycle clause> <query expression>
 WITH RECURSIVE r (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r) SEARCH DEPTH FIRST BY n SET ord CYCLE n SET is_cycle USING path SELECT * FROM r;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.statement.select
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement.select - meta.statement
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
+--                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement.select - meta.statement
 --                                                                                                                               ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
 --                                                                                                                                              ^ - meta.statement - meta.clause
 --^^ keyword.other.sql
@@ -18019,10 +18059,10 @@ WITH RECURSIVE r (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r) SEARCH DEPTH FI
 -- WITH RECURSIVE <with list element> <cycle clause> ::= CYCLE <cycle column list>
 --   SET <cycle mark column> USING <path column> <query expression>
 WITH RECURSIVE r (id) AS (SELECT 1) CYCLE id SET is_cycle USING path SELECT * FROM r;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---                        ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
---                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement
+--                        ^^^^^^^^ meta.clause.with.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.statement.select
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement
 --                                                                   ^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                  ^ - meta.statement
 --^^ keyword.other.sql
@@ -18051,12 +18091,12 @@ WITH RECURSIVE r (id) AS (SELECT 1) CYCLE id SET is_cycle USING path SELECT * FR
 -- WITH <query name> AS <table subquery> , <query name> ( <with column list> )
 --   AS <table subquery> <query expression>
 WITH a AS (SELECT 1), b (x) AS (SELECT 2) SELECT * FROM a, b;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---         ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
---                 ^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---                              ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
---                                      ^^ meta.statement.select.sql meta.clause.with.sql
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^ meta.clause.with.sql - meta.statement
+--         ^^^^^^^^ meta.clause.with.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.statement.select
+--                 ^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement
+--                              ^^^^^^^^ meta.clause.with.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.statement.select
+--                                      ^^ meta.clause.with.sql - meta.statement
 --                                        ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                          ^ - meta.statement
 --^^ keyword.other.sql
@@ -18087,10 +18127,10 @@ WITH a AS (SELECT 1), b (x) AS (SELECT 2) SELECT * FROM a, b;
 -- WITH RECURSIVE <with list element> SEARCH BREADTH FIRST BY <column name list>
 --   SET <sequence column> <query expression>
 WITH RECURSIVE r (n) AS (SELECT 1) SEARCH BREADTH FIRST BY n SET ord SELECT * FROM r;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---                       ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
---                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement
+--                       ^^^^^^^^ meta.clause.with.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.statement.select
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement
 --                                                                   ^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                  ^ - meta.statement
 --^^ keyword.other.sql
@@ -18121,10 +18161,10 @@ WITH RECURSIVE r (n) AS (SELECT 1) SEARCH BREADTH FIRST BY n SET ord SELECT * FR
 --   TO <cycle mark value> DEFAULT <non-cycle mark value> USING <path column>
 --   <query expression>
 WITH RECURSIVE r (id) AS (SELECT 1) CYCLE id SET c TO 'Y' DEFAULT 'N' USING p SELECT * FROM r;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---                        ^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
---                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement
+--                        ^^^^^^^^ meta.clause.with.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.statement.select
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement
 --                                                                            ^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                           ^ - meta.statement
 --^^ keyword.other.sql
@@ -18160,10 +18200,10 @@ WITH RECURSIVE r (id) AS (SELECT 1) CYCLE id SET c TO 'Y' DEFAULT 'N' USING p SE
 
 -- WITH <query name> AS <table subquery> <insert statement>
 WITH c AS (SELECT 1 AS a) INSERT INTO t SELECT a FROM c;
--- <- meta.statement.insert.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^ meta.statement.insert.sql meta.clause.with.sql
---         ^^^^^^^^^^^^^ meta.statement.insert.sql meta.clause.with.sql meta.statement.select.sql
---                      ^^ meta.statement.insert.sql meta.clause.with.sql
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^ meta.clause.with.sql - meta.statement
+--         ^^^^^^^^^^^^^ meta.clause.with.sql meta.statement.select.sql - meta.statement.insert meta.clause.with meta.statement.select
+--                      ^^ meta.clause.with.sql - meta.statement
 --                        ^^^^^^^^^^^^^^ meta.statement.insert.sql
 --                                      ^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
 --                                                     ^ - meta.statement
@@ -18185,11 +18225,12 @@ WITH c AS (SELECT 1 AS a) INSERT INTO t SELECT a FROM c;
 --                                                    ^ meta.table-name.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
--- WITH <query name>  (incomplete, no <with clause>)
+-- WITH <query name>  (incomplete <with clause>)
 WITH c;
 -- <- meta.clause.with.sql keyword.other.sql - meta.statement
 --^^^ meta.clause.with.sql - meta.statement
---   ^^ - meta.statement - meta.clause.with - meta.cte-table-name
+--   ^ meta.clause.with.sql meta.cte-table-name.sql - meta.statement
+--    ^ - meta.statement - meta.clause.with - meta.cte-table-name
 --^^ keyword.other.sql - meta.statement
 
 -- WITH <query name> AS <table subquery>  (incomplete)
@@ -18204,14 +18245,64 @@ WITH c AS (SELECT 1);
 
 -- WITH <query name> AS <table subquery> <query expression body>  (line breaks)
 WITH c
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql - meta.statement.with
---^^^^ meta.statement.select.sql meta.clause.with.sql - meta.statement.with
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement.with - meta.statement
+--^^^^ meta.clause.with.sql - meta.statement.with - meta.statement
 --   ^ meta.cte-table-name.sql
     AS (SELECT 1)
--- <- meta.statement.select.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+-- <- meta.clause.with.sql - meta.statement
+--^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement.select meta.clause.with
 --  ^^ keyword.operator.assignment.as.sql
 SELECT * FROM c;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause
 --^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.select meta.statement.select
 --             ^ - meta.statement
+
+-- UNNEST ( ... ) WITH ORDINALITY (split over lines)
+SELECT * FROM UNNEST(ARRAY[1, 2]) WITH
+--                                ^^^^ meta.clause.with.sql keyword.other.sql
+ORDINALITY AS x (v, n);
+--^^^^^^^^ storage.modifier.sql
+--            ^ meta.alias.column.sql
+
+-- CREATE VIEW ... WITH LOCAL CHECK OPTION (one word per line)
+CREATE VIEW v AS SELECT a FROM t WITH
+--                               ^^^^ meta.clause.with.sql keyword.other.sql
+LOCAL
+--^^^ storage.modifier.sql
+CHECK
+--^^^ storage.modifier.sql
+OPTION;
+--^^^^ storage.modifier.sql
+
+-- CREATE VIEW ... AS <query expression> WITH NO DATA (split over lines)
+CREATE TABLE t2 AS SELECT * FROM t WITH
+--                                 ^^^^ meta.clause.with.sql keyword.other.sql
+NO
+DATA;
+--^^ storage.modifier.sql
+
+-- WITH <query name> AS ( <query expression> ) <query expression> (one word per line)
+WITH
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+x
+AS
+(SELECT 1)
+--^^^^^^^^ meta.clause.with.sql meta.group.sql
+--^^^^^ keyword.other.verb.sql
+SELECT 2;
+--^^^^^^ meta.statement.select.sql - meta.clause.with
+--      ^ - meta.statement - meta.clause.with
+--^^^^ keyword.other.verb.sql
+
+-- UPDATE ... (unterminated) WITH <query name> AS ( <query expression> ) <query expression>
+UPDATE t SET a = 1
+--^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.clause.with
+WITH
+-- <- meta.statement.update.sql meta.clause.with.sql keyword.other.sql
+x AS (SELECT 1)
+--^^^ meta.statement.update.sql meta.clause.with.sql
+--   ^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql meta.group.sql
+SELECT 2;
+--^^^^^^ meta.statement.select.sql - meta.statement.update - meta.clause.with
+--      ^ - meta.statement - meta.clause.with
+--^^^^ keyword.other.verb.sql

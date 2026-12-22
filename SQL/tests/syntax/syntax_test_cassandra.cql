@@ -915,7 +915,7 @@ CREATE CAST (int AS text) WITH FUNCTION f (int);
 --^^^^^ meta.statement.create.sql
 --     ^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.clause.with
 --                        ^^^^^ meta.clause.with.sql - meta.statement
---                             ^^^^^^^^^^^^^^^^^ - meta.statement - meta.clause.with
+--                             ^^^^^^^^^^^^^^^^^ - meta.statement
 --     ^^^^ - keyword.other - meta.cast
 
 -- ----------------------------------------------------------------------------

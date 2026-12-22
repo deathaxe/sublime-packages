@@ -1631,7 +1631,7 @@ contexts:
 
 ###[ DML WITH CLAUSES ]########################################################
 
-  inside-other-with-clause:
+  inside-with-clause:
     - meta_prepend: true
     # <other with clause> ::= WITH ROLLUP
     # <group by clause> ::= GROUP BY <expression> [ , ... ] [ WITH ROLLUP ]

@@ -192,12 +192,11 @@ contexts:
     # <event field name> ::= <identifier>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-transact-sql
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       push: tsql-inside-audit-to-clause
-    - include: tsql-with-group-clauses
+    - include: with-clause
     - include: where-search-condition-clauses
 
   tsql-inside-audit-to-clause:
@@ -250,13 +249,11 @@ contexts:
     - match: \b(?i:add(?!\s+sensitivity\b)|drop(?=\s*\())\b
       scope: keyword.other.sql
       push: tsql-maybe-audit-action-group
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: tsql-inside-audit-specification-for-clause
     - include: comma-separators
-    - include: tsql-with-group-clauses
 
   tsql-inside-audit-specification-for-clause:
     # <audit specification for clause> ::= FOR SERVER AUDIT <audit name>
@@ -356,9 +353,8 @@ contexts:
       scope: keyword.other.tsql
       push: tsql-maybe-listener-option-group
     - include: comma-separators
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
-    - include: tsql-with-group-clauses
+    - include: with-clause
 
   tsql-maybe-availability-group-keyword:
     # GROUP of AVAILABILITY GROUP
@@ -909,7 +905,6 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       push: tsql-inside-event-notification-to-clause
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -935,7 +930,7 @@ contexts:
     - match: \b(?i:fan_in)\b
       scope: constant.language.with.tsql
       pop: 1
-    - include: else-pop
+    - include: inside-with-clause
 
   tsql-inside-create-event-session-statement:
     - include: tsql-inside-event-session-statement
@@ -952,9 +947,8 @@ contexts:
       scope: keyword.other.sql
       push: tsql-maybe-event-session-object-keyword
     - include: comma-separators
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
-    - include: tsql-with-group-clauses
+    - include: with-clause
 
   tsql-event-on-clauses:
     # <event on clause> ::= ON { SERVER | DATABASE | QUEUE [ <schema name> . ] <queue name> }
@@ -1404,15 +1398,20 @@ contexts:
         - expect-other-creation-name
 
   tsql-inside-create-key-statement:
+    # (one WITH: another one starts a <with clause> of the next statement)
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - tsql-inside-create-key-statement-end
+        - with-clause-meta
+        - tsql-inside-create-key-with-clause
+    - include: tsql-inside-create-key-statement-end
+
+  tsql-inside-create-key-statement-end:
     - include: authorization-clauses
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       push: tsql-inside-create-key-from-clause
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-create-key-with-clause
     - include: tsql-encryption-clauses
     - include: inside-create-common-statement
 
@@ -1470,7 +1469,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-encryption-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-encryption-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-encryption-key-transact-sql
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:regenerate)\b
       scope: keyword.other.tsql
@@ -1763,7 +1761,7 @@ contexts:
     - match: \b(?i:collection)\b
       scope: storage.type.tsql
       set: maybe-other-name
-    - include: else-pop
+    - include: inside-with-clause
 
   tsql-message-type-meta:
     - meta_include_prototype: false
@@ -2057,7 +2055,6 @@ contexts:
     # (of CREATE | ALTER [ EXTERNAL ] RESOURCE POOL)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-resource-pool-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-resource-pool-transact-sql
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -2069,7 +2066,7 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: tsql-inside-resource-pool-option-group
-    - include: else-pop
+    - include: inside-with-clause
 
   tsql-inside-resource-pool-option-group:
     # <resource pool option> ::= MIN_CPU_PERCENT = <expression> | MAX_CPU_PERCENT = <expression>
@@ -2304,9 +2301,6 @@ contexts:
     # <option> ::= <option name> [ = ] <expression> | <option name> [ = ON ] ( <option> [ , ... ] )
     #   (generic: option names and bare values are option constants)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
-    # (inline: WITH <termination> of ALTER DATABASE ... SET follows the options)
-    - match: (?=\b(?i:with)\b)
-      pop: 1
     - include: pop-before-statement-end
     - include: onoff-constants
     - include: tsql-option-groups
@@ -2394,10 +2388,10 @@ contexts:
     - match: \b(?i:(?:add|alter|drop)(?=\s+(?:filter|block|predicate)\b))\b
       scope: keyword.other.sql
       push: tsql-maybe-security-predicate-keyword
-    # (other ALTER | DROP and WITH <query name> AS ( start the next statement)
+    # (other ALTER | DROP start the next statement)
     - include: pop-before-statement-end
     - include: comma-separators
-    - include: tsql-with-group-clauses
+    - include: with-clause
     # NOT FOR REPLICATION
     - include: not-operators
     - include: tsql-for-replication-clauses
@@ -2753,9 +2747,7 @@ contexts:
 
   tsql-inside-create-workload-classifier-statement:
     # WITH ( <classifier option> [ , ... ] ) (options generic)
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
-    - include: tsql-with-group-clauses
     - include: inside-create-common-statement
 
   tsql-inside-create-workload-group-statement:
@@ -2776,10 +2768,10 @@ contexts:
     #   | REQUEST_MAX_RESOURCE_GRANT_PERCENT = <expression>
     #   | IMPORTANCE = { LOW | BELOW_NORMAL | NORMAL | ABOVE_NORMAL | HIGH }
     #   | QUERY_EXECUTION_TIMEOUT_SEC = <expression>
-    # (options generic; WITH <query name> AS ( starts the next statement)
+    # (options generic)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-workload-group-transact-sql
     - include: pop-before-statement-end
-    - include: tsql-with-group-clauses
+    - include: with-clause
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: tsql-inside-workload-group-using-clause
@@ -3734,9 +3726,19 @@ contexts:
       scope: keyword.other.sql
       set:
         - tsql-assembly-meta
-        - inside-alter-other-statement
+        - tsql-inside-alter-assembly-statement
         - maybe-other-name
         - maybe-if-exists-clause
+
+  tsql-inside-alter-assembly-statement:
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-inside-admin-with-clause
+    - include: inside-alter-other-statement
 
 ###[ DDL ALTER AUDIT STATEMENTS ]##############################################
 
@@ -4051,7 +4053,6 @@ contexts:
 
   tsql-inside-alter-endpoint-statement:
     - include: tsql-endpoint-clauses
-    # (WITH <query name> AS ( starts the next statement, not alter-common's WITH options)
     - include: pop-before-statement-end
     - include: inside-alter-common-statement
 
@@ -4180,7 +4181,7 @@ contexts:
     - match: \b(?i:set)\b
       scope: keyword.other.sql
       push: tsql-maybe-with-group
-    - include: tsql-with-group-clauses
+    - include: with-clause
     - include: tsql-index-for-clauses
 
   tsql-maybe-alter-index-partition-value:
@@ -4737,7 +4738,7 @@ contexts:
 
   tsql-inside-alter-search-property-list-statement:
     - include: tsql-alter-add-drop-keywords
-    - include: tsql-with-group-clauses
+    - include: with-clause
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER SECURITY POLICY STATEMENTS ]####################################
@@ -4850,8 +4851,7 @@ contexts:
     - match: \b(?i:(?:no)?check)\b
       scope: constant.language.with.tsql
       pop: 1
-    - include: tsql-with-group
-    - include: else-pop
+    - include: inside-with-clause
 
 ###[ DML BULK INSERT STATEMENTS ]##############################################
 
@@ -4885,7 +4885,7 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: tsql-inside-bulk-insert-option-group
-    - include: else-pop
+    - include: inside-with-clause
 
   tsql-inside-bulk-insert-option-group:
     # <bulk insert option> ::= <option name> [ = <literal> ] | ORDER ( ... )
@@ -5177,6 +5177,9 @@ contexts:
       push: inside-locking-clause
 
   tsql-maybe-update-statistics-with-clause:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-group
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       set:
@@ -5265,19 +5268,21 @@ contexts:
 
 ###[ DML WITH CLAUSES ]########################################################
 
-  inside-other-with-clause:
+  inside-with-clause:
     - meta_prepend: true
-    # <other with clause> ::= <table hint clause>
+    # <other with clause> ::= <table hint clause> | <option list>
     # see <table hint clause> (WITH at the end of a line, options on the next one)
     - include: tsql-with-group
-
-  expect-first-with-list-element:
-    - meta_prepend: true
+    # ADD SIGNATURE ... WITH { PASSWORD | SIGNATURE } = ... (a statement without rules)
+    - match: (?=\b(?i:password|signature)\b)
+      pop: 1
     # <with xmlnamespaces> ::= WITH XMLNAMESPACES ( <xmlnamespace declaration item> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/xml/with-xmlnamespaces
     - match: \b(?i:xmlnamespaces)\b
       scope: keyword.other.tsql
-      set: tsql-maybe-xmlnamespace-declaration-list
+      set:
+        - with-list-element
+        - tsql-maybe-xmlnamespace-declaration-list
 
   tsql-maybe-xmlnamespace-declaration-list:
     - match: \(
@@ -5349,7 +5354,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/add-sensitivity-classification-transact-sql
     - match: \b(?i:to)\b
       scope: keyword.other.sql
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - include: tsql-with-group-clause
     - include: comma-separators
@@ -5538,7 +5542,6 @@ contexts:
 
   tsql-inside-admin-statement:
     # [ <argument> ] [ WITH <option> [ , ... ] ]
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -5547,9 +5550,15 @@ contexts:
         - tsql-inside-admin-with-clause
     - include: expressions
 
+  tsql-inside-admin-with-clause:
+    # <admin with clause> ::= WITH <option name> [ = <expression> ] [ , ... ]
+    # (of administration statements; ends before the next statement)
+    # https://learn.microsoft.com/en-us/sql/t-sql/database-console-commands/dbcc-transact-sql
+    - include: pop-before-statement-end
+    - include: tsql-with-simple-option-list
+
   tsql-inside-kill-statement:
     # [ <argument> ] [ WITH <option> [ , ... ] ]
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -5565,14 +5574,7 @@ contexts:
     - match: \b(?i:commit|rollback|statusonly)\b
       scope: constant.language.with.tsql
       pop: 1
-    - include: tsql-inside-admin-with-clause
-
-  tsql-inside-admin-with-clause:
-    # <admin with clause> ::= WITH <option name> [ = <expression> ] [ , ... ]
-    # (of administration statements; ends before the next statement)
-    # https://learn.microsoft.com/en-us/sql/t-sql/database-console-commands/dbcc-transact-sql
-    - include: pop-before-statement-end
-    - include: tsql-with-simple-option-list
+    - include: inside-with-clause
 
   tsql-kill-meta:
     - meta_include_prototype: false
@@ -5963,7 +5965,7 @@ contexts:
     - match: \b(?i:password)\b
       scope: constant.language.with.tsql
       set: tsql-maybe-string-assignment-value
-    - include: else-pop
+    - include: inside-with-clause
 
   tsql-open-meta:
     - meta_include_prototype: false
@@ -6464,7 +6466,6 @@ contexts:
       scope: keyword.other.tsql
     - match: \b(?i:holdlock)\b
       scope: constant.language.with.tsql
-    # (WITH <query name> AS ( starts the next statement)
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -7328,13 +7329,9 @@ contexts:
         - tsql-maybe-with-group
     - include: else-pop
 
-  tsql-with-group-clauses:
-    # WITH ( <option> [ , ... ] ) of ALTER INDEX, CREATE | ALTER SECURITY POLICY
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-maybe-with-group
+  tsql-maybe-with-group:
+    - include: tsql-with-group
+    - include: else-pop
 
   tsql-with-group-clause:
     # WITH ( <option> [ , ... ] ) ending its host: BEGIN ATOMIC WITH ( ... ), ALTER RESOURCE
@@ -7343,7 +7340,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - with-clause-meta
-        - tsql-maybe-with-group
+        - inside-with-clause
 
   tsql-with-options-clause:
     - match: \b(?i:with)\b
@@ -7352,32 +7349,27 @@ contexts:
         - with-clause-meta
         - tsql-with-simple-option-list
 
-  tsql-with-table-options:
-    # <table hint clause> ::= WITH ( <table hint> [ [ , ] ... ] )
-    # <table hint> ::= NOEXPAND | INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
-    #   | FORCESEEK [ ... ] | FORCESCAN | HOLDLOCK | NOLOCK | NOWAIT | PAGLOCK | READCOMMITTED
-    #   | READPAST | READUNCOMMITTED | REPEATABLEREAD | ROWLOCK | SERIALIZABLE | SNAPSHOT
-    #   | TABLOCK | TABLOCKX | UPDLOCK | XLOCK | ...
-    # <index option clause> ::= WITH ( <option> [ , ... ] ) [ ON <filegroup name> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
+  tsql-with-simple-option-list:
+    # (inline: pop-before-reserved-word would end the options at words like GRANT)
+    - include: pop-before-terminator
+    - match: (?=\b(?i:go|end)\b)
+      pop: 1
+    # (inline: another WITH is no option; WITH <termination> of ALTER DATABASE ... SET
+    # follows the options)
+    - match: (?=\b(?i:with)\b)
+      pop: 1
+    - match: '{{simple_identifier_begin}}'
+      push: [tsql-with-option-name-meta, inside-unquoted-identifier-part]
+    - match: '='
+      scope: keyword.operator.assignment.sql
       push:
-        - tsql-maybe-filegroup
-        - with-clause-meta
-        - tsql-maybe-with-group
+        - tsql-with-other-assignment
+        - tsql-maybe-with-group-assignment
+    - include: comma-separators
 
-  tsql-maybe-filegroup:
-    - include: tsql-filegroup-clause
-    - include: else-pop
-
-  tsql-maybe-with-group:
+  tsql-maybe-with-group-assignment:
     - include: tsql-with-group
-    # see <create selective xml index statement>: WITH XMLNAMESPACES
-    #   ( <xmlnamespace declaration item> [ , ... ] )
-    - match: \b(?i:xmlnamespaces)\b
-      scope: keyword.other.tsql
-      set: tsql-maybe-xmlnamespace-declaration-list
+    - include: onoff-constants
     - include: else-pop
 
   tsql-with-group:
@@ -7546,31 +7538,12 @@ contexts:
     - include: tsql-to-keywords
     - include: expressions
 
-  tsql-maybe-with-group-assignment:
-    - include: tsql-with-group
-    - include: onoff-constants
-    - include: else-pop
-
   tsql-option-groups:
     # ( <option> [ , ... ] ) of <filespec>, <edition options>, option values and
     # <option name> ( <option> [ , ... ] )
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: tsql-inside-with-group
-
-  tsql-with-simple-option-list:
-    # (inline: pop-before-reserved-word would end the options at words like GRANT)
-    - include: pop-before-terminator
-    - match: (?=\b(?i:go|end)\b)
-      pop: 1
-    - match: '{{simple_identifier_begin}}'
-      push: [tsql-with-option-name-meta, inside-unquoted-identifier-part]
-    - match: '='
-      scope: keyword.operator.assignment.sql
-      push:
-        - tsql-with-other-assignment
-        - tsql-maybe-with-group-assignment
-    - include: comma-separators
 
   tsql-with-other-assignment:
     - include: pop-before-next-item
@@ -7594,6 +7567,25 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: string.quoted.tsql
     - include: immediately-pop
+
+  tsql-with-table-options:
+    # <table hint clause> ::= WITH ( <table hint> [ [ , ] ... ] )
+    # <table hint> ::= NOEXPAND | INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
+    #   | FORCESEEK [ ... ] | FORCESCAN | HOLDLOCK | NOLOCK | NOWAIT | PAGLOCK | READCOMMITTED
+    #   | READPAST | READUNCOMMITTED | REPEATABLEREAD | ROWLOCK | SERIALIZABLE | SNAPSHOT
+    #   | TABLOCK | TABLOCKX | UPDLOCK | XLOCK | ...
+    # <index option clause> ::= WITH ( <option> [ , ... ] ) [ ON <filegroup name> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - tsql-maybe-filegroup
+        - with-clause-meta
+        - inside-with-clause
+
+  tsql-maybe-filegroup:
+    - include: tsql-filegroup-clause
+    - include: else-pop
 
 ###[ LIKE PREDICATES ]#########################################################
 
@@ -8100,8 +8092,6 @@ variables:
     (?xi: {{additional_statement_begin}}
     # ENABLE | DISABLE TRIGGER (not columns named enable or disable)
     | (?: enable | disable ) \s+ trigger \b
-    # common table expressions (not table hints `WITH ( ... )`)
-    | with (?= \s+ (?: \[ [^\]]+ \] | \w+ ) \s* (?: \( | as \b ) )
     # cursor statements (`FETCH NEXT n ROWS ONLY` follows OFFSET, see `maybe-offset-row-count`;
     # not columns named open/close)
     | fetch

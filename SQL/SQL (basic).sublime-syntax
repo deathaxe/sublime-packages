@@ -33,7 +33,9 @@ contexts:
 
   sql-fragments:
     # the remaining words of statements and SQL fragments
-    # (statement list items take it after their statements, which own the WITH clauses)
+    # (statement list items take it after their statements)
+    # a WITH no rule of the host took
+    - include: with-clause
     - include: expressions-or-column-names
     - include: reserved-words
 
@@ -2987,13 +2989,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
     # (inline: a query continues after set operations and ends before the
     # trailing clauses of views)
-    - match: |-
-        (?x)(?= [;)] | \b(?: {{select_statement_end}} | {{additional_select_statement_end}}
-               | (?i: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data ) )\b
-               | \b{{with_query_begin}} )
+    - match: (?=[;)]|\b(?:{{select_statement_end}}|{{additional_select_statement_end}}|{{create_query_trailing_clauses}})\b)
       pop: 1
     - include: dml-clauses
-    - include: other-with-clauses
     - include: sql-fragments
 
   maybe-select-modifier-list:
@@ -3613,8 +3611,7 @@ contexts:
 
   set-clause-list-end:
     - include: pop-before-reserved-word
-    # (a WITH query starts the next statement, like a SELECT)
-    - match: (?=\b(?:{{set_clause_list_end}}\b|{{with_query_begin}}))
+    - match: (?=\b(?:{{set_clause_list_end}}|(?i:with))\b)
       pop: 1
 
 ###[ DML JOIN CLAUSES ]########################################################
@@ -3970,133 +3967,42 @@ contexts:
 
 ###[ DML WITH CLAUSES ]########################################################
 
-  other-with-clauses:
-    # <other with clause> ::= WITH ...
-    # a WITH clause of another construct (MySQL WITH ROLLUP, T-SQL table hints on the next line;
-    # WITH options start with a bracket)
-    # https://dev.mysql.com/doc/refman/26.10/en/group-by-modifiers.html
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table
-    - match: \b(?i:with)\b(?!\s*\()
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-other-with-clause
-
   with-clause:
     # <with clause> ::= WITH [ RECURSIVE ] <with list>
     # <with list> ::= <with list element> [ { , <with list element> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-clause
-    # see <query expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
-    # (the WITH clause belongs to the statement following it, each kind tried in turn;
-    # other or incomplete statements nest in a WITH statement; a WITH without AS after
-    # the first query name is a WITH clause of another construct; WITH options start
-    # with a bracket, a <with list element> never does)
-    - match: (?=\b(?i:with)\b(?!\s*\())
-      branch_point: with-clause
-      branch:
-        - with-select-statement
-        - with-insert-statement
-        - with-update-statement
-        - with-delete-statement
-        - with-merge-statement
-        - with-other-statement
-        - with-other-clause
-      pop: 1
-
-  with-delete-statement:
-    - meta_content_scope: meta.statement.delete.sql
-    - include: delete-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-insert-statement:
-    - meta_content_scope: meta.statement.insert.sql
-    - include: insert-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-merge-statement:
-    - meta_content_scope: meta.statement.merge.sql
-    - include: merge-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-other-clause:
-    # a WITH clause of another construct reaching the statements
-    # a WITH clause of another construct (MySQL WITH ROLLUP, T-SQL table hints on the next line;
-    # WITH options start with a bracket)
-    - match: \b(?i:with)\b(?!\s*\()
-      scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - inside-other-with-clause
-    - include: immediately-pop
-
-  inside-other-with-clause:
-    - include: else-pop
-
-  with-other-statement:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - with-list-element
-        - expect-first-with-list-element
-        - maybe-recursive
-    - include: immediately-pop
-
-  with-select-statement:
-    - meta_content_scope: meta.statement.select.sql
-    - include: select-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-update-statement:
-    - meta_content_scope: meta.statement.update.sql
-    - include: update-statement
-    - include: with-clause-keywords
-    - include: with-clause-else-fail
-
-  with-clause-keywords:
+    # (every WITH: what follows decides whether it starts a <with clause>, which is no part
+    # of the following statement, or a WITH clause of another construct)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
         - with-clause-meta
-        - with-list-element
-        - expect-first-with-list-element
-        - maybe-recursive
+        - inside-with-clause
 
-  expect-first-with-list-element:
-    # (AS after the first query name tells a <with list element> from WITH clauses of
-    # other constructs)
-    - match: (?=\S)
+  inside-with-clause:
+    # a known word or a bracket is left to the host, any other name is a <query name>
+    # (clauses whose words may follow on later lines, which their hosts miss)
+    - match: \b(?i:ordinality)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - match: (?=\b(?:{{create_query_option_modifiers}}|(?i:data))\b)
+      set: inside-create-query-with-clause
+    - match: (?=\b(?:{{with_clause_words}}|{{reserved}})\b)
+      pop: 1
+    - match: (?={{identifier_begin}})
       set:
-        - expect-with-list-element-as
+        - with-list-element
         - maybe-column-name-list
         - expect-query-name
-
-  expect-with-list-element-as:
-    # (AS is consumed by the with-list-element)
-    - include: pop-before-as
-    - include: with-clause-else-fail
-
-  with-clause-else-fail:
-    - match: (?=\S)
-      fail: with-clause
+        - maybe-recursive
+    - include: else-pop
 
   maybe-recursive:
     - match: \b(?i:recursive)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
-
-  with-clause-meta:
-    # a WITH clause including its values or arguments
-    - meta_include_prototype: false
-    - meta_scope: meta.clause.with.sql
-    - include: immediately-pop
 
   with-list-element:
     # <with list element> ::= <query name> [ ( <column name list> ) ] AS <query expression group>
@@ -4135,6 +4041,12 @@ contexts:
     - match: \b(?i:depth|breadth|first)\b
       scope: keyword.other.sql
     - include: maybe-by-keyword
+
+  with-clause-meta:
+    # a WITH clause including its values or arguments
+    - meta_include_prototype: false
+    - meta_scope: meta.clause.with.sql
+    - include: immediately-pop
 
   without-clause-meta:
     # a WITHOUT clause including its arguments
@@ -10749,9 +10661,8 @@ contexts:
       pop: 1
 
   pop-before-query:
-    # subqueries are parenthesized, so a query (SELECT, WITH <query name> AS) at this level
-    # starts a new statement
-    - match: (?=\b(?:(?i:select)\b|{{with_query_begin}}))
+    # subqueries are parenthesized, so a query at this level starts a new statement
+    - match: (?=\b(?i:select)\b)
       pop: 1
 
   pop-before-statement-list-end:
@@ -10800,6 +10711,9 @@ variables:
   column_constraint_begin: (?i:check|constraint|references|unique|primary|collate|generated)
   constraint_name_end: (?i:check|foreign|primary|unique|index|key|using|with)
   create_query_option_modifiers: (?i:cascaded|local|no|check)
+  # the clauses following the query of CREATE VIEW and CREATE TABLE ... AS
+  create_query_trailing_clauses: |-
+    (?xi: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data )
   drop_behaviors: (?i:cascade|restrict)
   # USING <index method name> (index-methods)
   index_methods: (?!)
@@ -10991,6 +10905,8 @@ variables:
   # <window partition clause>, <window order clause>, <row pattern recognition clause>
   partition_or_order_keywords: (?i:partition|order)
   subquery_begin: (?i:select|with|values)
+  # words following WITH which are no <query name> (reserved words are none either)
+  with_clause_words: (?i:rollup|cube|ties)
   # keywords which can't be table aliases
   table_alias_end: |-
     (?xi: natural | using | tablesample | match_recognize
@@ -11002,9 +10918,6 @@ variables:
     | output )
   window_frame_units: (?i:rows|range|groups)
   # see <with clause> (a query starting a statement)
-  with_query_begin: |-
-    (?xi: with \s+ (?: recursive \s+ )? {{simple_identifier}} \s* (?: \( [^()]* \) \s* )?
-          as \s* (?: (?: not \s+ )? materialized \s* )? (?: \( | $ ) )
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 

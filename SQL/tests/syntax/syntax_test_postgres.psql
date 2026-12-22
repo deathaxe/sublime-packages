@@ -7647,11 +7647,11 @@ BEGIN
   FOR r IN WITH q AS (SELECT 1) SELECT * FROM q LOOP NULL; END LOOP;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
 --^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql - meta.statement.select - meta.clause.with
---         ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql meta.clause.with.sql - meta.group
---                   ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                    ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                            ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                             ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql meta.clause.with.sql - meta.group
+--         ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.clause.with.sql - meta.group - meta.statement.create meta.function.body meta.block.psql meta.block meta.statement.loop.for meta.statement.select meta.clause.with
+--                   ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.clause.with.sql meta.group.sql - meta.statement.create meta.function.body meta.block.psql meta.block meta.statement.loop.for meta.statement.select meta.clause.with meta.group
+--                    ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.create meta.function.body meta.block.psql meta.block meta.statement.loop.for meta.statement.select meta.clause.with meta.group meta.statement.select
+--                            ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.clause.with.sql meta.group.sql - meta.statement.create meta.function.body meta.block.psql meta.block meta.statement.loop.for meta.statement.select meta.clause.with meta.group
+--                             ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.clause.with.sql - meta.group - meta.statement.create meta.function.body meta.block.psql meta.block meta.statement.loop.for meta.statement.select meta.clause.with
 --                              ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql meta.statement.select.sql - meta.clause.with
 --                                              ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.loop.for.sql - meta.statement.select
 --                                                  ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.select - meta.statement.loop
@@ -14000,9 +14000,9 @@ EXECUTE q ( 1 , 'a' ) ;
 EXPLAIN WITH c AS (SELECT 1) SELECT * FROM c;
 -- <- meta.statement.explain.sql keyword.other.verb.sql - meta.statement.select - meta.clause.with
 --^^^^^^ meta.statement.explain.sql - meta.statement.select - meta.clause.with
---      ^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql meta.clause.with.sql
---                 ^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql meta.clause.with.sql meta.statement.select.sql
---                         ^^ meta.statement.explain.sql meta.statement.select.sql meta.clause.with.sql
+--      ^^^^^^^^^^^ meta.statement.explain.sql meta.clause.with.sql - meta.statement.explain meta.statement.select meta.clause.with
+--                 ^^^^^^^^ meta.statement.explain.sql meta.clause.with.sql meta.statement.select.sql - meta.statement.explain meta.statement.select meta.clause.with meta.statement.select
+--                         ^^ meta.statement.explain.sql meta.clause.with.sql - meta.statement.explain meta.statement.select meta.clause.with
 --                           ^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql - meta.clause.with
 --                                          ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
@@ -17298,8 +17298,8 @@ SELECT * FROM t WHERE a ~ '^x' AND b !~* 'y';
 -- WITH <query name> AS MATERIALIZED ( <query expression> ) ,
 --   <query name> AS NOT MATERIALIZED ( <query expression> ) <query specification>
 WITH c AS MATERIALIZED (SELECT 1), d AS NOT MATERIALIZED (SELECT 2) SELECT * FROM c, d;
--- <- meta.statement.select.sql meta.clause.with.sql keyword.other.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement.select meta.clause.with
 --                     ^^^^^^^^^^ meta.group.sql - meta.function-call
 --                      ^^^^^^^^ meta.group.sql meta.statement.select.sql
 --                                                       ^^^^^^^^^^ meta.group.sql - meta.function-call
