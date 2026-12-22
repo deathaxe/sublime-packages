@@ -4812,6 +4812,16 @@ contexts:
         - tsql-maybe-filegroup
         - with-clause-meta
         - tsql-inside-alter-table-with-clause
+    # see <edge constraint>: ADD ... , CONSTRAINT <constraint name> CONNECTION ( ... )
+    - match: \b(?i:connection)\b(?=\s*\()
+      scope: storage.modifier.tsql
+      push: tsql-edge-constraint
+
+  inside-alter-table-add-action:
+    # see <edge constraint>: ADD CONNECTION ( ... ) (without CONSTRAINT <constraint name>)
+    - meta_prepend: true
+    - match: (?=\b(?i:connection)\b\s*(?:\(|$))
+      set: maybe-column-modifier
 
   tsql-inside-alter-table-with-clause:
     # <alter table with clause> ::= WITH { CHECK | NOCHECK }
@@ -6715,6 +6725,10 @@ contexts:
       push:
         - tsql-maybe-table-index-modifier
         - expect-index-name
+    # (CONNECTION without a list is a column name)
+    - match: \b(?i:connection)\b(?=\s*(?:\(|$))
+      scope: storage.modifier.tsql
+      push: tsql-edge-constraint
     - include: where-search-condition-clauses
     # see <openjson with clause>: <column name> <data type> [ <column path> ] [ AS JSON ]
     - match: \b(?i:as)\b
@@ -6724,6 +6738,10 @@ contexts:
   maybe-column-modifier:
     - meta_prepend: true
     - include: collate-clauses
+    # see <edge constraint> (after CONSTRAINT <constraint name>)
+    - match: \b(?i:connection)\b
+      scope: storage.modifier.tsql
+      push: tsql-edge-constraint
     # <identity property> ::= IDENTITY [ ( <seed> , <increment> ) ]
     # <seed> ::= <numeric literal>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql-identity-property
@@ -6742,6 +6760,34 @@ contexts:
     - match: \b(?i:transaction_id|sequence_number)\b
       scope: storage.modifier.tsql
       set: maybe-row-start-end-keyword
+
+  tsql-edge-constraint:
+    # <edge constraint> ::= CONNECTION ( <node table> TO <node table> [ , ... ] )
+    #   [ ON DELETE { NO ACTION | CASCADE } ]
+    # <node table> ::= <table name>
+    # https://learn.microsoft.com/en-us/sql/relational-databases/tables/graph-edge-constraints
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - tsql-maybe-edge-constraint-on-clause
+        - tsql-inside-edge-constraint-group
+    - include: else-pop
+
+  tsql-inside-edge-constraint-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: tsql-to-keywords
+    - include: comma-separators
+    - match: '{{name_begin}}'
+      push: [table-name-meta, single-identifier]
+    - include: reserved-words
+
+  tsql-maybe-edge-constraint-on-clause:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      set: maybe-referential-triggered-action
+    - include: else-pop
 
   tsql-maybe-json-type:
     - match: \b(?i:json)\b

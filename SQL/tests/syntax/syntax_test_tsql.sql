@@ -4865,6 +4865,86 @@ ALTER TABLE t DROP resource;
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^^^ meta.column-name.sql
 
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CONNECTION ( <node table> TO <node table> ) ON DELETE NO ACTION ;
+ALTER TABLE bought ADD CONSTRAINT ec CONNECTION (Customer TO Product) ON DELETE NO ACTION;
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                              ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--                     ^^^^^^^^^^ keyword.other.sql
+--                                ^^ meta.constraint-name.sql
+--                                   ^^^^^^^^^^ storage.modifier.tsql
+--                                               ^^^^^^^^ meta.table-name.sql
+--                                                        ^^ keyword.other.sql
+--                                                           ^^^^^^^ meta.table-name.sql
+--                                                                    ^^ keyword.other.sql
+--                                                                       ^^^^^^ keyword.other.sql - meta.statement.delete
+--                                                                              ^^ storage.modifier.sql
+--                                                                                 ^^^^^^ storage.modifier.sql
+
+-- ALTER TABLE <table name> ADD CONNECTION ( <node table> TO <node table> , ... ) , CONSTRAINT <constraint name> CONNECTION ( ... ) ;
+ALTER TABLE e ADD CONNECTION (a TO b), CONSTRAINT c CONNECTION (b TO a) ON DELETE CASCADE;
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                           ^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                             ^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                      ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                       ^ - meta.statement - meta.table
+--                ^^^^^^^^^^ storage.modifier.tsql
+--                              ^^ keyword.other.sql
+--                                     ^^^^^^^^^^ storage.modifier.sql
+--                                                  ^^^^^^^^^^ storage.modifier.tsql
+--                                                                   ^ meta.table-name.sql
+--                                                                      ^^ keyword.other.sql
+--                                                                                ^^^^^^^ storage.modifier.sql
+
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CONNECTION ( <node table> TO <node table> ) (unterminated)
+ALTER TABLE e ADD CONSTRAINT c CONNECTION (a TO b)
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                        ^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                             ^^^^^^^^^^ storage.modifier.tsql
+DELETE FROM t;
+-- <- meta.statement.delete.sql keyword.other.verb.sql - meta.statement.alter - meta.table
+
+-- ALTER TABLE <table name> ADD CONNECTION ( <node table> TO (incomplete)
+ALTER TABLE e ADD CONNECTION (a TO
+--                           ^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.alter - meta.group - meta.table
+
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CONNECTION ( ... ) (list on the next line)
+ALTER TABLE e ADD CONSTRAINT c CONNECTION
+--                             ^^^^^^^^^^ storage.modifier.tsql
+    (a TO b);
+--  ^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--   ^ meta.table-name.sql
+--     ^^ keyword.other.sql
+
+-- ALTER TABLE <table name> ADD CONNECTION ( ... ) (list on the next line)
+ALTER TABLE e ADD CONNECTION
+--                ^^^^^^^^^^ storage.modifier.tsql
+    (a TO b);
+--     ^^ keyword.other.sql
+
+-- ALTER TABLE <table name> ADD CONNECTION ( <node table> TO <node table> ) ON DELETE CASCADE ;
+ALTER TABLE e ADD CONNECTION (a TO b) ON DELETE CASCADE;
+--                                    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                     ^ - meta.statement - meta.table
+--                                    ^^ keyword.other.sql
+--                                       ^^^^^^ keyword.other.sql - meta.statement.delete
+--                                              ^^^^^^^ storage.modifier.sql
+
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CONNECTION (incomplete)
+ALTER TABLE e ADD CONSTRAINT c CONNECTION
+--                             ^^^^^^^^^^ storage.modifier.tsql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.alter - meta.table
+
+-- ALTER TABLE <table name> ADD CONNECTION ( <node table> TO <reserved word> )
+ALTER TABLE e ADD CONNECTION (a TO order);
+--                                 ^^^^^ keyword.other.sql - meta.table-name
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -13385,6 +13465,55 @@ CREATE TABLE p AS NODE
 --                ^^^^ meta.statement.create.sql meta.table.sql storage.modifier.tsql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.table
+
+-- CREATE TABLE <table name> ( <edge constraint> , ... , <table index> ) AS EDGE ; (edge constraints and pseudo columns)
+CREATE TABLE dbo.bought (
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                      ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+    CONSTRAINT ec CONNECTION (dbo.Customer TO [Product], a TO b) ON DELETE CASCADE,
+--  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.sql - meta.function-call
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.sql
+--                                                               ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.sql
+--  ^^^^^^^^^^ storage.modifier.sql
+--             ^^ meta.constraint-name.sql
+--                ^^^^^^^^^^ storage.modifier.tsql
+--                           ^ punctuation.section.group.begin.sql
+--                            ^^^^^^^^^^^^ meta.table-name.sql
+--                                         ^^ keyword.other.sql
+--                                             ^^^^^^^ meta.table-name.sql
+--                                                     ^ punctuation.separator.sequence.sql
+--                                                       ^ meta.table-name.sql
+--                                                            ^ meta.table-name.sql
+--                                                             ^ punctuation.section.group.end.sql
+--                                                               ^^ keyword.other.sql
+--                                                                  ^^^^^^ keyword.other.sql
+--                                                                         ^^^^^^^ storage.modifier.sql
+    CONNECTION (a TO b) ON DELETE NO ACTION,
+--  ^^^^^^^^^^ storage.modifier.tsql
+--              ^ meta.table-name.sql
+--                ^^ keyword.other.sql
+--                      ^^ keyword.other.sql
+--                         ^^^^^^ keyword.other.sql
+--                                ^^ storage.modifier.sql
+--                                   ^^^^^^ storage.modifier.sql
+    connection int,
+--  ^^^^^^^^^^ variable.other.member.declaration.sql
+--             ^^^ storage.type.sql
+    CONNECTION
+--  ^^^^^^^^^^ storage.modifier.tsql
+    (a TO b),
+--  ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.sql
+--     ^^ keyword.other.sql
+    INDEX ix UNIQUE ($from_id, $to_id),
+--                   ^^^^^^^^ variable.language.tsql
+--                             ^^^^^^ variable.language.tsql
+    UNIQUE ($edge_id)
+--          ^^^^^^^^ variable.language.tsql
+) AS EDGE;
+-- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql punctuation.section.group.end.sql
+--^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--       ^ - meta.statement - meta.table
+--   ^^^^ storage.modifier.tsql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
