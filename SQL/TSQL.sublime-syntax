@@ -7198,16 +7198,25 @@ contexts:
     - meta_prepend: true
     - match: |-
         (?xi)
-        {{enclosed_identifier_start}}
+        ({{enclosed_identifier_start}})
         {{simple_types}}
-        {{enclosed_identifier_end}}
+        ({{enclosed_identifier_end}})
       scope: storage.type.sql
+      captures:
+        1: punctuation.definition.identifier.begin.tsql
+        2: punctuation.definition.identifier.end.tsql
       pop: 1
     - match: |-
         (?xi)
-        {{enclosed_identifier_start}}
+        ({{enclosed_identifier_start}})
         {{types_with_optional_number}}
-        {{enclosed_identifier_end}}
+        ({{enclosed_identifier_end}})
+      scope: storage.type.sql
+      captures:
+        1: punctuation.definition.identifier.begin.tsql
+        2: punctuation.definition.identifier.end.tsql
+      set: tsql-maybe-number-after-type
+    - match: '{{types_with_optional_number}}'
       scope: storage.type.sql
       set: tsql-maybe-number-after-type
     # <table type definition> ::= TABLE ( { <column definition> | <table constraint>
@@ -7215,16 +7224,17 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
     - match: |-
         (?xi)
-        (?:{{enclosed_identifier_start}}|\b)
+        ({{enclosed_identifier_start}})
         table
-        (?:{{enclosed_identifier_end}}|\b)
+        ({{enclosed_identifier_end}})
+      scope: storage.type.sql
+      captures:
+        1: punctuation.definition.identifier.begin.tsql
+        2: punctuation.definition.identifier.end.tsql
+      set: maybe-column-declaration-list
+    - match: \b(?i:table)\b
       scope: storage.type.sql
       set: maybe-column-declaration-list
-    - match: |-
-        (?xi)
-        {{types_with_optional_number}}
-      scope: storage.type.sql
-      set: tsql-maybe-number-after-type
 
   tsql-maybe-number-after-type:
     - match: |-

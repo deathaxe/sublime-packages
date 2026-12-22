@@ -26065,6 +26065,7 @@ SELECT [geography]::Point(1, 2, 4326);
 --                                   ^ - meta.statement - meta.function-call - meta.group
 --     ^^^^^^^^^^^ support.type.sql
 --     ^ punctuation.definition.identifier.begin.sql
+--               ^ punctuation.definition.identifier.end.sql
 --                ^^ punctuation.accessor.double-colon.sql
 --                  ^^^^^ support.function.sql
 
