@@ -2946,7 +2946,7 @@ ALTER TABLE t ALTER a SET COMPRESSION lz4;
 --                  ^ meta.column-name.sql
 --                    ^^^ keyword.other.verb.sql
 --                        ^^^^^^^^^^^ keyword.other.psql
---                                    ^^^ constant.other.compression.psql
+--                                    ^^^ constant.other.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ALTER <column name> SET DATA TYPE <data type>
@@ -2974,7 +2974,7 @@ ALTER TABLE t ALTER a SET
 
 -- ALTER TABLE <name> ALTER COLUMN <name> SET COMPRESSION <delimited compression method>
 ALTER TABLE t ALTER COLUMN c SET COMPRESSION "pglz";
---                                           ^^^^^^ constant.other.compression.psql
+--                                           ^^^^^^ constant.other.sql
 --                                           ^ punctuation.definition.identifier.begin.sql
 --                                                ^ punctuation.definition.identifier.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
@@ -5513,7 +5513,7 @@ $$ LANGUAGE plpgsql STABLE;
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
 --                        ^ - meta.statement - meta.function
 -- ^^^^^^^^ storage.modifier.sql
---          ^^^^^^^ constant.other.language.sql
+--          ^^^^^^^ constant.other.sql
 --                  ^^^^^^ storage.modifier
 --                        ^ punctuation.terminator.statement
 
@@ -6528,7 +6528,7 @@ CREATE FUNCTION f(x int) RETURNS int AS $$ SELECT x + 1 $$ LANGUAGE sql IMMUTABL
 --                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                      ^^ punctuation.section.block.end.psql
 --                                                         ^^^^^^^^ storage.modifier.sql
---                                                                  ^^^ constant.other.language.sql
+--                                                                  ^^^ constant.other.sql
 --                                                                      ^^^^^^^^^ storage.modifier.psql
 --                                                                               ^ punctuation.terminator.statement.sql
 
@@ -6580,7 +6580,7 @@ $body$ LANGUAGE plpgsql;
 --                     ^ - meta.statement - meta.function
 --^^^^ punctuation.section.block.end.psql
 --     ^^^^^^^^ storage.modifier.sql
---              ^^^^^^^ constant.other.language.sql
+--              ^^^^^^^ constant.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION <function name> ( ) RETURNS <rettype> CALLED ON NULL INPUT
@@ -6684,7 +6684,7 @@ CREATE OR REPLACE FUNCTION f(a int) RETURNS int AS $$ SELECT a $$ LANGUAGE sql I
 --                                                           ^ meta.column-name.sql
 --                                                             ^^ punctuation.section.block.end.psql
 --                                                                ^^^^^^^^ storage.modifier.sql
---                                                                         ^^^ constant.other.language.sql
+--                                                                         ^^^ constant.other.sql
 --                                                                             ^^^^^^^^^ storage.modifier.psql
 --                                                                                      ^ punctuation.terminator.statement.sql
 
@@ -6734,7 +6734,7 @@ CREATE FUNCTION f(IN a int, OUT b int, c text DEFAULT 'x') RETURNS SETOF int AS 
 --                                                                                      ^^^ meta.string.sql string.quoted.single.sql
 --                                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                           ^^^^^^^^ storage.modifier.sql
---                                                                                                    ^ constant.other.language.sql
+--                                                                                                    ^ constant.other.sql
 --                                                                                                     ^ punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION <function name> ( <argname> <argtype> = <default expr> , <argname> <argtype> )
@@ -6794,7 +6794,7 @@ CREATE FUNCTION f() RETURNS SETOF int LANGUAGE sql AS $$ (SELECT 1) UNION (SELEC
 --                          ^^^^^ support.type.sql
 --                                ^^^ storage.type.sql
 --                                    ^^^^^^^^ storage.modifier.sql
---                                             ^^^ constant.other.language.sql
+--                                             ^^^ constant.other.sql
 --                                                 ^^ keyword.operator.assignment.as.sql
 --                                                    ^^ punctuation.section.block.begin.psql
 --                                                       ^ punctuation.section.group.begin.sql
@@ -6833,7 +6833,7 @@ CREATE FUNCTION f() RETURNS int LANGUAGE sql SECURITY DEFINER PARALLEL SAFE LEAK
 --                  ^^^^^^^ keyword.other.sql
 --                          ^^^ storage.type.sql
 --                              ^^^^^^^^ storage.modifier.sql
---                                       ^^^ constant.other.language.sql
+--                                       ^^^ constant.other.sql
 --                                           ^^^^^^^^ storage.modifier.psql
 --                                                    ^^^^^^^ storage.modifier.psql
 --                                                            ^^^^^^^^ storage.modifier.psql
@@ -6875,7 +6875,7 @@ CREATE FUNCTION f() RETURNS int AS 'SELECT 1' LANGUAGE sql STRICT;
 --                                         ^ meta.string.sql string.quoted.single.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^^^^^^^^ storage.modifier.sql
---                                                     ^^^ constant.other.language.sql
+--                                                     ^^^ constant.other.sql
 --                                                         ^^^^^^ storage.modifier.psql
 --                                                               ^ punctuation.terminator.statement.sql
 
@@ -6938,7 +6938,7 @@ CREATE PROCEDURE p(a int) LANGUAGE sql AS $$ SELECT a $$;
 --                   ^^^ storage.type.sql
 --                      ^ punctuation.section.group.end.sql
 --                        ^^^^^^^^ storage.modifier.sql
---                                 ^^^ constant.other.language.sql
+--                                 ^^^ constant.other.sql
 --                                     ^^ keyword.operator.assignment.as.sql
 --                                        ^^ punctuation.section.block.begin.psql
 --                                           ^^^^^^ keyword.other.verb.sql
@@ -7033,7 +7033,7 @@ $$ LANGUAGE plpgsql;
 -- ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
 --                 ^ - meta.statement - meta.function
 -- ^^^^^^^^ storage.modifier.sql
---          ^^^^^^^ constant.other.language.sql
+--          ^^^^^^^ constant.other.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION <function name> ( ) RETURNS <rettype> LANGUAGE <language name>
@@ -7055,7 +7055,7 @@ CREATE FUNCTION f() RETURNS int LANGUAGE sql SECURITY
 --                  ^^^^^^^ keyword.other.sql
 --                          ^^^ storage.type.sql
 --                              ^^^^^^^^ storage.modifier.sql
---                                       ^^^ constant.other.language.sql
+--                                       ^^^ constant.other.sql
 --                                           ^^^^^^^^ storage.modifier.psql
     DEFINER PARALLEL
 -- <- meta.statement.create.sql meta.function.sql
@@ -7114,7 +7114,7 @@ CREATE FUNCTION f (VARIADIC b text[]) RETURNS int AS $$ SELECT 1 $$ LANGUAGE sql
 --                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                               ^^ punctuation.section.block.end.psql
 --                                                                  ^^^^^^^^ storage.modifier.sql
---                                                                           ^^^ constant.other.language.sql
+--                                                                           ^^^ constant.other.sql
 --                                                                              ^ punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION <name> ( <argtype> ) RETURNS <rettype> SUPPORT <support function>
@@ -7149,7 +7149,7 @@ CREATE FUNCTION f (int) RETURNS int SUPPORT s.g AS 'x' LANGUAGE internal;
 --                                                  ^ meta.string.sql string.quoted.single.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                     ^^^^^^^^ storage.modifier.sql
---                                                              ^^^^^^^^ constant.other.language.sql
+--                                                              ^^^^^^^^ constant.other.sql
 --                                                                      ^ punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION <routine name> ( ) RETURNS TABLE ( <column name> <data type> [ , ... ] ) <routine body>
@@ -7196,7 +7196,7 @@ CREATE FUNCTION f() RETURNS int LANGUAGE sql
 --                 ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
 --                  ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --                              ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---                                       ^^^ constant.other.language.sql - meta.function.parameters
+--                                       ^^^ constant.other.sql - meta.function.parameters
 BEGIN ATOMIC
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
 --^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -10982,7 +10982,7 @@ CREATE TABLE t (a text STORAGE EXTERNAL COMPRESSION lz4);
 --                     ^^^^^^^ storage.modifier.psql
 --                             ^^^^^^^^ constant.language.psql
 --                                      ^^^^^^^^^^^ storage.modifier.psql
---                                                  ^^^ constant.other.compression.psql
+--                                                  ^^^ constant.other.sql
 --                                                     ^ punctuation.section.group.end.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
@@ -11220,10 +11220,10 @@ CREATE TRANSFORM FOR hstore LANGUAGE plpython3u (FROM SQL WITH FUNCTION f(intern
 --               ^^^ keyword.other.sql
 --                   ^^^^^^ support.type.sql
 --                          ^^^^^^^^ keyword.other.sql
---                                   ^^^^^^^^^^ constant.other.language.sql
+--                                   ^^^^^^^^^^ constant.other.sql
 --                                              ^ punctuation.section.group.begin.sql
 --                                               ^^^^ keyword.other.sql
---                                                    ^^^ constant.other.language.sql
+--                                                    ^^^ constant.other.sql
 --                                                        ^^^^ keyword.other.sql
 --                                                             ^^^^^^^^ keyword.other.sql
 --                                                                      ^ meta.procedure-name.sql
@@ -11232,7 +11232,7 @@ CREATE TRANSFORM FOR hstore LANGUAGE plpython3u (FROM SQL WITH FUNCTION f(intern
 --                                                                                ^ punctuation.section.group.end.sql
 --                                                                                 ^ punctuation.separator.sequence.sql
 --                                                                                   ^^ keyword.other.sql
---                                                                                      ^^^ constant.other.language.sql
+--                                                                                      ^^^ constant.other.sql
 --                                                                                          ^^^^ keyword.other.sql
 --                                                                                               ^^^^^^^^ keyword.other.sql
 --                                                                                                        ^ meta.procedure-name.sql
@@ -12424,7 +12424,7 @@ DO LANGUAGE plpgsql $$ BEGIN PERFORM 1; END $$;
 --                                            ^ - meta.statement
 --^^^^^^^^^^^^^^^^^^ - meta.block
 -- ^^^^^^^^ storage.modifier.sql
---          ^^^^^^^ constant.other.language.sql
+--          ^^^^^^^ constant.other.sql
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.psql
 --                  ^^ punctuation.section.block.begin.psql
 --                     ^^^^^ keyword.control.flow.begin.sql
@@ -12492,7 +12492,7 @@ END $fn$ LANGUAGE plpgsql IMMUTABLE STRICT;
 --                                        ^ - meta.statement - meta.function
 --  ^^^^ punctuation.section.block.end.psql
 --       ^^^^^^^^ storage.modifier.sql - meta.block
---                ^^^^^^^ constant.other.language.sql
+--                ^^^^^^^ constant.other.sql
 --                        ^^^^^^^^^ storage.modifier.psql
 --                                  ^^^^^^ storage.modifier.psql
 --                                        ^ punctuation.terminator.statement.sql - meta.block
@@ -13906,7 +13906,7 @@ DROP TRANSFORM IF EXISTS FOR hstore LANGUAGE plpython3u CASCADE;
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^ support.type.sql
 --                                  ^^^^^^^^ keyword.other.sql
---                                           ^^^^^^^^^^ constant.other.language.sql
+--                                           ^^^^^^^^^^ constant.other.sql
 --                                                      ^^^^^^^ keyword.other.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
@@ -15777,7 +15777,7 @@ RAISE division_by_zero;
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.raise.sql
 --                    ^ - meta.statement
 --^^^ keyword.control.flow.raise.psql
---    ^^^^^^^^^^^^^^^^ constant.other.condition.psql
+--    ^^^^^^^^^^^^^^^^ constant.other.sql
 --                    ^ punctuation.terminator.statement.sql
 
 -- RAISE NOTICE USING MESSAGE = <expression>
@@ -15844,7 +15844,7 @@ CREATE FUNCTION f() RETURNS int AS
 --              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^^^^^^ punctuation.section.block.end.psql
 --                       ^^^^^^^^ storage.modifier.sql
---                                ^^^ constant.other.language.sql
+--                                ^^^ constant.other.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- <refresh materialized view statement> ::= REFRESH MATERIALIZED VIEW <materialized view name>

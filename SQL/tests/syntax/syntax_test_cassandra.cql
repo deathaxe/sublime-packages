@@ -977,7 +977,7 @@ CREATE FUNCTION f (a int) CALLED ON NULL INPUT RETURNS int LANGUAGE java AS 'ret
 --                                             ^^^^^^^ keyword.other.sql
 --                                                     ^^^ storage.type.sql
 --                                                         ^^^^^^^^ storage.modifier.sql
---                                                                  ^^^^ constant.other.language.sql
+--                                                                  ^^^^ constant.other.sql
 --                                                                       ^^ keyword.operator.assignment.as.sql
 --                                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                           ^^^^^^ meta.string.sql string.quoted.single.sql
@@ -1028,7 +1028,7 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --                             ^^^^^^^ keyword.other.sql
 --                                     ^^^^ storage.type.sql
 --                                          ^^^^^^^^ storage.modifier.sql
---                                                   ^^^^ constant.other.language.sql
+--                                                   ^^^^ constant.other.sql
 --                                                        ^^ keyword.operator.assignment.as.sql
 --                                                           ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.begin.sql
 --                                                              ^^^^^^ meta.string.sql string.quoted.dollar.sql

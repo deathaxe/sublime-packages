@@ -1234,7 +1234,7 @@ contexts:
     - match: \b(?i:from|to)\b
       scope: keyword.other.sql
     - match: \b(?i:sql)\b
-      scope: constant.other.language.sql
+      scope: constant.other.sql
 
   transform-meta:
     - meta_include_prototype: false
@@ -6974,7 +6974,7 @@ contexts:
 
   language-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: constant.other.language.sql
+    - meta_content_scope: constant.other.sql
     - include: immediately-pop
 
   maybe-external-body-keyword:

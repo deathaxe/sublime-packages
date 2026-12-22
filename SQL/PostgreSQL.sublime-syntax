@@ -3449,7 +3449,7 @@ contexts:
 
   pgsql-condition-name-meta:
     - meta_include_prototype: false
-    - meta_scope: constant.other.condition.psql
+    - meta_scope: constant.other.sql
     - include: immediately-pop
 
   inside-return-statement:
@@ -4085,7 +4085,7 @@ contexts:
 
   pgsql-compression-method-name-meta:
     - meta_include_prototype: false
-    - meta_scope: constant.other.compression.psql
+    - meta_scope: constant.other.sql
     - include: immediately-pop
 
   pgsql-maybe-column-storage-mode:

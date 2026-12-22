@@ -880,7 +880,7 @@ ALTER FUNCTION f LANGUAGE SQL RESTRICT;
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.procedure-name.sql
 --               ^^^^^^^^ storage.modifier.sql
---                        ^^^ constant.other.language.sql
+--                        ^^^ constant.other.sql
 --                            ^^^^^^^^ keyword.other.sql
 --                                    ^ punctuation.terminator.statement.sql
 
@@ -1867,7 +1867,7 @@ ALTER TRANSFORM FOR t1 g (ADD (TO SQL WITH FUNCTION f2), DROP (FROM SQL CASCADE)
 --                        ^^^ keyword.other.verb.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^ keyword.other.sql
---                                ^^^ constant.other.language.sql
+--                                ^^^ constant.other.sql
 --                                    ^^^^ keyword.other.sql
 --                                         ^^^^^^^^ keyword.other.sql
 --                                                  ^^ meta.procedure-name.sql
@@ -1876,7 +1876,7 @@ ALTER TRANSFORM FOR t1 g (ADD (TO SQL WITH FUNCTION f2), DROP (FROM SQL CASCADE)
 --                                                       ^^^^ keyword.other.verb.sql - meta.group meta.group
 --                                                            ^ punctuation.section.group.begin.sql
 --                                                             ^^^^ keyword.other.sql
---                                                                  ^^^ constant.other.language.sql
+--                                                                  ^^^ constant.other.sql
 --                                                                      ^^^^^^^ keyword.other.sql
 --                                                                             ^ punctuation.section.group.end.sql
 --                                                                              ^ punctuation.section.group.end.sql - meta.group meta.group
@@ -1902,10 +1902,10 @@ ALTER TRANSFORMS FOR t1 g (DROP (TO SQL, FROM SQL RESTRICT)) ;
 --                         ^^^^ keyword.other.verb.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^^ keyword.other.sql
---                                  ^^^ constant.other.language.sql
+--                                  ^^^ constant.other.sql
 --                                     ^ punctuation.separator.sequence.sql
 --                                       ^^^^ keyword.other.sql
---                                            ^^^ constant.other.language.sql
+--                                            ^^^ constant.other.sql
 --                                                ^^^^^^^^ keyword.other.sql
 --                                                        ^ punctuation.section.group.end.sql
 --                                                         ^ punctuation.section.group.end.sql - meta.group meta.group
@@ -2757,7 +2757,7 @@ CREATE FUNCTION s.f (x INTEGER) RETURNS INTEGER LANGUAGE SQL RETURN x + 1;
 --                              ^^^^^^^ keyword.other.sql
 --                                      ^^^^^^^ storage.type.sql
 --                                              ^^^^^^^^ storage.modifier.sql
---                                                       ^^^ constant.other.language.sql
+--                                                       ^^^ constant.other.sql
 --                                                           ^^^^^^ keyword.control.flow.return.sql
 --                                                                  ^ meta.column-name.sql
 --                                                                    ^ keyword.operator.arithmetic.sql
@@ -3093,7 +3093,7 @@ CREATE FUNCTION f ( a INT AS LOCATOR , b INT RESULT , c INT DEFAULT 1 ) RETURNS 
 --                                                                                                        ^^ keyword.operator.assignment.as.sql - meta.function.body
 --                                                                                                           ^^^^^^^ storage.modifier.sql
 --                                                                                                                   ^^^^^^^^ storage.modifier.sql
---                                                                                                                            ^^^ constant.other.language.sql
+--                                                                                                                            ^^^ constant.other.sql
 --                                                                                                                                ^^^ storage.modifier.sql
 --                                                                                                                                    ^^^^^^^^ storage.modifier.sql
 --                                                                                                                                             ^^^^^^^ storage.modifier.sql
@@ -3221,7 +3221,7 @@ CREATE FUNCTION f() RETURNS INT LANGUAGE "SQL" RETURN 1;
 --                              ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
 --                                             ^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                                                     ^ - meta.statement - meta.function.body
---                                       ^^^^^ constant.other.language.sql
+--                                       ^^^^^ constant.other.sql
 --                                       ^ punctuation.definition.identifier.begin.sql
 --                                             ^^^^^^ keyword.control.flow.return.sql
 
@@ -3913,7 +3913,7 @@ CREATE PROCEDURE p (a INTEGER DEFAULT 1) LANGUAGE SQL BEGIN ATOMIC CALL q(a); EN
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.section.group.end.sql
 --                                       ^^^^^^^^ storage.modifier.sql
---                                                ^^^ constant.other.language.sql
+--                                                ^^^ constant.other.sql
 --                                                    ^^^^^ keyword.control.flow.begin.sql
 --                                                          ^^^^^^ keyword.control.flow.begin.sql
 --                                                                 ^^^^ keyword.other.verb.sql
@@ -8004,7 +8004,7 @@ CREATE TRANSFORM FOR t1 g (FROM SQL WITH FUNCTION f1 (t1), TO SQL WITH FUNCTION 
 --                      ^ meta.group-name.sql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^ keyword.other.sql
---                              ^^^ constant.other.language.sql
+--                              ^^^ constant.other.sql
 --                                  ^^^^ keyword.other.sql
 --                                       ^^^^^^^^ keyword.other.sql
 --                                                ^^ meta.procedure-name.sql
@@ -8013,7 +8013,7 @@ CREATE TRANSFORM FOR t1 g (FROM SQL WITH FUNCTION f1 (t1), TO SQL WITH FUNCTION 
 --                                                      ^ punctuation.section.group.end.sql
 --                                                       ^ punctuation.separator.sequence.sql
 --                                                         ^^ keyword.other.sql
---                                                            ^^^ constant.other.language.sql
+--                                                            ^^^ constant.other.sql
 --                                                                ^^^^ keyword.other.sql
 --                                                                     ^^^^^^^^ keyword.other.sql
 --                                                                              ^^ meta.procedure-name.sql
@@ -8039,7 +8039,7 @@ CREATE TRANSFORMS FOR t1 g (TO SQL WITH FUNCTION f2) ;
 --                       ^ meta.group-name.sql
 --                         ^ punctuation.section.group.begin.sql
 --                          ^^ keyword.other.sql
---                             ^^^ constant.other.language.sql
+--                             ^^^ constant.other.sql
 --                                 ^^^^ keyword.other.sql
 --                                      ^^^^^^^^ keyword.other.sql
 --                                               ^^ meta.procedure-name.sql
@@ -8719,7 +8719,7 @@ CREATE TYPE p AS ( a INT ) NOT FINAL INSTANCE METHOD m ( x INT ) RETURNS INT SEL
 --                                                                                ^^ keyword.operator.assignment.as.sql
 --                                                                                   ^^^^^^ storage.modifier.sql
 --                                                                                          ^^^^^^^^ storage.modifier.sql
---                                                                                                   ^^^ constant.other.language.sql
+--                                                                                                   ^^^ constant.other.sql
 --                                                                                                       ^^^^^^^^^^^^^ storage.modifier.sql
 --                                                                                                                     ^ punctuation.separator.sequence.sql
 --                                                                                                                       ^^^^^^ keyword.other.sql

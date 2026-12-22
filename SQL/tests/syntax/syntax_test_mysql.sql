@@ -4940,7 +4940,7 @@ CREATE AGGREGATE FUNCTION
 -- ^ meta.statement.create.sql meta.function.return-value.sql
 --  ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --  ^^^^^^^^ storage.modifier.sql
---           ^^^ constant.other.language.sql
+--           ^^^ constant.other.sql
 
 -- <characteristic> ::= NOT DETERMINISTIC
     NOT DETERMINISTIC
@@ -5383,7 +5383,7 @@ CREATE FUNCTION foo(n INTEGER) RETURNS INTEGER NO SQL LANGUAGE JAVASCRIPT
 --                                             ^^ storage.modifier.sql
 --                                                ^^^ storage.modifier.sql
 --                                                    ^^^^^^^^ storage.modifier.sql
---                                                             ^^^^^^^^^^ constant.other.language.sql
+--                                                             ^^^^^^^^^^ constant.other.sql
 USING (jslib.lib1 AS mylib, jslib.lib2 yourlib, lib3) AS $$ return mylib.f(n) $$;
 -- <- meta.statement.create.sql meta.function.sql keyword.other.sql - meta.block - meta.group
 -- ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.group
@@ -5536,7 +5536,7 @@ CREATE FUNCTION f(n INT) RETURNS INT LANGUAGE JAVASCRIPT DETERMINISTIC COMMENT '
 --                       ^^^^^^^ keyword.other.sql
 --                               ^^^ storage.type.sql
 --                                   ^^^^^^^^ storage.modifier.sql
---                                            ^^^^^^^^^^ constant.other.language.sql
+--                                            ^^^^^^^^^^ constant.other.sql
 --                                                       ^^^^^^^^^^^^^ storage.modifier.sql
 --                                                                     ^^^^^^^ variable.parameter.sql
 --                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -6118,7 +6118,7 @@ CREATE LIBRARY IF NOT EXISTS jslib.lib1 LANGUAGE JAVASCRIPT COMMENT "lib" AS $$ 
 --                                ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
 --                                 ^^^^ entity.name.struct.other.sql
 --                                      ^^^^^^^^ storage.modifier.sql
---                                               ^^^^^^^^^^ constant.other.language.sql
+--                                               ^^^^^^^^^^ constant.other.sql
 --                                                          ^^^^^^^ variable.parameter.sql
 --                                                                  ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.begin.sql
 --                                                                   ^^^ meta.string.sql string.quoted.double.sql
@@ -6141,7 +6141,7 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS $$AGFzbQEAAAAB$$;
 --                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
 --                     ^^^^ entity.name.struct.other.sql
 --                          ^^^^^^^^ storage.modifier.sql
---                                   ^^^^ constant.other.language.sql
+--                                   ^^^^ constant.other.sql
 --                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.begin.sql
 --                                             ^^^^^^^^^^^^ meta.string.sql string.quoted.dollar.sql
@@ -6159,7 +6159,7 @@ CREATE LIBRARY lib1 LANGUAGE JAVASCRIPT AS $$ export const a = 1 $$;
 --     ^^^^^^^ keyword.other.sql
 --             ^^^^ entity.name.struct.other.sql
 --                  ^^^^^^^^ storage.modifier.sql
---                           ^^^^^^^^^^ constant.other.language.sql
+--                           ^^^^^^^^^^ constant.other.sql
 --                                      ^^ keyword.operator.assignment.as.sql
 --                                         ^^ punctuation.section.block.begin.mysql
 --                                                               ^^ punctuation.section.block.end.mysql
@@ -6188,7 +6188,7 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS 'AGFzbQ==';
 --                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
 --                     ^^^^ entity.name.struct.other.sql
 --                          ^^^^^^^^ storage.modifier.sql
---                                   ^^^^ constant.other.language.sql
+--                                   ^^^^ constant.other.sql
 --                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                            ^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -6207,7 +6207,7 @@ CREATE LIBRARY wasmlib.lib2 LANGUAGE WASM AS X'0061';
 --                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
 --                     ^^^^ entity.name.struct.other.sql
 --                          ^^^^^^^^ storage.modifier.sql
---                                   ^^^^ constant.other.language.sql
+--                                   ^^^^ constant.other.sql
 --                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^ meta.string.sql storage.type.string.sql - string
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -6619,7 +6619,7 @@ CREATE PROCEDURE bar(IN n INT) LANGUAGE JAVASCRIPT AS $js$ console.log(n) $js$;
 --                        ^^^ storage.type.sql
 --                           ^ punctuation.section.group.end.sql
 --                             ^^^^^^^^ storage.modifier.sql
---                                      ^^^^^^^^^^ constant.other.language.sql
+--                                      ^^^^^^^^^^ constant.other.sql
 --                                                 ^^ keyword.operator.assignment.as.sql
 --                                                    ^^^^ punctuation.section.block.begin.mysql
 --                                                         ^^^^^^^^^^^^^^ source.js.embedded.sql
@@ -6697,7 +6697,7 @@ CREATE PROCEDURE p () MODIFIES SQL DATA COMMENT 'c' LANGUAGE SQL BEGIN END;
 --                                               ^ meta.string.sql string.quoted.single.sql
 --                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                  ^^^^^^^^ storage.modifier.sql
---                                                           ^^^ constant.other.language.sql
+--                                                           ^^^ constant.other.sql
 --                                                               ^^^^^ keyword.control.flow.begin.sql
 --                                                                     ^^^ keyword.control.flow.end.sql
 --                                                                        ^ punctuation.terminator.statement.sql

@@ -180,7 +180,7 @@ contexts:
     #   | <language name> [ COMMENT <string literal> ] AS <library code>
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
     - match: \b(?i:javascript)\b
-      scope: constant.other.language.sql
+      scope: constant.other.sql
       set: mysql-inside-create-javascript-library-statement
     - match: (?=\S)
       set:
@@ -3378,7 +3378,7 @@ contexts:
 
   mysql-inside-function-language-clause:
     - match: \b(?i:javascript)\b
-      scope: constant.other.language.sql
+      scope: constant.other.sql
       set: mysql-expect-javascript-function-characteristic-list
     - match: (?=\S)
       set:
