@@ -22059,6 +22059,112 @@ RAISERROR
 --              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- READTEXT | WRITETEXT | UPDATETEXT statements
+-- ----------------------------------------------------------------------------
+
+-- READTEXT <column name> <text pointer> <offset> <size> HOLDLOCK
+READTEXT t.col @p 0 25 HOLDLOCK;
+-- <- meta.statement.readtext.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.readtext.sql
+--                             ^ - meta.statement
+--         ^ meta.column-name.sql
+--             ^^ variable.other.readwrite.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^^^^^^^^ constant.language.with.tsql
+
+-- WRITETEXT BULK <column name> <text pointer> WITH LOG <data>
+WRITETEXT BULK t.col @p WITH LOG @d;
+-- <- meta.statement.writetext.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.writetext.sql - meta.clause
+--                      ^^^^^^^^  meta.statement.writetext.sql meta.clause.with.sql
+--                               ^^ meta.statement.writetext.sql variable.other.readwrite.sql - meta.clause
+--                                 ^ - meta.statement
+--        ^^^^ keyword.other.tsql - keyword.other.verb
+--               ^ meta.column-name.sql
+--                      ^^^^ keyword.other.sql
+--                           ^^^ keyword.other.tsql
+
+-- WRITETEXT <column name> <text pointer> <string literal>
+WRITETEXT t.col @p 'text';
+-- <- meta.statement.writetext.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.writetext.sql
+--                       ^ - meta.statement
+--          ^ meta.column-name.sql
+--                 ^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- UPDATETEXT <column name> <text pointer> <insert offset> <delete length> WITH LOG <column name> <text pointer>
+UPDATETEXT t.col @p 0 NULL WITH LOG t.src @q;
+-- <- meta.statement.updatetext.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.updatetext.sql - meta.clause
+--                         ^^^^^^^^  meta.statement.updatetext.sql meta.clause.with.sql
+--                                  ^^^^^^^^ meta.statement.updatetext.sql - meta.clause
+--                                          ^ - meta.statement
+--           ^ meta.column-name.sql
+--                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                    ^^^^ constant.language.null.sql
+--                         ^^^^ keyword.other.sql
+--                              ^^^ keyword.other.tsql
+--                                    ^ meta.column-name.sql
+--                                        ^^ variable.other.readwrite.sql
+
+-- UPDATETEXT <column name> <text pointer> NULL <delete length> <inserted data>
+UPDATETEXT t.col @p NULL 1 'b';
+-- <- meta.statement.updatetext.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.updatetext.sql
+--                            ^ - meta.statement
+--                  ^^^^ constant.language.null.sql
+--                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^^^ meta.string.sql string.quoted.single.sql
+
+-- READTEXT ... (unterminated: ends before the next statement)
+READTEXT t.col @p 0 25
+-- <- meta.statement.readtext.sql keyword.other.verb.sql
+SELECT 1;
+-- <- meta.statement.select.sql - meta.statement.readtext
+
+-- WRITETEXT ... (unterminated: ends before BULK INSERT)
+WRITETEXT t.col @p @d
+-- <- meta.statement.writetext.sql keyword.other.verb.sql
+BULK INSERT t FROM 'f';
+-- <- meta.statement.bulk-insert.sql - meta.statement.writetext
+
+-- UPDATETEXT ... (unterminated: ends before WITH <query name> AS)
+UPDATETEXT t.col @p 0 0 @d
+-- <- meta.statement.updatetext.sql keyword.other.verb.sql
+WITH q AS (SELECT 1) SELECT 2;
+-- <- - meta.statement.updatetext
+
+-- SELECT ... (unterminated: ends before READTEXT)
+SELECT a FROM t
+-- <- meta.statement.select.sql keyword.other.verb.sql
+READTEXT t.col @p 0 1;
+-- <- meta.statement.readtext.sql - meta.statement.select
+
+-- IF <condition> UPDATETEXT ... ELSE (the statement ends before ELSE)
+IF @a = 1 UPDATETEXT t.col @p 0 0 ELSE SELECT 1;
+-- <- meta.statement.conditional.if.sql
+--                                ^^^^ keyword.control.conditional.else.sql - meta.statement.updatetext
+
+-- UPDATETEXT (incomplete: ends before the terminator)
+UPDATETEXT;
+-- <- meta.statement.updatetext.sql keyword.other.verb.sql
+--        ^ - meta.statement
+
+-- UPDATETEXT ... (ends before a reserved word it does not support)
+UPDATETEXT t.col @p 0 0 @d WHERE
+-- <- meta.statement.updatetext.sql keyword.other.verb.sql
+--                         ^^^^^ keyword.other.sql - meta.statement.updatetext
+GO
+-- <- - meta.statement
+
+-- WRITETEXT ... WITH (incomplete: LOG is missing)
+WRITETEXT t.col @p WITH @d;
+-- <- meta.statement.writetext.sql keyword.other.verb.sql
+--                        ^ - meta.statement
+--                      ^^ variable.other.readwrite.sql
+
+-- ----------------------------------------------------------------------------
 -- RECEIVE statements
 -- ----------------------------------------------------------------------------
 

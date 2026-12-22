@@ -33,6 +33,7 @@ contexts:
     - include: tsql-execute-statement
     - include: tsql-print-statement
     - include: tsql-raiserror-statement
+    - include: tsql-text-statement
     - include: tsql-trigger-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################
@@ -6355,6 +6356,79 @@ contexts:
     - meta_scope: meta.statement.send.sql
     - include: immediately-pop
 
+###[ TEXT STATEMENTS ]#########################################################
+
+  tsql-text-statement:
+    # <text statement> ::= <readtext statement> | <writetext statement> | <updatetext statement>
+    # <readtext statement> ::= READTEXT <column name> <text pointer> <offset> <size> [ HOLDLOCK ]
+    # <writetext statement> ::= WRITETEXT [ BULK ] <column name> <text pointer> [ WITH LOG ] <data>
+    # <updatetext statement> ::= UPDATETEXT [ BULK ] <column name> <text pointer>
+    #   { NULL | <insert offset> } { NULL | <delete length> } [ WITH LOG ]
+    #   [ <inserted data> | <column name> <text pointer> ]
+    # <text pointer> ::= <expression>
+    # <offset> ::= <expression>
+    # <size> ::= <expression>
+    # <data> ::= <expression>
+    # <insert offset> ::= <expression>
+    # <delete length> ::= <expression>
+    # <inserted data> ::= <expression>
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/readtext-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/writetext-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/updatetext-transact-sql
+    - match: \b(?i:readtext)\b
+      scope: keyword.other.verb.sql
+      set:
+        - tsql-readtext-meta
+        - tsql-inside-text-statement
+    - match: \b(?i:writetext)\b
+      scope: keyword.other.verb.sql
+      set:
+        - tsql-writetext-meta
+        - tsql-inside-text-statement
+    - match: \b(?i:updatetext)\b
+      scope: keyword.other.verb.sql
+      set:
+        - tsql-updatetext-meta
+        - tsql-inside-text-statement
+
+  tsql-inside-text-statement:
+    # see <text statement>
+    # (BULK starts BULK INSERT otherwise)
+    - match: \b(?i:bulk(?!\s+insert\b))\b
+      scope: keyword.other.tsql
+    - match: \b(?i:holdlock)\b
+      scope: constant.language.with.tsql
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-maybe-log-keyword
+    - include: pop-before-reserved-word-except-call
+    - include: expressions-or-column-names
+
+  tsql-maybe-log-keyword:
+    # see <writetext statement>: WITH LOG
+    - match: \b(?i:log)\b
+      scope: keyword.other.tsql
+    - include: else-pop
+
+  tsql-readtext-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.readtext.sql
+    - include: immediately-pop
+
+  tsql-updatetext-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.updatetext.sql
+    - include: immediately-pop
+
+  tsql-writetext-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.writetext.sql
+    - include: immediately-pop
+
 ###[ TRANSACTION STATEMENTS ]##################################################
 
   transaction-statement:
@@ -7837,9 +7911,10 @@ variables:
     | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
   additional_statement_begin: |-
     (?xi: add(?=\s+sensitivity\s+classification\b) | backup | begin | break | bulk | checkpoint | commit | continue | dbcc | declare | deny
-    | else | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | reconfigure
-    | restore | return | revert | rollback | save | setuser | shutdown | throw | use | waitfor
-    | while )
+    | else | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | readtext
+    | reconfigure
+    | restore | return | revert | rollback | save | setuser | shutdown | throw | updatetext | use
+    | waitfor | while | writetext )
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
