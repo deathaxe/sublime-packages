@@ -5678,6 +5678,15 @@ contexts:
     #   [ <file or filegroup> [ , ... ] ] TO <backup device> [ , ... ] [ <mirror to clause> ... ]
     #   [ WITH { DIFFERENTIAL | <option> [ , ... ] } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
+    # <backup certificate statement> ::= BACKUP CERTIFICATE <certificate name> TO FILE = <path>
+    #   [ WITH [ FORMAT = 'PFX' , ] PRIVATE KEY ( <private key options> ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-certificate-transact-sql
+    # <backup key statement> ::= BACKUP
+    #   { [ SERVICE ] MASTER KEY | SYMMETRIC KEY <symmetric key name> }
+    #   TO { FILE = <path> | URL = <url> } ENCRYPTION BY PASSWORD = <password>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-service-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-symmetric-key-transact-sql
     - match: \b(?i:backup)\b
       scope: keyword.other.verb.sql
       set:
@@ -5690,6 +5699,13 @@ contexts:
     # <restore information statement> ::= RESTORE { FILELISTONLY | HEADERONLY | LABELONLY
     #   | VERIFYONLY } FROM <backup device> [ WITH <option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
+    # <restore key statement> ::= RESTORE
+    #   { [ SERVICE ] MASTER KEY | SYMMETRIC KEY <symmetric key name> }
+    #   FROM { FILE = <path> | URL = <url> } DECRYPTION BY PASSWORD = <password>
+    #   [ ENCRYPTION BY PASSWORD = <password> ] [ FORCE ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-service-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-symmetric-key-transact-sql
     - match: \b(?i:restore)\b
       scope: keyword.other.verb.sql
       set:
@@ -5710,6 +5726,9 @@ contexts:
     - meta_scope: meta.statement.restore.sql
     # see <restore statement>: FROM <backup device> [ , ... ]
     - include: tsql-from-keywords
+    # see <restore key statement>: [ FORCE ]
+    - match: \b(?i:force)\b
+      scope: storage.modifier.tsql
     - include: tsql-backup-clause-list
 
   tsql-backup-clause-list:
@@ -5734,6 +5753,7 @@ contexts:
       push:
         - with-clause-meta
         - tsql-inside-backup-with-clause
+    - include: tsql-encryption-clauses
     - include: pop-before-statement-end
     - include: sql-fragments
 
@@ -5744,6 +5764,10 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
     - include: pop-before-statement-end
+    # see <backup certificate statement>
+    - match: \b(?i:private)\b
+      scope: variable.parameter.sql
+      push: tsql-maybe-private-key-keyword
     - include: tsql-to-keywords
     - include: strings
     - include: tsql-with-simple-option-list
@@ -5760,6 +5784,13 @@ contexts:
     - match: \b(?i:database|log)\b
       scope: keyword.other.noun.sql
       set: expect-database-name
+    # see <backup certificate statement>, <backup key statement>, <restore key statement>
+    - include: tsql-certificate-or-key
+    - match: \b(?i:service|master)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
+      pop: 1
     - include: else-pop
 
 ###[ CONTROL STATEMENTS ]######################################################

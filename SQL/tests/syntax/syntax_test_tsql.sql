@@ -5679,6 +5679,77 @@ BACKUP DATABASE d FILE = 'f', FILEGROUP = @g, READ_WRITE_FILEGROUPS
 --                                  ^ punctuation.separator.sequence.sql
 --                                    ^^^ variable.parameter.sql
 
+-- BACKUP CERTIFICATE <certificate name> TO FILE = <path> WITH FORMAT = 'PFX' , PRIVATE KEY
+--   ( FILE = <path> , ENCRYPTION BY PASSWORD = <password> , DECRYPTION BY PASSWORD = <password> ) ;
+BACKUP CERTIFICATE c TO FILE = 'f' WITH FORMAT = 'PFX', PRIVATE KEY (FILE = 'k', ENCRYPTION BY PASSWORD = 'p', DECRYPTION BY PASSWORD = 'q');
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql - meta.clause.with
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql meta.clause.with.sql - meta.group
+--                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                                          ^ - meta.statement
+--     ^^^^^^^^^^^ keyword.other.noun.sql
+--                 ^ meta.other-name.sql
+--                   ^^ keyword.other.sql
+--                      ^^^^ variable.parameter.sql
+--                                 ^^^^ keyword.other.sql
+--                                      ^^^^^^ variable.parameter.sql
+--                                                      ^^^^^^^ variable.parameter.sql
+--                                                              ^^^ variable.parameter.sql
+--                                                                  ^ punctuation.section.group.begin.sql
+--                                                                   ^^^^ storage.type.tsql
+--                                                                               ^^^^^^^^^^ keyword.other.tsql
+--                                                                                          ^^ keyword.other.sql
+--                                                                                             ^^^^^^^^ storage.type.tsql
+--                                                                                                             ^^^^^^^^^^ keyword.other.tsql
+--                                                                                                                        ^^ keyword.other.sql
+--                                                                                                                           ^^^^^^^^ storage.type.tsql
+--                                                                                                                                         ^ punctuation.section.group.end.sql
+
+-- BACKUP SERVICE MASTER KEY TO FILE = <path> ENCRYPTION BY PASSWORD = <password> ;
+BACKUP SERVICE MASTER KEY TO FILE = 'f' ENCRYPTION BY PASSWORD = 'p';
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--                                                                  ^ - meta.statement
+--     ^^^^^^^ keyword.other.noun.sql
+--             ^^^^^^ keyword.other.noun.sql
+--                    ^^^ keyword.other.noun.sql
+--                        ^^ keyword.other.sql
+--                           ^^^^ variable.parameter.sql
+--                                ^ keyword.operator.assignment.sql
+--                                      ^^^^^^^^^^ keyword.other.tsql
+--                                                 ^^ keyword.other.sql
+--                                                    ^^^^^^^^ storage.type.tsql
+--                                                             ^ keyword.operator.assignment.sql
+
+-- BACKUP MASTER KEY TO URL = <url> ENCRYPTION BY PASSWORD = <password> (split over lines)
+BACKUP
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+  MASTER
+--^^^^^^ meta.statement.backup.sql keyword.other.noun.sql
+  KEY
+--^^^ meta.statement.backup.sql keyword.other.noun.sql
+  TO URL = 'u' ENCRYPTION
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--^^ keyword.other.sql
+--   ^^^ variable.parameter.sql
+--             ^^^^^^^^^^ keyword.other.tsql
+  BY PASSWORD = 'p';
+--^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--                 ^ - meta.statement
+--^^ keyword.other.sql
+--   ^^^^^^^^ storage.type.tsql
+
+-- BACKUP SYMMETRIC KEY <symmetric key name> TO FILE = <path> ENCRYPTION BY PASSWORD = <password> ;
+BACKUP SYMMETRIC KEY k TO FILE = 'f' ENCRYPTION BY PASSWORD = 'p';
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--                                                               ^ - meta.statement
+--     ^^^^^^^^^ keyword.other.noun.sql
+--               ^^^ keyword.other.noun.sql
+--                   ^ meta.other-name.sql
+--                     ^^ keyword.other.sql
+--                                   ^^^^^^^^^^ keyword.other.tsql
+
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
 -- ----------------------------------------------------------------------------
@@ -23423,6 +23494,46 @@ RESTORE DATABASE d PAGE = '1:57, 1:202', READ_WRITE_FILEGROUPS FROM DISK = 'x';
 --                                     ^ punctuation.separator.sequence.sql
 --                                       ^^^^^^^^^^^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
 --                                                             ^^^^ keyword.other.sql
+
+-- RESTORE MASTER KEY FROM FILE = <path> DECRYPTION BY PASSWORD = <password>
+--   ENCRYPTION BY PASSWORD = <password> FORCE ;
+RESTORE MASTER KEY FROM FILE = 'f' DECRYPTION BY PASSWORD = 'p' ENCRYPTION BY PASSWORD = 'q' FORCE;
+-- <- meta.statement.restore.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.restore.sql
+--                                                                                                ^ - meta.statement
+--      ^^^^^^ keyword.other.noun.sql
+--             ^^^ keyword.other.noun.sql
+--                 ^^^^ keyword.other.sql
+--                      ^^^^ variable.parameter.sql
+--                                 ^^^^^^^^^^ keyword.other.tsql
+--                                            ^^ keyword.other.sql
+--                                               ^^^^^^^^ storage.type.tsql
+--                                                              ^^^^^^^^^^ keyword.other.tsql
+--                                                                         ^^ keyword.other.sql
+--                                                                            ^^^^^^^^ storage.type.tsql
+--                                                                                           ^^^^^ storage.modifier.tsql
+
+-- RESTORE SERVICE MASTER KEY FROM FILE = <path> DECRYPTION BY PASSWORD = <password> ;
+RESTORE SERVICE MASTER KEY FROM FILE = 'f' DECRYPTION BY PASSWORD = 'p';
+-- <- meta.statement.restore.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.restore.sql
+--                                                                     ^ - meta.statement
+--      ^^^^^^^ keyword.other.noun.sql
+--              ^^^^^^ keyword.other.noun.sql
+--                     ^^^ keyword.other.noun.sql
+--                                         ^^^^^^^^^^ keyword.other.tsql
+
+-- RESTORE SYMMETRIC KEY <symmetric key name> FROM URL = <url> DECRYPTION BY PASSWORD = <password> ;
+RESTORE SYMMETRIC KEY k FROM URL = 'u' DECRYPTION BY PASSWORD = 'p';
+-- <- meta.statement.restore.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.restore.sql
+--                                                                 ^ - meta.statement
+--      ^^^^^^^^^ keyword.other.noun.sql
+--                ^^^ keyword.other.noun.sql
+--                    ^ meta.other-name.sql
+--                      ^^^^ keyword.other.sql
+--                           ^^^ variable.parameter.sql
+--                                     ^^^^^^^^^^ keyword.other.tsql
 
 -- ----------------------------------------------------------------------------
 -- RETURN statements
