@@ -1057,10 +1057,19 @@ contexts:
   mysql-inside-alter-table-partition-action:
     - match: \b(?i:partition)\b
       scope: keyword.other.noun.sql
-      set: mysql-alter-partition-name-list
+      set:
+        - mysql-maybe-tablespace-keyword
+        - mysql-alter-partition-name-list
     - match: \b(?i:partitioning)\b
       scope: keyword.other.sql
       pop: 1
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-tablespace-keyword:
+    # DISCARD | IMPORT PARTITION ... TABLESPACE
     - match: \b(?i:tablespace)\b
       scope: keyword.other.noun.sql
       pop: 1

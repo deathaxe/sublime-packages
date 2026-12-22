@@ -3022,6 +3022,32 @@ ALTER TABLE t DISCARD TABLESPACE;
 --                    ^^^^^^^^^^ keyword.other.noun.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> DISCARD PARTITION <partition name> TABLESPACE
+ALTER TABLE t DISCARD PARTITION p0 TABLESPACE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^^^^^^ keyword.other.noun.sql
+--                              ^^ meta.partition-name.sql
+--                                 ^^^^^^^^^^ keyword.other.noun.sql
+
+-- ALTER TABLE <table name> IMPORT PARTITION ALL TABLESPACE
+ALTER TABLE t IMPORT PARTITION ALL TABLESPACE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--   ^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^^ keyword.other.verb.sql
+--                   ^^^^^^^^^ keyword.other.noun.sql
+--                             ^^^ constant.language.sql
+--                                 ^^^^^^^^^^ keyword.other.noun.sql
+
 -- <engine name> ::= <string literal>
 ALTER TABLE t ENGINE 'MyISAM';
 -- <- meta.statement.alter.sql keyword.other.verb.sql
