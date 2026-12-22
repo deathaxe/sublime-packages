@@ -4335,7 +4335,7 @@ contexts:
       scope: keyword.other.tsql
     # (the platform as in <file specification>: PLATFORM = WINDOWS, a generic option value)
     - match: \b(?i:windows|linux)\b
-      scope: string.unquoted.sql
+      scope: constant.language.tsql
       pop: 1
     - include: else-pop
 
@@ -7644,6 +7644,10 @@ contexts:
     - include: pop-before-reserved-word
     # a string value ends the assignment (PASSWORD = <password> MUST_CHANGE)
     - include: string
+    # other unquoted words are names
+    - match: \b{{option_values}}\b
+      scope: constant.language.tsql
+      pop: 1
     - include: expressions
     - match: (?={{double_quote}})
       set:
@@ -8175,6 +8179,15 @@ variables:
   option_name_heads: |-
     (?xi: active | affinity | buffer | cluster | diagnostics | failover | for | hadr
     | log | memory_optimized | pool | process | property | search )
+  # fixed values of options (<option> = <value>)
+  option_values: |-
+    (?xi: above_normal | aes_(?:128|192|256) | allow_(?:single|multiple)_event_loss | auto
+    | automatic | blockers | bulk_logged | certificate | columnstore(?:_archive)? | copy_only
+    | days | delimitedtext | deterministic | disabled | dynamic | embeddings | enabled
+    | full | [kmgt]b | hadoop | high | java | linux | local | low | manual | medium | minutes
+    | page | parquet | per_(?:cpu|node) | randomized | read_only | read_write | replicated
+    | row | safe | seconds | self | simple | snapshot | supported | system | triple_des_3key
+    | unlimited | value | when_supported | windows )
   # options without a value (table hints, BACKUP | RESTORE, routine options)
   option_flags: |-
     (?xi: {{legacy_table_hints}} | copy_only | dependents | encryption | forcescan
