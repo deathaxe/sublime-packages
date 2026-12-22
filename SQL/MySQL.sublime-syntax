@@ -534,6 +534,7 @@ contexts:
   maybe-alter-target:
     - meta_prepend: true
     - include: mysql-alter-event-or-view
+    - include: mysql-alter-instance
     - include: mysql-alter-event
     - include: mysql-alter-library
     - include: mysql-alter-tablespace
@@ -607,6 +608,35 @@ contexts:
         - mysql-inside-create-event-statement
         - expect-event-name
         - maybe-if-exists-clause
+
+###[ DDL ALTER INSTANCE STATEMENTS ]###########################################
+
+  mysql-alter-instance:
+    # <alter instance statement> ::= ALTER INSTANCE <instance action>
+    # <instance action> ::= { ENABLE | DISABLE } INNODB REDO_LOG
+    #   | ROTATE { INNODB | BINLOG } MASTER KEY
+    #   | RELOAD TLS [ FOR CHANNEL <channel name> ] [ NO ROLLBACK ON ERROR ] | RELOAD KEYRING
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-instance.html
+    - match: \b(?i:instance)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-instance-meta
+        - mysql-inside-alter-instance-statement
+
+  mysql-inside-alter-instance-statement:
+    - match: \b(?i:enable|disable|rotate|reload)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:channel)\b
+      scope: keyword.other.sql
+      push: maybe-other-name
+    - match: \b(?i:innodb|redo_log|binlog|master|key|tls|keyring|for|no|rollback|on|error)\b
+      scope: keyword.other.sql
+    - include: inside-alter-common-statement
+
+  mysql-instance-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.instance.sql
+    - include: immediately-pop
 
 ###[ DDL ALTER LIBRARY STATEMENTS ]############################################
 

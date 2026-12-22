@@ -3134,6 +3134,34 @@ ALTER USER u 2 FACTOR UNREGISTER;
 --                              ^ - meta.statement
 --                    ^^^^^^^^^^ keyword.other.verb.sql
 
+-- ALTER INSTANCE { ENABLE | DISABLE } INNODB REDO_LOG
+ALTER INSTANCE DISABLE INNODB REDO_LOG;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                    ^ - meta.statement
+--    ^^^^^^^^ keyword.other.sql - keyword.other.verb
+--             ^^^^^^^ keyword.other.verb.sql
+--                     ^^^^^^ keyword.other.sql - keyword.other.verb
+--                            ^^^^^^^^ keyword.other.sql - keyword.other.verb
+
+-- ALTER INSTANCE ROTATE INNODB MASTER KEY
+ALTER INSTANCE ROTATE INNODB MASTER KEY;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                     ^ - meta.statement
+--             ^^^^^^ keyword.other.verb.sql
+--                           ^^^^^^ keyword.other.sql - keyword.other.verb
+--                                  ^^^ keyword.other.sql - keyword.other.verb
+
+-- ALTER INSTANCE RELOAD TLS FOR CHANNEL <channel name> NO ROLLBACK ON ERROR
+ALTER INSTANCE RELOAD TLS FOR CHANNEL c NO ROLLBACK ON ERROR;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                          ^ - meta.statement
+--             ^^^^^^ keyword.other.verb.sql
+--                    ^^^ keyword.other.sql - keyword.other.verb
+--                            ^^^^^^^ keyword.other.sql - keyword.other.verb
+--                                    ^ meta.other-name.sql
+--                                         ^^^^^^^^ keyword.other.sql - keyword.other.verb
+--                                                     ^^^^^ keyword.other.sql - keyword.other.verb
+
 -- ALTER TABLE <table name> ENABLE (incomplete) , FORCE
 ALTER TABLE t ENABLE, FORCE;
 --                    ^^^^^ keyword.other.verb.sql
@@ -3154,6 +3182,12 @@ ALTER TABLE t ORDER BY a
 --                     ^ meta.column-name.sql
 BEGIN;
 -- <- - meta.statement.alter - meta.column-name
+
+-- ALTER INSTANCE <instance action> (scopes)
+ALTER INSTANCE RELOAD KEYRING;
+-- ^^^ meta.statement.alter.sql - meta.instance
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.instance.sql
+--                           ^ - meta.statement - meta.instance
 
 -- ALTER USER <role name> DROP <factor> FACTOR split over lines
 ALTER USER u DROP
