@@ -7752,7 +7752,9 @@ contexts:
         1: punctuation.definition.variable.sql
     # <identity column reference> ::= $IDENTITY | $ROWGUID
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql
-    - match: (\$)(?i:identity|rowguid)\b
+    # <graph pseudo column> ::= $NODE_ID | $EDGE_ID | $FROM_ID | $TO_ID
+    # https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-architecture
+    - match: (\$)(?i:identity|rowguid|node_id|edge_id|from_id|to_id)\b
       scope: variable.language.tsql
       captures:
         1: punctuation.definition.variable.sql

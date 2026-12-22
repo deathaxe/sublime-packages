@@ -10055,6 +10055,12 @@ CREATE FULLTEXT INDEX ON t (c) KEY INDEX i ON (cat, JOIN);
 CREATE FULLTEXT;
 --             ^ punctuation.terminator.statement.sql - meta.statement
 
+-- CREATE INDEX <index name> ON <edge table> ( $from_id , $to_id ) ;
+CREATE INDEX ix ON likes ($from_id, $to_id);
+--                       ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                        ^^^^^^^^ variable.language.tsql - meta.column-name
+--                                  ^^^^^^ variable.language.tsql - meta.column-name
+
 -- ----------------------------------------------------------------------------
 -- CREATE LANGUAGE statements
 -- ----------------------------------------------------------------------------
@@ -20251,6 +20257,11 @@ BULK INSERT t FROM 'f' WITH;
 --                     ^^^^ keyword.other.sql
 --                         ^ punctuation.terminator.statement.sql - meta.statement - meta.clause.with
 
+-- INSERT INTO <edge table> ( $from_id , $to_id ) VALUES ( ... ) ;
+INSERT INTO likes ($from_id, $to_id) VALUES (@a, @b);
+--                 ^^^^^^^^ variable.language.tsql
+--                           ^^^^^^ variable.language.tsql
+
 -- ----------------------------------------------------------------------------
 -- KILL statements
 -- ----------------------------------------------------------------------------
@@ -26710,6 +26721,15 @@ SELECT * FROM JSON_TABLE(d, '$' COLUMNS (a int PATH '$.a')) AS j;
 --                              ^^^^^^^ meta.function-call.sql meta.group.sql meta.function-call.sql - keyword
 --                                             ^^^^ - keyword
 --                                                             ^ meta.alias.table.sql
+
+-- SELECT $node_id , <table alias> . $edge_id , $from_id , $to_id FROM <table name>
+SELECT $node_id, p.$edge_id, $FROM_ID, $to_id FROM p;
+--     ^^^^^^^^ variable.language.tsql
+--                 ^^^^^^^^ variable.language.tsql
+--                 ^ punctuation.definition.variable.sql
+--                           ^^^^^^^^ variable.language.tsql
+--                                     ^^^^^^ variable.language.tsql
+--                                            ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SEND statements
