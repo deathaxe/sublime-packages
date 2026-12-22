@@ -3493,18 +3493,28 @@ contexts:
 
   pgsql-inside-copy-statement:
     - meta_scope: meta.statement.copy.sql
-    # <copy source> ::= <file name> | PROGRAM <command> | STDIN | STDOUT
-    # https://www.postgresql.org/docs/current/sql-copy.html
-    - match: \b{{copy_sources}}\b
-      scope: support.constant.psql
     # see <copy statement>: [ [ WITH ] ( <copy option> [ , ... ] ) ]
     - include: pgsql-with-parameter-group-clauses
-    # see <copy statement>: TO { <file name> | PROGRAM <command> | STDOUT }
-    - match: \b(?i:to)\b
+    # see <copy statement>: { FROM | TO } <copy source> [ [ WITH ] ( ... ) ]
+    - match: \b(?i:from|to)\b
       scope: keyword.other.sql
+      push:
+        - pgsql-maybe-parameter-group
+        - pgsql-maybe-copy-source
     - include: pop-before-statement-end
     - include: dml-clauses
     - include: sql-fragments
+
+  pgsql-maybe-copy-source:
+    # <copy source> ::= <file name> | PROGRAM <command> | STDIN | STDOUT
+    # https://www.postgresql.org/docs/current/sql-copy.html
+    - match: \b(?i:program)\b
+      scope: support.constant.psql
+    - match: \b{{copy_sources}}\b
+      scope: support.constant.psql
+      pop: 1
+    - include: literals-and-variables
+    - include: else-pop
 
 ###[ DECLARE STATEMENTS ]######################################################
 
@@ -4222,10 +4232,6 @@ contexts:
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
     - meta_prepend: true
     - include: json-table-function
-    # COPY ... FROM STDIN
-    - match: \b(?i:stdin|program)\b
-      scope: support.constant.psql
-      pop: 1
 
   table-function:
     - meta_prepend: true
@@ -4615,7 +4621,7 @@ variables:
 
 ###[ DATA MANIPULATION ]#######################################################
 
-  copy_sources: (?i:stdin|stdout|program)
+  copy_sources: (?i:stdin|stdout)
 
 ###[ DATA TYPES ]##############################################################
 

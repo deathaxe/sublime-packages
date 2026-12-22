@@ -4635,7 +4635,7 @@ COPY t TO 'data.csv' (FORMAT csv);
 --         ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                   ^ punctuation.section.group.begin.sql
---                    ^^^^^^ meta.column-name.sql
+--                    ^^^^^^ variable.parameter.psql
 --                           ^^^ meta.column-name.sql
 --                              ^ punctuation.section.group.end.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -4660,6 +4660,22 @@ COPY (SELECT 1) TO PROGRAM 'gzip > f.gz';
 --                                 ^^^^ meta.string.sql string.quoted.single.sql
 --                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                      ^ punctuation.terminator.statement.sql
+
+-- COPY <table name> FROM STDIN ( <copy option> )
+COPY t FROM STDIN (FORMAT csv);
+--          ^^^^^ support.constant.psql
+--                 ^^^^^^ variable.parameter.psql
+
+-- COPY <table name> TO STDOUT ( <copy option> [ , ... ] )
+COPY t TO STDOUT (HEADER, DELIMITER ',');
+--        ^^^^^^ support.constant.psql
+--                ^^^^^^ variable.parameter.psql
+--                        ^^^^^^^^^ variable.parameter.psql
+
+-- COPY <table name> FROM PROGRAM '<command>' ( <copy option> )
+COPY t FROM PROGRAM 'cat f' (FREEZE);
+--          ^^^^^^^ support.constant.psql
+--                           ^^^^^^ variable.parameter.psql
 
 -- ----------------------------------------------------------------------------
 -- CREATE ACCESS METHOD statements
