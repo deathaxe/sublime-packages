@@ -1351,9 +1351,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
-    - match: \b(?i:filegroup)\b
-      scope: keyword.other.noun.sql
-      push: tsql-expect-filegroup-name
+    - include: tsql-filegroup-clauses
     - include: reserved-words
     - include: other-names
 
@@ -1990,8 +1988,7 @@ contexts:
     # <remote service binding to clause> ::= TO SERVICE <service name>
     # see <create remote service binding statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-remote-service-binding-transact-sql
-    - match: \b(?i:service)\b
-      scope: keyword.other.noun.sql
+    - include: tsql-remote-service-keywords
     - include: else-pop
 
   tsql-remote-service-binding-with-clauses:
@@ -2283,8 +2280,7 @@ contexts:
 
   tsql-maybe-containment-value:
     # see <create database statement>: CONTAINMENT = { NONE | PARTIAL }
-    - match: =
-      scope: keyword.operator.assignment.sql
+    - include: equals-assignment-operators
     - match: \b(?i:none|partial)\b
       scope: constant.language.tsql
     - include: else-pop
@@ -2305,11 +2301,6 @@ contexts:
     - include: pop-before-statement-end
     - include: onoff-constants
     - include: tsql-option-groups
-    - match: =
-      scope: keyword.operator.assignment.sql
-      push:
-        - tsql-with-other-assignment
-        - tsql-maybe-with-group-assignment
     - include: tsql-with-simple-option-list
 
 ###[ DDL CREATE SEARCH PROPERTY LIST STATEMENTS ]##############################
@@ -2335,9 +2326,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-create-search-property-list-statement:
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
-      push: maybe-other-name
+    - include: tsql-queue-from-clauses
     - include: authorization-clauses
     - include: inside-create-common-statement
 
@@ -2954,11 +2943,7 @@ contexts:
 
   tsql-inside-drop-assembly-statement:
     - include: other-name-separators
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - tsql-with-simple-option-list
+    - include: tsql-with-options-clause
     - include: else-pop
 
 ###[ DDL DROP AUDIT STATEMENTS ]###############################################
@@ -3487,8 +3472,7 @@ contexts:
 
   tsql-inside-drop-sensitivity-classification-statement:
     # see <drop sensitivity classification statement>: FROM <column name> [ , ... ]
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
+    - include: tsql-from-keywords
     - include: comma-separators
     - include: column-names
     - include: else-pop
@@ -3734,8 +3718,7 @@ contexts:
         - maybe-if-exists-clause
 
   tsql-inside-alter-assembly-statement:
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
+    - include: tsql-from-keywords
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -5418,8 +5401,7 @@ contexts:
     # <add sensitivity classification statement> ::= ADD SENSITIVITY CLASSIFICATION TO
     #   <column name> [ , ... ] WITH ( <option> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/add-sensitivity-classification-transact-sql
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
+    - include: tsql-to-keywords
     - include: pop-before-statement-end
     - include: tsql-with-group-clause
     - include: comma-separators
@@ -5902,11 +5884,7 @@ contexts:
     - include: exists-keywords
     - include: not-operators
     - include: sign-operators
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - inside-group
-        - maybe-statement
+    - include: group
     - match: (?=\S)
       set: tsql-condition-operand
 
@@ -6466,7 +6444,7 @@ contexts:
 
   tsql-queue-from-clauses:
     # <queue from clause> ::= FROM <queue name>
-    # (of RECEIVE, GET CONVERSATION GROUP)
+    # (RECEIVE, GET CONVERSATION GROUP, CREATE SEARCH PROPERTY LIST)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/receive-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/get-conversation-group-transact-sql
     - match: \b(?i:from)\b
@@ -6907,8 +6885,7 @@ contexts:
     - include: pop-before-statement-end
     - include: tsql-to-keywords
     - include: comma-separators
-    - match: '{{name_begin}}'
-      push: [table-name-meta, single-identifier]
+    - include: table-names
     - include: reserved-words
 
   tsql-maybe-edge-constraint-on-clause:
@@ -7471,7 +7448,7 @@ contexts:
         - tsql-maybe-option-value
         - tsql-with-option-name-meta
         - inside-unquoted-identifier-part
-    - match: '='
+    - match: =
       scope: keyword.operator.assignment.sql
       push:
         - tsql-with-other-assignment
@@ -7770,8 +7747,8 @@ contexts:
 ###[ KEYWORDS ]################################################################
 
   tsql-from-keywords:
-    # FROM of CREATE ASSEMBLY | TYPE | EXTERNAL LANGUAGE | EXTERNAL LIBRARY (without a clause
-    # scope)
+    # FROM of CREATE ASSEMBLY | TYPE | EXTERNAL LANGUAGE | EXTERNAL LIBRARY, ALTER ASSEMBLY,
+    # DROP SENSITIVITY CLASSIFICATION (without a clause scope)
     - match: \b(?i:from)\b
       scope: keyword.other.sql
 
@@ -8038,13 +8015,11 @@ contexts:
       scope: keyword.operator.assignment.sql
 
   tsql-maybe-assignment-operator:
-    - match: =
-      scope: keyword.operator.assignment.sql
-      pop: 1
+    - include: equals-assignment-operator
     - include: else-pop
 
   tsql-to-keywords:
-    # TO of BACKUP ... TO, MOVE ... TO, <range>
+    # TO of BACKUP ... TO, MOVE ... TO, ADD SENSITIVITY CLASSIFICATION TO, <range>
     - match: \b(?i:to)\b
       scope: keyword.other.sql
 

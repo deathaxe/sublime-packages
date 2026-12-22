@@ -667,8 +667,7 @@ contexts:
   cql-inside-unquoted-mapping-key:
     - meta_include_prototype: false
     - meta_scope: meta.mapping.key.cql string.unquoted.cql
-    - match: '{{simple_identifier_break}}'
-      pop: 1
+    - include: pop-on-identifier-break
     - include: string-prototype
 
   cql-mapping-key-meta:
@@ -964,8 +963,7 @@ contexts:
   cql-inside-unquoted-option-name:
     - meta_include_prototype: false
     - meta_scope: variable.parameter.sql
-    - match: '{{simple_identifier_break}}'
-      pop: 1
+    - include: pop-on-identifier-break
     - include: string-prototype
 
 ###[ LITERALS ]################################################################
@@ -1022,8 +1020,7 @@ contexts:
       captures:
         1: punctuation.definition.variable.cql
       push: [cql-bind-marker-meta, identifier-part]
-    - match: \?
-      scope: variable.parameter.sql
+    - include: dynamic-parameters
 
 ###############################################################################
 

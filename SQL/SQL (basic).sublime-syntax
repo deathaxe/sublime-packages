@@ -2485,6 +2485,7 @@ contexts:
 
   alter-constraint-clause:
     # ALTER CONSTRAINT <constraint name> <constraint enforcement>
+    # (PostgreSQL ON CONFLICT ON CONSTRAINT)
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
       set: expect-constraint-name
@@ -2862,8 +2863,7 @@ contexts:
 
   maybe-merge-when-matched-keyword:
     # see <merge when clause>: [ NOT ] MATCHED [ BY { SOURCE | TARGET } ]
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
+    - include: not-operators
     - match: \b(?i:matched)\b
       scope: keyword.control.conditional.sql
       set: maybe-merge-matched-by-keyword
@@ -4194,18 +4194,12 @@ contexts:
         - maybe-connection-user-clause
         - maybe-connection-name-clause
         - maybe-connection-object
-        - maybe-connect-to-keyword
+        - maybe-to
 
   connect-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.connect.sql
     - include: immediately-pop
-
-  maybe-connect-to-keyword:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
 
   maybe-connection-name-clause:
     - match: \b(?i:as)\b
@@ -4347,8 +4341,7 @@ contexts:
 
   maybe-begin-atomic-keyword:
     # see <compound statement>: [ [ NOT ] ATOMIC ]
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
+    - include: not-operators
     - match: \b(?i:atomic)\b
       scope: keyword.control.flow.begin.sql
       set: maybe-after-atomic-keyword
@@ -6151,8 +6144,7 @@ contexts:
       push: maybe-nulls-distinct-keyword
 
   maybe-nulls-distinct-keyword:
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
+    - include: not-operators
     - match: \b(?i:distinct)\b
       scope: storage.modifier.sql
       pop: 1
@@ -6373,9 +6365,7 @@ contexts:
     - match: \b{{builtin_scalar_functions}}\b
       scope: support.function.scalar.sql
       push: maybe-function-call-argument-list
-    - match: \b(?i:current_transform_group_for_type)\b
-      scope: support.function.scalar.sql
-      push: expect-user-defined-type-name
+    - include: current-transform-group-functions
     # see <cast specification>
     # <subtype treatment> ::= TREAT ( <subtype operand> AS <target subtype> )
     # <subtype operand> ::= <expression>
@@ -6505,6 +6495,11 @@ contexts:
     - match: \b{{regex_functions}}(?=\s*\()
       scope: support.function.sql
       push: maybe-regex-function-argument-list
+
+  current-transform-group-functions:
+    - match: \b(?i:current_transform_group_for_type)\b
+      scope: support.function.scalar.sql
+      push: expect-user-defined-type-name
 
   maybe-cast-argument-list:
     # <cast specification> ::=
@@ -8896,9 +8891,7 @@ contexts:
     - include: host-parameters
     - include: collation-for-clauses
     - include: indicator-parameter-clauses
-    - match: \b(?i:current_transform_group_for_type)\b
-      scope: support.function.scalar.sql
-      push: expect-user-defined-type-name
+    - include: current-transform-group-functions
     - match: \b{{general_value_specification_constants}}\b
       scope: constant.language.sql
     - include: other-names
@@ -8951,7 +8944,6 @@ contexts:
     - include: else-pop
 
   maybe-to:
-    # used by MySQL
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       pop: 1
@@ -9635,7 +9627,6 @@ contexts:
     - include: maybe-identifier-accessor
 
   table-names:
-    # used by MySQL and PostgreSQL
     # <table name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-name
     - match: '{{name_begin}}'
@@ -9843,8 +9834,7 @@ contexts:
   inside-single-quoted-identifier-part:
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
-    - match: '{{single_quote}}{2}'
-      scope: constant.character.escape.sql
+    - include: single-quoted-string-escapes
     - match: '{{single_quote}}'
       scope: punctuation.definition.identifier.end.sql
       pop: 1
@@ -10329,8 +10319,7 @@ contexts:
   inside-unquoted-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.unquoted.sql
-    - match: '{{simple_identifier_break}}'
-      pop: 1
+    - include: pop-on-identifier-break
     - include: string-prototype
 
   string-prototype: []

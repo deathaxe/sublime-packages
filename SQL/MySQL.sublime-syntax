@@ -264,15 +264,18 @@ contexts:
     - match: \b(?i:charset|set)\b
       scope: variable.parameter.sql
       push: mysql-character-set-value
-    - match: \b(?i:collate)\b
-      scope: variable.parameter.sql
-      push: mysql-collation-value
+    - include: mysql-collate-options
     - match: \b(?i:only)\b
       scope: variable.parameter.sql
       push: mysql-maybe-database-read-only-value
     - include: mysql-assignment-operators-constants
     - include: mysql-comment-keywords
     - include: strings
+
+  mysql-collate-options:
+    - match: \b(?i:collate)\b
+      scope: variable.parameter.sql
+      push: mysql-collation-value
 
   mysql-maybe-database-read-only-value:
     # READ ONLY [ = ] { DEFAULT | 0 | 1 }
@@ -786,8 +789,7 @@ contexts:
     # drop args
     # <drop behavior> ::= CASCADE | RESTRICT
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
-    - match: \b{{drop_behaviors}}\b
-      scope: keyword.other.sql
+    - include: behaviors
     # partition commands
     # <partition option> ::= ... | CHECK PARTITION { <partition name> [ , ... ] | ALL }
     #   | { ANALYZE | OPTIMIZE | REBUILD | REPAIR | ... } PARTITION ... | REMOVE PARTITIONING
@@ -831,9 +833,7 @@ contexts:
         - maybe-column
 
   mysql-alter-table-add-index:
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.sql
-      push: expect-constraint-name
+    - include: constraint-clauses
     - match: \b(?i:primary)\b
       scope: keyword.other.sql
       set:
@@ -853,13 +853,6 @@ contexts:
       scope: keyword.other.sql
       set: mysql-alter-table-add-index-kind
 
-  mysql-alter-table-add-index-kind:
-    - include: mysql-alter-table-add-index-key
-    - match: (?=\S)
-      set:
-        - mysql-inside-alter-table-add-index-action
-        - expect-index-name
-
   mysql-maybe-alter-table-add-foreign-key-keyword:
     - match: \b(?i:key)\b
       scope: keyword.other.sql
@@ -868,6 +861,13 @@ contexts:
         - expect-index-name
         - maybe-if-exists-clause
     - include: mysql-alter-table-add-index-kind
+
+  mysql-alter-table-add-index-kind:
+    - include: mysql-alter-table-add-index-key
+    - match: (?=\S)
+      set:
+        - mysql-inside-alter-table-add-index-action
+        - expect-index-name
 
   mysql-alter-table-add-index-key:
     - match: \b(?i:index|key)\b
@@ -1068,13 +1068,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-  mysql-maybe-tablespace-keyword:
-    # DISCARD | IMPORT PARTITION ... TABLESPACE
-    - match: \b(?i:tablespace)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
   mysql-alter-partition-name-list:
     # { <partition name> [ , ... ] | ALL }
     - include: all-constant
@@ -1087,6 +1080,13 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: expect-partition-name
+    - include: else-pop
+
+  mysql-maybe-tablespace-keyword:
+    # DISCARD | IMPORT PARTITION ... TABLESPACE
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.noun.sql
+      pop: 1
     - include: else-pop
 
   mysql-maybe-keys-keyword:
@@ -1155,8 +1155,7 @@ contexts:
       push: mysql-maybe-registration-keyword
     - match: \b(?i:old|factor|registration|challenge_response)\b
       scope: keyword.other.sql
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
+    - include: assignment-as-operators
     - include: mysql-authentication-options
     - include: mysql-user-option-list
 
@@ -1601,10 +1600,16 @@ contexts:
     - match: \b(?i:replace)\b
       scope: keyword.other.sql
       push: maybe-single-string
+    - include: mysql-retain-password-clauses
+    - include: else-pop
+
+  mysql-retain-password-clauses:
+    # <retain password clause> ::= RETAIN CURRENT PASSWORD
+    # (ALTER USER, SET PASSWORD)
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     - match: \b(?i:retain)\b
       scope: keyword.other.sql
       push: mysql-maybe-retain-current-password-keyword
-    - include: else-pop
 
   mysql-maybe-set-password-value:
     - match: =
@@ -2843,6 +2848,14 @@ contexts:
       set: expect-role-name
     - include: else-pop
 
+  mysql-maybe-retain-current-password-keyword:
+    - match: \b(?i:current)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:password)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
+
   mysql-maybe-user-assignment:
     - match: =
       scope: keyword.operator.assignment.sql
@@ -2927,9 +2940,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     - match: \b(?i:replace)\b
       scope: keyword.other.sql
-    - match: \b(?i:retain)\b
-      scope: keyword.other.sql
-      push: mysql-maybe-retain-current-password-keyword
+    - include: mysql-retain-password-clauses
 
   mysql-inside-user-password-clause:
     - match: \b(?i:expire|history|reuse|require)\b
@@ -2946,14 +2957,6 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: default-constants
-    - include: else-pop
-
-  mysql-maybe-retain-current-password-keyword:
-    - match: \b(?i:current)\b
-      scope: storage.modifier.mysql
-    - match: \b(?i:password)\b
-      scope: storage.modifier.mysql
-      pop: 1
     - include: else-pop
 
   mysql-user-resource-options:
@@ -3749,9 +3752,7 @@ contexts:
     - match: \b(?i:charset)\b
       scope: variable.parameter.sql
       push: mysql-character-set-value
-    - match: \b(?i:collate)\b
-      scope: variable.parameter.sql
-      push: mysql-collation-value
+    - include: mysql-collate-options
     - match: \b{{table_parameters}}\b
       scope: variable.parameter.sql
     - include: mysql-table-option-prefixes
@@ -3764,8 +3765,6 @@ contexts:
       push: mysql-maybe-table-option-keyword
     - match: \b{{table_row_formats}}\b
       scope: constant.language.sql
-    # <table option> [ = ] DEFAULT
-    - include: default-constants
 
   mysql-engine-options:
     # ENGINE [ = ] <engine name>
@@ -4344,32 +4343,16 @@ contexts:
     - match: \b{{format_names}}\b
       scope: constant.language.sql
 
-  statement-terminators:
-    # $$ as custom statement delimiter, see <delimiter command>
-    - meta_append: true
-    - match: '{{dollar_quote}}{2}'
-      scope: punctuation.terminator.mysql
-
   pop-before-delimiter:
     # $$ as custom statement delimiter ends statements like ; does
     - match: (?={{dollar_quote}}{2})
       pop: 1
 
-  pop-before-dml-statement-end:
+  statement-terminators:
+    # $$ as custom statement delimiter, see <delimiter command>
     - meta_append: true
-    - include: pop-before-delimiter
-
-  pop-before-reserved-word:
-    - meta_append: true
-    - include: pop-before-delimiter
-
-  pop-before-reserved-word-except-call:
-    - meta_append: true
-    - include: pop-before-delimiter
-
-  pop-before-terminator:
-    - meta_append: true
-    - include: pop-before-delimiter
+    - match: '{{dollar_quote}}{2}'
+      scope: punctuation.terminator.mysql
 
 ###[ VARIABLES ]###############################################################
 
@@ -4400,6 +4383,24 @@ contexts:
     - include: immediately-pop
 
 ###############################################################################
+
+###[ PROTOTYPES ]##############################################################
+
+  pop-before-reserved-word:
+    - meta_append: true
+    - include: pop-before-delimiter
+
+  pop-before-reserved-word-except-call:
+    - meta_append: true
+    - include: pop-before-delimiter
+
+  pop-before-dml-statement-end:
+    - meta_append: true
+    - include: pop-before-delimiter
+
+  pop-before-terminator:
+    - meta_append: true
+    - include: pop-before-delimiter
 
 variables:
 

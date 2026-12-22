@@ -430,6 +430,12 @@ contexts:
     - match: \b(?i:include)\b
       scope: keyword.other.sql
     - include: unique-null-treatments
+    - include: pgsql-tablespace-noun-clauses
+
+  pgsql-tablespace-noun-clauses:
+    # <tablespace noun clause> ::= TABLESPACE <tablespace name>
+    # (CREATE INDEX, CREATE TABLE)
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-TABLESPACE
     - match: \b(?i:tablespace)\b
       scope: keyword.other.noun.sql
       push: maybe-other-name
@@ -577,7 +583,7 @@ contexts:
 
   pgsql-access-method-clauses:
     # <access method clause> ::= USING <access method name>
-    # (CREATE MATERIALIZED VIEW, CREATE | ALTER | DROP OPERATOR CLASS | FAMILY)
+    # (CREATE TABLE | MATERIALIZED VIEW, CREATE | ALTER | DROP OPERATOR CLASS | FAMILY)
     # https://www.postgresql.org/docs/current/sql-createopclass.html
     - match: \b(?i:using)\b
       scope: keyword.other.sql
@@ -1077,6 +1083,9 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
+    - include: pgsql-option-names
+
+  pgsql-option-names:
     - match: '{{simple_identifier_begin}}'
       push: [pgsql-option-name-meta, inside-unquoted-identifier-part]
 
@@ -1184,12 +1193,8 @@ contexts:
     # see <tablespace clause>
     # <table access method clause> ::= USING <access method name>
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-TABLESPACE
-    - match: \b(?i:tablespace)\b
-      scope: keyword.other.noun.sql
-      push: maybe-other-name
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      push: maybe-other-name
+    - include: pgsql-tablespace-noun-clauses
+    - include: pgsql-access-method-clauses
 
   maybe-on-commit-action:
     # <on commit clause> ::= ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP }
@@ -2964,18 +2969,12 @@ contexts:
       set:
         - pgsql-inside-comment-statement
         - pgsql-maybe-comment-target
-        - pgsql-maybe-comment-on-keyword
+        - pgsql-maybe-on-keyword
 
   pgsql-inside-comment-statement:
     - meta_scope: meta.statement.comment.sql
     - include: pop-before-statement-end
     - include: sql-fragments
-
-  pgsql-maybe-comment-on-keyword:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
 
   pgsql-maybe-comment-target:
     # <comment target> ::= ACCESS METHOD <object name>
@@ -3049,6 +3048,12 @@ contexts:
       set:
         - maybe-data-type-list
         - maybe-other-name
+
+  pgsql-maybe-on-keyword:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DML EXPLAIN STATEMENTS ]##################################################
 
@@ -3167,13 +3172,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:distinct)\b
       scope: keyword.other.sql
-      push: pgsql-maybe-distinct-on-keyword
-
-  pgsql-maybe-distinct-on-keyword:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
+      push: pgsql-maybe-on-keyword
 
   maybe-table-reference-list:
     - meta_prepend: true
@@ -3204,9 +3203,7 @@ contexts:
     - include: expressions-or-column-names
 
   pgsql-inside-conflict-on-clause:
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.noun.sql
-      set: expect-constraint-name
+    - include: alter-constraint-clause
     - include: else-pop
 
   pgsql-maybe-conflict-action:
@@ -3234,8 +3231,6 @@ contexts:
     #   [ <search clause> ] [ <cycle clause> ]
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-WITH
     - meta_prepend: true
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
     - match: \b(?i:materialized)\b
       scope: storage.modifier.psql
 
@@ -3603,8 +3598,7 @@ contexts:
     # <lock mode> ::= ACCESS SHARE | ROW SHARE | ROW EXCLUSIVE | SHARE UPDATE EXCLUSIVE
     #   | SHARE | SHARE ROW EXCLUSIVE | EXCLUSIVE | ACCESS EXCLUSIVE
     # https://www.postgresql.org/docs/current/sql-lock.html
-    - match: \b(?i:only)\b
-      scope: storage.modifier.psql
+    - include: pgsql-only-modifiers
     - match: \b(?i:table)\b
       scope: keyword.other.noun.sql
     - match: \b(?i:in)\b
@@ -3775,8 +3769,7 @@ contexts:
     - match: \b{{maintenance_value_options}}\b
       scope: variable.parameter.sql
       push: pgsql-maybe-maintenance-option-value
-    - match: '{{simple_identifier_begin}}'
-      push: [pgsql-option-name-meta, inside-unquoted-identifier-part]
+    - include: pgsql-option-names
 
   pgsql-maybe-maintenance-option-value:
     # AUTO, TEXT | BINARY | XML | JSON | YAML, FAST | SPREAD, <size>
@@ -4221,8 +4214,7 @@ contexts:
       scope: variable.parameter.sql
     - match: \b{{function_attributes}}\b
       scope: storage.modifier.psql
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
+    - include: not-operators
     - match: \b(?i:security|parallel)\b
       scope: variable.parameter.sql
       push: pgsql-maybe-function-attribute-keyword
