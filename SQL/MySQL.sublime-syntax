@@ -3133,7 +3133,9 @@ contexts:
     #     [ VIRTUAL | STORED ] [ NOT NULL | NULL ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - meta_prepend: true
-    - match: \b(?i:fulltext|invisible|stored|virtual|visible)\b
+    - match: \b(?i:fulltext)\b
+      scope: keyword.other.sql
+    - match: \b(?i:invisible|stored|virtual|visible)\b
       scope: storage.modifier.sql
     - include: mysql-comment-keywords
 
@@ -3167,7 +3169,7 @@ contexts:
     - include: constraint-clauses
     - include: mysql-alter-table-add-index-key
     - match: \b{{ddl_target_index_modifiers}}\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       set: mysql-alter-table-add-index-kind
 
 ###[ EVENT EXPRESSIONS ]#######################################################

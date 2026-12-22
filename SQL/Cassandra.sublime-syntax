@@ -131,7 +131,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#create-materialized-view-statement
     - meta_prepend: true
     - match: \b(?i:primary)\b
-      scope: storage.modifier.cql
+      scope: keyword.other.sql
       push: cql-inside-primary-key-clause
 
   inside-create-query-with-clause:
@@ -153,7 +153,7 @@ contexts:
 
   cql-inside-primary-key-clause:
     - match: \b(?i:key)\b
-      scope: storage.modifier.cql
+      scope: keyword.other.sql
       set: cql-maybe-partition-key
     - include: else-pop
 
@@ -742,7 +742,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#primary-key
     # (PRIMARY is a column modifier)
     - match: \b(?i:key)\b
-      scope: storage.modifier.cql
+      scope: keyword.other.sql
       push: cql-maybe-partition-key
 
   column-modifiers:

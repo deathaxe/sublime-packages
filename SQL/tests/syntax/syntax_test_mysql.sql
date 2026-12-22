@@ -1389,8 +1389,8 @@ SELECT JSON_DUALITY_OBJECT('_id': id) FROM t WITH CASCADED CHECK OPTION;
 --                                         ^ meta.table-name.sql
 --                                           ^^^^ keyword.other.sql
 --                                                ^^^^^^^^ storage.modifier.sql
---                                                         ^^^^^ storage.modifier.sql
---                                                               ^^^^^^ storage.modifier.sql
+--                                                         ^^^^^ keyword.other.verb.sql
+--                                                               ^^^^^^ keyword.other.sql
 --                                                                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -1616,8 +1616,8 @@ ALTER ONLINE IGNORE TABLE IF EXISTS tbl_name WAIT 100
 --  ^^^ keyword.other.verb.sql
 --      ^^ meta.column-name.sql variable.other.member.declaration.sql
 --         ^^^^^^^ storage.type.sql
---                 ^^^^^^^ storage.modifier.sql
---                         ^^^ storage.modifier.sql
+--                 ^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql
 
 -- <alter option> ::= ADD COLUMN <column name> <column definition>
     ADD COLUMN id INTEGER PRIMARY KEY
@@ -1627,8 +1627,8 @@ ALTER ONLINE IGNORE TABLE IF EXISTS tbl_name WAIT 100
 --      ^^^^^^ keyword.other.sql
 --             ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^^^^^ storage.type.sql
---                        ^^^^^^^ storage.modifier.sql
---                                ^^^ storage.modifier.sql
+--                        ^^^^^^^ keyword.other.sql
+--                                ^^^ keyword.other.sql
 
 -- <alter option> ::= ADD COLUMN IF NOT EXISTS <column name> <column definition>
     ADD COLUMN IF NOT EXISTS id INTEGER PRIMARY KEY
@@ -1641,8 +1641,8 @@ ALTER ONLINE IGNORE TABLE IF EXISTS tbl_name WAIT 100
 --                    ^^^^^^ support.function.sql
 --                           ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                              ^^^^^^^ storage.type.sql
---                                      ^^^^^^^ storage.modifier.sql
---                                              ^^^ storage.modifier.sql
+--                                      ^^^^^^^ keyword.other.sql
+--                                              ^^^ keyword.other.sql
 
 -- <alter option> ::= ADD ( <column name> <column definition> [ , ... ] )
     ADD (id INTEGER PRIMARY KEY, )
@@ -1653,8 +1653,8 @@ ALTER ONLINE IGNORE TABLE IF EXISTS tbl_name WAIT 100
 --      ^ punctuation.section.group.begin.sql
 --       ^^ meta.column-name.sql variable.other.member.declaration.sql
 --          ^^^^^^^ storage.type.sql
---                  ^^^^^^^ storage.modifier.sql
---                          ^^^ storage.modifier.sql
+--                  ^^^^^^^ keyword.other.sql
+--                          ^^^ keyword.other.sql
 --                             ^ punctuation.separator.sequence.sql
 --                               ^ punctuation.section.group.end.sql
 
@@ -1668,8 +1668,8 @@ ALTER ONLINE IGNORE TABLE IF EXISTS tbl_name WAIT 100
 --             ^ punctuation.section.group.begin.sql
 --              ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                 ^^^^^^^ storage.type.sql
---                         ^^^^^^^ storage.modifier.sql
---                                 ^^^ storage.modifier.sql
+--                         ^^^^^^^ keyword.other.sql
+--                                 ^^^ keyword.other.sql
 --                                    ^ punctuation.separator.sequence.sql
 --                                      ^ punctuation.section.group.end.sql
 --                                        ^^^^^ keyword.other.position.sql
@@ -1688,8 +1688,8 @@ ALTER ONLINE IGNORE TABLE IF EXISTS tbl_name WAIT 100
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                               ^^^^^^^ storage.type.sql
---                                       ^^^^^^^ storage.modifier.sql
---                                               ^^^ storage.modifier.sql
+--                                       ^^^^^^^ keyword.other.sql
+--                                               ^^^ keyword.other.sql
 --                                                  ^ punctuation.separator.sequence.sql
 --                                                    ^ punctuation.section.group.end.sql
 --                                                      ^^^^^ keyword.other.position.sql
@@ -1913,7 +1913,7 @@ ALTER TABLE tbl_name
 --                                  ^ punctuation.separator.sequence.sql
 --                                    ^^^^ meta.column-name.sql
 --                                        ^ punctuation.section.group.end.sql
---                                          ^^^^^^^^^^ storage.modifier.sql
+--                                          ^^^^^^^^^^ keyword.other.sql
 --                                                     ^^^^^^^^^^^^ meta.group.table-columns.sql
 --                                                     ^ punctuation.section.group.begin.sql
 --                                                      ^^^^ meta.column-name.sql
@@ -1975,7 +1975,7 @@ ALTER TABLE tbl_name
 --                                                    ^ punctuation.separator.sequence.sql
 --                                                      ^^^^ meta.column-name.sql
 --                                                          ^ punctuation.section.group.end.sql
---                                                            ^^^^^^^^^^ storage.modifier.sql
+--                                                            ^^^^^^^^^^ keyword.other.sql
 --                                                                       ^^^^^^^^^^^^ meta.group.table-columns.sql
 --                                                                       ^ punctuation.section.group.begin.sql
 --                                                                        ^^^^ meta.column-name.sql
@@ -3963,8 +3963,8 @@ ALTER VIEW v AS SELECT 1 WITH CHECK OPTION;
 --              ^^^^^^ keyword.other.verb.sql
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^^^^ keyword.other.sql
---                            ^^^^^ storage.modifier.sql
---                                  ^^^^^^ storage.modifier.sql
+--                            ^^^^^ keyword.other.verb.sql
+--                                  ^^^^^^ keyword.other.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER ALGORITHM = UNDEFINED VIEW <view name> AS <query expression> WITH LOCAL CHECK OPTION
@@ -3986,8 +3986,8 @@ ALTER ALGORITHM = UNDEFINED VIEW v AS SELECT 1 WITH LOCAL CHECK OPTION;
 --                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^^^^ keyword.other.sql
 --                                                  ^^^^^ storage.modifier.sql
---                                                        ^^^^^ storage.modifier.sql
---                                                              ^^^^^^ storage.modifier.sql
+--                                                        ^^^^^ keyword.other.verb.sql
+--                                                              ^^^^^^ keyword.other.sql
 --                                                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER VIEW <view name> ( <column name> , <column name> ) AS <query expression> WITH CASCADED CHECK OPTION
@@ -4013,8 +4013,8 @@ ALTER VIEW v (a, b) AS SELECT 1, 2 WITH CASCADED CHECK OPTION;
 --                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^^^^ keyword.other.sql
 --                                      ^^^^^^^^ storage.modifier.sql
---                                               ^^^^^ storage.modifier.sql
---                                                     ^^^^^^ storage.modifier.sql
+--                                               ^^^^^ keyword.other.verb.sql
+--                                                     ^^^^^^ keyword.other.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
 -- ALTER DEFINER = <account name> SQL SECURITY INVOKER VIEW <view name> AS <query expression>
@@ -8734,8 +8734,8 @@ CREATE TABLE t (a VARCHAR ( 10 ), b DECIMAL ( 10 , 2 ), c CHAR (5));
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                               ^^^^^^^ storage.type.sql
---                                       ^^^^^^^ storage.modifier.sql
---                                               ^^^ storage.modifier.sql
+--                                       ^^^^^^^ keyword.other.sql
+--                                               ^^^ keyword.other.sql
 --                                                  ^ punctuation.section.group.end.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
@@ -8886,7 +8886,7 @@ create table IF NOT EXISTS `testing123` (
 --         ^^^ storage.type.sql
 --             ^^^^^^^^ storage.modifier.sql
 --                      ^^^^ constant.language.null.sql
---                           ^^^^^^^^^^ storage.modifier.sql
+--                           ^^^^^^^^^^ keyword.other.sql
 --                                      ^^^^^ meta.table-name.sql
 --                                           ^ punctuation.section.group.begin.sql
 --                                            ^^ meta.column-name.sql
@@ -8943,7 +8943,7 @@ create table IF NOT EXISTS `testing123` (
     UNIQUE KEY `testing123_search` (`col`, `version`),
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^ storage.modifier.sql
+--  ^^^^^^ keyword.other.sql
 --         ^^^ keyword.other.sql
 --             ^ meta.index-name.sql punctuation.definition.identifier.begin.sql - variable
 --              ^^^^^^^^^^^^^^^^^ meta.index-name.sql - variable
@@ -8974,7 +8974,7 @@ create table IF NOT EXISTS `testing123` (
     FULLTEXT KEY `testing123_version` (`version`)
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^^ keyword.other.sql
 --           ^^^ keyword.other.sql
 --               ^ meta.index-name.sql punctuation.definition.identifier.begin.sql - variable
 --                ^^^^^^^^^^^^^^^^^^ meta.index-name.sql - variable
@@ -9146,8 +9146,8 @@ create table fancy_table (
     primary key (id),
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ storage.modifier.sql
---          ^^^ storage.modifier.sql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --              ^ punctuation.section.group.begin.sql
 --               ^^ meta.column-name.sql
 --                 ^ punctuation.section.group.end.sql
@@ -9155,7 +9155,7 @@ create table fancy_table (
     UNIQUE (foreign_id),
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^ storage.modifier.sql
+--  ^^^^^^ keyword.other.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^^^^^^^^^^ meta.column-name.sql
 --                    ^ punctuation.section.group.end.sql
@@ -9163,7 +9163,7 @@ create table fancy_table (
     CONSTRAINT fancy_table_valid1 CHECK (id <> foreign_id)
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^^^^ keyword.other.sql
 --             ^^^^^^^^^^^^^^^^^^ meta.constraint-name.sql
 --                                ^^^^^ keyword.other
 --                                      ^^^^^^^^^^^^^^^^^^ meta.group meta.group
@@ -10061,8 +10061,8 @@ CREATE TABLE jokes
 --       ^^^ keyword.operator.logical.sql
 --           ^^^^ constant.language.null.sql
 --                ^^^^^^^^^^^^^^ storage.modifier.sql
---                               ^^^^^^^ storage.modifier.sql
---                                       ^^^ storage.modifier.sql
+--                               ^^^^^^^ keyword.other.sql
+--                                       ^^^ keyword.other.sql
 --                                          ^ punctuation.separator.sequence.sql
   joke TEXT NOT NULL);
 -- <- meta.statement.create.sql meta.table.sql
@@ -10146,8 +10146,8 @@ CREATE TABLE t (a INT AUTO_INCREMENT PRIMARY KEY, b VARCHAR(10)) ENGINE=InnoDB D
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
 --                    ^^^^^^^^^^^^^^ storage.modifier.sql
---                                   ^^^^^^^ storage.modifier.sql
---                                           ^^^ storage.modifier.sql
+--                                   ^^^^^^^ keyword.other.sql
+--                                           ^^^ keyword.other.sql
 --                                              ^ punctuation.separator.sequence.sql
 --                                                ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                  ^^^^^^^ storage.type.sql
@@ -10459,12 +10459,12 @@ CREATE TABLE t (a INT UNIQUE KEY, b INT KEY, c INT DEFAULT (a + 1));
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
---                    ^^^^^^ storage.modifier.sql
---                           ^^^ storage.modifier.sql
+--                    ^^^^^^ keyword.other.sql
+--                           ^^^ keyword.other.sql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                  ^^^ storage.type.sql
---                                      ^^^ storage.modifier.sql
+--                                      ^^^ keyword.other.sql
 --                                         ^ punctuation.separator.sequence.sql
 --                                           ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                             ^^^ storage.type.sql
@@ -10539,16 +10539,16 @@ CREATE TABLE t (a int, UNIQUE INDEX u (a), UNIQUE v (a), CONSTRAINT c UNIQUE KEY
 --                                                                                 ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
 --                                                                                    ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
 --                                                                                     ^ - meta.statement
---                     ^^^^^^ storage.modifier.sql
+--                     ^^^^^^ keyword.other.sql
 --                            ^^^^^ keyword.other.sql
 --                                  ^ meta.index-name.sql
 --                                     ^ meta.column-name.sql - variable
---                                         ^^^^^^ storage.modifier.sql
+--                                         ^^^^^^ keyword.other.sql
 --                                                ^ meta.index-name.sql
 --                                                   ^ meta.column-name.sql - variable
---                                                       ^^^^^^^^^^ storage.modifier.sql
+--                                                       ^^^^^^^^^^ keyword.other.sql
 --                                                                  ^ meta.constraint-name.sql
---                                                                    ^^^^^^ storage.modifier.sql
+--                                                                    ^^^^^^ keyword.other.sql
 --                                                                           ^^^ keyword.other.sql
 --                                                                               ^ meta.index-name.sql
 --                                                                                  ^ meta.column-name.sql - variable
@@ -10567,14 +10567,14 @@ CREATE TABLE t (a text, FULLTEXT f (a), FULLTEXT KEY g (a), SPATIAL INDEX s (a))
 --                                                                          ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
 --                                                                             ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
 --                                                                              ^ - meta.statement
---                      ^^^^^^^^ storage.modifier.sql
+--                      ^^^^^^^^ keyword.other.sql
 --                               ^ meta.index-name.sql
 --                                  ^ meta.column-name.sql - variable
---                                      ^^^^^^^^ storage.modifier.sql
+--                                      ^^^^^^^^ keyword.other.sql
 --                                               ^^^ keyword.other.sql
 --                                                   ^ meta.index-name.sql
 --                                                      ^ meta.column-name.sql - variable
---                                                          ^^^^^^^ storage.modifier.sql
+--                                                          ^^^^^^^ keyword.other.sql
 --                                                                  ^^^^^ keyword.other.sql
 --                                                                        ^ meta.index-name.sql
 --                                                                           ^ meta.column-name.sql - variable
@@ -10589,7 +10589,7 @@ CREATE TABLE t (a text,
     FULLTEXT
 -- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
 -- ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
---  ^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^^ keyword.other.sql
     INDEX
 -- <- meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
 -- ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
@@ -11675,8 +11675,8 @@ CREATE OR REPLACE VIEW v AS SELECT a FROM t WITH LOCAL CHECK OPTION;
 --                                        ^ meta.table-name.sql
 --                                          ^^^^ keyword.other.sql
 --                                               ^^^^^ storage.modifier.sql
---                                                     ^^^^^ storage.modifier.sql
---                                                           ^^^^^^ storage.modifier.sql
+--                                                     ^^^^^ keyword.other.verb.sql
+--                                                           ^^^^^^ keyword.other.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
 -- CREATE <definer clause> <sql security clause> VIEW <view name> AS <query expression>
@@ -11740,8 +11740,8 @@ CREATE VIEW IF NOT EXISTS v (a) AS SELECT 1 WITH CASCADED CHECK OPTION;
 --                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^^^^ keyword.other.sql
 --                                               ^^^^^^^^ storage.modifier.sql
---                                                        ^^^^^ storage.modifier.sql
---                                                              ^^^^^^ storage.modifier.sql
+--                                                        ^^^^^ keyword.other.verb.sql
+--                                                              ^^^^^^ keyword.other.sql
 --                                                                    ^ punctuation.terminator.statement.sql
 
 -- CREATE VIEW <view name> AS <query expression> WITH CHECK OPTION
@@ -11759,8 +11759,8 @@ CREATE VIEW v AS SELECT 1 WITH CHECK OPTION;
 --               ^^^^^^ keyword.other.verb.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                        ^^^^ keyword.other.sql
---                             ^^^^^ storage.modifier.sql
---                                   ^^^^^^ storage.modifier.sql
+--                             ^^^^^ keyword.other.verb.sql
+--                                   ^^^^^^ keyword.other.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- CREATE ALGORITHM = UNDEFINED SQL SECURITY INVOKER VIEW <view name> AS <query expression>
@@ -12595,7 +12595,7 @@ DROP COLUMN x;
 
 -- DROP CONSTRAINT <constraint name> (no statement: a clause of ALTER TABLE)
 DROP CONSTRAINT x;
---   ^^^^^^^^^^ - keyword.other
+--   ^^^^^^^^^^ keyword.other.sql
 --              ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -20628,3 +20628,7 @@ UPDATE t1, t2 SET t1.a = t2.a WHERE t1.id = t2.id;
 --                                            ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                             ^^ meta.column-name.sql
 --                                               ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> FULLTEXT )
+CREATE TABLE t (a text FULLTEXT);
+--                     ^^^^^^^^ keyword.other.sql

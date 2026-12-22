@@ -1461,8 +1461,8 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 -- <- meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
---  ^^^^^^^ storage.modifier.cql
---          ^^^ storage.modifier.cql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --              ^ punctuation.section.group.begin.cql
 --               ^^^^^^ meta.column-name.sql
 --                     ^ punctuation.separator.sequence.cql
@@ -1506,8 +1506,8 @@ CREATE MATERIALIZED VIEW mv AS SELECT * FROM t WHERE a IS NOT NULL AND b IS NOT 
 --                                                                       ^^ keyword.operator.comparison.sql
 --                                                                          ^^^ keyword.operator.logical.sql
 --                                                                              ^^^^ constant.language.null.sql
---                                                                                   ^^^^^^^ storage.modifier.cql
---                                                                                           ^^^ storage.modifier.cql
+--                                                                                   ^^^^^^^ keyword.other.sql
+--                                                                                           ^^^ keyword.other.sql
 --                                                                                               ^ punctuation.section.group.begin.cql
 --                                                                                                ^ meta.column-name.sql
 --                                                                                                 ^ punctuation.separator.sequence.cql
@@ -1544,8 +1544,8 @@ CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a IS NOT NULL AND b IS N
 --                                                                          ^^ keyword.operator.comparison.sql
 --                                                                             ^^^ keyword.operator.logical.sql
 --                                                                                 ^^^^ constant.language.null.sql
---                                                                                      ^^^^^^^ storage.modifier.cql
---                                                                                              ^^^ storage.modifier.cql
+--                                                                                      ^^^^^^^ keyword.other.sql
+--                                                                                              ^^^ keyword.other.sql
 --                                                                                                  ^ punctuation.section.group.begin.cql
 --                                                                                                   ^ meta.column-name.sql
 --                                                                                                    ^ punctuation.separator.sequence.cql
@@ -1593,12 +1593,12 @@ CREATE MATERIALIZED VIEW mv AS SELECT a FROM t WHERE a IS NOT NULL PRIMARY
 --                                                     ^^ keyword.operator.comparison.sql
 --                                                        ^^^ keyword.operator.logical.sql
 --                                                            ^^^^ constant.language.null.sql
---                                                                 ^^^^^^^ storage.modifier.cql
+--                                                                 ^^^^^^^ keyword.other.sql
   KEY (a);
 -- <- meta.statement.create.sql meta.view.sql
 --^^^^^^^ meta.statement.create.sql meta.view.sql
 --       ^ - meta.statement
---^^^ storage.modifier.cql
+--^^^ keyword.other.sql
 --    ^ punctuation.section.group.begin.cql
 --     ^ meta.column-name.sql
 --      ^ punctuation.section.group.end.cql
@@ -1828,8 +1828,8 @@ CREATE TABLE IF NOT EXISTS userpermissions_by_userid (
     PRIMARY KEY(userid)
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ storage.modifier.sql
---          ^^^ storage.modifier.cql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --             ^ punctuation.section.group.begin.cql
 --              ^^^^^^ meta.column-name.sql
 --                    ^ punctuation.section.group.end.cql
@@ -1870,8 +1870,8 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
     PRIMARY KEY(userid, other_id)
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ storage.modifier.sql
---          ^^^ storage.modifier.cql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --             ^ punctuation.section.group.begin.cql
 --              ^^^^^^ meta.column-name.sql
 --                    ^ punctuation.separator.sequence.cql
@@ -1914,8 +1914,8 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
     PRIMARY KEY ((userid), other_id)
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ storage.modifier.sql
---          ^^^ storage.modifier.cql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --              ^ punctuation.section.group.begin.cql
 --               ^ punctuation.section.group.begin.sql
 --                ^^^^^^ meta.column-name.sql
@@ -1960,8 +1960,8 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
     PRIMARY KEY ((userid, other_id), test)
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ storage.modifier.sql
---          ^^^ storage.modifier.cql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --              ^ punctuation.section.group.begin.cql
 --               ^ punctuation.section.group.begin.sql
 --                ^^^^^^ meta.column-name.sql
@@ -2017,8 +2017,8 @@ CREATE TABLE IF NOT EXISTS date_by_userid (
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create meta.table.sql meta.group.table-columns
 --  ^^^^^^ meta.column-name
 --         ^^^^ storage.type
---              ^^^^^^^ storage.modifier
---                      ^^^ storage.modifier
+--              ^^^^^^^ keyword.other.sql
+--                      ^^^ keyword.other.sql
 --                         ^ punctuation.separator.sequence
     "date" timestamp
 -- <- meta.statement.create.sql meta.table.sql
@@ -2066,10 +2066,10 @@ CREATE TABLE IF NOT EXISTS someentity_by_somefield (
 --  ^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --               ^^^^ storage.type.sql
 PRIMARY KEY (entityid, datecreated, somefield)
--- <- meta.statement.create.sql meta.table.sql storage.modifier.sql
+-- <- meta.statement.create.sql meta.table.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---^^^^^ storage.modifier.sql
---      ^^^ storage.modifier.sql
+--^^^^^ keyword.other.sql
+--      ^^^ keyword.other.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^^^ meta.column-name.sql
 --                   ^ punctuation.separator.sequence.sql
@@ -2152,8 +2152,8 @@ CREATE TABLE myschema.users (
    PRIMARY KEY (userID)
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
--- ^^^^^^^ storage.modifier.sql
---         ^^^ storage.modifier.cql
+-- ^^^^^^^ keyword.other.sql
+--         ^^^ keyword.other.sql
 --             ^ punctuation.section.group.begin.cql
 --              ^^^^^^ meta.column-name.sql
 --                    ^ punctuation.section.group.end.cql
@@ -2181,8 +2181,8 @@ CREATE TABLE t (a int, b text, PRIMARY KEY ((a), b)) WITH CLUSTERING ORDER BY (b
 --                     ^ meta.column-name.sql variable.other.member.declaration.sql
 --                       ^^^^ storage.type.sql
 --                           ^ punctuation.separator.sequence.sql
---                             ^^^^^^^ storage.modifier.sql
---                                     ^^^ storage.modifier.cql
+--                             ^^^^^^^ keyword.other.sql
+--                                     ^^^ keyword.other.sql
 --                                         ^ punctuation.section.group.begin.cql
 --                                          ^ punctuation.section.group.begin.sql
 --                                           ^ meta.column-name.sql
@@ -2213,8 +2213,8 @@ CREATE TABLE t (a int PRIMARY KEY);
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
---                    ^^^^^^^ storage.modifier.sql
---                            ^^^ storage.modifier.sql
+--                    ^^^^^^^ keyword.other.sql
+--                            ^^^ keyword.other.sql
 --                               ^ punctuation.section.group.end.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -2231,8 +2231,8 @@ CREATE TABLE t (a int PRIMARY KEY) WITH comment = 'x' AND gc_grace_seconds = 0;
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
---                    ^^^^^^^ storage.modifier.sql
---                            ^^^ storage.modifier.sql
+--                    ^^^^^^^ keyword.other.sql
+--                            ^^^ keyword.other.sql
 --                               ^ punctuation.section.group.end.sql
 --                                 ^^^^ keyword.other.sql
 --                                      ^^^^^^^ variable.parameter.sql
@@ -2261,8 +2261,8 @@ CREATE TABLE t (
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^ meta.column-name.sql variable.other.member.declaration.sql
 --    ^^^^^ storage.type.sql
---          ^^^^^^^ storage.modifier.sql
---                  ^^^ storage.modifier.sql
+--          ^^^^^^^ keyword.other.sql
+--                  ^^^ keyword.other.sql
 --                     ^ punctuation.separator.sequence.sql
     b bigint,
 -- <- meta.statement.create.sql meta.table.sql
@@ -2346,8 +2346,8 @@ CREATE TABLE t (a int PRIMARY KEY, b text STATIC, v vector<float, 3>);
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
---                    ^^^^^^^ storage.modifier.sql
---                            ^^^ storage.modifier.sql
+--                    ^^^^^^^ keyword.other.sql
+--                            ^^^ keyword.other.sql
 --                               ^ punctuation.separator.sequence.sql
 --                                 ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                   ^^^^ storage.type.sql
@@ -2381,8 +2381,8 @@ CREATE TABLE t (a int, b int, PRIMARY KEY (a, b)) WITH COMPACT STORAGE AND comme
 --                     ^ meta.column-name.sql variable.other.member.declaration.sql
 --                       ^^^ storage.type.sql
 --                          ^ punctuation.separator.sequence.sql
---                            ^^^^^^^ storage.modifier.sql
---                                    ^^^ storage.modifier.cql
+--                            ^^^^^^^ keyword.other.sql
+--                                    ^^^ keyword.other.sql
 --                                        ^ punctuation.section.group.begin.cql
 --                                         ^ meta.column-name.sql
 --                                          ^ punctuation.separator.sequence.cql
@@ -2413,12 +2413,12 @@ CREATE TABLE t (a int, PRIMARY
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
 --                   ^ punctuation.separator.sequence.sql
---                     ^^^^^^^ storage.modifier.sql
+--                     ^^^^^^^ keyword.other.sql
   KEY (a)) WITH COMPACT
 -- <- meta.statement.create.sql meta.table.sql - meta.clause.with
 --^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.clause.with
 --         ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
---^^^ storage.modifier.cql
+--^^^ keyword.other.sql
 --    ^ punctuation.section.group.begin.cql
 --     ^ meta.column-name.sql
 --      ^ punctuation.section.group.end.cql

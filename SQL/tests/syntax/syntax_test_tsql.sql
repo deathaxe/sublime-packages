@@ -63,8 +63,8 @@ DECLARE @MyTableVar table(
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                      ^ - meta.statement
---  ^^^^^^^ storage.modifier.sql
---          ^^^ storage.modifier.sql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --              ^ punctuation.section.group.begin.sql
 --               ^^^^^ meta.column-name.sql
 --                    ^ punctuation.section.group.end.sql
@@ -4685,15 +4685,15 @@ ADD CONSTRAINT fk_inv_product_id
     FOREIGN KEY (product_id)
 -- <- meta.statement.alter.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
---  ^^^^^^^ storage.modifier
---          ^^^ storage.modifier
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --              ^ punctuation.section.group.begin
 --               ^^^^^^^^^^ meta.column-name
 --                         ^ punctuation.section.group.end.sql
     REFERENCES products (product_id)
 -- <- meta.statement.alter.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
---  ^^^^^^^^^^ storage.modifier
+--  ^^^^^^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin
 --                       ^^^^^^^^^^ meta.column-name
 --                                 ^ punctuation.section.group.end
@@ -4730,13 +4730,13 @@ ALTER TABLE a.b WITH CHECK
 -- <- meta.statement.alter.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                ^ - meta.statement
---  ^^^^^^^ storage.modifier.sql
---          ^^^ storage.modifier.sql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --              ^^^^^^^^^ meta.group.table-columns.sql
 --              ^ punctuation.section.group.begin.sql
 --               ^^^^^^^ meta.column-name.sql
 --                      ^ punctuation.section.group.end.sql
---                        ^^^^^^^^^^ storage.modifier.sql
+--                        ^^^^^^^^^^ keyword.other.sql
 --                                   ^ meta.table-name.sql
 --                                    ^ meta.table-name.sql punctuation.accessor.dot.sql
 --                                     ^ meta.table-name.sql
@@ -4763,12 +4763,12 @@ ALTER TABLE t WITH NOCHECK ADD CONSTRAINT fk FOREIGN KEY (a) REFERENCES u (a);
 --                         ^^^ keyword.other.verb.sql
 --                             ^^^^^^^^^^ keyword.other.sql
 --                                        ^^ meta.constraint-name.sql
---                                           ^^^^^^^ storage.modifier.sql
---                                                   ^^^ storage.modifier.sql
+--                                           ^^^^^^^ keyword.other.sql
+--                                                   ^^^ keyword.other.sql
 --                                                       ^ punctuation.section.group.begin.sql
 --                                                        ^ meta.column-name.sql
 --                                                         ^ punctuation.section.group.end.sql
---                                                           ^^^^^^^^^^ storage.modifier.sql
+--                                                           ^^^^^^^^^^ keyword.other.sql
 --                                                                      ^ meta.table-name.sql
 --                                                                        ^ punctuation.section.group.begin.sql
 --                                                                         ^ meta.column-name.sql
@@ -4995,7 +4995,7 @@ ALTER TABLE e ADD CONNECTION (a TO b), CONSTRAINT c CONNECTION (b TO a) ON DELET
 --                                                                                       ^ - meta.statement - meta.table
 --                ^^^^^^^^^^ storage.modifier.tsql
 --                              ^^ keyword.other.sql
---                                     ^^^^^^^^^^ storage.modifier.sql
+--                                     ^^^^^^^^^^ keyword.other.sql
 --                                                  ^^^^^^^^^^ storage.modifier.tsql
 --                                                                   ^ meta.table-name.sql
 --                                                                      ^^ keyword.other.sql
@@ -5102,7 +5102,7 @@ ALTER TABLE t NOCHECK CONSTRAINT c;
 ALTER TABLE t ADD a int, CHECK (a > 0);
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                    ^ - meta.statement
---                       ^^^^^ - keyword.other.verb
+--                       ^^^^^ keyword.other.verb.sql
 
 -- ALTER TABLE <table name> ENABLE TRIGGER ALL
 ALTER TABLE t ENABLE TRIGGER ALL;
@@ -5207,12 +5207,12 @@ SET NOCOUNT ON;
 
 -- ALTER TABLE <table name> ADD <column definition> , CHECK ( <condition> )
 ALTER TABLE t ADD a int, CHECK (a > 0);
---                       ^^^^^ keyword.other.sql - keyword.other.verb - support.function
+--                       ^^^^^ keyword.other.verb.sql - support.function
 --                     ^ punctuation.separator.sequence.sql
 
 -- ALTER TABLE <table name> ADD <column definition> , CHECK split over lines
 ALTER TABLE t ADD a int, CHECK
---                       ^^^^^ keyword.other.sql - keyword.other.verb
+--                       ^^^^^ keyword.other.verb.sql
 (a > 0);
 -- <- meta.statement.alter.sql meta.table.sql
 
@@ -13133,7 +13133,7 @@ CREATE TABLE t (a int,
 --                                                                                           ^ punctuation.terminator.statement.sql - meta.statement
 --^^^^^ keyword.other.sql
 --      ^^ meta.index-name.sql - variable - support
---         ^^^^^^ storage.modifier.sql
+--         ^^^^^^ keyword.other.sql
 --                ^^^^^^^^^^^^ storage.modifier.tsql
 --                             ^ punctuation.section.group.begin.sql
 --                              ^ meta.column-name.sql - variable
@@ -13313,7 +13313,7 @@ CREATE TABLE dbo.T1
         CONSTRAINT default_name DEFAULT ('my column default'),
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---      ^^^^^^^^^^ storage.modifier
+--      ^^^^^^^^^^ keyword.other.sql
 --                ^ - meta.constraint-name
 --                 ^^^^^^^^^^^^ meta.constraint-name
 --                             ^ - meta.constraint-name
@@ -13496,10 +13496,10 @@ CREATE TABLE a.b (
         CONSTRAINT pk_b PRIMARY KEY,
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---      ^^^^^^^^^^ storage.modifier.sql
+--      ^^^^^^^^^^ keyword.other.sql
 --                 ^^^^ meta.constraint-name.sql
---                      ^^^^^^^ storage.modifier.sql
---                              ^^^ storage.modifier.sql
+--                      ^^^^^^^ keyword.other.sql
+--                              ^^^ keyword.other.sql
 --                                 ^ punctuation.separator.sequence.sql
     external_id varchar(256) NOT NULL
 -- <- meta.statement.create.sql meta.table.sql
@@ -13514,9 +13514,9 @@ CREATE TABLE a.b (
         CONSTRAINT uq_b_external_id UNIQUE,
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---      ^^^^^^^^^^ storage.modifier.sql
+--      ^^^^^^^^^^ keyword.other.sql
 --                 ^^^^^^^^^^^^^^^^ meta.constraint-name.sql
---                                  ^^^^^^ storage.modifier.sql
+--                                  ^^^^^^ keyword.other.sql
 --                                        ^ punctuation.separator.sequence.sql
     name        varchar(512) NOT NULL
 -- <- meta.statement.create.sql meta.table.sql
@@ -13551,8 +13551,8 @@ CREATE TABLE dbo.t (id INT IDENTITY(1,1) PRIMARY KEY, n NVARCHAR(50)) ON [PRIMAR
 --                                   ^ punctuation.separator.sequence.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.section.group.end.sql
---                                       ^^^^^^^ storage.modifier.sql
---                                               ^^^ storage.modifier.sql
+--                                       ^^^^^^^ keyword.other.sql
+--                                               ^^^ keyword.other.sql
 --                                                  ^ punctuation.separator.sequence.sql
 --                                                    ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                      ^^^^^^^^ storage.type.sql
@@ -13669,17 +13669,17 @@ CREATE TABLE t (a INT CONSTRAINT pk PRIMARY KEY NONCLUSTERED, b INT NOT NULL UNI
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
---                    ^^^^^^^^^^ storage.modifier.sql
+--                    ^^^^^^^^^^ keyword.other.sql
 --                               ^^ meta.constraint-name.sql
---                                  ^^^^^^^ storage.modifier.sql
---                                          ^^^ storage.modifier.sql
+--                                  ^^^^^^^ keyword.other.sql
+--                                          ^^^ keyword.other.sql
 --                                              ^^^^^^^^^^^^ storage.modifier.tsql
 --                                                          ^ punctuation.separator.sequence.sql
 --                                                            ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                              ^^^ storage.type.sql
 --                                                                  ^^^ keyword.operator.logical.sql
 --                                                                      ^^^^ constant.language.null.sql
---                                                                           ^^^^^^ storage.modifier.sql
+--                                                                           ^^^^^^ keyword.other.sql
 --                                                                                  ^^^^^^^^^ storage.modifier.tsql
 --                                                                                           ^ punctuation.section.group.end.sql
 --                                                                                            ^ punctuation.terminator.statement.sql
@@ -13698,9 +13698,9 @@ CREATE TABLE t (a INT, CONSTRAINT uq UNIQUE NONCLUSTERED (a));
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
 --                   ^ punctuation.separator.sequence.sql
---                     ^^^^^^^^^^ storage.modifier.sql
+--                     ^^^^^^^^^^ keyword.other.sql
 --                                ^^ meta.constraint-name.sql
---                                   ^^^^^^ storage.modifier.sql
+--                                   ^^^^^^ keyword.other.sql
 --                                          ^^^^^^^^^^^^ storage.modifier.tsql
 --                                                       ^ punctuation.section.group.begin.sql
 --                                                        ^ meta.column-name.sql
@@ -13863,7 +13863,7 @@ CREATE TABLE dbo.bought (
 --  ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.sql - meta.function-call
 --                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.sql
 --                                                               ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group.sql
---  ^^^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^^^^ keyword.other.sql
 --             ^^ meta.constraint-name.sql
 --                ^^^^^^^^^^ storage.modifier.tsql
 --                           ^ punctuation.section.group.begin.sql
@@ -16552,7 +16552,7 @@ DROP DATABASE SCOPED CONFIGURATION c;
 
 -- DROP CONSTRAINT <constraint name> (no statement: a clause of ALTER TABLE)
 DROP CONSTRAINT x;
---   ^^^^^^^^^^ - keyword.other
+--   ^^^^^^^^^^ keyword.other.sql
 --              ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -21155,7 +21155,7 @@ CREATE TABLE [dbo].[be_Categories](
 --                                  ^^^^^^^^^^ storage.modifier
 --                                             ^^^ keyword.operator.logical
 --                                                 ^^^^ constant.language.null
---                                                      ^^^^^^^^^^ storage.modifier
+--                                                      ^^^^^^^^^^ keyword.other.sql
 --                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.constraint-name
 --                                                                                               ^^^^^^^ keyword.other.sql
 --                                                                                                       ^ punctuation.section.group.begin
@@ -21203,10 +21203,10 @@ CREATE TABLE [dbo].[be_Categories](
     CONSTRAINT [PK_be_Categories] PRIMARY KEY CLUSTERED
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^ storage.modifier
+--  ^^^^^^^^^^ keyword.other.sql
 --             ^^^^^^^^^^^^^^^^^^ meta.constraint-name
---                                ^^^^^^^ storage.modifier
---                                        ^^^ storage.modifier
+--                                ^^^^^^^ keyword.other.sql
+--                                        ^^^ keyword.other.sql
 --                                            ^^^^^^^^^ storage.modifier
     (
 -- <- meta.statement.create.sql meta.table.sql
@@ -21285,7 +21285,7 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
 --                              ^^^^^^^^^^ storage.modifier.tsql
 --                                         ^^^ keyword.operator.logical.sql
 --                                             ^^^^ constant.language.null.sql
---                                                  ^^^^^^^^^^ storage.modifier.sql
+--                                                  ^^^^^^^^^^ keyword.other.sql
 --                                                             ^ meta.constraint-name.sql punctuation.definition.identifier.begin.sql
 --                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.constraint-name.sql
 --                                                                                         ^ meta.constraint-name.sql punctuation.definition.identifier.end.sql
@@ -21335,10 +21335,10 @@ CREATE TABLE [dbo].[table_with_constraint_following_derived_column](
     CONSTRAINT [PK_be_Categories] PRIMARY KEY CLUSTERED
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^ storage.modifier
+--  ^^^^^^^^^^ keyword.other.sql
 --             ^^^^^^^^^^^^^^^^^^ meta.constraint-name
---                                ^^^^^^^ storage.modifier
---                                        ^^^ storage.modifier
+--                                ^^^^^^^ keyword.other.sql
+--                                        ^^^ keyword.other.sql
 --                                            ^^^^^^^^^ storage.modifier
     (
 -- <- meta.statement.create.sql meta.table.sql
@@ -21408,8 +21408,8 @@ CREATE TABLE [Employee](
 --              ^^^^^ storage.type
 --                    ^^^ keyword.operator.logical
 --                        ^^^^ constant.language.null
---                             ^^^^^^^ storage.modifier
---                                     ^^^ storage.modifier
+--                             ^^^^^^^ keyword.other.sql
+--                                     ^^^ keyword.other.sql
 --                                        ^ punctuation.separator.sequence
    [FirstName] VARCHAR(250) NOT NULL,
 -- <- meta.statement.create.sql meta.table.sql
@@ -21447,7 +21447,7 @@ CREATE TABLE [Employee](
 --                 ^^^^ storage.type.sql
 --                      ^^^ keyword.operator.logical
 --                          ^^^^ constant.language.null
---                               ^^^^^^^^^^ storage.modifier
+--                               ^^^^^^^^^^ keyword.other.sql
 --                                          ^^^^^^^^^^^^ meta.table-name
 --                                                      ^ punctuation.section.group.begin
 --                                                       ^^^^^^^^^^^^ meta.column-name
@@ -25407,8 +25407,8 @@ CREATE TABLE Department
 --                          ^ storage.type.sql punctuation.section.group.end.tsql
 --                            ^^^ keyword.operator.logical.sql
 --                                ^^^^ constant.language.null.sql
---                                     ^^^^^^^ storage.modifier.sql
---                                             ^^^ storage.modifier.sql
+--                                     ^^^^^^^ keyword.other.sql
+--                                             ^^^ keyword.other.sql
 --                                                 ^^^^^^^^^ storage.modifier.tsql
 --                                                          ^ punctuation.separator.sequence.sql
     DepartmentName VARCHAR(50) NOT NULL,
@@ -30229,8 +30229,8 @@ CREATE TABLE foo (id [int] PRIMARY KEY, [test me] [varchar] (5))
 --               ^ punctuation.section.group.begin
 --                ^^ meta.column-name
 --                   ^^^^^ storage.type
---                         ^^^^^^^ storage.modifier
---                                 ^^^ storage.modifier
+--                         ^^^^^^^ keyword.other.sql
+--                                 ^^^ keyword.other.sql
 --                                    ^ punctuation.separator.sequence
 --                                      ^^^^^^^^^ meta.column-name
 --                                                ^^^^^^^^^^^^^ storage.type
@@ -30254,8 +30254,8 @@ CREATE TABLE foo ([int] [int] PRIMARY KEY, [test'hello¬world'@"me"] [varchar] (
 --                 ^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                    ^ meta.column-name.sql variable.other.member.declaration.sql punctuation.definition.identifier.end.sql
 --                      ^^^^^ storage.type
---                            ^^^^^^^ storage.modifier.sql
---                                    ^^^ storage.modifier.sql
+--                            ^^^^^^^ keyword.other.sql
+--                                    ^^^ keyword.other.sql
 --                                       ^ punctuation.separator.sequence.sql
 --                                         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.column-name
 --                                                                  ^ storage.type.sql
@@ -30620,9 +30620,9 @@ ADD SIGNATURE TO p BY CERTIFICATE c WITH SIGNATURE = 0x12;
 CREATE VIEW v AS SELECT 1 AS a WITH
 --                             ^^^^ meta.clause.with.sql keyword.other.sql
 CHECK
---^^^ storage.modifier.sql
+--^^^ keyword.other.verb.sql
 OPTION;
---^^^^ storage.modifier.sql
+--^^^^ keyword.other.sql
 
 -- SELECT TOP <n> WITH TIES (split over lines)
 SELECT TOP 5 WITH

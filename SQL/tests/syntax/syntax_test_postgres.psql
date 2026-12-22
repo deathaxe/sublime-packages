@@ -479,7 +479,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0) NOT VALID;
 --             ^^^ keyword.other.verb.sql
 --                 ^^^^^^^^^^ keyword.other.sql
 --                            ^ meta.constraint-name.sql
---                              ^^^^^ keyword.other.sql
+--                              ^^^^^ keyword.other.verb.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^^ meta.column-name.sql
 --                                           ^ keyword.operator.comparison.sql
@@ -1464,7 +1464,7 @@ ALTER POLICY p ON t TO bob USING (a > 0) WITH CHECK (b = 1);
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.section.group.end.sql
 --                                       ^^^^ keyword.other.sql
---                                            ^^^^^ keyword.other.sql
+--                                            ^^^^^ keyword.other.verb.sql
 --                                                  ^ punctuation.section.group.begin.sql
 --                                                   ^ meta.column-name.sql
 --                                                     ^ keyword.operator.comparison.sql
@@ -2167,7 +2167,7 @@ ALTER TABLE mytable ADD flag VARCHAR(1) CHECK (code IN ('A', 'B', 'C')) DEFAULT 
 --                  ^^^ keyword.other.verb.sql
 --                      ^^^^ meta.column-name.sql
 --                           ^^^^^^^^^^ storage.type.sql
---                                      ^^^^^ keyword.other.sql
+--                                      ^^^^^ keyword.other.verb.sql
 --                                            ^^^^^^^^^ meta.group.sql - meta.group meta.group
 --                                            ^ punctuation.section.group.begin.sql
 --                                             ^^^^ meta.column-name.sql
@@ -5145,7 +5145,7 @@ CREATE DOMAIN d AS int DEFAULT 0 NOT NULL CHECK (VALUE > 0);
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^^^ keyword.operator.logical.sql
 --                                   ^^^^ constant.language.null.sql
---                                        ^^^^^ keyword.other.sql
+--                                        ^^^^^ keyword.other.verb.sql
 --                                              ^ punctuation.section.group.begin.sql
 --                                               ^^^^^ meta.column-name.sql
 --                                                     ^ keyword.operator.comparison.sql
@@ -8873,7 +8873,7 @@ CREATE POLICY p ON t AS PERMISSIVE FOR SELECT TO bob, PUBLIC USING (a > 0) WITH 
 --                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                       ^ punctuation.section.group.end.sql
 --                                                                         ^^^^ keyword.other.sql
---                                                                              ^^^^^ keyword.other.sql
+--                                                                              ^^^^^ keyword.other.verb.sql
 --                                                                                    ^ punctuation.section.group.begin.sql
 --                                                                                     ^ meta.column-name.sql
 --                                                                                       ^ keyword.operator.comparison.sql
@@ -10182,9 +10182,9 @@ CREATE TABLE IF NOT EXISTS public.dropzone_details
     CONSTRAINT id_name_uix UNIQUE (id, name)
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^ storage.modifier
+--  ^^^^^^^^^^ keyword.other.sql
 --             ^^^^^^^^^^^ meta.constraint-name
---                         ^^^^^^ storage.modifier.sql
+--                         ^^^^^^ keyword.other.sql
 --                                ^^^^^^^^^^ meta.group.table-columns.sql meta.group.table-columns.sql
 --                                ^ punctuation.section.group.begin
 --                                 ^^ meta.column-name - variable.other.member.declaration
@@ -10431,7 +10431,7 @@ CREATE TABLE example_table (
          CONSTRAINT check_first_name
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---       ^^^^^^^^^^ storage.modifier
+--       ^^^^^^^^^^ keyword.other.sql
 --                  ^^^^^^^^^^^^^^^^ meta.constraint-name
          ( first_name ~* '^[a-z]+$')
 -- <- meta.statement.create.sql meta.table.sql
@@ -10465,8 +10465,8 @@ CREATE TABLE test1 (
 --                                 ^^^^^^ storage.modifier.sql
 --                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^^^^^^^^ storage.modifier.sql
---                                                    ^^^^^^^ storage.modifier.sql
---                                                            ^^^ storage.modifier.sql
+--                                                    ^^^^^^^ keyword.other.sql
+--                                                            ^^^ keyword.other.sql
 --                                                               ^ punctuation.separator.sequence.sql
     name          varchar(500)  NOT NULL PRIMARY KEY,
 -- <- meta.statement.create.sql meta.table.sql
@@ -10479,8 +10479,8 @@ CREATE TABLE test1 (
 --                           ^ punctuation.definition.parens.end.sql
 --                              ^^^ keyword.operator.logical.sql
 --                                  ^^^^ constant.language.null.sql
---                                       ^^^^^^^ storage.modifier.sql
---                                               ^^^ storage.modifier.sql
+--                                       ^^^^^^^ keyword.other.sql
+--                                               ^^^ keyword.other.sql
 --                                                  ^ punctuation.separator.sequence.sql
     description   varchar       NOT NULL DEFAULT '',
 -- <- meta.statement.create.sql meta.table.sql
@@ -10522,7 +10522,7 @@ CREATE TABLE test2 (
 --                          ^^^^^^^^^^^^ storage.type
 --                                        ^^^ keyword.operator.logical
 --                                            ^^^^ constant.language.null
---                                                 ^^^^^^^^^^ storage.modifier
+--                                                 ^^^^^^^^^^ keyword.other.sql
 --                                                            ^^^^^ meta.table-name
 --                                                                 ^ punctuation.section.group.begin
 --                                                                  ^^^^ meta.column-name
@@ -10537,8 +10537,8 @@ CREATE TABLE test2 (
     PRIMARY KEY(test1name)
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ storage.modifier.sql
---          ^^^ storage.modifier.sql
+--  ^^^^^^^ keyword.other.sql
+--          ^^^ keyword.other.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^^^^^^^^^ meta.column-name.sql
 --                       ^ punctuation.section.group.end.sql
@@ -10686,8 +10686,8 @@ CREATE TABLE t (id serial PRIMARY KEY) PARTITION BY RANGE (id);
 --             ^ punctuation.section.group.begin.sql
 --              ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                 ^^^^^^ storage.type.sql
---                        ^^^^^^^ storage.modifier.sql
---                                ^^^ storage.modifier.sql
+--                        ^^^^^^^ keyword.other.sql
+--                                ^^^ keyword.other.sql
 --                                   ^ punctuation.section.group.end.sql
 --                                     ^^^^^^^^^ keyword.other.sql
 --                                               ^^ keyword.other.sql
@@ -11488,7 +11488,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t FOR EACH ROW EXECUTE FUNCTION f()
 --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --                                                                              ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ entity.name.struct.other.sql
 --                           ^^^^^ keyword.other.sql
@@ -11515,7 +11515,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT OR UPDATE OF a, b OR DELETE ON s.t FOR
 --                                                                                                           ^^ meta.statement.create.sql meta.trigger.sql meta.function-call.sql meta.group.sql
 --                                                                                                             ^ - meta.statement - meta.function-call - meta.group - meta.trigger
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ entity.name.struct.other.sql
 --                           ^^^^^ keyword.other.sql
@@ -11552,7 +11552,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER UPDATE ON t FROM s.r FOR EACH ROW EXECUTE FUN
 --                                                                                     ^^ meta.statement.create.sql meta.trigger.sql meta.function-call.sql meta.group.sql
 --                                                                                       ^ - meta.statement - meta.function-call - meta.group - meta.trigger
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ entity.name.struct.other.sql
 --                           ^^^^^ keyword.other.sql
@@ -11583,7 +11583,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t NOT DEFERRABLE FOR EACH ROW EXECU
 --                                                                                           ^^ meta.statement.create.sql meta.trigger.sql meta.function-call.sql meta.group.sql
 --                                                                                             ^ - meta.statement - meta.function-call - meta.group - meta.trigger
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ entity.name.struct.other.sql
 --                           ^^^^^ keyword.other.sql
@@ -11612,7 +11612,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t DEFERRABLE INITIALLY DEFERRED FOR
 --                                                                                                          ^^ meta.statement.create.sql meta.trigger.sql meta.function-call.sql meta.group.sql
 --                                                                                                            ^ - meta.statement - meta.function-call - meta.group - meta.trigger
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ entity.name.struct.other.sql
 --                           ^^^^^ keyword.other.sql
@@ -11642,7 +11642,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT ON t INITIALLY IMMEDIATE ENFORCED FOR 
 --                                                                                                    ^^ meta.statement.create.sql meta.trigger.sql meta.function-call.sql meta.group.sql
 --                                                                                                      ^ - meta.statement - meta.function-call - meta.group - meta.trigger
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ entity.name.struct.other.sql
 --                           ^^^^^ keyword.other.sql
@@ -11673,7 +11673,7 @@ CREATE CONSTRAINT TRIGGER tr AFTER DELETE ON t FOR EACH ROW WHEN (OLD.a > 0) EXE
 --                                                                                             ^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.function-call.sql meta.group.sql
 --                                                                                                     ^ - meta.statement - meta.function-call - meta.group - meta.trigger
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ entity.name.struct.other.sql
 --                           ^^^^^ keyword.other.sql
@@ -11709,7 +11709,7 @@ CREATE CONSTRAINT TRIGGER tr
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
 --                ^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ entity.name.struct.other.sql
     AFTER INSERT OR UPDATE
@@ -12084,8 +12084,8 @@ CREATE VIEW v AS SELECT a FROM t WITH LOCAL CHECK OPTION;
 --                             ^ meta.table-name.sql
 --                               ^^^^ keyword.other.sql
 --                                    ^^^^^ storage.modifier.sql
---                                          ^^^^^ storage.modifier.sql
---                                                ^^^^^^ storage.modifier.sql
+--                                          ^^^^^ keyword.other.verb.sql
+--                                                ^^^^^^ keyword.other.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- CREATE TEMPORARY VIEW <view name> ( <column name> [ , ... ] ) AS <query expression>
@@ -13073,7 +13073,7 @@ DROP COLUMN x;
 
 -- DROP CONSTRAINT <constraint name> (no statement: a clause of ALTER TABLE)
 DROP CONSTRAINT x;
---   ^^^^^^^^^^ - keyword.other
+--   ^^^^^^^^^^ keyword.other.sql
 --              ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------

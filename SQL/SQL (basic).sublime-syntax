@@ -664,7 +664,7 @@ contexts:
     # <element table key clause> ::= KEY ( <column name list> )
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - match: \b(?i:key)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       push: column-name-list
     # <source vertex table> ::= SOURCE [ KEY ( <column name list> ) REFERENCES ]
     #   <table alias> [ ( <column name list> ) ]
@@ -746,7 +746,7 @@ contexts:
 
   graph-vertex-table-reference:
     - match: \b(?i:key)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       set:
         - maybe-graph-vertex-table-references-clause
         - column-name-list
@@ -1044,9 +1044,14 @@ contexts:
     # <with or without data> ::= WITH NO DATA | WITH DATA
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#levels-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-data
+    - match: \b(?i:check)\b
+      scope: keyword.other.verb.sql
     - match: \b{{create_query_option_modifiers}}\b
       scope: storage.modifier.sql
-    - match: \b(?i:option|data)\b
+    - match: \b(?i:option)\b
+      scope: keyword.other.sql
+      pop: 1
+    - match: \b(?i:data)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
@@ -5631,7 +5636,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-constraint-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name-definition
     - match: \b(?i:constraint)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       push: expect-constraint-name
 
   new-specifications:
@@ -5989,13 +5994,13 @@ contexts:
     # <check constraint definition> ::= CHECK ( <search condition> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#check-constraint-definition
     - match: \b(?i:check)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: maybe-group
     # <unique specification> ::= UNIQUE | PRIMARY KEY
     # (KEY alone is MySQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-specification
     - match: \b(?i:primary|key)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
     # <referential triggered action> ::= ON UPDATE <referential action>
     #   | ON DELETE <referential action>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-triggered-action
@@ -6012,13 +6017,13 @@ contexts:
     #   <references specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-constraint-definition
     - match: \b(?i:foreign)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       push: inside-foreign-key-clause
     # <unique constraint definition> ::= <unique specification> ( <column name list> )
     #   | UNIQUE ( VALUE )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-constraint-definition
     - match: \b(?i:unique)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       push:
         - maybe-column-name-list
         - maybe-unique-null-treatment
@@ -6033,7 +6038,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#references-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-action
     - match: \b(?i:references)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       push:
         - maybe-match-clause
         - maybe-column-name-list
@@ -6079,7 +6084,7 @@ contexts:
 
   inside-foreign-key-clause:
     - match: \b(?i:key)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
       set: maybe-column-name-list
     - include: else-pop
 

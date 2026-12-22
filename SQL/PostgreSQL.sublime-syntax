@@ -39,7 +39,7 @@ contexts:
     # (CONSTRAINT is an object type of ALTER | DROP ... CONSTRAINT, but a modifier here)
     - meta_prepend: true
     - match: \b(?i:constraint)\b
-      scope: storage.modifier.sql
+      scope: keyword.other.sql
     - include: pgsql-create-access-method
     - include: pgsql-create-aggregate
     - include: pgsql-create-conversion
@@ -641,7 +641,7 @@ contexts:
 
   pgsql-inside-policy-with-clause:
     - match: \b(?i:check)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: maybe-group
     - include: else-pop
 

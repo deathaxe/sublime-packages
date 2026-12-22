@@ -815,7 +815,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0);
 --             ^^^ keyword.other.verb.sql
 --                 ^^^^^^^^^^ keyword.other.sql
 --                            ^ meta.constraint-name.sql
---                              ^^^^^ keyword.other.sql
+--                              ^^^^^ keyword.other.verb.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^^^^^ meta.column-name.sql
 --                                           ^ keyword.operator.comparison.sql
@@ -1030,7 +1030,7 @@ ALTER PROPERTY GRAPH g ADD VERTEX TABLES (person KEY (id));
 --                                ^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^^^^^^ meta.table-name.sql
---                                               ^^^ storage.modifier.sql
+--                                               ^^^ keyword.other.sql
 --                                                   ^ punctuation.section.group.begin.sql
 --                                                    ^^ meta.column-name.sql
 --                                                      ^ punctuation.section.group.end.sql
@@ -1325,7 +1325,7 @@ ALTER TABLE t ADD CONSTRAINT c UNIQUE NULLS NOT DISTINCT (a);
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^ meta.constraint-name.sql
---                             ^^^^^^ storage.modifier.sql
+--                             ^^^^^^ keyword.other.sql
 --                                    ^^^^^ storage.modifier.sql
 --                                          ^^^ keyword.operator.logical.sql
 --                                              ^^^^^^^^ storage.modifier.sql
@@ -1474,7 +1474,7 @@ ALTER TABLE t ADD CONSTRAINT c CHECK (a > 0);
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^ meta.constraint-name.sql
---                             ^^^^^ keyword.other.sql
+--                             ^^^^^ keyword.other.verb.sql
 --                                   ^ punctuation.section.group.begin.sql
 --                                    ^ meta.column-name.sql
 --                                      ^ keyword.operator.comparison.sql
@@ -1495,12 +1495,12 @@ ALTER TABLE t ADD CONSTRAINT c FOREIGN KEY (a) REFERENCES u (a);
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^ meta.constraint-name.sql
---                             ^^^^^^^ storage.modifier.sql
---                                     ^^^ storage.modifier.sql
+--                             ^^^^^^^ keyword.other.sql
+--                                     ^^^ keyword.other.sql
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^ meta.column-name.sql
 --                                           ^ punctuation.section.group.end.sql
---                                             ^^^^^^^^^^ storage.modifier.sql
+--                                             ^^^^^^^^^^ keyword.other.sql
 --                                                        ^ meta.table-name.sql
 --                                                          ^ punctuation.section.group.begin.sql
 --                                                           ^ meta.column-name.sql
@@ -1519,8 +1519,8 @@ ALTER TABLE t ADD CONSTRAINT c PRIMARY KEY (a);
 --            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^ meta.constraint-name.sql
---                             ^^^^^^^ storage.modifier.sql
---                                     ^^^ storage.modifier.sql
+--                             ^^^^^^^ keyword.other.sql
+--                                     ^^^ keyword.other.sql
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^ meta.column-name.sql
 --                                           ^ punctuation.section.group.end.sql
@@ -1635,7 +1635,7 @@ ALTER TABLE t ADD CHECK (a > 0);
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
 --            ^^^ keyword.other.verb.sql
---                ^^^^^ keyword.other.sql
+--                ^^^^^ keyword.other.verb.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^ meta.column-name.sql
 --                         ^ keyword.operator.comparison.sql
@@ -1653,12 +1653,12 @@ ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES u (a);
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
 --            ^^^ keyword.other.verb.sql
---                ^^^^^^^ storage.modifier.sql
---                        ^^^ storage.modifier.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^^^ keyword.other.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ meta.column-name.sql
 --                              ^ punctuation.section.group.end.sql
---                                ^^^^^^^^^^ storage.modifier.sql
+--                                ^^^^^^^^^^ keyword.other.sql
 --                                           ^ meta.table-name.sql
 --                                             ^ punctuation.section.group.begin.sql
 --                                              ^ meta.column-name.sql
@@ -1675,8 +1675,8 @@ ALTER TABLE t ADD PRIMARY KEY (a);
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
 --            ^^^ keyword.other.verb.sql
---                ^^^^^^^ storage.modifier.sql
---                        ^^^ storage.modifier.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^^^ keyword.other.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ meta.column-name.sql
 --                              ^ punctuation.section.group.end.sql
@@ -2288,7 +2288,7 @@ CREATE ASSERTION a CHECK (NOT EXISTS (SELECT * FROM t));
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.sql
 --               ^ entity.name.struct.other.sql
---                 ^^^^^ keyword.other.sql
+--                 ^^^^^ keyword.other.verb.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^^^ keyword.operator.logical.sql
 --                            ^^^^^^ support.function.sql
@@ -2310,7 +2310,7 @@ CREATE ASSERTION a CHECK (1 = 1) INITIALLY DEFERRED;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.sql
 --               ^ entity.name.struct.other.sql
---                 ^^^^^ keyword.other.sql
+--                 ^^^^^ keyword.other.verb.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^ keyword.operator.comparison.sql
@@ -2593,7 +2593,7 @@ CREATE COLUMN x;
 
 -- CREATE CONSTRAINT <constraint name> (no statement: a clause of ALTER TABLE)
 CREATE CONSTRAINT x;
---     ^^^^^^^^^^ - keyword.other
+--     ^^^^^^^^^^ keyword.other.sql
 --                ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -2611,7 +2611,7 @@ CREATE DOMAIN d AS integer CHECK (VALUE > 0);
 --            ^ entity.name.struct.other.sql
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^^ storage.type.sql
---                         ^^^^^ keyword.other.sql
+--                         ^^^^^ keyword.other.verb.sql
 --                               ^ punctuation.section.group.begin.sql
 --                                ^^^^^ meta.column-name.sql
 --                                      ^ keyword.operator.comparison.sql
@@ -2668,9 +2668,9 @@ CREATE DOMAIN d AS VARCHAR(10) CONSTRAINT c CHECK (VALUE <> '');
 --                        ^ storage.type.sql meta.parens.sql punctuation.definition.parens.begin.sql
 --                         ^^ storage.type.sql meta.parens.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
---                             ^^^^^^^^^^ storage.modifier.sql
+--                             ^^^^^^^^^^ keyword.other.sql
 --                                        ^ meta.constraint-name.sql
---                                          ^^^^^ keyword.other.sql
+--                                          ^^^^^ keyword.other.verb.sql
 --                                                ^ punctuation.section.group.begin.sql
 --                                                 ^^^^^ meta.column-name.sql
 --                                                       ^^ keyword.operator.comparison.sql
@@ -2691,7 +2691,7 @@ CREATE DOMAIN d INTEGER DEFAULT 0 CHECK (VALUE > 0);
 --              ^^^^^^^ storage.type.sql
 --                      ^^^^^^^ keyword.other.sql
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                ^^^^^ keyword.other.sql
+--                                ^^^^^ keyword.other.verb.sql
 --                                      ^ punctuation.section.group.begin.sql
 --                                       ^^^^^ meta.column-name.sql
 --                                             ^ keyword.operator.comparison.sql
@@ -6387,7 +6387,7 @@ CREATE PROPERTY GRAPH g
 --       ^^^^^^ keyword.other.sql
 --              ^ punctuation.section.group.begin.sql
 --               ^^^^^^ meta.table-name.sql
---                      ^^^ storage.modifier.sql
+--                      ^^^ keyword.other.sql
 --                          ^ punctuation.section.group.begin.sql
 --                           ^^ meta.column-name.sql
 --                             ^ punctuation.section.group.end.sql
@@ -6425,11 +6425,11 @@ CREATE PROPERTY GRAPH g
 --            ^ punctuation.section.group.begin.sql
 --             ^^^^^^^ meta.table-name.sql
 --                     ^^^^^^ keyword.other.sql
---                            ^^^ storage.modifier.sql
+--                            ^^^ keyword.other.sql
 --                                ^ punctuation.section.group.begin.sql
 --                                 ^^^ meta.column-name.sql
 --                                    ^ punctuation.section.group.end.sql
---                                      ^^^^^^^^^^ storage.modifier.sql
+--                                      ^^^^^^^^^^ keyword.other.sql
 --                                                 ^^^^^^ meta.table-name.sql
 --                                                        ^ punctuation.section.group.begin.sql
 --                                                         ^^ meta.column-name.sql
@@ -6645,8 +6645,8 @@ CREATE GLOBAL TEMPORARY TABLE tmp (
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^ meta.column-name.sql variable.other.member.declaration.sql
 --     ^^^^^^^ storage.type.sql
---             ^^^^^^^ storage.modifier.sql
---                     ^^^ storage.modifier.sql
+--             ^^^^^^^ keyword.other.sql
+--                     ^^^ keyword.other.sql
 --                        ^ punctuation.separator.sequence.sql
     name character varying(100) NOT NULL,
 -- <- meta.statement.create.sql meta.table.sql
@@ -6699,7 +6699,7 @@ CREATE GLOBAL TEMPORARY TABLE tmp (
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --         ^^^^^^^ storage.type.sql
---                 ^^^^^^^^^^ storage.modifier.sql
+--                 ^^^^^^^^^^ keyword.other.sql
 --                            ^^^ meta.table-name.sql
 --                                ^ punctuation.section.group.begin.sql
 --                                 ^^ meta.column-name.sql
@@ -6862,8 +6862,8 @@ CREATE TABLE t (
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^ meta.column-name.sql variable.other.member.declaration.sql
 --     ^^^^^^^ storage.type.sql
---             ^^^^^^^ storage.modifier.sql
---                     ^^^ storage.modifier.sql
+--             ^^^^^^^ keyword.other.sql
+--                     ^^^ keyword.other.sql
 --                        ^ punctuation.separator.sequence.sql
     name varchar(10) NOT NULL DEFAULT 'x',
 -- <- meta.statement.create.sql meta.table.sql
@@ -6883,14 +6883,14 @@ CREATE TABLE t (
     CONSTRAINT fk FOREIGN KEY (id) REFERENCES u (id) ON DELETE CASCADE
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^^^^ keyword.other.sql
 --             ^^ meta.constraint-name.sql
---                ^^^^^^^ storage.modifier.sql
---                        ^^^ storage.modifier.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^^^ keyword.other.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^ meta.column-name.sql
 --                               ^ punctuation.section.group.end.sql
---                                 ^^^^^^^^^^ storage.modifier.sql
+--                                 ^^^^^^^^^^ keyword.other.sql
 --                                            ^ meta.table-name.sql
 --                                              ^ punctuation.section.group.begin.sql
 --                                               ^^ meta.column-name.sql
@@ -7073,7 +7073,7 @@ CREATE TABLE t (a INTEGER CHECK (a > 0) NOT ENFORCED, b INTEGER REFERENCES u (b)
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^^^^^ storage.type.sql
---                        ^^^^^ keyword.other.sql
+--                        ^^^^^ keyword.other.verb.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^ meta.column-name.sql
 --                                 ^ keyword.operator.comparison.sql
@@ -7084,7 +7084,7 @@ CREATE TABLE t (a INTEGER CHECK (a > 0) NOT ENFORCED, b INTEGER REFERENCES u (b)
 --                                                  ^ punctuation.separator.sequence.sql
 --                                                    ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                      ^^^^^^^ storage.type.sql
---                                                              ^^^^^^^^^^ storage.modifier.sql
+--                                                              ^^^^^^^^^^ keyword.other.sql
 --                                                                         ^ meta.table-name.sql
 --                                                                           ^ punctuation.section.group.begin.sql
 --                                                                            ^ meta.column-name.sql
@@ -7111,12 +7111,12 @@ CREATE TABLE t (a VARCHAR, b INT UNIQUE NULLS NOT DISTINCT, UNIQUE NULLS DISTINC
 --                       ^ punctuation.separator.sequence.sql
 --                         ^ meta.column-name.sql variable.other.member.declaration.sql
 --                           ^^^ storage.type.sql
---                               ^^^^^^ storage.modifier.sql
+--                               ^^^^^^ keyword.other.sql
 --                                      ^^^^^ storage.modifier.sql
 --                                            ^^^ keyword.operator.logical.sql
 --                                                ^^^^^^^^ storage.modifier.sql
 --                                                        ^ punctuation.separator.sequence.sql
---                                                          ^^^^^^ storage.modifier.sql
+--                                                          ^^^^^^ keyword.other.sql
 --                                                                 ^^^^^ storage.modifier.sql
 --                                                                       ^^^^^^^^ storage.modifier.sql
 --                                                                                ^ punctuation.section.group.begin.sql
@@ -7226,17 +7226,17 @@ CREATE TABLE t (a INTEGER, b INTEGER, PRIMARY KEY (a, b), CONSTRAINT ck CHECK (a
 --                         ^ meta.column-name.sql variable.other.member.declaration.sql
 --                           ^^^^^^^ storage.type.sql
 --                                  ^ punctuation.separator.sequence.sql
---                                    ^^^^^^^ storage.modifier.sql
---                                            ^^^ storage.modifier.sql
+--                                    ^^^^^^^ keyword.other.sql
+--                                            ^^^ keyword.other.sql
 --                                                ^ punctuation.section.group.begin.sql
 --                                                 ^ meta.column-name.sql
 --                                                  ^ punctuation.separator.sequence.sql
 --                                                    ^ meta.column-name.sql
 --                                                     ^ punctuation.section.group.end.sql
 --                                                      ^ punctuation.separator.sequence.sql
---                                                        ^^^^^^^^^^ storage.modifier.sql
+--                                                        ^^^^^^^^^^ keyword.other.sql
 --                                                                   ^^ meta.constraint-name.sql
---                                                                      ^^^^^ keyword.other.sql
+--                                                                      ^^^^^ keyword.other.verb.sql
 --                                                                            ^ punctuation.section.group.begin.sql
 --                                                                             ^ meta.column-name.sql
 --                                                                               ^ keyword.operator.comparison.sql
@@ -7259,12 +7259,12 @@ CREATE TABLE t (a INTEGER, FOREIGN KEY (a) REFERENCES u (a) ON UPDATE NO ACTION 
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^^^^^ storage.type.sql
 --                       ^ punctuation.separator.sequence.sql
---                         ^^^^^^^ storage.modifier.sql
---                                 ^^^ storage.modifier.sql
+--                         ^^^^^^^ keyword.other.sql
+--                                 ^^^ keyword.other.sql
 --                                     ^ punctuation.section.group.begin.sql
 --                                      ^ meta.column-name.sql
 --                                       ^ punctuation.section.group.end.sql
---                                         ^^^^^^^^^^ storage.modifier.sql
+--                                         ^^^^^^^^^^ keyword.other.sql
 --                                                    ^ meta.table-name.sql
 --                                                      ^ punctuation.section.group.begin.sql
 --                                                       ^ meta.column-name.sql
@@ -7292,7 +7292,7 @@ CREATE TABLE t (a INTEGER REFERENCES u ON UPDATE SET DEFAULT ON DELETE NO ACTION
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^^^^^ storage.type.sql
---                        ^^^^^^^^^^ storage.modifier.sql
+--                        ^^^^^^^^^^ keyword.other.sql
 --                                   ^ meta.table-name.sql
 --                                     ^^ keyword.other.sql
 --                                        ^^^^^^ keyword.other.verb.sql
@@ -7320,9 +7320,9 @@ CREATE TABLE t (a INTEGER NOT NULL CONSTRAINT u1 UNIQUE);
 --                ^^^^^^^ storage.type.sql
 --                        ^^^ keyword.operator.logical.sql
 --                            ^^^^ constant.language.null.sql
---                                 ^^^^^^^^^^ storage.modifier.sql
+--                                 ^^^^^^^^^^ keyword.other.sql
 --                                            ^^ meta.constraint-name.sql
---                                               ^^^^^^ storage.modifier.sql
+--                                               ^^^^^^ keyword.other.sql
 --                                                     ^ punctuation.section.group.end.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
@@ -7339,8 +7339,8 @@ CREATE TABLE t (b INTEGER PRIMARY KEY INITIALLY IMMEDIATE NOT DEFERRABLE ENFORCE
 --             ^ punctuation.section.group.begin.sql
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^^^^^ storage.type.sql
---                        ^^^^^^^ storage.modifier.sql
---                                ^^^ storage.modifier.sql
+--                        ^^^^^^^ keyword.other.sql
+--                                ^^^ keyword.other.sql
 --                                    ^^^^^^^^^ storage.modifier.sql
 --                                              ^^^^^^^^^ storage.modifier.sql
 --                                                        ^^^ keyword.operator.logical.sql
@@ -7679,12 +7679,12 @@ CREATE TABLE t (a INTEGER, FOREIGN KEY (a) REFERENCES u (a) MATCH FULL ON DELETE
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^^^^^ storage.type.sql
 --                       ^ punctuation.separator.sequence.sql
---                         ^^^^^^^ storage.modifier.sql
---                                 ^^^ storage.modifier.sql
+--                         ^^^^^^^ keyword.other.sql
+--                                 ^^^ keyword.other.sql
 --                                     ^ punctuation.section.group.begin.sql
 --                                      ^ meta.column-name.sql
 --                                       ^ punctuation.section.group.end.sql
---                                         ^^^^^^^^^^ storage.modifier.sql
+--                                         ^^^^^^^^^^ keyword.other.sql
 --                                                    ^ meta.table-name.sql
 --                                                      ^ punctuation.section.group.begin.sql
 --                                                       ^ meta.column-name.sql
@@ -7804,15 +7804,15 @@ CREATE TABLE t (
     FOREIGN
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^^ storage.modifier.sql
+--  ^^^^^^^ keyword.other.sql
         KEY (a) REFERENCES u (a) MATCH
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---      ^^^ storage.modifier.sql
+--      ^^^ keyword.other.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^ meta.column-name.sql
 --            ^ punctuation.section.group.end.sql
---              ^^^^^^^^^^ storage.modifier.sql
+--              ^^^^^^^^^^ keyword.other.sql
 --                         ^ meta.table-name.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^ meta.column-name.sql
@@ -7876,7 +7876,7 @@ DEFAULT AS IDENTITY, b INT REFERENCES u ON DELETE NO
 --                 ^ punctuation.separator.sequence.sql
 --                   ^ meta.column-name.sql variable.other.member.declaration.sql
 --                     ^^^ storage.type.sql
---                         ^^^^^^^^^^ storage.modifier.sql
+--                         ^^^^^^^^^^ keyword.other.sql
 --                                    ^ meta.table-name.sql
 --                                      ^^ keyword.other.sql
 --                                         ^^^^^^ keyword.other.verb.sql
@@ -7983,8 +7983,8 @@ CREATE TABLE t OF s.person UNDER super ( REF IS oid SYSTEM GENERATED , a WITH OP
 --                                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                      ^^^ keyword.operator.logical.sql
 --                                                                                                          ^^^^ constant.language.null.sql
---                                                                                                                 ^^^^^^^^^^ storage.modifier.sql
---                                                                                                                              ^^^^^ keyword.other.sql
+--                                                                                                                 ^^^^^^^^^^ keyword.other.sql
+--                                                                                                                              ^^^^^ keyword.other.verb.sql
 --                                                                                                                                              ^ punctuation.section.group.end.sql
 
 -- CREATE TABLE <table name> OF <path-resolved user-defined type name>
@@ -7995,10 +7995,10 @@ CREATE TABLE t OF person ( CHECK ( a > 0 ) , FOREIGN KEY ( a ) REFERENCES u ( b 
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                                                  ^ - meta.statement - meta.table
 --             ^^ keyword.other.sql
---                         ^^^^^ keyword.other.sql
---                                           ^^^^^^^ storage.modifier.sql
---                                                   ^^^ storage.modifier.sql
---                                                             ^^^^^^^^^^ storage.modifier.sql
+--                         ^^^^^ keyword.other.verb.sql
+--                                           ^^^^^^^ keyword.other.sql
+--                                                   ^^^ keyword.other.sql
+--                                                             ^^^^^^^^^^ keyword.other.sql
 --                                                                        ^ meta.table-name.sql
 
 -- CREATE TABLE <table name> ( <column definition> , ... , PERIOD FOR <delimited name> ( a , b ) )
@@ -8788,8 +8788,8 @@ CREATE VIEW v (a, b) AS SELECT a, b FROM t WITH CASCADED CHECK OPTION;
 --                                       ^ meta.table-name.sql
 --                                         ^^^^ keyword.other.sql
 --                                              ^^^^^^^^ storage.modifier.sql
---                                                       ^^^^^ storage.modifier.sql
---                                                             ^^^^^^ storage.modifier.sql
+--                                                       ^^^^^ keyword.other.verb.sql
+--                                                             ^^^^^^ keyword.other.sql
 --                                                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE VIEW <table name> AS <with clause> <query expression>
@@ -8859,8 +8859,8 @@ CREATE VIEW v (a) AS SELECT a FROM t WITH LOCAL CHECK OPTION;
 --                                 ^ meta.table-name.sql
 --                                   ^^^^ keyword.other.sql
 --                                        ^^^^^ storage.modifier.sql
---                                              ^^^^^ storage.modifier.sql
---                                                    ^^^^^^ storage.modifier.sql
+--                                              ^^^^^ keyword.other.verb.sql
+--                                                    ^^^^^^ keyword.other.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
 -- CREATE VIEW <table name> AS <query expression> WITH CHECK OPTION
@@ -8880,8 +8880,8 @@ CREATE VIEW v AS SELECT a FROM t WITH CHECK OPTION;
 --                        ^^^^ keyword.other.sql
 --                             ^ meta.table-name.sql
 --                               ^^^^ keyword.other.sql
---                                    ^^^^^ storage.modifier.sql
---                                          ^^^^^^ storage.modifier.sql
+--                                    ^^^^^ keyword.other.verb.sql
+--                                          ^^^^^^ keyword.other.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- CREATE RECURSIVE VIEW <table name> ( <view column list> ) AS <query expression>
@@ -18299,9 +18299,9 @@ CREATE VIEW v AS SELECT a FROM t WITH
 LOCAL
 --^^^ storage.modifier.sql
 CHECK
---^^^ storage.modifier.sql
+--^^^ keyword.other.verb.sql
 OPTION;
---^^^^ storage.modifier.sql
+--^^^^ keyword.other.sql
 
 -- CREATE VIEW ... AS <query expression> WITH NO DATA (split over lines)
 CREATE TABLE t2 AS SELECT * FROM t WITH
@@ -18335,3 +18335,9 @@ SELECT 2;
 --^^^^^^ meta.statement.select.sql - meta.statement.update - meta.clause.with
 --      ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.sql
+
+-- CREATE VIEW <table name> AS <query expression> WITH CHECK OPTION ends the clause
+CREATE VIEW v AS SELECT a FROM t WITH CHECK OPTION data;
+--                                    ^^^^^ keyword.other.verb.sql
+--                                          ^^^^^^ keyword.other.sql
+--                                                 ^^^^ - storage.modifier
