@@ -349,6 +349,87 @@ DESCRIBE s USING DESCRIPTOR d ;
 -- <- - keyword.other.verb - meta.statement.describe
 
 -- ----------------------------------------------------------------------------
+-- ADD SENSITIVITY CLASSIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- ADD SENSITIVITY CLASSIFICATION TO <schema name> . <table name> . <column name> , ... WITH ( <option> [ , ... ] )
+ADD SENSITIVITY CLASSIFICATION TO dbo.t.c, t.d WITH (LABEL = 'x', RANK = LOW);
+-- <- meta.statement.add.sql keyword.other.verb.sql - meta.sensitivity-classification
+--^^ meta.statement.add.sql - meta.sensitivity-classification
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.add.sql meta.sensitivity-classification.sql - meta.clause
+--                                             ^^^^^  meta.statement.add.sql meta.sensitivity-classification.sql meta.clause.with.sql - meta.group
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.add.sql meta.sensitivity-classification.sql meta.clause.with.sql meta.group.sql
+--                                                                           ^ - meta.statement - meta.sensitivity-classification
+--  ^^^^^^^^^^^ keyword.other.sql
+--              ^^^^^^^^^^^^^^ keyword.other.sql
+--                             ^^ keyword.other.sql
+--                                      ^ meta.column-name.sql
+--                                       ^ punctuation.separator.sequence.sql
+--                                           ^ meta.column-name.sql
+--                                             ^^^^ keyword.other.sql
+--                                                   ^^^^^ constant.language.with.tsql
+--                                                                ^^^^ constant.language.with.tsql
+
+-- ADD SENSITIVITY CLASSIFICATION (unterminated statements end before it)
+SELECT a FROM t
+ADD SENSITIVITY CLASSIFICATION TO t.c WITH (RANK = NONE)
+-- <- meta.statement.add.sql keyword.other.verb.sql - meta.statement.select
+GO
+-- <- - meta.statement - meta.sensitivity-classification
+
+-- CREATE SERVER AUDIT SPECIFICATION ... (unterminated: a following ADD SENSITIVITY CLASSIFICATION is no action)
+CREATE SERVER AUDIT SPECIFICATION s FOR SERVER AUDIT a
+ADD SENSITIVITY CLASSIFICATION TO t.c WITH (RANK = NONE);
+-- <- meta.statement.add.sql keyword.other.verb.sql - meta.statement.create - meta.audit-specification
+
+-- CREATE EVENT SESSION ... (unterminated: a following ADD SENSITIVITY CLASSIFICATION is no action)
+CREATE EVENT SESSION s ON SERVER ADD EVENT a.b
+ADD SENSITIVITY CLASSIFICATION TO t.c WITH (RANK = NONE);
+-- <- meta.statement.add.sql keyword.other.verb.sql - meta.statement.create - meta.event-session
+
+-- ADD SENSITIVITY CLASSIFICATION (incomplete: ends before the next statement)
+ADD SENSITIVITY CLASSIFICATION
+-- <- meta.statement.add.sql keyword.other.verb.sql - meta.sensitivity-classification
+--^^ meta.statement.add.sql - meta.sensitivity-classification
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.add.sql meta.sensitivity-classification.sql
+--  ^^^^^^^^^^^ keyword.other.sql
+--              ^^^^^^^^^^^^^^ keyword.other.sql
+SELECT 1;
+-- <- meta.statement.select.sql - meta.statement.add - meta.sensitivity-classification
+
+-- ADD SENSITIVITY CLASSIFICATION TO <column name> (unterminated: ends before WITH <query name> AS)
+ADD SENSITIVITY CLASSIFICATION TO t.c
+-- <- meta.statement.add.sql keyword.other.verb.sql
+WITH q AS (SELECT 1) SELECT 2;
+-- <- keyword.other.sql - meta.statement.add - meta.sensitivity-classification
+
+-- ADD SENSITIVITY CLASSIFICATION TO <column name> (no WITH: ends before the terminator)
+ADD SENSITIVITY CLASSIFICATION TO t.c;
+-- <- meta.statement.add.sql keyword.other.verb.sql
+--                                   ^ - meta.statement - meta.sensitivity-classification
+GO
+-- <- - meta.statement - meta.sensitivity-classification
+
+-- DROP SENSITIVITY CLASSIFICATION FROM <column name> (unterminated: ends before the next statement)
+DROP SENSITIVITY CLASSIFICATION FROM t.c
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.drop - meta.sensitivity-classification
+
+-- ADD SENSITIVITY CLASSIFICATION TO <column name> (ends before a token it does not support)
+ADD SENSITIVITY CLASSIFICATION TO t.c 1
+-- <- meta.statement.add.sql keyword.other.verb.sql
+--                                    ^ constant.numeric.value.sql - meta.sensitivity-classification
+GO
+-- <- - meta.statement - meta.sensitivity-classification
+
+-- ADD SENSITIVITY CLASSIFICATION TO <column name> ... (split over lines)
+ADD
+-- <- meta.statement.add.sql keyword.other.verb.sql
+SENSITIVITY CLASSIFICATION TO t.c WITH (RANK = LOW);
+-- <- meta.statement.add.sql meta.sensitivity-classification.sql keyword.other.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER AGGREGATE statements
 -- ----------------------------------------------------------------------------
 
@@ -3085,7 +3166,8 @@ GO
 ALTER PROPERTY GRAPH g ADD VERTEX TABLES (t);
 -- <- meta.statement.alter.sql keyword.other.verb.sql
 --^^^^ meta.statement.alter.sql
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--    ^^^^^^^^^^^^^^^^^ - meta.statement
+--                     ^^^ meta.statement.add.sql keyword.other.verb.sql
 --             ^^^^^ - keyword.other - meta.graph
 --                   ^ - meta.graph - entity.name - meta.other-name
 
@@ -16721,6 +16803,23 @@ DROP SECURITY;
 --   ^^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP SENSITIVITY CLASSIFICATION statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SENSITIVITY CLASSIFICATION FROM <table name> . <column name> [ , ... ]
+DROP SENSITIVITY CLASSIFICATION FROM dbo.t.c, t.d;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.sensitivity-classification
+--^^^ meta.statement.drop.sql - meta.sensitivity-classification
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.sensitivity-classification.sql
+--                                               ^ - meta.statement - meta.sensitivity-classification
+--   ^^^^^^^^^^^ keyword.other.sql
+--               ^^^^^^^^^^^^^^ keyword.other.sql
+--                              ^^^^ keyword.other.sql
+--                                         ^ meta.column-name.sql
+--                                          ^ punctuation.separator.sequence.sql
+--                                              ^ meta.column-name.sql - meta.table-name
+
+-- ----------------------------------------------------------------------------
 -- DROP SEQUENCE statements
 -- ----------------------------------------------------------------------------
 
@@ -19046,6 +19145,15 @@ GRANT CREATE DEFAULT, CREATE RULE TO a;
 --           ^^^^^^^ keyword.other.sql - meta.role-name - constant
 --                    ^^^^^^ keyword.other.verb.sql
 --                                   ^ meta.role-name.sql
+
+-- GRANT ALTER ANY SENSITIVITY CLASSIFICATION TO <role name>
+GRANT ALTER ANY SENSITIVITY CLASSIFICATION TO a;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--    ^^^^^ keyword.other.verb.sql
+--          ^^^ keyword.other.sql
+--              ^^^^^^^^^^^ keyword.other.sql - meta.role-name
+--                          ^^^^^^^^^^^^^^ keyword.other.sql - meta.role-name
+--                                            ^ meta.role-name.sql
 
 -- ----------------------------------------------------------------------------
 -- IF statements

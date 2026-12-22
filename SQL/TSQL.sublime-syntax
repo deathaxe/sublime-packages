@@ -28,6 +28,7 @@ contexts:
     - include: tsql-service-broker-statement
     - include: tsql-administration-statement
     - include: tsql-backup-statement
+    - include: tsql-add-statement
     - include: tsql-deny-statement
     - include: tsql-execute-statement
     - include: tsql-print-statement
@@ -245,7 +246,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-specification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-audit-specification-transact-sql
     # (only DROP ( is an action: DROP <object type> starts the next statement)
-    - match: \b(?i:add|drop(?=\s*\())\b
+    - match: \b(?i:add(?!\s+sensitivity\b)|drop(?=\s*\())\b
       scope: keyword.other.sql
       push: tsql-maybe-audit-action-group
     # (WITH <query name> AS ( starts the next statement)
@@ -946,7 +947,7 @@ contexts:
     # the next statement)
     - include: tsql-event-on-clauses
     - match: |-
-        \b(?xi: add | drop (?= \s+ (?: target | event ) \b (?! \s+ (?: session | notification ) \b ) ) )\b
+        \b(?xi: add (?! \s+ sensitivity \b ) | drop (?= \s+ (?: target | event ) \b (?! \s+ (?: session | notification ) \b ) ) )\b
       scope: keyword.other.sql
       push: tsql-maybe-event-session-object-keyword
     - include: comma-separators
@@ -2904,6 +2905,7 @@ contexts:
     - include: tsql-drop-search-property-list
     - include: tsql-drop-rule
     - include: tsql-drop-security-policy
+    - include: tsql-drop-sensitivity-classification
     - include: tsql-drop-service
     - include: tsql-drop-synonym
     - include: tsql-drop-workload
@@ -3462,6 +3464,28 @@ contexts:
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
+    - include: else-pop
+
+###[ DDL DROP SENSITIVITY CLASSIFICATION STATEMENTS ]##########################
+
+  tsql-drop-sensitivity-classification:
+    # <drop sensitivity classification statement> ::= DROP SENSITIVITY CLASSIFICATION FROM
+    #   <column name> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-sensitivity-classification-transact-sql
+    - match: \b(?i:(sensitivity)\s+(classification))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      set:
+        - tsql-sensitivity-classification-meta
+        - tsql-inside-drop-sensitivity-classification-statement
+
+  tsql-inside-drop-sensitivity-classification-statement:
+    # see <drop sensitivity classification statement>: FROM <column name> [ , ... ]
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+    - include: comma-separators
+    - include: column-names
     - include: else-pop
 
 ###[ DDL DROP SERVICE STATEMENTS ]#############################################
@@ -5220,6 +5244,56 @@ contexts:
     - meta_scope: entity.name.namespace.tsql
     - include: immediately-pop
 
+###[ ADD STATEMENTS ]##########################################################
+
+  tsql-add-statement:
+    # <add statement> ::= <add sensitivity classification statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/add-sensitivity-classification-transact-sql
+    # (ADD of ALTER statements is consumed by their trees; only ADD SENSITIVITY ends a
+    # statement, see additional_statement_begin)
+    - match: \b(?i:add)\b
+      scope: keyword.other.verb.sql
+      set:
+        - tsql-add-meta
+        - tsql-maybe-add-target
+
+  tsql-add-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.add.sql
+    - include: immediately-pop
+
+  tsql-maybe-add-target:
+    - include: tsql-add-sensitivity-classification
+    - include: else-pop
+
+  tsql-add-sensitivity-classification:
+    # see <add sensitivity classification statement>: SENSITIVITY CLASSIFICATION
+    - match: \b(?i:(sensitivity)\s+(classification))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      set:
+        - tsql-sensitivity-classification-meta
+        - tsql-inside-add-sensitivity-classification-statement
+
+  tsql-inside-add-sensitivity-classification-statement:
+    # <add sensitivity classification statement> ::= ADD SENSITIVITY CLASSIFICATION TO
+    #   <column name> [ , ... ] WITH ( <option> [ , ... ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/add-sensitivity-classification-transact-sql
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+    # (WITH <query name> AS ( starts the next statement)
+    - include: pop-before-statement-end
+    - include: tsql-with-group-clause
+    - include: comma-separators
+    - include: column-names
+    - include: else-pop
+
+  tsql-sensitivity-classification-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.sensitivity-classification.sql
+    - include: immediately-pop
+
 ###[ ACCESS CONTROL STATEMENTS ]###############################################
 
   inside-revoke-statement:
@@ -6493,10 +6567,10 @@ contexts:
     - match: \b(?i:any)\b
       scope: keyword.other.sql
     - match: |-
-        (?xi)\b(?: audit | binding | column | configuration | contract | data | ddl | default
+        (?xi)\b(?: audit | binding | column | classification | configuration | contract | data | ddl | default
           | encryption
           | endpoint | event | external | file | format | job | language | library | master
-          | message | model | notification | policy | queue | remote | route | script | security
+          | message | model | notification | policy | queue | remote | route | script | security | sensitivity
           | service | session | source | stream | trace | xml | collection )\b
       scope: keyword.other.sql
     # (DATABASE AUDIT | DDL | EVENT, XML SCHEMA COLLECTION: DATABASE and SCHEMA alone are
@@ -7762,7 +7836,7 @@ variables:
     | fetch
     | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
   additional_statement_begin: |-
-    (?xi: backup | begin | break | bulk | checkpoint | commit | continue | dbcc | declare | deny
+    (?xi: add(?=\s+sensitivity\s+classification\b) | backup | begin | break | bulk | checkpoint | commit | continue | dbcc | declare | deny
     | else | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | reconfigure
     | restore | return | revert | rollback | save | setuser | shutdown | throw | use | waitfor
     | while )
