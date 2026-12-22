@@ -963,7 +963,7 @@ contexts:
 
   cql-inside-unquoted-option-name:
     - meta_include_prototype: false
-    - meta_scope: string.unquoted.cql
+    - meta_scope: variable.parameter.sql
     - match: '{{simple_identifier_break}}'
       pop: 1
     - include: string-prototype

@@ -59,7 +59,7 @@ ALTER KEYSPACE IF EXISTS k WITH replication = {'class': 'SimpleStrategy'} AND du
 --                ^^^^^^ support.function.sql
 --                       ^ meta.database-name.sql
 --                         ^^^^ keyword.other.sql
---                              ^^^^^^^^^^^ string.unquoted.cql
+--                              ^^^^^^^^^^^ variable.parameter.sql
 --                                          ^ keyword.operator.assignment.sql
 --                                            ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                                             ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -71,7 +71,7 @@ ALTER KEYSPACE IF EXISTS k WITH replication = {'class': 'SimpleStrategy'} AND du
 --                                                                     ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                      ^ meta.braces.cql punctuation.section.braces.end.sql
 --                                                                        ^^^ keyword.operator.logical.sql
---                                                                            ^^^^^^^^^^^^^^ string.unquoted.cql
+--                                                                            ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                                           ^ keyword.operator.assignment.sql
 --                                                                                             ^^^^ constant.language.boolean.true.sql
 --                                                                                                 ^ punctuation.terminator.statement.sql
@@ -89,10 +89,10 @@ WITH
 --^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
 --^^ keyword.other.sql
 durable_writes = false;
--- <- meta.statement.alter.sql meta.schema.sql meta.clause.with.sql string.unquoted.cql
+-- <- meta.statement.alter.sql meta.schema.sql meta.clause.with.sql variable.parameter.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
 --                    ^ - meta.statement - meta.clause.with
---^^^^^^^^^^^^ string.unquoted.cql
+--^^^^^^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
 --               ^^^^^ constant.language.boolean.false.sql
 --                    ^ punctuation.terminator.statement.sql
@@ -113,7 +113,7 @@ ALTER MATERIALIZED VIEW mv WITH comment = 'x';
 --                 ^^^^ keyword.other.sql
 --                      ^^ meta.other-name.sql
 --                         ^^^^ keyword.other.sql
---                              ^^^^^^^ string.unquoted.cql
+--                              ^^^^^^^ variable.parameter.sql
 --                                      ^ keyword.operator.assignment.sql
 --                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                         ^ meta.string.sql string.quoted.single.sql
@@ -323,13 +323,13 @@ ALTER TABLE t WITH comment = 'x' AND gc_grace_seconds = 0;
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^^^ string.unquoted.cql
+--                 ^^^^^^^ variable.parameter.sql
 --                         ^ keyword.operator.assignment.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^ meta.string.sql string.quoted.single.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                               ^^^ keyword.operator.logical.sql
---                                   ^^^^^^^^^^^^^^^^ string.unquoted.cql
+--                                   ^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                    ^ keyword.operator.assignment.sql
 --                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                       ^ punctuation.terminator.statement.sql
@@ -775,7 +775,7 @@ WITH HEADER=true;
 --^^^^^^^^^^^^^^ meta.statement.copy.sql meta.clause.with.sql
 --              ^ - meta.statement - meta.clause.with
 -- ^ keyword.other
---   ^^^^^^ string.unquoted
+--   ^^^^^^ variable.parameter.sql
 --         ^ keyword.operator
 --          ^^^^ constant.language.boolean.true
 --              ^ punctuation.terminator.statement
@@ -806,11 +806,11 @@ COPY t FROM 'f.csv' WITH HEADER = true AND DELIMITER = '|';
 --           ^^^^^ meta.string.sql string.quoted.single.sql
 --                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                  ^^^^ keyword.other.sql
---                       ^^^^^^ string.unquoted.cql
+--                       ^^^^^^ variable.parameter.sql
 --                              ^ keyword.operator.assignment.sql
 --                                ^^^^ constant.language.boolean.true.sql
 --                                     ^^^ keyword.operator.logical.sql
---                                         ^^^^^^^^^ string.unquoted.cql
+--                                         ^^^^^^^^^ variable.parameter.sql
 --                                                   ^ keyword.operator.assignment.sql
 --                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                      ^ meta.string.sql string.quoted.single.sql
@@ -1337,7 +1337,7 @@ CREATE KEYSPACE killrvideo WITH replication = {'class':'SimpleStrategy', 'replic
 --     ^^^^^^^^ keyword.other
 --              ^^^^^^^^^^ entity.name.struct.database
 --                         ^^^^ keyword.other
---                              ^^^^^^^^^^^ string.unquoted.cql
+--                              ^^^^^^^^^^^ variable.parameter.sql
 --                                          ^ keyword.operator
 --                                            ^ punctuation.section.braces.begin
 --                                             ^^^^^^^ string.quoted.single
@@ -1361,7 +1361,7 @@ CREATE KEYSPACE k WITH replication = {'class': 'SimpleStrategy', 'replication_fa
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.database.sql
 --                ^^^^ keyword.other.sql
---                     ^^^^^^^^^^^ string.unquoted.cql
+--                     ^^^^^^^^^^^ variable.parameter.sql
 --                                 ^ keyword.operator.assignment.sql
 --                                   ^ punctuation.section.braces.begin.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -1397,7 +1397,7 @@ CREATE KEYSPACE IF NOT EXISTS k
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.clause.with.sql
 --                                                                                              ^ - meta.statement - meta.clause.with
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^ string.unquoted.cql
+--       ^^^^^^^^^^^ variable.parameter.sql
 --                   ^ keyword.operator.assignment.sql
 --                     ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                      ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -1415,7 +1415,7 @@ CREATE KEYSPACE IF NOT EXISTS k
 --                                                                 ^ meta.braces.cql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                  ^ meta.braces.cql punctuation.section.braces.end.sql
 --                                                                    ^^^ keyword.operator.logical.sql
---                                                                        ^^^^^^^^^^^^^^ string.unquoted.cql
+--                                                                        ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                                       ^ keyword.operator.assignment.sql
 --                                                                                         ^^^^^ constant.language.boolean.false.sql
 --                                                                                              ^ punctuation.terminator.statement.sql
@@ -1474,7 +1474,7 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql
 --                                                             ^ - meta.statement - meta.clause.with
 --  ^^^^ keyword.other
---       ^^^^^^^ string.unquoted
+--       ^^^^^^^ variable.parameter.sql
 --               ^ keyword.operator
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single
 --                                                             ^ punctuation.terminator.statement
@@ -1565,7 +1565,7 @@ CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a IS NOT NULL AND b IS N
 --                              ^^^^ keyword.other.sql
 --                                  ^ punctuation.section.group.end.sql
 --                                    ^^^ keyword.operator.logical.sql
---                                        ^^^^^^^ string.unquoted.cql
+--                                        ^^^^^^^ variable.parameter.sql
 --                                                ^ keyword.operator.assignment.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql
@@ -2235,13 +2235,13 @@ CREATE TABLE t (a int PRIMARY KEY) WITH comment = 'x' AND gc_grace_seconds = 0;
 --                            ^^^ storage.modifier.sql
 --                               ^ punctuation.section.group.end.sql
 --                                 ^^^^ keyword.other.sql
---                                      ^^^^^^^ string.unquoted.cql
+--                                      ^^^^^^^ variable.parameter.sql
 --                                              ^ keyword.operator.assignment.sql
 --                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                 ^ meta.string.sql string.quoted.single.sql
 --                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                    ^^^ keyword.operator.logical.sql
---                                                        ^^^^^^^^^^^^^^^^ string.unquoted.cql
+--                                                        ^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                         ^ keyword.operator.assignment.sql
 --                                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                            ^ punctuation.terminator.statement.sql
@@ -2393,7 +2393,7 @@ CREATE TABLE t (a int, b int, PRIMARY KEY (a, b)) WITH COMPACT STORAGE AND comme
 --                                                     ^^^^^^^ storage.modifier.cql
 --                                                             ^^^^^^^ storage.modifier.cql
 --                                                                     ^^^ keyword.operator.logical.sql
---                                                                         ^^^^^^^ string.unquoted.cql
+--                                                                         ^^^^^^^ variable.parameter.sql
 --                                                                                 ^ keyword.operator.assignment.sql
 --                                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                    ^ meta.string.sql string.quoted.single.sql
