@@ -26890,7 +26890,7 @@ SELECT a FROM CONTAINSTABLE(t, a, 'x', LANGUAGE 1033) AS c;
 --                                 ^ meta.string.sql string.quoted.single.sql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                   ^ punctuation.separator.arguments.sql
---                                     ^^^^^^^^ keyword.other.sql
+--                                     ^^^^^^^^ variable.parameter.sql
 --                                              ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.section.arguments.end.sql
 --                                                    ^^ keyword.operator.assignment.as.sql

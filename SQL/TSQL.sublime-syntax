@@ -7235,8 +7235,8 @@ contexts:
       scope: keyword.other.sql
     - match: \b(?i:forceseek)\b
       scope: storage.modifier.tsql
-    # see <predict function>: named arguments
-    - match: \b(?i:data|model)\b
+    # see <containstable function>: LANGUAGE; <predict function>: named arguments
+    - match: \b(?i:data|language|model)\b
       scope: variable.parameter.sql
     - include: equals-assignment-operators
     - include: inside-function-call-argument-list
@@ -8124,7 +8124,7 @@ variables:
     (?xi: (?: current_ | session_ | system_ )? user )
   datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)
   datepart_names: (?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)
-  table_function_keywords: (?i:changes|language|version)
+  table_function_keywords: (?i:changes|version)
   table_valued_functions: |-
     (?xi: openquery | string_split | generate_series | changetable | containstable
     | freetexttable )
