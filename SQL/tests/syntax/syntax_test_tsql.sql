@@ -2918,6 +2918,22 @@ ALTER FULLTEXT INDEX ON t START;
 --             ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
 --                             ^ punctuation.terminator.statement.sql - meta.statement
 
+-- <online option> ::= ONLINE = ON [ ( WAIT_AT_LOW_PRIORITY ( MAX_DURATION = <time> [ MINUTES ] , ABORT_AFTER_WAIT = { NONE | SELF | BLOCKERS } ) ) ]
+ALTER INDEX i ON t REBUILD WITH (ONLINE = ON (WAIT_AT_LOW_PRIORITY (MAX_DURATION = 1 MINUTES, ABORT_AFTER_WAIT = SELF)), MAXDOP = 2);
+-- ^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql - meta.clause
+--                         ^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql - meta.group
+--                              ^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--                                           ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.function-call
+--                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql meta.group.sql meta.group.sql meta.group.sql - meta.function-call
+--                                                                                                                    ^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                                                                                                     ^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--                                            ^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql - support
+--                                                                  ^^^^^^^^^^^^ constant.language.with.tsql - meta.column-name
+--                                                                                            ^^^^^^^^^^^^^^^^ constant.language.with.tsql - meta.column-name
+--                                                                                                                       ^^^^^^ constant.language.with.tsql
+--                                                                                                                                  ^ punctuation.terminator.statement.sql - meta
+
 -- ----------------------------------------------------------------------------
 -- ALTER LOGIN statements
 -- ----------------------------------------------------------------------------
