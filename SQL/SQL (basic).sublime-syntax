@@ -2818,9 +2818,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-default
     - match: \b(?i:default)\b
       scope: keyword.other.sql
-      set:
-        - inside-insert-columns-and-source
-        - maybe-default-values-keyword
     - match: \b(?i:values?)\b
       scope: keyword.other.sql
       set: inside-insert-columns-and-source
