@@ -8224,7 +8224,7 @@ variables:
   # options without a value (table hints, BACKUP | RESTORE, routine options)
   option_flags: |-
     (?xi: {{legacy_table_hints}} | copy_only | dependents | encryption | forcescan
-    | holdlock | native_compilation | no | noformat | noinit | norecovery | noskip
+    | heap | holdlock | native_compilation | no | noformat | noinit | norecovery | noskip
     | population | recompile | schemabinding | view_metadata )
   # <updatability clause> words of cursor declarations
   locking_clause_keywords: (?i:update|read_only|browse|xml|json)

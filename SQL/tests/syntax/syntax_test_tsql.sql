@@ -30680,3 +30680,8 @@ CREATE TABLE t WITH (PARTITION, HEAP) AS SELECT 1;
 CREATE TABLE t WITH (PARTITION (a
 SELECT 1;
 --^^^^ keyword.other.verb.sql - meta.group
+
+-- CREATE TABLE <table name> WITH ( HEAP , ... ) AS <query>
+CREATE TABLE t WITH (HEAP, DISTRIBUTION = ROUND_ROBIN) AS SELECT 1;
+--                   ^^^^ storage.modifier.tsql
+--                         ^^^^^^^^^^^^ variable.parameter.sql
