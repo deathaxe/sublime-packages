@@ -15129,7 +15129,7 @@ DELETE t FROM t JOIN u ON t.id = u.id WHERE u.x = 1 OPTION (MAXDOP 1);
 --                                                  ^^^^^^ keyword.other.sql
 --                                                         ^ punctuation.section.group.begin.sql
 --                                                          ^^^^^^ constant.language.with.tsql
---                                                                 ^ constant.language.with.tsql
+--                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                  ^ punctuation.section.group.end.sql
 --                                                                   ^ punctuation.terminator.statement.sql
 
@@ -20930,7 +20930,7 @@ MERGE INTO t AS tgt USING u AS src ON tgt.a = src.a WHEN MATCHED THEN DELETE OPT
 --                                                                           ^^^^^^ keyword.other.sql
 --                                                                                  ^ punctuation.section.group.begin.sql
 --                                                                                   ^^^^^^ constant.language.with.tsql
---                                                                                          ^ constant.language.with.tsql
+--                                                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                           ^ punctuation.section.group.end.sql
 --                                                                                            ^ punctuation.terminator.statement.sql
 
@@ -26758,7 +26758,7 @@ UPDATE t SET a = 1 OPTION (MAXDOP 1);
 --                 ^^^^^^ keyword.other.sql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^^^ constant.language.with.tsql
---                                ^ constant.language.with.tsql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.section.group.end.sql
 --                                  ^ punctuation.terminator.statement.sql
 
@@ -28177,7 +28177,7 @@ OPTION (MAXRECURSION 3)
 -- ^^^ keyword.other.sql
 --     ^ punctuation.section.group.begin
 --      ^^^^^^^^^^^^ constant.language.with
---                   ^ constant.language.with
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                    ^ punctuation.section.group.end
 
 -- WITH <common table expression> <select statement>

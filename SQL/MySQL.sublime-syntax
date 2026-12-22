@@ -3608,7 +3608,7 @@ contexts:
     #   included: ENGINE = MERGE)
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
     - include: equals-assignment-operators
-    - match: (?={{single_quote}}|{{double_quote}}|{{backtick_quote}}|\w)
+    - match: (?={{single_quote}})|{{identifier_begin}}
       set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
     - include: else-pop
 
@@ -3717,11 +3717,7 @@ contexts:
     - include: mysql-values
     - include: join-clauses
     - include: reserved-words
-    - include: mysql-expect-table-references
-
-  mysql-expect-table-references:
-    - meta_include_prototype: false
-    - match: '{{non_reserved_begin}}(?=\S)'
+    - match: (?=\S)
       push:
         - maybe-join-condition
         - maybe-table-or-subquery
@@ -4296,9 +4292,13 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: (?=["`\w])
+  identifier_begin: (?={{backtick_quote}}|{{double_quote}}|{{simple_identifier_start}})
   identifier_part_for_lookahead: |-
-    (?x: \b\w+ | `(?:[^`]|``)*` | "(?:[^"]|"")*" )
+    (?x: {{simple_identifier}}
+    | {{backtick_quote}}(?:[^`]|{{backtick_quote}}{2})*{{backtick_quote}}
+    | {{double_quote}}(?:[^"]|{{double_quote}}{2})*{{double_quote}} )
+  # unquoted names may start with digits, but do not consist of digits only
+  simple_identifier_start: (?:\d*[[:alpha:]_])
 
 ###[ LITERALS ]################################################################
 

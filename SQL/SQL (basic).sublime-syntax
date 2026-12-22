@@ -10887,20 +10887,24 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: (?=["\w])
+  identifier_begin: (?={{double_quote}}|{{simple_identifier_start}})
   # a possibly qualified name, ahead of a function call
   identifier_for_lookahead: |-
     (?x: (?: {{identifier_part_for_lookahead}} \s* \. \s* )* {{identifier_part_for_lookahead}} )
   # one part of it: dialects add their delimiters
   identifier_part_for_lookahead: |-
-    (?x: \b\w+ | "(?:[^"]|"")*" )
+    (?x: {{simple_identifier}}
+    | {{double_quote}}(?:[^"]|{{double_quote}}{2})*{{double_quote}} )
   # the begin of a name: reserved words are never names
   name_begin: '{{non_reserved_begin}}{{identifier_begin}}'
   # the begin of a token which is no reserved word (a quote, punctuation or another word)
   non_reserved_begin: (?:(?=\W)|\b(?!{{reserved}}\b))
-  simple_identifier: (?:\w+)
-  simple_identifier_begin: (?=\w)
-  simple_identifier_break: (?!\w)
+
+  simple_identifier: (?:{{simple_identifier_start}}{{simple_identifier_char}}*)
+  simple_identifier_begin: (?={{simple_identifier_start}})
+  simple_identifier_break: (?!{{simple_identifier_char}})
+  simple_identifier_start: '[[:alpha:]_]'
+  simple_identifier_char: '[[:alnum:]_]'
 
 ###[ LITERALS ]################################################################
 

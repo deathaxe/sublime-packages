@@ -7030,6 +7030,7 @@ contexts:
     # string items: <ip address option> ::= <ipv4 address> , <ipv4 mask> | <ipv6 address>
     #   of availability group listeners
     - include: strings
+    - include: numbers
     - include: tsql-with-simple-option-list
 
   tsql-expect-classifier-function-value:
@@ -7197,16 +7198,16 @@ contexts:
     - meta_prepend: true
     - match: |-
         (?xi)
-        {{enclosed_type_begin}}
+        {{enclosed_identifier_start}}
         {{simple_types}}
-        {{enclosed_type_end}}
+        {{enclosed_identifier_end}}
       scope: storage.type.sql
       pop: 1
     - match: |-
         (?xi)
-        {{enclosed_type_begin}}
+        {{enclosed_identifier_start}}
         {{types_with_optional_number}}
-        {{enclosed_type_end}}
+        {{enclosed_identifier_end}}
       scope: storage.type.sql
       set: tsql-maybe-number-after-type
     # <table type definition> ::= TABLE ( { <column definition> | <table constraint>
@@ -7214,9 +7215,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
     - match: |-
         (?xi)
-        (?:{{enclosed_type_begin}}|\b)
+        (?:{{enclosed_identifier_start}}|\b)
         table
-        (?:{{enclosed_type_end}}|\b)
+        (?:{{enclosed_identifier_end}}|\b)
       scope: storage.type.sql
       set: maybe-column-declaration-list
     - match: |-
@@ -7530,8 +7531,6 @@ variables:
 
 ###[ DATA TYPES ]##############################################################
 
-  enclosed_type_begin: \[
-  enclosed_type_end: \]
   simple_types: |-
     (?xi: bigint | bit | float | int | real | smallint | tinyint
     | date | datetime | datetime2 | datetimeoffset | smalldatetime | time
@@ -7563,10 +7562,14 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: (?=["\[\w])
+  identifier_begin: (?={{enclosed_identifier_start}}|{{double_quote}}|{{simple_identifier_start}})
   identifier_part_for_lookahead: |-
-    (?x: \b\w+ | "(?:[^"]|"")*" | \[(?:[^]]|\]\])*\] )
-  simple_identifier_break: (?![\w#@])
+    (?x: {{simple_identifier}}
+    | {{double_quote}}(?:[^"]|{{double_quote}}{2})*{{double_quote}}
+    | {{enclosed_identifier_start}}(?:[^\]]|{{enclosed_identifier_end}}{2})*{{enclosed_identifier_end}} )
+  enclosed_identifier_start: \[
+  enclosed_identifier_end: \]
+  simple_identifier_break: (?![[:alnum:]_#@])
 
 ###[ LITERALS ]################################################################
 

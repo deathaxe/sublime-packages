@@ -3022,6 +3022,11 @@ ALTER TABLE t DISCARD TABLESPACE;
 --                    ^^^^^^^^^^ keyword.other.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- <engine name> ::= <string literal>
+ALTER TABLE t ENGINE 'MyISAM';
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--                    ^^^^^^^ support.constant.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -10515,6 +10520,11 @@ CREATE TABLE t (a int) ENGINE = InnoDB/*c*/ CHARACTER SET utf8mb4/*d*/;
 --                                                        ^^^^^^^ support.constant.sql
 --                                                               ^^^^^ comment.block.sql - support
 
+-- CREATE TABLE <table name> ( <column name> <data type> ) (names start with digits)
+CREATE TABLE 1t (2c int);
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--               ^^ meta.column-name.sql variable.other.member.declaration.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -14410,6 +14420,11 @@ INSERT
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.terminator.statement.sql
 
+-- INSERT INTO <table name> ( <column name> ) VALUES ... (names start with digits)
+INSERT INTO t (2c) VALUES (1);
+-- <- meta.statement.insert.sql keyword.other.verb.sql
+--             ^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- INSTALL statements
 -- ----------------------------------------------------------------------------
@@ -18236,6 +18251,32 @@ SELECT * FROM a JOIN b ON a.x = b.x, c;
 --                                 ^ punctuation.separator.sequence.sql
 --                                   ^ meta.table-name.sql
 
+-- <identifier> ::= <digit> ... <letter> <character> ... (names may start with digits)
+SELECT 1abc, 1db.t.c, 12 FROM 1db.2tbl;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--     ^^^^ meta.column-name.sql
+--           ^ meta.column-name.sql
+--                    ^^ constant.numeric.value.sql - meta.column-name.sql
+--                            ^ meta.table-name.sql
+--                                ^ meta.table-name.sql
+
+-- <system variable>, <placeholder>, <function name> may start with digits
+SELECT :1a, @@1x, 2x(3);
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--     ^ variable.parameter.sql punctuation.definition.variable.sql
+--      ^^ variable.parameter.sql
+--          ^^ variable.language.sql punctuation.definition.variable.sql
+--            ^^ variable.language.sql
+--                ^^ support.function.sql
+
+-- <identifier> (digits only are no name: no <alias>, no <variable>)
+SELECT * FROM t 5;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--              ^ constant.numeric.value.sql - meta.alias
+SET 5 = 1;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--  ^ constant.numeric.value.sql - variable
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -18924,6 +18965,12 @@ SET PASSWORD = 'new' REPLACE b'01';
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^^ - invalid
 --                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
+-- SET <user variable or system variable name> = <expression> (the name may start with digits)
+SET 1a = 1;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--  ^^ variable.other.sql
+--     ^ keyword.operator.assignment.sql
 
 -- ----------------------------------------------------------------------------
 -- SHOW statements
