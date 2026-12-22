@@ -7376,13 +7376,16 @@ contexts:
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: <->|<-|->|<~|~>|-|~
       scope: keyword.operator.edge.sql
+    - include: graph-pattern-quantifiers
+    - include: graph-pattern-where-clauses
+
+  graph-pattern-quantifiers:
     # <graph pattern quantifier> ::= * | + | ? | '{' [ <lower bound> ] , [ <upper bound> ] '}'
     #   | '{' <unsigned integer> '}'
     # <lower bound>, <upper bound> ::= <unsigned integer>
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: \{\s*\d*\s*(?:,\s*\d*\s*)?\}|[*+?]
       scope: keyword.operator.quantifier.sql
-    - include: graph-pattern-where-clauses
 
   inside-graph-edge:
     - meta_scope: meta.graph.edge.sql

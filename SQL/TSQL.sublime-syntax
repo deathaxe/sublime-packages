@@ -6629,6 +6629,7 @@ contexts:
   expressions:
     - meta_prepend: true
     - include: tsql-with-table-options
+    - include: tsql-graph-match-predicates
     # <output clause> ::= OUTPUT <column specifier> [ , ... ]
     #   [ INTO { <variable name> | <table name> } [ ( <column name list> ) ] ]
     #   (also the OUTPUT parameter modifier, see <execute statement>)
@@ -6988,6 +6989,81 @@ contexts:
         - expect-type
         - expect-parameter-name
     - include: else-pop
+
+###[ GRAPH PATTERN EXPRESSIONS ]###############################################
+
+  tsql-graph-match-predicates:
+    # <graph match predicate> ::= MATCH ( <graph search pattern> )
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph
+    - match: \b(?i:match)\b(?=\s*\()
+      scope: support.function.sql
+      push: tsql-maybe-graph-argument-list
+
+  tsql-maybe-graph-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: tsql-inside-graph-argument-list
+    - include: else-pop
+
+  tsql-inside-graph-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: tsql-graph-search-patterns
+
+  tsql-graph-search-patterns:
+    # <graph search pattern> ::= { <simple match pattern> | <arbitrary length match pattern>
+    #   | <arbitrary length match last node predicate> } [ { AND | , } ... ]
+    # <simple match pattern> ::= <node alias> { <edge pattern> <node alias> } ...
+    # <arbitrary length match pattern> ::= SHORTEST_PATH ( <arbitrary length pattern>
+    #   [ { AND | , } ... ] )
+    # <arbitrary length match last node predicate> ::=
+    #   LAST_NODE ( <node alias> ) = LAST_NODE ( <node alias> )
+    # <arbitrary length pattern> ::= <node alias> ( <al path pattern> ) <al pattern quantifier>
+    #   | ( <al path pattern> ) <al pattern quantifier> <node alias>
+    # <al path pattern> ::= { <edge pattern> <node alias> | <node alias> <edge pattern> } ...
+    # <al pattern quantifier> ::= + | '{' 1 , <n> '}'
+    # <node alias> ::= <table name> | LAST_NODE ( <node alias> )
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph
+    - match: \b(?i:shortest_path|last_node)\b
+      scope: support.function.sql
+      push: tsql-maybe-graph-argument-list
+    - include: logical-operators
+    # <edge pattern> ::= -( <edge alias> )-> | <-( <edge alias> )-
+    # <edge alias> ::= <table name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph
+    - match: (<?-)\s*(\()
+      captures:
+        1: keyword.operator.edge.sql
+        2: punctuation.section.group.begin.sql
+      push: tsql-inside-graph-edge
+    - match: <-|->|-
+      scope: keyword.operator.edge.sql
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: tsql-inside-graph-path-group
+    - include: graph-pattern-quantifiers
+    - match: =
+      scope: keyword.operator.comparison.sql
+    - include: comma-separators
+    - include: pop-before-reserved-word
+    - include: graph-variables
+
+  tsql-inside-graph-edge:
+    - meta_scope: meta.graph.edge.sql
+    - match: (\))\s*(->?)
+      captures:
+        1: punctuation.section.group.end.sql
+        2: keyword.operator.edge.sql
+      pop: 1
+    - include: group-end
+    - include: pop-before-reserved-word
+    - include: graph-variables
+
+  tsql-inside-graph-path-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: tsql-graph-search-patterns
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 

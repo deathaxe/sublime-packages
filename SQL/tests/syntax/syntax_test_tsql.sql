@@ -21902,6 +21902,25 @@ MERGE t USING u ON t.a = u.a WHEN MATCHED THEN DELETE
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
+-- MERGE <edge table> USING <table source> ON MATCH ( <graph search pattern> ) WHEN MATCHED THEN DELETE ;
+MERGE likes USING s ON MATCH (a-(likes)->b) WHEN MATCHED THEN DELETE;
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.function-call
+--                     ^^^^^^ meta.statement.merge.sql meta.function-call.sql - meta.group
+--                           ^^ meta.statement.merge.sql meta.function-call.sql meta.group.sql - meta.graph
+--                             ^^^^^^^^^^ meta.statement.merge.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
+--                                       ^^ meta.statement.merge.sql meta.function-call.sql meta.group.sql - meta.graph
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.function-call
+--                     ^^^^^ support.function.sql
+--                           ^ meta.group.sql punctuation.section.arguments.begin.sql
+--                            ^ variable.other.graph.sql
+--                             ^ keyword.operator.edge.sql
+--                              ^ punctuation.section.group.begin.sql
+--                               ^^^^^ variable.other.graph.sql
+--                                    ^ punctuation.section.group.end.sql
+--                                      ^ keyword.operator.edge.sql
+--                                       ^ variable.other.graph.sql
+--                                        ^ meta.group.sql punctuation.section.arguments.end.sql
+
 -- ----------------------------------------------------------------------------
 -- MOVE statements
 -- ----------------------------------------------------------------------------
@@ -26897,6 +26916,147 @@ SELECT $node_id, p.$edge_id, $FROM_ID, $to_id FROM p;
 --                           ^^^^^^^^ variable.language.tsql
 --                                     ^^^^^^ variable.language.tsql
 --                                            ^^^^ keyword.other.sql
+
+-- SELECT ... WHERE MATCH ( <node alias> -( <edge alias> )-> <node alias> <-( <edge alias> )- <node alias> ) AND <search condition>
+SELECT * FROM p WHERE MATCH(a-(f)->b<-([f 2])-c) AND a.x = 1;
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                    ^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph
+--                           ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
+--                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql variable.other.graph.sql - meta.graph
+--                                  ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
+--                                            ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph
+--                                                          ^ - meta.statement
+--                         ^ meta.group.sql punctuation.section.arguments.begin.sql
+--                          ^ variable.other.graph.sql
+--                           ^ keyword.operator.edge.sql
+--                            ^ punctuation.section.group.begin.sql
+--                             ^ variable.other.graph.sql
+--                              ^ punctuation.section.group.end.sql
+--                               ^^ keyword.operator.edge.sql
+--                                  ^^ keyword.operator.edge.sql
+--                                    ^ punctuation.section.group.begin.sql
+--                                          ^ punctuation.section.group.end.sql
+--                                           ^ keyword.operator.edge.sql
+--                                            ^ variable.other.graph.sql
+--                                             ^ meta.group.sql punctuation.section.arguments.end.sql
+--                                               ^^^ keyword.operator.logical.sql
+--                                                    ^ punctuation.accessor.dot.sql
+
+-- SELECT ... WHERE MATCH ( <simple match pattern> AND <simple match pattern> , <simple match pattern> )
+SELECT * FROM p WHERE MATCH(a-(f)->b AND c-(g)->b, d-(h)->e)
+--                    ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph
+--                                   ^^^ keyword.operator.logical.sql
+--                                               ^ punctuation.separator.sequence.sql
+--                                                 ^ variable.other.graph.sql
+--                                                    ^ variable.other.graph.sql
+--                                                        ^ variable.other.graph.sql
+
+-- SELECT ... WHERE MATCH ( SHORTEST_PATH ( <node alias> ( -( <edge alias> )-> <node alias> ) { 1 , <n> } ) AND LAST_NODE ( <node alias> ) -( <edge alias> )-> <node alias> )
+SELECT * FROM p WHERE MATCH(SHORTEST_PATH(p1(-(fo)->p2){1,3}) AND LAST_NODE(p2)-(likes)->r);
+--                    ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph
+--                          ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.sql - meta.graph
+--                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.graph
+--                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql punctuation.section.group.begin.sql - meta.graph
+--                                           ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql meta.graph.edge.sql
+--                                                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.graph
+--                                                     ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.graph
+--                                                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph - meta.function-call.sql meta.group.sql meta.function-call
+--                                                                ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql - meta.graph
+--                                                                             ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
+--                                                                                       ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph
+--                                                                                         ^ - meta.statement - meta.function-call
+--                                       ^ meta.group.sql punctuation.section.arguments.begin.sql
+--                                        ^^ variable.other.graph.sql
+--                                            ^ punctuation.section.group.begin.sql
+--                                             ^^ variable.other.graph.sql
+--                                                  ^^ variable.other.graph.sql
+--                                                    ^ punctuation.section.group.end.sql
+--                                                     ^^^^^ keyword.operator.quantifier.sql
+--                                                          ^ meta.group.sql punctuation.section.arguments.end.sql
+--                                                                ^^^^^^^^^ support.function.sql
+--                                                                          ^^ variable.other.graph.sql
+--                                                                               ^^^^^ variable.other.graph.sql
+--                                                                                       ^ variable.other.graph.sql
+
+-- SELECT ... WHERE MATCH ( SHORTEST_PATH ( ( <node alias> <-( <edge alias> )- ) + <node alias> ) )
+SELECT * FROM p WHERE MATCH(SHORTEST_PATH((p2<-(fo)-)+p1));
+--                                        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.graph
+--                                           ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql meta.graph.edge.sql
+--                                                   ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.graph
+--                                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call.sql meta.group.sql meta.function-call
+--                                                        ^ - meta.statement - meta.function-call
+--                                        ^ punctuation.section.group.begin.sql
+--                                           ^^ keyword.operator.edge.sql
+--                                                 ^ keyword.operator.edge.sql
+--                                                  ^ punctuation.section.group.end.sql
+--                                                   ^ keyword.operator.quantifier.sql
+--                                                    ^^ variable.other.graph.sql
+
+-- SELECT ... WHERE MATCH ( LAST_NODE ( <node alias> ) = LAST_NODE ( <node alias> ) )
+SELECT * FROM p WHERE MATCH(LAST_NODE(a) = LAST_NODE(b));
+--                          ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.sql - meta.function-call.sql meta.group.sql meta.function-call.sql meta.group
+--                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql keyword.operator.comparison.sql - meta.function-call.sql meta.group.sql meta.function-call
+--                                    ^ variable.other.graph.sql
+--                                         ^^^^^^^^^ support.function.sql
+--                                                   ^ variable.other.graph.sql
+
+-- SELECT ... WHERE MATCH ( <node alias> -( (incomplete)
+SELECT * FROM p WHERE MATCH(a-(
+--                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph
+--                           ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.graph
+
+-- SELECT ... WHERE MATCH ( <graph search pattern> (incomplete) ORDER BY <column name>
+SELECT * FROM p WHERE MATCH(a-(f)->b
+--                                 ^ variable.other.graph.sql
+ORDER BY a;
+-- <- meta.statement.select.sql keyword.other.sql - meta.function-call - meta.graph
+
+-- SELECT ... WHERE MATCH ( <node alias> - ( <edge alias> ) -> <node alias> <- ( <edge alias> ) - <node alias> ) (spaced arrows)
+SELECT * FROM p WHERE MATCH (a - (f) -> b <- (g) - c);
+--                             ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
+--                                        ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
+--                             ^ keyword.operator.edge.sql
+--                                   ^^ keyword.operator.edge.sql
+--                                        ^^ keyword.operator.edge.sql
+--                                               ^ keyword.operator.edge.sql
+
+-- SELECT ... WHERE MATCH ( <graph search pattern> ) (arrows apart from their brackets)
+SELECT * FROM p WHERE MATCH(a -
+--                            ^ keyword.operator.edge.sql
+    (f)
+--  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
+--   ^ variable.other.graph.sql
+    -> b <-
+--  ^^ keyword.operator.edge.sql
+--     ^ variable.other.graph.sql
+--       ^^ keyword.operator.edge.sql
+    (g) - c);
+--      ^ keyword.operator.edge.sql
+--        ^ variable.other.graph.sql
+
+-- SELECT ... WHERE MATCH ( SHORTEST_PATH ( ... ) ) (argument list on the next line)
+SELECT * FROM p WHERE MATCH(SHORTEST_PATH
+--                          ^^^^^^^^^^^^^ support.function.sql
+    (p1(-(fo)->p2)+));
+--  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
+--        ^^ variable.other.graph.sql
+
+-- SELECT ... WHERE MATCH ( LAST_NODE (incomplete) ) AND <search condition>
+SELECT * FROM p WHERE MATCH(LAST_NODE) AND a = 1;
+--                          ^^^^^^^^^ support.function.sql
+--                                     ^^^ keyword.operator.logical.sql
+
+-- SELECT ... WHERE MATCH ( <node alias> -( <edge alias> ) (incomplete edge pattern) ) AND <search condition>
+SELECT * FROM p WHERE MATCH(a-(f) ) AND a = 1;
+--                           ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
+--                              ^ punctuation.section.group.end.sql
+--                                ^ meta.group.sql punctuation.section.arguments.end.sql
 
 -- ----------------------------------------------------------------------------
 -- SEND statements
