@@ -3594,8 +3594,8 @@ CHECKPOINT (MODE SPREAD, FLUSH_UNLOGGED) ;
 --                                       ^ - meta.statement
 --^^^^^^^^ keyword.other.verb.sql
 --         ^ punctuation.section.group.begin.sql
---          ^^^^ storage.modifier.psql
---               ^^^^^^ storage.modifier.psql
+--          ^^^^ variable.parameter.psql
+--               ^^^^^^ constant.language.psql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^^^^^^^^^^^^^^ storage.modifier.psql
 --                                     ^ punctuation.section.group.end.sql
@@ -3619,8 +3619,8 @@ CHECKPOINT (FLUSH_UNLOGGED true, MODE FAST);
 --          ^^^^^^^^^^^^^^ storage.modifier.psql
 --                         ^^^^ constant.language.boolean.true.sql
 --                             ^ punctuation.separator.sequence.sql
---                               ^^^^ storage.modifier.psql
---                                    ^^^^ storage.modifier.psql
+--                               ^^^^ variable.parameter.psql
+--                                    ^^^^ constant.language.psql
 --                                        ^ punctuation.section.group.end.sql
 --                                         ^ punctuation.terminator.statement.sql
 
@@ -14126,8 +14126,8 @@ EXPLAIN (ANALYZE, FORMAT json) SELECT 1;
 --      ^ punctuation.section.group.begin.sql
 --       ^^^^^^^ storage.modifier.psql
 --              ^ punctuation.separator.sequence.sql
---                ^^^^^^ storage.modifier.psql
---                       ^^^^ storage.type.sql
+--                ^^^^^^ variable.parameter.psql
+--                       ^^^^ constant.language.psql
 --                           ^ punctuation.section.group.end.sql
 --                             ^^^^^^ keyword.other.verb.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -14171,8 +14171,8 @@ EXPLAIN (COSTS false, BUFFERS on, FORMAT yaml) INSERT INTO t VALUES (1);
 --                    ^^^^^^^ storage.modifier.psql
 --                            ^^ constant.language.boolean.true.sql
 --                              ^ punctuation.separator.sequence.sql
---                                ^^^^^^ storage.modifier.psql
---                                       ^^^^ storage.modifier.psql
+--                                ^^^^^^ variable.parameter.psql
+--                                       ^^^^ constant.language.psql
 --                                           ^ punctuation.section.group.end.sql
 --                                             ^^^^^^ keyword.other.verb.sql
 --                                                    ^^^^ keyword.other.sql
@@ -17981,10 +17981,10 @@ VACUUM (FULL, PARALLEL 4, BUFFER_USAGE_LIMIT '256kB') t (a);
 --     ^ punctuation.section.group.begin.sql
 --      ^^^^ storage.modifier.psql
 --          ^ punctuation.separator.sequence.sql
---            ^^^^^^^^ storage.modifier.psql
+--            ^^^^^^^^ variable.parameter.psql
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                      ^ punctuation.separator.sequence.sql
---                        ^^^^^^^^^^^^^^^^^^ storage.modifier.psql
+--                        ^^^^^^^^^^^^^^^^^^ variable.parameter.psql
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                            ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -18025,6 +18025,33 @@ VACUUM ONLY t *, u;
 --             ^ punctuation.separator.sequence.sql
 --               ^ meta.table-name.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- VACUUM ( INDEX_CLEANUP { AUTO | ON | OFF } , PARALLEL <integer> , FULL ) <table name>
+VACUUM (INDEX_CLEANUP auto, PARALLEL 2, FULL) t;
+--      ^^^^^^^^^^^^^ variable.parameter.psql
+--                    ^^^^ constant.language.psql
+--                          ^^^^^^^^ variable.parameter.psql
+--                                   ^ constant.numeric
+--                                      ^^^^ storage.modifier.psql
+
+-- REINDEX ( TABLESPACE <tablespace name> , VERBOSE <boolean> ) TABLE <table name>
+REINDEX (TABLESPACE ts1, VERBOSE false) TABLE t;
+--       ^^^^^^^^^^ variable.parameter.psql
+--                  ^^^ meta.other-name.sql
+--                       ^^^^^^^ storage.modifier.psql
+--                               ^^^^^ constant.language.boolean.false.sql
+
+-- EXPLAIN ( FORMAT { TEXT | XML | JSON | YAML } , SERIALIZE , ANALYZE ) <statement>
+EXPLAIN (FORMAT text, SERIALIZE, ANALYZE) SELECT 1;
+--       ^^^^^^ variable.parameter.psql
+--              ^^^^ constant.language.psql
+--                    ^^^^^^^^^ variable.parameter.psql
+--                               ^^^^^^^ storage.modifier.psql
+
+-- VACUUM ( INDEX_CLEANUP OFF ) <table name>
+VACUUM (INDEX_CLEANUP off) t;
+--      ^^^^^^^^^^^^^ variable.parameter.psql
+--                    ^^^ constant.language.boolean.false.sql
 
 -- ----------------------------------------------------------------------------
 -- WAIT statements

@@ -3748,8 +3748,27 @@ contexts:
     - include: comma-separators
     - include: onoff-constants
     - include: literals-and-variables
+    # options whose value is no boolean
+    - match: \b(?i:tablespace)\b
+      scope: variable.parameter.psql
+      push: maybe-other-name
+    - match: \b{{maintenance_value_options}}\b
+      scope: variable.parameter.psql
+      push: pgsql-maybe-maintenance-option-value
     - match: '{{simple_identifier_begin}}'
       push: [pgsql-option-name-meta, inside-unquoted-identifier-part]
+
+  pgsql-maybe-maintenance-option-value:
+    # AUTO, TEXT | BINARY | XML | JSON | YAML, FAST | SPREAD, <size>
+    - include: onoff-constants
+    - match: '{{simple_identifier_begin}}'
+      set: [pgsql-option-value-meta, inside-unquoted-identifier-part]
+    - include: else-pop
+
+  pgsql-option-value-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.language.psql
+    - include: immediately-pop
 
 ###[ NOTIFY STATEMENTS ]#######################################################
 
@@ -4670,6 +4689,7 @@ variables:
 
   maintenance_commands: (?i:vacuum|analy[sz]e|cluster|reindex|repack)
   maintenance_options: (?i:analy[sz]e|verbose|full|freeze)
+  maintenance_value_options: (?i:buffer_usage_limit|format|index_cleanup|mode|parallel|serialize)
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
