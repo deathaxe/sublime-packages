@@ -2632,14 +2632,6 @@ contexts:
     - match: \b(?i:attach)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-table-attach-action
-    # see <alter table merge action>
-    # SPLIT PARTITION <partition name> INTO ( PARTITION <partition name> <bound> , ... )
-    - match: \b(?i:merge)\b
-      scope: keyword.other.verb.sql
-      push: pgsql-maybe-alter-table-merge-action
-    - match: \b(?i:split)\b
-      scope: keyword.other.verb.sql
-      push: pgsql-inside-alter-table-split-action
     - match: \b(?i:detach)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-table-detach-action
@@ -2757,61 +2749,6 @@ contexts:
       scope: keyword.other.noun.sql
       set: expect-index-name
     - include: else-pop
-
-  pgsql-inside-alter-table-split-action:
-    - match: \b(?i:partition)\b
-      scope: keyword.other.noun.sql
-      push: expect-table-name
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: pgsql-inside-split-partition-group
-    - include: else-pop
-
-  pgsql-inside-split-partition-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-terminator
-    - include: comma-separators
-    - match: \b(?i:partition)\b
-      scope: keyword.other.noun.sql
-      push:
-        - pgsql-maybe-partition-bound-spec
-        - expect-table-name
-
-  pgsql-maybe-alter-table-merge-action:
-    - match: \b(?i:partitions)\b
-      scope: keyword.other.noun.sql
-      set: pgsql-inside-alter-table-merge-action
-    # anything else: a MERGE statement following an unterminated ALTER TABLE
-    - match: (?=\S)
-      set:
-        - inside-merge-statement
-        - maybe-table-alias
-        - expect-table-name
-        - maybe-into
-
-  pgsql-inside-alter-table-merge-action:
-    # <alter table merge action> ::= MERGE PARTITIONS ( <partition name> [ , ... ] )
-    #   INTO <partition name>
-    # (missing in the reference pages of PostgreSQL 17 to 19)
-    # https://github.com/postgres/postgres/commit/f2e4cc42795
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push: pgsql-inside-merge-partition-group
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-      set: expect-table-name
-    - include: else-pop
-
-  pgsql-inside-merge-partition-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-terminator
-    - include: comma-separators
-    - match: (?={{identifier_begin}})
-      push: [table-name-meta, single-identifier]
 
   maybe-alter-table-if-exists-clause:
     # see <alter table statement>: [ IF EXISTS ] [ ONLY ] <table name> [ * ]
