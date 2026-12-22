@@ -9199,7 +9199,7 @@ contexts:
       push: [constraint-name-meta, single-identifier]
 
   database-names:
-    # used by PostgreSQL
+    # used by PostgreSQL, T-SQL
     # <database name>, <schema name>, <catalog name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name
     - match: '{{name_begin}}'

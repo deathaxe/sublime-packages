@@ -964,6 +964,290 @@ SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.alter - meta.configuration
 --^^^^^^ meta.statement.select.sql - meta.statement.alter - meta.configuration
 
+-- ALTER SERVER CONFIGURATION SET PROCESS AFFINITY CPU = <range> [ , ... ]
+ALTER SERVER CONFIGURATION SET PROCESS AFFINITY CPU = 0 TO 63, 128 TO 191;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^ constant.language.with.tsql
+--                                     ^^^^^^^^ constant.language.with.tsql
+--                                              ^^^ constant.language.with.tsql
+--                                                  ^ keyword.operator.assignment.sql
+--                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                      ^^ keyword.other.sql
+--                                                         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                           ^ punctuation.separator.sequence.sql
+--                                                             ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                 ^^ keyword.other.sql
+--                                                                    ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- ALTER SERVER CONFIGURATION SET PROCESS AFFINITY CPU = AUTO
+ALTER SERVER CONFIGURATION SET PROCESS AFFINITY CPU = AUTO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^ constant.language.with.tsql
+--                                     ^^^^^^^^ constant.language.with.tsql
+--                                              ^^^ constant.language.with.tsql
+--                                                  ^ keyword.operator.assignment.sql
+--                                                    ^^^^ constant.language.tsql
+
+-- ALTER SERVER CONFIGURATION SET PROCESS AFFINITY NUMANODE = <expression> [ , ... ]
+ALTER SERVER CONFIGURATION SET PROCESS AFFINITY NUMANODE = 0, 7;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^ constant.language.with.tsql
+--                                     ^^^^^^^^ constant.language.with.tsql
+--                                              ^^^^^^^^ constant.language.with.tsql
+--                                                       ^ keyword.operator.assignment.sql
+--                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                          ^ punctuation.separator.sequence.sql
+--                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG { ON | OFF }
+ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG OFF;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                                ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^^^^^ constant.language.with.tsql
+--                                         ^^^ constant.language.with.tsql
+--                                             ^^^ constant.language.boolean.false.sql
+
+-- ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG PATH = '<file path>'
+ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG PATH = 'C:\logs';
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^^^^^ constant.language.with.tsql
+--                                         ^^^ constant.language.with.tsql
+--                                             ^^^^ constant.language.with.tsql
+--                                                  ^ keyword.operator.assignment.sql
+--                                                    ^^^^^^^^^ meta.string.sql string.quoted.single.sql
+
+-- ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG MAX_SIZE = <size> MB
+ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG MAX_SIZE = 10 MB;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^^^^^ constant.language.with.tsql
+--                                         ^^^ constant.language.with.tsql
+--                                             ^^^^^^^^ constant.language.with.tsql
+--                                                      ^ keyword.operator.assignment.sql
+--                                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                           ^^ meta.string.sql string.unquoted.sql
+
+-- ALTER SERVER CONFIGURATION SET FAILOVER CLUSTER PROPERTY <option name> = <expression>
+ALTER SERVER CONFIGURATION SET FAILOVER CLUSTER PROPERTY HealthCheckTimeout = 15000;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                                                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^^ constant.language.with.tsql
+--                                      ^^^^^^^ constant.language.with.tsql
+--                                              ^^^^^^^^ constant.language.with.tsql
+--                                                       ^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                          ^ keyword.operator.assignment.sql
+--                                                                            ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- ALTER SERVER CONFIGURATION SET FAILOVER CLUSTER PROPERTY <option name> = DEFAULT
+ALTER SERVER CONFIGURATION SET FAILOVER CLUSTER PROPERTY VerboseLogging = DEFAULT;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^^ constant.language.with.tsql
+--                                      ^^^^^^^ constant.language.with.tsql
+--                                              ^^^^^^^^ constant.language.with.tsql
+--                                                       ^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                      ^ keyword.operator.assignment.sql
+--                                                                        ^^^^^^^ constant.language.default.sql
+
+-- ALTER SERVER CONFIGURATION SET HADR CLUSTER CONTEXT = { '<cluster name>' | LOCAL }
+ALTER SERVER CONFIGURATION SET HADR CLUSTER CONTEXT = LOCAL;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                                                         ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^ constant.language.with.tsql
+--                                  ^^^^^^^ constant.language.with.tsql
+--                                          ^^^^^^^ constant.language.with.tsql
+--                                                  ^ keyword.operator.assignment.sql
+--                                                    ^^^^^ meta.string.sql string.unquoted.sql
+
+-- ALTER SERVER CONFIGURATION SET BUFFER POOL EXTENSION ON ( FILENAME = '<file name>' , SIZE = <size> GB )
+ALTER SERVER CONFIGURATION SET BUFFER POOL EXTENSION ON (FILENAME = 'F:\a.BPE', SIZE = 50 GB);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.group
+--                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql
+--                                                                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^ constant.language.with.tsql
+--                                    ^^^^ constant.language.with.tsql
+--                                         ^^^^^^^^^ constant.language.with.tsql
+--                                                   ^^ constant.language.boolean.true.sql
+--                                                      ^ punctuation.section.group.begin.sql
+--                                                       ^^^^^^^^ constant.language.with.tsql
+--                                                                ^ keyword.operator.assignment.sql
+--                                                                  ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                            ^ punctuation.separator.sequence.sql
+--                                                                              ^^^^ constant.language.with.tsql
+--                                                                                   ^ keyword.operator.assignment.sql
+--                                                                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                        ^^ meta.string.sql string.unquoted.sql
+--                                                                                          ^ punctuation.section.group.end.sql
+
+-- ALTER SERVER CONFIGURATION SET MEMORY_OPTIMIZED TEMPDB_METADATA = ON ( RESOURCE_POOL = '<pool name>' )
+ALTER SERVER CONFIGURATION SET MEMORY_OPTIMIZED TEMPDB_METADATA = ON (RESOURCE_POOL = 'p');
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.group
+--                                                                   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql
+--                                                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                              ^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                              ^ keyword.operator.assignment.sql
+--                                                                ^^ constant.language.boolean.true.sql
+--                                                                   ^ punctuation.section.group.begin.sql
+--                                                                    ^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                                                  ^ keyword.operator.assignment.sql
+--                                                                                    ^^^ meta.string.sql string.quoted.single.sql
+--                                                                                       ^ punctuation.section.group.end.sql
+
+-- ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON ( GROUP = ( <database name> [ , ... ] ) , MODE = COPY_ONLY )
+ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON (GROUP = (db1, [db2]), MODE = COPY_ONLY);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.group
+--                                                              ^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql - meta.group meta.group
+--                                                                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql meta.group.sql
+--                                                                                   ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql - meta.group meta.group
+--                                                                                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.configuration
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                                         ^ keyword.operator.assignment.sql
+--                                                           ^^ constant.language.boolean.true.sql
+--                                                              ^ punctuation.section.group.begin.sql
+--                                                               ^^^^^ constant.language.with.tsql
+--                                                                     ^ keyword.operator.assignment.sql
+--                                                                       ^ punctuation.section.group.begin.sql
+--                                                                        ^^^ meta.database-name.sql - meta.column-name
+--                                                                           ^ punctuation.separator.sequence.sql
+--                                                                             ^^^^^ meta.database-name.sql - meta.column-name
+--                                                                                  ^ punctuation.section.group.end.sql
+--                                                                                   ^ punctuation.separator.sequence.sql
+--                                                                                     ^^^^ constant.language.with.tsql
+--                                                                                          ^ keyword.operator.assignment.sql
+--                                                                                            ^^^^^^^^^ meta.string.sql string.unquoted.sql
+--                                                                                                     ^ punctuation.section.group.end.sql
+
+-- ALTER SERVER CONFIGURATION SET HARDWARE_OFFLOAD ON (unterminated: ends before the next statement)
+ALTER SERVER CONFIGURATION SET HARDWARE_OFFLOAD ON
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^^^^^^^^^^ constant.language.with.tsql
+--                                              ^^ constant.language.boolean.true.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.alter - meta.configuration
+
+-- ALTER SERVER CONFIGURATION SET PROCESS AFFINITY CPU = <range> (unterminated: ends before the next statement)
+ALTER SERVER CONFIGURATION SET PROCESS AFFINITY CPU = 0 TO 3
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^^^^^^^^ keyword.other.sql
+--                         ^^^ keyword.other.sql - keyword.other.verb
+--                             ^^^^^^^ constant.language.with.tsql
+--                                     ^^^^^^^^ constant.language.with.tsql
+--                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+SET NOCOUNT ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.statement.alter - meta.configuration
+
+-- ALTER SERVER CONFIGURATION (incomplete)
+ALTER SERVER CONFIGURATION;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--                        ^ - meta.statement - meta.configuration
+
+-- ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON ( GROUP , MODE = COPY_ONLY ) (incomplete)
+ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON (GROUP, MODE = COPY_ONLY);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.group
+--                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql
+--                                                                                       ^ - meta.statement - meta.configuration
+--                                                               ^^^^^ constant.language.with.tsql
+--                                                                    ^ punctuation.separator.sequence.sql
+--                                                                      ^^^^ constant.language.with.tsql
+--                                                                           ^ keyword.operator.assignment.sql
+--                                                                             ^^^^^^^^^ meta.string.sql string.unquoted.sql
+
+-- ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON ( GROUP = ( <database name> , WHERE ) ) (reserved word)
+ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON (GROUP = (db1, WHERE));
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--^^^^^^^^^^^ meta.statement.alter.sql - meta.configuration
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.group
+--                                                              ^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql - meta.group meta.group
+--                                                                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql meta.group.sql meta.group.sql
+--                                                                                   ^ meta.statement.alter.sql meta.configuration.sql meta.group.sql - meta.group meta.group
+--                                                                                    ^ - meta.statement - meta.configuration
+--                                                                        ^^^ meta.database-name.sql
+--                                                                             ^^^^^ keyword.other.sql - meta.database-name
+
+-- ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON ( GROUP = ( <database name> (unterminated: ends before the next statement)
+ALTER SERVER CONFIGURATION SET SUSPEND_FOR_SNAPSHOT_BACKUP = ON (GROUP = (db1
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.configuration
+--                                                                        ^^^ meta.database-name.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.alter - meta.configuration - meta.group
+
 -- ----------------------------------------------------------------------------
 -- ALTER CONTRACT statements
 -- ----------------------------------------------------------------------------

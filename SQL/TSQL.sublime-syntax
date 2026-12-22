@@ -2057,10 +2057,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-resource-pool-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-resource-pool-transact-sql
     - meta_scope: meta.group.sql
+    - include: tsql-affinity-options
+    - include: tsql-inside-with-group
+
+  tsql-affinity-options:
+    # AFFINITY of resource pools and ALTER SERVER CONFIGURATION
     - match: \b(?i:affinity)\b
       scope: constant.language.with.tsql
       push: tsql-maybe-affinity-target
-    - include: tsql-inside-with-group
 
   tsql-maybe-affinity-target:
     - match: \b(?i:cpu|scheduler|numanode)\b
@@ -2074,7 +2078,17 @@ contexts:
     - match: \b(?i:auto)\b
       scope: constant.language.tsql
       pop: 1
+    - match: (?=\d)
+      set: tsql-affinity-range-list
     - include: tsql-maybe-partitions-group
+
+  tsql-affinity-range-list:
+    # <range> [ , ... ] of ALTER SERVER CONFIGURATION SET PROCESS AFFINITY
+    # see <range>
+    - include: numbers
+    - include: tsql-to-keywords
+    - include: comma-separators
+    - include: else-pop
 
   tsql-resource-pool-meta:
     - meta_include_prototype: false
@@ -3825,8 +3839,18 @@ contexts:
     #   { [ FOR SECONDARY ] SET <set options> | CLEAR PROCEDURE_CACHE [ <plan handle> ] }
     # <plan handle> ::= <binary constant>
     # <set options> ::= <option name> = { ON | OFF | PRIMARY | <expression> | ... }
-    # (DATABASE SCOPED: ddl_target_other_prefixes; no CREATE | DROP statement)
+    # <alter server configuration statement> ::= ALTER SERVER CONFIGURATION SET
+    #   { PROCESS AFFINITY { CPU | NUMANODE } = { AUTO | <range> [ , ... ] }
+    #   | DIAGNOSTICS LOG { ON | OFF | <option name> = <expression> }
+    #   | FAILOVER CLUSTER PROPERTY <option name> = <expression>
+    #   | HADR CLUSTER CONTEXT = { <string literal> | LOCAL }
+    #   | BUFFER POOL EXTENSION { ON ( <option> [ , ... ] ) | OFF }
+    #   | { SOFTNUMA | HARDWARE_OFFLOAD } { ON | OFF }
+    #   | MEMORY_OPTIMIZED { ON | OFF | <option> }
+    #   | SUSPEND_FOR_SNAPSHOT_BACKUP = { ON | OFF } [ ( <option> [ , ... ] ) ] }
+    # (DATABASE SCOPED, SERVER: ddl_target_other_prefixes; no CREATE | DROP statement)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-scoped-configuration-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-configuration-transact-sql
     - match: \b(?i:configuration)\b
       scope: keyword.other.sql
       set:
@@ -3845,11 +3869,17 @@ contexts:
     # (SET ends the statement: its options end before the next statement)
     - match: \b(?i:set)\b
       scope: keyword.other.sql
-      set: tsql-database-option-list
+      set: tsql-configuration-option-list
     - match: \b(?i:clear)\b
       scope: keyword.other.tsql
       push: tsql-inside-alter-configuration-clear-action
     - include: inside-alter-common-statement
+
+  tsql-configuration-option-list:
+    # PROCESS AFFINITY { CPU | NUMANODE } = { AUTO | <range> [ , ... ] }, other options: generic
+    # see <alter server configuration statement>
+    - include: tsql-affinity-options
+    - include: tsql-database-option-list
 
   tsql-inside-alter-configuration-clear-action:
     # <alter configuration clear action> ::= CLEAR PROCEDURE_CACHE [ <plan handle> ]
@@ -7004,6 +7034,14 @@ contexts:
       push:
         - tsql-maybe-on-failure-value
         - tsql-maybe-assignment-operator
+    # see <alter server configuration statement>: SUSPEND_FOR_SNAPSHOT_BACKUP = ON
+    #   ( GROUP = ( <database name> [ , ... ] ) [ , MODE = COPY_ONLY ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-configuration-transact-sql
+    - match: \b(?i:group)\b
+      scope: constant.language.with.tsql
+      push:
+        - tsql-maybe-database-names-group
+        - tsql-maybe-assignment-operator
     # <system versioning option> ::= SYSTEM_VERSIONING = ON [ ( HISTORY_TABLE = <schema name> .
     #   <table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
@@ -7054,6 +7092,20 @@ contexts:
     - match: \b(?i:unknown)\b
       scope: keyword.other.sql
     - include: expressions
+
+  tsql-maybe-database-names-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-database-names-group
+    - include: else-pop
+
+  tsql-inside-database-names-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - include: database-names
+    - include: reserved-words
 
   tsql-maybe-history-table-value:
     - match: =
@@ -7620,16 +7672,16 @@ variables:
     | type | user | view )
   # ASYMMETRIC KEY, SYMMETRIC KEY, DATABASE SCOPED CREDENTIAL, BROKER PRIORITY (DATABASE alone
   # is a schema; FULLTEXT CATALOG: FULLTEXT is an index modifier); APPLICATION ROLE and SERVER
-  # ROLE are roles; SERVER AUDIT [ SPECIFICATION ], DATABASE AUDIT SPECIFICATION (SERVER only
-  # before ROLE or AUDIT: CONTROL SERVER, ALTER SERVER STATE; DATABASE only before SCOPED or
-  # AUDIT SPECIFICATION: a database named audit)
+  # ROLE are roles; SERVER AUDIT [ SPECIFICATION ], DATABASE AUDIT SPECIFICATION, SERVER
+  # CONFIGURATION (SERVER only before ROLE, AUDIT or CONFIGURATION: CONTROL SERVER, ALTER SERVER
+  # STATE; DATABASE only before SCOPED or AUDIT SPECIFICATION: a database named audit)
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-application-role-transact-sql
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-role-transact-sql
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-audit-transact-sql
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-audit-specification-transact-sql
   ddl_target_other_prefixes: |-
     (?xi: application | asymmetric | symmetric | database(?=\s+(?:scoped|audit\s+specification)\b)
-    | scoped | broker | server(?=\s+(?:role|audit)\b) )
+    | scoped | broker | server(?=\s+(?:role|audit|configuration)\b) )
   index_modifiers: |-
     (?xi: unique | clustered | nonclustered | columnstore | primary | selective | json | vector )
   # logins and users are roles (base create-role, drop-role, alter-role)
