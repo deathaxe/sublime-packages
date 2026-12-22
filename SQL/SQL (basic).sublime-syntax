@@ -911,31 +911,35 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-minvalue-option
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-cycle-option
     - match: \b(?i:start|restart)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       push: maybe-start-with-keyword
     - match: \b(?i:increment)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       push: maybe-increment-by-keyword
     - match: \b(?i:no)\b
       scope: storage.modifier.sql
       push: maybe-no-sequence-option-keyword
     - match: \b{{sequence_option_keywords}}\b
+      scope: variable.parameter.sql
+    - match: \b(?i:cycle)\b
       scope: storage.modifier.sql
 
   maybe-increment-by-keyword:
     - match: \b(?i:by)\b
-      scope: storage.modifier.sql
+      scope: variable.parameter.sql
       pop: 1
     - include: else-pop
 
   maybe-no-sequence-option-keyword:
-    # hook for NO <keyword> pairs of dialects (NO MINVALUE | MAXVALUE | CYCLE leave the
-    # option word to `sequence-options`)
+    # NO MINVALUE | MAXVALUE | CYCLE | CACHE: a flag, no setting with a value
+    - match: \b(?i:minvalue|maxvalue|cycle|cache)\b
+      scope: storage.modifier.sql
+      pop: 1
     - include: else-pop
 
   maybe-start-with-keyword:
     - match: \b(?i:with)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       pop: 1
     - include: else-pop
 
@@ -10723,7 +10727,7 @@ variables:
   index_methods: (?!)
   # <like option> of a <like clause>
   like_options: (?i:identity|defaults|generation)
-  sequence_option_keywords: (?i:minvalue|maxvalue|cycle)
+  sequence_option_keywords: (?i:minvalue|maxvalue)
   # (the lookahead decides whether SYSTEM is a column name)
   system_versioning_begin: (?i:system\s+versioning)
   table_constraint_begin: (?i:check|primary|foreign|unique)

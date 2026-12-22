@@ -4132,8 +4132,8 @@ ALTER SEQUENCE dbo.s RESTART WITH 1;
 --             ^^^ meta.other-name.sql
 --                ^ meta.other-name.sql punctuation.accessor.dot.sql
 --                 ^ meta.other-name.sql
---                   ^^^^^^^ storage.modifier.sql
---                           ^^^^ keyword.other.sql
+--                   ^^^^^^^ variable.parameter.sql
+--                           ^^^^ variable.parameter.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -12383,11 +12383,11 @@ CREATE SEQUENCE s AS INT START WITH 1 INCREMENT BY 1;
 --              ^ entity.name.struct.other.sql
 --                ^^ keyword.operator.assignment.as.sql
 --                   ^^^ storage.type.sql
---                       ^^^^^ storage.modifier.sql
---                             ^^^^ keyword.other.sql
+--                       ^^^^^ variable.parameter.sql
+--                             ^^^^ variable.parameter.sql
 --                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                    ^^^^^^^^^ storage.modifier.sql
---                                              ^^ storage.modifier.sql
+--                                    ^^^^^^^^^ variable.parameter.sql
+--                                              ^^ variable.parameter.sql
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
@@ -12420,7 +12420,7 @@ CREATE SEQUENCE dbo.s NO MINVALUE NO MAXVALUE NO CYCLE NO CACHE;
 --                                            ^^ storage.modifier.sql
 --                                               ^^^^^ storage.modifier.sql
 --                                                     ^^ storage.modifier.sql
---                                                        ^^^^^ storage.modifier.tsql
+--                                                        ^^^^^ storage.modifier.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
 -- CREATE SEQUENCE <sequence name> MINVALUE MAXVALUE CACHE ;
@@ -12432,9 +12432,9 @@ CREATE SEQUENCE s MINVALUE MAXVALUE CACHE;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^^^^^ storage.modifier.sql
---                         ^^^^^^^^ storage.modifier.sql
---                                  ^^^^^ storage.modifier.tsql
+--                ^^^^^^^^ variable.parameter.sql
+--                         ^^^^^^^^ variable.parameter.sql
+--                                  ^^^^^ variable.parameter.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- CREATE SEQUENCE <sequence name> START WITH <constant> INCREMENT BY <constant> CACHE <constant>
@@ -12448,26 +12448,26 @@ CREATE SEQUENCE s
     START
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^ storage.modifier.sql
+--  ^^^^^ variable.parameter.sql
     WITH 1
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     INCREMENT
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^^^ variable.parameter.sql
     BY 1
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^ storage.modifier.sql
+--  ^^ variable.parameter.sql
 --     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     CACHE 10;
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --          ^ - meta.statement
---  ^^^^^ storage.modifier.tsql
+--  ^^^^^ variable.parameter.sql
 --        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
 
@@ -18958,24 +18958,24 @@ CREATE SEQUENCE Test.DecSeq
     START WITH 125
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^ storage.modifier.sql
---        ^^^^ keyword.other.sql
+--  ^^^^^ variable.parameter.sql
+--        ^^^^ variable.parameter.sql
 --             ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     INCREMENT BY 25
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^^^^^ storage.modifier.sql
---            ^^ storage.modifier.sql
+--  ^^^^^^^^^ variable.parameter.sql
+--            ^^ variable.parameter.sql
 --               ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     MINVALUE 100
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^^ variable.parameter.sql
 --           ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     MAXVALUE 200
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
---  ^^^^^^^^ storage.modifier.sql
+--  ^^^^^^^^ variable.parameter.sql
 --           ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     CYCLE
 -- <- meta.statement.create.sql meta.sequence.sql
@@ -18985,7 +18985,7 @@ CREATE SEQUENCE Test.DecSeq
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --         ^ - meta.statement
---  ^^^^^ storage.modifier.tsql
+--  ^^^^^ variable.parameter.sql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --         ^ punctuation.terminator.statement.sql
 

@@ -1171,8 +1171,8 @@ ALTER SEQUENCE s RESTART WITH 10;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.other-name.sql
---               ^^^^^^^ storage.modifier.sql
---                       ^^^^ keyword.other.sql
+--               ^^^^^^^ variable.parameter.sql
+--                       ^^^^ variable.parameter.sql
 --                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -1185,7 +1185,7 @@ ALTER SEQUENCE s RESTART;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.other-name.sql
---               ^^^^^^^ storage.modifier.sql
+--               ^^^^^^^ variable.parameter.sql
 --                      ^ punctuation.terminator.statement.sql
 
 -- ALTER SEQUENCE <sequence generator name> INCREMENT BY <sequence generator increment>
@@ -1198,10 +1198,10 @@ ALTER SEQUENCE s INCREMENT BY 2 MAXVALUE 100 NO MINVALUE NO CYCLE;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.other-name.sql
---               ^^^^^^^^^ storage.modifier.sql
---                         ^^ storage.modifier.sql
+--               ^^^^^^^^^ variable.parameter.sql
+--                         ^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                              ^^^^^^^^ storage.modifier.sql
+--                              ^^^^^^^^ variable.parameter.sql
 --                                       ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                           ^^ storage.modifier.sql
 --                                              ^^^^^^^^ storage.modifier.sql
@@ -1219,7 +1219,7 @@ ALTER SEQUENCE s MINVALUE 0 NO MAXVALUE CYCLE;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.other-name.sql
---               ^^^^^^^^ storage.modifier.sql
+--               ^^^^^^^^ variable.parameter.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^^ storage.modifier.sql
 --                             ^^^^^^^^ storage.modifier.sql
@@ -1620,8 +1620,8 @@ ALTER TABLE t ALTER COLUMN a SET INCREMENT BY 2;
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
 --                           ^^^ keyword.other.verb.sql
---                               ^^^^^^^^^ storage.modifier.sql
---                                         ^^ storage.modifier.sql
+--                               ^^^^^^^^^ variable.parameter.sql
+--                                         ^^ variable.parameter.sql
 --                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^ punctuation.terminator.statement.sql
 
@@ -1824,8 +1824,8 @@ ALTER TABLE t ALTER COLUMN c RESTART WITH 10;
 --            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^^^^^ storage.modifier.sql
---                                   ^^^^ keyword.other.sql
+--                           ^^^^^^^ variable.parameter.sql
+--                                   ^^^^ variable.parameter.sql
 --                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -6546,11 +6546,11 @@ CREATE SEQUENCE seq START WITH 1 INCREMENT BY 1;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^ entity.name.struct.other.sql
---                  ^^^^^ storage.modifier.sql
---                        ^^^^ keyword.other.sql - meta.clause.with
+--                  ^^^^^ variable.parameter.sql
+--                        ^^^^ variable.parameter.sql - meta.clause.with
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                               ^^^^^^^^^ storage.modifier.sql
---                                         ^^ storage.modifier.sql
+--                               ^^^^^^^^^ variable.parameter.sql
+--                                         ^^ variable.parameter.sql
 --                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^ punctuation.terminator.statement.sql
 
@@ -6577,9 +6577,9 @@ CREATE SEQUENCE seq AS integer MAXVALUE 100 MINVALUE 1 CYCLE;
 --              ^^^ entity.name.struct.other.sql
 --                  ^^ keyword.operator.assignment.as.sql
 --                     ^^^^^^^ storage.type.sql
---                             ^^^^^^^^ storage.modifier.sql
+--                             ^^^^^^^^ variable.parameter.sql
 --                                      ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                          ^^^^^^^^ storage.modifier.sql
+--                                          ^^^^^^^^ variable.parameter.sql
 --                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                     ^^^^^ storage.modifier.sql
 --                                                          ^ punctuation.terminator.statement.sql
@@ -7631,11 +7631,11 @@ CREATE TABLE t (b INTEGER GENERATED BY DEFAULT AS IDENTITY (START WITH 10 INCREM
 --                                             ^^ keyword.operator.assignment.as.sql
 --                                                ^^^^^^^^ storage.modifier.sql
 --                                                         ^ punctuation.section.group.begin.sql
---                                                          ^^^^^ storage.modifier.sql
---                                                                ^^^^ keyword.other.sql
+--                                                          ^^^^^ variable.parameter.sql
+--                                                                ^^^^ variable.parameter.sql
 --                                                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                        ^^^^^^^^^ storage.modifier.sql
---                                                                                  ^^ storage.modifier.sql
+--                                                                        ^^^^^^^^^ variable.parameter.sql
+--                                                                                  ^^ variable.parameter.sql
 --                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                      ^ punctuation.section.group.end.sql
 --                                                                                       ^ punctuation.section.group.end.sql
@@ -7748,17 +7748,17 @@ CREATE TABLE t (
 --                                 ^^ keyword.operator.assignment.as.sql
 --                                    ^^^^^^^^ storage.modifier.sql
 --                                             ^ punctuation.section.group.begin.sql
---                                              ^^^^^ storage.modifier.sql
+--                                              ^^^^^ variable.parameter.sql
         WITH 1 INCREMENT
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---      ^^^^ keyword.other.sql
+--      ^^^^ variable.parameter.sql
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---             ^^^^^^^^^ storage.modifier.sql
+--             ^^^^^^^^^ variable.parameter.sql
         BY 1),
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---      ^^ storage.modifier.sql
+--      ^^ variable.parameter.sql
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.section.group.end.sql
 --           ^ punctuation.separator.sequence.sql

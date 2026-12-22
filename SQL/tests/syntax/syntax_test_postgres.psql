@@ -9666,11 +9666,11 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1 NO CYCLE;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^^ storage.modifier.sql
---                      ^^^^ keyword.other.sql
+--                ^^^^^ variable.parameter.sql
+--                      ^^^^ variable.parameter.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                             ^^^^^^^^^ storage.modifier.sql
---                                       ^^ storage.modifier.sql
+--                             ^^^^^^^^^ variable.parameter.sql
+--                                       ^^ variable.parameter.sql
 --                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^^ storage.modifier.sql
 --                                               ^^^^^ storage.modifier.sql
@@ -9685,8 +9685,8 @@ CREATE SEQUENCE s START WITH 1;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^^ storage.modifier.sql
---                      ^^^^ keyword.other.sql
+--                ^^^^^ variable.parameter.sql
+--                      ^^^^ variable.parameter.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -9716,14 +9716,14 @@ CREATE SEQUENCE IF NOT EXISTS s AS bigint INCREMENT 2 MINVALUE 1 NO MAXVALUE CYC
 --                            ^ entity.name.struct.other.sql
 --                              ^^ keyword.operator.assignment.as.sql
 --                                 ^^^^^^ storage.type.sql
---                                        ^^^^^^^^^ storage.modifier.sql
+--                                        ^^^^^^^^^ variable.parameter.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                    ^^^^^^^^ storage.modifier.sql
+--                                                    ^^^^^^^^ variable.parameter.sql
 --                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                               ^^ storage.modifier.sql
 --                                                                  ^^^^^^^^ storage.modifier.sql
 --                                                                           ^^^^^ storage.modifier.sql
---                                                                                 ^^^^^ storage.modifier.psql
+--                                                                                 ^^^^^ variable.parameter.sql
 --                                                                                       ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                         ^ punctuation.terminator.statement.sql
 
@@ -9738,11 +9738,11 @@ CREATE SEQUENCE s NO MINVALUE MAXVALUE 100 NO CYCLE START 5;
 --              ^ entity.name.struct.other.sql
 --                ^^ storage.modifier.sql
 --                   ^^^^^^^^ storage.modifier.sql
---                            ^^^^^^^^ storage.modifier.sql
+--                            ^^^^^^^^ variable.parameter.sql
 --                                     ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                         ^^ storage.modifier.sql
 --                                            ^^^^^ storage.modifier.sql
---                                                  ^^^^^ storage.modifier.sql
+--                                                  ^^^^^ variable.parameter.sql
 --                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^ punctuation.terminator.statement.sql
 
@@ -9759,8 +9759,8 @@ CREATE TEMPORARY SEQUENCE IF NOT EXISTS s OWNED BY t.a;
 --                           ^^^ keyword.operator.logical.sql
 --                               ^^^^^^ support.function.sql
 --                                      ^ entity.name.struct.other.sql
---                                        ^^^^^ storage.modifier.psql
---                                              ^^ storage.modifier.psql
+--                                        ^^^^^ variable.parameter.sql
+--                                              ^^ variable.parameter.sql
 --                                                 ^ meta.column-name.sql
 --                                                  ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                   ^ meta.column-name.sql
@@ -9775,12 +9775,12 @@ CREATE UNLOGGED SEQUENCE s OWNED
 --     ^^^^^^^^ keyword.other.sql
 --              ^^^^^^^^ keyword.other.sql
 --                       ^ entity.name.struct.other.sql
---                         ^^^^^ storage.modifier.psql
+--                         ^^^^^ variable.parameter.sql
     BY NONE;
 -- <- meta.statement.create.sql meta.sequence.sql
 --^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
 --         ^ - meta.statement
---  ^^ storage.modifier.psql
+--  ^^ variable.parameter.sql
 --     ^^^^ constant.language.null.sql
 --         ^ punctuation.terminator.statement.sql
 

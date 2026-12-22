@@ -1504,8 +1504,8 @@ ALTER SEQUENCE s RESTART WITH 10;
 --                              ^ - meta.statement
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.other-name.sql
---               ^^^^^^^ storage.modifier.sql
---                       ^^^^ keyword.other.sql
+--               ^^^^^^^ variable.parameter.sql
+--                       ^^^^ variable.parameter.sql
 --                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.terminator.statement.sql
 
@@ -8661,11 +8661,11 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1;
 --                                           ^ - meta.statement
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.other.sql
---                ^^^^^ storage.modifier.sql
---                      ^^^^ keyword.other.sql
+--                ^^^^^ variable.parameter.sql
+--                      ^^^^ variable.parameter.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                             ^^^^^^^^^ storage.modifier.sql
---                                       ^^ storage.modifier.sql
+--                             ^^^^^^^^^ variable.parameter.sql
+--                                       ^^ variable.parameter.sql
 --                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                           ^ punctuation.terminator.statement.sql
 

@@ -974,14 +974,14 @@ contexts:
     - meta_prepend: true
     # OWNED BY { <table name> . <column name> | NONE }
     - match: \b(?i:owned)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       push: pgsql-inside-sequence-owned-clause
     - match: \b(?i:cache)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
 
   pgsql-inside-sequence-owned-clause:
     - match: \b(?i:by)\b
-      scope: storage.modifier.psql
+      scope: variable.parameter.sql
       set: pgsql-sequence-owner
     - include: else-pop
 

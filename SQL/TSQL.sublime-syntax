@@ -2447,7 +2447,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql
     - meta_prepend: true
     - match: \b(?i:cache)\b
-      scope: storage.modifier.tsql
+      scope: variable.parameter.sql
 
 ###[ DDL CREATE SERVICE STATEMENTS ]###########################################
 
