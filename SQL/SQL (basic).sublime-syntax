@@ -2404,6 +2404,7 @@ contexts:
       set:
         - alter-column-action
         - expect-column-name
+        - maybe-if-exists-clause
 
   alter-column-action:
     # <alter column action> ::= <set column default clause> | <drop column default clause>

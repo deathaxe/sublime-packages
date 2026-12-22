@@ -426,6 +426,18 @@ ALTER TABLE t ALTER v DROP MASKED;
 --                    ^^^^ keyword.other.verb.sql
 --                         ^^^^^^ storage.modifier.cql
 
+-- ALTER TABLE <table name> ALTER IF EXISTS <column name> DROP MASKED
+ALTER TABLE t ALTER IF EXISTS v DROP MASKED;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                         ^ - meta.statement
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^ keyword.control.conditional.if.sql
+--                     ^^^^^^ support.function.sql
+--                            ^ meta.column-name.sql
+--                              ^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------

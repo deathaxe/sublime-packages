@@ -382,7 +382,7 @@ contexts:
     #   | DROP [ IF EXISTS ] <column name> [ , ... ]
     #   | RENAME [ IF EXISTS ] <column name> TO <column name>
     #     [ AND <column name> TO <column name> ... ]
-    #   | ALTER <column name> <alter column action>
+    #   | ALTER [ IF EXISTS ] <column name> <alter column action>
     #   | WITH <options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
     - meta_prepend: true
