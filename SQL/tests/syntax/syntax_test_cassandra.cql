@@ -200,7 +200,7 @@ ALTER TABLE someentity_by_somefield add usefulfield text;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^^^^^^^^^^^^^^^^^^^^^^^ meta.table-name
---                                  ^^^ keyword.other.sql
+--                                  ^^^ keyword.other.verb.sql
 --                                      ^^^^^^^^^^^ meta.column-name
 --                                                  ^^^^ storage.type
 --                                                      ^ punctuation.terminator.statement
@@ -217,7 +217,7 @@ ALTER TABLE someentity_by_somefield
 -- <- meta.statement.alter.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                      ^ - meta.statement
---  ^^^ keyword.other.sql
+--  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^^ meta.column-name
 --                  ^^^^ storage.type
 --                      ^ punctuation.terminator.statement
@@ -234,7 +234,7 @@ ALTER TABLE someentity_by_somefield
 -- <- meta.statement.alter.sql meta.table.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                       ^ - meta.statement
---  ^^^^ keyword.other.sql
+--  ^^^^ keyword.other.verb.sql
 --       ^^^^^^^^^^^^^^^^ meta.column-name
 --                       ^ punctuation.terminator.statement
 
@@ -247,7 +247,7 @@ ALTER TABLE t ADD (a int, b text);
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^ meta.column-name.sql
 --                   ^^^ storage.type.sql
@@ -268,7 +268,7 @@ ALTER TABLE IF EXISTS t DROP (a, b);
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^^^^ support.function.sql
 --                    ^ meta.table-name.sql
---                      ^^^^ keyword.other.sql
+--                      ^^^^ keyword.other.verb.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^ meta.column-name.sql
 --                             ^ punctuation.separator.sequence.sql
@@ -285,7 +285,7 @@ ALTER TABLE t RENAME a TO b AND c TO d;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^^ keyword.other.sql
+--            ^^^^^^ keyword.other.verb.sql
 --                   ^ meta.column-name.sql
 --                     ^^ keyword.other.sql
 --                        ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -298,7 +298,7 @@ ALTER TABLE t RENAME a TO b AND c TO d;
 -- ALTER TABLE <table name> RENAME (incomplete)
 ALTER TABLE t RENAME;
 --    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
---            ^^^^^^ keyword.other.sql
+--            ^^^^^^ keyword.other.verb.sql
 --                  ^ punctuation.terminator.statement.sql - meta.statement
 SELECT;
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -306,7 +306,7 @@ SELECT;
 -- ALTER TABLE <table name> RENAME <column name> (incomplete)
 ALTER TABLE t RENAME a;
 --    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
---            ^^^^^^ keyword.other.sql
+--            ^^^^^^ keyword.other.verb.sql
 --                   ^ meta.column-name.sql
 --                    ^ punctuation.terminator.statement.sql - meta.statement
 SELECT;
@@ -343,7 +343,7 @@ ALTER TABLE t ADD IF NOT EXISTS c int;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^ keyword.control.conditional.if.sql
 --                   ^^^ keyword.operator.logical.sql
 --                       ^^^^^^ support.function.sql
@@ -373,7 +373,7 @@ ALTER TABLE t DROP IF EXISTS c;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ keyword.other.verb.sql
 --                 ^^ keyword.control.conditional.if.sql
 --                    ^^^^^^ support.function.sql
 --                           ^ meta.column-name.sql
@@ -393,7 +393,7 @@ ALTER TABLE t ADD v text MASKED WITH DEFAULT;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause
 --                              ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
 --                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.clause
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^ meta.column-name.sql variable.other.member.declaration.sql
 --                  ^^^^ storage.type.sql
 --                       ^^^^^^ storage.modifier.cql - meta.column-name
@@ -408,7 +408,7 @@ ALTER TABLE t ALTER v MASKED WITH mask_default();
 --                           ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.function-call
 --                                ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.function-call.sql
 --                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.clause
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^ meta.column-name.sql
 --                    ^^^^^^ storage.modifier.cql
 --                           ^^^^ keyword.other.sql
@@ -421,9 +421,9 @@ ALTER TABLE t ALTER v DROP MASKED;
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                               ^ punctuation.terminator.statement.sql - meta.statement
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^ meta.column-name.sql
---                    ^^^^ keyword.other.sql
+--                    ^^^^ keyword.other.verb.sql
 --                         ^^^^^^ storage.modifier.cql
 
 -- ----------------------------------------------------------------------------
@@ -460,7 +460,7 @@ ALTER TYPE ty ADD c int;
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.sql
 --         ^^ meta.other-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^ meta.column-name.sql variable.other.member.declaration.sql
 --                  ^^^ storage.type.sql
 --                     ^ punctuation.terminator.statement.sql
@@ -476,7 +476,7 @@ ALTER TYPE IF EXISTS ty ADD IF NOT EXISTS c frozen<list<text>>;
 --         ^^ keyword.control.conditional.if.sql
 --            ^^^^^^ support.function.sql
 --                   ^^ meta.other-name.sql
---                      ^^^ keyword.other.sql
+--                      ^^^ keyword.other.verb.sql
 --                          ^^ keyword.control.conditional.if.sql
 --                             ^^^ keyword.operator.logical.sql
 --                                 ^^^^^^ support.function.sql
@@ -499,7 +499,7 @@ ALTER TYPE ty RENAME IF EXISTS a TO b AND c TO d;
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.sql
 --         ^^ meta.other-name.sql
---            ^^^^^^ keyword.other.sql
+--            ^^^^^^ keyword.other.verb.sql
 --                   ^^ keyword.control.conditional.if.sql
 --                      ^^^^^^ support.function.sql
 --                             ^ meta.column-name.sql
@@ -583,7 +583,7 @@ BEGIN BATCH
 --                              ^ meta.statement.batch.sql - meta.statement.update
 --^^^^^^ keyword.other.verb.sql
 --       ^ meta.table-name.sql
---         ^^^ keyword.other.sql
+--         ^^^ keyword.other.verb.sql
 --             ^ meta.column-name.sql
 --               ^ keyword.operator.assignment.sql
 --                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -640,7 +640,7 @@ BEGIN COUNTER BATCH UPDATE t SET c = c + 1 WHERE a = 1 APPLY BATCH;
 --            ^^^^^ keyword.other.cql
 --                  ^^^^^^ keyword.other.verb.sql
 --                         ^ meta.table-name.sql
---                           ^^^ keyword.other.sql
+--                           ^^^ keyword.other.verb.sql
 --                               ^ meta.column-name.sql
 --                                 ^ keyword.operator.assignment.sql
 --                                   ^ meta.column-name.sql
@@ -4474,7 +4474,7 @@ USING TTL 300
 --    ^^^ storage.modifier.cql
 --        ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 SET race_name = 'dummy'
--- <- meta.statement.update.sql keyword.other.sql
+-- <- meta.statement.update.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --  ^^^^^^^^^ meta.column-name.sql
 --            ^ keyword.operator.assignment.sql
@@ -4524,7 +4524,7 @@ UPDATE t USING TTL ? AND TIMESTAMP :ts SET a = 1 WHERE b = 2;
 --                       ^^^^^^^^^ storage.modifier.cql
 --                                 ^ variable.other.constant.cql punctuation.definition.variable.cql
 --                                  ^^ variable.other.constant.cql
---                                     ^^^ keyword.other.sql
+--                                     ^^^ keyword.other.verb.sql
 --                                         ^ meta.column-name.sql
 --                                           ^ keyword.operator.assignment.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -4542,7 +4542,7 @@ UPDATE t SET l = l + [1], s = s - {'x'} WHERE a = 1;
 --                                                 ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
---       ^^^ keyword.other.sql
+--       ^^^ keyword.other.verb.sql
 --           ^ meta.column-name.sql
 --             ^ keyword.operator.assignment.sql
 --               ^ meta.column-name.sql
@@ -4575,7 +4575,7 @@ update blah.table
 set x = 4
 -- <- meta.statement.update.sql
 --^^^^^^^ meta.statement.update.sql
---^ keyword.other.sql
+--^ keyword.other.verb.sql
 --  ^ meta.column-name
 --    ^ keyword.operator
 --      ^ meta.number.integer.decimal constant.numeric.value
@@ -4594,7 +4594,7 @@ UPDATE t USING TIMESTAMP 1 AND TTL 2 SET b = 3 WHERE a = 1 IF EXISTS;
 --                         ^^^ keyword.operator.logical.sql
 --                             ^^^ storage.modifier.cql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                   ^^^ keyword.other.sql
+--                                   ^^^ keyword.other.verb.sql
 --                                       ^ meta.column-name.sql
 --                                         ^ keyword.operator.assignment.sql
 --                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -4614,7 +4614,7 @@ UPDATE t SET m['k'] = 'v' WHERE a = 1 IF b = 2 AND c = 3;
 --                                                      ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
---       ^^^ keyword.other.sql
+--       ^^^ keyword.other.verb.sql
 --           ^ meta.column-name.sql
 --            ^ meta.brackets.cql punctuation.section.brackets.begin.sql
 --             ^ meta.brackets.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4652,7 +4652,7 @@ UPDATE t USING
 --               ^ - meta.statement
 --^^^ storage.modifier.cql
 --    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---      ^^^ keyword.other.sql
+--      ^^^ keyword.other.verb.sql
 --          ^ meta.column-name.sql
 --            ^ keyword.operator.assignment.sql
 --              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -4664,7 +4664,7 @@ UPDATE t SET a = 1
 --^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
---       ^^^ keyword.other.sql
+--       ^^^ keyword.other.verb.sql
 --           ^ meta.column-name.sql
 --             ^ keyword.operator.assignment.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql

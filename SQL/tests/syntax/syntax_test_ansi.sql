@@ -430,7 +430,7 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --            ^ meta.column-name.sql
 --                    ^^ keyword.other.sql
 --                       ^^^^^^^^ keyword.other.sql
---                                ^^^^^^^^ keyword.other.sql
+--                                ^^^^^^^^ keyword.other.verb.sql
 --                                               ^^^^ keyword.other.sql
 --                                                    ^^^^^ storage.modifier.sql
 --                                                          ^ punctuation.section.arguments.end.sql
@@ -448,7 +448,7 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                         ^ meta.column-name.sql
 --                           ^^ keyword.other.sql
 --                              ^^^^^^^^ keyword.other.sql
---                                       ^^^^^^^^ keyword.other.sql
+--                                       ^^^^^^^^ keyword.other.verb.sql
 --                                                ^^^^^^^ keyword.other.sql
 --                                                        ^^^^^ storage.modifier.sql
 --                                                                  ^^^^^^^ support.function.aggregate.sql
@@ -812,7 +812,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0);
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.sql
 --           ^ meta.other-name.sql
---             ^^^ keyword.other.sql
+--             ^^^ keyword.other.verb.sql
 --                 ^^^^^^^^^^ keyword.other.sql
 --                            ^ meta.constraint-name.sql
 --                              ^^^^^ keyword.other.sql
@@ -832,7 +832,7 @@ ALTER DOMAIN d SET DEFAULT 0;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.sql
 --           ^ meta.other-name.sql
---             ^^^ keyword.other.sql
+--             ^^^ keyword.other.verb.sql
 --                 ^^^^^^^ keyword.other.sql
 --                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^ punctuation.terminator.statement.sql
@@ -846,7 +846,7 @@ ALTER DOMAIN d DROP DEFAULT;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.sql
 --           ^ meta.other-name.sql
---             ^^^^ keyword.other.sql
+--             ^^^^ keyword.other.verb.sql
 --                  ^^^^^^^ keyword.other.sql
 --                         ^ punctuation.terminator.statement.sql
 
@@ -859,7 +859,7 @@ ALTER DOMAIN d DROP CONSTRAINT c;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.sql
 --           ^ meta.other-name.sql
---             ^^^^ keyword.other.sql
+--             ^^^^ keyword.other.verb.sql
 --                  ^^^^^^^^^^ keyword.other.sql
 --                             ^ meta.constraint-name.sql
 --                              ^ punctuation.terminator.statement.sql
@@ -962,7 +962,7 @@ ALTER PROPERTY GRAPH g ADD NODE TABLES (company);
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.sql
 --                   ^ meta.other-name.sql
---                     ^^^ keyword.other.sql
+--                     ^^^ keyword.other.verb.sql
 --                         ^^^^ keyword.other.sql
 --                              ^^^^^^ keyword.other.sql
 --                                     ^ punctuation.section.group.begin.sql
@@ -981,7 +981,7 @@ ALTER PROPERTY GRAPH g DROP RELATIONSHIP TABLES (ownerof) CASCADE;
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.sql
 --                   ^ meta.other-name.sql
---                     ^^^^ keyword.other.sql
+--                     ^^^^ keyword.other.verb.sql
 --                          ^^^^^^^^^^^^ keyword.other.sql
 --                                       ^^^^^^ keyword.other.sql
 --                                              ^ punctuation.section.group.begin.sql
@@ -1001,14 +1001,14 @@ ALTER PROPERTY GRAPH g ALTER VERTEX TABLE person ALTER LABEL p ADD PROPERTIES (e
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.sql
 --                   ^ meta.other-name.sql
---                     ^^^^^ keyword.other.sql
+--                     ^^^^^ keyword.other.verb.sql
 --                           ^^^^^^ keyword.other.sql
 --                                  ^^^^^ keyword.other.sql
 --                                        ^^^^^^ meta.table-name.sql
---                                               ^^^^^ keyword.other.sql
+--                                               ^^^^^ keyword.other.verb.sql
 --                                                     ^^^^^ keyword.other.sql
 --                                                           ^ entity.name.label.sql
---                                                             ^^^ keyword.other.sql
+--                                                             ^^^ keyword.other.verb.sql
 --                                                                 ^^^^^^^^^^ keyword.other.sql
 --                                                                            ^ punctuation.section.group.begin.sql
 --                                                                             ^^^^^ meta.column-name.sql
@@ -1025,7 +1025,7 @@ ALTER PROPERTY GRAPH g ADD VERTEX TABLES (person KEY (id));
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.sql
 --                   ^ meta.other-name.sql
---                     ^^^ keyword.other.sql
+--                     ^^^ keyword.other.verb.sql
 --                         ^^^^^^ keyword.other.sql
 --                                ^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.begin.sql
@@ -1047,7 +1047,7 @@ ALTER PROPERTY GRAPH g ADD EDGE TABLES (knows SOURCE person DESTINATION person);
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.sql
 --                   ^ meta.other-name.sql
---                     ^^^ keyword.other.sql
+--                     ^^^ keyword.other.verb.sql
 --                         ^^^^ keyword.other.sql
 --                              ^^^^^^ keyword.other.sql
 --                                     ^ punctuation.section.group.begin.sql
@@ -1069,7 +1069,7 @@ ALTER PROPERTY GRAPH g DROP VERTEX TABLES (person) RESTRICT;
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.sql
 --                   ^ meta.other-name.sql
---                     ^^^^ keyword.other.sql
+--                     ^^^^ keyword.other.verb.sql
 --                          ^^^^^^ keyword.other.sql
 --                                 ^^^^^^ keyword.other.sql
 --                                        ^ punctuation.section.group.begin.sql
@@ -1089,11 +1089,11 @@ ALTER PROPERTY GRAPH g ALTER EDGE TABLE knows ADD LABEL k PROPERTIES (since);
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.sql
 --                   ^ meta.other-name.sql
---                     ^^^^^ keyword.other.sql
+--                     ^^^^^ keyword.other.verb.sql
 --                           ^^^^ keyword.other.sql
 --                                ^^^^^ keyword.other.sql
 --                                      ^^^^^ meta.table-name.sql
---                                            ^^^ keyword.other.sql
+--                                            ^^^ keyword.other.verb.sql
 --                                                ^^^^^ keyword.other.sql
 --                                                      ^ entity.name.label.sql
 --                                                        ^^^^^^^^^^ keyword.other.sql
@@ -1113,11 +1113,11 @@ ALTER PROPERTY GRAPH g ALTER NODE TABLE person DROP LABEL p CASCADE;
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.sql
 --                   ^ meta.other-name.sql
---                     ^^^^^ keyword.other.sql
+--                     ^^^^^ keyword.other.verb.sql
 --                           ^^^^ keyword.other.sql
 --                                ^^^^^ keyword.other.sql
 --                                      ^^^^^^ meta.table-name.sql
---                                             ^^^^ keyword.other.sql
+--                                             ^^^^ keyword.other.verb.sql
 --                                                  ^^^^^ keyword.other.sql
 --                                                        ^ entity.name.label.sql
 --                                                          ^^^^^^^ keyword.other.sql
@@ -1134,14 +1134,14 @@ ALTER PROPERTY GRAPH g ALTER RELATIONSHIP TABLE knows ALTER LABEL k DROP PROPERT
 --    ^^^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.sql
 --                   ^ meta.other-name.sql
---                     ^^^^^ keyword.other.sql
+--                     ^^^^^ keyword.other.verb.sql
 --                           ^^^^^^^^^^^^ keyword.other.sql
 --                                        ^^^^^ keyword.other.sql
 --                                              ^^^^^ meta.table-name.sql
---                                                    ^^^^^ keyword.other.sql
+--                                                    ^^^^^ keyword.other.verb.sql
 --                                                          ^^^^^ keyword.other.sql
 --                                                                ^ entity.name.label.sql
---                                                                  ^^^^ keyword.other.sql
+--                                                                  ^^^^ keyword.other.verb.sql
 --                                                                       ^^^^^^^^^^ keyword.other.sql
 --                                                                                  ^ punctuation.section.group.begin.sql
 --                                                                                   ^^^^^ meta.column-name.sql
@@ -1239,10 +1239,10 @@ ALTER TABLE t ALTER COLUMN a SET DEFAULT 0;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^ keyword.other.sql
+--                           ^^^ keyword.other.verb.sql
 --                               ^^^^^^^ keyword.other.sql
 --                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                        ^ punctuation.terminator.statement.sql
@@ -1256,10 +1256,10 @@ ALTER TABLE t ALTER COLUMN a DROP DEFAULT;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.verb.sql
 --                                ^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.terminator.statement.sql
 
@@ -1272,10 +1272,10 @@ ALTER TABLE t ALTER COLUMN a SET DATA TYPE bigint;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^ keyword.other.sql
+--                           ^^^ keyword.other.verb.sql
 --                               ^^^^ keyword.other.sql
 --                                    ^^^^ keyword.other.sql
 --                                         ^^^^^^ storage.type.sql
@@ -1290,7 +1290,7 @@ ALTER TABLE t DROP CONSTRAINT c CASCADE;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ keyword.other.verb.sql
 --                 ^^^^^^^^^^ keyword.other.sql
 --                            ^ meta.constraint-name.sql
 --                              ^^^^^^^ keyword.other.sql
@@ -1305,7 +1305,7 @@ ALTER TABLE t ALTER CONSTRAINT c NOT ENFORCED;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^^^^^ keyword.other.sql
 --                             ^ meta.constraint-name.sql
 --                               ^^^ keyword.operator.logical.sql
@@ -1322,7 +1322,7 @@ ALTER TABLE t ADD CONSTRAINT c UNIQUE NULLS NOT DISTINCT (a);
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^ meta.constraint-name.sql
 --                             ^^^^^^ storage.modifier.sql
@@ -1343,7 +1343,7 @@ ALTER TABLE t ADD COLUMN c integer NOT NULL;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^^ keyword.other.sql
 --                       ^ meta.column-name.sql variable.other.member.declaration.sql
 --                         ^^^^^^^ storage.type.sql
@@ -1360,7 +1360,7 @@ ALTER TABLE t ADD c integer DEFAULT 0;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^ meta.column-name.sql variable.other.member.declaration.sql
 --                  ^^^^^^^ storage.type.sql
 --                          ^^^^^^^ keyword.other.sql
@@ -1376,9 +1376,9 @@ ALTER TABLE t ALTER a SET NOT NULL;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^ meta.column-name.sql
---                    ^^^ keyword.other.sql
+--                    ^^^ keyword.other.verb.sql
 --                        ^^^ keyword.operator.logical.sql
 --                            ^^^^ constant.language.null.sql
 --                                ^ punctuation.terminator.statement.sql
@@ -1392,10 +1392,10 @@ ALTER TABLE t ALTER COLUMN a DROP NOT NULL;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.verb.sql
 --                                ^^^ keyword.operator.logical.sql
 --                                    ^^^^ constant.language.null.sql
 --                                        ^ punctuation.terminator.statement.sql
@@ -1409,10 +1409,10 @@ ALTER TABLE t ALTER COLUMN a DROP IDENTITY;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.verb.sql
 --                                ^^^^^^^^ keyword.other.sql
 --                                        ^ punctuation.terminator.statement.sql
 
@@ -1425,10 +1425,10 @@ ALTER TABLE t ALTER COLUMN a DROP EXPRESSION;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.verb.sql
 --                                ^^^^^^^^^^ keyword.other.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -1441,7 +1441,7 @@ ALTER TABLE t DROP CONSTRAINT c RESTRICT;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ keyword.other.verb.sql
 --                 ^^^^^^^^^^ keyword.other.sql
 --                            ^ meta.constraint-name.sql
 --                              ^^^^^^^^ keyword.other.sql
@@ -1456,7 +1456,7 @@ ALTER TABLE t ALTER CONSTRAINT c ENFORCED;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^^^^^ keyword.other.sql
 --                             ^ meta.constraint-name.sql
 --                               ^^^^^^^^ storage.modifier.sql
@@ -1471,7 +1471,7 @@ ALTER TABLE t ADD CONSTRAINT c CHECK (a > 0);
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^ meta.constraint-name.sql
 --                             ^^^^^ keyword.other.sql
@@ -1492,7 +1492,7 @@ ALTER TABLE t ADD CONSTRAINT c FOREIGN KEY (a) REFERENCES u (a);
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^ meta.constraint-name.sql
 --                             ^^^^^^^ storage.modifier.sql
@@ -1516,7 +1516,7 @@ ALTER TABLE t ADD CONSTRAINT c PRIMARY KEY (a);
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^^^^^^ keyword.other.sql
 --                           ^ meta.constraint-name.sql
 --                             ^^^^^^^ storage.modifier.sql
@@ -1535,7 +1535,7 @@ ALTER TABLE t DROP COLUMN c RESTRICT;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ keyword.other.verb.sql
 --                 ^^^^^^ keyword.other.sql
 --                        ^ meta.column-name.sql
 --                          ^^^^^^^^ keyword.other.sql
@@ -1550,7 +1550,7 @@ ALTER TABLE t DROP c CASCADE;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ keyword.other.verb.sql
 --                 ^ meta.column-name.sql
 --                   ^^^^^^^ keyword.other.sql
 --                          ^ punctuation.terminator.statement.sql
@@ -1564,10 +1564,10 @@ ALTER TABLE t ALTER COLUMN a DROP SCOPE CASCADE;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.verb.sql
 --                                ^^^^^ keyword.other.sql
 --                                      ^^^^^^^ keyword.other.sql
 --                                             ^ punctuation.terminator.statement.sql
@@ -1581,10 +1581,10 @@ ALTER TABLE t ALTER COLUMN a SET GENERATED ALWAYS;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^ keyword.other.sql
+--                           ^^^ keyword.other.verb.sql
 --                               ^^^^^^^^^ storage.modifier.sql
 --                                         ^^^^^^ storage.modifier.sql
 --                                               ^ punctuation.terminator.statement.sql
@@ -1598,10 +1598,10 @@ ALTER TABLE t ALTER COLUMN a SET GENERATED BY DEFAULT;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^ keyword.other.sql
+--                           ^^^ keyword.other.verb.sql
 --                               ^^^^^^^^^ storage.modifier.sql
 --                                         ^^ storage.modifier.sql
 --                                            ^^^^^^^ storage.modifier.sql
@@ -1616,10 +1616,10 @@ ALTER TABLE t ALTER COLUMN a SET INCREMENT BY 2;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^ keyword.other.sql
+--                           ^^^ keyword.other.verb.sql
 --                               ^^^^^^^^^ storage.modifier.sql
 --                                         ^^ storage.modifier.sql
 --                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -1634,7 +1634,7 @@ ALTER TABLE t ADD CHECK (a > 0);
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^ keyword.other.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^ meta.column-name.sql
@@ -1652,7 +1652,7 @@ ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES u (a);
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^^^ storage.modifier.sql
 --                        ^^^ storage.modifier.sql
 --                            ^ punctuation.section.group.begin.sql
@@ -1674,7 +1674,7 @@ ALTER TABLE t ADD PRIMARY KEY (a);
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^^^ storage.modifier.sql
 --                        ^^^ storage.modifier.sql
 --                            ^ punctuation.section.group.begin.sql
@@ -1691,7 +1691,7 @@ ALTER TABLE t ADD PERIOD FOR SYSTEM_TIME (s, e);
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^^ storage.modifier.sql
 --                       ^^^ storage.modifier.sql
 --                           ^^^^^^^^^^^ entity.name.period.sql
@@ -1711,7 +1711,7 @@ ALTER TABLE t DROP PERIOD FOR p CASCADE;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ keyword.other.verb.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^ storage.modifier.sql
 --                            ^ meta.other-name.sql
@@ -1727,7 +1727,7 @@ ALTER TABLE t ADD SYSTEM VERSIONING;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^^^^^^ storage.modifier.sql
 --                       ^^^^^^^^^^ storage.modifier.sql
 --                                 ^ punctuation.terminator.statement.sql
@@ -1741,7 +1741,7 @@ ALTER TABLE t DROP SYSTEM VERSIONING RESTRICT;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ keyword.other.verb.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^^^^^^^^ storage.modifier.sql
 --                                   ^^^^^^^^ keyword.other.sql
@@ -1755,10 +1755,10 @@ ALTER TABLE t ALTER COLUMN a SET DATA
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^ keyword.other.sql
+--                           ^^^ keyword.other.verb.sql
 --                               ^^^^ keyword.other.sql
     TYPE INTEGER;
 -- <- meta.statement.alter.sql meta.table.sql
@@ -1776,10 +1776,10 @@ ALTER TABLE t ALTER COLUMN a SET GENERATED
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
---                           ^^^ keyword.other.sql
+--                           ^^^ keyword.other.verb.sql
 --                               ^^^^^^^^^ storage.modifier.sql
     BY
 -- <- meta.statement.alter.sql meta.table.sql
@@ -1800,7 +1800,7 @@ ALTER TABLE t DROP PERIOD FOR
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ keyword.other.verb.sql
 --                 ^^^^^^ storage.modifier.sql
 --                        ^^^ storage.modifier.sql
     p CASCADE;
@@ -1821,7 +1821,7 @@ ALTER TABLE t ALTER COLUMN c RESTART WITH 10;
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
 --                           ^^^^^^^ storage.modifier.sql
@@ -1835,7 +1835,7 @@ ALTER TABLE t ALTER COLUMN c ADD SCOPE s.u ;
 -- <- meta.statement.alter.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                         ^ - meta.statement
---                           ^^^ keyword.other.sql
+--                           ^^^ keyword.other.verb.sql
 --                               ^^^^^ keyword.other.sql
 --                                     ^ meta.table-name.sql
 --                                       ^ meta.table-name.sql
@@ -1864,7 +1864,7 @@ ALTER TRANSFORM FOR t1 g (ADD (TO SQL WITH FUNCTION f2), DROP (FROM SQL CASCADE)
 --                  ^^ support.type.sql
 --                     ^ meta.group-name.sql
 --                       ^ punctuation.section.group.begin.sql
---                        ^^^ keyword.other.sql
+--                        ^^^ keyword.other.verb.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^ keyword.other.sql
 --                                ^^^ constant.other.language.sql
@@ -1873,7 +1873,7 @@ ALTER TRANSFORM FOR t1 g (ADD (TO SQL WITH FUNCTION f2), DROP (FROM SQL CASCADE)
 --                                                  ^^ meta.procedure-name.sql
 --                                                    ^ punctuation.section.group.end.sql
 --                                                     ^ punctuation.separator.sequence.sql - meta.group meta.group
---                                                       ^^^^ keyword.other.sql - meta.group meta.group
+--                                                       ^^^^ keyword.other.verb.sql - meta.group meta.group
 --                                                            ^ punctuation.section.group.begin.sql
 --                                                             ^^^^ keyword.other.sql
 --                                                                  ^^^ constant.other.language.sql
@@ -1899,7 +1899,7 @@ ALTER TRANSFORMS FOR t1 g (DROP (TO SQL, FROM SQL RESTRICT)) ;
 --                   ^^ support.type.sql
 --                      ^ meta.group-name.sql
 --                        ^ punctuation.section.group.begin.sql
---                         ^^^^ keyword.other.sql
+--                         ^^^^ keyword.other.verb.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^^ keyword.other.sql
 --                                  ^^^ constant.other.language.sql
@@ -1942,7 +1942,7 @@ ALTER TYPE addr ADD ATTRIBUTE city VARCHAR(20);
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.sql
 --         ^^^^ meta.other-name.sql
---              ^^^ keyword.other.sql
+--              ^^^ keyword.other.verb.sql
 --                  ^^^^^^^^^ keyword.other.sql
 --                            ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                 ^^^^^^^ storage.type.sql
@@ -1960,7 +1960,7 @@ ALTER TYPE addr DROP ATTRIBUTE city RESTRICT;
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.sql
 --         ^^^^ meta.other-name.sql
---              ^^^^ keyword.other.sql
+--              ^^^^ keyword.other.verb.sql
 --                   ^^^^^^^^^ keyword.other.sql
 --                             ^^^^ meta.column-name.sql
 --                                  ^^^^^^^^ keyword.other.sql
@@ -1978,7 +1978,7 @@ ALTER TYPE p ADD OVERRIDING METHOD m2 ( ) RETURNS INT ;
 --                                       ^ meta.statement.alter.sql meta.type.sql meta.function.sql - meta.function.parameters - meta.group
 --                                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.return-value.sql
 --                                                    ^ - meta.statement - meta.function.return-value - meta.type
---           ^^^ keyword.other.sql
+--           ^^^ keyword.other.verb.sql
 --               ^^^^^^^^^^ keyword.other.sql
 --                          ^^^^^^ keyword.other.sql
 --                                 ^^ entity.name.function.sql
@@ -1997,7 +1997,7 @@ ALTER TYPE p DROP STATIC METHOD s ( INT ) RESTRICT ;
 --                                ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.function.parameters.sql meta.group.sql
 --                                       ^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.function - meta.group
 --                                                 ^ - meta.statement - meta.type
---           ^^^^ keyword.other.sql
+--           ^^^^ keyword.other.verb.sql
 --                ^^^^^^ keyword.other.sql
 --                       ^^^^^^ keyword.other.sql
 --                              ^ meta.procedure-name.sql
@@ -3623,7 +3623,7 @@ BEGIN ATOMIC
 --                                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                    ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                           ^^^ keyword.other.sql
+--                                                                                           ^^^ keyword.other.verb.sql
 --                                                                                               ^^^^^^^^^^^^ variable.language.diagnostics.sql
 --                                                                                                            ^ keyword.operator.assignment.sql
 --                                                                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -3795,7 +3795,7 @@ BEGIN
     SET MESSAGE_TEXT = 'x',
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^ keyword.other.sql
+--  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^^^ variable.language.diagnostics.sql
 --                   ^ keyword.operator.assignment.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4432,7 +4432,7 @@ BEGIN
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --  ^^^^^^^^ keyword.control.flow.signal.sql
---           ^^^ keyword.other.sql
+--           ^^^ keyword.other.verb.sql
 --                            ^ keyword.operator.assignment.sql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                               ^ meta.string.sql string.quoted.single.sql
@@ -6209,14 +6209,14 @@ CREATE PROCEDURE p() BEGIN
     SET MESSAGE_TEXT = 'x';
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^ keyword.other.sql
+--  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^^^ variable.language.diagnostics.sql
 --                   ^ keyword.operator.assignment.sql
   RESIGNAL SET MESSAGE_TEXT = 'y';
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^ keyword.control.flow.signal.sql
---         ^^^ keyword.other.sql
+--         ^^^ keyword.other.verb.sql
 --             ^^^^^^^^^^^^ variable.language.diagnostics.sql
   SIGNAL
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -6680,8 +6680,8 @@ CREATE GLOBAL TEMPORARY TABLE tmp (
 --                                 ^^ meta.column-name.sql
 --                                   ^ punctuation.section.group.end.sql
 --                                     ^^ keyword.other.sql
---                                        ^^^^^^ keyword.other.sql
---                                               ^^^ keyword.other.sql
+--                                        ^^^^^^ keyword.other.verb.sql
+--                                               ^^^ keyword.other.verb.sql
 --                                                   ^^^^ constant.language.null.sql
 );
 -- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end.sql
@@ -6871,7 +6871,7 @@ CREATE TABLE t (
 --                                               ^^ meta.column-name.sql
 --                                                 ^ punctuation.section.group.end.sql
 --                                                   ^^ keyword.other.sql
---                                                      ^^^^^^ keyword.other.sql
+--                                                      ^^^^^^ keyword.other.verb.sql
 --                                                             ^^^^^^^ storage.modifier.sql
 );
 -- <- meta.statement.create.sql meta.table.sql punctuation.section.group.end.sql
@@ -7245,11 +7245,11 @@ CREATE TABLE t (a INTEGER, FOREIGN KEY (a) REFERENCES u (a) ON UPDATE NO ACTION 
 --                                                       ^ meta.column-name.sql
 --                                                        ^ punctuation.section.group.end.sql
 --                                                          ^^ keyword.other.sql
---                                                             ^^^^^^ keyword.other.sql
+--                                                             ^^^^^^ keyword.other.verb.sql
 --                                                                    ^^ storage.modifier.sql
 --                                                                       ^^^^^^ storage.modifier.sql
 --                                                                              ^^ keyword.other.sql
---                                                                                 ^^^^^^ keyword.other.sql
+--                                                                                 ^^^^^^ keyword.other.verb.sql
 --                                                                                        ^^^^^^^^ storage.modifier.sql
 --                                                                                                ^ punctuation.section.group.end.sql
 --                                                                                                 ^ punctuation.terminator.statement.sql
@@ -7270,11 +7270,11 @@ CREATE TABLE t (a INTEGER REFERENCES u ON UPDATE SET DEFAULT ON DELETE NO ACTION
 --                        ^^^^^^^^^^ storage.modifier.sql
 --                                   ^ meta.table-name.sql
 --                                     ^^ keyword.other.sql
---                                        ^^^^^^ keyword.other.sql
---                                               ^^^ keyword.other.sql
+--                                        ^^^^^^ keyword.other.verb.sql
+--                                               ^^^ keyword.other.verb.sql
 --                                                   ^^^^^^^ constant.language.default.sql
 --                                                           ^^ keyword.other.sql
---                                                              ^^^^^^ keyword.other.sql
+--                                                              ^^^^^^ keyword.other.verb.sql
 --                                                                     ^^ storage.modifier.sql
 --                                                                        ^^^^^^ storage.modifier.sql
 --                                                                              ^ punctuation.section.group.end.sql
@@ -7587,7 +7587,7 @@ CREATE LOCAL TEMPORARY TABLE tmp (a INTEGER) ON COMMIT PRESERVE ROWS;
 --                                  ^^^^^^^ storage.type.sql
 --                                         ^ punctuation.section.group.end.sql
 --                                           ^^ keyword.other.sql
---                                              ^^^^^^ keyword.other.sql
+--                                              ^^^^^^ keyword.other.verb.sql
 --                                                     ^^^^^^^^ storage.modifier.sql
 --                                                              ^^^^ storage.modifier.sql
 --                                                                  ^ punctuation.terminator.statement.sql
@@ -7608,7 +7608,7 @@ CREATE GLOBAL TEMPORARY TABLE tmp (a INTEGER) ON COMMIT DELETE ROWS;
 --                                   ^^^^^^^ storage.type.sql
 --                                          ^ punctuation.section.group.end.sql
 --                                            ^^ keyword.other.sql
---                                               ^^^^^^ keyword.other.sql
+--                                               ^^^^^^ keyword.other.verb.sql
 --                                                      ^^^^^^ keyword.other.verb.sql
 --                                                             ^^^^ storage.modifier.sql
 --                                                                 ^ punctuation.terminator.statement.sql
@@ -7667,7 +7667,7 @@ CREATE TABLE t (a INTEGER, FOREIGN KEY (a) REFERENCES u (a) MATCH FULL ON DELETE
 --                                                          ^^^^^ keyword.other.sql
 --                                                                ^^^^ storage.modifier.sql
 --                                                                     ^^ keyword.other.sql
---                                                                        ^^^^^^ keyword.other.sql
+--                                                                        ^^^^^^ keyword.other.verb.sql
 --                                                                               ^^^^^^^ storage.modifier.sql
 --                                                                                      ^ punctuation.section.group.end.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
@@ -7716,7 +7716,7 @@ CREATE LOCAL TEMPORARY TABLE tmp (a INTEGER) ON
     COMMIT
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^ meta.statement.create.sql meta.table.sql
---  ^^^^^^ keyword.other.sql
+--  ^^^^^^ keyword.other.verb.sql
     PRESERVE
 -- <- meta.statement.create.sql meta.table.sql
 --^^^^^^^^^^ meta.statement.create.sql meta.table.sql
@@ -7854,7 +7854,7 @@ DEFAULT AS IDENTITY, b INT REFERENCES u ON DELETE NO
 --                         ^^^^^^^^^^ storage.modifier.sql
 --                                    ^ meta.table-name.sql
 --                                      ^^ keyword.other.sql
---                                         ^^^^^^ keyword.other.sql
+--                                         ^^^^^^ keyword.other.verb.sql
 --                                                ^^ storage.modifier.sql
 ACTION);
 -- <- meta.statement.create.sql meta.table.sql storage.modifier.sql
@@ -8127,7 +8127,7 @@ CREATE TRIGGER tr BEFORE UPDATE ON t FOR EACH ROW WHEN (a > 0) DELETE FROM u;
 --     ^^^^^^^ keyword.other.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^^ keyword.other.sql
---                       ^^^^^^ keyword.other.sql
+--                       ^^^^^^ keyword.other.verb.sql
 --                              ^^ keyword.other.sql
 --                                 ^ meta.table-name.sql
 --                                   ^^^ keyword.other.sql
@@ -8154,7 +8154,7 @@ CREATE TRIGGER tr AFTER DELETE ON t FOR EACH STATEMENT
 --     ^^^^^^^ keyword.other.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^ keyword.other.sql
---                      ^^^^^^ keyword.other.sql
+--                      ^^^^^^ keyword.other.verb.sql
 --                             ^^ keyword.other.sql
 --                                ^ meta.table-name.sql
 --                                  ^^^ keyword.other.sql
@@ -8193,7 +8193,7 @@ CREATE TRIGGER tr INSTEAD OF INSERT ON v FOR EACH ROW DELETE FROM u;
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^ keyword.other.sql
---                           ^^^^^^ keyword.other.sql
+--                           ^^^^^^ keyword.other.verb.sql
 --                                  ^^ keyword.other.sql
 --                                     ^ meta.table-name.sql
 --                                       ^^^ keyword.other.sql
@@ -8215,7 +8215,7 @@ CREATE TRIGGER tr AFTER INSERT ON t DELETE FROM u;
 --     ^^^^^^^ keyword.other.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^ keyword.other.sql
---                      ^^^^^^ keyword.other.sql
+--                      ^^^^^^ keyword.other.verb.sql
 --                             ^^ keyword.other.sql
 --                                ^ meta.table-name.sql
 --                                  ^^^^^^ keyword.other.verb.sql
@@ -8234,7 +8234,7 @@ CREATE TRIGGER tr BEFORE UPDATE OF a, b ON t FOR EACH ROW DELETE FROM u;
 --     ^^^^^^^ keyword.other.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^^ keyword.other.sql
---                       ^^^^^^ keyword.other.sql
+--                       ^^^^^^ keyword.other.verb.sql
 --                              ^^ keyword.other.sql
 --                                 ^ meta.column-name.sql
 --                                  ^ punctuation.separator.sequence.sql
@@ -8260,7 +8260,7 @@ CREATE TRIGGER tr AFTER DELETE ON t REFERENCING OLD ROW AS o NEW TABLE AS n FOR 
 --     ^^^^^^^ keyword.other.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^ keyword.other.sql
---                      ^^^^^^ keyword.other.sql
+--                      ^^^^^^ keyword.other.verb.sql
 --                             ^^ keyword.other.sql
 --                                ^ meta.table-name.sql
 --                                  ^^^^^^^^^^^ keyword.other.sql
@@ -8289,7 +8289,7 @@ CREATE TRIGGER tr AFTER INSERT ON t FOR EACH
 --     ^^^^^^^ keyword.other.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^ keyword.other.sql
---                      ^^^^^^ keyword.other.sql
+--                      ^^^^^^ keyword.other.verb.sql
 --                             ^^ keyword.other.sql
 --                                ^ meta.table-name.sql
 --                                  ^^^ keyword.other.sql
@@ -8341,7 +8341,7 @@ CREATE TRIGGER s.tr AFTER UPDATE OF a, b ON s.t REFERENCING OLD ROW AS o NEW ROW
 --              ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
 --               ^^ entity.name.struct.other.sql
 --                  ^^^^^ keyword.other.sql
---                        ^^^^^^ keyword.other.sql
+--                        ^^^^^^ keyword.other.verb.sql
 --                               ^^ keyword.other.sql
 --                                  ^ meta.column-name.sql
 --                                   ^ punctuation.separator.sequence.sql
@@ -8400,7 +8400,7 @@ CREATE TRIGGER tr AFTER INSERT ON t REFERENCING NEW TABLE AS nt FOR EACH STATEME
 --     ^^^^^^^ keyword.other.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^ keyword.other.sql
---                      ^^^^^^ keyword.other.sql
+--                      ^^^^^^ keyword.other.verb.sql
 --                             ^^ keyword.other.sql
 --                                ^ meta.table-name.sql
 --                                  ^^^^^^^^^^^ keyword.other.sql
@@ -8442,7 +8442,7 @@ CREATE TRIGGER tr BEFORE DELETE ON t REFERENCING OLD o FOR EACH ROW WHEN (o.a > 
 --     ^^^^^^^ keyword.other.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^^ keyword.other.sql
---                       ^^^^^^ keyword.other.sql
+--                       ^^^^^^ keyword.other.verb.sql
 --                              ^^ keyword.other.sql
 --                                 ^ meta.table-name.sql
 --                                   ^^^^^^^^^^^ keyword.other.sql
@@ -8479,7 +8479,7 @@ CREATE TRIGGER tr AFTER DELETE ON t REFERENCING OLD TABLE ot FOR EACH STATEMENT 
 --     ^^^^^^^ keyword.other.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^^^^ keyword.other.sql
---                      ^^^^^^ keyword.other.sql
+--                      ^^^^^^ keyword.other.verb.sql
 --                             ^^ keyword.other.sql
 --                                ^ meta.table-name.sql
 --                                  ^^^^^^^^^^^ keyword.other.sql
@@ -9180,7 +9180,7 @@ DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ON COMMIT PRESERVE ROWS ;
 --                                    ^^^^^^^ storage.type.sql
 --                                            ^ punctuation.section.group.end.sql
 --                                              ^^ keyword.other.sql
---                                                 ^^^^^^ keyword.other.sql
+--                                                 ^^^^^^ keyword.other.verb.sql
 --                                                        ^^^^^^^^ storage.modifier.sql
 --                                                                 ^^^^ storage.modifier.sql
 
@@ -11040,8 +11040,8 @@ MERGE INTO t AS tgt USING s ON tgt.id = s.id WHEN MATCHED AND s.x > 0 THEN UPDAT
 --                                                                ^ keyword.operator.comparison.sql
 --                                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                    ^^^^ keyword.control.conditional.sql
---                                                                         ^^^^^^ keyword.other.sql
---                                                                                ^^^ keyword.other.sql
+--                                                                         ^^^^^^ keyword.other.verb.sql
+--                                                                                ^^^ keyword.other.verb.sql
 --                                                                                    ^ meta.column-name.sql
 --                                                                                      ^ keyword.operator.assignment.sql
 --                                                                                        ^ meta.column-name.sql
@@ -11051,7 +11051,7 @@ MERGE INTO t AS tgt USING s ON tgt.id = s.id WHEN MATCHED AND s.x > 0 THEN UPDAT
 --                                                                                                 ^^^ keyword.operator.logical.sql
 --                                                                                                     ^^^^^^^ keyword.control.conditional.sql
 --                                                                                                             ^^^^ keyword.control.conditional.sql
---                                                                                                                  ^^^^^^ keyword.other.sql
+--                                                                                                                  ^^^^^^ keyword.other.verb.sql
 --                                                                                                                         ^ punctuation.section.group.begin.sql
 --                                                                                                                          ^^ meta.column-name.sql
 --                                                                                                                            ^ punctuation.separator.sequence.sql
@@ -11091,7 +11091,7 @@ MERGE INTO t USING s ON t.id = s.id WHEN MATCHED THEN DELETE;
 --                                  ^^^^ keyword.control.conditional.sql
 --                                       ^^^^^^^ keyword.control.conditional.sql
 --                                               ^^^^ keyword.control.conditional.sql
---                                                    ^^^^^^ keyword.other.sql
+--                                                    ^^^^^^ keyword.other.verb.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
 -- MERGE INTO <target table> <merge correlation name> USING <table reference> ON <search condition>
@@ -11124,7 +11124,7 @@ MERGE INTO t x USING s ON x.id = s.id WHEN NOT MATCHED AND s.a > 0 THEN INSERT V
 --                                                             ^ keyword.operator.comparison.sql
 --                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                 ^^^^ keyword.control.conditional.sql
---                                                                      ^^^^^^ keyword.other.sql
+--                                                                      ^^^^^^ keyword.other.verb.sql
 --                                                                             ^^^^^^ keyword.other.sql
 --                                                                                    ^ punctuation.section.group.begin.sql
 --                                                                                     ^ meta.column-name.sql
@@ -11165,7 +11165,7 @@ MATCHED THEN INSERT VALUES (1);
 --                            ^ - meta.statement
 --^^^^^ keyword.control.conditional.sql
 --      ^^^^ keyword.control.conditional.sql
---           ^^^^^^ keyword.other.sql
+--           ^^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.sql
 --                         ^ punctuation.section.group.begin.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -11193,7 +11193,7 @@ MERGE INTO t USING s ON t.id = s.id WHEN MATCHED THEN DELETE
 --                                  ^^^^ keyword.control.conditional.sql
 --                                       ^^^^^^^ keyword.control.conditional.sql
 --                                               ^^^^ keyword.control.conditional.sql
---                                                    ^^^^^^ keyword.other.sql
+--                                                    ^^^^^^ keyword.other.verb.sql
 CREATE TABLE x (a INT);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table - meta.statement.merge
 --^^^^^ meta.statement.create.sql - meta.table - meta.statement.merge
@@ -11235,7 +11235,7 @@ WHEN NOT MATCHED THEN INSERT (a, b) OVERRIDING SYSTEM VALUE VALUES (s.a, DEFAULT
 --   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^^^ keyword.control.conditional.sql
---                    ^^^^^^ keyword.other.sql
+--                    ^^^^^^ keyword.other.verb.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^ meta.column-name.sql
 --                             ^ punctuation.separator.sequence.sql
@@ -17674,7 +17674,7 @@ WITH c AS (SELECT 1 AS a) UPDATE t SET a = 1;
 --                                          ^ - meta.statement
 --^^ keyword.other.sql
 --                        ^^^^^^ keyword.other.verb.sql
---                                 ^^^ keyword.other.sql
+--                                 ^^^ keyword.other.verb.sql
 
 -- UPDATE <target table> SET <set clause>
 UPDATE t SET a = 1;
@@ -17683,7 +17683,7 @@ UPDATE t SET a = 1;
 --                ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
---       ^^^ keyword.other.sql
+--       ^^^ keyword.other.verb.sql
 --           ^ meta.column-name.sql
 --             ^ keyword.operator.assignment.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -17696,7 +17696,7 @@ UPDATE t SET (a, b) = (1, 2);
 --                          ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
---       ^^^ keyword.other.sql
+--       ^^^ keyword.other.verb.sql
 --           ^ punctuation.section.group.begin.sql
 --            ^ meta.column-name.sql
 --             ^ punctuation.separator.sequence.sql
@@ -17717,7 +17717,7 @@ UPDATE t SET a = 1, b = NULL WHERE id = 1;
 --                                       ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
---       ^^^ keyword.other.sql
+--       ^^^ keyword.other.verb.sql
 --           ^ meta.column-name.sql
 --             ^ keyword.operator.assignment.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -17740,7 +17740,7 @@ UPDATE t AS x SET a = DEFAULT;
 --     ^ meta.table-name.sql
 --       ^^ keyword.operator.assignment.as.sql
 --          ^ meta.alias.table.sql
---            ^^^ keyword.other.sql
+--            ^^^ keyword.other.verb.sql
 --                ^ meta.column-name.sql
 --                  ^ keyword.operator.assignment.sql
 --                    ^^^^^^^ constant.language.default.sql
@@ -17756,7 +17756,7 @@ UPDATE ONLY (t) SET a = 1;
 --          ^ punctuation.section.group.begin.sql
 --           ^ meta.table-name.sql
 --            ^ punctuation.section.group.end.sql
---              ^^^ keyword.other.sql
+--              ^^^ keyword.other.verb.sql
 --                  ^ meta.column-name.sql
 --                    ^ keyword.operator.assignment.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -17769,7 +17769,7 @@ UPDATE t SET a = 1 WHERE CURRENT OF c;
 --                                   ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
---       ^^^ keyword.other.sql
+--       ^^^ keyword.other.verb.sql
 --           ^ meta.column-name.sql
 --             ^ keyword.operator.assignment.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -17802,7 +17802,7 @@ UPDATE t FOR PORTION OF p FROM DATE '2024-01-01' TO DATE '2025-01-01' AS x SET a
 --                                                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                    ^^ keyword.operator.assignment.as.sql
 --                                                                       ^ meta.alias.table.sql
---                                                                         ^^^ keyword.other.sql
+--                                                                         ^^^ keyword.other.verb.sql
 --                                                                             ^ meta.column-name.sql
 --                                                                               ^ keyword.operator.assignment.sql
 --                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -17837,7 +17837,7 @@ UPDATE t FOR PORTION OF p FROM (DATE '2024-01-01') TO CURRENT_DATE + INTERVAL '1
 --                                                                                ^^^^ keyword.other.unit.sql
 --                                                                                     ^^ keyword.operator.assignment.as.sql
 --                                                                                        ^ meta.alias.table.sql
---                                                                                          ^^^ keyword.other.sql
+--                                                                                          ^^^ keyword.other.verb.sql
 --                                                                                              ^ meta.column-name.sql
 --                                                                                                ^ keyword.operator.assignment.sql
 --                                                                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -18042,11 +18042,11 @@ WITH RECURSIVE r (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM r) SEARCH DEPTH FI
 --                                                                            ^^^^^ keyword.other.sql
 --                                                                                  ^^ keyword.other.sql
 --                                                                                     ^ meta.column-name.sql
---                                                                                       ^^^ keyword.other.sql
+--                                                                                       ^^^ keyword.other.verb.sql
 --                                                                                           ^^^ meta.column-name.sql
 --                                                                                               ^^^^^ keyword.other.sql
 --                                                                                                     ^ meta.column-name.sql
---                                                                                                       ^^^ keyword.other.sql
+--                                                                                                       ^^^ keyword.other.verb.sql
 --                                                                                                           ^^^^^^^^ meta.column-name.sql
 --                                                                                                                    ^^^^^ keyword.other.sql
 --                                                                                                                          ^^^^ meta.column-name.sql
@@ -18078,7 +18078,7 @@ WITH RECURSIVE r (id) AS (SELECT 1) CYCLE id SET is_cycle USING path SELECT * FR
 --                                ^ punctuation.section.group.end.sql
 --                                  ^^^^^ keyword.other.sql
 --                                        ^^ meta.column-name.sql
---                                           ^^^ keyword.other.sql
+--                                           ^^^ keyword.other.verb.sql
 --                                               ^^^^^^^^ meta.column-name.sql
 --                                                        ^^^^^ keyword.other.sql
 --                                                              ^^^^ meta.column-name.sql
@@ -18149,7 +18149,7 @@ WITH RECURSIVE r (n) AS (SELECT 1) SEARCH BREADTH FIRST BY n SET ord SELECT * FR
 --                                                ^^^^^ keyword.other.sql
 --                                                      ^^ keyword.other.sql
 --                                                         ^ meta.column-name.sql
---                                                           ^^^ keyword.other.sql
+--                                                           ^^^ keyword.other.verb.sql
 --                                                               ^^^ meta.column-name.sql
 --                                                                   ^^^^^^ keyword.other.verb.sql
 --                                                                          ^ constant.other.wildcard.asterisk.sql
@@ -18180,7 +18180,7 @@ WITH RECURSIVE r (id) AS (SELECT 1) CYCLE id SET c TO 'Y' DEFAULT 'N' USING p SE
 --                                ^ punctuation.section.group.end.sql
 --                                  ^^^^^ keyword.other.sql
 --                                        ^^ meta.column-name.sql
---                                           ^^^ keyword.other.sql
+--                                           ^^^ keyword.other.verb.sql
 --                                               ^ meta.column-name.sql
 --                                                 ^^ keyword.other.sql
 --                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql

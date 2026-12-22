@@ -1044,7 +1044,7 @@ contexts:
 
   inside-create-table-on-clause:
     - match: \b(?i:commit)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: maybe-on-commit-action
     - include: else-pop
 
@@ -1360,7 +1360,9 @@ contexts:
 
   maybe-trigger-event-list:
     # <trigger event> [ OR <trigger event> ... ]
-    - match: \b(?i:insert|update|delete|truncate|or)\b
+    - match: \b(?i:insert|update|delete|truncate)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:or)\b
       scope: keyword.other.sql
     # see <trigger event>: UPDATE [ OF <trigger column list> ]
     - match: \b(?i:of)\b
@@ -2114,11 +2116,11 @@ contexts:
     # dialect actions before ADD | SET | DROP (PostgreSQL SET SCHEMA)
     - include: alter-common
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: inside-alter-domain-add-action
     # (DROP <object type> starts a new statement)
     - match: \b(?i:set|drop{{alter_clause_lookahead}})\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: inside-alter-domain-set-action
     - include: inside-alter-common-statement
 
@@ -2222,7 +2224,7 @@ contexts:
     - include: graph-element-labels-and-properties
     # (ALTER | DROP <object type> start a new statement)
     - match: \b(?i:add|alter{{alter_clause_lookahead}}|drop{{alter_clause_lookahead}})\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: inside-alter-property-graph-action
     - include: inside-alter-common-statement
 
@@ -2363,13 +2365,13 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-table-constraint-definition
     # (ALTER TABLE and DROP <object type> start new statements)
     - match: \b(?i:alter)\b(?!\s+(?i:table)\b)
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: inside-alter-table-alter-action
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: inside-alter-table-add-action
     - match: \b(?i:drop){{alter_clause_lookahead}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: inside-alter-table-drop-action
 
   inside-alter-table-add-action:
@@ -2433,12 +2435,12 @@ contexts:
     # <alter column data type clause> ::= SET DATA TYPE <data type>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-column-data-type-clause
     - match: \b(?i:set|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: inside-alter-column-action
     # <add column scope clause> ::= ADD <scope clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-column-scope-clause
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: maybe-scope-clause
     # <alter identity column specification> ::=
     #   <set identity column generation clause> [ <alter identity column option> ... ]
@@ -2601,10 +2603,10 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: maybe-transform-element-list
     - match: \b(?i:drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: maybe-drop-transform-element-list
     - include: pop-before-statement-end
     - include: comma-separators
@@ -2648,11 +2650,11 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-attribute-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-attribute-definition
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: inside-alter-type-add-action
     # (DROP <object type> starts a new statement)
     - match: \b(?i:drop{{alter_clause_lookahead}})\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: inside-alter-type-drop-action
     - include: inside-alter-common-statement
 
@@ -2925,12 +2927,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-delete-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#merge-insert-specification
     - match: \b(?i:update)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: maybe-set-clause-list
     - match: \b(?i:delete)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:insert)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push:
         - maybe-merge-insert-source
         - maybe-column-name-list
@@ -2948,7 +2950,7 @@ contexts:
 
   set-clause:
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: set-clause-list
 
 ###[ DML SELECT STATEMENTS ]###################################################
@@ -3313,7 +3315,7 @@ contexts:
     # see <update statement>
     - meta_scope: meta.statement.update.sql
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: set-clause-list
     - include: pop-before-query
     - include: pop-before-dml-statement-end
@@ -4022,6 +4024,8 @@ contexts:
     - match: \b(?i:search)\b
       scope: keyword.other.sql
       push: inside-cte-search-clause
+    - match: \b(?i:set)\b
+      scope: keyword.other.verb.sql
     - match: \b{{cte_cycle_keywords}}\b
       scope: keyword.other.sql
     - include: pop-before-reserved-word
@@ -4609,7 +4613,7 @@ contexts:
     # <set signal information> ::= SET <signal information item list>
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#set-signal-information
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: maybe-signal-information-item-list
     - include: else-pop
 
@@ -6133,7 +6137,7 @@ contexts:
 
   maybe-referential-triggered-action:
     - match: \b(?i:delete|update)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: maybe-referential-action
     - include: else-pop
 
@@ -6147,7 +6151,7 @@ contexts:
       scope: storage.modifier.sql
       set: maybe-no-action-keyword
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: maybe-default-constant
     - include: else-pop
 
@@ -6355,7 +6359,7 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - match: \b(?i:truncate)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set:
         - maybe-listagg-count-indication
         - maybe-listagg-truncation-filler
@@ -8738,7 +8742,7 @@ contexts:
     # used by PostgreSQL and Cassandra
     # RENAME [ IF EXISTS ] ... (IF EXISTS: vendor extension, not ISO)
     - match: \b(?i:rename)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set:
         - maybe-alter-rename-target
         - maybe-if-exists-clause
@@ -10888,7 +10892,7 @@ variables:
 
 ###[ QUERIES ]#################################################################
 
-  cte_cycle_keywords: (?i:cycle|set|to|default|using)
+  cte_cycle_keywords: (?i:cycle|to|default|using)
   # SQL/PGQ
   graph_element_kinds: (?i:vertex|node|edge|relationship)
   graph_path_prefixes: (?i:walk|trail|simple|acyclic|any|all|shortest|paths?|groups?)

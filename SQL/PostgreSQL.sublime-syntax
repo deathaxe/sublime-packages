@@ -201,7 +201,7 @@ contexts:
     #   (ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
     # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:add|set|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: '{{identifier_begin}}'
       push:
         - pgsql-inside-parameter-value
@@ -617,7 +617,7 @@ contexts:
   pgsql-maybe-policy-command:
     - include: all-constant
     - match: \b(?i:select|insert|update|delete)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       pop: 1
     - include: else-pop
 
@@ -1113,14 +1113,14 @@ contexts:
       push: maybe-single-string
     # (the lookahead keeps DROP PUBLICATION from starting a new statement)
     - match: \b{{publication_list_actions}}\b(?=\s+(?i:publication)\b)
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:publication)\b
       scope: keyword.other.psql
       push:
         - maybe-other-name-list
         - maybe-other-name
     - match: \b(?i:refresh)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.sql
       push: pgsql-maybe-subscription-refresh-keyword
     - include: pgsql-with-parameter-group-clauses
 
@@ -1353,7 +1353,7 @@ contexts:
     # (CREATE [ EVENT ] TRIGGER)
     # https://www.postgresql.org/docs/current/sql-createtrigger.html
     - match: \b(?i:execute)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: pgsql-inside-triggered-execute-clause
 
   pgsql-inside-triggered-execute-clause:
@@ -1937,12 +1937,12 @@ contexts:
       scope: keyword.other.psql
       push: pgsql-inside-alter-owner-clause
     - match: \b(?i:set)\b(?!\s*=)
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-set-action
     # <validate constraint clause> ::= VALIDATE CONSTRAINT <constraint name>
     # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-VALIDATE-CONSTRAINT
     - match: \b(?i:validate)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-validate-action
     # <enable clause> ::= { ENABLE | DISABLE } [ REPLICA | ALWAYS ] { TRIGGER | RULE } ...
     #   | { ENABLE | DISABLE | FORCE | NO FORCE } ROW LEVEL SECURITY
@@ -1951,7 +1951,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-altersubscription.html
     # https://www.postgresql.org/docs/current/sql-altereventtrigger.html
     - match: \b{{enable_disable_actions}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-enable-action
     # <reset clause> ::= RESET { <configuration parameter> | ALL }
     #   | RESET ( <parameter name> [ , ... ] ) (ALTER DATABASE | ROLE | SYSTEM,
@@ -1959,7 +1959,7 @@ contexts:
     # <configuration parameter> ::= <variable name>
     # https://www.postgresql.org/docs/current/sql-alterdatabase.html
     - match: \b(?i:reset)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-reset-action
 
   pgsql-inside-alter-enable-action:
@@ -2083,7 +2083,7 @@ contexts:
     #   | REFRESH COLLATION VERSION (ALTER DATABASE)
     # https://www.postgresql.org/docs/current/sql-altercollation.html
     - match: \b(?i:refresh)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.sql
       push: pgsql-maybe-refresh-version-keyword
 
   pgsql-maybe-refresh-version-keyword:
@@ -2203,13 +2203,13 @@ contexts:
 
   pgsql-inside-alter-extension-statement:
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-expect-member-name
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-set-action
     - match: \b(?i:update)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-extension-update-clause
     - include: else-pop
 
@@ -2278,10 +2278,10 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alterindex.html
     - meta_prepend: true
     - match: \b(?i:attach)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-index-attach-action
     - match: \b(?i:alter)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-index-alter-action
 
   pgsql-inside-alter-index-alter-action:
@@ -2383,13 +2383,13 @@ contexts:
   pgsql-inside-alter-operator-class-statement:
     - include: pgsql-access-method-clauses
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-operator-class-item-list
     - include: inside-alter-common-statement
 
   pgsql-inside-alter-operator-statement:
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-operator-set-action
     - include: inside-alter-common-statement
 
@@ -2436,10 +2436,10 @@ contexts:
 
   pgsql-inside-alter-publication-statement:
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-create-publication-for-clause
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-publication-set-action
     - include: inside-alter-common-statement
 
@@ -2477,7 +2477,7 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-maybe-in-database-keyword
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-maybe-group-user-keyword
     # SET | RESET actions before the role options (SET would start a statement)
     - include: alter-common
@@ -2605,25 +2605,25 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
     - match: \b(?i:rename)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-table-rename-action
     # <alter table action> ::= [ NO ] INHERIT <table name> | CLUSTER ON <index name>
     #   | NO FORCE ROW LEVEL SECURITY | <replica identity clause> | ...
     # (ATTACH and DETACH PARTITION: see <alter table statement>)
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:attach)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-table-attach-action
     - match: \b(?i:detach)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-table-detach-action
     - match: \b(?i:inherit)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.sql
       push: expect-table-name
     - match: \b(?i:no)\b
       scope: keyword.other.sql
     - match: \b(?i:cluster)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-table-cluster-action
     - match: \b(?i:replica)\b
       scope: keyword.other.sql
@@ -2645,7 +2645,7 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.sql
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-inside-alter-column-add-action
 
   inside-alter-column-action:
@@ -2784,7 +2784,7 @@ contexts:
 
   pgsql-inside-alter-text-search-statement:
     - match: \b(?i:add|alter|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: pgsql-maybe-mapping-keyword
     - match: \b(?i:for)\b
       scope: keyword.other.sql
@@ -2792,7 +2792,7 @@ contexts:
         - maybe-other-name-list
         - maybe-other-name
     - match: \b(?i:replace)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: maybe-other-name
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -2836,7 +2836,7 @@ contexts:
     - match: \b(?i:no)\b
       scope: storage.modifier.sql
     - match: \b(?i:depends)\b
-      scope: keyword.other.psql
+      scope: keyword.other.verb.sql
       push: pgsql-maybe-depends-on-extension-keyword
 
   pgsql-maybe-depends-on-extension-keyword:
@@ -3146,10 +3146,10 @@ contexts:
       scope: keyword.other.psql
       pop: 1
     - match: \b(?i:select)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       pop: 1
     - match: \b(?i:update)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: maybe-set-clause-list
     - include: else-pop
 

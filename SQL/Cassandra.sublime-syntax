@@ -413,7 +413,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#altering-a-udt
     - meta_prepend: true
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push:
         - expect-type
         - expect-column-declaration-name

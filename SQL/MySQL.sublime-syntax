@@ -293,8 +293,8 @@ contexts:
     # <create table select statement> ::= CREATE TABLE <table name>
     #   [ ( <table element> [ , ... ] ) ] [ IGNORE | REPLACE ] [ AS ] <query expression>
     # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
-    - match: \b(?i:ignore|replace)\b(?=\s+(?:(?i:as)\s+)?(?i:select)\b)
-      scope: keyword.other.sql
+    - match: \b(?i:replace)\b(?=\s+(?:(?i:as)\s+)?(?i:select)\b)
+      scope: keyword.other.verb.sql
     - match: (?=\b(?i:select)\b)
       set: create-query-expression
     - include: mysql-partition-declaration-lists
@@ -325,15 +325,15 @@ contexts:
     # options and actions of CREATE | ALTER | DROP TABLESPACE
     # (before the bailout: ADD, DROP, RENAME, SET start statements elsewhere)
     - match: \b(?i:add|drop{{alter_clause_lookahead}})\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-maybe-datafile-keyword
     - match: \b(?i:rename)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push:
         - maybe-other-name
         - maybe-to
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-maybe-tablespace-state
     - match: \b(?i:use)\b
       scope: keyword.other.sql
@@ -643,7 +643,7 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-database
     - meta_prepend: true
     - match: \b(?i:upgrade)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-maybe-upgrade-data-directory-name-keyword
     - include: mysql-schema-options
 
@@ -682,19 +682,19 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - meta_prepend: true
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-alter-table-add-target
     - match: \b(?i:change)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-alter-table-change-target
     - match: \b(?i:drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-alter-table-drop-target
     - match: \b(?i:modify)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-alter-table-modify-target
     - match: \b(?i:rename)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-alter-table-rename-target
     # drop args
     # <drop behavior> ::= CASCADE | RESTRICT
@@ -707,7 +707,7 @@ contexts:
     #   | { DISCARD | IMPORT } [ PARTITION ... ] TABLESPACE
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - match: \b{{partition_commands}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-inside-alter-table-partition-action
     # table options
     - include: mysql-index-algorithm-options
@@ -1581,14 +1581,14 @@ contexts:
     # <assignment list> ::= <column name> = <expression> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/insert.html
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-insert-set-clause-list
 
   mysql-inside-on-duplicate-key-clause:
     - match: \b(?i:duplicate|key)\b
       scope: keyword.other.sql
     - match: \b(?i:update)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: mysql-insert-set-clause-list
     - include: else-pop
 
@@ -1786,7 +1786,7 @@ contexts:
     - meta_scope: meta.statement.install.sql
     # see <install component statement>
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-inside-install-set-clause
     - include: mysql-soname-keywords
     - include: mysql-inside-administration-statement
@@ -2483,7 +2483,7 @@ contexts:
     #   | TRIGGER | USER | VIEW | MASKING POLICY | ... } <object name>
     # https://dev.mysql.com/doc/refman/26.10/en/show.html
     - match: \b(?i:create)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: mysql-maybe-show-create-target
 
   mysql-maybe-show-create-target:
@@ -3027,9 +3027,9 @@ contexts:
     # <event status clause> ::= ENABLE | DISABLE | DISABLE ON { REPLICA | SLAVE }
     # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
     - match: \b(?i:enable)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:disable)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: mysql-maybe-disable-on-replica-keyword
 
   mysql-maybe-disable-on-replica-keyword:
@@ -3043,7 +3043,7 @@ contexts:
   mysql-event-rename-options:
     # RENAME TO <event name> of <alter event statement>
     - match: \b(?i:rename)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push:
         - expect-event-name
         - maybe-to

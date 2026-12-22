@@ -247,7 +247,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-audit-specification-transact-sql
     # (only DROP ( is an action: DROP <object type> starts the next statement)
     - match: \b(?i:add(?!\s+sensitivity\b)|drop(?=\s*\())\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-maybe-audit-action-group
     - include: pop-before-statement-end
     - match: \b(?i:for)\b
@@ -386,7 +386,7 @@ contexts:
         - with-clause-meta
         - tsql-inside-listener-with-clause
     - match: \b(?i:add|remove)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - include: tsql-inside-with-group
 
   tsql-inside-listener-with-clause:
@@ -435,7 +435,7 @@ contexts:
       scope: keyword.other.sql
       push: tsql-maybe-conversation-keyword
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-maybe-broker-priority-set-group
 
   tsql-maybe-broker-priority-set-group:
@@ -944,7 +944,7 @@ contexts:
     - include: tsql-event-on-clauses
     - match: |-
         \b(?xi: add (?! \s+ sensitivity \b ) | drop (?= \s+ (?: target | event ) \b (?! \s+ (?: session | notification ) \b ) ) )\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-maybe-event-session-object-keyword
     - include: comma-separators
     - include: pop-before-statement-end
@@ -998,7 +998,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:action)\b
       scope: keyword.other.tsql
       push: tsql-maybe-event-session-action-group
@@ -1202,9 +1202,9 @@ contexts:
     - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:remove)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: expect-column-name
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -1471,7 +1471,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-encryption-key-transact-sql
     - include: pop-before-statement-end
     - match: \b(?i:regenerate)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -1516,7 +1516,7 @@ contexts:
   tsql-inside-master-key-statement:
     - include: tsql-encryption-clauses
     - match: \b(?i:force|regenerate|add|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -1850,7 +1850,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-other-name
     - match: \b(?i:split|merge)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:next)\b
       scope: keyword.other.sql
       push: tsql-inside-partition-next-used-clause
@@ -1941,7 +1941,7 @@ contexts:
     # see <queue option>: ACTIVATION ( ... ), <alter queue statement>: ACTIVATION ( DROP )
     - meta_scope: meta.group.sql
     - match: \b(?i:drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:procedure_name)\b
       scope: constant.language.with.tsql
       push:
@@ -2225,7 +2225,7 @@ contexts:
     # see <create database statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql
     - match: \b(?i:attach|attach_rebuild_log)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - include: else-pop
 
   tsql-inside-create-database-on-clause:
@@ -2386,7 +2386,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-security-policy-transact-sql
     # (only before FILTER, BLOCK or PREDICATE: ALTER and DROP also start the next statement)
     - match: \b(?i:(?:add|alter|drop)(?=\s+(?:filter|block|predicate)\b))\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-maybe-security-predicate-keyword
     # (other ALTER | DROP start the next statement)
     - include: pop-before-statement-end
@@ -2416,7 +2416,7 @@ contexts:
 
   tsql-maybe-block-dml-operation-keyword:
     - match: \b(?i:insert|update|delete)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       pop: 1
     - include: else-pop
 
@@ -2485,7 +2485,7 @@ contexts:
     - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:contract)\b
       scope: storage.type.tsql
     - include: reserved-words
@@ -3274,7 +3274,9 @@ contexts:
         - maybe-if-exists-clause
 
   tsql-maybe-remove-provider-key-keyword:
-    - match: \b(?i:remove|provider)\b
+    - match: \b(?i:remove)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:provider)\b
       scope: keyword.other.sql
     - match: \b(?i:key)\b
       scope: keyword.other.sql
@@ -3686,14 +3688,14 @@ contexts:
     # ADD | DROP of ALTER FULLTEXT STOPLIST | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION
     #   (DROP TABLE ... starts the next statement)
     - match: \b(?i:add|drop{{alter_clause_lookahead}})\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
 
   tsql-alter-set-option-clause:
     # SET <option> [ , ... ] | SET ( <option> [ , ... ] ) [ WITH ( <option> [ , ... ] ) ]
     #   of ALTER EXTERNAL DATA SOURCE | LANGUAGE | LIBRARY | MODEL
     # (SET ends the statement: its options end before the next statement, e.g. SET NOCOUNT ON)
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set:
         - tsql-maybe-option-list-with-clause
         - tsql-database-option-list
@@ -3705,7 +3707,7 @@ contexts:
   tsql-rebuild-keywords:
     # REBUILD | REORGANIZE of ALTER FULLTEXT CATALOG | QUEUE
     - match: \b(?i:rebuild|reorganize)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
 
   tsql-status-keywords:
     # <status option> ::= ENABLE | DISABLE
@@ -3713,7 +3715,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-login-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-cryptographic-provider-transact-sql
     - match: \b(?i:enable|disable)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
 
 ###[ DDL ALTER ASSEMBLY STATEMENTS ]###########################################
 
@@ -3772,9 +3774,9 @@ contexts:
     # (REMOVE WHERE: the WHERE of tsql-inside-audit-statement without a predicate)
     - include: tsql-inside-audit-statement
     - match: \b(?i:remove)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:modify)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-inside-alter-audit-modify-action
     - include: inside-alter-common-statement
 
@@ -3836,12 +3838,12 @@ contexts:
 
   tsql-inside-alter-availability-group-statement:
     - match: \b(?i:add|modify|remove|set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:join|failover|force_failover_allow_data_loss|restart|offline)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     # (GRANT | DENY CREATE ANY DATABASE is an action, no statement)
     - match: \b(?i:grant|deny)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-maybe-create-any-database-privilege
     - include: tsql-inside-availability-group-statement
     # SET ( <set option specification> [ , ... ] )
@@ -3943,10 +3945,10 @@ contexts:
       push: tsql-maybe-for-secondary-keyword
     # (SET ends the statement: its options end before the next statement)
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: tsql-configuration-option-list
     - match: \b(?i:clear)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.sql
       push: tsql-inside-alter-configuration-clear-action
     - include: inside-alter-common-statement
 
@@ -4174,12 +4176,12 @@ contexts:
     - meta_prepend: true
     - include: on-table-name-clauses
     - match: \b{{alter_index_actions}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
       push: tsql-maybe-alter-index-partition-value
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-maybe-with-group
     - include: with-clause
     - include: tsql-index-for-clauses
@@ -4216,15 +4218,17 @@ contexts:
   tsql-inside-alter-fulltext-index-statement:
     - include: tsql-status-keywords
     - match: \b(?i:add|drop{{alter_clause_lookahead}})\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-maybe-fulltext-index-column-group
     - match: \b(?i:alter{{alter_clause_lookahead}})\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-maybe-alter-column-keyword
     - match: \b(?i:start)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-maybe-start-population-value
-    - match: \b(?i:stop|pause|resume|population|statistical_semantics)\b
+    - match: \b(?i:stop|pause|resume)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:population|statistical_semantics)\b
       scope: keyword.other.sql
     - include: tsql-alter-set-option-clause
     - include: tsql-option-list-with-clauses
@@ -4282,7 +4286,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-asymmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-column-encryption-key-transact-sql
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     # see <alter column encryption key statement>: { ADD | DROP } VALUE ( <option> [ , ... ] )
     - match: \b(?i:value)\b
       scope: keyword.other.sql
@@ -4309,9 +4313,9 @@ contexts:
     - include: authorization-clauses
     - include: tsql-alter-set-option-clause
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
     - match: \b(?i:remove)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-inside-alter-language-remove-action
     - include: tsql-option-groups
     - include: inside-alter-common-statement
@@ -4374,7 +4378,7 @@ contexts:
     # (one pattern: DROP CREDENTIAL alone starts a DROP statement)
     - match: \b(?i:(add|drop)\s+(credential))\b
       captures:
-        1: keyword.other.sql
+        1: keyword.other.verb.sql
         2: keyword.other.sql
       set: maybe-other-name
     - include: else-pop
@@ -4441,7 +4445,7 @@ contexts:
     - include: tsql-queue-with-clauses
     - include: tsql-rebuild-keywords
     - match: \b(?i:move)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.sql
       push: tsql-inside-alter-queue-move-action
     - include: inside-alter-common-statement
 
@@ -4517,14 +4521,14 @@ contexts:
     # (RECONFIGURE before the bailout: it starts a statement of its own)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-governor-transact-sql
     - match: \b(?i:reconfigure)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.sql
       pop: 1
     - include: pop-before-statement-end
     - match: \b(?i:disable)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       pop: 1
     - match: \b(?i:reset)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set: tsql-maybe-reset-statistics-keyword
     - include: tsql-with-group-clause
     - include: inside-alter-common-statement
@@ -4560,7 +4564,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-application-role-transact-sql
     - meta_prepend: true
     - match: \b(?i:add|drop)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-inside-alter-role-member-clause
 
   tsql-inside-alter-role-member-clause:
@@ -4609,21 +4613,21 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql
     - meta_prepend: true
     - match: \b(?i:transfer)\b
-      scope: keyword.other.tsql
+      scope: keyword.other.verb.sql
       push: tsql-qualified-identifier
     - match: \b(?i:add)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-inside-alter-database-add-action
     - match: \b(?i:modify)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-inside-alter-database-modify-action
     - match: \b(?i:remove)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-inside-alter-database-remove-action
     - include: collate-clauses
     # (SET ends the statement: its options end before the next statement, e.g. SET NOCOUNT ON)
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       set:
         - tsql-maybe-alter-database-with-clause
         - tsql-database-option-list
@@ -4817,7 +4821,7 @@ contexts:
     #   [ PARTITION <target partition number> ] [ WITH ( <low priority lock wait> ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:switch)\b
-      scope: keyword.other.sql
+      scope: keyword.other.verb.sql
       push: tsql-inside-alter-table-switch-clause
     # see <edge constraint>: ADD ... , CONSTRAINT <constraint name> CONNECTION ( ... )
     - match: \b(?i:connection)\b(?=\s*\()
