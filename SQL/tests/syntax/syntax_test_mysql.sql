@@ -18277,6 +18277,29 @@ SET 5 = 1;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --  ^ constant.numeric.value.sql - variable
 
+-- <unquoted identifier> may contain $ (leading $ is deprecated, but permitted)
+SELECT a$b, $c, d$ FROM e$1.$f;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--     ^^^ meta.column-name.sql
+--          ^^ meta.column-name.sql
+--              ^^ meta.column-name.sql
+--                      ^^^^^^ meta.table-name.sql
+
+-- $$ (see <delimiter command>) is no part of a name
+SELECT a$$ SELECT * FROM t$$
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--      ^^ - meta.column-name
+--                       ^ meta.table-name.sql
+--                        ^^ - meta.table-name
+
+-- SET <user variable or system variable name> = <expression> (names with $)
+SET a$ = @b$c, @@$d = 1;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--  ^^ variable.other.sql
+--        ^^^ variable.other.sql
+--               ^^ variable.language.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

@@ -4297,8 +4297,10 @@ variables:
     (?x: {{simple_identifier}}
     | {{backtick_quote}}(?:[^`]|{{backtick_quote}}{2})*{{backtick_quote}}
     | {{double_quote}}(?:[^"]|{{double_quote}}{2})*{{double_quote}} )
-  # unquoted names may start with digits, but do not consist of digits only
-  simple_identifier_start: (?:\d*[[:alpha:]_])
+  # unquoted names may contain $ and start with digits, but do not consist of
+  # digits only; $$ is no part of them (see <delimiter command>)
+  simple_identifier_start: (?:\d*[[:alpha:]_]|\$(?=[[:alnum:]_]))
+  simple_identifier_char: (?:[[:alnum:]_]|\$(?!\$))
 
 ###[ LITERALS ]################################################################
 
