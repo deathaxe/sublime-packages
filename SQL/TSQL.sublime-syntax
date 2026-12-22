@@ -4823,6 +4823,26 @@ contexts:
     - match: \b(?i:switch)\b
       scope: keyword.other.verb.sql
       push: tsql-inside-alter-table-switch-clause
+    # <check action> ::= { CHECK | NOCHECK } CONSTRAINT { ALL | <constraint name> [ , ... ] }
+    - match: \b(?i:nocheck|check)\b
+      scope: keyword.other.verb.sql
+    # (CHECK after a comma is a table constraint of the ADD list)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: tsql-maybe-table-check-constraint
+    # <enable action> ::= { ENABLE | DISABLE } { TRIGGER { ALL | <trigger name> [ , ... ] }
+    #   | CHANGE_TRACKING | FILETABLE_NAMESPACE }
+    - match: \b(?i:enable|disable)\b
+      scope: keyword.other.verb.sql
+      push: tsql-maybe-alter-table-feature
+    # <rebuild action> ::= REBUILD [ PARTITION = { ALL | <partition number> } ] [ WITH ( ... ) ]
+    - match: \b(?i:rebuild)\b
+      scope: keyword.other.verb.sql
+      push: tsql-maybe-rebuild-partition
+    # <set action> ::= SET ( <table option> [ , ... ] )
+    - match: \b(?i:set)\b
+      scope: keyword.other.verb.sql
+      push: tsql-maybe-alter-table-set-group
     # see <edge constraint>: ADD ... , CONSTRAINT <constraint name> CONNECTION ( ... )
     - match: \b(?i:connection)\b(?=\s*\()
       scope: storage.modifier.tsql
@@ -4856,6 +4876,40 @@ contexts:
       scope: constant.language.with.tsql
       pop: 1
     - include: inside-with-clause
+
+  tsql-maybe-alter-table-feature:
+    - match: \b(?i:trigger)\b
+      scope: keyword.other.sql
+      set: tsql-alter-table-trigger-name-list
+    - match: \b(?i:change_tracking|filetable_namespace)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-alter-table-trigger-name-list:
+    - include: all-constants
+    - include: comma-separators
+    - include: pop-before-reserved-word
+    - include: other-names
+
+  tsql-maybe-alter-table-set-group:
+    - include: tsql-with-group
+    # anything else: a SET statement following an unterminated ALTER TABLE
+    - match: (?=\S)
+      set:
+        - inside-set-statement
+        - maybe-set-target
+
+  tsql-maybe-rebuild-partition:
+    - match: \b(?i:partition)\b
+      scope: keyword.other.sql
+    - include: assignment-operators
+    - include: else-pop
+
+  tsql-maybe-table-check-constraint:
+    - match: (?=\b(?i:check)\b)
+      set: maybe-column-modifier
+    - include: else-pop
 
 ###[ DML BULK INSERT STATEMENTS ]##############################################
 

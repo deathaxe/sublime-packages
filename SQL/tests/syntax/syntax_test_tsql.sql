@@ -5084,6 +5084,130 @@ SELECT 1;
 ALTER TABLE t DROP COLUMN switch;
 --                        ^^^^^^ meta.column-name.sql - keyword
 
+-- ALTER TABLE <table name> [ WITH CHECK ] CHECK CONSTRAINT ALL
+ALTER TABLE t WITH CHECK CHECK CONSTRAINT ALL;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                           ^ - meta.statement
+--                 ^^^^^ constant.language.with.tsql
+--                       ^^^^^ keyword.other.verb.sql
+
+-- ALTER TABLE <table name> NOCHECK CONSTRAINT <constraint name>
+ALTER TABLE t NOCHECK CONSTRAINT c;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                ^ - meta.statement
+--            ^^^^^^^ keyword.other.verb.sql
+--                               ^ meta.constraint-name.sql
+
+-- ALTER TABLE <table name> ADD <column definition> , CHECK ( <condition> )
+ALTER TABLE t ADD a int, CHECK (a > 0);
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                    ^ - meta.statement
+--                       ^^^^^ - keyword.other.verb
+
+-- ALTER TABLE <table name> ENABLE TRIGGER ALL
+ALTER TABLE t ENABLE TRIGGER ALL;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                              ^ - meta.statement
+--            ^^^^^^ keyword.other.verb.sql
+--                   ^^^^^^^ keyword.other.sql - keyword.other.verb
+--                           ^^^ constant.language
+
+-- ALTER TABLE <table name> DISABLE TRIGGER <trigger name> , ...
+ALTER TABLE t DISABLE TRIGGER a, b;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                ^ - meta.statement
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^^^^ keyword.other.sql - keyword.other.verb
+--                            ^ meta.other-name.sql
+--                               ^ meta.other-name.sql
+
+-- ALTER TABLE <table name> ENABLE CHANGE_TRACKING WITH ( <option> )
+ALTER TABLE t ENABLE CHANGE_TRACKING WITH (TRACK_COLUMNS_UPDATED = ON);
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                                                    ^ - meta.statement
+--            ^^^^^^ keyword.other.verb.sql
+--                   ^^^^^^^^^^^^^^^ keyword.other.tsql
+
+-- ALTER TABLE <table name> DISABLE FILETABLE_NAMESPACE
+ALTER TABLE t DISABLE FILETABLE_NAMESPACE;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                       ^ - meta.statement
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^^^^^^^^^^^^^^^^ keyword.other.tsql
+
+-- ALTER TABLE <table name> REBUILD PARTITION = ALL
+ALTER TABLE t REBUILD PARTITION = ALL;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                   ^ - meta.statement
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^^^^^^ keyword.other.sql - keyword.other.verb
+--                              ^ keyword.operator.assignment.sql
+--                                ^^^ constant.language
+
+-- ALTER TABLE <table name> SET ( <table option> )
+ALTER TABLE t SET (LOCK_ESCALATION = AUTO);
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                                        ^ - meta.statement
+--            ^^^ keyword.other.verb.sql
+--                ^ punctuation.section.group.begin.sql
+
+-- ALTER TABLE <table name> ENABLE (incomplete)
+ALTER TABLE t ENABLE
+--            ^^^^^^ keyword.other.verb.sql
+SELECT 1;
+-- <- keyword.other.verb.sql - meta.statement.alter
+
+-- ALTER TABLE <table name> DISABLE FILETABLE_NAMESPACE (nothing follows)
+ALTER TABLE t DISABLE FILETABLE_NAMESPACE trigger;
+--                                        ^^^^^^^ - keyword.other
+
+-- ALTER TABLE <table name> REBUILD (incomplete)
+ALTER TABLE t REBUILD
+--            ^^^^^^^ keyword.other.verb.sql
+SELECT 1;
+-- <- keyword.other.verb.sql - meta.statement.alter
+
+-- ALTER TABLE <table name> DISABLE TRIGGER (unterminated)
+ALTER TABLE t DISABLE TRIGGER a, b
+--                             ^ punctuation.separator.sequence.sql
+SELECT 1;
+-- <- keyword.other.verb.sql - meta.statement.alter
+
+-- ALTER TABLE <table name> DISABLE TRIGGER (unterminated, followed by THROW)
+ALTER TABLE t DISABLE TRIGGER a
+--                            ^ meta.other-name.sql
+THROW;
+-- <- - meta.statement.alter - meta.other-name
+
+-- ALTER TABLE <table name> SET ( <table option> ) group
+ALTER TABLE t SET (SYSTEM_VERSIONING = OFF);
+--                ^ meta.group.sql punctuation.section.group.begin.sql
+--                 ^^^^^^^^^^^^^^^^^ meta.group.sql
+
+-- ALTER TABLE <table name> SET ( <table option> ) split over lines
+ALTER TABLE t SET
+--            ^^^ keyword.other.verb.sql
+(LOCK_ESCALATION = AUTO);
+-- <- meta.statement.alter.sql meta.table.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.set
+
+-- ALTER TABLE <table name> (unterminated, followed by a SET statement)
+ALTER TABLE t
+SET NOCOUNT ON;
+-- <- keyword.other.verb.sql
+--  ^^^^^^^ meta.statement.set.sql constant.language.switch.tsql
+--            ^ - meta.statement
+
+-- ALTER TABLE <table name> ADD <column definition> , CHECK ( <condition> )
+ALTER TABLE t ADD a int, CHECK (a > 0);
+--                       ^^^^^ keyword.other.sql - keyword.other.verb - support.function
+--                     ^ punctuation.separator.sequence.sql
+
+-- ALTER TABLE <table name> ADD <column definition> , CHECK split over lines
+ALTER TABLE t ADD a int, CHECK
+--                       ^^^^^ keyword.other.sql - keyword.other.verb
+(a > 0);
+-- <- meta.statement.alter.sql meta.table.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
