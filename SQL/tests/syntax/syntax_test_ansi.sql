@@ -3279,7 +3279,7 @@ CREATE UNIQUE INDEX idx ON tmp (id);
 --            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                                 ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.sql
+--     ^^^^^^ storage.modifier.sql
 --            ^^^^^ keyword.other.sql
 --                  ^^^ entity.name.struct.index.sql
 --                      ^^ keyword.other.sql
@@ -3312,7 +3312,7 @@ CREATE UNIQUE INDEX i ON t (a, b);
 --            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --                               ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.sql
+--     ^^^^^^ storage.modifier.sql
 --            ^^^^^ keyword.other.sql
 --                  ^ entity.name.struct.index.sql
 --                    ^^ keyword.other.sql
@@ -6635,8 +6635,8 @@ CREATE GLOBAL TEMPORARY TABLE tmp (
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
 --                      ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
---     ^^^^^^ keyword.other.sql
---            ^^^^^^^^^ keyword.other.sql
+--     ^^^^^^ storage.modifier.sql
+--            ^^^^^^^^^ storage.modifier.sql
 --                      ^^^^^ keyword.other.sql
 --                            ^^^ entity.name.struct.table.sql
 --                                ^ punctuation.section.group.begin.sql
@@ -6908,8 +6908,8 @@ CREATE GLOBAL TEMPORARY TABLE tmp (a integer);
 --                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                           ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.sql
---            ^^^^^^^^^ keyword.other.sql
+--     ^^^^^^ storage.modifier.sql
+--            ^^^^^^^^^ storage.modifier.sql
 --                      ^^^^^ keyword.other.sql
 --                            ^^^ entity.name.struct.table.sql
 --                                ^ punctuation.section.group.begin.sql
@@ -7603,8 +7603,8 @@ CREATE LOCAL TEMPORARY TABLE tmp (a INTEGER) ON COMMIT PRESERVE ROWS;
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                                  ^ - meta.statement - meta.table
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
---           ^^^^^^^^^ keyword.other.sql
+--     ^^^^^ storage.modifier.sql
+--           ^^^^^^^^^ storage.modifier.sql
 --                     ^^^^^ keyword.other.sql
 --                           ^^^ entity.name.struct.table.sql
 --                               ^ punctuation.section.group.begin.sql
@@ -7624,8 +7624,8 @@ CREATE GLOBAL TEMPORARY TABLE tmp (a INTEGER) ON COMMIT DELETE ROWS;
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --                                                                 ^ - meta.statement - meta.table
 --^^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.sql
---            ^^^^^^^^^ keyword.other.sql
+--     ^^^^^^ storage.modifier.sql
+--            ^^^^^^^^^ storage.modifier.sql
 --                      ^^^^^ keyword.other.sql
 --                            ^^^ entity.name.struct.table.sql
 --                                ^ punctuation.section.group.begin.sql
@@ -7729,8 +7729,8 @@ CREATE LOCAL TEMPORARY TABLE tmp (a INTEGER) ON
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
---           ^^^^^^^^^ keyword.other.sql
+--     ^^^^^ storage.modifier.sql
+--           ^^^^^^^^^ storage.modifier.sql
 --                     ^^^^^ keyword.other.sql
 --                           ^^^ entity.name.struct.table.sql
 --                               ^ punctuation.section.group.begin.sql
@@ -7836,11 +7836,11 @@ CREATE GLOBAL
 -- <- meta.statement.create.sql keyword.other.verb.sql
 --^^^^^^^^^^^ meta.statement.create.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.sql
+--     ^^^^^^ storage.modifier.sql
 TEMPORARY
--- <- meta.statement.create.sql keyword.other.sql
+-- <- meta.statement.create.sql storage.modifier.sql
 --^^^^^^^ meta.statement.create.sql
---^^^^^^^ keyword.other.sql
+--^^^^^^^ storage.modifier.sql
 TABLE t (a INT);
 -- <- meta.statement.create.sql meta.table.sql keyword.other.sql
 --^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql

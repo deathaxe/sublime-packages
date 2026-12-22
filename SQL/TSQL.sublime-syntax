@@ -46,6 +46,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-index-transact-sql
     - meta_prepend: true
     # modifiers
+    - include: ddl-target-flags
     - match: \b{{index_modifiers}}\b
       scope: keyword.other.sql
     - include: tsql-create-aggregate
@@ -8120,6 +8121,7 @@ variables:
   create_or_command: (?i:alter)
   ddl_target_function: |-
     (?xi: proc(?:edure)? | func(?:tion)? )
+  ddl_target_flags: (?i:global|local|temp(?:orary)?|unique|clustered|nonclustered)
   ddl_target_index_modifiers: |-
     (?xi: clustered | fulltext | spatial | unique )
   # (without CONFIGURATION: ALTER TABLE ... DROP configuration drops a constraint;

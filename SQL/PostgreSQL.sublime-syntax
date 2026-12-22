@@ -4691,6 +4691,7 @@ variables:
     | publication | role | rule | schema | sequence | server | statistics | subscription
     | tablespace | template | transform | trigger | type | user | view | wrapper )
   # CREATE RECURSIVE VIEW, CREATE DEFAULT CONVERSION, CREATE TRUSTED LANGUAGE
+  ddl_target_flags: (?i:global|local|temp(?:orary)?|unique|unlogged)
   ddl_target_other_modifiers: (?i:recursive|default|trusted)
   # ACCESS METHOD, EVENT TRIGGER, FOREIGN DATA WRAPPER, PROCEDURAL LANGUAGE,
   # MATERIALIZED VIEW, TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }

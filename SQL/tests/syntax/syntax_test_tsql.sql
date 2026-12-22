@@ -9868,7 +9868,7 @@ CREATE NONCLUSTERED INDEX IX_Address_PostalCode
 --^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^^ storage.modifier.sql
 --                  ^^^^^ keyword.other.sql
 --                        ^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.index.sql
 ON Person.Address (PostalCode)
@@ -9936,7 +9936,7 @@ CREATE CLUSTERED INDEX ix_some_table_some_field_another_field ON dbo.some_table 
 --                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                                                                                                         ^ - meta.statement - meta.group - meta.index
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^ storage.modifier.sql
 --               ^^^^^ keyword.other.sql
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.index.sql
 --                                                            ^^ keyword.other.sql
@@ -9948,6 +9948,16 @@ CREATE CLUSTERED INDEX ix_some_table_some_field_another_field ON dbo.some_table 
 --                                                                                                        ^ punctuation.section.group.end.sql
 --                                                                                                         ^ punctuation.terminator.statement.sql
 
+-- CREATE [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ] INDEX: modifiers are flags
+CREATE UNIQUE CLUSTERED INDEX i ON t (a);
+--     ^^^^^^ storage.modifier.sql
+--            ^^^^^^^^^ storage.modifier.sql
+--                      ^^^^^ keyword.other.sql
+
+-- CREATE NONCLUSTERED INDEX
+CREATE NONCLUSTERED INDEX i ON t (a);
+--     ^^^^^^^^^^^^ storage.modifier.sql
+
 -- CREATE NONCLUSTERED INDEX <index name> ON <object> ( <column name> )
 --   INCLUDE ( <column name> ) WHERE <filter predicate>
 CREATE NONCLUSTERED INDEX i ON t (a) INCLUDE (b) WHERE a > 0
@@ -9955,7 +9965,7 @@ CREATE NONCLUSTERED INDEX i ON t (a) INCLUDE (b) WHERE a > 0
 --^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^^ storage.modifier.sql
 --                  ^^^^^ keyword.other.sql
 --                        ^ entity.name.struct.index.sql
 --                          ^^ keyword.other.sql
@@ -10004,8 +10014,8 @@ CREATE UNIQUE CLUSTERED INDEX i ON t (a DESC) WITH (FILLFACTOR = 80, ONLINE = ON
 --                                                                               ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause.with - meta.group
 --                                                                                            ^ - meta.statement - meta.index
 --^^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.sql
---            ^^^^^^^^^ keyword.other.sql
+--     ^^^^^^ storage.modifier.sql
+--            ^^^^^^^^^ storage.modifier.sql
 --                      ^^^^^ keyword.other.sql
 --                            ^ entity.name.struct.index.sql
 --                              ^^ keyword.other.sql
@@ -10106,7 +10116,7 @@ CREATE NONCLUSTERED COLUMNSTORE INDEX ix ON dbo.t (a);
 --                                                ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                                                   ^ - meta.statement - meta.group - meta.index
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^^ storage.modifier.sql
 --                  ^^^^^^^^^^^ keyword.other.sql
 --                              ^^^^^ keyword.other.sql
 --                                    ^^ entity.name.struct.index.sql
@@ -15463,8 +15473,8 @@ CREATE UNIQUE NONCLUSTERED INDEX IX_some_index ON dbo.some_table(
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --                                                              ^ meta.statement.create.sql meta.index.sql meta.group.sql
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other
---            ^^^^^^^^^^^^ keyword.other
+--     ^^^^^^ storage.modifier.sql
+--            ^^^^^^^^^^^^ storage.modifier.sql
 --                         ^^^^^ keyword.other
 --                               ^^^^^^^^^^^^^ entity.name.struct
 --                                             ^^ keyword.other

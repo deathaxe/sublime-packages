@@ -219,12 +219,17 @@ contexts:
     - include: else-pop
 
   ddl-target-modifiers:
+    - include: ddl-target-flags
     # modifiers and first words of multi-word object types
     # (GLOBAL TEMPORARY TABLE, UNIQUE INDEX, SPECIFIC FUNCTION, CHARACTER SET, ...)
     - match: |-
         \b(?x: {{ddl_target_table_modifiers}} | {{ddl_target_index_modifiers}}
         | {{ddl_target_function_modifiers}} | {{ddl_target_other_prefixes}} )\b
       scope: keyword.other.sql
+
+  ddl-target-flags:
+    - match: \b{{ddl_target_flags}}\b
+      scope: storage.modifier.sql
 
   create-with-clauses:
     # used by PostgreSQL and T-SQL
@@ -10940,6 +10945,8 @@ variables:
     (?xi: procedure | function | routine )
   # modifiers of CREATE | ALTER | DROP <routine type> (dialects add their own,
   # e.g. MySQL AGGREGATE FUNCTION)
+  # modifiers of an object type which are flags
+  ddl_target_flags: (?i:global|local|temp(?:orary)?|unique)
   ddl_target_function_modifiers: '{{routine_type_modifiers}}'
   ddl_target_index_modifiers: |-
     (?xi: unique )

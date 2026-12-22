@@ -5643,7 +5643,7 @@ CREATE UNIQUE INDEX ON fancy_table(fancy_column,mycount) WHERE myflag IS NULL;
 --                                                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --                                                                           ^ - meta.statement - meta.index
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.sql
+--     ^^^^^^ storage.modifier.sql
 --            ^^^^^ keyword.other.sql
 --                  ^^ keyword.other
 --                     ^^^^^^^^^^^ meta.table-name
@@ -5799,7 +5799,7 @@ CREATE UNIQUE INDEX i ON t (a);
 --                         ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                            ^ - meta.statement - meta.group - meta.index
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.sql - meta.index
+--     ^^^^^^ storage.modifier.sql - meta.index
 --            ^^^^^ keyword.other.sql
 --                  ^ entity.name.struct.index.sql
 --                    ^^ keyword.other.sql
@@ -8784,7 +8784,7 @@ create temporary table "testing123" (id integer);
 --                                  ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
 --                                              ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^ storage.modifier.sql
 --               ^^^^^ keyword.other.sql
 --                     ^^^^^^^^^^^^ entity.name.struct.table.sql
 --                     ^ punctuation.definition.identifier.begin.sql
@@ -10021,7 +10021,7 @@ CREATE TEMPORARY TABLE IF NOT EXISTS foo (
 -- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
 --               ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^ storage.modifier.sql
 --               ^^^^^ keyword.other.sql
 --                     ^^ keyword.control.conditional.if.sql
 --                        ^^^ keyword.operator.logical.sql
@@ -10126,7 +10126,7 @@ CREATE TEMPORARY TABLE temporary_table LIKE target_table;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^ - meta.table
 --               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.table.sql
---     ^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^ storage.modifier.sql
 --               ^^^^^ keyword.other.sql
 --                     ^^^^^^^^^^^^^^^ entity.name.struct.table.sql
 --                                     ^^^^ keyword.other.sql
@@ -12966,7 +12966,7 @@ DROP TEMPORARY TABLE temporary_table;
 --             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
 --                                  ^ - meta.statement
 -- ^ keyword.other.verb.sql
---   ^^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^^ storage.modifier.sql
 --             ^^^^^ keyword.other.sql
 --                   ^^^^^^^^^^^^^^^ meta.table-name.sql
 --                                  ^ punctuation.terminator.statement.sql
@@ -13819,7 +13819,7 @@ GRANT CREATE TEMPORARY TABLES, FILE, PROCESS, RELOAD ON *.* TO u;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                                              ^ - meta.statement
 --    ^^^^^^ keyword.other.verb.sql
---           ^^^^^^^^^ keyword.other.sql
+--           ^^^^^^^^^ storage.modifier.sql
 --                     ^^^^^^ keyword.other.sql
 --                           ^ punctuation.separator.sequence.sql
 --                             ^^^^ keyword.other.sql
