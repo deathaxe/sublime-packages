@@ -214,6 +214,9 @@ contexts:
     # [ = ] <expression> of a parameter
     - include: pop-before-next-item
     - include: pop-before-terminator
+    # fixed values (buffering = auto, FORMAT csv)
+    - match: \b{{parameter_values}}\b(?!\s*[.(])
+      scope: constant.language.psql
     - include: expressions-or-column-names
     # <reserved keyword> (def_arg of the PostgreSQL grammar)
     - include: reserved-words
@@ -4616,6 +4619,9 @@ variables:
   like_options: |-
     (?xi: all | comments | compression | constraints | defaults | generated | identity | indexes
     | statistics | storage )
+  parameter_values: |-
+    (?xi: auto | binary | cascaded | csv | ignore | local | match | silent | stop | stored
+    | text | verbose | virtual )
   partition_bound_keywords: (?i:in|from|to)
   partition_strategies: (?i:range|list|hash)
   publication_list_actions: (?i:add|drop|set)

@@ -4561,7 +4561,7 @@ COPY t FROM STDIN WITH (FORMAT csv);
 --                ^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
 --                      ^^^^^^ variable.parameter.psql
---                             ^^^ meta.column-name.sql
+--                             ^^^ constant.language.psql
 --                                ^ punctuation.section.group.end.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -4587,7 +4587,7 @@ COPY t (a, b) FROM 'data.csv' WITH (FORMAT csv, HEADER) WHERE a > 0;
 --                            ^^^^ keyword.other.sql
 --                                 ^ punctuation.section.group.begin.sql
 --                                  ^^^^^^ variable.parameter.psql
---                                         ^^^ meta.column-name.sql
+--                                         ^^^ constant.language.psql
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^^^ variable.parameter.psql
 --                                                    ^ punctuation.section.group.end.sql
@@ -4636,7 +4636,7 @@ COPY t TO 'data.csv' (FORMAT csv);
 --                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^^^^^^ variable.parameter.psql
---                           ^^^ meta.column-name.sql
+--                           ^^^ constant.language.psql
 --                              ^ punctuation.section.group.end.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -4676,6 +4676,20 @@ COPY t TO STDOUT (HEADER, DELIMITER ',');
 COPY t FROM PROGRAM 'cat f' (FREEZE);
 --          ^^^^^^^ support.constant.psql
 --                           ^^^^^^ variable.parameter.psql
+
+-- CREATE TABLE <table name> ( <column name> <data type> ) WITH ( <parameter name> = <value> )
+CREATE TABLE t (a int) WITH (buffering = auto, check_option = local);
+--                           ^^^^^^^^^ variable.parameter
+--                                       ^^^^ constant.language.psql
+--                                             ^^^^^^^^^^^^ variable.parameter
+--                                                            ^^^^^ constant.language.psql
+
+-- COPY <table name> FROM STDIN ( <parameter name> <expression> [ , ... ] )
+COPY t FROM STDIN (FORMAT csv, ON_ERROR ignore, HEADER match);
+--                 ^^^^^^ variable.parameter
+--                        ^^^ constant.language.psql
+--                                      ^^^^^^ constant.language.psql
+--                                                     ^^^^^ constant.language.psql
 
 -- ----------------------------------------------------------------------------
 -- CREATE ACCESS METHOD statements
