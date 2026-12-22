@@ -297,7 +297,7 @@ contexts:
 
   tsql-audit-action-name-meta:
     - meta_include_prototype: false
-    - meta_scope: constant.language.event.tsql
+    - meta_scope: constant.language.tsql
     - include: immediately-pop
 
 ###[ DDL CREATE AVAILABILITY GROUP STATEMENTS ]################################
@@ -394,7 +394,7 @@ contexts:
     # see <listener option>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-availability-group-transact-sql
     - match: \b(?i:dhcp|ip)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
     - match: \b(?i:on)\b
       scope: keyword.other.sql
     - include: tsql-with-group
@@ -449,7 +449,7 @@ contexts:
     #   | REMOTE_SERVICE_NAME = { <service name> | ANY } (other options: generic)
     - meta_scope: meta.group.sql
     - match: \b(?i:contract_name|local_service_name|remote_service_name)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push:
         - tsql-maybe-broker-priority-criterion-value
         - tsql-maybe-assignment-operator
@@ -591,13 +591,13 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
     # (other options: <create with clause>)
     - match: \b(?i:private)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-private-key-keyword
     - include: inside-create-with-clause
 
   tsql-maybe-private-key-keyword:
     - match: \b(?i:key)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       set: tsql-maybe-private-key-group
     - include: else-pop
 
@@ -928,7 +928,7 @@ contexts:
     # see <create event notification statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-notification-transact-sql
     - match: \b(?i:fan_in)\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
       pop: 1
     - include: inside-with-clause
 
@@ -1433,7 +1433,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-asymmetric-key-transact-sql
     - match: \b(?i:encryption)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-by-encryption-mechanism-clause
     # see <create column master key statement>: WITH ( <option> [ , ... ] ),
     # <create column encryption key statement>: WITH VALUES ( <option> [ , ... ] ) [ , ... ]
@@ -1485,7 +1485,7 @@ contexts:
     #   { AES_128 | AES_192 | AES_256 | TRIPLE_DES_3KEY }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-encryption-key-transact-sql
     - match: \b(?i:algorithm)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       set:
         - tsql-with-other-assignment
         - tsql-maybe-assignment-operator
@@ -1536,7 +1536,7 @@ contexts:
     # see <alter service master key statement>: WITH { OLD | NEW }_ACCOUNT = <role name> ,
     #   { OLD | NEW }_PASSWORD = <password>
     - match: \b(?i:(?:old|new)_(?:account|password))\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-string-assignment-value
     - include: comma-separators
     - include: else-pop
@@ -1927,7 +1927,7 @@ contexts:
     - match: (?=\b(?i:on)\b)
       pop: 1
     - match: \b(?i:activation)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-queue-activation-group
     - include: tsql-database-option-list
 
@@ -1943,7 +1943,7 @@ contexts:
     - match: \b(?i:drop)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:procedure_name)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push:
         - expect-function-name
         - tsql-maybe-assignment-operator
@@ -2008,7 +2008,7 @@ contexts:
   tsql-inside-remote-service-binding-with-clause:
     # see <remote service binding with clause>
     - match: \b(?i:user)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push:
         - expect-role-name
         - tsql-maybe-assignment-operator
@@ -2087,12 +2087,12 @@ contexts:
   tsql-affinity-options:
     # AFFINITY of resource pools and ALTER SERVER CONFIGURATION
     - match: \b(?i:affinity)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-affinity-target
 
   tsql-maybe-affinity-target:
     - match: \b(?i:cpu|scheduler|numanode)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       set:
         - tsql-maybe-affinity-value
         - tsql-maybe-assignment-operator
@@ -2619,7 +2619,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/relational-databases/triggers/ddl-event-groups
     - meta_prepend: true
     - match: \b(?i:logon|[a-z]+(?:_[a-z]+)+)\b
-      scope: constant.language.event.tsql
+      scope: constant.language.tsql
     - include: comma-separators
     - include: tsql-replication-modifier
 
@@ -4686,7 +4686,7 @@ contexts:
     # <filegroup updatability option> ::= READONLY | READWRITE | READ_ONLY | READ_WRITE
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
     - match: \b(?i:name)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       set:
         - tsql-expect-filegroup-name
         - tsql-maybe-assignment-operator
@@ -4718,7 +4718,7 @@ contexts:
     # <termination> ::= ROLLBACK AFTER <numeric literal> [ SECONDS ] | ROLLBACK IMMEDIATE | NO_WAIT
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
     - match: \b(?i:rollback|after|seconds|immediate|no_wait)\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
     - include: numbers
     - include: else-pop
 
@@ -4880,7 +4880,7 @@ contexts:
     #   | WITH ( <option> [ , ... ] ) [ ON <filegroup> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:(?:no)?check)\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
       pop: 1
     - include: inside-with-clause
 
@@ -5097,22 +5097,22 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-local-variable-transact-sql
     - meta_prepend: true
     - match: \b{{set_switches}}\b
-      scope: constant.language.switch.tsql
+      scope: variable.parameter.sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-io-transact-sql
     - match: \b(?i:statistics)\b
-      scope: constant.language.switch.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-statistics-option-list
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-offsets-transact-sql
     - match: \b(?i:offsets)\b
-      scope: constant.language.switch.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-offset-keyword-list
     # <set identity insert statement> ::= SET IDENTITY_INSERT <table name> { ON | OFF }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-identity-insert-transact-sql
     - match: \b(?i:identity_insert)\b
-      scope: constant.language.switch.tsql
+      scope: variable.parameter.sql
       push: expect-table-name
     - match: \b(?i:deadlock_priority)\b
-      scope: constant.language.switch.tsql
+      scope: variable.parameter.sql
       set: tsql-maybe-deadlock-priority
     - include: onoff-constants
     - include: tsql-variables
@@ -5141,7 +5141,7 @@ contexts:
   tsql-maybe-statistics-option-list:
     # see <set statistics statement>
     - match: \b{{set_statistics_options}}\b
-      scope: constant.language.switch.tsql
+      scope: variable.parameter.sql
     - include: comma-separators
     - include: else-pop
 
@@ -5260,7 +5260,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
     - include: pop-before-statement-end
     - match: \b(?i:resample)\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
       push: tsql-maybe-resample-on-keyword
     # (the sample size precedes the option names, which would take digits)
     - include: numbers
@@ -5274,7 +5274,7 @@ contexts:
 
   tsql-maybe-resample-partitions-keyword:
     - match: \b(?i:partitions)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       set: tsql-maybe-partitions-group
     - include: else-pop
 
@@ -5637,7 +5637,7 @@ contexts:
     # (one option: a COMMIT | ROLLBACK after it starts the next statement)
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/kill-transact-sql
     - match: \b(?i:commit|rollback|statusonly)\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
       pop: 1
     - include: inside-with-clause
 
@@ -6028,7 +6028,7 @@ contexts:
     # <open key with clause> ::= WITH PASSWORD = <password>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
     - match: \b(?i:password)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       set: tsql-maybe-string-assignment-value
     - include: inside-with-clause
 
@@ -6159,11 +6159,11 @@ contexts:
     #   | <result sets clause>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - match: \b(?i:result)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-inside-result-sets-clause
     # see <execute as statement>: WITH NO REVERT (REVERT alone starts a statement)
     - match: \b(?i:no)\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
       push: tsql-maybe-no-revert-keyword
     - include: pop-before-statement-end
     - include: tsql-with-simple-option-list
@@ -6176,7 +6176,7 @@ contexts:
     #   | AS OBJECT <table name> | AS TYPE <data type> | AS FOR XML
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - match: \b(?i:sets)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: tsql-inside-result-sets-group
@@ -6214,7 +6214,7 @@ contexts:
 
   tsql-maybe-no-revert-keyword:
     - match: \b(?i:revert)\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
       pop: 1
     - include: else-pop
 
@@ -6264,7 +6264,7 @@ contexts:
     # <raiserror option> ::= LOG | NOWAIT | SETERROR
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
     - match: \b{{raiserror_options}}\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
     - include: comma-separators
     - include: else-pop
 
@@ -6419,10 +6419,12 @@ contexts:
     # see <end conversation statement>: ERROR = <failure code> DESCRIPTION = <failure text>
     #   | CLEANUP
     # (options follow each other without a comma)
+    - match: \b(?i:cleanup)\b
+      scope: storage.modifier.tsql
     - match: |-
         \b(?xi: related_conversation | related_conversation_group | lifetime | encryption
-        | error | description | cleanup )\b
-      scope: constant.language.with.tsql
+        | error | description )\b
+      scope: variable.parameter.sql
       push: tsql-maybe-assignment-operator
     - include: onoff-constants
     - include: expressions
@@ -6530,7 +6532,7 @@ contexts:
     - match: \b(?i:bulk(?!\s+insert\b))\b
       scope: keyword.other.tsql
     - match: \b(?i:holdlock)\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -6658,7 +6660,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-transaction-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/commit-transaction-transact-sql
     - match: \b(?i:mark)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       set: maybe-single-string
     - include: tsql-with-group
     - include: else-pop
@@ -7010,7 +7012,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
     - match: \b{{routine_options}}\b
-      scope: constant.language.with.tsql
+      scope: storage.modifier.tsql
     - include: tsql-execute-as-clauses
     - include: comma-separators
     - include: else-pop
@@ -7020,7 +7022,7 @@ contexts:
     #   (routine options, queue activation)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/execute-as-clause-transact-sql
     - match: \b(?i:exec(?:ute)?)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-inside-function-execute-clause
 
   tsql-inside-function-execute-clause:
@@ -7324,7 +7326,7 @@ contexts:
       scope: meta.group.tsql invalid.deprecated.table-hint-without-with.tsql
       captures:
         1: punctuation.section.group.begin.tsql
-        2: constant.language.table-hint.tsql
+        2: storage.modifier.tsql
         3: punctuation.section.group.end.tsql
 
   tsql-maybe-after-tablesample-group:
@@ -7423,14 +7425,39 @@ contexts:
     # follows the options)
     - match: (?=\b(?i:with)\b)
       pop: 1
+    # the first word of an option is its name (or a flag), a following one its value;
+    # leading words of multi-word names take none
+    - match: \b{{option_name_heads}}\b
+      scope: variable.parameter.sql
+    - match: \b{{option_flags}}\b
+      scope: storage.modifier.tsql
     - match: '{{simple_identifier_begin}}'
-      push: [tsql-with-option-name-meta, inside-unquoted-identifier-part]
+      push:
+        - tsql-maybe-option-value
+        - tsql-with-option-name-meta
+        - inside-unquoted-identifier-part
     - match: '='
       scope: keyword.operator.assignment.sql
       push:
         - tsql-with-other-assignment
         - tsql-maybe-with-group-assignment
     - include: comma-separators
+
+  tsql-maybe-option-value:
+    # <option name> <value>, e.g. SET RECOVERY FULL, ANSI_NULLS ON
+    - include: onoff-constants
+    - include: pop-before-statement-end
+    - include: pop-before-as
+    - match: (?=\b(?i:go|end|with)\b)
+      pop: 1
+    - match: (?={{simple_identifier_begin}})
+      set: [tsql-option-value-meta, inside-unquoted-identifier-part]
+    - include: else-pop
+
+  tsql-option-value-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.language.tsql
+    - include: immediately-pop
 
   tsql-maybe-with-group-assignment:
     - include: tsql-with-group
@@ -7455,12 +7482,12 @@ contexts:
     # see <table hint>: INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
     #   | FORCESEEK [ ( <expression> ( <column name> [ , ... ] ) ) ]
     - match: \b(?i:index|forceseek)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-index-hint-value
     # see <governor action>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-governor-transact-sql
     - match: \b(?i:classifier_function)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push:
         - tsql-expect-classifier-function-value
         - tsql-maybe-assignment-operator
@@ -7468,7 +7495,7 @@ contexts:
     # (CONTINUE and SHUTDOWN would start statements)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
     - match: \b(?i:on_failure)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push:
         - tsql-maybe-on-failure-value
         - tsql-maybe-assignment-operator
@@ -7476,7 +7503,7 @@ contexts:
     #   ( GROUP = ( <database name> [ , ... ] ) [ , MODE = COPY_ONLY ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-configuration-transact-sql
     - match: \b(?i:group)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push:
         - tsql-maybe-database-names-group
         - tsql-maybe-assignment-operator
@@ -7484,19 +7511,19 @@ contexts:
     #   <table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - match: \b(?i:system_versioning)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push:
         - tsql-maybe-with-group-assignment
         - tsql-maybe-assignment-operator
     - match: \b(?i:history_table)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-history-table-value
     # <truncate statement> ::= TRUNCATE TABLE <table name>
     #   [ WITH ( PARTITIONS ( { <expression> | <range> } [ , ... ] ) ) ]
     # <range> ::= <expression> [ TO <expression> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/truncate-table-transact-sql
     - match: \b(?i:partitions)\b
-      scope: constant.language.with.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-partitions-group
     # see <option>: <option name> ( <option> [ , ... ] )
     # <low priority lock wait> ::= WAIT_AT_LOW_PRIORITY ( MAX_DURATION = <time> [ MINUTES ] ,
@@ -7865,7 +7892,7 @@ contexts:
     # <column name> ::= { DELETED | INSERTED | <table name> } . { * | <column name> } | $action
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
     - match: \b(?i:inserted|deleted)(\.)
-      scope: constant.language.table.tsql
+      scope: constant.language.tsql
       captures:
         1: punctuation.accessor.dot.tsql
     - include: tsql-square-bracketed-identifier-part
@@ -8008,7 +8035,7 @@ contexts:
 
   tsql-with-option-name-meta:
     - meta_include_prototype: false
-    - meta_scope: constant.language.with.tsql
+    - meta_scope: variable.parameter.sql
     - include: immediately-pop
 
 ###[ PROTOTYPES ]##############################################################
@@ -8144,6 +8171,15 @@ variables:
     (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
     | readcommitted | tablock | tablockx | paglock | rowlock | nowait
     | readpast | xlock | snapshot | noexpand )
+  # words of multi-word option names followed by further name words
+  option_name_heads: |-
+    (?xi: active | affinity | buffer | cluster | diagnostics | failover | for | hadr
+    | log | memory_optimized | pool | process | property | search )
+  # options without a value (table hints, BACKUP | RESTORE, routine options)
+  option_flags: |-
+    (?xi: {{legacy_table_hints}} | copy_only | dependents | encryption | forcescan
+    | holdlock | native_compilation | no | noformat | noinit | norecovery | noskip
+    | population | recompile | schemabinding | view_metadata )
   # <updatability clause> words of cursor declarations
   locking_clause_keywords: (?i:update|read_only|browse|xml|json)
 
