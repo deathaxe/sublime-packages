@@ -2360,7 +2360,7 @@ contexts:
     - include: else-pop
 
   mysql-maybe-channel-name:
-    - match: (?=['"])
+    - match: (?={{single_quote}}|["])
       pop: 1
     - include: maybe-other-name
 
@@ -2519,7 +2519,7 @@ contexts:
   mysql-show-database-name:
     # SHOW { BINLOG | RELAYLOG } EVENTS [ IN <log name> ] [ FROM <position> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-binlog-events.html
-    - match: (?=['"\d])
+    - match: (?={{single_quote}}|["\d])
       pop: 1
     - include: expect-database-name
 
@@ -2974,7 +2974,7 @@ contexts:
       push: mysql-maybe-json-path-string
 
   mysql-maybe-json-path-string:
-    - match: \'
+    - match: '{{single_quote}}'
       scope: meta.string.mysql punctuation.definition.string.begin.mysql
       set: mysql-inside-json-accessor-string
     - include: else-pop
@@ -3236,7 +3236,7 @@ contexts:
     - match: (\$(\w*)\$)
       scope: meta.block.mysql punctuation.section.block.begin.mysql
       set: mysql-inside-javascript-routine-body
-    - match: \'
+    - match: '{{single_quote}}'
       scope: meta.block.mysql punctuation.section.block.begin.mysql
       set: mysql-inside-single-quoted-javascript-routine-body
     - match: \"
@@ -3263,7 +3263,7 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.block.mysql source.js.embedded.sql
     - include: single-quoted-string-escapes
-    - match: \'
+    - match: '{{single_quote}}'
       scope: meta.block.mysql punctuation.section.block.end.mysql
       pop: 1
 
@@ -3608,7 +3608,7 @@ contexts:
     #   included: ENGINE = MERGE)
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
     - include: equals-assignment-operators
-    - match: (?=['"`\w])
+    - match: (?={{single_quote}}|["`\w])
       set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
     - include: else-pop
 
@@ -3878,27 +3878,27 @@ contexts:
 
   expect-character-set-name:
     - meta_prepend: true
-    - match: (?=')
+    - match: (?={{single_quote}})
       set: [character-set-name-meta, single-quoted-identifier-part]
 
   expect-collation-name:
     - meta_prepend: true
-    - match: (?=')
+    - match: (?={{single_quote}})
       set: [collation-name-meta, single-quoted-identifier-part]
 
   expect-column-alias-name:
     - meta_prepend: true
-    - match: (?=')
+    - match: (?={{single_quote}})
       set: [column-alias-name-meta, single-quoted-identifier-part]
 
   role-names:
     - meta_prepend: true
-    - match: (?=')
+    - match: (?={{single_quote}})
       push: [role-name-meta, user-identifier]
 
   user-identifier:
     - meta_prepend: true
-    - match: (?=')
+    - match: (?={{single_quote}})
       set: [user-identifier-accessor, single-quoted-identifier-part]
 
   user-identifier-accessor:
@@ -3919,7 +3919,7 @@ contexts:
     - match: \%
       scope: constant.other.wildcard.percent.sql
       pop: 1
-    - match: (')(%)(')
+    - match: ({{single_quote}})(%)({{single_quote}})
       captures:
         1: punctuation.definition.identifier.begin.sql
         2: constant.other.wildcard.percent.sql
@@ -4006,7 +4006,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/json.html
     - meta_include_prototype: false
     - meta_content_scope: meta.string.mysql meta.json-accessor.mysql
-    - match: \'
+    - match: '{{single_quote}}'
       scope: meta.string.mysql punctuation.definition.string.end.mysql
       pop: 1
     - include: string-prototype
@@ -4064,7 +4064,7 @@ contexts:
   mysql-single-quoted-bit-strings:
     # <bit value literal> ::= { b | B } ' { 0 | 1 } ... '
     # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
-    - match: \b((?i:b))(\')
+    - match: \b((?i:b))({{single_quote}})
       captures:
         1: meta.string.sql storage.type.string.sql
         2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4073,7 +4073,7 @@ contexts:
   mysql-single-quoted-bit-string:
     # see <bit value literal>
     # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
-    - match: \b((?i:b))(\')
+    - match: \b((?i:b))({{single_quote}})
       captures:
         1: meta.string.sql storage.type.string.sql
         2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4161,7 +4161,7 @@ contexts:
     # <user variable> ::= @ <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
     # (string-quoted names allowed)
-    - match: (@)(?=['"`\w])
+    - match: (@)(?={{single_quote}}|["`\w])
       captures:
         1: punctuation.definition.variable.sql
       push: [variable-name-meta, mysql-identifier-or-string-part]

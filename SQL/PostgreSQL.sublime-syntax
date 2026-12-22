@@ -4321,7 +4321,7 @@ contexts:
     # B'1001'
     # <bit-string constant> ::= B ' [ { 0 | 1 } ... ] ' | X ' [ <hexit> ... ] '
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
-    - match: \b((?i:B))(\')
+    - match: \b((?i:B))({{single_quote}})
       captures:
         1: meta.string.sql storage.type.string.sql
         2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4331,7 +4331,7 @@ contexts:
     # B'1001'
     # see <bit-string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-BIT-STRINGS
-    - match: \b((?i:B))(\')
+    - match: \b((?i:B))({{single_quote}})
       captures:
         1: meta.string.sql storage.type.string.sql
         2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4348,14 +4348,14 @@ contexts:
   pgsql-single-quoted-bytea-strings:
     # <bytea hex constant> ::= ' \x [ <hexit> <hexit> ... ] ' :: BYTEA
     # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
-    - match: \'(?=[^']+'::bytea\b)
+    - match: '{{single_quote}}(?=[^'']*{{single_quote}}::bytea\b)'
       scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       push: pgsql-inside-single-quoted-bytea-string
 
   pgsql-single-quoted-bytea-string:
     # see <bytea hex constant>
     # https://www.postgresql.org/docs/current/datatype-binary.html#DATATYPE-BINARY-BYTEA-HEX-FORMAT
-    - match: \'(?=[^']+'::bytea\b)
+    - match: '{{single_quote}}(?=[^'']*{{single_quote}}::bytea\b)'
       scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
       set: pgsql-inside-single-quoted-bytea-string
 
@@ -4372,7 +4372,7 @@ contexts:
   pgsql-single-quoted-escape-strings:
     # <escape string constant> ::= E ' [ <character> | <backslash escape sequence> ] ... '
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
-    - match: ((?i:E))(\')
+    - match: ((?i:E))({{single_quote}})
       captures:
         1: meta.string.sql storage.type.string.sql
         2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4381,7 +4381,7 @@ contexts:
   pgsql-single-quoted-escape-string:
     # see <escape string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
-    - match: ((?i:E))(\')
+    - match: ((?i:E))({{single_quote}})
       captures:
         1: meta.string.sql storage.type.string.sql
         2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -4463,7 +4463,7 @@ contexts:
   pgsql-maybe-regexp:
     # string ~ 'pattern' (see <posix regex match>)
     - meta_include_prototype: false
-    - match: \'
+    - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: pgsql-inside-regexp-string
     - include: else-pop

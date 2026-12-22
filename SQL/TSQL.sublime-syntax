@@ -6099,7 +6099,7 @@ contexts:
 
   tsql-maybe-broker-service-name:
     # a service or contract name (TO SERVICE takes a string)
-    - match: (?=(?:\b(?i:N))?')
+    - match: (?=(?:\b(?i:N))?{{single_quote}})
       pop: 1
     - include: maybe-other-name
 
@@ -7313,7 +7313,7 @@ contexts:
     # <column alias> ::= <identifier> | ' <column alias> '
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql
     - meta_prepend: true
-    - match: (?=')
+    - match: (?={{single_quote}})
       set: [column-alias-name-meta, single-quoted-identifier-part]
 
   expect-cursor-name:
@@ -7406,7 +7406,7 @@ contexts:
     - match: \b{{datepart_names}}\b(?!\s*\.)
       scope: constant.language.tsql
     # (not the N prefix of national strings)
-    - match: \b{{datepart_abbreviations}}\b(?!\s*\.|')
+    - match: \b{{datepart_abbreviations}}\b(?!\s*\.|{{single_quote}})
       scope: constant.language.tsql
 
 ###[ LITERAL NUMBERS ]#########################################################
@@ -7575,7 +7575,7 @@ variables:
   binary_integer_prefix: (?!)
   decimal_digits: \d+
   octal_integer_prefix: (?!)
-  string_escape: (?:'')
+  string_escape: (?:{{single_quote}}{2})
 
 ###[ OBJECT TYPES ]############################################################
 
