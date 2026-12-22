@@ -3608,7 +3608,7 @@ contexts:
     #   included: ENGINE = MERGE)
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
     - include: equals-assignment-operators
-    - match: (?={{single_quote}}|{{double_quote}}|[`\w])
+    - match: (?={{single_quote}}|{{double_quote}}|{{backtick_quote}}|\w)
       set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
     - include: else-pop
 
@@ -3931,7 +3931,7 @@ contexts:
         2: constant.other.wildcard.percent.sql
         3: punctuation.definition.identifier.end.sql
       pop: 1
-    - match: (`)(%)(`)
+    - match: ({{backtick_quote}})(%)({{backtick_quote}})
       captures:
         1: punctuation.definition.identifier.begin.sql
         2: constant.other.wildcard.percent.sql
@@ -4161,7 +4161,7 @@ contexts:
     # <user variable> ::= @ <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
     # (string-quoted names allowed)
-    - match: (@)(?={{single_quote}}|{{double_quote}}|[`\w])
+    - match: (@)(?={{single_quote}}|{{double_quote}}|{{backtick_quote}}|\w)
       captures:
         1: punctuation.definition.variable.sql
       push: [variable-name-meta, mysql-identifier-or-string-part]
@@ -4339,7 +4339,7 @@ variables:
   desc_statement_lookahead: |-
     (?x)(?=\s+(?:
       {{explainable_statements}}\b | (?i:analyze|format)\b
-    | (?!(?:{{reserved}}|(?i:nulls))\b)[\w`]
+    | (?!(?:{{reserved}}|(?i:nulls))\b)(?:\w|{{backtick_quote}})
     ))
   explainable_statements: (?i:delete|insert|replace|select|table|update|with)
   flush_options: |-

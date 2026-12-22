@@ -9737,16 +9737,16 @@ contexts:
 
   backtick-quoted-identifier-part:
     # used by MySQL
-    - match: \`
+    - match: '{{backtick_quote}}'
       scope: punctuation.definition.identifier.begin.sql
       set: inside-backtick-quoted-identifier-part
 
   inside-backtick-quoted-identifier-part:
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
-    - match: \`\`
+    - match: '{{backtick_quote}}{2}'
       scope: constant.character.escape.sql
-    - match: \`
+    - match: '{{backtick_quote}}'
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
@@ -10919,6 +10919,7 @@ variables:
   string_escape: (?!)
 
   # Quotation marks: may be overidden for embedding in quoted strings
+  backtick_quote: \`
   double_quote: \"
   single_quote: \'
 
