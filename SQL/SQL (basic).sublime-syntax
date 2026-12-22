@@ -7804,10 +7804,15 @@ contexts:
   maybe-table-sample-method:
     # <sample method> ::= BERNOULLI | SYSTEM
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sample-method
-    - match: \w+
-      scope: constant.other.sql
-      pop: 1
+    # (extensions add methods: TABLESAMPLE system_rows (10))
+    - match: '{{simple_identifier_begin}}'
+      set: [table-sample-method-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
+
+  table-sample-method-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.other.sql
+    - include: immediately-pop
 
   table-timespecs:
     # <query system time period specification> ::= FOR SYSTEM_TIME AS OF <point in time>

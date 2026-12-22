@@ -17134,6 +17134,10 @@ SELECT CAST(a AS CHAR CHARACTER SET utf8/*d*/) FROM t/*c*/;
 --                                                  ^ meta.table-name.sql
 --                                                   ^^^^^ comment.block.sql - meta.table-name
 
+-- SELECT * FROM <table name> TABLESAMPLE <sample method> ( <argument> ), a missing method
+SELECT * FROM t TABLESAMPLE 10;
+--                          ^^ constant.numeric
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
