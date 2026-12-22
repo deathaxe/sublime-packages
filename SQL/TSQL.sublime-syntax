@@ -1159,6 +1159,13 @@ contexts:
     # <max degree of parallelism> ::= <unsigned integer>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-vector-index-transact-sql
     - meta_prepend: true
+    # (the first ON names the table, a second one the filegroup)
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      set:
+        - tsql-inside-create-index-on-clause
+        - expect-target-table-name
+    - include: tsql-textimage-or-filestream-clauses
     - include: tsql-index-for-clauses
     # <create xml index statement> ::= CREATE [ PRIMARY ] XML INDEX <index name>
     #   ON <table name> ( <column name> ) [ USING XML INDEX <index name>
@@ -1225,6 +1232,15 @@ contexts:
       scope: keyword.other.sql
       set: expect-type
     - include: else-pop
+
+  tsql-inside-create-index-on-clause:
+    # <create index on clause> ::= ON <table name> ( <column name> [ , ... ] ) ...
+    #   [ <on filegroup clause> ] [ <textimage or filestream clause> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-index-transact-sql
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: tsql-expect-filegroup-name
+    - include: inside-create-index-statement
 
   tsql-maybe-using-xml-index-keyword:
     - match: \b(?i:xml)\b
@@ -2303,6 +2319,14 @@ contexts:
     - include: tsql-option-groups
     - include: tsql-with-simple-option-list
 
+  tsql-textimage-or-filestream-clauses:
+    # <textimage or filestream clause> ::= TEXTIMAGE_ON { <filegroup> | "default" }
+    #   | FILESTREAM_ON { <partition scheme name> | <filegroup> | "default" }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - match: \b(?i:textimage_on|filestream_on)\b
+      scope: keyword.other.tsql
+      push: tsql-expect-filegroup-name
+
 ###[ DDL CREATE SEARCH PROPERTY LIST STATEMENTS ]##############################
 
   tsql-create-search-property-list:
@@ -2541,12 +2565,17 @@ contexts:
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
+  inside-create-table-statement:
+    # see <textimage or filestream clause>
+    - meta_prepend: true
+    - include: tsql-textimage-or-filestream-clauses
+
   create-query-expression:
     # <create table statement> ::= CREATE TABLE <table name> [ AS FILETABLE ]
     #   ( { <column definition> | <computed column definition> | <table constraint>
     #   | <table index> } [ , ... ] [ PERIOD FOR SYSTEM_TIME ( <column name> , <column name> ) ] )
     #   [ ON { <partition scheme name> ( <column name> ) | <filegroup> | "default" } ]
-    #   [ WITH ( <option> [ , ... ] ) ]
+    #   [ <textimage or filestream clause> ... ] [ WITH ( <option> [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - meta_prepend: true
     - match: \b(?i:filetable)\b
@@ -6873,6 +6902,7 @@ contexts:
       scope: storage.modifier.tsql
       push: tsql-edge-constraint
     - include: where-search-condition-clauses
+    - include: tsql-textimage-or-filestream-clauses
     # see <openjson with clause>: <column name> <data type> [ <column path> ] [ AS JSON ]
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -6903,6 +6933,12 @@ contexts:
     - match: \b(?i:transaction_id|sequence_number)\b
       scope: storage.modifier.tsql
       set: maybe-row-start-end-keyword
+
+  maybe-referential-triggered-action:
+    # see <on filegroup clause> (of constraints and indexes in column lists)
+    - meta_prepend: true
+    - match: '{{name_begin}}'
+      set: [tsql-filegroup-name-meta, single-identifier]
 
   tsql-edge-constraint:
     # <edge constraint> ::= CONNECTION ( <node table> TO <node table> [ , ... ] )

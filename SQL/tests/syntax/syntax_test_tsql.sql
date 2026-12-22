@@ -10555,6 +10555,30 @@ CREATE INDEX ix ON likes ($from_id, $to_id);
 --                        ^^^^^^^^ variable.language.tsql - meta.column-name
 --                                  ^^^^^^ variable.language.tsql - meta.column-name
 
+-- CREATE INDEX <index name> ON <table name> ( <column name> ) ON <partition scheme name> ( <column name> ) FILESTREAM_ON <filegroup name>
+CREATE INDEX i ON t (a) ON ps(a) FILESTREAM_ON fg;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                  ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                           ^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call
+--                              ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                               ^ - meta.statement
+--             ^^ keyword.other.sql
+--                ^ meta.table-name.sql
+--                      ^^ keyword.other.sql
+--                         ^^ meta.filegroup-name.tsql - meta.table-name
+--                            ^ meta.column-name.sql
+--                               ^^^^^^^^^^^^^ keyword.other.tsql
+--                                             ^^ meta.filegroup-name.tsql
+
+-- CREATE INDEX <index name> ON <table name> ( <column name> ) INCLUDE ( <column name> ) WITH ( <option> ) ON "default"
+CREATE INDEX i ON dbo.t (a) INCLUDE (b) WITH (PAD_INDEX = ON) ON "default";
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                                        ^ - meta.statement
+--                ^^^^^ meta.table-name.sql
+--                                                               ^^^^^^^^^ meta.filegroup-name.tsql
+
 -- ----------------------------------------------------------------------------
 -- CREATE LANGUAGE statements
 -- ----------------------------------------------------------------------------
@@ -13974,6 +13998,34 @@ CREATE TABLE dbo.bought (
 --^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --       ^ - meta.statement - meta.table
 --   ^^^^ keyword.other.noun.sql
+
+-- CREATE TABLE <table name> ( <column definition> ) ON <filegroup> TEXTIMAGE_ON <filegroup> FILESTREAM_ON <filegroup>
+CREATE TABLE t (a INT) ON fg TEXTIMAGE_ON [fg2] FILESTREAM_ON "default";
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                                                     ^ - meta.statement
+--                     ^^ keyword.other.sql
+--                        ^^ meta.filegroup-name.tsql
+--                           ^^^^^^^^^^^^ keyword.other.tsql
+--                                        ^^^^^ meta.filegroup-name.tsql
+--                                              ^^^^^^^^^^^^^ keyword.other.tsql
+--                                                            ^^^^^^^^^ meta.filegroup-name.tsql
+
+-- CREATE TABLE <table name> ( <column definition> PRIMARY KEY ON <filegroup> , CONSTRAINT <constraint name> UNIQUE ( <column name> ) ON <partition scheme name> ( <column name> ) , <column definition> )
+CREATE TABLE t (a INT PRIMARY KEY ON fg, CONSTRAINT c UNIQUE (a) ON ps(a), INDEX i (a) FILESTREAM_ON fs, b INT);
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                                                             ^ - meta.statement
+--                                ^^ keyword.other.sql
+--                                   ^^ meta.filegroup-name.tsql - variable.other.member
+--                                                               ^^ keyword.other.sql
+--                                                                  ^^ meta.filegroup-name.tsql
+--                                                                     ^ meta.column-name.sql
+--                                                                                     ^^^^^^^^^^^^^ keyword.other.tsql
+--                                                                                                   ^^ meta.filegroup-name.tsql
+--                                                                                                       ^ meta.column-name.sql variable.other.member.declaration.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
