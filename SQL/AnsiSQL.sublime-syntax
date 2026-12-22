@@ -34,6 +34,10 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
+    # <SQL schema definition statement> ::= ... | <assertion definition>
+    #   | <character set definition> | <transliteration definition>
+    #   | <user-defined ordering definition>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-definition-statement
     - meta_prepend: true
     - include: create-assertion
     - include: create-cast
@@ -47,12 +51,349 @@ contexts:
     - include: create-translation
     - include: create-type
 
+###[ DDL CREATE ASSERTION STATEMENTS ]#########################################
+
+  create-assertion:
+    # <assertion definition> ::= CREATE ASSERTION <constraint name>
+    #   CHECK ( <search condition> ) [ <constraint characteristics> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#assertion-definition
+    - match: \b(?i:assertion)\b
+      scope: keyword.other.noun.sql
+      set:
+        - assertion-meta
+        - inside-create-assertion-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  assertion-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.assertion.sql
+    - include: immediately-pop
+
+  inside-create-assertion-statement:
+    - include: column-modifiers
+    - include: inside-create-common-statement
+
+###[ DDL CREATE CHARACTER SET STATEMENTS ]#####################################
+
+  create-character-set:
+    # <character set definition> ::= CREATE CHARACTER SET <character set name> [ AS ]
+    #   <character set source> [ <collate clause> ]
+    # <character set source> ::= GET <character set name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-set-source
+    - match: \b(?i:character)\b
+      scope: keyword.other.noun.sql
+      set:
+        - character-set-meta
+        - inside-create-character-set-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+        - maybe-set-keyword
+
+  character-set-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.character-set.sql
+    - include: immediately-pop
+
+  inside-create-character-set-statement:
+    - include: assignment-as-operators
+    - match: \b(?i:get)\b
+      scope: keyword.other.sql
+      push: maybe-other-name
+    - include: inside-create-common-statement
+
+  maybe-set-keyword:
+    - match: \b(?i:set)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+###[ DDL CREATE ORDERING STATEMENTS ]##########################################
+
+  create-ordering:
+    # <user-defined ordering definition> ::= CREATE ORDERING FOR
+    #   <user-defined type name> <ordering form>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-ordering-definition
+    - match: \b(?i:ordering)\b
+      scope: keyword.other.noun.sql
+      set:
+        - ordering-meta
+        - inside-create-ordering-statement
+        - expect-user-defined-type-name
+        - maybe-for-keyword
+
+  inside-create-ordering-statement:
+    # <create ordering statement> ::= CREATE ORDERING FOR <user-defined type name> <ordering form>
+    # <ordering form> ::= <equals ordering form> | <full ordering form>
+    # <equals ordering form> ::= EQUALS ONLY BY <ordering category>
+    # <full ordering form> ::= ORDER FULL BY <ordering category>
+    # <ordering category> ::= <relative category> | <map category> | <state category>
+    # <relative category> ::= RELATIVE WITH <relative function specification>
+    # <relative function specification> ::= <specific routine designator>
+    # <map category> ::= MAP WITH <map function specification>
+    # <map function specification> ::= <specific routine designator>
+    # <state category> ::= STATE [ <specific name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#ordering-form
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#equals-ordering-form
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#full-ordering-form
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#ordering-category
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#relative-category
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#map-category
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#state-category
+    - match: \b(?i:by|equals|full|map|only|order|relative)\b
+      scope: keyword.other.sql
+    - match: \b(?i:state)\b
+      scope: keyword.other.sql
+      push: maybe-other-name
+    - include: cast-with-clauses
+    - include: inside-create-common-statement
+
+  ordering-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.ordering.sql
+    - include: immediately-pop
+
+###[ DDL CREATE PROPERTY GRAPH STATEMENTS ]####################################
+
+  create-property-graph:
+    # see <property graph definition>
+    - match: \b(?i:property)\b
+      scope: keyword.other.noun.sql
+      set:
+        - graph-meta
+        - inside-create-property-graph-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+        - maybe-graph-keyword
+
+  graph-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.graph.sql
+    - include: immediately-pop
+
+  inside-create-property-graph-statement:
+    - include: graph-element-tables-clauses
+    - include: inside-create-common-statement
+
+  graph-element-tables-clauses:
+    # <graph element tables clause> ::= <vertex tables clause> [ <edge tables clause> ]
+    # SQL/PGQ (ISO/IEC 9075-16:2023, no public grammar; Oracle implements it):
+    # <property graph definition> ::= CREATE PROPERTY GRAPH <property graph name>
+    #   <vertex tables clause> [ <edge tables clause> ]
+    # <vertex tables clause> ::= { VERTEX | NODE } TABLES ( <vertex table definition> [ , ... ] )
+    # <edge tables clause> ::= { EDGE | RELATIONSHIP } TABLES ( <edge table definition> [ , ... ] )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
+    - match: \b{{graph_element_kinds}}\b
+      scope: keyword.other.noun.sql
+      push: inside-graph-element-tables-clause
+
+  inside-graph-element-tables-clause:
+    - match: \b(?i:tables)\b
+      scope: keyword.other.noun.sql
+      set: maybe-graph-element-table-list
+    - include: else-pop
+
+  maybe-graph-element-table-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - inside-graph-element-table-list
+        - expect-graph-element-table
+    - include: else-pop
+
+  inside-graph-element-table-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-graph-element-table
+
+  expect-graph-element-table:
+    # <vertex table definition> ::= <table name> [ AS <table alias> ]
+    #   [ <element table key clause> ] [ <element table label and properties> ]
+    # <edge table definition> ::= <table name> [ AS <table alias> ]
+    #   [ <element table key clause> ] <source vertex table> <destination vertex table>
+    #   [ <element table label and properties> ]
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
+    - include: comments
+    - include: pop-before-next-item
+    - match: (?=\S)
+      set:
+        - inside-graph-element-table-clause
+        - maybe-as-table-name-clause
+        - expect-table-name
+
+  inside-graph-element-table-clause:
+    # <graph element table clause> ::= <element table key clause> | <source vertex table>
+    #   | <destination vertex table> | ...
+    # <element table key clause> ::= KEY ( <column name list> )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
+    - match: \b(?i:key)\b
+      scope: keyword.other.sql
+      push: column-name-list
+    # <source vertex table> ::= SOURCE [ KEY ( <column name list> ) REFERENCES ]
+    #   <table alias> [ ( <column name list> ) ]
+    # <destination vertex table> ::= DESTINATION ... (likewise)
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
+    - match: \b(?i:source|destination)\b
+      scope: keyword.other.sql
+      push: graph-vertex-table-reference
+    - include: graph-element-labels-and-properties
+    - include: else-pop
+
+  graph-element-labels-and-properties:
+    # <element table label and properties> ::= [ <element table properties> ]
+    #   [ { LABEL <label name> | DEFAULT LABEL } [ <element table properties> ] ]...
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
+      push: maybe-default-label-keyword
+    - match: \b(?i:label)\b
+      scope: keyword.other.noun.sql
+      push: maybe-label-definition-name
+    # <element table properties> ::= PROPERTIES ( <derived property> [ , ... ] )
+    #   | PROPERTIES [ ARE ] ALL COLUMNS [ EXCEPT ( <column name list> ) ] | NO PROPERTIES
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
+    - match: \b(?i:no)\b
+      scope: keyword.other.sql
+    - match: \b(?i:properties)\b
+      scope: keyword.other.sql
+      push: inside-graph-properties-clause
+
+  inside-graph-properties-clause:
+    - match: \b(?i:are)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:all)\b
+      scope: storage.modifier.sql
+      set: inside-graph-properties-all-clause
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-graph-properties-list
+    - include: else-pop
+
+  inside-graph-properties-all-clause:
+    # <graph properties all clause> ::= ALL COLUMNS [ EXCEPT ( <column name list> ) ]
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
+    - match: \b(?i:columns)\b
+      scope: storage.modifier.sql
+      set: maybe-graph-properties-except
+    - include: else-pop
+
+  maybe-graph-properties-except:
+    - match: \b(?i:except)\b
+      scope: keyword.other.sql
+      set: column-name-list
+    - include: else-pop
+
+  inside-graph-properties-list:
+    # <derived property> ::= <column name> [ AS <property name> ] | <expression> AS <property name>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: expressions-or-column-names
+    - include: reserved-words
+
+  maybe-default-label-keyword:
+    - match: \b(?i:label)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-label-definition-name:
+    - match: '{{identifier_begin}}'
+      set: [label-definition-name-meta, single-identifier]
+    - include: else-pop
+
+  graph-vertex-table-reference:
+    - match: \b(?i:key)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-graph-vertex-table-references-clause
+        - column-name-list
+    - match: (?=\S)
+      set:
+        - maybe-column-name-list
+        - expect-table-name
+
+  maybe-graph-vertex-table-references-clause:
+    - include: column-reference-definitions
+    - include: else-pop
+
+  maybe-graph-keyword:
+    - match: \b(?i:graph)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
   inside-create-schema-statement:
     # <create schema statement> ::= <schema definition>
+    # <schema definition> ::= CREATE SCHEMA <schema name clause>
+    #   [ <schema character set or path clause> ] [ <schema element> ... ]
+    # <schema element> ::= ... | <assertion definition> | <character set definition>
+    #   | <transliteration definition> | <user-defined ordering definition>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-element
     - meta_prepend: true
     - include: schema-character-set-or-path-clauses
+
+  schema-character-set-or-path-clauses:
+    # <schema character set or path clause> ::= DEFAULT <character set clause>
+    #   | PATH <schema name> [ , ... ] (one or both, in any order)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-character-set-or-path
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#path-specification
+    - match: \b(?i:default)\b
+      scope: keyword.other.sql
+    - match: \b(?i:path)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-database-name-list
+        - expect-database-name
+    - include: character-set-clauses
+
+###[ DDL CREATE TRANSLATION STATEMENTS ]#######################################
+
+  create-translation:
+    # <transliteration definition> ::= CREATE TRANSLATION <transliteration name>
+    #   FOR <character set name> TO <character set name>
+    #   FROM <transliteration source>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transliteration-definition
+    - match: \b(?i:translation)\b
+      scope: keyword.other.noun.sql
+      set:
+        - translation-meta
+        - inside-create-translation-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+
+  inside-create-translation-statement:
+    - match: \b(?i:for|to)\b
+      scope: keyword.other.sql
+      push: maybe-other-name
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+      push: maybe-transliteration-source
+    - include: inside-create-common-statement
+
+  maybe-transliteration-source:
+    # <transliteration source> ::= <transliteration name> | <transliteration routine>
+    # <transliteration routine> ::= <specific routine designator>
+    # see <specific routine designator>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transliteration-source
+    - match: \b{{routine_type_modifiers}}\b
+      scope: keyword.other.noun.sql
+    - match: \b{{routine_types}}\b
+      scope: keyword.other.noun.sql
+      set: expect-function-name
+    - include: maybe-other-name
+
+  translation-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.translation.sql
+    - include: immediately-pop
 
 ###[ DDL DROP STATEMENTS ]#####################################################
 
@@ -70,6 +411,76 @@ contexts:
     - include: drop-translation
     - include: drop-type
 
+###[ DDL DROP ASSERTION STATEMENTS ]###########################################
+
+  drop-assertion:
+    # <drop assertion statement> ::= DROP ASSERTION <constraint name> [ <drop behavior> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-assertion-statement
+    - match: \b(?i:assertion)\b
+      scope: keyword.other.noun.sql
+      set:
+        - assertion-meta
+        - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+
+###[ DDL DROP CHARACTER SET STATEMENTS ]#######################################
+
+  drop-character-set:
+    # <drop character set statement> ::= DROP CHARACTER SET <character set name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-character-set-statement
+    - match: \b(?i:character)\b
+      scope: keyword.other.noun.sql
+      set:
+        - character-set-meta
+        - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+        - maybe-set-keyword
+
+###[ DDL DROP ORDERING STATEMENTS ]############################################
+
+  drop-ordering:
+    # <drop user-defined ordering statement> ::= DROP ORDERING FOR
+    #   <user-defined type name> <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-user-defined-ordering-statement
+    - match: \b(?i:ordering)\b
+      scope: keyword.other.noun.sql
+      set:
+        - ordering-meta
+        - inside-drop-common-statement
+        - expect-user-defined-type-name
+        - maybe-for-keyword
+
+###[ DDL DROP PROPERTY GRAPH STATEMENTS ]######################################
+
+  drop-property-graph:
+    # SQL/PGQ: <drop property graph statement> ::=
+    #   DROP PROPERTY GRAPH <property graph name> <drop behavior>
+    # (IF EXISTS is an Oracle extension)
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/drop-property-graph.html
+    - match: \b(?i:property)\b
+      scope: keyword.other.noun.sql
+      set:
+        - graph-meta
+        - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+        - maybe-graph-keyword
+
+###[ DDL DROP TRANSLATION STATEMENTS ]#########################################
+
+  drop-translation:
+    # <drop transliteration statement> ::= DROP TRANSLATION <transliteration name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transliteration-statement
+    - match: \b(?i:translation)\b
+      scope: keyword.other.noun.sql
+      set:
+        - translation-meta
+        - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   maybe-alter-target:
@@ -80,6 +491,168 @@ contexts:
     - include: alter-sequence
     - include: alter-transform
     - include: alter-type
+
+###[ DDL ALTER PROPERTY GRAPH STATEMENTS ]#####################################
+
+  alter-property-graph:
+    # <alter property graph statement> ::= ALTER PROPERTY GRAPH <property graph name>
+    #   <alter property graph action>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/alter-property-graph.html
+    - match: \b(?i:property)\b
+      scope: keyword.other.noun.sql
+      set:
+        - graph-meta
+        - inside-alter-property-graph-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+        - maybe-graph-keyword
+
+  inside-alter-property-graph-statement:
+    - include: graph-element-labels-and-properties
+    # (ALTER | DROP <object type> start a new statement)
+    - match: \b(?i:add|alter{{alter_clause_lookahead}}|drop{{alter_clause_lookahead}})\b
+      scope: keyword.other.verb.sql
+      push: inside-alter-property-graph-action
+    - include: inside-alter-common-statement
+
+  inside-alter-property-graph-action:
+    # <alter property graph action> ::= ADD { <vertex tables clause> | <edge tables clause> }
+    #   | DROP { VERTEX | EDGE } TABLES ( <table alias> [ , ... ] ) <drop behavior>
+    #   | <alter graph element action>
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/alter-property-graph.html
+    - include: inside-alter-graph-element-action
+    - include: else-pop
+
+  inside-alter-graph-element-action:
+    # <alter graph element action> ::= ALTER { VERTEX | EDGE } TABLE <table alias>
+    #   <alter element table definition> | ...
+    # (SQL/PGQ also writes NODE for VERTEX and RELATIONSHIP for EDGE)
+    # <alter element table definition> ::= ADD LABEL <label name> [ <element table properties> ]
+    #   | DROP LABEL <label name> <drop behavior>
+    #   | ALTER LABEL <label name>
+    #     { ADD PROPERTIES ( ... ) | DROP PROPERTIES ( ... ) <drop behavior> }
+    # (Oracle implements ALTER PROPERTY GRAPH … COMPILE only)
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/alter-property-graph.html
+    - match: \b{{graph_element_kinds}}\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:label)\b
+      scope: keyword.other.noun.sql
+      set:
+        - maybe-drop-behavior
+        - maybe-label-definition-name
+    - match: \b(?i:properties)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-drop-behavior
+        - inside-graph-properties-clause
+    - match: \b(?i:tables)\b
+      scope: keyword.other.noun.sql
+      set:
+        - maybe-drop-behavior
+        - maybe-graph-element-table-list
+    - include: table-name-clause
+
+###[ DDL ALTER TRANSFORM STATEMENTS ]##########################################
+
+  alter-transform:
+    # <alter transform statement> ::= ALTER { TRANSFORM | TRANSFORMS } FOR
+    #   <user-defined type name> <alter group> ...
+    # <alter group> ::= <group name> ( <alter transform action list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-transform-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-group
+    - match: \b(?i:transforms?)\b
+      scope: keyword.other.noun.sql
+      set:
+        - transform-meta
+        - maybe-alter-transform-action-list
+        - expect-group-name
+        - expect-type
+        - maybe-for-keyword
+
+  maybe-alter-transform-action-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-alter-transform-action-list
+    - include: else-pop
+
+  inside-alter-transform-action-list:
+    # <alter transform action list> ::= <alter transform action> [ , <alter transform action> ... ]
+    # <alter transform action> ::= <add transform element list> | <drop transform element list>
+    # <add transform element list> ::= ADD ( <transform element list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-transform-action-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-transform-element-list
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: \b(?i:add)\b
+      scope: keyword.other.verb.sql
+      push: maybe-transform-element-list
+    - match: \b(?i:drop)\b
+      scope: keyword.other.verb.sql
+      push: maybe-drop-transform-element-list
+    - include: pop-before-statement-end
+    - include: comma-separators
+
+  maybe-drop-transform-element-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-drop-transform-element-list
+    - include: else-pop
+
+  inside-drop-transform-element-list:
+    # <drop transform element list> ::= DROP ( <transform kind> [ , <transform kind> ]
+    #   <drop behavior> )
+    # <transform kind> ::= TO SQL | FROM SQL
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-transform-element-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-kind
+    - meta_scope: meta.group.sql
+    - include: inside-transform-element-list
+    - include: behaviors
+
+###[ DML FREE LOCATOR STATEMENTS ]#############################################
+
+  free-statement:
+    # <free locator statement> ::= FREE LOCATOR <locator reference>
+    #   [ { , <locator reference> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#free-locator-statement
+    - match: \b(?i:free)\b
+      scope: keyword.other.verb.sql
+      set:
+        - free-meta
+        - inside-locator-statement
+
+  free-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.free.sql
+    - include: immediately-pop
+
+###[ DML HOLD LOCATOR STATEMENTS ]#############################################
+
+  hold-statement:
+    # <hold locator statement> ::= HOLD LOCATOR <locator reference>
+    #   [ { , <locator reference> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#hold-locator-statement
+    - match: \b(?i:hold)\b
+      scope: keyword.other.verb.sql
+      set:
+        - hold-meta
+        - inside-locator-statement
+
+  hold-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.hold.sql
+    - include: immediately-pop
+
+  inside-locator-statement:
+    # <locator statement> ::= { FREE | HOLD } LOCATOR <locator reference>
+    #   [ { , <locator reference> }... ]
+    # <locator reference> ::= <host parameter name> | <embedded variable name>
+    #   | <dynamic parameter specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#locator-reference
+    - match: \b(?i:locator)\b
+      scope: keyword.other.sql
+    - include: comma-separators
+    - include: host-parameters
+    - include: else-pop
 
 ###[ DML CLAUSES ]#############################################################
 
@@ -104,6 +677,64 @@ contexts:
     - match: (?=\b(?i:measures)\b)
       pop: 1
 
+###[ CONNECTION STATEMENTS ]###################################################
+
+  connect-statement:
+    # <connect statement> ::= CONNECT TO <connection target>
+    # <connection target> ::= <server name> [ AS <connection name> ]
+    #   [ USER <role name> ] | DEFAULT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connect-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#connection-target
+    - match: \b(?i:connect)\b
+      scope: keyword.other.verb.sql
+      set:
+        - connect-meta
+        - pop-before-next-token
+        - maybe-connection-user-clause
+        - maybe-connection-name-clause
+        - maybe-connection-object
+        - maybe-to
+
+  connect-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.connect.sql
+    - include: immediately-pop
+
+  maybe-connection-name-clause:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: maybe-simple-value
+    - include: else-pop
+
+  maybe-connection-user-clause:
+    - match: \b(?i:user)\b
+      scope: keyword.other.noun.sql
+      set: maybe-simple-value
+    - include: else-pop
+
+  disconnect-statement:
+    # <disconnect statement> ::= DISCONNECT <disconnect object>
+    # <disconnect object> ::= <connection object> | ALL | CURRENT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#disconnect-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#disconnect-object
+    - match: \b(?i:disconnect)\b
+      scope: keyword.other.verb.sql
+      set:
+        - disconnect-meta
+        - pop-before-next-token
+        - maybe-disconnect-object
+
+  disconnect-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.disconnect.sql
+    - include: immediately-pop
+
+  maybe-disconnect-object:
+    - match: \b(?i:all|current)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: maybe-connection-object
+
 ###[ CONTROL STATEMENTS ]######################################################
 
   control-statement:
@@ -119,11 +750,244 @@ contexts:
     - include: while-statement
     - include: psm-control-statement
 
+  for-statement:
+    # <for statement> ::= [ <beginning label> : ] FOR [ <for loop variable name> AS ]
+    #   [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] <cursor specification>
+    #   DO <statement list> END FOR [ <label name> ]
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-statement
+    # (the cursor specification is a query)
+    - match: \b(?i:for)\b
+      scope: keyword.control.loop.sql
+      set:
+        - for-statement-meta
+        - maybe-loop-body-keyword
+        - maybe-query-statement
+        - for-cursor-declaration
+        - maybe-for-loop-variable-name
+
+  for-cursor-declaration:
+    # [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] (the cursor specification follows)
+    - match: (?=\(|\b{{subquery_begin}}\b)
+      pop: 1
+    - match: (?=\S)
+      set:
+        - variable-declaration-type
+        - expect-cursor-name
+
+  maybe-for-loop-variable-name:
+    # <for loop variable name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#for-loop-variable-name
+    - match: (?={{simple_identifier}}\s+(?i:as)\b)
+      set:
+        - maybe-assignment-as
+        - expect-variable-name
+    - include: else-pop
+
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:
     - meta_prepend: true
     - include: temporary-table-declaration
+
+  temporary-table-declaration:
+    # <temporary table declaration> ::= DECLARE LOCAL TEMPORARY TABLE <table name>
+    #   <table element list> [ ON COMMIT <table commit action> ROWS ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#temporary-table-declaration
+    - match: \b(?i:local)\b
+      scope: storage.modifier.sql
+      set: maybe-temporary-table-keyword
+
+  maybe-temporary-table-keyword:
+    - match: \b(?i:temporary)\b
+      scope: storage.modifier.sql
+    - include: create-table
+    - include: else-pop
+
+###[ DYNAMIC STATEMENTS ]######################################################
+
+  allocate-statement:
+    # <allocate descriptor statement> ::= ALLOCATE [ SQL ] DESCRIPTOR <conventional descriptor name>
+    #   [ WITH MAX <occurrences> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#allocate-descriptor-statement
+    - match: \b(?i:allocate)\b
+      scope: keyword.other.verb.sql
+      set:
+        - allocate-meta
+        - maybe-allocate-with-clause
+        - maybe-descriptor-clause
+
+  allocate-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.allocate.sql
+    - include: immediately-pop
+
+  maybe-allocate-with-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - maybe-occurrences
+    - include: else-pop
+
+  maybe-occurrences:
+    # <occurrences> ::= <simple value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#occurrences
+    - match: \b(?i:max)\b
+      scope: keyword.other.sql
+    - include: host-parameters
+    - include: numbers
+    - include: else-pop
+
+  copy-statement:
+    # <copy descriptor statement> ::=
+    #   <copy whole descriptor statement> | <copy item descriptor statement>
+    # <copy whole descriptor statement> ::=
+    #   COPY <descriptor name>  TO <descriptor name>
+    # <copy item descriptor statement> ::=
+    #   COPY <descriptor name>  VALUE <item number>
+    #       (  <copy descriptor options>  )
+    #       TO <descriptor name>  VALUE <item number>
+    # <copy descriptor options> ::= { NAME | TYPE | DATA } [ , ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#copy-descriptor-statement
+    - match: \b(?i:copy)\b
+      scope: keyword.other.verb.sql
+      set:
+        - copy-meta
+        - maybe-copy-value
+        - maybe-copy-to
+        - maybe-copy-value
+        - maybe-descriptor-name
+
+  copy-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.copy.sql
+    - include: immediately-pop
+
+  maybe-copy-to:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: maybe-descriptor-name
+    - include: else-pop
+
+  maybe-copy-value:
+    - match: \b(?i:value)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-copy-descriptor-option-list
+        - maybe-simple-value
+    - include: else-pop
+
+  maybe-copy-descriptor-option-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-copy-descriptor-option-list
+    - include: else-pop
+
+  inside-copy-descriptor-option-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: comma-separators
+    - match: \b(?i:data|name|type)\b
+      scope: constant.language.sql
+
+  describe-statement:
+    # <describe statement> ::= <describe input statement> | <describe output statement>
+    # <describe input statement> ::= DESCRIBE INPUT <statement name> <using descriptor>
+    #   [ <nesting option> ]
+    # <describe output statement> ::= DESCRIBE [ OUTPUT ] <described object> <using descriptor>
+    #   [ <nesting option> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#describe-input-statement
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#describe-output-statement
+    - match: \b(?i:describe)\b
+      scope: keyword.other.verb.sql
+      set:
+        - describe-meta
+        - inside-describe-statement
+        - maybe-described-object
+        - maybe-describe-direction-keyword
+
+  describe-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.describe.sql
+    - include: immediately-pop
+
+  inside-describe-statement:
+    # <nesting option> ::= WITH NESTING | WITHOUT NESTING
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nesting-option
+    - include: pop-before-statement-end
+    - include: using-clauses
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - maybe-nesting-keyword
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push:
+        - without-clause-meta
+        - maybe-nesting-keyword
+    - include: else-pop
+
+  maybe-nesting-keyword:
+    - match: \b(?i:nesting)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-describe-direction-keyword:
+    - match: \b(?i:input|output)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-described-object:
+    # <described object> ::= <statement name> | CURSOR <cursor name> STRUCTURE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#described-object
+    - match: \b(?i:cursor)\b
+      scope: keyword.other.noun.sql
+      set:
+        - maybe-structure-keyword
+        - expect-cursor-name
+    - include: maybe-other-name
+
+  maybe-structure-keyword:
+    - match: \b(?i:structure)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  get-descriptor-statement:
+    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
+    #   <get descriptor information>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
+    # (the lookahead tells the dynamic statement from GET DIAGNOSTICS)
+    - match: \b(?i:get)\b(?=\s+(?i:sql|descriptor)\b)
+      scope: keyword.other.verb.sql
+      set:
+        - get-meta
+        - inside-descriptor-information
+        - maybe-descriptor-clause
+
+  pipe-statement:
+    # <pipe row statement> ::= PIPE ROW <PTF descriptor name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pipe-row-statement
+    - match: \b(?i:pipe)\b
+      scope: keyword.other.verb.sql
+      set:
+        - pipe-meta
+        - pop-before-next-token
+        - maybe-pipe-row-keyword
+
+  maybe-pipe-row-keyword:
+    - match: \b(?i:row)\b
+      scope: keyword.other.sql
+      set: maybe-other-name
+    - include: else-pop
+
+  pipe-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.pipe.sql
+    - include: immediately-pop
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -134,17 +998,125 @@ contexts:
     - include: table-value-constructors
     - include: time-zone-expressions
 
+  new-specifications:
+    # <new specification> ::= NEW <user-defined type name> <SQL argument list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#new-specification
+    - match: \b(?i:new)\b
+      scope: keyword.operator.new.sql
+      push:
+        - maybe-function-call-argument-list
+        - expect-user-defined-type-name
+
+  table-value-constructors:
+    # <table value constructor by query> ::= TABLE <query expression group>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor-by-query
+    # (the subquery is a group of the enclosing expression)
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+
 ###[ ACCESS CONTROL EXPRESSIONS ]##############################################
 
   user-privileges:
     - meta_prepend: true
     - include: select-privileges
 
+  select-privileges:
+    # <action> ::= ... | SELECT ( <privilege method list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#action
+    - match: \b(?i:select)\b
+      scope: keyword.other.verb.sql
+      push: maybe-privilege-method-list
+
+  maybe-privilege-method-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-privilege-method-list
+    - include: else-pop
+
+  inside-privilege-method-list:
+    # <privilege method list> ::= <specific routine designator> [ , ... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#privilege-method-list
+    # (or a <column name list>)
+    - meta_scope: meta.group.sql
+    - match: \b{{routine_type_modifiers}}\b
+      scope: keyword.other.noun.sql
+    - match: \b{{routine_types}}\b
+      scope: keyword.other.noun.sql
+      push:
+        - maybe-for-type-clause
+        - function-meta
+        - maybe-function-signature
+        - expect-function-signature-name
+    - include: inside-column-name-list
+
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
   inside-function-call-argument-list:
     - meta_prepend: true
     - include: table-arguments
+
+  table-arguments:
+    # <table argument> ::= <table argument proper>
+    #   [ [ AS ] <table alias> [ ( <column name list> ) ] ]
+    #   [ <table argument partitioning> ] [ <table argument pruning> ] [ <table argument ordering> ]
+    # <table argument proper> ::= TABLE ( <table name> ) | TABLE <query expression group>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-proper
+    - match: \b(?i:table)\b
+      scope: keyword.other.sql
+      push:
+        - inside-table-argument
+        - maybe-as-table-name-clause
+        - maybe-table-argument-proper
+    # <copartition clause> ::= COPARTITION <copartition specification> [ , ... ]
+    # <copartition specification> ::= ( <range variable> , <range variable> [ , ... ] )
+    # <range variable> ::= <identifier chain>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#copartition-clause
+    - match: \b(?i:copartition)\b
+      scope: keyword.other.sql
+
+  inside-table-argument:
+    # <table argument partitioning> ::= PARTITION BY <column reference>
+    #   | PARTITION BY ( [ <column reference> [ , ... ] ] )
+    # <table argument pruning> ::= PRUNE WHEN EMPTY | KEEP WHEN EMPTY
+    # <table argument ordering> ::= ORDER BY <table argument ordering column>
+    #   | ORDER BY ( <table argument ordering column> [ , ... ] )
+    # <table argument ordering column> ::= <column reference>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-partitioning
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-pruning
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-ordering
+    - include: pop-before-terminator
+    - include: pop-before-next-item
+    - match: \b(?i:prune|keep)\b
+      scope: keyword.other.sql
+      push: maybe-when-empty-keyword
+    - include: sort-order-keywords
+    - include: pop-before-reserved-word-except-call
+    - include: partition-or-order-keywords
+    - include: expressions-or-column-names
+
+  maybe-when-empty-keyword:
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.when.sql
+    - match: \b(?i:empty)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-table-argument-proper:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - inside-table-argument-group
+        - maybe-statement
+    - include: else-pop
+
+  inside-table-argument-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: reserved-words
+    - include: table-names
 
 ###[ GROUPS EXPRESSIONS ]######################################################
 
@@ -164,6 +1136,28 @@ contexts:
   maybe-table-alias:
     - meta_prepend: true
     - include: partitioned-join-clauses
+
+  partitioned-join-clauses:
+    # <partitioned join clause> ::= PARTITION BY ( <column reference> [ , ... ] )
+    # <partitioned join table> ::= <table factor> <partitioned join clause>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#partitioned-join-table
+    - match: \b(?i:partition)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-column-name-list
+        - maybe-by-keyword
+
+###[ AS CLAUSES ]##############################################################
+
+  maybe-as-table-name-clause:
+    - include: as-table-name-clause
+    - include: else-pop
+
+###[ DESCRIPTOR CLAUSES ]######################################################
+
+  maybe-descriptor-clause:
+    - include: descriptor-clause
+    - include: else-pop
 
 ###[ OBJECTS ]#################################################################
 
@@ -196,6 +1190,47 @@ contexts:
     - include: multiset-operators
     - include: period-predicates
 
+  multiset-operators:
+    # <multiset value expression> ::= <multiset term>
+    #   | <multiset value expression> MULTISET UNION [ ALL | DISTINCT ] <multiset term>
+    #   | <multiset value expression> MULTISET EXCEPT [ ALL | DISTINCT ] <multiset term>
+    # <multiset term> ::= <multiset primary>
+    #   | <multiset term> MULTISET INTERSECT [ ALL | DISTINCT ] <multiset primary>
+    # <multiset primary> ::= <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-expression
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-term
+    # (the keyword pair tells the operator from multiset value constructors)
+    - match: \b(?i:(multiset)\s+(union|except|intersect))\b
+      captures:
+        1: keyword.operator.set.sql
+        2: keyword.operator.set.sql
+      push: maybe-multiset-set-quantifier
+    # <member predicate part 2> ::= [ NOT ] MEMBER [ OF ] <multiset value expression>
+    # <submultiset predicate part 2> ::= [ NOT ] SUBMULTISET [ OF ] <multiset value expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#member-predicate-part-2
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#submultiset-predicate-part-2
+    - match: \b(?i:member|submultiset)\b
+      scope: keyword.operator.comparison.sql
+      push: maybe-predicate-of-keyword
+
+  maybe-multiset-set-quantifier:
+    - match: \b(?i:all|distinct)\b
+      scope: keyword.operator.set.sql
+      pop: 1
+    - include: else-pop
+
+  period-predicates:
+    # <period predicate> ::= <period predicand> { OVERLAPS | EQUALS | CONTAINS | PRECEDES
+    #   | SUCCEEDS | IMMEDIATELY PRECEDES | IMMEDIATELY SUCCEEDS } <period predicand>
+    # <period predicand> ::= <period reference>
+    #   | PERIOD ( <period start value> , <period end value> )
+    # <period reference> ::= <identifier chain>
+    # <period start value>, <period end value> ::= <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicate
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicand
+    - match: \b(?i:overlaps|equals|contains|immediately|precedes|succeeds)\b
+      scope: keyword.operator.comparison.sql
+
   maybe-operator:
     # <array element reference> ::= <expression>
     #   '[' <numeric value expression> ']'
@@ -203,6 +1238,13 @@ contexts:
     - meta_prepend: true
     - include: collection-constructor-begin
     - include: dereference-operator
+
+  dereference-operator:
+    # <dereference operation> ::= <expression> -> <attribute name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dereference-operation
+    - match: '->'
+      scope: punctuation.accessor.arrow.sql
+      pop: 1
 
 ###############################################################################
 
@@ -212,6 +1254,11 @@ variables:
 
   # routine types of CREATE | ALTER | DROP with METHOD
   ddl_target_routine: '{{routine_types}}'
+
+###[ QUERIES ]#################################################################
+
+  # SQL/PGQ
+  graph_element_kinds: (?i:vertex|node|edge|relationship)
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
