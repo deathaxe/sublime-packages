@@ -3592,13 +3592,13 @@ ALTER USER IF EXISTS
 -- <- meta.statement.alter.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^ keyword.other.sql
---          ^^^ constant.language.sql
+--          ^^^ storage.modifier.mysql
 --              ^^^ keyword.operator.logical.sql
---                  ^^^^^^ constant.language.sql
+--                  ^^^^^^ variable.parameter.sql
 --                         ^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
---                                      ^^^^ constant.language.sql
+--                                      ^^^^ storage.modifier.mysql
 --                                           ^^^ keyword.operator.logical.sql
---                                               ^^^^^^^ constant.language.sql
+--                                               ^^^^^^^ variable.parameter.sql
 --                                                       ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 
 -- <user resource clause> ::= WITH MAX_QUERIES_PER_HOUR <count>
@@ -3607,7 +3607,7 @@ ALTER USER IF EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_UPDATES_PER_HOUR <count>
@@ -3616,7 +3616,7 @@ ALTER USER IF EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_CONNECTIONS_PER_HOUR <count>
@@ -3625,7 +3625,7 @@ ALTER USER IF EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_USER_CONNECTIONS <count>
@@ -3634,7 +3634,7 @@ ALTER USER IF EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_STATEMENT_TIME <time>
@@ -3643,7 +3643,7 @@ ALTER USER IF EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <account lock option> ::= ACCOUNT LOCK
@@ -3651,14 +3651,14 @@ ALTER USER IF EXISTS
 -- <- meta.statement.alter.sql meta.role.sql
 -- ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^ keyword.other.sql
---          ^^^^ constant.language.sql
+--          ^^^^ storage.modifier.mysql
 
 -- <account lock option> ::= ACCOUNT UNLOCK
     ACCOUNT UNLOCK
 -- <- meta.statement.alter.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^ keyword.other.sql
---          ^^^^^^ constant.language.sql
+--          ^^^^^^ storage.modifier.mysql
 
 -- <password option> ::= PASSWORD EXPIRE DEFAULT
     PASSWORD EXPIRE DEFAULT
@@ -3799,7 +3799,7 @@ ALTER USER u REQUIRE ISSUER 'i';
 --    ^^^^ keyword.other.sql
 --         ^ meta.role-name.sql
 --           ^^^^^^^ keyword.other.sql
---                   ^^^^^^ constant.language.sql
+--                   ^^^^^^ variable.parameter.sql
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                           ^ meta.string.sql string.quoted.single.sql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -3820,12 +3820,12 @@ ALTER USER u IDENTIFIED BY 'x' REQUIRE ISSUER 'i' AND SUBJECT 's';
 --                          ^ meta.string.sql string.quoted.single.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                             ^^^^^^^ keyword.other.sql
---                                     ^^^^^^ constant.language.sql
+--                                     ^^^^^^ variable.parameter.sql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                             ^ meta.string.sql string.quoted.single.sql
 --                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                ^^^ keyword.operator.logical.sql
---                                                    ^^^^^^^ constant.language.sql
+--                                                    ^^^^^^^ variable.parameter.sql
 --                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                             ^ meta.string.sql string.quoted.single.sql
 --                                                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -9921,13 +9921,13 @@ CREATE USER IF NOT EXISTS
 -- <- meta.statement.create.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^ keyword.other.sql
---          ^^^ constant.language.sql
+--          ^^^ storage.modifier.mysql
 --              ^^^ keyword.operator.logical.sql
---                  ^^^^^^ constant.language.sql
+--                  ^^^^^^ variable.parameter.sql
 --                         ^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
---                                      ^^^^ constant.language.sql
+--                                      ^^^^ storage.modifier.mysql
 --                                           ^^^ keyword.operator.logical.sql
---                                               ^^^^^^^ constant.language.sql
+--                                               ^^^^^^^ variable.parameter.sql
 --                                                       ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 
 -- <user resource clause> ::= WITH MAX_QUERIES_PER_HOUR <count>
@@ -9936,7 +9936,7 @@ CREATE USER IF NOT EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_UPDATES_PER_HOUR <count>
@@ -9945,7 +9945,7 @@ CREATE USER IF NOT EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_CONNECTIONS_PER_HOUR <count>
@@ -9954,7 +9954,7 @@ CREATE USER IF NOT EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_USER_CONNECTIONS <count>
@@ -9963,7 +9963,7 @@ CREATE USER IF NOT EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_STATEMENT_TIME <time>
@@ -9972,7 +9972,7 @@ CREATE USER IF NOT EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql
 --  ^^^^ keyword.other.sql
---       ^^^^^^^^^^^^^^^^^^ constant.language.sql
+--       ^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <account lock option> ::= ACCOUNT LOCK
@@ -9980,14 +9980,14 @@ CREATE USER IF NOT EXISTS
 -- <- meta.statement.create.sql meta.role.sql
 -- ^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^ keyword.other.sql
---          ^^^^ constant.language.sql
+--          ^^^^ storage.modifier.mysql
 
 -- <account lock option> ::= ACCOUNT UNLOCK
     ACCOUNT UNLOCK
 -- <- meta.statement.create.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^ keyword.other.sql
---          ^^^^^^ constant.language.sql
+--          ^^^^^^ storage.modifier.mysql
 
 -- <password option> ::= PASSWORD EXPIRE DEFAULT
     PASSWORD EXPIRE DEFAULT
@@ -11561,9 +11561,9 @@ CREATE USER u FAILED_LOGIN_ATTEMPTS 3 PASSWORD_LOCK_TIME UNBOUNDED;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
---            ^^^^^^^^^^^^^^^^^^^^^ keyword.other.sql
+--            ^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                    ^^^^^^^^^^^^^^^^^^ keyword.other.sql
+--                                    ^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                       ^^^^^^^^^ constant.language.sql
 --                                                                ^ punctuation.terminator.statement.sql
 
@@ -14002,7 +14002,7 @@ GRANT SELECT ON db.* TO u@localhost WITH MAX_QUERIES_PER_HOUR 10 GRANT OPTION;
 --                       ^ meta.role-name.sql punctuation.accessor.at.sql
 --                        ^^^^^^^^^ meta.role-name.sql
 --                                  ^^^^ keyword.other.sql
---                                       ^^^^^^^^^^^^^^^^^^^^ constant.language.sql
+--                                       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                               ^^^^^ keyword.other.sql
 --                                                                     ^^^^^^ keyword.other.sql

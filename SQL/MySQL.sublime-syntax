@@ -2843,7 +2843,7 @@ contexts:
     - match: \b(?i:account)\b
       scope: keyword.other.sql
     - match: \b(?i:unlock|lock)\b
-      scope: constant.language.sql
+      scope: storage.modifier.mysql
     # [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
     - match: \b(?i:attribute)\b
       scope: variable.parameter.sql
@@ -2884,7 +2884,7 @@ contexts:
       scope: keyword.other.sql
       push: mysql-inside-user-password-clause
     - match: \b(?i:failed_login_attempts|password_lock_time)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
     - match: \b(?i:unbounded)\b
       scope: constant.language.sql
     # <alter user statement> ... [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
@@ -2940,7 +2940,7 @@ contexts:
 
   mysql-user-resource-option-names:
     - match: \b{{user_resource_options}}\b
-      scope: constant.language.sql
+      scope: variable.parameter.sql
 
   mysql-user-tls-options:
     # <tls requirement> ::= REQUIRE { NONE | <tls option> [ [ AND ] <tls option> ] ... }
@@ -2952,7 +2952,9 @@ contexts:
     - match: \b(?i:and)\b
       scope: keyword.operator.logical.sql
     - match: \b{{user_tls_options}}\b
-      scope: constant.language.sql
+      scope: variable.parameter.sql
+    - match: \b(?i:ssl|x509)\b
+      scope: storage.modifier.mysql
     - include: none-constants
 
   maybe-grantee-list:
@@ -4385,7 +4387,7 @@ variables:
     (?xi: max_queries_per_hour | max_updates_per_hour
     | max_connections_per_hour | max_user_connections
     | max_statement_time )
-  user_tls_options: (?i:ssl|x509|cipher|issuer|subject)
+  user_tls_options: (?i:cipher|issuer|subject)
 
 ###[ COMMENTS ]################################################################
 
