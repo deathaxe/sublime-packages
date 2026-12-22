@@ -1932,6 +1932,8 @@ contexts:
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       push: expect-role-name
+    - match: \b(?i:data|directory)\b
+      scope: variable.parameter.sql
     - match: \b{{clone_options}}\b
       scope: keyword.other.sql
     # <role name> : <port number>
@@ -4528,7 +4530,7 @@ variables:
 ###[ OTHER STATEMENTS ]########################################################
 
   clone_options: |-
-    (?xi: by | data | directory | identified | instance | local | no | require | ssl )
+    (?xi: by | identified | instance | local | no | require | ssl )
   desc_statement_lookahead: |-
     (?x)(?=\s+(?:
       {{explainable_statements}}\b | (?i:analyze|format)\b

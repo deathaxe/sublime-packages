@@ -4254,8 +4254,8 @@ CLONE INSTANCE FROM 'user'@'host':3306 IDENTIFIED BY 'pw' DATA DIRECTORY = '/clo
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                    ^^ meta.string.sql string.quoted.single.sql
 --                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                        ^^^^ keyword.other.sql
---                                                             ^^^^^^^^^ keyword.other.sql
+--                                                        ^^^^ variable.parameter.sql
+--                                                             ^^^^^^^^^ variable.parameter.sql
 --                                                                       ^ keyword.operator.assignment.sql
 --                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                          ^ meta.string.sql string.quoted.single.sql
@@ -4270,8 +4270,8 @@ CLONE LOCAL DATA DIRECTORY = '/var/lib/clone';
 --                                           ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
---          ^^^^ keyword.other.sql
---               ^^^^^^^^^ keyword.other.sql
+--          ^^^^ variable.parameter.sql
+--               ^^^^^^^^^ variable.parameter.sql
 --                         ^ keyword.operator.assignment.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^ meta.string.sql string.quoted.single.sql
@@ -4290,8 +4290,8 @@ CLONE LOCAL DATA DIRECTORY '/var/lib/clone';
 --                                         ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
---          ^^^^ keyword.other.sql
---               ^^^^^^^^^ keyword.other.sql
+--          ^^^^ variable.parameter.sql
+--               ^^^^^^^^^ variable.parameter.sql
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                          ^ meta.string.sql string.quoted.single.sql
 --                           ^^^ meta.string.sql string.quoted.single.sql
@@ -4321,8 +4321,8 @@ CLONE INSTANCE FROM u@h:3306 IDENTIFIED BY 'pw' DATA DIRECTORY '/clone' REQUIRE 
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                          ^^ meta.string.sql string.quoted.single.sql
 --                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                              ^^^^ keyword.other.sql
---                                                   ^^^^^^^^^ keyword.other.sql
+--                                              ^^^^ variable.parameter.sql
+--                                                   ^^^^^^^^^ variable.parameter.sql
 --                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                              ^ meta.string.sql string.quoted.single.sql
 --                                                               ^^^^^ meta.string.sql string.quoted.single.sql

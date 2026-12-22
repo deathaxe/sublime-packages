@@ -1501,7 +1501,7 @@ ALTER DATABASE d MODIFY NAME = d2;
 --    ^^^^^^^^ keyword.other.sql
 --             ^ meta.database-name.sql
 --               ^^^^^^ keyword.other.verb.sql
---                      ^^^^ keyword.other.sql
+--                      ^^^^ variable.parameter.sql
 --                           ^ keyword.operator.assignment.sql
 --                             ^^ entity.name.struct.database.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -1513,7 +1513,7 @@ ALTER DATABASE d MODIFY
 --    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --               ^^^^^^ keyword.other.verb.sql
 NAME
--- <- meta.statement.alter.sql meta.schema.sql keyword.other.sql
+-- <- meta.statement.alter.sql meta.schema.sql variable.parameter.sql
 --^^ meta.statement.alter.sql meta.schema.sql
 = d2;
 -- <- meta.statement.alter.sql meta.schema.sql keyword.operator.assignment.sql
@@ -1856,7 +1856,7 @@ ALTER DATABASE d MODIFY NAME;
 --^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                          ^ - meta.statement - meta.schema
---                      ^^^^ keyword.other.sql
+--                      ^^^^ variable.parameter.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> REMOVE (incomplete)
@@ -2024,7 +2024,7 @@ ALTER ENDPOINT ep STATE = STOPPED FOR SERVICE_BROKER (AUTHENTICATION = CERTIFICA
 --                                                                                                                                                     ^ - meta.statement - meta.endpoint
 --    ^^^^^^^^ keyword.other.sql
 --             ^^ meta.other-name.sql
---                ^^^^^ keyword.other.sql
+--                ^^^^^ variable.parameter.sql
 --                        ^^^^^^^ constant.language.tsql
 --                                ^^^ keyword.other.sql
 --                                    ^^^^^^^^^^^^^^ constant.language.tsql
@@ -2073,7 +2073,7 @@ ALTER EVENT SESSION s ON SERVER STATE = START;
 --                  ^ meta.other-name.sql
 --                    ^^ keyword.other.sql
 --                       ^^^^^^ storage.type.tsql
---                              ^^^^^ keyword.other.sql
+--                              ^^^^^ variable.parameter.sql
 --                                    ^ keyword.operator.assignment.sql
 --                                      ^^^^^ constant.language.tsql
 
@@ -2207,7 +2207,7 @@ ALTER EVENT SESSION s ON SERVER STATE = ;
 --^^^^^^^^^^ meta.statement.alter.sql - meta.event-session
 --          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
 --                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.event-session
---                              ^^^^^ keyword.other.sql
+--                              ^^^^^ variable.parameter.sql
 
 -- ALTER EVENT SESSION <event session name> ON SERVER ADD EVENT <event specifier> WHERE
 --   (WHERE outside the event group ends the statement)
@@ -2729,7 +2729,7 @@ ALTER INDEX ix ON t REORGANIZE PARTITION = 2;
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
 --                  ^^^^^^^^^^ keyword.other.verb.sql
---                             ^^^^^^^^^ keyword.other.sql
+--                             ^^^^^^^^^ variable.parameter.sql
 --                                       ^ keyword.operator.assignment.sql
 --                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.terminator.statement.sql
@@ -2746,7 +2746,7 @@ ALTER INDEX ix ON t REBUILD PARTITION = ALL;
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
 --                  ^^^^^^^ keyword.other.verb.sql
---                          ^^^^^^^^^ keyword.other.sql
+--                          ^^^^^^^^^ variable.parameter.sql
 --                                    ^ keyword.operator.assignment.sql
 --                                      ^^^ constant.language.sql
 --                                         ^ punctuation.terminator.statement.sql
@@ -3129,7 +3129,7 @@ ALTER MESSAGE TYPE m VALIDATION = NONE;
 --    ^^^^^^^ keyword.other.sql
 --            ^^^^ keyword.other.sql
 --                 ^ meta.other-name.sql
---                   ^^^^^^^^^^ keyword.other.tsql
+--                   ^^^^^^^^^^ variable.parameter.sql
 --                              ^ keyword.operator.assignment.sql
 --                                ^^^^ constant.language.tsql
 --                                    ^ punctuation.terminator.statement.sql
@@ -3146,7 +3146,7 @@ TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION sc;
 --                            ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.message-type.sql meta.clause.with.sql
 --                                                     ^ - meta.statement - meta.message-type - meta.clause.with.sql
 --   ^ meta.other-name.sql
---     ^^^^^^^^^^ keyword.other.tsql
+--     ^^^^^^^^^^ variable.parameter.sql
 --                  ^^^^^^^^^ constant.language.tsql
 --                            ^^^^ keyword.other.sql
 --                                 ^^^^^^ storage.modifier.tsql
@@ -4256,7 +4256,7 @@ ALTER SERVER AUDIT [FilterForSensitiveData] MODIFY NAME = AuditDataAccess;
 --                                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.audit
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
 --                                          ^^^^^^ keyword.other.verb.sql
---                                                 ^^^^ keyword.other.sql
+--                                                 ^^^^ variable.parameter.sql
 --                                                      ^ keyword.operator.assignment.sql
 --                                                        ^^^^^^^^^^^^^^^ entity.name.struct.other.sql
 
@@ -5140,7 +5140,7 @@ ALTER TABLE t REBUILD PARTITION = ALL;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                                   ^ - meta.statement
 --            ^^^^^^^ keyword.other.verb.sql
---                    ^^^^^^^^^ keyword.other.sql - keyword.other.verb
+--                    ^^^^^^^^^ variable.parameter.sql - keyword.other.verb
 --                              ^ keyword.operator.assignment.sql
 --                                ^^^ constant.language
 
@@ -5540,7 +5540,7 @@ BACKUP DATABASE @db TO DISK = 'C:\b.bak';
 --              ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --               ^^ meta.database-name.sql variable.other.readwrite.sql
 --                  ^^ keyword.other.sql
---                     ^^^^ keyword.other.tsql
+--                     ^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -5558,12 +5558,12 @@ BACKUP DATABASE @db TO DISK = @f, URL = @g;
 --              ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --               ^^ meta.database-name.sql variable.other.readwrite.sql
 --                  ^^ keyword.other.sql
---                     ^^^^ keyword.other.tsql
+--                     ^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                             ^ variable.other.readwrite.sql
 --                              ^ punctuation.separator.sequence.sql
---                                ^^^ keyword.other.tsql
+--                                ^^^ variable.parameter.sql
 --                                    ^ keyword.operator.assignment.sql
 --                                      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                       ^ variable.other.readwrite.sql
@@ -5580,7 +5580,7 @@ BACKUP DATABASE db TO DISK = 'x' WITH DIFFERENTIAL, NAME = 'n';
 --     ^^^^^^^^ keyword.other.sql
 --              ^^ meta.database-name.sql
 --                 ^^ keyword.other.sql
---                    ^^^^ keyword.other.tsql
+--                    ^^^^ variable.parameter.sql
 --                         ^ keyword.operator.assignment.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^ meta.string.sql string.quoted.single.sql
@@ -5604,7 +5604,7 @@ BACKUP LOG @db TO DISK = 'x'
 --         ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --          ^^ meta.database-name.sql variable.other.readwrite.sql
 --             ^^ keyword.other.sql
---                ^^^^ keyword.other.tsql
+--                ^^^^ variable.parameter.sql
 --                     ^ keyword.operator.assignment.sql
 --                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                        ^ meta.string.sql string.quoted.single.sql
@@ -5632,7 +5632,7 @@ BACKUP
 -- <- meta.statement.backup.sql
 --^^^^^^^^^^^^^^^ meta.statement.backup.sql
 --  ^^ keyword.other.sql
---     ^^^^ keyword.other.tsql
+--     ^^^^ variable.parameter.sql
 --          ^ keyword.operator.assignment.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^ meta.string.sql string.quoted.single.sql
@@ -5656,28 +5656,28 @@ BACKUP DATABASE d FILE = 'f', FILEGROUP = @g, READ_WRITE_FILEGROUPS
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
 --     ^^^^^^^^ keyword.other.sql
 --              ^ meta.database-name.sql
---                ^^^^ keyword.other.tsql - meta.column-name
+--                ^^^^ variable.parameter.sql - meta.column-name
 --                     ^ keyword.operator.assignment.sql
 --                       ^^^ meta.string.sql string.quoted.single.sql
 --                          ^ punctuation.separator.sequence.sql
---                            ^^^^^^^^^ keyword.other.tsql - meta.column-name
+--                            ^^^^^^^^^ variable.parameter.sql - meta.column-name
 --                                      ^ keyword.operator.assignment.sql
 --                                        ^^ variable.other.readwrite.sql
 --                                          ^ punctuation.separator.sequence.sql
---                                            ^^^^^^^^^^^^^^^^^^^^^ keyword.other.tsql - meta.column-name
+--                                            ^^^^^^^^^^^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
   TO DISK = 'x' MIRROR TO DISK = 'y', URL = 'z';
 -- <- meta.statement.backup.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
 --                                             ^ punctuation.terminator.statement.sql - meta.statement
 --^^ keyword.other.sql
---   ^^^^ keyword.other.tsql
+--   ^^^^ variable.parameter.sql
 --              ^^^^^^ keyword.other.tsql - meta.column-name
 --                     ^^ keyword.other.sql
---                        ^^^^ keyword.other.tsql
+--                        ^^^^ variable.parameter.sql
 --                             ^ keyword.operator.assignment.sql
 --                               ^^^ meta.string.sql string.quoted.single.sql
 --                                  ^ punctuation.separator.sequence.sql
---                                    ^^^ keyword.other.tsql
+--                                    ^^^ variable.parameter.sql
 
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
@@ -6216,7 +6216,7 @@ BEGIN CONVERSATION TIMER (@h) TIMEOUT = 120;
 --                       ^ punctuation.section.group.begin.sql
 --                        ^^ variable.other.readwrite.sql
 --                          ^ punctuation.section.group.end.sql
---                            ^^^^^^^ keyword.other.tsql
+--                            ^^^^^^^ variable.parameter.sql
 --                                    ^ keyword.operator.assignment.sql
 --                                      ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                         ^ punctuation.terminator.statement.sql
@@ -6239,7 +6239,7 @@ BEGIN CONVERSATION
   TIMEOUT
 -- <- meta.statement.conversation.sql
 --^^^^^^^ meta.statement.conversation.sql
---^^^^^^^ keyword.other.tsql
+--^^^^^^^ variable.parameter.sql
   = 120;
 -- <- meta.statement.conversation.sql
 --^^^^^ meta.statement.conversation.sql
@@ -6265,7 +6265,7 @@ BEGIN CONVERSATION (@h) TIMEOUT = 120;
 --    ^^^^^^^^^^^^ keyword.other.tsql
 --                 ^ punctuation.section.group.begin.sql
 --                    ^ punctuation.section.group.end.sql
---                      ^^^^^^^ keyword.other.tsql
+--                      ^^^^^^^ variable.parameter.sql
 --                              ^ keyword.operator.assignment.sql
 --                                ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                   ^ punctuation.terminator.statement.sql
@@ -7581,7 +7581,7 @@ CREATE DATABASE d CONTAINMENT = PARTIAL;
 --                                     ^ - meta.statement - meta.schema
 --     ^^^^^^^^ keyword.other.sql
 --              ^ entity.name.struct.database.sql
---                ^^^^^^^^^^^ keyword.other.tsql
+--                ^^^^^^^^^^^ variable.parameter.sql
 --                            ^ keyword.operator.assignment.sql
 --                              ^^^^^^^ constant.language.tsql
 --                                     ^ punctuation.terminator.statement.sql
@@ -7835,7 +7835,7 @@ CREATE DATABASE d CONTAINMENT;
 --^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --                           ^ - meta.statement - meta.schema
---                ^^^^^^^^^^^ keyword.other.tsql
+--                ^^^^^^^^^^^ variable.parameter.sql
 --                           ^ punctuation.terminator.statement.sql
 
 -- CREATE DATABASE <database name> FOR (incomplete)
@@ -8113,7 +8113,7 @@ CREATE ENDPOINT ep AUTHORIZATION l STATE = STARTED AS TCP (LISTENER_PORT = 7022,
 --              ^^ entity.name.struct.other.sql
 --                 ^^^^^^^^^^^^^ keyword.other.sql
 --                               ^ meta.role-name.sql
---                                 ^^^^^ keyword.other.sql
+--                                 ^^^^^ variable.parameter.sql
 --                                       ^ keyword.operator.assignment.sql
 --                                         ^^^^^^^ constant.language.tsql
 --                                                 ^^ keyword.operator.assignment.as.sql
@@ -8125,7 +8125,7 @@ CREATE ENDPOINT ep AUTHORIZATION l STATE = STARTED AS TCP (LISTENER_PORT = 7022,
 --                                                                                                      ^^^^^^^^^^^^^^^^^^ constant.language.tsql
 --                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                                                                                                                          ^^^^^^^^^^^^^^ variable.parameter.sql
---                                                                                                                                                             ^^^^^^^^^^ storage.modifier.tsql
+--                                                                                                                                                             ^^^^^^^^^^ variable.parameter.sql
 --                                                                                                                                                                                                       ^^^^ variable.parameter.sql
 
 -- CREATE ENDPOINT <endpoint name> AS TCP ( LISTENER_PORT = <port> ) FOR TSQL ( )
@@ -10620,7 +10620,7 @@ CREATE MESSAGE TYPE [//a/m] AUTHORIZATION dbo VALIDATION = WELL_FORMED_XML;
 --                  ^^^^^^^ entity.name.struct.other.sql
 --                          ^^^^^^^^^^^^^ keyword.other.sql
 --                                        ^^^ meta.role-name.sql
---                                            ^^^^^^^^^^ keyword.other.tsql
+--                                            ^^^^^^^^^^ variable.parameter.sql
 --                                                       ^ keyword.operator.assignment.sql
 --                                                         ^^^^^^^^^^^^^^^ constant.language.tsql
 --                                                                        ^ punctuation.terminator.statement.sql
@@ -10633,7 +10633,7 @@ CREATE MESSAGE TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION dbo.sc;
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql - meta.clause.with.sql
 --                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql meta.clause.with.sql
 --                                                                        ^ - meta.statement - meta.message-type - meta.clause.with.sql
---                    ^^^^^^^^^^ keyword.other.tsql
+--                    ^^^^^^^^^^ variable.parameter.sql
 --                               ^ keyword.operator.assignment.sql
 --                                 ^^^^^^^^^ constant.language.tsql
 --                                           ^^^^ keyword.other.sql
@@ -10648,7 +10648,7 @@ CREATE MESSAGE TYPE m VALIDATION = NONE;
 --^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
 --             ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
 --                                     ^ - meta.statement - meta.message-type
---                    ^^^^^^^^^^ keyword.other.tsql
+--                    ^^^^^^^^^^ variable.parameter.sql
 --                               ^ keyword.operator.assignment.sql
 --                                 ^^^^ constant.language.tsql
 --                                     ^ punctuation.terminator.statement.sql
@@ -10664,9 +10664,9 @@ TYPE m
 --^^ keyword.other.sql
 --   ^ entity.name.struct.other.sql
 VALIDATION
--- <- meta.statement.create.sql meta.message-type.sql keyword.other.tsql
+-- <- meta.statement.create.sql meta.message-type.sql variable.parameter.sql
 --^^^^^^^^ meta.statement.create.sql meta.message-type.sql
---^^^^^^^^ keyword.other.tsql
+--^^^^^^^^ variable.parameter.sql
 = EMPTY;
 -- <- meta.statement.create.sql meta.message-type.sql keyword.operator.assignment.sql
 --^^^^^ meta.statement.create.sql meta.message-type.sql
@@ -10689,7 +10689,7 @@ CREATE MESSAGE TYPE m VALIDATION;
 --^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
 --             ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
 --                              ^ - meta.statement - meta.message-type - meta.group
---                    ^^^^^^^^^^ keyword.other.tsql
+--                    ^^^^^^^^^^ variable.parameter.sql
 --                              ^ punctuation.terminator.statement.sql
 
 -- CREATE MESSAGE TYPE <message type name> VALIDATION = VALID_XML (incomplete)
@@ -12355,7 +12355,7 @@ CREATE SECURITY POLICY pol ADD PREDICATE dbo.fn(col, 1)
 --                           ^^^^^ variable.parameter.sql
 --                                   ^^^ constant.language.boolean.false.sql
 --                                      ^ punctuation.separator.sequence.sql
---                                        ^^^^^^^^^^^^^ storage.modifier.tsql
+--                                        ^^^^^^^^^^^^^ variable.parameter.sql
 --                                                        ^^ constant.language.boolean.true.sql
 --                                                            ^^^ keyword.operator.logical.sql
 --                                                                ^^^ keyword.other.sql
@@ -23022,7 +23022,7 @@ RESTORE DATABASE db FROM DISK = 'x.bak' WITH NORECOVERY, MOVE 'a' TO 'b';
 --      ^^^^^^^^ keyword.other.sql
 --               ^^ meta.database-name.sql
 --                  ^^^^ keyword.other.sql
---                       ^^^^ keyword.other.tsql
+--                       ^^^^ variable.parameter.sql
 --                            ^ keyword.operator.assignment.sql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                               ^^^^^ meta.string.sql string.quoted.single.sql
@@ -23048,7 +23048,7 @@ RESTORE HEADERONLY FROM DISK = 'x.bak';
 --^^^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.tsql
 --                 ^^^^ keyword.other.sql
---                      ^^^^ keyword.other.tsql
+--                      ^^^^ variable.parameter.sql
 --                           ^ keyword.operator.assignment.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                              ^^^^^ meta.string.sql string.quoted.single.sql
@@ -23064,15 +23064,15 @@ RESTORE DATABASE d FILE = 'f', FILEGROUP = 'g' FROM DISK = 'x' WITH NORECOVERY;
 --                                                                            ^ - meta.statement - meta.clause
 --      ^^^^^^^^ keyword.other.sql
 --               ^ meta.database-name.sql
---                 ^^^^ keyword.other.tsql - meta.column-name
+--                 ^^^^ variable.parameter.sql - meta.column-name
 --                      ^ keyword.operator.assignment.sql
 --                        ^^^ meta.string.sql string.quoted.single.sql
 --                           ^ punctuation.separator.sequence.sql
---                             ^^^^^^^^^ keyword.other.tsql - meta.column-name
+--                             ^^^^^^^^^ variable.parameter.sql - meta.column-name
 --                                       ^ keyword.operator.assignment.sql
 --                                         ^^^ meta.string.sql string.quoted.single.sql
 --                                             ^^^^ keyword.other.sql
---                                                  ^^^^ keyword.other.tsql
+--                                                  ^^^^ variable.parameter.sql
 --                                                                  ^^^^^^^^^^ storage.modifier.tsql
 
 -- RESTORE DATABASE <database name> PAGE = <string literal> , READ_WRITE_FILEGROUPS
@@ -23081,11 +23081,11 @@ RESTORE DATABASE d PAGE = '1:57, 1:202', READ_WRITE_FILEGROUPS FROM DISK = 'x';
 -- <- meta.statement.restore.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.restore.sql
 --                                                                            ^ punctuation.terminator.statement.sql - meta.statement
---                 ^^^^ keyword.other.tsql - meta.column-name
+--                 ^^^^ variable.parameter.sql - meta.column-name
 --                      ^ keyword.operator.assignment.sql
 --                        ^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                     ^ punctuation.separator.sequence.sql
---                                       ^^^^^^^^^^^^^^^^^^^^^ keyword.other.tsql - meta.column-name
+--                                       ^^^^^^^^^^^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
 --                                                             ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
@@ -29200,7 +29200,7 @@ WAITFOR (RECEIVE TOP (1) * FROM q), TIMEOUT 60000;
 --               ^^^ keyword.other.tsql
 --                               ^ punctuation.section.group.end.sql
 --                                ^ punctuation.separator.sequence.sql
---                                  ^^^^^^^ keyword.other.tsql
+--                                  ^^^^^^^ variable.parameter.sql
 --                                          ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                               ^ punctuation.terminator.statement.sql
 
@@ -29217,7 +29217,7 @@ WAITFOR (GET CONVERSATION GROUP @g FROM q), TIMEOUT 100;
 --                        ^^^^^ keyword.other.sql
 --                                      ^ meta.other-name.sql
 --                                       ^ punctuation.section.group.end.sql
---                                          ^^^^^^^ keyword.other.tsql
+--                                          ^^^^^^^ variable.parameter.sql
 --                                                  ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- WAITFOR ( RECEIVE * FROM <queue name> ) , TIMEOUT <timeout> ;
@@ -29239,7 +29239,7 @@ WAITFOR (
 --         ^ punctuation.section.group.end.sql
 --          ^ punctuation.separator.sequence.sql
 TIMEOUT 60000;
--- <- keyword.other.tsql - meta.statement
+-- <- variable.parameter.sql - meta.statement
 --^^^^^^^^^^^^ - meta.statement
 --      ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
@@ -29300,7 +29300,7 @@ BEGIN
 --                    ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
 --                     ^^^^ meta.database-name.sql variable.other.readwrite.sql
 --                          ^^ keyword.other.sql
---                             ^^^^ keyword.other.tsql
+--                             ^^^^ variable.parameter.sql
 --                                  ^ keyword.operator.assignment.sql
 --                                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                                     ^^^^^^^^ variable.other.readwrite.sql

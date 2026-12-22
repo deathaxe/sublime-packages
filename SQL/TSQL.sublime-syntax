@@ -805,7 +805,7 @@ contexts:
   tsql-endpoint-clauses:
     # STATE, AS and FOR of CREATE | ALTER ENDPOINT
     - match: \b(?i:state)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       push:
         - tsql-maybe-endpoint-state-value
         - tsql-maybe-assignment-operator
@@ -1733,7 +1733,7 @@ contexts:
     # see <create message type statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-message-type-transact-sql
     - match: \b(?i:validation)\b
-      scope: keyword.other.tsql
+      scope: variable.parameter.sql
       push:
         - tsql-maybe-message-type-validation-value
         - tsql-maybe-assignment-operator
@@ -2191,7 +2191,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql
     - meta_prepend: true
     - match: \b(?i:containment)\b
-      scope: keyword.other.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-containment-value
     - match: \b(?i:on)\b
       scope: keyword.other.sql
@@ -3785,7 +3785,7 @@ contexts:
     # see <alter server audit statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-transact-sql
     - match: \b(?i:name)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set:
         - expect-other-creation-name
         - tsql-maybe-assignment-operator
@@ -4092,7 +4092,7 @@ contexts:
 
   tsql-inside-alter-event-session-statement:
     - match: \b(?i:state)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       push:
         - tsql-maybe-event-session-state-value
         - tsql-maybe-assignment-operator
@@ -4185,7 +4185,7 @@ contexts:
     - match: \b{{alter_index_actions}}\b
       scope: keyword.other.verb.sql
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       push: tsql-maybe-alter-index-partition-value
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
@@ -4666,7 +4666,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
     - match: \b(?i:name)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set:
         - expect-database-creation-name
         - tsql-maybe-assignment-operator
@@ -4909,7 +4909,7 @@ contexts:
 
   tsql-maybe-rebuild-partition:
     - match: \b(?i:partition)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
     - include: assignment-operators
     - include: else-pop
 
@@ -5720,7 +5720,7 @@ contexts:
     #   | { DISK | TAPE | URL } = { <file name> | <local variable> | 'NUL' }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     - match: \b{{backup_devices}}\b
-      scope: keyword.other.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-assignment-operator
     # <file or filegroup> ::= FILE = { <string literal> | <local variable> }
     #   | FILEGROUP = { <string literal> | <local variable> } | READ_WRITE_FILEGROUPS
@@ -5728,10 +5728,10 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
     - match: \b(?i:file|filegroup|page)\b
-      scope: keyword.other.tsql
+      scope: variable.parameter.sql
       push: tsql-maybe-assignment-operator
     - match: \b(?i:read_write_filegroups)\b
-      scope: keyword.other.tsql
+      scope: storage.modifier.tsql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -6389,7 +6389,7 @@ contexts:
   tsql-maybe-timeout-keyword:
     # TIMEOUT [ = ] <timeout> of WAITFOR, BEGIN CONVERSATION TIMER
     - match: \b(?i:timeout)\b
-      scope: keyword.other.tsql
+      scope: variable.parameter.sql
       set: tsql-maybe-assignment-operator
     - include: else-pop
 
@@ -7429,7 +7429,7 @@ contexts:
     # leading words of multi-word names take none
     - match: \b{{option_name_heads}}\b
       scope: variable.parameter.sql
-    - match: \b{{option_flags}}\b
+    - match: \b{{option_flags}}\b(?!\s*=)
       scope: storage.modifier.tsql
     - match: '{{simple_identifier_begin}}'
       push:
