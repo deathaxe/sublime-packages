@@ -967,9 +967,7 @@ contexts:
   mysql-alter-table-drop-constraint:
     - match: \b(?i:check)\b
       scope: keyword.other.sql
-      set:
-        - expect-constraint-name
-        - maybe-if-exists-clause
+      set: expect-constraint-name
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
       set:
@@ -3335,7 +3333,21 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-masking-policy.html
     - match: \b(?i:current_role_in|current_user_in)(?=\s*\()
       scope: support.function.sql
-      push: mysql-maybe-current-user-in-argument-list
+      push: mysql-current-user-in-argument-list
+
+  mysql-current-user-in-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: mysql-inside-current-user-in-argument-list
+
+  mysql-inside-current-user-in-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - include: pop-before-statement-end
+    - match: (?=\S)
+      push: expect-role-name
 
   mysql-maybe-against-argument-list:
     - meta_scope: meta.function-call.sql
@@ -3376,21 +3388,6 @@ contexts:
       scope: storage.modifier.mysql
       pop: 1
     - include: else-pop
-
-  mysql-maybe-current-user-in-argument-list:
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: mysql-inside-current-user-in-argument-list
-    - include: else-pop
-
-  mysql-inside-current-user-in-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-argument-list-end
-    - include: function-call-argument-separators
-    - include: pop-before-statement-end
-    - match: (?=\S)
-      push: expect-role-name
 
   mysql-maybe-json-duality-object-argument-list:
     - meta_scope: meta.function-call.sql

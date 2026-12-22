@@ -2828,8 +2828,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-subquery
     - include: select-statements
     - include: table-name-clause
-    - include: values-clause
-    - include: with-clause
     - include: dml-clauses
     - include: sql-fragments
 
