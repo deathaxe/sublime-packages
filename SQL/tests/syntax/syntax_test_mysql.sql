@@ -18285,13 +18285,111 @@ SELECT a$b, $c, d$ FROM e$1.$f;
 --              ^^ meta.column-name.sql
 --                      ^^^^^^ meta.table-name.sql
 
--- $$ (see <delimiter command>) is no part of a name
-SELECT a$$ SELECT * FROM t$$
--- <- meta.statement.select.sql keyword.other.verb.sql
---     ^ meta.column-name.sql
---      ^^ - meta.column-name
---                       ^ meta.table-name.sql
---                        ^^ - meta.table-name
+-- <statement> $$ (see <delimiter command>): $$ ends the statement, it is no part of a name
+SELECT a$$
+-- ^^^^^ meta.statement.select.sql
+--      ^^ punctuation.terminator.mysql - meta
+--        ^ - meta.statement
+SELECT * FROM t$$
+-- ^^^^^^^^^^^^ meta.statement.select.sql
+--             ^^ punctuation.terminator.mysql - meta
+--               ^ - meta.statement
+SELECT a AS b $$
+-- ^^^^^^^^ meta.statement.select.sql
+--          ^ meta.statement.select.sql meta.alias.column.sql
+--            ^^ punctuation.terminator.mysql - meta
+--              ^ - meta.statement
+SELECT * FROM t WHERE a = 1$$
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                         ^^ punctuation.terminator.mysql - meta
+--                           ^ - meta.statement
+SELECT * FROM t ORDER BY a$$
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                        ^^ punctuation.terminator.mysql - meta
+--                          ^ - meta.statement
+INSERT INTO t VALUES (1)$$
+-- ^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                   ^^^ meta.statement.insert.sql meta.group.sql
+--                      ^^ punctuation.terminator.mysql - meta
+--                        ^ - meta.statement
+UPDATE t SET a = b$$
+-- ^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                ^^ punctuation.terminator.mysql - meta
+--                  ^ - meta.statement
+DELETE FROM t$$
+-- ^^^^^^^^^^ meta.statement.delete.sql
+--           ^^ punctuation.terminator.mysql - meta
+--             ^ - meta.statement
+DROP TABLE t$$
+-- ^ meta.statement.drop.sql
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql
+--          ^^ punctuation.terminator.mysql - meta
+--            ^ - meta.statement
+CREATE TABLE t (c int) ENGINE=InnoDB$$
+-- ^^^ meta.statement.create.sql
+--     ^^^^^^^ meta.statement.create.sql meta.table.sql
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql
+--                     ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                  ^^ punctuation.terminator.mysql - meta
+--                                    ^ - meta.statement
+ALTER TABLE t ADD c int$$
+-- ^^ meta.statement.alter.sql
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                     ^^ punctuation.terminator.mysql - meta
+--                       ^ - meta.statement
+CREATE VIEW v AS SELECT 1$$
+-- ^^^ meta.statement.create.sql
+--     ^^^^^^^^^ meta.statement.create.sql meta.view.sql
+--               ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                       ^^ punctuation.terminator.mysql - meta
+--                         ^ - meta.statement
+SET @a = 1$$
+-- ^^^^^^^ meta.statement.set.sql
+--        ^^ punctuation.terminator.mysql - meta
+--          ^ - meta.statement
+SHOW TABLES$$
+-- ^^^^^^^^ meta.statement.show.sql
+--         ^^ punctuation.terminator.mysql - meta
+--           ^ - meta.statement
+CALL p()$$
+-- ^ meta.statement.call.sql
+--   ^ meta.statement.call.sql meta.function-call.sql
+--    ^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--      ^^ punctuation.terminator.mysql - meta
+--        ^ - meta.statement
+USE db$$
+-- ^^^ - meta.statement
+--    ^^ punctuation.terminator.mysql - meta
+--      ^ - meta.statement
+GRANT SELECT ON t TO u$$
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                    ^^ punctuation.terminator.mysql - meta
+--                      ^ - meta.statement
+IF a$$
+-- ^ meta.statement.conditional.if.sql
+--  ^^ punctuation.terminator.mysql - meta
+--    ^ - meta.statement
+CASE a$$
+-- ^^^ meta.statement.conditional.case.sql
+--    ^^ punctuation.terminator.mysql - meta
+--      ^ - meta.statement
+WHILE a$$
+-- ^^^^ meta.statement.loop.while.sql
+--     ^^ punctuation.terminator.mysql - meta
+--       ^ - meta.statement
+SELECT a BETWEEN 1$$
+-- ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                ^^ punctuation.terminator.mysql - meta
+--                  ^ - meta.statement
+SELECT CASE a WHEN b$$
+-- ^^^ meta.statement.select.sql
+--     ^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql
+--                  ^^ punctuation.terminator.mysql - meta
+--                    ^ - meta.statement
+RETURN a$$
+-- ^^^^^ - meta.statement
+--      ^^ punctuation.terminator.mysql - meta
+--        ^ - meta.statement
 
 -- SET <user variable or system variable name> = <expression> (names with $)
 SET a$ = @b$c, @@$d = 1;

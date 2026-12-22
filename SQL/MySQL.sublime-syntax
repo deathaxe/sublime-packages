@@ -1277,6 +1277,7 @@ contexts:
     # (no join condition: joins consume their ON)
     - match: (?=\b(?i:on)\b)
       pop: 1
+    - include: pop-before-delimiter
 
 ###[ DML SET STATEMENTS ]######################################################
 
@@ -4138,6 +4139,27 @@ contexts:
     - meta_append: true
     - match: '{{dollar_quote}}{2}'
       scope: punctuation.terminator.mysql
+
+  pop-before-delimiter:
+    # $$ as custom statement delimiter ends statements like ; does
+    - match: (?={{dollar_quote}}{2})
+      pop: 1
+
+  pop-before-dml-statement-end:
+    - meta_append: true
+    - include: pop-before-delimiter
+
+  pop-before-reserved-word:
+    - meta_append: true
+    - include: pop-before-delimiter
+
+  pop-before-reserved-word-except-call:
+    - meta_append: true
+    - include: pop-before-delimiter
+
+  pop-before-terminator:
+    - meta_append: true
+    - include: pop-before-delimiter
 
 ###[ VARIABLES ]###############################################################
 
