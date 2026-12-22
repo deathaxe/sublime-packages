@@ -5837,10 +5837,10 @@ CREATE INDEX index_name
 --     ^^^^^^^^ meta.table-name.sql
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --              ^ punctuation.section.group.begin.sql
---               ^^^^ support.function.sql
---                   ^ punctuation.section.arguments.begin.sql
+--               ^^^^ meta.column-name.sql
+--                   ^ punctuation.section.group.begin.sql
 --                    ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                       ^ punctuation.section.arguments.end.sql
+--                       ^ punctuation.section.group.end.sql
 --                         ^^^ keyword.other.sql
 --                            ^ punctuation.separator.sequence.sql
 --                              ^^^^ meta.column-name.sql
@@ -6112,6 +6112,23 @@ CREATE INDEX i ON t (a) VISIBLE ENGINE_ATTRIBUTE = '{}' SECONDARY_ENGINE_ATTRIBU
 --                                                                                  ^^ meta.string.sql string.quoted.single.sql
 --                                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE INDEX <index name> ON <table name> ( <column name> ( <length> ) DESC , ( <expression> ) ASC )
+CREATE INDEX i ON t (a(10) DESC, (b + 1) ASC) COMMENT 'x';
+-- <- meta.statement.create.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                  ^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.function-call - meta.group meta.group
+--                    ^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.group.sql - meta.function-call
+--                        ^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.group meta.group
+--                               ^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.group.sql
+--                                      ^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.group meta.group
+--                                           ^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                                       ^ - meta.statement
+--                   ^ meta.column-name.sql
+--                         ^^^^ keyword.other.sql
+--                                ^ meta.column-name.sql
+--                                       ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE JSON RELATIONAL DUALITY VIEW statements
@@ -11105,6 +11122,20 @@ CREATE TABLE t (INDEX i (a;
 --                        ^ punctuation.terminator.statement.sql - meta.group
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql
+
+-- CREATE TABLE <table name> ( PRIMARY KEY ( <column name> ( <length> ) DESC ) , <column definition> )
+CREATE TABLE t (PRIMARY KEY (a(5) DESC), c INT);
+--             ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                          ^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call - meta.group meta.group meta.group
+--                            ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.group.sql - meta.function-call
+--                               ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                     ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                             ^ - meta.statement
+--              ^^^^^^^ keyword.other.sql
+--                      ^^^ keyword.other.sql
+--                           ^ meta.column-name.sql
+--                                ^^^^ keyword.other.sql
+--                                       ^ meta.column-name.sql variable.other.member.declaration.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements

@@ -145,6 +145,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-index
     - meta_prepend: true
+    - include: mysql-key-part-lists
     - include: mysql-comment-keywords
     - include: mysql-index-algorithm-options
     - include: mysql-index-clustering-options
@@ -836,11 +837,7 @@ contexts:
 
   mysql-alter-table-add-index:
     - include: constraint-clauses
-    - match: \b(?i:primary)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-inside-alter-table-add-index-action
-        - mysql-maybe-primary-key-keyword
+    - include: mysql-alter-table-add-primary-key
     - include: mysql-alter-table-add-index-key
     # see <alter option>: ADD [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ]
     #   [ <index name> ] [ <index method clause> ] ( <key part> [ , ... ] )
@@ -854,6 +851,15 @@ contexts:
     - match: \b(?i:unique)\b
       scope: keyword.other.sql
       set: mysql-alter-table-add-index-kind
+
+  mysql-alter-table-add-primary-key:
+    # see <alter option>: ADD [ CONSTRAINT [ <constraint name> ] ] PRIMARY KEY
+    #   [ <index method clause> ] ( <key part> [ , ... ] ) [ <index option> ... ]
+    - match: \b(?i:primary)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-inside-alter-table-add-index-action
+        - mysql-maybe-primary-key-keyword
 
   mysql-maybe-alter-table-add-foreign-key-keyword:
     - match: \b(?i:key)\b
@@ -3230,6 +3236,7 @@ contexts:
     #     [ <index method clause> ] ( <key part> [ , ... ] ) [ <index option> ... ]
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-table
     - include: constraint-clauses
+    - include: mysql-alter-table-add-primary-key
     - include: mysql-alter-table-add-index-key
     - match: \b(?i:unique)\b
       scope: keyword.other.sql
