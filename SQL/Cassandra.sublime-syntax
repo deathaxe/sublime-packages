@@ -258,7 +258,7 @@ contexts:
   cql-batch-end:
     # see <batch statement>: APPLY BATCH (ends the batch statement)
     - match: \b(?i:batch)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.cql
       pop: 2
     - match: (?=\S)
       pop: 2
@@ -274,7 +274,7 @@ contexts:
     - match: \b(?i:unlogged|counter)\b
       scope: storage.modifier.cql
     - match: \b(?i:batch)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.cql
       pop: 1
     - include: else-pop
 
@@ -491,7 +491,7 @@ contexts:
     # see <select statement>: [ ALLOW FILTERING ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#allow-filtering
     - match: \b(?i:allow)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.cql
       push: cql-maybe-allow-filtering-keyword
 
   maybe-select-modifier-list:
@@ -523,7 +523,7 @@ contexts:
 
   cql-maybe-allow-filtering-keyword:
     - match: \b(?i:filtering)\b
-      scope: keyword.other.dml.cql
+      scope: keyword.other.cql
       pop: 1
     - include: else-pop
 
@@ -827,14 +827,14 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-aggregate-statement
     - meta_prepend: true
     - match: \b(?i:sfunc|finalfunc)\b
-      scope: keyword.other.ddl.cql
+      scope: keyword.other.cql
       push: expect-function-name
     - match: \b(?i:stype)\b
-      scope: keyword.other.ddl.cql
+      scope: keyword.other.cql
       push: expect-type
     # (the term is an expression of the definition)
     - match: \b(?i:initcond)\b
-      scope: keyword.other.ddl.cql
+      scope: keyword.other.cql
 
 ###[ RENAME CLAUSES ]##########################################################
 

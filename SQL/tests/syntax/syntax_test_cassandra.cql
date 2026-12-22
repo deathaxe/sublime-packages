@@ -557,7 +557,7 @@ BEGIN BATCH
 -- <- meta.statement.batch.sql keyword.other.verb.sql
 --^^^^^^^^^ meta.statement.batch.sql
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.dml.cql
+--    ^^^^^ keyword.other.cql
   INSERT INTO t (a, b) VALUES (1, 2);
 -- <- meta.statement.batch.sql - meta.statement.insert
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.insert.sql
@@ -597,7 +597,7 @@ APPLY BATCH;
 --^^^^^^^^^ meta.statement.batch.sql
 --         ^ - meta.statement
 --^^^ keyword.other.sql
---    ^^^^^ keyword.other.dml.cql
+--    ^^^^^ keyword.other.cql
 --         ^ punctuation.terminator.statement.sql
 
 -- BEGIN UNLOGGED BATCH USING TIMESTAMP <integer> <modification statement> ; APPLY BATCH
@@ -609,7 +609,7 @@ BEGIN UNLOGGED BATCH USING TIMESTAMP 1 INSERT INTO t (a) VALUES (1); APPLY BATCH
 --                                                                              ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ storage.modifier.cql
---             ^^^^^ keyword.other.dml.cql
+--             ^^^^^ keyword.other.cql
 --                   ^^^^^ keyword.other.sql
 --                         ^^^^^^^^^ storage.modifier.cql
 --                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -625,7 +625,7 @@ BEGIN UNLOGGED BATCH USING TIMESTAMP 1 INSERT INTO t (a) VALUES (1); APPLY BATCH
 --                                                                ^ punctuation.section.group.end.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 --                                                                   ^^^^^ keyword.other.sql
---                                                                         ^^^^^ keyword.other.dml.cql
+--                                                                         ^^^^^ keyword.other.cql
 --                                                                              ^ punctuation.terminator.statement.sql
 
 -- BEGIN COUNTER BATCH <modification statement> APPLY BATCH
@@ -637,7 +637,7 @@ BEGIN COUNTER BATCH UPDATE t SET c = c + 1 WHERE a = 1 APPLY BATCH;
 --                                                                ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^ storage.modifier.cql
---            ^^^^^ keyword.other.dml.cql
+--            ^^^^^ keyword.other.cql
 --                  ^^^^^^ keyword.other.verb.sql
 --                         ^ meta.table-name.sql
 --                           ^^^ keyword.other.sql
@@ -651,7 +651,7 @@ BEGIN COUNTER BATCH UPDATE t SET c = c + 1 WHERE a = 1 APPLY BATCH;
 --                                                 ^ keyword.operator.comparison.sql
 --                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                     ^^^^^ keyword.other.sql
---                                                           ^^^^^ keyword.other.dml.cql
+--                                                           ^^^^^ keyword.other.cql
 --                                                                ^ punctuation.terminator.statement.sql
 
 -- BEGIN BATCH <modification statement> APPLY BATCH ;
@@ -663,7 +663,7 @@ BEGIN BATCH DELETE FROM t WHERE a = 1 APPLY BATCH ;
 --                                                ^ - meta.statement
 --          ^^^^^^ keyword.other.verb.sql
 --                                    ^^^^^ keyword.other.sql
---                                          ^^^^^ keyword.other.dml.cql
+--                                          ^^^^^ keyword.other.cql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- BEGIN UNLOGGED BATCH <modification statement> ; APPLY BATCH
@@ -673,9 +673,9 @@ BEGIN UNLOGGED
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ storage.modifier.cql
 BATCH
--- <- meta.statement.batch.sql keyword.other.dml.cql
+-- <- meta.statement.batch.sql keyword.other.cql
 --^^^ meta.statement.batch.sql
---^^^ keyword.other.dml.cql
+--^^^ keyword.other.cql
   DELETE FROM t WHERE a = 1;
 -- <- meta.statement.batch.sql - meta.statement.delete
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.delete.sql
@@ -693,10 +693,10 @@ APPLY
 --^^^ meta.statement.batch.sql
 --^^^ keyword.other.sql
 BATCH;
--- <- meta.statement.batch.sql keyword.other.dml.cql
+-- <- meta.statement.batch.sql keyword.other.cql
 --^^^ meta.statement.batch.sql
 --   ^ - meta.statement
---^^^ keyword.other.dml.cql
+--^^^ keyword.other.cql
 --   ^ punctuation.terminator.statement.sql
 
 -- BEGIN BATCH <modification statement> ; APPLY (incomplete, ends the batch statement)
@@ -707,7 +707,7 @@ BEGIN BATCH INSERT INTO t (a) VALUES (1); APPLY;
 --                                      ^^^^^^^ meta.statement.batch.sql - meta.statement.insert
 --                                             ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.dml.cql
+--    ^^^^^ keyword.other.cql
 --          ^^^^^^ keyword.other.verb.sql
 --                 ^^^^ keyword.other.sql
 --                      ^ meta.table-name.sql
@@ -730,10 +730,10 @@ BEGIN BATCH a APPLY BATCH; SELECT 1;
 --                         ^^^^^^^^ meta.statement.select.sql
 --                                 ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^ keyword.other.dml.cql
+--    ^^^^^ keyword.other.cql
 --          ^ meta.column-name.sql
 --            ^^^^^ keyword.other.sql
---                  ^^^^^ keyword.other.dml.cql
+--                  ^^^^^ keyword.other.cql
 --                       ^ punctuation.terminator.statement.sql
 --                         ^^^^^^ keyword.other.verb.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -853,9 +853,9 @@ CREATE AGGREGATE a (int) SFUNC s STYPE int;
 --                 ^ punctuation.section.group.begin.sql
 --                  ^^^ storage.type.sql
 --                     ^ punctuation.section.group.end.sql
---                       ^^^^^ keyword.other.ddl.cql
+--                       ^^^^^ keyword.other.cql
 --                             ^ meta.procedure-name.sql
---                               ^^^^^ keyword.other.ddl.cql
+--                               ^^^^^ keyword.other.cql
 --                                     ^^^ storage.type.sql
 --                                        ^ punctuation.terminator.statement.sql
 
@@ -886,18 +886,18 @@ CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group
 --                                                                        ^^^^^^ meta.statement.create.sql meta.function.sql meta.group.sql
 --                                                                              ^ - meta.statement - meta.function - meta.group
---  ^^^^^ keyword.other.ddl.cql
+--  ^^^^^ keyword.other.cql
 --        ^^^^^^^^^ meta.procedure-name.sql
---                  ^^^^^ keyword.other.ddl.cql
+--                  ^^^^^ keyword.other.cql
 --                        ^^^^^ storage.type.cql
 --                             ^ meta.generic.cql punctuation.definition.generic.begin.cql
 --                              ^^^ meta.generic.cql storage.type.sql
 --                                 ^ meta.generic.cql punctuation.separator.sequence.cql
 --                                   ^^^^^^ meta.generic.cql storage.type.sql
 --                                         ^ meta.generic.cql punctuation.definition.generic.end.cql
---                                           ^^^^^^^^^ keyword.other.ddl.cql
+--                                           ^^^^^^^^^ keyword.other.cql
 --                                                     ^^^^^^^^^ meta.procedure-name.sql
---                                                               ^^^^^^^^ keyword.other.ddl.cql
+--                                                               ^^^^^^^^ keyword.other.cql
 --                                                                        ^ punctuation.section.group.begin.sql
 --                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                          ^ punctuation.separator.sequence.sql
@@ -3914,11 +3914,11 @@ limit 2000
 --^^^ keyword.other.sql
 --    ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 allow filtering;
--- <- meta.statement.select.sql keyword.other.dml.cql
+-- <- meta.statement.select.sql keyword.other.cql
 --^^^^^^^^^^^^^ meta.statement.select.sql
 --             ^ - meta.statement
---^^^ keyword.other.dml.cql
---    ^^^^^^^^^ keyword.other.dml.cql
+--^^^ keyword.other.cql
+--    ^^^^^^^^^ keyword.other.cql
 --             ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM <table name> (JOIN is no CQL keyword)
@@ -4302,8 +4302,8 @@ SELECT * FROM t WHERE a = :a AND b > :b ALLOW FILTERING;
 --                                 ^ keyword.operator.comparison.sql
 --                                   ^ variable.other.constant.cql punctuation.definition.variable.cql
 --                                    ^ variable.other.constant.cql
---                                      ^^^^^ keyword.other.dml.cql
---                                            ^^^^^^^^^ keyword.other.dml.cql
+--                                      ^^^^^ keyword.other.cql
+--                                            ^^^^^^^^^ keyword.other.cql
 --                                                     ^ punctuation.terminator.statement.sql
 
 -- SELECT <selector> FROM <table name> PER PARTITION LIMIT <integer> LIMIT <bind marker>
@@ -4336,8 +4336,8 @@ SELECT * FROM t WHERE a = ? ALLOW FILTERING;
 --                    ^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
 --                        ^ variable.other.constant.cql
---                          ^^^^^ keyword.other.dml.cql
---                                ^^^^^^^^^ keyword.other.dml.cql
+--                          ^^^^^ keyword.other.cql
+--                                ^^^^^^^^^ keyword.other.cql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- SELECT JSON * FROM <table name> PER PARTITION LIMIT <integer> ALLOW FILTERING
@@ -4359,12 +4359,12 @@ SELECT JSON
 --^^^^^^^^^ keyword.other.sql
 --          ^^^^^ keyword.other.sql
 --                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                  ^^^^^ keyword.other.dml.cql
+--                  ^^^^^ keyword.other.cql
   FILTERING;
 -- <- meta.statement.select.sql
 --^^^^^^^^^ meta.statement.select.sql
 --         ^ - meta.statement
---^^^^^^^^^ keyword.other.dml.cql
+--^^^^^^^^^ keyword.other.cql
 --         ^ punctuation.terminator.statement.sql
 
 -- SELECT <selector> FROM <table name> WHERE <column name> CONTAINS KEY <term>

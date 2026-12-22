@@ -85,13 +85,13 @@ conn.execute(r"""SELECT * FROM foobar WHERE %s and foo = '\t'""")
 
 # Capital R prevents all syntax embedding
 conn.execute(R'SELECT * FROM foobar')
-#              ^ meta.string.python - keyword.other.dml.sql
+#              ^ meta.string.python - keyword.other.verb.sql
 
 conn.execute(R"SELECT * FROM foobar")
-#              ^ - keyword.other.dml.sql
+#              ^ - keyword.other.verb.sql
 
 conn.execute(R"""SELECT * FROM foobar""")
-#                ^ - keyword.other.dml.sql
+#                ^ - keyword.other.verb.sql
 
 conn.execute(r'''SELECT * FROM foobar''')
 #                 ^ keyword.other.verb.sql

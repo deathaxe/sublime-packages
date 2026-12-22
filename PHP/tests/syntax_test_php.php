@@ -5348,7 +5348,7 @@ $sql = "
 
 // Do not highlight plain SQL indicator as SQL
 $sql = "SELECT";
-//      ^^^^^^ - keyword.other.dml
+//      ^^^^^^ - keyword.other.verb
 
 $sql = "
     SELECT
