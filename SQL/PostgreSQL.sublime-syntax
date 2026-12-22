@@ -1480,7 +1480,6 @@ contexts:
     - include: pgsql-drop-publication
     - include: pgsql-drop-rule
     - include: pgsql-drop-server
-    - include: drop-statistics
     - include: pgsql-drop-subscription
     - include: pgsql-drop-tablespace
     - include: pgsql-drop-text-search
@@ -1489,6 +1488,7 @@ contexts:
     - include: drop-collation
     - include: drop-domain
     - include: drop-sequence
+    - include: drop-statistics
     - include: drop-transform
     - include: drop-type
 
