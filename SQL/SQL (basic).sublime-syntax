@@ -6043,7 +6043,13 @@ contexts:
   inside-foreign-key-clause:
     - match: \b(?i:key)\b
       scope: keyword.other.sql
-      set: maybe-column-name-list
+      set:
+        - maybe-column-name-list
+        - maybe-foreign-key-name
+    - include: else-pop
+
+  maybe-foreign-key-name:
+    # hook for dialects naming the index of a foreign key
     - include: else-pop
 
   maybe-generated-always-keyword:

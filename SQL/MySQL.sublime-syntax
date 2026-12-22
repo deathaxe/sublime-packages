@@ -3178,6 +3178,14 @@ contexts:
       scope: storage.modifier.sql
     - include: mysql-comment-keywords
 
+  maybe-foreign-key-name:
+    # <referential constraint definition> ::= FOREIGN KEY [ <index name> ] ( <column name list> )
+    #   <references specification>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    - meta_prepend: true
+    - match: '{{name_begin}}'
+      set: [index-name-meta, single-identifier]
+
   mysql-inside-json-table-nested-clause:
     - include: mysql-json-table-paths
     - match: \b(?i:columns)\b

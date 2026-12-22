@@ -11021,6 +11021,37 @@ CREATE TABLE t (a int) STATS_PERSISTENT DEFAULT;
 --                     ^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                      ^^^^^^^ constant.language.default.sql
 
+-- CREATE TABLE <table name> ( <column definition> , FOREIGN KEY <index name> ( <column name> )
+--   REFERENCES <table name> ( <column name> ) , FOREIGN KEY ( <column name> ) REFERENCES <table name> )
+CREATE TABLE t (a INT, FOREIGN KEY fk (a) REFERENCES u (b), FOREIGN KEY (a) REFERENCES v (b));
+-- <- meta.statement.create.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group - meta.function-call
+--                                    ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql - meta.function-call
+--                                       ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                     ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                                        ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                                      ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                                                         ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                                                       ^^^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql meta.group.table-columns.sql
+--                                                                                          ^ meta.statement.create.sql meta.table.sql meta.group.table-columns.sql - meta.group meta.group
+--                                                                                           ^ - meta.statement
+--                     ^^^^^^^ keyword.other.sql
+--                             ^^^ keyword.other.sql
+--                                 ^^ meta.index-name.sql
+--                                     ^ meta.column-name.sql
+--                                        ^^^^^^^^^^ keyword.other.sql
+--                                                          ^^^^^^^ keyword.other.sql
+--                                                                  ^^^ keyword.other.sql
+--                                                                       ^ meta.column-name.sql
+
+-- CREATE TABLE <table name> ( FOREIGN , <column definition> ) (incomplete foreign key)
+CREATE TABLE t (FOREIGN, c INT);
+--              ^^^^^^^ keyword.other.sql
+--                       ^ meta.column-name.sql variable.other.member.declaration.sql
+--                         ^^^ storage.type.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
