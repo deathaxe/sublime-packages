@@ -710,7 +710,7 @@ contexts:
     - match: \b(?i:enable|disable)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:force)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.mysql
     - match: \b(?i:vcpu|thread_priority)\b
       scope: variable.parameter.sql
     - include: equals-assignment-operators
@@ -731,7 +731,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - meta_prepend: true
     - match: \b(?i:online|ignore)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.mysql
 
   inside-alter-table-statement:
     # <alter option> ::= <table options>
@@ -1272,7 +1272,7 @@ contexts:
     # <schema specification> ::= FOR { SCHEMA | DATABASE } <schema name>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - match: \b(?i:analyze)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.mysql
     - match: \b(?i:format)\b
       scope: variable.parameter.sql
     - include: mysql-assignment-operators-constants
@@ -1825,7 +1825,7 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/revoke
     - meta_prepend: true
     - match: \b(?i:ignore)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.mysql
       push: mysql-maybe-ignore-unknown-user-keyword
 
   inside-access-control-statement:
@@ -3555,7 +3555,7 @@ contexts:
     # <wait option> ::= WAIT <unsigned integer> | NOWAIT
     # https://mariadb.com/docs/server/reference/sql-statements/transactions/wait-and-nowait
     - match: \b(?i:nowait|wait)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.mysql
 
 ###[ PARTITION EXPRESSIONS ]###################################################
 

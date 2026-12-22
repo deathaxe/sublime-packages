@@ -298,14 +298,14 @@
 --  ^^^^^^^^^ support.function.sql
 --                      ^^^^ keyword.other.sql
 --                           ^^^^^ keyword.other.sql
---                                 ^^^^^^ keyword.other.sql
+--                                 ^^^^^^ storage.modifier.sql
 --                                        ^^^^^ keyword.other.sql
 --                                              ^^^^ keyword.other.sql
 --                                                   ^ meta.window-name.sql
 --                                                       ^^^^^^^^^ support.function.sql
 --                                                                           ^^^^ keyword.other.sql
 --                                                                                ^^^^ keyword.other.sql
---                                                                                     ^^^^^^^ keyword.other.sql
+--                                                                                     ^^^^^^^ storage.modifier.sql
 --                                                                                             ^^^^^ keyword.other.sql
 
 -- SELECT <nth value function> OVER <window name> FROM <table name>
@@ -9171,8 +9171,8 @@ DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ON COMMIT PRESERVE ROWS ;
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.table
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.table.sql
 --                                                                      ^ - meta.statement - meta.table
---      ^^^^^ keyword.other.sql
---            ^^^^^^^^^ keyword.other.sql
+--      ^^^^^ storage.modifier.sql
+--            ^^^^^^^^^ storage.modifier.sql
 --                      ^^^^^ keyword.other.sql
 --                            ^^^ entity.name.struct.table.sql
 --                                ^ punctuation.section.group.begin.sql
@@ -11850,7 +11850,7 @@ SELECT a FROM t ORDER BY a NULLS FIRST OFFSET 10 ROWS FETCH FIRST 5 ROWS ONLY;
 --                                                          ^^^^^ keyword.other.sql
 --                                                                ^ constant.numeric.value.sql
 --                                                                  ^^^^ keyword.other.sql
---                                                                       ^^^^ keyword.other.sql
+--                                                                       ^^^^ storage.modifier.sql
 --                                                                           ^ punctuation.terminator.statement.sql
 
 -- SELECT <select list> FROM <table name> FETCH NEXT ROW WITH TIES
@@ -12041,7 +12041,7 @@ SELECT * FROM t FOR UPDATE NOWAIT;
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.sql
 --                  ^^^^^^ keyword.other.sql
---                         ^^^^^^ keyword.other.sql
+--                         ^^^^^^ storage.modifier.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- SELECT <select list> , <scalar subquery> AS <column name> FROM <table name>
@@ -12221,7 +12221,7 @@ SELECT COALESCE((SELECT a FROM u FETCH FIRST 1 ROW ONLY), 0) FROM t;
 --                                     ^^^^^ keyword.other.sql
 --                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^^^ keyword.other.sql
---                                                 ^^^^ keyword.other.sql
+--                                                 ^^^^ storage.modifier.sql
 --                                                     ^ punctuation.section.group.end.sql
 --                                                      ^ punctuation.separator.arguments.sql
 --                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -13404,7 +13404,7 @@ SELECT lead(a, 1) IGNORE NULLS OVER (ORDER BY b), nth_value(a, 2) RESPECT NULLS 
 --           ^ punctuation.separator.arguments.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --              ^ punctuation.section.arguments.end.sql
---                ^^^^^^ keyword.other.sql
+--                ^^^^^^ storage.modifier.sql
 --                       ^^^^^ keyword.other.sql
 --                             ^^^^ keyword.other.sql
 --                                  ^ punctuation.section.group.begin.sql
@@ -13419,7 +13419,7 @@ SELECT lead(a, 1) IGNORE NULLS OVER (ORDER BY b), nth_value(a, 2) RESPECT NULLS 
 --                                                           ^ punctuation.separator.arguments.sql
 --                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                              ^ punctuation.section.arguments.end.sql
---                                                                ^^^^^^^ keyword.other.sql
+--                                                                ^^^^^^^ storage.modifier.sql
 --                                                                        ^^^^^ keyword.other.sql
 --                                                                              ^^^^ keyword.other.sql
 --                                                                                   ^ meta.window-name.sql
@@ -15366,7 +15366,7 @@ SELECT a FROM t FETCH FIRST 10 PERCENT ROWS ONLY;
 --                          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^^^^^^^ keyword.other.sql
 --                                     ^^^^ keyword.other.sql
---                                          ^^^^ keyword.other.sql
+--                                          ^^^^ storage.modifier.sql
 --                                              ^ punctuation.terminator.statement.sql
 
 -- <fetch first clause> ::= FETCH FIRST ROW ONLY
@@ -15376,7 +15376,7 @@ SELECT a FROM t FETCH FIRST ROW ONLY;
 --              ^^^^^ keyword.other.sql
 --                    ^^^^^ keyword.other.sql
 --                          ^^^ keyword.other.sql
---                              ^^^^ keyword.other.sql
+--                              ^^^^ storage.modifier.sql
 --                                  ^ punctuation.terminator.statement.sql
 
 -- <fetch first clause> ::= FETCH NEXT <fetch first row count> ROWS ONLY  (across lines)
@@ -15391,7 +15391,7 @@ FETCH NEXT
 --^^^^ meta.group.sql
 -- ^^ constant.numeric.value.sql
 --     ^^^^ keyword.other.sql
---          ^^^^ keyword.other.sql
+--          ^^^^ storage.modifier.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- ( <query expression> ) FETCH FIRST <fetch first row count> ROW ONLY
@@ -15409,7 +15409,7 @@ FETCH NEXT
 --                      ^^^^^ keyword.other.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^^^ keyword.other.sql
---                                  ^^^^ keyword.other.sql
+--                                  ^^^^ storage.modifier.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ( <query expression> ) UNION ( <query expression> ) ORDER BY <sort key> DESC
@@ -15444,7 +15444,7 @@ FETCH NEXT
 --                                                                            ^^^^ keyword.other.sql
 --                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                   ^^^^ keyword.other.sql
---                                                                                        ^^^^ keyword.other.sql
+--                                                                                        ^^^^ storage.modifier.sql
 --                                                                                            ^ punctuation.terminator.statement.sql
 
 -- ( ( <query expression> ) UNION ( <query expression> ) ) ORDER BY <sort key>
@@ -15742,7 +15742,7 @@ SELECT lead(a) RESPECT
 --         ^ punctuation.section.arguments.begin.sql
 --          ^ meta.column-name.sql
 --           ^ punctuation.section.arguments.end.sql
---             ^^^^^^^ keyword.other.sql
+--             ^^^^^^^ storage.modifier.sql
     NULLS OVER (PARTITION
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -17185,7 +17185,7 @@ SET SESSION AUTHORIZATION 'u';
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                           ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^ keyword.other.sql
+--  ^^^^^^^ storage.modifier.sql
 --          ^^^^^^^^^^^^^ keyword.other.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^ meta.string.sql string.quoted.single.sql
@@ -17209,7 +17209,7 @@ SET LOCAL TRANSACTION READ WRITE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                              ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^ keyword.other.sql
+--  ^^^^^ storage.modifier.sql
 --        ^^^^^^^^^^^ keyword.other.sql
 --                    ^^^^ constant.language.transaction.sql
 --                         ^^^^^ constant.language.transaction.sql
@@ -17234,7 +17234,7 @@ SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                                                        ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^ keyword.other.sql
+--  ^^^^^^^ storage.modifier.sql
 --          ^^^^^^^^^^^^^^^ keyword.other.sql
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^^^^^^ keyword.other.sql
@@ -17383,7 +17383,7 @@ SET SESSION
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^^^ keyword.other.sql
+--  ^^^^^^^ storage.modifier.sql
 CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL READ
 -- <- meta.statement.set.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql

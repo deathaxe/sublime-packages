@@ -3043,13 +3043,13 @@ contexts:
     # <set transaction statement> ::= SET [ LOCAL ] TRANSACTION <transaction characteristics>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transaction-statement
     - match: \b(?i:local)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
     - include: transaction-keyword
     # <set session characteristics statement> ::=
     #   SET SESSION CHARACTERISTICS AS <session characteristic list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-characteristics-statement
     - match: \b(?i:session)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
       set: inside-set-session-clause
     # <set local time zone statement> ::= SET TIME ZONE <set time zone value>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-local-time-zone-statement
@@ -3682,9 +3682,9 @@ contexts:
       scope: keyword.other.sql
       push: inside-locking-clause
     - match: \b(?i:nowait)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
     - match: \b(?i:skip)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
       push: maybe-skip-locked-keyword
 
   inside-locking-clause:
@@ -3698,7 +3698,7 @@ contexts:
 
   maybe-skip-locked-keyword:
     - match: \b(?i:locked)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
@@ -3781,7 +3781,7 @@ contexts:
   maybe-rows-only-keyword:
     # ONLY | WITH TIES
     - match: \b(?i:only)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
       pop: 1
     - include: maybe-row-limiting-with-clause
 
@@ -3859,7 +3859,7 @@ contexts:
     # (after LEAD, LAG, FIRST_VALUE, LAST_VALUE and NTH_VALUE)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#null-treatment
     - match: \b(?i:respect|ignore)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
       push: maybe-null-treatment-keyword
     # <window function> ::= <window function type> OVER <window name or specification>
     # <window function type> ::= <function call>
@@ -4892,12 +4892,12 @@ contexts:
     #   <table element list> [ ON COMMIT <table commit action> ROWS ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#temporary-table-declaration
     - match: \b(?i:local)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
       set: maybe-temporary-table-keyword
 
   maybe-temporary-table-keyword:
     - match: \b(?i:temporary)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
     - include: create-table
     - include: else-pop
 

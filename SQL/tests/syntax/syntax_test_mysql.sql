@@ -1600,13 +1600,13 @@ ALTER ONLINE IGNORE TABLE IF EXISTS tbl_name WAIT 100
 -- ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.table
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 -- ^^ keyword.other.verb.sql
---    ^^^^^^ keyword.other.sql
---           ^^^^^^ keyword.other.sql
+--    ^^^^^^ storage.modifier.mysql
+--           ^^^^^^ storage.modifier.mysql
 --                  ^^^^^ keyword.other.sql
 --                        ^^ keyword.control.conditional.if.sql
 --                           ^^^^^^ support.function.sql
 --                                  ^^^^^^^^ meta.table-name.sql
---                                           ^^^^ keyword.other.sql
+--                                           ^^^^ storage.modifier.mysql
 --                                                ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <alter option> ::= ADD <column name> <column definition>
@@ -3171,7 +3171,7 @@ ALTER RESOURCE GROUP g VCPU = 0-3 THREAD_PRIORITY = 5 DISABLE FORCE;
 --                     ^^^^ variable.parameter.sql
 --                                ^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                    ^^^^^^^ keyword.other.verb.sql
---                                                            ^^^^^ keyword.other.sql - keyword.other.verb
+--                                                            ^^^^^ storage.modifier.mysql - keyword.other.verb
 
 -- ALTER TABLE <table name> ENABLE (incomplete) , FORCE
 ALTER TABLE t ENABLE, FORCE;
@@ -5707,11 +5707,11 @@ CREATE INDEX index_name
     NOWAIT
 -- <- meta.statement.create.sql meta.index.sql
 -- ^^^^^^^^ meta.statement.create.sql meta.index.sql
---  ^^^^^^ keyword.other.sql
+--  ^^^^^^ storage.modifier.mysql
     WAIT 1 DAY
 -- <- meta.statement.create.sql meta.index.sql
 -- ^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ storage.modifier.mysql
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --         ^^^ keyword.other.unit.sql
     COMMENT 'my comment'
@@ -10303,7 +10303,7 @@ CREATE TABLE t IGNORE SELECT * FROM u;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.sql
 --           ^ entity.name.struct.table.sql
---             ^^^^^^ keyword.other.sql
+--             ^^^^^^ storage.modifier.sql
 --                    ^^^^^^ keyword.other.verb.sql
 --                           ^ constant.other.wildcard.asterisk.sql
 --                             ^^^^ keyword.other.sql
@@ -10330,7 +10330,7 @@ CREATE TABLE t REPLACE AS SELECT * FROM u;
 
 CREATE TABLE t IGNORE AS SELECT * FROM u;
 -- ^^^ keyword.other.verb.sql
---             ^^^^^^ keyword.other.sql - keyword.other.verb
+--             ^^^^^^ storage.modifier.sql - keyword.other.verb
 --                    ^^ keyword.operator.assignment.as.sql
 --                       ^^^^^^ meta.statement.select.sql keyword.other.verb.sql
 
@@ -10348,7 +10348,7 @@ CREATE TABLE t (a INT) IGNORE AS SELECT a FROM u;
 --              ^ meta.column-name.sql variable.other.member.declaration.sql
 --                ^^^ storage.type.sql
 --                   ^ punctuation.section.group.end.sql
---                     ^^^^^^ keyword.other.sql
+--                     ^^^^^^ storage.modifier.sql
 --                            ^^ keyword.operator.assignment.as.sql
 --                               ^^^^^^ keyword.other.verb.sql
 --                                      ^ meta.column-name.sql
@@ -12741,7 +12741,7 @@ DROP INDEX index_name ON tbl_name NOWAIT;
 --         ^^^^^^^^^^ meta.index-name.sql
 --                    ^^ keyword.other.sql
 --                       ^^^^^^^^ meta.table-name.sql
---                                ^^^^^^ keyword.other.sql
+--                                ^^^^^^ storage.modifier.mysql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- DROP INDEX <index name> ON <table name> ALGORITHM = INPLACE LOCK = DEFAULT
@@ -12778,7 +12778,7 @@ DROP INDEX i ON t ALGORITHM INPLACE LOCK EXCLUSIVE WAIT 10;
 --                          ^^^^^^^ constant.language.sql
 --                                  ^^^^ variable.parameter.sql
 --                                       ^^^^^^^^^ constant.language.sql
---                                                 ^^^^ keyword.other.sql
+--                                                 ^^^^ storage.modifier.mysql
 --                                                      ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                        ^ punctuation.terminator.statement.sql
 
@@ -13288,7 +13288,7 @@ EXPLAIN ANALYZE SELECT * FROM t1 JOIN t2 ON (t1.c1 = t2.c2);
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
 --                                                         ^ - meta.statement
 -- ^^^^ keyword.other.verb.sql
---      ^^^^^^^ keyword.other.sql
+--      ^^^^^^^ storage.modifier.mysql
 --              ^^^^^^ keyword.other.verb.sql
 --                     ^ constant.other.wildcard.asterisk.sql
 --                       ^^^^ keyword.other.sql
@@ -13314,7 +13314,7 @@ EXPLAIN ANALYZE FORMAT=TREE SELECT * FROM t3 WHERE pk > 17;
 --                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
 --                                                        ^ - meta.statement
 -- ^^^^ keyword.other.verb.sql
---      ^^^^^^^ keyword.other.sql
+--      ^^^^^^^ storage.modifier.mysql
 --              ^^^^^^ variable.parameter.sql
 --                    ^ keyword.operator.assignment.sql
 --                     ^^^^ constant.language.sql
@@ -13335,7 +13335,7 @@ EXPLAIN ANALYZE FORMAT = JSON INTO @v SELECT 1;
 --                                    ^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
 --                                            ^ - meta.statement
 -- ^^^^ keyword.other.verb.sql
---      ^^^^^^^ keyword.other.sql
+--      ^^^^^^^ storage.modifier.mysql
 --              ^^^^^^ variable.parameter.sql
 --                     ^ keyword.operator.assignment.sql
 --                       ^^^^ constant.language.sql
@@ -13447,7 +13447,7 @@ EXPLAIN
   ANALYZE
 -- <- meta.statement.explain.sql
 -- ^^^^^^ meta.statement.explain.sql
--- ^^^^^^ keyword.other.sql
+-- ^^^^^^ storage.modifier.mysql
   FORMAT = TREE
 -- <- meta.statement.explain.sql
 -- ^^^^^^^^^^^^ meta.statement.explain.sql
@@ -15999,7 +15999,7 @@ REVOKE SELECT ON db.* FROM u IGNORE UNKNOWN USER;
 --                  ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                    ^^^^ keyword.other.sql
 --                         ^ meta.role-name.sql
---                           ^^^^^^ keyword.other.sql
+--                           ^^^^^^ storage.modifier.mysql
 --                                  ^^^^^^^ keyword.other.sql
 --                                          ^^^^ keyword.other.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -16047,7 +16047,7 @@ REVOKE SELECT ON db.* FROM u
   IGNORE
 -- <- meta.statement.revoke.sql
 -- ^^^^^ meta.statement.revoke.sql
--- ^^^^^ keyword.other.sql
+-- ^^^^^ storage.modifier.mysql
   UNKNOWN
 -- <- meta.statement.revoke.sql
 -- ^^^^^^ meta.statement.revoke.sql
@@ -17734,7 +17734,7 @@ SELECT * FROM t FOR SHARE NOWAIT;
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.sql
 --                  ^^^^^ keyword.other.sql
---                        ^^^^^^ keyword.other.sql
+--                        ^^^^^^ storage.modifier.sql
 --                              ^ punctuation.terminator.statement.sql
 
 -- SELECT ... FROM <table name> LOCK IN SHARE MODE

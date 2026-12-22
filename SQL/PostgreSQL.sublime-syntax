@@ -3600,13 +3600,15 @@ contexts:
     # <lock mode> ::= ACCESS SHARE | ROW SHARE | ROW EXCLUSIVE | SHARE UPDATE EXCLUSIVE
     #   | SHARE | SHARE ROW EXCLUSIVE | EXCLUSIVE | ACCESS EXCLUSIVE
     # https://www.postgresql.org/docs/current/sql-lock.html
-    - match: \b(?i:only|table)\b
+    - match: \b(?i:only)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:table)\b
       scope: keyword.other.sql
     - match: \b(?i:in)\b
       scope: keyword.other.sql
       push: pgsql-maybe-lock-mode
     - match: \b(?i:nowait)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.psql
     - include: comma-separators
     - include: pop-before-reserved-word
     - include: pop-before-statement-end
@@ -3724,7 +3726,7 @@ contexts:
   pgsql-maybe-concurrently-keyword:
     # see <refresh materialized view statement>, <create index statement>: [ CONCURRENTLY ]
     - match: \b(?i:concurrently)\b
-      scope: keyword.other.psql
+      scope: storage.modifier.psql
       pop: 1
     - include: else-pop
 

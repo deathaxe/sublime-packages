@@ -8200,7 +8200,7 @@ CREATE UNIQUE INDEX CONCURRENTLY IF NOT EXISTS index_name ON ONLY table_name
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.sql
 --            ^^^^^ keyword.other.sql
---                  ^^^^^^^^^^^^ keyword.other.psql
+--                  ^^^^^^^^^^^^ storage.modifier.psql
 --                               ^^ keyword.control.conditional.if.sql
 --                                  ^^^ keyword.operator.logical.sql
 --                                      ^^^^^^ support.function.sql
@@ -8219,7 +8219,7 @@ CREATE UNIQUE INDEX CONCURRENTLY IF EXISTS index_name ON ONLY table_name USING m
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.sql
 --            ^^^^^ keyword.other.sql
---                  ^^^^^^^^^^^^ keyword.other.psql
+--                  ^^^^^^^^^^^^ storage.modifier.psql
 --                               ^^ keyword.control.conditional.if.sql
 --                                  ^^^^^^ support.function.sql
 --                                         ^^^^^^^^^^ entity.name.struct.index.sql
@@ -8281,7 +8281,7 @@ CREATE INDEX CONCURRENTLY i ON t USING gin (a) WHERE a IS NOT NULL;
 --                                                                ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.sql
---           ^^^^^^^^^^^^ keyword.other.psql
+--           ^^^^^^^^^^^^ storage.modifier.psql
 --                        ^ entity.name.struct.index.sql
 --                          ^^ keyword.other.sql
 --                             ^ meta.table-name.sql
@@ -13402,7 +13402,7 @@ DROP INDEX CONCURRENTLY IF EXISTS i, s.j RESTRICT;
 --                                               ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^ keyword.other.sql
---         ^^^^^^^^^^^^ keyword.other.psql
+--         ^^^^^^^^^^^^ storage.modifier.psql
 --                      ^^ keyword.control.conditional.if.sql
 --                         ^^^^^^ support.function.sql
 --                                ^ meta.index-name.sql
@@ -13421,7 +13421,7 @@ DROP INDEX CONCURRENTLY i;
 --                       ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^ keyword.other.sql
---         ^^^^^^^^^^^^ keyword.other.psql
+--         ^^^^^^^^^^^^ storage.modifier.psql
 --                      ^ meta.index-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -15418,13 +15418,13 @@ LOCK TABLE ONLY t IN ACCESS EXCLUSIVE MODE NOWAIT;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
 --                                               ^ - meta.statement
 --   ^^^^^ keyword.other.sql
---         ^^^^ keyword.other.sql
+--         ^^^^ storage.modifier.psql
 --              ^ meta.table-name.sql
 --                ^^ keyword.other.sql
 --                   ^^^^^^ keyword.other.sql
 --                          ^^^^^^^^^ keyword.other.sql
 --                                    ^^^^ keyword.other.sql
---                                         ^^^^^^ keyword.other.sql
+--                                         ^^^^^^ storage.modifier.psql
 --                                               ^ punctuation.terminator.statement.sql
 
 -- <lock statement> ::= LOCK <table name>
@@ -15806,7 +15806,7 @@ REFRESH MATERIALIZED VIEW CONCURRENTLY mv;
 --                                       ^ - meta.statement
 --      ^^^^^^^^^^^^ keyword.other.sql
 --                   ^^^^ keyword.other.sql
---                        ^^^^^^^^^^^^ keyword.other.psql
+--                        ^^^^^^^^^^^^ storage.modifier.psql
 --                                     ^^ meta.table-name.sql
 --                                       ^ punctuation.terminator.statement.sql
 
@@ -15911,7 +15911,7 @@ REINDEX (VERBOSE) TABLE CONCURRENTLY t;
 --       ^^^^^^^ storage.modifier.psql
 --              ^ punctuation.section.group.end.sql
 --                ^^^^^ keyword.other.sql
---                      ^^^^^^^^^^^^ keyword.other.psql
+--                      ^^^^^^^^^^^^ storage.modifier.psql
 --                                   ^ meta.table-name.sql
 --                                    ^ punctuation.terminator.statement.sql
 
@@ -16743,8 +16743,8 @@ SELECT * FROM t FOR NO KEY UPDATE SKIP LOCKED;
 --                  ^^ keyword.other.sql
 --                     ^^^ keyword.other.sql
 --                         ^^^^^^ keyword.other.sql
---                                ^^^^ keyword.other.sql
---                                     ^^^^^^ keyword.other.sql
+--                                ^^^^ storage.modifier.sql
+--                                     ^^^^^^ storage.modifier.sql
 --                                           ^ punctuation.terminator.statement.sql
 
 -- SELECT <dollar-quoted string constant> , <dollar-quoted string constant> ,
@@ -17098,7 +17098,7 @@ SELECT lag(a) IGNORE NULLS OVER (ORDER BY b), first_value(a) RESPECT NULLS OVER 
 --        ^ punctuation.section.arguments.begin.sql
 --         ^ meta.column-name.sql
 --          ^ punctuation.section.arguments.end.sql
---            ^^^^^^ keyword.other.sql
+--            ^^^^^^ storage.modifier.sql
 --                   ^^^^^ keyword.other.sql
 --                         ^^^^ keyword.other.sql
 --                              ^ punctuation.section.group.begin.sql
@@ -17111,7 +17111,7 @@ SELECT lag(a) IGNORE NULLS OVER (ORDER BY b), first_value(a) RESPECT NULLS OVER 
 --                                                       ^ punctuation.section.arguments.begin.sql
 --                                                        ^ meta.column-name.sql
 --                                                         ^ punctuation.section.arguments.end.sql
---                                                           ^^^^^^^ keyword.other.sql
+--                                                           ^^^^^^^ storage.modifier.sql
 --                                                                   ^^^^^ keyword.other.sql
 --                                                                         ^^^^ keyword.other.sql
 --                                                                              ^ meta.window-name.sql
@@ -17228,7 +17228,7 @@ SELECT * FROM t FOR UPDATE NOWAIT;
 --            ^ meta.table-name.sql
 --              ^^^ keyword.other.sql
 --                  ^^^^^^ keyword.other.sql
---                         ^^^^^^ keyword.other.sql
+--                         ^^^^^^ storage.modifier.sql
 --                               ^ punctuation.terminator.statement.sql
 
 -- SELECT ... FOR KEY SHARE

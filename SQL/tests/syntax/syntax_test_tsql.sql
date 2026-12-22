@@ -18536,7 +18536,7 @@ FETCH NEXT 10 ROWS ONLY
 --    ^^^^ keyword.other.sql
 --         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^ keyword.other.sql
+--                 ^^^^ storage.modifier.sql
 FETCH NEXT FROM c INTO @a;
 -- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.select
@@ -23342,7 +23342,7 @@ SELECT a FROM t ORDER BY a OFFSET @o ROWS FETCH NEXT @n ROWS ONLY;
 --                                              ^^^^ keyword.other.sql
 --                                                   ^^ variable.other.readwrite.sql
 --                                                      ^^^^ keyword.other.sql
---                                                           ^^^^ keyword.other.sql
+--                                                           ^^^^ storage.modifier.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<like wildcard> ...'
