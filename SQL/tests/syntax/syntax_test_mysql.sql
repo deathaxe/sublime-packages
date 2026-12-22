@@ -3093,7 +3093,7 @@ ALTER USER u DISCARD OLD PASSWORD;
 --                               ^ - meta.statement
 --           ^^^^^^^ keyword.other.verb.sql
 --                   ^^^ keyword.other.sql - keyword.other.verb
---                       ^^^^^^^^ keyword.other.sql - keyword.other.verb
+--                       ^^^^^^^^ variable.parameter.sql - keyword.other.verb
 
 -- ALTER USER <role name> ADD <factor> <authentication option>
 ALTER USER u ADD 2 FACTOR IDENTIFIED BY 'x' ADD 3 FACTOR IDENTIFIED BY 'y';
@@ -3290,7 +3290,7 @@ SET GLOBAL x = 1;
 -- ALTER USER <role name> <factor> FINISH REGISTRATION (unterminated, followed by SET NAMES)
 ALTER USER u 2 FACTOR FINISH REGISTRATION
 SET NAMES utf8mb4;
---  ^^^^^ meta.statement.set.sql keyword.other.sql
+--  ^^^^^ meta.statement.set.sql variable.parameter.sql
 --        ^^^^^^^ meta.statement.set.sql constant.other.sql
 
 -- ALTER TABLE <table name> CONVERT TO CHARSET <charset name> COLLATE <collation name> , FORCE
@@ -3664,24 +3664,24 @@ ALTER USER IF EXISTS
     PASSWORD EXPIRE DEFAULT
 -- <- meta.statement.alter.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
---  ^^^^^^^^ keyword.other.sql
---           ^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
+--           ^^^^^^ variable.parameter.sql
 --                  ^^^^^^^ constant.language.default.sql
 
 -- <password option> ::= PASSWORD EXPIRE NEVER
     PASSWORD EXPIRE NEVER
 -- <- meta.statement.alter.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
---  ^^^^^^^^ keyword.other.sql
---           ^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
+--           ^^^^^^ variable.parameter.sql
 --                  ^^^^^ constant.language.sql
 
 -- <password option> ::= PASSWORD EXPIRE INTERVAL <unsigned integer> DAY
     PASSWORD EXPIRE INTERVAL 5 DAY
 -- <- meta.statement.alter.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
---  ^^^^^^^^ keyword.other.sql
---           ^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
+--           ^^^^^^ variable.parameter.sql
 --                  ^^^^^^^^ storage.type.interval.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^^^ keyword.other.unit.sql
@@ -3760,11 +3760,11 @@ ALTER USER u PASSWORD HISTORY 5 PASSWORD REUSE INTERVAL 30 DAY COMMENT 'x';
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.sql
 --         ^ meta.role-name.sql
---           ^^^^^^^^ keyword.other.sql
---                    ^^^^^^^ keyword.other.sql
+--           ^^^^^^^^ variable.parameter.sql
+--                    ^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                              ^^^^^^^^ keyword.other.sql
---                                       ^^^^^ keyword.other.sql
+--                              ^^^^^^^^ variable.parameter.sql
+--                                       ^^^^^ variable.parameter.sql
 --                                             ^^^^^^^^ storage.type.interval.sql
 --                                                      ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^^^ keyword.other.unit.sql
@@ -3845,8 +3845,8 @@ ALTER USER u IDENTIFIED BY 'x' PASSWORD EXPIRE;
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                          ^ meta.string.sql string.quoted.single.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                             ^^^^^^^^ keyword.other.sql
---                                      ^^^^^^ keyword.other.sql
+--                             ^^^^^^^^ variable.parameter.sql
+--                                      ^^^^^^ variable.parameter.sql
 --                                            ^ punctuation.terminator.statement.sql
 
 -- ALTER USER <account name> IDENTIFIED BY <string literal> REPLACE <string literal> RETAIN CURRENT PASSWORD
@@ -3881,8 +3881,8 @@ ALTER USER u PASSWORD REQUIRE CURRENT OPTIONAL;
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.sql
 --         ^ meta.role-name.sql
---           ^^^^^^^^ keyword.other.sql
---                    ^^^^^^^ keyword.other.sql
+--           ^^^^^^^^ variable.parameter.sql
+--                    ^^^^^^^ variable.parameter.sql
 --                            ^^^^^^^ keyword.other.sql
 --                                    ^^^^^^^^ constant.language.sql
 --                                            ^ punctuation.terminator.statement.sql
@@ -3896,8 +3896,8 @@ ALTER USER u PASSWORD REQUIRE CURRENT DEFAULT;
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.sql
 --         ^ meta.role-name.sql
---           ^^^^^^^^ keyword.other.sql
---                    ^^^^^^^ keyword.other.sql
+--           ^^^^^^^^ variable.parameter.sql
+--                    ^^^^^^^ variable.parameter.sql
 --                            ^^^^^^^ keyword.other.sql
 --                                    ^^^^^^^ constant.language.default.sql
 --                                           ^ punctuation.terminator.statement.sql
@@ -9993,24 +9993,24 @@ CREATE USER IF NOT EXISTS
     PASSWORD EXPIRE DEFAULT
 -- <- meta.statement.create.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
---  ^^^^^^^^ keyword.other.sql
---           ^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
+--           ^^^^^^ variable.parameter.sql
 --                  ^^^^^^^ constant.language.default.sql
 
 -- <password option> ::= PASSWORD EXPIRE NEVER
     PASSWORD EXPIRE NEVER
 -- <- meta.statement.create.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
---  ^^^^^^^^ keyword.other.sql
---           ^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
+--           ^^^^^^ variable.parameter.sql
 --                  ^^^^^ constant.language.sql
 
 -- <password option> ::= PASSWORD EXPIRE INTERVAL <unsigned integer> DAY
     PASSWORD EXPIRE INTERVAL 5 DAY
 -- <- meta.statement.create.sql meta.role.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
---  ^^^^^^^^ keyword.other.sql
---           ^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
+--           ^^^^^^ variable.parameter.sql
 --                  ^^^^^^^^ storage.type.interval.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^^^ keyword.other.unit.sql
@@ -11501,11 +11501,11 @@ CREATE USER u PASSWORD HISTORY DEFAULT PASSWORD REUSE INTERVAL 30 DAY;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
---            ^^^^^^^^ keyword.other.sql
---                     ^^^^^^^ keyword.other.sql
+--            ^^^^^^^^ variable.parameter.sql
+--                     ^^^^^^^ variable.parameter.sql
 --                             ^^^^^^^ constant.language.default.sql
---                                     ^^^^^^^^ keyword.other.sql
---                                              ^^^^^ keyword.other.sql
+--                                     ^^^^^^^^ variable.parameter.sql
+--                                              ^^^^^ variable.parameter.sql
 --                                                    ^^^^^^^^ storage.type.interval.sql
 --                                                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                ^^^ keyword.other.unit.sql
@@ -14105,7 +14105,7 @@ GRANT SELECT ON *.* TO u AS admin WITH ROLE DEFAULT;
 --                       ^^ keyword.operator.assignment.as.sql
 --                          ^^^^^ meta.role-name.sql
 --                                ^^^^ keyword.other.sql
---                                     ^^^^ keyword.other.sql
+--                                     ^^^^ variable.parameter.sql
 --                                          ^^^^^^^ constant.language.default.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
@@ -14178,7 +14178,7 @@ GRANT SELECT ON db.* TO u
   ROLE
 -- <- meta.statement.grant.sql meta.clause.with.sql
 -- ^^^ meta.statement.grant.sql meta.clause.with.sql
--- ^^^ keyword.other.sql
+-- ^^^ variable.parameter.sql
   ALL
 -- <- meta.statement.grant.sql meta.clause.with.sql
 -- ^^ meta.statement.grant.sql meta.clause.with.sql
@@ -18776,7 +18776,7 @@ SET PASSWORD =
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^ meta.statement.set.sql
 -- ^ - keyword
---  ^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
 --          ^ - keyword
 --           ^ keyword.operator.assignment.sql
 
@@ -18785,7 +18785,7 @@ SET PASSWORD FOR user1@localhost =
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 -- ^ - keyword
---  ^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
 --          ^ - keyword
 --           ^^^ keyword.other.sql
 --               ^^^^^^^^^^^^^^^ meta.role-name.sql
@@ -18796,7 +18796,7 @@ SET PASSWORD FOR user1@localhost =
 SET PASSWORD = PASSWORD('some password')
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
 --           ^ keyword.operator.assignment.sql
 --             ^^^^^^^^ meta.function-call - meta.group
 --             ^^^^^^^^ support.function.sql
@@ -18810,7 +18810,7 @@ SET PASSWORD = OLD_PASSWORD('some password');
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                          ^ - meta.statement
---  ^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
 --           ^ keyword.operator.assignment.sql
 --             ^^^^^^^^^^^^ meta.function-call - meta.group
 --             ^^^^^^^^^^^^ support.function.sql
@@ -18825,7 +18825,7 @@ SET PASSWORD for `user@`@'%' = 'encrypted password';
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                                 ^ - meta.statement
---  ^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
 --           ^^^ keyword.other.sql
 --               ^^^^^^^^^^^ meta.role-name.sql
 --               ^ punctuation.definition.identifier.begin.sql
@@ -18842,38 +18842,38 @@ SET PASSWORD for `user@`@'%' = 'encrypted password';
 SET ROLE NONE
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^ meta.statement.set.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^^^^ constant.language.null.sql
 
 -- <set role statement> ::= SET ROLE <role name>
 SET ROLE role
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^ meta.statement.set.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^^^^ meta.role-name.sql
 
 -- <set default role statement> ::= SET DEFAULT ROLE NONE
 SET DEFAULT ROLE NONE
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^ keyword.other.sql
---          ^^^^ keyword.other.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^ variable.parameter.sql
 --               ^^^^ constant.language.null.sql
 
 -- <set default role statement> ::= SET DEFAULT ROLE <role name>
 SET DEFAULT ROLE role
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^ keyword.other.sql
---          ^^^^ keyword.other.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^ variable.parameter.sql
 --               ^^^^ meta.role-name.sql
 
 -- <set default role statement> ::= SET DEFAULT ROLE NONE FOR <account name>
 SET DEFAULT ROLE NONE FOR user@host
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^ keyword.other.sql
---          ^^^^ keyword.other.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^ variable.parameter.sql
 --               ^^^^ constant.language.null.sql
 --                    ^^^ keyword.other.sql
 --                        ^^^^^^^^^ meta.role-name.sql
@@ -18883,8 +18883,8 @@ SET DEFAULT ROLE NONE FOR user@host
 SET DEFAULT ROLE role FOR user@host
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^ keyword.other.sql
---          ^^^^ keyword.other.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^ variable.parameter.sql
 --               ^^^^ meta.role-name.sql
 --                    ^^^ keyword.other.sql
 --                        ^^^^^^^^^ meta.role-name.sql
@@ -19102,7 +19102,7 @@ SET PASSWORD = 'new';
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                  ^ - meta.statement
---  ^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
 --           ^ keyword.operator.assignment.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --              ^^^ meta.string.sql string.quoted.single.sql
@@ -19157,8 +19157,8 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                            ^ - meta.statement
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
---                        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
 --                              ^^^^ constant.language.transaction.sql
 --                                   ^^^^^^^^^ constant.language.transaction.sql
 --                                            ^ punctuation.terminator.statement.sql
@@ -19191,7 +19191,7 @@ SET PASSWORD FOR u TO RANDOM REPLACE 'old' RETAIN CURRENT PASSWORD;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                                                ^ - meta.statement
---  ^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
 --           ^^^ keyword.other.sql
 --               ^ meta.role-name.sql
 --                 ^^ keyword.other.sql
@@ -19210,7 +19210,7 @@ SET ROLE ALL EXCEPT r1, r2;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                        ^ - meta.statement
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^^^ constant.language.sql
 --           ^^^^^^ keyword.other.sql
 --                  ^^ meta.role-name.sql
@@ -19223,7 +19223,7 @@ SET ROLE DEFAULT;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^ meta.statement.set.sql
 --              ^ - meta.statement
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^^^^^^^ constant.language.default.sql
 --              ^ punctuation.terminator.statement.sql
 
@@ -19232,7 +19232,7 @@ SET ROLE r1, r2;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^ meta.statement.set.sql
 --             ^ - meta.statement
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^^ meta.role-name.sql
 --         ^ punctuation.separator.sequence.sql
 --           ^^ meta.role-name.sql
@@ -19243,8 +19243,8 @@ SET DEFAULT ROLE ALL TO u1, u2;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                            ^ - meta.statement
---  ^^^^^^^ keyword.other.sql
---          ^^^^ keyword.other.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^ variable.parameter.sql
 --               ^^^ constant.language.sql
 --                   ^^ keyword.other.sql
 --                      ^^ meta.role-name.sql
@@ -19257,8 +19257,8 @@ SET DEFAULT ROLE r1, r2 TO u;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                          ^ - meta.statement
---  ^^^^^^^ keyword.other.sql
---          ^^^^ keyword.other.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^ variable.parameter.sql
 --               ^^ meta.role-name.sql
 --                 ^ punctuation.separator.sequence.sql
 --                   ^^ meta.role-name.sql
@@ -19283,11 +19283,11 @@ SET
   DEFAULT
 -- <- meta.statement.set.sql
 -- ^^^^^^ meta.statement.set.sql
--- ^^^^^^ keyword.other.sql
+-- ^^^^^^ variable.parameter.sql
   ROLE r1
 -- <- meta.statement.set.sql
 -- ^^^^^^ meta.statement.set.sql
--- ^^^ keyword.other.sql
+-- ^^^ variable.parameter.sql
 --     ^^ meta.role-name.sql
   TO u;
 -- <- meta.statement.set.sql
@@ -19302,7 +19302,7 @@ SET NAMES utf8mb4 COLLATE utf8mb4_bin;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                   ^ - meta.statement
---  ^^^^^ keyword.other.sql
+--  ^^^^^ variable.parameter.sql
 --        ^^^^^^^ constant.other.sql
 --                ^^^^^^^ keyword.other.sql
 --                        ^^^^^^^^^^^ constant.other.sql
@@ -19313,8 +19313,8 @@ SET CHARACTER SET DEFAULT;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                       ^ - meta.statement
---  ^^^^^^^^^ keyword.other.sql
---            ^^^ keyword.other.sql
+--  ^^^^^^^^^ variable.parameter.sql
+--            ^^^ variable.parameter.sql
 --                ^^^^^^^ constant.language.default.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -19334,7 +19334,7 @@ SET NAMES 'utf8mb4' COLLATE 'utf8mb4_bin';
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                       ^ - meta.statement
---  ^^^^^ keyword.other.sql
+--  ^^^^^ variable.parameter.sql
 --        ^ constant.other.sql punctuation.definition.identifier.begin.sql
 --         ^^^^^^^ constant.other.sql
 --                ^ constant.other.sql punctuation.definition.identifier.end.sql
@@ -19349,7 +19349,7 @@ SET PASSWORD = 'new' REPLACE 'old' RETAIN CURRENT PASSWORD;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                                        ^ - meta.statement
---  ^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^ variable.parameter.sql
 --           ^ keyword.operator.assignment.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --              ^^^ meta.string.sql string.quoted.single.sql

@@ -27842,8 +27842,8 @@ set transaction isolation level read committed;
 --                                            ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
---                        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
 --                              ^^^^ constant.language.transaction.sql
 --                                   ^^^^^^^^^ constant.language.transaction.sql
 --                                            ^ punctuation.terminator.statement.sql
@@ -27887,8 +27887,8 @@ SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 --                                              ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
---                        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
 --                              ^^^^ constant.language.transaction.sql
 --                                   ^^^^^^^^^^^ constant.language.transaction.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -27900,8 +27900,8 @@ SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 --                                             ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
---                        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
 --                              ^^^^^^^^^^ constant.language.transaction.sql
 --                                         ^^^^ constant.language.transaction.sql
 --                                             ^ punctuation.terminator.statement.sql
@@ -27913,8 +27913,8 @@ SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 --                                      ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
---                        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
 --                              ^^^^^^^^ constant.language.transaction.tsql
 --                                      ^ punctuation.terminator.statement.sql
 
@@ -27925,8 +27925,8 @@ SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 --                                          ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
---                        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
 --                              ^^^^^^^^^^^^ constant.language.transaction.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -28033,11 +28033,11 @@ SET TRANSACTION
     ISOLATION
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^ meta.statement.set.sql
---  ^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^ variable.parameter.sql
     LEVEL
 -- <- meta.statement.set.sql
 --^^^^^^^ meta.statement.set.sql
---  ^^^^^ keyword.other.sql
+--  ^^^^^ variable.parameter.sql
     SNAPSHOT;
 -- <- meta.statement.set.sql
 --^^^^^^^^^^ meta.statement.set.sql

@@ -17149,8 +17149,8 @@ SET TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY;
 --                                                     ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
---                        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
 --                              ^^^^^^^^^^^^ constant.language.transaction.sql
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^^^^ constant.language.transaction.sql
@@ -17163,7 +17163,7 @@ SET SCHEMA 'app';
 --^^^^^^^^^^^^^^ meta.statement.set.sql
 --              ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^ keyword.other.sql
+--  ^^^^^^ variable.parameter.sql
 --         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --          ^^^ meta.string.sql string.quoted.single.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -17175,7 +17175,7 @@ SET ROLE r;
 --^^^^^^^^ meta.statement.set.sql
 --        ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^ meta.role-name.sql
 --        ^ punctuation.terminator.statement.sql
 
@@ -17186,7 +17186,7 @@ SET SESSION AUTHORIZATION 'u';
 --                           ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^ storage.modifier.sql
---          ^^^^^^^^^^^^^ keyword.other.sql
+--          ^^^^^^^^^^^^^ variable.parameter.sql
 --                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                         ^ meta.string.sql string.quoted.single.sql
 --                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -17198,8 +17198,8 @@ SET TIME ZONE LOCAL;
 --^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                 ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^ keyword.other.sql
---       ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
+--       ^^^^ variable.parameter.sql
 --            ^^^^^ constant.language.sql
 --                 ^ punctuation.terminator.statement.sql
 
@@ -17222,8 +17222,8 @@ SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 --                                              ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
---                        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
 --                              ^^^^ constant.language.transaction.sql
 --                                   ^^^^^^^^^^^ constant.language.transaction.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -17238,8 +17238,8 @@ SET SESSION CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 --          ^^^^^^^^^^^^^^^ keyword.other.sql
 --                          ^^ keyword.operator.assignment.as.sql
 --                             ^^^^^^^^^^^ keyword.other.sql
---                                         ^^^^^^^^^ keyword.other.sql
---                                                   ^^^^^ keyword.other.sql
+--                                         ^^^^^^^^^ variable.parameter.sql
+--                                                   ^^^^^ variable.parameter.sql
 --                                                         ^^^^^^^^^^ constant.language.transaction.sql
 --                                                                    ^^^^ constant.language.transaction.sql
 --                                                                        ^ punctuation.terminator.statement.sql
@@ -17250,7 +17250,7 @@ SET CATALOG 'cat';
 --^^^^^^^^^^^^^^^ meta.statement.set.sql
 --               ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^ keyword.other.sql
+--  ^^^^^^^ variable.parameter.sql
 --          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --           ^^^ meta.string.sql string.quoted.single.sql
 --              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -17262,7 +17262,7 @@ SET NAMES 'utf8';
 --^^^^^^^^^^^^^^ meta.statement.set.sql
 --              ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^ keyword.other.sql
+--  ^^^^^ variable.parameter.sql
 --        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --         ^^^^ meta.string.sql string.quoted.single.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -17274,7 +17274,7 @@ SET PATH 's1, s2';
 --^^^^^^^^^^^^^^^ meta.statement.set.sql
 --               ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --        ^^^ meta.string.sql string.quoted.single.sql
 --            ^^ meta.string.sql string.quoted.single.sql
@@ -17287,8 +17287,8 @@ SET TIME ZONE INTERVAL '+02:00' HOUR TO MINUTE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                            ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^ keyword.other.sql
---       ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
+--       ^^^^ variable.parameter.sql
 --            ^^^^^^^^ storage.type.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^^^^^^ meta.string.sql string.quoted.single.sql
@@ -17347,7 +17347,7 @@ SET ROLE NONE;
 --^^^^^^^^^^^ meta.statement.set.sql
 --           ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^^^^ constant.language.null.sql
 --           ^ punctuation.terminator.statement.sql
 
@@ -17356,12 +17356,12 @@ SET TIME
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
     ZONE LOCAL;
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^ meta.statement.set.sql
 --            ^ - meta.statement
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^^^^^ constant.language.sql
 --            ^ punctuation.terminator.statement.sql
 SET TRANSACTION ISOLATION
@@ -17369,12 +17369,12 @@ SET TRANSACTION ISOLATION
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
     LEVEL SERIALIZABLE;
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                    ^ - meta.statement
---  ^^^^^ keyword.other.sql
+--  ^^^^^ variable.parameter.sql
 --        ^^^^^^^^^^^^ constant.language.transaction.sql
 --                    ^ punctuation.terminator.statement.sql
 
@@ -17390,8 +17390,8 @@ CHARACTERISTICS AS TRANSACTION ISOLATION LEVEL READ
 --^^^^^^^^^^^^^ keyword.other.sql
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^^^^^^ keyword.other.sql
---                             ^^^^^^^^^ keyword.other.sql
---                                       ^^^^^ keyword.other.sql
+--                             ^^^^^^^^^ variable.parameter.sql
+--                                       ^^^^^ variable.parameter.sql
 --                                             ^^^^ constant.language.transaction.sql
 COMMITTED;
 -- <- meta.statement.set.sql constant.language.transaction.sql
@@ -17451,8 +17451,8 @@ SET DEFAULT TRANSFORM GROUP g ;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                            ^ - meta.statement
---  ^^^^^^^ keyword.other.sql
---          ^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^ variable.parameter.sql
+--          ^^^^^^^^^ variable.parameter.sql
 --                    ^^^^^ keyword.other.sql
 --                          ^ meta.group-name.sql
 
@@ -17461,7 +17461,7 @@ SET TRANSFORM GROUP FOR TYPE s.t g ;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                 ^ - meta.statement
---  ^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^ variable.parameter.sql
 --            ^^^^^ keyword.other.sql
 --                  ^^^ keyword.other.sql
 --                      ^^^^ keyword.other.sql
@@ -17474,7 +17474,7 @@ SET COLLATION 'de_DE' FOR cs1 , cs2 ;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                  ^ - meta.statement
---  ^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^ variable.parameter.sql
 --            ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                    ^^^ keyword.other.sql
 --                        ^^^ meta.other-name.sql
@@ -17486,16 +17486,16 @@ SET NO COLLATION ;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^ meta.statement.set.sql
 --               ^ - meta.statement
---  ^^ keyword.other.sql
---     ^^^^^^^^^ keyword.other.sql
+--  ^^ storage.modifier.sql
+--     ^^^^^^^^^ variable.parameter.sql
 
 -- SET NO COLLATION FOR <character set specification>
 SET NO COLLATION FOR cs ;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                      ^ - meta.statement
---  ^^ keyword.other.sql
---     ^^^^^^^^^ keyword.other.sql
+--  ^^ storage.modifier.sql
+--     ^^^^^^^^^ variable.parameter.sql
 --               ^^^ keyword.other.sql
 --                   ^^ meta.other-name.sql
 
@@ -17557,8 +17557,8 @@ START TRANSACTION ISOLATION LEVEL READ COMMITTED, READ WRITE;
 --                                                          ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.sql
---                ^^^^^^^^^ keyword.other.sql
---                          ^^^^^ keyword.other.sql
+--                ^^^^^^^^^ variable.parameter.sql
+--                          ^^^^^ variable.parameter.sql
 --                                ^^^^ constant.language.transaction.sql
 --                                     ^^^^^^^^^ constant.language.transaction.sql
 --                                              ^ punctuation.separator.sequence.sql
@@ -17573,8 +17573,8 @@ START TRANSACTION ISOLATION LEVEL REPEATABLE READ, DIAGNOSTICS SIZE 5;
 --                                                                   ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.sql
---                ^^^^^^^^^ keyword.other.sql
---                          ^^^^^ keyword.other.sql
+--                ^^^^^^^^^ variable.parameter.sql
+--                          ^^^^^ variable.parameter.sql
 --                                ^^^^^^^^^^ constant.language.transaction.sql
 --                                           ^^^^ constant.language.transaction.sql
 --                                               ^ punctuation.separator.sequence.sql
@@ -17590,8 +17590,8 @@ START TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 --                                                ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.sql
---                ^^^^^^^^^ keyword.other.sql
---                          ^^^^^ keyword.other.sql
+--                ^^^^^^^^^ variable.parameter.sql
+--                          ^^^^^ variable.parameter.sql
 --                                ^^^^ constant.language.transaction.sql
 --                                     ^^^^^^^^^^^ constant.language.transaction.sql
 --                                                ^ punctuation.terminator.statement.sql

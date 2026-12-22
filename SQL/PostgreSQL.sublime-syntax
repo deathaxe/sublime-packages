@@ -3117,7 +3117,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-set-session-authorization.html
     - meta_prepend: true
     - match: \b(?i:authorization)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: pgsql-expect-session-authorization-value
 
   pgsql-expect-session-authorization-value:
@@ -3869,13 +3869,13 @@ contexts:
     #   | TIME ZONE | SESSION AUTHORIZATION
     - include: all-constant
     - match: \b(?i:time|session)\b
-      scope: constant.language.psql
+      scope: variable.parameter.sql
       set: pgsql-maybe-special-setting-name-keyword
     - include: expect-variable-name
 
   pgsql-maybe-special-setting-name-keyword:
     - match: \b(?i:zone|authorization)\b
-      scope: constant.language.psql
+      scope: variable.parameter.sql
       pop: 1
     - include: else-pop
 

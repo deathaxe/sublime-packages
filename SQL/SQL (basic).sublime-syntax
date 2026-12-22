@@ -3054,14 +3054,14 @@ contexts:
     # <set local time zone statement> ::= SET TIME ZONE <set time zone value>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-local-time-zone-statement
     - match: \b(?i:time)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: inside-set-time-zone-clause
     # <set role statement> ::= SET ROLE <role specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-role-statement
     # <role specification> ::= <expression> | NONE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-specification
     - match: \b(?i:role)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: expect-set-role-value
     # <set constraints mode statement> ::=
     #   SET CONSTRAINTS <constraint name list> { DEFERRED | IMMEDIATE }
@@ -3090,7 +3090,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-path-characteristic
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-user-identifier-statement
     - match: \b{{set_statement_targets}}\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       pop: 1
     # <set transform group statement> ::= SET <transform group characteristic>
     # <transform group characteristic> ::= DEFAULT TRANSFORM GROUP <expression>
@@ -3098,9 +3098,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-transform-group-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transform-group-characteristic
     - match: \b(?i:default)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
     - match: \b(?i:transform)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: maybe-set-transform-group-keyword
     # <set session collation statement> ::= SET COLLATION <collation specification>
     #   [ FOR <character set specification list> ]
@@ -3108,12 +3108,12 @@ contexts:
     #   | SET NO COLLATION [ FOR <character set specification list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-collation-statement
     - match: \b(?i:collation)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set:
         - maybe-character-set-for-clause
         - maybe-simple-value
     - match: \b(?i:no)\b
-      scope: keyword.other.sql
+      scope: storage.modifier.sql
       set: maybe-no-collation-keyword
     # <set connection statement> ::= SET CONNECTION <connection object>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-connection-statement
@@ -3182,7 +3182,7 @@ contexts:
     #   | <set session user identifier statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-characteristics-statement
     - match: \b(?i:authorization)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       pop: 1
     - match: \b(?i:characteristics)\b
       scope: keyword.other.sql
@@ -3204,7 +3204,7 @@ contexts:
 
   inside-set-time-zone-clause:
     - match: \b(?i:zone)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: maybe-set-time-zone-value
     - include: else-pop
 
@@ -3218,7 +3218,7 @@ contexts:
 
   maybe-no-collation-keyword:
     - match: \b(?i:collation)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: maybe-character-set-for-clause
     - include: else-pop
 
@@ -5440,7 +5440,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-access-mode
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#diagnostics-size
     - match: \b(?i:isolation)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       push: maybe-isolation-level-keyword
     - match: \b{{transaction_mode_constants}}\b
       scope: constant.language.transaction.sql
@@ -5451,7 +5451,7 @@ contexts:
 
   maybe-isolation-level-keyword:
     - match: \b(?i:level)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       pop: 1
     - include: else-pop
 

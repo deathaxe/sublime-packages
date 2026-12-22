@@ -1534,15 +1534,15 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/set-names.html
     # https://dev.mysql.com/doc/refman/26.10/en/set-character-set.html
     - match: \b(?i:names|charset)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: mysql-inside-set-names-clause
     - match: \b(?i:character)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: mysql-inside-set-character-set-clause
 
   mysql-inside-set-character-set-clause:
     - match: \b(?i:set)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: mysql-inside-set-names-clause
     - include: else-pop
 
@@ -1559,7 +1559,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/set-password.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-password
     - match: \b(?i:password)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-set-password-option-list
         - mysql-maybe-set-password-value
@@ -1595,7 +1595,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/set-role.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-role
     - match: \b(?i:role)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set:
         - mysql-set-role-list
         - maybe-default-constant
@@ -1605,12 +1605,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/set-default-role.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-default-role
     - match: \b(?i:default)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: mysql-inside-set-default-role-clause
 
   mysql-inside-set-default-role-clause:
     - match: \b(?i:role)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-set-default-role-to
         - maybe-role-name-list
@@ -2881,7 +2881,7 @@ contexts:
     #   | PASSWORD_LOCK_TIME { <unsigned integer> | UNBOUNDED }
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:password)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       push: mysql-inside-user-password-clause
     - match: \b(?i:failed_login_attempts|password_lock_time)\b
       scope: variable.parameter.sql
@@ -2897,7 +2897,7 @@ contexts:
 
   mysql-inside-user-password-clause:
     - match: \b(?i:expire|history|reuse|require)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
       set: mysql-maybe-user-password-option-value
     - include: else-pop
 

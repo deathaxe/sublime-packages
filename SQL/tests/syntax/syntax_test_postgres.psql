@@ -3519,8 +3519,8 @@ BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY;
 --                                                       ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.sql
---                ^^^^^^^^^ keyword.other.sql
---                          ^^^^^ keyword.other.sql
+--                ^^^^^^^^^ variable.parameter.sql
+--                          ^^^^^ variable.parameter.sql
 --                                ^^^^^^^^^^^^ constant.language.transaction.sql
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^ constant.language.transaction.sql
@@ -17702,7 +17702,7 @@ SET ROLE bob;
 --^^^^^^^^^^ meta.statement.set.sql
 --          ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^^^ meta.role-name.sql
 --          ^ punctuation.terminator.statement.sql
 
@@ -17735,8 +17735,8 @@ SET TIME ZONE 'UTC';
 --^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                 ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^ keyword.other.sql
---       ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
+--       ^^^^ variable.parameter.sql
 --            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^^^ meta.string.sql string.quoted.single.sql
 --                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -17748,7 +17748,7 @@ SET SCHEMA 'app';
 --^^^^^^^^^^^^^^ meta.statement.set.sql
 --              ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^ keyword.other.sql
+--  ^^^^^^ variable.parameter.sql
 --         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --          ^^^ meta.string.sql string.quoted.single.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -17760,7 +17760,7 @@ SET NAMES 'UTF8';
 --^^^^^^^^^^^^^^ meta.statement.set.sql
 --              ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^ keyword.other.sql
+--  ^^^^^ variable.parameter.sql
 --        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --         ^^^^ meta.string.sql string.quoted.single.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -17776,7 +17776,7 @@ SET SESSION
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                   ^ - meta.statement
---  ^^^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^^^ variable.parameter.sql
 --                ^^^ meta.role-name.sql
 --                   ^ punctuation.terminator.statement.sql
 
@@ -17787,7 +17787,7 @@ SET SESSION AUTHORIZATION DEFAULT;
 --                               ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^ storage.modifier.psql
---          ^^^^^^^^^^^^^ keyword.other.sql
+--          ^^^^^^^^^^^^^ variable.parameter.sql
 --                        ^^^^^^^ constant.language.default.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -17798,7 +17798,7 @@ SET SESSION ROLE NONE;
 --                   ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^ storage.modifier.psql
---          ^^^^ keyword.other.sql
+--          ^^^^ variable.parameter.sql
 --               ^^^^ constant.language.null.sql
 --                   ^ punctuation.terminator.statement.sql
 
@@ -17809,8 +17809,8 @@ SET LOCAL TIME ZONE LOCAL;
 --                       ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^ storage.modifier.psql
---        ^^^^ keyword.other.sql
---             ^^^^ keyword.other.sql
+--        ^^^^ variable.parameter.sql
+--             ^^^^ variable.parameter.sql
 --                  ^^^^^ constant.language.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -17821,8 +17821,8 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED, DEFERRABLE;
 --                                                        ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^ keyword.other.sql
---              ^^^^^^^^^ keyword.other.sql
---                        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
 --                              ^^^^ constant.language.transaction.sql
 --                                   ^^^^^^^^^ constant.language.transaction.sql
 --                                            ^ punctuation.separator.sequence.sql
@@ -17887,8 +17887,8 @@ SHOW TIME ZONE;
 --^^^^^^^^^^^^ meta.statement.show.sql
 --            ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^ constant.language.psql
---        ^^^^ constant.language.psql
+--   ^^^^ variable.parameter.sql
+--        ^^^^ variable.parameter.sql
 --            ^ punctuation.terminator.statement.sql
 
 -- SHOW SESSION AUTHORIZATION
@@ -17897,8 +17897,8 @@ SHOW SESSION AUTHORIZATION;
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --                        ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^^^ constant.language.psql
---           ^^^^^^^^^^^^^ constant.language.psql
+--   ^^^^^^^ variable.parameter.sql
+--           ^^^^^^^^^^^^^ variable.parameter.sql
 --                        ^ punctuation.terminator.statement.sql
 
 -- SHOW TIME ZONE
@@ -17906,12 +17906,12 @@ SHOW TIME
 -- <- meta.statement.show.sql keyword.other.verb.sql
 --^^^^^^^ meta.statement.show.sql
 --^^ keyword.other.verb.sql
---   ^^^^ constant.language.psql
+--   ^^^^ variable.parameter.sql
     ZONE;
 -- <- meta.statement.show.sql
 --^^^^^^ meta.statement.show.sql
 --      ^ - meta.statement
---  ^^^^ constant.language.psql
+--  ^^^^ variable.parameter.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
