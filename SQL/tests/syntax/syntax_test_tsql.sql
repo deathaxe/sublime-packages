@@ -5497,6 +5497,13 @@ SELECT * FROM t WHERE c = 'x';
 --            ^ meta.table-name.sql
 --                        ^^^ meta.string.sql string.quoted.single.sql
 
+-- ALTER WORKLOAD GROUP <workload group name> (recovers at a clause of another statement)
+ALTER WORKLOAD GROUP g WHERE a = 1;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--             ^^^^^^^^ meta.statement.alter.sql meta.workload-group.sql
+--                     ^^^^^^^^^^^ - meta.statement - meta.workload-group
+--                     ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER XML SCHEMA COLLECTION statements
 -- ----------------------------------------------------------------------------
@@ -14689,6 +14696,20 @@ CREATE USER u
 --  ^ meta.other-name.sql
 --   ^ punctuation.terminator.statement.sql
 
+-- CREATE USER <user name> FOR (incomplete)
+CREATE USER u FOR;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--     ^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--               ^ punctuation.terminator.statement.sql - meta.statement
+--            ^^^ keyword.other.sql
+
+-- CREATE USER <user name> WITHOUT (incomplete)
+CREATE USER u WITHOUT;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--     ^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause
+--            ^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.without.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------
@@ -14863,6 +14884,14 @@ WITH q AS (SELECT 1 AS a) SELECT a FROM q;
 --                                 ^^^^ keyword.other.sql
 --                                      ^ meta.table-name.sql
 --                                       ^ punctuation.terminator.statement.sql
+
+-- CREATE WORKLOAD CLASSIFIER <workload classifier name> <enable trigger statement> (unterminated)
+CREATE WORKLOAD CLASSIFIER c ENABLE TRIGGER x ON y;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--              ^^^^^^^^^^^^^ meta.statement.create.sql meta.workload-classifier.sql - meta.statement.enable
+--                           ^^^^^^^^^^^^^^^^^^^^^ meta.statement.enable.sql - meta.workload-classifier
+--                                                ^ - meta.statement
+--                           ^^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE WORKLOAD GROUP statements
@@ -15115,6 +15144,21 @@ CREATE WORKLOAD;
 --^^^^^^^^^^^^^ meta.statement.create.sql - meta.workload-group - meta.workload-classifier
 --             ^ punctuation.terminator.statement.sql - meta.statement
 --     ^^^^^^^^ keyword.other.noun.sql
+
+-- CREATE WORKLOAD GROUP <workload group name> <enable trigger statement> (unterminated)
+CREATE WORKLOAD GROUP c ENABLE TRIGGER x ON y;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--              ^^^^^^^^ meta.statement.create.sql meta.workload-group.sql - meta.statement.enable
+--                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.enable.sql - meta.workload-group
+--                                           ^ - meta.statement
+--                      ^^^^^^ keyword.other.verb.sql
+
+-- CREATE WORKLOAD GROUP <workload group name> (recovers at a clause of another statement)
+CREATE WORKLOAD GROUP g WHERE a = 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--              ^^^^^^^^ meta.statement.create.sql meta.workload-group.sql
+--                      ^^^^^^^^^^^ - meta.statement - meta.workload-group
+--                      ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE XML SCHEMA COLLECTION statements

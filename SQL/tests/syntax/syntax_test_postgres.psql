@@ -3003,6 +3003,45 @@ MERGE INTO u AS x USING v ON x.a = v.a WHEN MATCHED THEN DELETE;
 --              ^ meta.statement.merge.sql meta.alias.table.sql
 --                ^^^^^ meta.statement.merge.sql keyword.other.sql
 
+-- ALTER TABLE <table name> ATTACH (incomplete)
+ALTER TABLE t ATTACH;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE <table name> CLUSTER (incomplete)
+ALTER TABLE t CLUSTER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE <table name> DETACH (incomplete)
+ALTER TABLE t DETACH;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE <table name> DETACH PARTITION <table name>
+ALTER TABLE t DETACH PARTITION p;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement
+--                   ^^^^^^^^^ keyword.other.noun.sql
+--                             ^ meta.table-name.sql
+
+-- ALTER TABLE <table name> REPLICA (incomplete)
+ALTER TABLE t REPLICA;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE <table name> SET WITHOUT (incomplete)
+ALTER TABLE t SET WITHOUT;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                       ^ punctuation.terminator.statement.sql - meta.statement
+--                ^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -3021,6 +3060,15 @@ ALTER TABLESPACE t RESET (seq_page_cost);
 --                        ^^^^^^^^^^^^^ variable.parameter.sql
 --                                     ^ punctuation.section.group.end.sql
 --                                      ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLESPACE IF EXISTS <tablespace name> RENAME TO <tablespace name>
+ALTER TABLESPACE IF EXISTS t RENAME TO u;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                                      ^ - meta.statement
+--               ^^ keyword.control.conditional.if.sql
+--                  ^^^^^^ support.function.sql
+--                         ^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TEXT SEARCH statements
@@ -13758,6 +13806,15 @@ DROP TABLESPACE t;
 --   ^^^^^^^^^^ keyword.other.noun.sql
 --              ^ meta.other-name.sql
 --               ^ punctuation.terminator.statement.sql
+
+-- DROP TABLESPACE IF EXISTS <tablespace name> <bracketed comment>
+DROP TABLESPACE IF EXISTS t /* c */;
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.tablespace.sql
+--                                 ^ - meta.statement
+--              ^^ keyword.control.conditional.if.sql
+--                 ^^^^^^ support.function.sql
+--                        ^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TEXT SEARCH statements

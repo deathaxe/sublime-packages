@@ -39,6 +39,16 @@
 */
 -- <- comment.block.sql punctuation.definition.comment.end.sql
 
+-- <bracketed comment> ::= /* <bracketed comment contents> */  (with a diff3 conflict marker)
+/*
+||||||| base
+-- <- comment.block.sql meta.block.conflict.separator.diff punctuation.section.block.diff - meta.statement
+--^^^^^^^^^^ comment.block.sql meta.block.conflict.separator.diff - meta.statement
+--^^^^^ punctuation.section.block.diff
+--      ^^^^ entity.name.section.diff
+*/
+-- <- comment.block.sql punctuation.definition.comment.end.sql
+
 -- <bracketed comment> ::= /** <bracketed comment contents> */  (with merge conflict markers)
 /**
 -- <- comment.block.documentation.sql punctuation.definition.comment.begin.sql
@@ -2003,6 +2013,21 @@ ALTER TYPE p DROP STATIC METHOD s ( INT ) RESTRICT ;
 --                              ^ meta.procedure-name.sql
 --                                  ^^^ storage.type.sql
 --                                        ^^^^^^^^ keyword.other.sql
+
+-- ALTER TYPE <user-defined type name> ADD ATTRIBUTE <attribute name> <data type> <column constraint definition>
+ALTER TYPE t ADD ATTRIBUTE a addr DEFAULT 1;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^^^^ support.type.sql
+--                                ^^^^^^^ keyword.other.sql
+
+-- ALTER TYPE <user-defined type name> DROP (incomplete)
+ALTER TYPE t DROP;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--               ^ punctuation.terminator.statement.sql - meta.statement
+--           ^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
@@ -11128,6 +11153,16 @@ INSERT INTO t WITH x AS (SELECT 1) SELECT * FROM x;
 INSERT INTO u TABLE t;
 --            ^^^^^ keyword.other.noun.sql
 
+-- INSERT INTO <table name> DEFAULT VALUES <select statement> (a query after VALUES starts a new statement)
+INSERT INTO t DEFAULT VALUES SELECT 1;
+-- <- meta.statement.insert.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.statement.select
+--                           ^^^^^^^^ meta.statement.select.sql - meta.statement.insert
+--                                   ^ - meta.statement
+--            ^^^^^^^ keyword.other.sql
+--                    ^^^^^^ keyword.other.sql
+--                           ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- MERGE statements
 -- ----------------------------------------------------------------------------
@@ -11389,6 +11424,20 @@ WHEN NOT MATCHED THEN INSERT (a, b) OVERRIDING SYSTEM VALUE VALUES (s.a, DEFAULT
 --                                                                       ^^^^^^^ constant.language.default.sql
 --                                                                              ^ punctuation.section.group.end.sql
 --                                                                               ^ punctuation.terminator.statement.sql
+
+-- MERGE INTO <table name> USING <table name> ON <search condition> WHEN (incomplete)
+MERGE INTO t USING s ON a = b WHEN;
+-- <- meta.statement.merge.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement
+--                            ^^^^ keyword.control.conditional.sql
+
+-- MERGE INTO <table name> USING <table name> ON <search condition> WHEN NOT MATCHED BY (incomplete)
+MERGE INTO t USING s ON a = b WHEN NOT MATCHED BY;
+-- <- meta.statement.merge.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
+--                                               ^ punctuation.terminator.statement.sql - meta.statement
+--                                             ^^ keyword.control.conditional.sql
 
 -- ----------------------------------------------------------------------------
 -- OPEN statements

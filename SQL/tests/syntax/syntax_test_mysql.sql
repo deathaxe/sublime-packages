@@ -3373,6 +3373,14 @@ ALTER TABLE t ADD INDEX i (a(10) DESC, b ASC);
 --                                     ^ meta.column-name.sql
 --                                       ^^^ keyword.other.sql
 
+-- ALTER TABLE <table name> DROP COLUMN <column name> (named like a table option)
+ALTER TABLE t DROP COLUMN comment, DROP engine;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                            ^ - meta.statement
+--                        ^^^^^^^ meta.column-name.sql
+--                                      ^^^^^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -11136,6 +11144,12 @@ CREATE TABLE t (PRIMARY KEY (a(5) DESC), c INT);
 --                           ^ meta.column-name.sql
 --                                ^^^^ keyword.other.sql
 --                                       ^ meta.column-name.sql variable.other.member.declaration.sql
+
+-- CREATE TABLE <table name> ( <column definition> ) STORAGE (incomplete)
+CREATE TABLE t (a INT) STORAGE;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--                     ^^^^^^^ meta.statement.create.sql meta.table.sql variable.parameter.sql
+--                            ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
@@ -19128,6 +19142,16 @@ SELECT * FROM t USE INDEX FOR JOIN JOIN (i);
 --                        ^^^ keyword.other.sql
 --                            ^^^^ keyword.other.sql
 --                                 ^^^^ keyword.other.sql
+
+-- CURRENT_USER_IN ( <user name>  (unterminated argument list before a statement)
+SELECT CURRENT_USER_IN(a SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                       ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^ meta.role-name.sql
+--                       ^^^^^^ keyword.other.verb.sql
 
 -- CURRENT_USER_IN ( <user name>  (unterminated argument list)
 SELECT CURRENT_USER_IN(a;
