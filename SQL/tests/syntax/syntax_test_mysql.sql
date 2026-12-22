@@ -1360,7 +1360,7 @@ ALTER ALGORITHM = MERGE DEFINER = CURRENT_USER JSON DUALITY VIEW cv AS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
 --                                                          ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
 -- ^^ keyword.other.verb.sql
---    ^^^^^^^^^ keyword.other.mysql
+--    ^^^^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment.sql
 --                ^^^^^ constant.language.sql
 --                      ^^^^^^^ variable.parameter.definer.sql
@@ -1845,16 +1845,16 @@ ALTER TABLE tbl_name
 --                                        ^ punctuation.section.group.end.sql
 --                                          ^^^^^ keyword.other.sql
 --                                                ^^^^^ constant.language.sql
---                                                      ^^^^^^^^^^^^^^ keyword.other.sql
+--                                                      ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                        ^^^^ keyword.other.sql
 --                                                                             ^^^^^^ keyword.other.sql
 --                                                                                    ^^^^^^ meta.other-name.sql
---                                                                                           ^^^^^^^^^^ keyword.other.sql
+--                                                                                           ^^^^^^^^^^ variable.parameter.sql
 --                                                                                                      ^ keyword.operator.assignment.sql
 --                                                                                                        ^^ constant.language.boolean.false.sql
 --                                                                                                           ^^^ keyword.operator.logical.sql
---                                                                                                               ^^^^^^^ keyword.other.sql
+--                                                                                                               ^^^^^^^ storage.modifier.sql
 
 -- ALTER TABLE <table name>
 ALTER TABLE tbl_name
@@ -2638,7 +2638,7 @@ ALTER TABLE tbl_name ALGORITHM = INPLACE
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --    ^^^^^ keyword.other.sql
 --          ^^^^^^^^ meta.table-name.sql
---                   ^^^^^^^^^ keyword.other.sql
+--                   ^^^^^^^^^ variable.parameter.sql
 --                             ^ keyword.operator.assignment.sql
 --                               ^^^^^^^ constant.language.sql
 
@@ -2753,11 +2753,11 @@ ALTER TABLE t LOCK = EXCLUSIVE, ALGORITHM = INSTANT;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ variable.parameter.sql
 --                 ^ keyword.operator.assignment.sql
 --                   ^^^^^^^^^ constant.language.sql
 --                            ^ punctuation.separator.sequence.sql
---                              ^^^^^^^^^ keyword.other.sql
+--                              ^^^^^^^^^ variable.parameter.sql
 --                                        ^ keyword.operator.assignment.sql
 --                                          ^^^^^^^ constant.language.sql
 --                                                 ^ punctuation.terminator.statement.sql
@@ -2771,10 +2771,10 @@ ALTER TABLE t LOCK NONE, ALGORITHM COPY;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
---            ^^^^ keyword.other.sql
+--            ^^^^ variable.parameter.sql
 --                 ^^^^ constant.language.null.sql
 --                     ^ punctuation.separator.sequence.sql
---                       ^^^^^^^^^ keyword.other.sql
+--                       ^^^^^^^^^ variable.parameter.sql
 --                                 ^^^^ constant.language.sql
 --                                     ^ punctuation.terminator.statement.sql
 
@@ -2988,7 +2988,7 @@ ALTER TABLE t ADD INDEX i (a) COMMENT 'x' INVISIBLE KEY_BLOCK_SIZE = 4 WITH PARS
 --                                     ^ meta.string.sql string.quoted.single.sql
 --                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                        ^^^^^^^^^ storage.modifier.sql
---                                                  ^^^^^^^^^^^^^^ keyword.other.sql
+--                                                  ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                 ^ keyword.operator.assignment.sql
 --                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                     ^^^^ keyword.other.sql
@@ -3915,7 +3915,7 @@ ALTER ALGORITHM = TEMPTABLE DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v A
 --                                                                                ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                                                                                               ^ - meta.statement
 -- ^^ keyword.other.verb.sql
---    ^^^^^^^^^ keyword.other.mysql
+--    ^^^^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment.sql
 --                ^^^^^^^^^ constant.language.sql
 --                          ^^^^^^^ variable.parameter.definer.sql
@@ -3976,7 +3976,7 @@ ALTER ALGORITHM = UNDEFINED VIEW v AS SELECT 1 WITH LOCAL CHECK OPTION;
 --                                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.with.sql
 --                                                                    ^ - meta.statement
 -- ^^ keyword.other.verb.sql
---    ^^^^^^^^^ keyword.other.mysql
+--    ^^^^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment.sql
 --                ^^^^^^^^^ constant.language.sql
 --                          ^^^^ keyword.other.sql
@@ -5729,28 +5729,28 @@ CREATE INDEX index_name
     CLUSTERING = YES
 -- <- meta.statement.create.sql meta.index.sql
 -- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---  ^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
 --               ^^^ constant.language.boolean.true.sql
     KEY_BLOCK_SIZE 20
 -- <- meta.statement.create.sql meta.index.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---  ^^^^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^^^^ variable.parameter.sql
 --                 ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
     NOT IGNORED
 -- <- meta.statement.create.sql meta.index.sql
 -- ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --  ^^^ keyword.operator.logical.sql
---      ^^^^^^^ keyword.other.sql
+--      ^^^^^^^ storage.modifier.sql
     ALGORITHM INPLACE
 -- <- meta.statement.create.sql meta.index.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---  ^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^ variable.parameter.sql
 --            ^^^^^^^ constant.language.sql
     LOCK SHARED
 -- <- meta.statement.create.sql meta.index.sql
 -- ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ variable.parameter.sql
 --       ^^^^^^ constant.language.sql
 
 -- CREATE INDEX <index name> ON <table name> ( <column name> ASC )
@@ -5890,10 +5890,10 @@ CREATE INDEX i ON t (a) ALGORITHM = COPY LOCK = NONE;
 --                  ^ punctuation.section.group.begin.sql
 --                   ^ meta.column-name.sql
 --                    ^ punctuation.section.group.end.sql
---                      ^^^^^^^^^ keyword.other.sql
+--                      ^^^^^^^^^ variable.parameter.sql
 --                                ^ keyword.operator.assignment.sql
 --                                  ^^^^ constant.language.sql
---                                       ^^^^ keyword.other.sql
+--                                       ^^^^ variable.parameter.sql
 --                                            ^ keyword.operator.assignment.sql
 --                                              ^^^^ constant.language.null.sql
 --                                                  ^ punctuation.terminator.statement.sql
@@ -5917,10 +5917,10 @@ CREATE INDEX i USING HASH ON t (a) KEY_BLOCK_SIZE = 8 IGNORED;
 --                             ^ punctuation.section.group.begin.sql
 --                              ^ meta.column-name.sql
 --                               ^ punctuation.section.group.end.sql
---                                 ^^^^^^^^^^^^^^ keyword.other.sql
+--                                 ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                ^ keyword.operator.assignment.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                    ^^^^^^^ keyword.other.sql
+--                                                    ^^^^^^^ storage.modifier.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
 -- CREATE INDEX <index name> ON <table name> ( <key part> ) INVISIBLE
@@ -5960,12 +5960,12 @@ CREATE INDEX i ON t (a) VISIBLE ENGINE_ATTRIBUTE = '{}' SECONDARY_ENGINE_ATTRIBU
 --                   ^ meta.column-name.sql
 --                    ^ punctuation.section.group.end.sql
 --                      ^^^^^^^ storage.modifier.sql
---                              ^^^^^^^^^^^^^^^^ keyword.other.sql
+--                              ^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                               ^ keyword.operator.assignment.sql
 --                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                  ^^ meta.string.sql string.quoted.single.sql
 --                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ keyword.other.sql
+--                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                                  ^^ meta.string.sql string.quoted.single.sql
 --                                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -5984,7 +5984,7 @@ CREATE OR REPLACE ALGORITHM = MERGE SQL SECURITY INVOKER JSON RELATIONAL DUALITY
 -- ^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
 --        ^^^^^^^ keyword.other.verb.sql
---                ^^^^^^^^^ keyword.other.mysql
+--                ^^^^^^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^^^^^ constant.language.sql
 --                                  ^^^ storage.modifier.sql
@@ -10671,7 +10671,7 @@ CREATE TABLE t (a INT) PARTITION BY KEY ALGORITHM = 2 (a) PARTITIONS 4;
 --                     ^^^^^^^^^ keyword.other.sql
 --                               ^^ keyword.other.sql
 --                                  ^^^ support.function.sql
---                                      ^^^^^^^^^ keyword.other.sql
+--                                      ^^^^^^^^^ variable.parameter.sql
 --                                                ^ keyword.operator.assignment.sql
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                    ^ punctuation.section.group.begin.sql
@@ -11595,7 +11595,7 @@ CREATE ALGORITHM=MERGE VIEW contactPersons(
 --                     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.group.table-columns
 --                                        ^ meta.statement.create.sql meta.view.sql meta.group.table-columns.sql
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^ keyword.other
+--     ^^^^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment
 --               ^^^^^ constant.language
 --                     ^^^^ keyword.other.sql
@@ -11771,7 +11771,7 @@ CREATE ALGORITHM = UNDEFINED SQL SECURITY INVOKER VIEW v AS SELECT 1;
 --                                                          ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                                                  ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^ keyword.other.mysql
+--     ^^^^^^^^^ variable.parameter.sql
 --               ^ keyword.operator.assignment.sql
 --                 ^^^^^^^^^ constant.language.sql
 --                           ^^^ storage.modifier.sql
@@ -11792,7 +11792,7 @@ CREATE ALGORITHM = TEMPTABLE VIEW v AS SELECT 1;
 --                                     ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                             ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^ keyword.other.mysql
+--     ^^^^^^^^^ variable.parameter.sql
 --               ^ keyword.operator.assignment.sql
 --                 ^^^^^^^^^ constant.language.sql
 --                           ^^^^ keyword.other.sql
@@ -11832,7 +11832,7 @@ CREATE ALGORITHM = MERGE DEFINER = admin@localhost SQL SECURITY INVOKER VIEW v A
 --                                                                                ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                                                                        ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^ keyword.other.mysql
+--     ^^^^^^^^^ variable.parameter.sql
 --               ^ keyword.operator.assignment.sql
 --                 ^^^^^ constant.language.sql
 --                       ^^^^^^^ variable.parameter.definer.sql
@@ -12755,10 +12755,10 @@ DROP INDEX i ON t ALGORITHM = INPLACE LOCK = DEFAULT;
 --         ^ meta.index-name.sql
 --           ^^ keyword.other.sql
 --              ^ meta.table-name.sql
---                ^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^^^^^^^ constant.language.sql
---                                    ^^^^ keyword.other.sql
+--                                    ^^^^ variable.parameter.sql
 --                                         ^ keyword.operator.assignment.sql
 --                                           ^^^^^^^ constant.language.default.sql
 --                                                  ^ punctuation.terminator.statement.sql
@@ -12774,9 +12774,9 @@ DROP INDEX i ON t ALGORITHM INPLACE LOCK EXCLUSIVE WAIT 10;
 --         ^ meta.index-name.sql
 --           ^^ keyword.other.sql
 --              ^ meta.table-name.sql
---                ^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^ variable.parameter.sql
 --                          ^^^^^^^ constant.language.sql
---                                  ^^^^ keyword.other.sql
+--                                  ^^^^ variable.parameter.sql
 --                                       ^^^^^^^^^ constant.language.sql
 --                                                 ^^^^ keyword.other.sql
 --                                                      ^^ meta.number.integer.decimal.sql constant.numeric.value.sql

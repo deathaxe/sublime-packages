@@ -75,7 +75,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-view.html
     # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
     - match: \b(?i:algorithm)\b
-      scope: keyword.other.mysql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-create-view-definer
         - mysql-maybe-algorithm-assignment
@@ -556,7 +556,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-view.html
     # https://dev.mysql.com/doc/refman/26.10/en/alter-json-duality-view.html
     - match: \b(?i:algorithm)\b
-      scope: keyword.other.mysql
+      scope: variable.parameter.sql
       set:
         - mysql-maybe-alter-view-definer
         - mysql-maybe-algorithm-assignment
@@ -3509,18 +3509,18 @@ contexts:
     # <index algorithm option> ::= ALGORITHM [ = ] { DEFAULT | INPLACE | COPY }
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b(?i:algorithm)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
 
   mysql-index-clustering-options:
     # see <index option>
     - match: \b(?i:clustering)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
 
   mysql-index-lock-options:
     # <index lock option> ::= LOCK [ = ] { DEFAULT | NONE | SHARED | EXCLUSIVE }
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b(?i:lock)\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
 
   mysql-index-other-options:
     # <index option> ::= KEY_BLOCK_SIZE [ = ] <expression> | <index method clause>
@@ -3530,7 +3530,9 @@ contexts:
     #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b{{index_option_keywords}}\b
-      scope: keyword.other.sql
+      scope: variable.parameter.sql
+    - match: \b(?i:ignored)\b
+      scope: storage.modifier.sql
     - match: \b(?i:visible|invisible)\b
       scope: storage.modifier.sql
     - include: equals-assignment-operators
@@ -4401,7 +4403,7 @@ variables:
   database_option_keywords: (?i:character|default|encryption|read)
   index_kinds: (?i:foreign|fulltext|spatial|unique)
   index_methods: (?i:btree|hash|rtree)
-  index_option_keywords: (?i:ignored|key_block_size|engine_attribute|secondary_engine_attribute)
+  index_option_keywords: (?i:key_block_size|engine_attribute|secondary_engine_attribute)
   insert_methods: (?i:no|first|last)
   partition_commands: |-
     (?xi: analyze | check | coalesce | discard | exchange | import | optimize | rebuild
