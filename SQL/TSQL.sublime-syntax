@@ -7144,7 +7144,7 @@ contexts:
     # a string value ends the assignment (PASSWORD = <password> MUST_CHANGE)
     - include: string
     - include: expressions
-    - match: (?=")
+    - match: (?={{double_quote}})
       set:
         - tsql-generic-identifier-name-meta
         - single-identifier

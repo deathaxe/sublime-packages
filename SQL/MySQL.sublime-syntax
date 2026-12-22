@@ -2360,7 +2360,7 @@ contexts:
     - include: else-pop
 
   mysql-maybe-channel-name:
-    - match: (?={{single_quote}}|["])
+    - match: (?={{single_quote}}|{{double_quote}})
       pop: 1
     - include: maybe-other-name
 
@@ -2519,7 +2519,7 @@ contexts:
   mysql-show-database-name:
     # SHOW { BINLOG | RELAYLOG } EVENTS [ IN <log name> ] [ FROM <position> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-binlog-events.html
-    - match: (?={{single_quote}}|["\d])
+    - match: (?={{single_quote}}|{{double_quote}}|\d)
       pop: 1
     - include: expect-database-name
 
@@ -3239,7 +3239,7 @@ contexts:
     - match: '{{single_quote}}'
       scope: meta.block.mysql punctuation.section.block.begin.mysql
       set: mysql-inside-single-quoted-javascript-routine-body
-    - match: \"
+    - match: '{{double_quote}}'
       scope: meta.block.mysql punctuation.section.block.begin.mysql
       set: mysql-inside-double-quoted-javascript-routine-body
     - include: else-pop
@@ -3248,7 +3248,7 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.block.mysql source.js.embedded.sql
     - include: mysql-double-quoted-string-escapes
-    - match: \"
+    - match: '{{double_quote}}'
       scope: meta.block.mysql punctuation.section.block.end.mysql
       pop: 1
 
@@ -3608,7 +3608,7 @@ contexts:
     #   included: ENGINE = MERGE)
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
     - include: equals-assignment-operators
-    - match: (?={{single_quote}}|["`\w])
+    - match: (?={{single_quote}}|{{double_quote}}|[`\w])
       set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
     - include: else-pop
 
@@ -3925,7 +3925,7 @@ contexts:
         2: constant.other.wildcard.percent.sql
         3: punctuation.definition.identifier.end.sql
       pop: 1
-    - match: (")(%)(")
+    - match: ({{double_quote}})(%)({{double_quote}})
       captures:
         1: punctuation.definition.identifier.begin.sql
         2: constant.other.wildcard.percent.sql
@@ -4013,7 +4013,7 @@ contexts:
     # <key name> ::= <ECMAScript identifier> | " <character> ... "
     # <ECMAScript identifier> ::= <regular identifier>
     # https://dev.mysql.com/doc/refman/26.10/en/json.html
-    - match: \"[^"']*\"
+    - match: '{{double_quote}}[^"'']*{{double_quote}}'
       scope: variable.other.member.mysql
     - match: '[$.\[\]]'
       scope: punctuation.accessor.mysql
@@ -4035,14 +4035,14 @@ contexts:
     #   (unless ANSI_QUOTES SQL mode is enabled)
     # <escape sequence> ::= \ <character>
     # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
-    - match: \"
+    - match: '{{double_quote}}'
       scope: punctuation.definition.string.begin.sql
       push: mysql-inside-double-quoted-string
 
   mysql-double-quoted-string:
     # see <double quoted string>
     # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
-    - match: \"
+    - match: '{{double_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: mysql-inside-double-quoted-string
 
@@ -4050,7 +4050,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.string.sql string.quoted.double.sql
     - include: mysql-double-quoted-string-escapes
-    - match: \"
+    - match: '{{double_quote}}'
       scope: punctuation.definition.string.end.sql
       pop: 1
     - include: string-prototype
@@ -4058,7 +4058,7 @@ contexts:
 
   mysql-double-quoted-string-escapes:
     # " " inside a double-quoted string
-    - match: \"\"
+    - match: '{{double_quote}}{2}'
       scope: constant.character.escape.sql
 
   mysql-single-quoted-bit-strings:
@@ -4161,7 +4161,7 @@ contexts:
     # <user variable> ::= @ <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
     # (string-quoted names allowed)
-    - match: (@)(?={{single_quote}}|["`\w])
+    - match: (@)(?={{single_quote}}|{{double_quote}}|[`\w])
       captures:
         1: punctuation.definition.variable.sql
       push: [variable-name-meta, mysql-identifier-or-string-part]

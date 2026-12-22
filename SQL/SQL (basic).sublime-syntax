@@ -9752,7 +9752,7 @@ contexts:
     - include: identifier-prototype
 
   double-quoted-identifier-part:
-    - match: \"
+    - match: '{{double_quote}}'
       scope: punctuation.definition.identifier.begin.sql
       set: inside-double-quoted-identifier-part
 
@@ -9766,7 +9766,7 @@ contexts:
     # branches per escape character, like LIKE predicates (see
     # <Unicode escape specifier>)
     # U & (the prefix, see <Unicode character string literal>)
-    - match: (?i:U&)(?=\")
+    - match: (?i:U&)(?={{double_quote}})
       scope: storage.type.identifier.sql
       branch_point: unicode-delimited-identifier
       branch:
@@ -9778,7 +9778,7 @@ contexts:
 
   unicode-delimited-identifier-with-backslash-escape:
     - meta_include_prototype: false
-    - match: \"
+    - match: '{{double_quote}}'
       scope: punctuation.definition.identifier.begin.sql
       set:
         - maybe-unicode-delimited-identifier-uescape-backslash
@@ -9802,7 +9802,7 @@ contexts:
 
   unicode-delimited-identifier-with-exclamation-escape:
     - meta_include_prototype: false
-    - match: \"
+    - match: '{{double_quote}}'
       scope: punctuation.definition.identifier.begin.sql
       set:
         - unicode-delimited-identifier-uescape-exclamation
@@ -9820,7 +9820,7 @@ contexts:
 
   unicode-delimited-identifier-with-hash-escape:
     - meta_include_prototype: false
-    - match: \"
+    - match: '{{double_quote}}'
       scope: punctuation.definition.identifier.begin.sql
       set:
         - unicode-delimited-identifier-uescape-hash
@@ -9842,7 +9842,7 @@ contexts:
 
   unicode-delimited-identifier-with-unknown-escape:
     - meta_include_prototype: false
-    - match: \"
+    - match: '{{double_quote}}'
       scope: punctuation.definition.identifier.begin.sql
       set:
         - maybe-unicode-escape-specifier
@@ -9853,9 +9853,9 @@ contexts:
     - meta_include_prototype: false
     # <doublequote symbol> ::= ""
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#doublequote-symbol
-    - match: \"\"
+    - match: '{{double_quote}}{2}'
       scope: constant.character.escape.sql
-    - match: \"
+    - match: '{{double_quote}}'
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
@@ -10919,6 +10919,7 @@ variables:
   string_escape: (?!)
 
   # Quotation marks: may be overidden for embedding in quoted strings
+  double_quote: \"
   single_quote: \'
 
 ###[ OBJECT TYPES ]############################################################

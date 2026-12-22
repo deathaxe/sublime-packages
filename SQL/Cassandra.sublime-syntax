@@ -661,7 +661,7 @@ contexts:
     # <udt literal> field names are identifiers
     - match: '{{simple_identifier_begin}}'
       push: cql-inside-unquoted-mapping-key
-    - match: (?=")
+    - match: (?={{double_quote}})
       push: [cql-mapping-key-meta, identifier-part]
 
   cql-inside-unquoted-mapping-key:
