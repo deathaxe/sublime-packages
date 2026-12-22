@@ -147,13 +147,13 @@ ALTER ROLE r WITH PASSWORD = 'y' AND SUPERUSER = false;
 --    ^^^^ keyword.other.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^^^ storage.modifier.cql
+--                ^^^^^^^^ variable.parameter.sql
 --                         ^ keyword.operator.assignment.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^ meta.string.sql string.quoted.single.sql
 --                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                               ^^^ keyword.operator.logical.sql
---                                   ^^^^^^^^^ storage.modifier.cql
+--                                   ^^^^^^^^^ variable.parameter.sql
 --                                             ^ keyword.operator.assignment.sql
 --                                               ^^^^^ constant.language.boolean.false.sql
 --                                                    ^ punctuation.terminator.statement.sql
@@ -174,7 +174,7 @@ ALTER ROLE r WITH ACCESS FROM ALL CIDRS AND LOGIN = true;
 --                            ^^^ storage.modifier.cql
 --                                ^^^^^ storage.modifier.cql
 --                                      ^^^ keyword.operator.logical.sql
---                                          ^^^^^ storage.modifier.cql
+--                                          ^^^^^ variable.parameter.sql
 --                                                ^ keyword.operator.assignment.sql
 --                                                  ^^^^ constant.language.boolean.true.sql
 --                                                      ^ punctuation.terminator.statement.sql
@@ -527,7 +527,7 @@ ALTER USER u WITH PASSWORD 'x' SUPERUSER;
 --    ^^^^ keyword.other.sql
 --         ^ meta.role-name.sql
 --           ^^^^ keyword.other.sql
---                ^^^^^^^^ storage.modifier.cql
+--                ^^^^^^^^ variable.parameter.sql
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                          ^ meta.string.sql string.quoted.single.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -1247,7 +1247,7 @@ CREATE INDEX i ON ks.t (b) USING 'sai' WITH OPTIONS = {'case_sensitive': 'false'
 --                                ^^^ meta.string.sql string.quoted.single.sql
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                     ^^^^ keyword.other.sql
---                                          ^^^^^^^ storage.modifier.cql
+--                                          ^^^^^^^ variable.parameter.sql
 --                                                  ^ keyword.operator.assignment.sql
 --                                                    ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                                                     ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -1287,7 +1287,7 @@ CREATE CUSTOM INDEX IF NOT EXISTS i ON t (b) USING 'StorageAttachedIndex' WITH O
 --                                                  ^^^^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                        ^^^^ keyword.other.sql
---                                                                             ^^^^^^^ storage.modifier.cql
+--                                                                             ^^^^^^^ variable.parameter.sql
 --                                                                                     ^ keyword.operator.assignment.sql
 --                                                                                       ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                                                                                        ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -1651,13 +1651,13 @@ CREATE ROLE r WITH PASSWORD = 'x' AND LOGIN = true;
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^^^^ storage.modifier.cql
+--                 ^^^^^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^ meta.string.sql string.quoted.single.sql
 --                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^^^ keyword.operator.logical.sql
---                                    ^^^^^ storage.modifier.cql
+--                                    ^^^^^ variable.parameter.sql
 --                                          ^ keyword.operator.assignment.sql
 --                                            ^^^^ constant.language.boolean.true.sql
 --                                                ^ punctuation.terminator.statement.sql
@@ -1676,11 +1676,11 @@ CREATE ROLE IF NOT EXISTS r WITH SUPERUSER = true AND OPTIONS = {'k': 'v'};
 --                 ^^^^^^ support.function.sql
 --                        ^ entity.name.role.sql
 --                          ^^^^ keyword.other.sql
---                               ^^^^^^^^^ storage.modifier.cql
+--                               ^^^^^^^^^ variable.parameter.sql
 --                                         ^ keyword.operator.assignment.sql
 --                                           ^^^^ constant.language.boolean.true.sql
 --                                                ^^^ keyword.operator.logical.sql
---                                                    ^^^^^^^ storage.modifier.cql
+--                                                    ^^^^^^^ variable.parameter.sql
 --                                                            ^ keyword.operator.assignment.sql
 --                                                              ^ meta.braces.cql punctuation.section.braces.begin.sql
 --                                                               ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -1704,8 +1704,8 @@ CREATE ROLE r WITH HASHED PASSWORD = 'h' AND ACCESS TO DATACENTERS {'dc1', 'dc2'
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^^ storage.modifier.cql
---                        ^^^^^^^^ storage.modifier.cql
+--                 ^^^^^^ variable.parameter.sql
+--                        ^^^^^^^^ variable.parameter.sql
 --                                 ^ keyword.operator.assignment.sql
 --                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                    ^ meta.string.sql string.quoted.single.sql
@@ -1746,7 +1746,7 @@ CREATE ROLE r WITH ACCESS
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^^^^^^^^ storage.modifier.cql
 --            ^^^ keyword.operator.logical.sql
---                ^^^^^ storage.modifier.cql
+--                ^^^^^ variable.parameter.sql
   = true;
 -- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
@@ -2679,7 +2679,7 @@ CREATE USER IF NOT EXISTS u WITH PASSWORD 'x' SUPERUSER;
 --                 ^^^^^^ support.function.sql
 --                        ^ entity.name.role.sql
 --                          ^^^^ keyword.other.sql
---                               ^^^^^^^^ storage.modifier.cql
+--                               ^^^^^^^^ variable.parameter.sql
 --                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                         ^ meta.string.sql string.quoted.single.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
@@ -2696,11 +2696,11 @@ CREATE USER u WITH HASHED
 --     ^^^^ keyword.other.sql
 --          ^ entity.name.role.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^^^ storage.modifier.cql
+--                 ^^^^^^ variable.parameter.sql
   PASSWORD 'p'
 -- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---^^^^^^^^ storage.modifier.cql
+--^^^^^^^^ variable.parameter.sql
 --         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --          ^ meta.string.sql string.quoted.single.sql
 --           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql

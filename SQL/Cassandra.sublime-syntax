@@ -214,7 +214,7 @@ contexts:
     # WITH [ HASHED ] PASSWORD <string literal>
     - include: cql-hashed-password-modifiers
     - match: \b(?i:password)\b
-      scope: storage.modifier.cql
+      scope: variable.parameter.sql
       set: maybe-single-string
     - include: else-pop
 
@@ -865,7 +865,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
     # (OPTIONS = <map literal> is also the option of CREATE INDEX)
     - match: \b{{role_option_keywords}}\b
-      scope: storage.modifier.cql
+      scope: variable.parameter.sql
       push: cql-maybe-option-assignment
     - include: cql-hashed-password-modifiers
     - match: \b(?i:access)\b
@@ -888,7 +888,7 @@ contexts:
 
   cql-hashed-password-modifiers:
     - match: \b(?i:hashed)\b
-      scope: storage.modifier.cql
+      scope: variable.parameter.sql
 
   cql-maybe-compact-storage-keyword:
     - match: \b(?i:storage)\b
