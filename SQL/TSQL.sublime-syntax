@@ -7233,6 +7233,9 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - match: \b{{table_function_keywords}}\b
       scope: keyword.other.sql
+    # see <predict function>: named arguments
+    - match: \b(?i:data|model)\b
+      scope: variable.parameter.sql
     - include: equals-assignment-operators
     - include: inside-function-call-argument-list
 
@@ -8091,7 +8094,7 @@ variables:
     (?xi: (?: current_ | session_ | system_ )? user )
   datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)
   datepart_names: (?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)
-  table_function_keywords: (?i:changes|data|forceseek|language|model|version)
+  table_function_keywords: (?i:changes|forceseek|language|version)
   table_valued_functions: |-
     (?xi: openquery | string_split | generate_series | changetable | containstable
     | freetexttable )

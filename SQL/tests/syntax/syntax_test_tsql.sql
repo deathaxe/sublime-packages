@@ -26910,12 +26910,12 @@ SELECT a FROM PREDICT(MODEL = @m, DATA = t AS d) WITH (s FLOAT) AS p;
 --       ^^^^ keyword.other.sql
 --            ^^^^^^^ support.function.tsql
 --                   ^ punctuation.section.arguments.begin.sql
---                    ^^^^^ keyword.other.sql
+--                    ^^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --                             ^ variable.other.readwrite.sql
 --                              ^ punctuation.separator.arguments.sql
---                                ^^^^ keyword.other.sql
+--                                ^^^^ variable.parameter.sql
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^ meta.column-name.sql
 --                                         ^^ keyword.operator.assignment.as.sql
