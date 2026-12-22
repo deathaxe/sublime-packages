@@ -27017,6 +27017,45 @@ SELECT * FROM p WHERE MATCH(a-(f)->b
 ORDER BY a;
 -- <- meta.statement.select.sql keyword.other.sql - meta.function-call - meta.graph
 
+-- SELECT STRING_AGG ( ... ) WITHIN GROUP ( GRAPH PATH ) FROM <table name> [ [ AS ] <alias> ] , <table name> FOR PATH [ [ AS ] <alias> ] , ... WHERE MATCH ( SHORTEST_PATH ( ... ) )
+SELECT STRING_AGG(p2.name, '->') WITHIN GROUP (GRAPH PATH) AS friends
+--                               ^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                            ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                         ^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                               ^^^^^^ keyword.other.sql
+--                                      ^^^^^ keyword.other.sql
+--                                            ^ punctuation.section.group.begin.sql
+--                                             ^^^^^ keyword.other.tsql
+--                                                   ^^^^ keyword.other.tsql
+--                                                       ^ punctuation.section.group.end.sql
+--                                                            ^^^^^^^ meta.alias.column.sql
+FROM Person AS p1, friendOf FOR PATH AS fo, dbo.Person FOR PATH p2
+-- <- meta.statement.select.sql keyword.other.sql
+--   ^^^^^^ meta.table-name.sql
+--             ^^ meta.alias.table.sql
+--                 ^^^^^^^^ meta.table-name.sql
+--                          ^^^ keyword.other.sql
+--                              ^^^^ keyword.other.tsql
+--                                   ^^ keyword.operator.assignment.as.sql
+--                                      ^^ meta.alias.table.sql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^^^^^^^^^^ meta.table-name.sql
+--                                                     ^^^ keyword.other.sql
+--                                                         ^^^^ keyword.other.tsql
+--                                                              ^^ meta.alias.table.sql
+WHERE MATCH(SHORTEST_PATH(p1(-(fo)->p2)+));
+-- <- meta.statement.select.sql keyword.other.sql
+--                                     ^ keyword.operator.quantifier.sql
+--                                        ^ punctuation.terminator.statement.sql
+
+-- SELECT ... FROM <table name> JOIN <table name> FOR PATH [ <alias> ] ON <search condition> FOR XML PATH
+SELECT * FROM t JOIN e FOR PATH x ON x.a = 1 FOR XML PATH;
+--                     ^^^ keyword.other.sql
+--                         ^^^^ keyword.other.tsql
+--                              ^ meta.alias.table.sql
+--                                ^^ keyword.control.conditional.sql - meta.alias
+--                                               ^^^ keyword.other.sql
+
 -- SELECT ... WHERE MATCH ( <node alias> - ( <edge alias> ) -> <node alias> <- ( <edge alias> ) - <node alias> ) (spaced arrows)
 SELECT * FROM p WHERE MATCH (a - (f) -> b <- (g) - c);
 --                             ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
@@ -27057,6 +27096,15 @@ SELECT * FROM p WHERE MATCH(a-(f) ) AND a = 1;
 --                           ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
 --                              ^ punctuation.section.group.end.sql
 --                                ^ meta.group.sql punctuation.section.arguments.end.sql
+
+-- SELECT <column name> , ... WHERE <column name> = <value> ORDER BY <column name> (no graph keywords)
+SELECT match, graph, path, node_id FROM t WHERE match = 1 ORDER BY graph DESC;
+--     ^^^^^ meta.column-name.sql - support.function
+--            ^^^^^ meta.column-name.sql
+--                   ^^^^ meta.column-name.sql
+--                         ^^^^^^^ meta.column-name.sql - variable
+--                                              ^^^^^ meta.column-name.sql - support.function
+--                                                                 ^^^^^ meta.column-name.sql - keyword
 
 -- ----------------------------------------------------------------------------
 -- SEND statements

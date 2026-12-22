@@ -6652,6 +6652,15 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/at-time-zone-transact-sql
     - include: time-zone-expressions
 
+  inside-within-group-specification-group:
+    # <graph path order clause> ::= WITHIN GROUP ( GRAPH PATH )
+    # https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-shortest-path#graph-path-aggregate-functions
+    - meta_prepend: true
+    - match: \b(?i:(graph)\s+(path))\b
+      captures:
+        1: keyword.other.tsql
+        2: keyword.other.tsql
+
 ###[ ACCESS CONTROL EXPRESSIONS ]##############################################
 
   user-privileges:
@@ -7177,6 +7186,12 @@ contexts:
     # FOR SYSTEM_TIME must be matched before the base context pops before FOR
     - include: table-timespecs
     - include: tsql-with-table-options
+    # see <table source>: <table name> FOR PATH [ [ AS ] <table alias> ]
+    # https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-shortest-path#for-path
+    - match: \b(?i:(for)\s+(path))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.tsql
     - match: (?=\b(?i:unpivot|pivot)\b)
       pop: 1
 
@@ -7734,7 +7749,7 @@ contexts:
   maybe-after-table-alias-name:
     # <table source> ::= <table name> [ FOR SYSTEM_TIME <system time> ]
     #   [ [ AS ] <table alias> ] [ <tablesample clause> ] [ WITH ( <table hint> [ [ , ] ... ] ) ]
-    #   | ...
+    #   | <table name> FOR PATH [ [ AS ] <table alias> ] | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - meta_prepend: true
     - include: tsql-table-sample-hints
