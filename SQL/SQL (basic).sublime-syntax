@@ -7256,7 +7256,6 @@ contexts:
     - include: inside-like-single-quoted-string
 
   like-escape-character-caret:
-    - meta_include_prototype: false
     - match: ({{single_quote}})(\^)({{single_quote}})
       scope: meta.string.escape.sql string.quoted.single.sql
       captures:
@@ -7285,7 +7284,6 @@ contexts:
     - include: inside-like-single-quoted-string
 
   like-escape-character-hash:
-    - meta_include_prototype: false
     - match: ({{single_quote}})(#)({{single_quote}})
       scope: meta.string.escape.sql string.quoted.single.sql
       captures:
@@ -7319,7 +7317,6 @@ contexts:
       scope: constant.character.escape.sql
 
   like-escape-character-slash:
-    - meta_include_prototype: false
     - include: like-backslash-escape-character
     - include: like-else-fail
 
@@ -7349,7 +7346,6 @@ contexts:
     - include: else-pop
 
   maybe-like-escape-character-any:
-    - meta_include_prototype: false
     # (a lone backslash is handled by the slash branch, or escapes the quote)
     - match: ({{single_quote}})(?!{{backslash}})([^'])({{single_quote}})
       scope: meta.string.escape.sql string.quoted.single.sql

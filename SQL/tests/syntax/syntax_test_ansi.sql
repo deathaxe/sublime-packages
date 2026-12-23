@@ -17577,6 +17577,40 @@ SELECT CAST(a AS CHAR CHARACTER SET utf8/*d*/) FROM t/*c*/;
 SELECT * FROM t TABLESAMPLE 10;
 --                          ^^ constant.numeric
 
+-- <like predicate> with a <comment> before the <escape character>
+SELECT a LIKE 'x' ESCAPE /* c */ '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ - meta.statement
+--       ^^^^ keyword.operator.comparison.sql
+--                ^^^^^^ keyword.operator.comparison.sql
+--                       ^^^^^^^ comment.block.sql
+--                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql - meta.alias
+--                                ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                 ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql - meta.alias
+--                                   ^^^^ keyword.other.sql
+
+-- <like predicate> with a <comment> before the <escape character> used in the <pattern>
+SELECT a LIKE 'x^%' ESCAPE /* c */ '^', b LIKE 'y#%' ESCAPE /* c */ '#', c LIKE 'z\%' ESCAPE /* c */ '\' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                             ^ - meta.statement
+--              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                         ^^^^^^^ comment.block.sql
+--                                 ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                   ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                               ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                          ^^^^^^^ comment.block.sql
+--                                                                  ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                   ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                    ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                           ^^^^^^^ comment.block.sql
+--                                                                                                   ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                    ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                                     ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
