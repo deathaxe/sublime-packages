@@ -18965,6 +18965,20 @@ SELECT a AS "x\"y""z", b FROM t;
 --                  ^ punctuation.definition.identifier.end.sql
 --                     ^ meta.column-name.sql - meta.alias - string
 
+-- SELECT <column name> <operator> <column name> , ... , <column name>
+SELECT a REGEXP b, a NOT RLIKE b, a XOR b, a SOUNDS LIKE b, @a := b, sounds;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                         ^ - meta.statement
+--       ^^^^^^ keyword.operator.comparison.sql
+--                   ^^^ keyword.operator.logical.sql
+--                       ^^^^^ keyword.operator.comparison.sql
+--                                  ^^^ keyword.operator.logical.sql
+--                                           ^^^^^^ keyword.operator.comparison.sql
+--                                                  ^^^^ keyword.operator.comparison.sql
+--                                                             ^^ keyword.operator.assignment.sql
+--                                                                   ^^^^^^ meta.column-name.sql
+
 -- SELECT * FROM <qualified join> , <table name> (the list continues after a join)
 SELECT * FROM a JOIN b ON a.x = b.x, c;
 -- <- meta.statement.select.sql keyword.other.verb.sql
