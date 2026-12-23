@@ -116,9 +116,16 @@ contexts:
     - match: \b(?i:json|relational|duality)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: mysql-maybe-create-duality-view
-    - match: \b(?i:fulltext|spatial)\b
+    - match: \b(?i:fulltext)\b
       scope: meta.index.sql keyword.other.noun.sql
       set: mysql-maybe-create-special-index
+    # SPATIAL INDEX | SPATIAL REFERENCE SYSTEM
+    - match: (?=\b(?i:spatial)\b)
+      pop: 1
+      branch_point: mysql-create-spatial
+      branch:
+        - mysql-create-spatial-index
+        - mysql-create-spatial-reference-system
     - match: \b(?i:aggregate)\b
       scope: meta.function.sql keyword.other.noun.sql
       set: mysql-maybe-create-aggregate-function
@@ -149,6 +156,30 @@ contexts:
   mysql-maybe-create-special-index:
     - meta_content_scope: meta.index.sql
     - include: create-index
+    - include: else-pop
+
+  mysql-create-spatial-index:
+    - match: \b(?i:spatial)\b
+      scope: meta.index.sql keyword.other.noun.sql
+      set: mysql-maybe-create-spatial-index
+    - match: (?=\S)
+      fail: mysql-create-spatial
+
+  mysql-maybe-create-spatial-index:
+    - meta_content_scope: meta.index.sql
+    - match: (?=\b(?i:reference)\b)
+      fail: mysql-create-spatial
+    - include: create-index
+    - include: else-pop
+
+  mysql-create-spatial-reference-system:
+    - match: \b(?i:spatial)\b
+      scope: keyword.other.noun.sql
+      set:
+        - spatial-reference-system-meta
+        - mysql-inside-create-spatial-reference-system-statement
+        - maybe-if-exists-clause
+        - mysql-maybe-reference-system-keywords
     - include: else-pop
 
   mysql-maybe-create-undo-tablespace:
@@ -331,6 +362,37 @@ contexts:
     - include: numbers
     - include: maybe-default-constant
 
+###[ DDL CREATE SPATIAL REFERENCE SYSTEM STATEMENTS ]##########################
+
+  spatial-reference-system-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.spatial-reference-system.sql
+    - include: immediately-pop
+
+  mysql-maybe-reference-system-keywords:
+    # REFERENCE SYSTEM of SPATIAL REFERENCE SYSTEM
+    - match: \b(?i:reference)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:system)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-inside-create-spatial-reference-system-statement:
+    # <create spatial reference system statement> ::= CREATE [ OR REPLACE ]
+    #   SPATIAL REFERENCE SYSTEM [ IF NOT EXISTS ] <srid> <srs attribute> ...
+    # <srs attribute> ::= NAME <string literal> | DEFINITION <string literal>
+    #   | ORGANIZATION <string literal> IDENTIFIED BY <unsigned integer>
+    #   | DESCRIPTION <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-spatial-reference-system.html
+    - match: \b(?i:name|definition|organization|description)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:identified)\b
+      scope: keyword.other.sql
+      push: maybe-by-keyword
+    - include: pop-before-reserved-word
+    - include: literals-and-variables
+
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   inside-create-table-statement:
@@ -503,6 +565,13 @@ contexts:
     - match: \b(?i:masking)\b
       scope: meta.policy.sql keyword.other.noun.sql
       set: mysql-maybe-drop-masking-policy
+    - match: \b(?i:spatial)\b
+      scope: keyword.other.noun.sql
+      set:
+        - spatial-reference-system-meta
+        - mysql-maybe-drop-srid
+        - maybe-if-exists-clause
+        - mysql-maybe-reference-system-keywords
     - match: \b(?i:undo)\b
       scope: meta.tablespace.sql keyword.other.noun.sql
       set: mysql-maybe-drop-undo-tablespace
@@ -576,6 +645,16 @@ contexts:
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
+
+###[ DDL DROP SPATIAL REFERENCE SYSTEM STATEMENTS ]############################
+
+  mysql-maybe-drop-srid:
+    # <drop spatial reference system statement> ::= DROP SPATIAL REFERENCE SYSTEM
+    #   [ IF EXISTS ] <srid>
+    # <srid> ::= <unsigned integer>
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-spatial-reference-system.html
+    - include: numbers
+    - include: else-pop
 
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 

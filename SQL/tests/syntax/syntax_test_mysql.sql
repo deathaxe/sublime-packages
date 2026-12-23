@@ -9105,6 +9105,67 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1;
 --                                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE SPATIAL REFERENCE SYSTEM statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE [ OR REPLACE ] SPATIAL REFERENCE SYSTEM [ IF NOT EXISTS ] <srid> <srs attribute> ...
+CREATE OR REPLACE SPATIAL REFERENCE SYSTEM 4120 NAME 'Greek' ORGANIZATION 'EPSG' IDENTIFIED BY 4120 DEFINITION 'x' DESCRIPTION 'd';
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.spatial-reference-system
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
+--                                                                                                                                ^ - meta.statement - meta.spatial-reference-system
+--     ^^ keyword.other.sql
+--        ^^^^^^^ keyword.other.verb.sql
+--                ^^^^^^^ keyword.other.noun.sql
+--                        ^^^^^^^^^ keyword.other.noun.sql
+--                                  ^^^^^^ keyword.other.noun.sql
+--                                         ^^^^ constant.numeric.value.sql
+--                                              ^^^^ variable.parameter.sql
+--                                                   ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                           ^^^^^^^^^^^^ variable.parameter.sql
+--                                                                               ^^^^^^^^^^ keyword.other.sql
+--                                                                                          ^^ keyword.other.sql
+--                                                                                             ^^^^ constant.numeric.value.sql
+--                                                                                                  ^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                 ^^^^^^^^^^^ variable.parameter.sql
+
+-- CREATE SPATIAL REFERENCE SYSTEM IF NOT EXISTS <srid> (split over lines)
+CREATE SPATIAL
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^^^ meta.statement.create.sql - meta.spatial-reference-system
+--     ^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql keyword.other.noun.sql
+REFERENCE
+-- <- meta.statement.create.sql meta.spatial-reference-system.sql keyword.other.noun.sql
+-- ^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
+SYSTEM IF NOT EXISTS 4120
+-- <- meta.statement.create.sql meta.spatial-reference-system.sql keyword.other.noun.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
+--     ^^ keyword.control.conditional.if.sql
+--        ^^^ keyword.operator.logical.sql
+--            ^^^^^^ support.function.sql
+--                   ^^^^ constant.numeric.value.sql
+NAME 'x';
+-- <- meta.statement.create.sql meta.spatial-reference-system.sql variable.parameter.sql
+-- ^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
+--      ^ - meta.statement - meta.spatial-reference-system
+
+-- CREATE SPATIAL REFERENCE SYSTEM (incomplete)
+CREATE SPATIAL REFERENCE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^^^ meta.statement.create.sql - meta.spatial-reference-system
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
+--                      ^ - meta.statement - meta.spatial-reference-system
+--             ^^^^^^^^^ keyword.other.noun.sql
+CREATE SPATIAL REFERENCE SYSTEM
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^^^ meta.statement.create.sql - meta.spatial-reference-system
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^^^^ meta.statement.select.sql - meta.spatial-reference-system
+--      ^ - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- CREATE TABLE statements
 -- ----------------------------------------------------------------------------
 
@@ -13238,6 +13299,36 @@ DROP SEQUENCE IF EXISTS s;
 --               ^^^^^^ support.function.sql
 --                      ^ meta.other-name.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SPATIAL REFERENCE SYSTEM statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SPATIAL REFERENCE SYSTEM [ IF EXISTS ] <srid>
+DROP SPATIAL REFERENCE SYSTEM IF EXISTS 4120;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^ meta.statement.drop.sql - meta.spatial-reference-system
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql
+--                                          ^ - meta.statement - meta.spatial-reference-system
+--   ^^^^^^^ keyword.other.noun.sql
+--           ^^^^^^^^^ keyword.other.noun.sql
+--                     ^^^^^^ keyword.other.noun.sql
+--                            ^^ keyword.control.conditional.if.sql
+--                               ^^^^^^ support.function.sql
+--                                      ^^^^ constant.numeric.value.sql
+
+-- DROP SPATIAL REFERENCE SYSTEM (incomplete), followed by another statement
+DROP SPATIAL
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^ meta.statement.drop.sql - meta.spatial-reference-system
+--   ^^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql
+REFERENCE SYSTEM
+-- <- meta.statement.drop.sql meta.spatial-reference-system.sql keyword.other.noun.sql
+-- ^^^^^^^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^^^^ meta.statement.select.sql - meta.spatial-reference-system
+--      ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSFORM statements
