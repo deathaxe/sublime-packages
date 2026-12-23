@@ -4763,9 +4763,9 @@ variables:
   hex_digits: \h+
   hex_integer_prefix: 0x
   # ESCAPE '\\' (backslashes are escaped in MySQL strings)
-  like_escape_backslash: \\\\
+  like_escape_backslash: (?:{{backslash}}){2}
   octal_integer_prefix: (?!)
-  string_escape: (?:\\.)
+  string_escape: (?:{{backslash}}{{escaped_character}})
 
 ###[ OBJECT TYPES ]############################################################
 

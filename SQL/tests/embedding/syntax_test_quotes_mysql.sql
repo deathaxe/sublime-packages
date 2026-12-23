@@ -64,3 +64,41 @@ SELECT \"a b\", \"s\"\"t\" FROM `t`;
 --          ^^ punctuation.definition.string.end.sql
 --                 ^^^^ constant.character.escape.sql
 --                         ^^^^ keyword.other.sql
+
+-- <like predicate> ESCAPE backslash with escaped backslashes
+SELECT a FROM t WHERE b LIKE \'x\\%\' ESCAPE \'\\\\\' AND c;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                         ^ punctuation.terminator.statement.sql - meta.statement
+--                              ^^^ constant.character.escape.sql
+--                                             ^^^^ constant.character.escape.sql
+--                                                    ^^^ keyword.operator.logical.sql - meta.string
+
+-- <like predicate> default escape with escaped backslashes
+SELECT a FROM t WHERE b LIKE \'x\\_\' AND c;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+--                              ^^^ constant.character.escape.sql
+--                                    ^^^ keyword.operator.logical.sql - meta.string
+
+-- <escape sequence> with escaped backslashes
+SELECT \'a\\n b\\\'c\\\\\' FROM t;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--        ^^^ constant.character.escape.sql
+--             ^^^^ constant.character.escape.sql
+--                  ^^^^ constant.character.escape.sql
+--                      ^^ punctuation.definition.string.end.sql
+--                         ^^^^ keyword.other.sql
+
+-- <double quoted string> <escape sequence> with escaped backslashes
+SELECT \"a\\\"b\\\\\" FROM t;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement
+--        ^^^^ constant.character.escape.sql
+--             ^^^^ constant.character.escape.sql
+--                 ^^ punctuation.definition.string.end.sql
+--                    ^^^^ keyword.other.sql

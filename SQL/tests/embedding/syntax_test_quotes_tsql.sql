@@ -86,3 +86,12 @@ SELECT \"a\"\"b\"(1) FROM t;
 --        ^^^^ variable.function.sql constant.character.escape.sql
 --             ^^ variable.function.sql punctuation.definition.identifier.end.sql
 --                   ^^^^ keyword.other.sql
+
+-- <like predicate> ESCAPE backslash with escaped backslashes
+SELECT a FROM t WHERE b LIKE \'x\\%\' ESCAPE \'\\\' AND c;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                       ^ punctuation.terminator.statement.sql - meta.statement
+--                              ^^^ constant.character.escape.sql
+--                                             ^^ constant.character.escape.sql
+--                                                  ^^^ keyword.operator.logical.sql - meta.string

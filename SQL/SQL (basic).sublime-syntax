@@ -7272,7 +7272,7 @@ contexts:
   inside-like-single-quoted-string-slash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: (?!{{single_quote}})\\.
+    - match: (?!{{single_quote}}){{backslash}}{{escaped_character}}
       scope: constant.character.escape.sql
     - include: inside-like-single-quoted-string
 
@@ -9275,7 +9275,7 @@ contexts:
     # <Unicode 6 digit escape value> ::= <Unicode escape character> + <hexit>{6}
     # <Unicode character escape value> ::= <Unicode escape character> <Unicode escape character>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-escape-value
-    - match: \\(?:\h{4}|\+\h{6}|\\)
+    - match: '{{backslash}}(?:\h{4}|\+\h{6}|{{backslash}})'
       scope: constant.character.escape.sql
 
   maybe-unicode-character-string-literal-uescape-backslash:
@@ -9291,7 +9291,7 @@ contexts:
 
   unicode-uescape-backslash:
     # see <Unicode escape specifier>: UESCAPE '\'
-    - match: ({{single_quote}})\\({{single_quote}})
+    - match: ({{single_quote}}){{backslash}}({{single_quote}})
       scope: meta.string.sql string.quoted.single.sql
       captures:
         1: punctuation.definition.string.begin.sql
@@ -9904,7 +9904,7 @@ variables:
   hex_digits: (?:_?\h)+
   hex_integer_prefix: 0[xX]
   # ESCAPE '\' (a backslash in a string literal)
-  like_escape_backslash: \\
+  like_escape_backslash: '{{backslash}}'
   octal_digits: (?:_?[0-7])+
   octal_integer_prefix: 0[oO]
   # ANSI strings have no escape sequences, quotes are escaped by doubling them
@@ -9912,6 +9912,11 @@ variables:
 
   # The start of a host's placeholder, where it stands for a name (embedding syntaxes override)
   interpolation_start: (?!x)x
+
+  # One SQL backslash: may be overidden for embedding in strings escaping it
+  backslash: \\
+  # what a backslash escapes, incl. the backslash and quotes written by a host
+  escaped_character: (?:{{backslash}}|{{single_quote}}|{{double_quote}}|.)
 
   # Braces: may be overidden for embedding in format strings
   brace_end: \}
