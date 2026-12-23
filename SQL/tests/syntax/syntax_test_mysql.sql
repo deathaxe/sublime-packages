@@ -21579,6 +21579,31 @@ SELECT * FROM t FOR SHARE NOWAIT;
 --                        ^^^^^^ storage.modifier.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- <locking read clause> ::= LOCK IN SHARE MODE (split over lines)
+SELECT * FROM t LOCK
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.lock
+-- ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.lock
+--              ^^^^ keyword.other.sql
+    IN
+-- <- meta.statement.select.sql
+-- ^^^ meta.statement.select.sql
+--  ^^ keyword.other.sql
+    SHARE MODE;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^ meta.statement.select.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^ keyword.other.sql
+--        ^^^^ keyword.other.sql
+
+-- <lock tables statement> after an unterminated <select statement>
+SELECT * FROM t
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^ meta.statement.select.sql
+LOCK TABLES t READ;
+-- <- meta.statement.lock.sql keyword.other.verb.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^ meta.statement.lock.sql - meta.statement.select
+--                ^ - meta.statement
+
 -- <locking clause> ::= FOR UPDATE SKIP LOCKED (split over lines)
 SELECT * FROM t FOR
 -- <- meta.statement.select.sql keyword.other.verb.sql

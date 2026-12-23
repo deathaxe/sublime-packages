@@ -2406,8 +2406,7 @@ contexts:
     - meta_prepend: true
     # <locking read clause> ::= LOCK IN SHARE MODE
     # https://dev.mysql.com/doc/refman/26.10/en/innodb-locking-reads.html
-    # (the lookahead tells the clause from a LOCK TABLES statement)
-    - match: \b(?i:lock)\b(?=\s+(?i:in)\b)
+    - match: \b{{locking_read_begin}}
       scope: keyword.other.sql
       push: mysql-maybe-in-share-mode-keyword
 
@@ -5732,7 +5731,7 @@ variables:
 
   # LOCK IN SHARE MODE is a locking clause of SELECT, not a LOCK statement
   additional_select_statement_end: |-
-    (?:(?!(?i:lock\s+in)\b){{additional_statement_begin}})(?!\s*\()
+    (?:(?!{{locking_read_begin}}){{additional_statement_begin}})(?!\s*\()
   additional_statement_begin: |-
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
     | begin | declare | describe | end | lock | rename | show )
@@ -5741,6 +5740,8 @@ variables:
   ending_label_end: (?:;|{{statement_delimiter}})
   loop_condition_keywords: (?i:while)
   loop_keywords: (?i:loop|repeat|do)
+  # LOCK IN SHARE MODE, unlike a LOCK TABLES | INSTANCE statement
+  locking_read_begin: (?i:lock)\b(?!\s+(?i:tables?|instance)\b)
   # INSERT ( <string>, ... ), TRUNCATE ( <number>, <decimals> ): functions, no statements
   # custom statement delimiters, see <delimiter command>
   statement_delimiter: (?:(?:{{dollar_quote}}){2}|//)
