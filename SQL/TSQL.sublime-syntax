@@ -1743,15 +1743,42 @@ contexts:
       set:
         - tsql-key-meta
         - tsql-maybe-create-key-keyword
-    - match: \b(?i:(column)\s+(master|encryption)\s+(key))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
-        3: keyword.other.noun.sql
+    - match: (?=\b(?i:column)\b)
+      pop: 1
+      branch_point: tsql-create-column
+      branch:
+        - tsql-maybe-create-column-key
+        - tsql-maybe-column-other
+
+  tsql-maybe-create-column-key:
+    - match: \b(?i:column)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-create-column-key-noun
+    - match: (?=\S)
+      fail: tsql-create-column
+
+  tsql-maybe-create-column-key-noun:
+    - meta_content_scope: meta.key.sql
+    - match: \b(?i:master|encryption)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-create-column-key-keyword
+    - match: (?=\S)
+      fail: tsql-create-column
+
+  tsql-maybe-create-column-key-keyword:
+    - meta_content_scope: meta.key.sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-create-key-statement
         - expect-other-creation-name
+    - match: (?=\S)
+      fail: tsql-create-column
+
+  tsql-maybe-column-other:
+    # COLUMN is a noun only before MASTER | ENCRYPTION KEY
+    - include: else-pop
 
   tsql-maybe-create-key-keyword:
     - match: \b(?i:key)\b
@@ -4005,16 +4032,39 @@ contexts:
       set:
         - tsql-key-meta
         - tsql-maybe-drop-key-keyword
-    - match: \b(?i:(column)\s+(master|encryption)\s+(key))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
-        3: keyword.other.noun.sql
+    - match: (?=\b(?i:column)\b)
+      pop: 1
+      branch_point: tsql-drop-column
+      branch:
+        - tsql-maybe-drop-column-key
+        - tsql-maybe-column-other
+
+  tsql-maybe-drop-column-key:
+    - match: \b(?i:column)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-column-key-noun
+    - match: (?=\S)
+      fail: tsql-drop-column
+
+  tsql-maybe-drop-column-key-noun:
+    - meta_content_scope: meta.key.sql
+    - match: \b(?i:master|encryption)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-column-key-keyword
+    - match: (?=\S)
+      fail: tsql-drop-column
+
+  tsql-maybe-drop-column-key-keyword:
+    - meta_content_scope: meta.key.sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-maybe-remove-provider-key-keyword
         - maybe-other-name
         - maybe-if-exists-clause
+    - match: (?=\S)
+      fail: tsql-drop-column
 
   tsql-maybe-drop-key-keyword:
     - match: \b(?i:key)\b
@@ -5377,15 +5427,38 @@ contexts:
       set:
         - tsql-key-meta
         - tsql-maybe-alter-key-keyword
-    - match: \b(?i:(column)\s+(encryption)\s+(key))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
-        3: keyword.other.noun.sql
+    - match: (?=\b(?i:column)\b)
+      pop: 1
+      branch_point: tsql-alter-column
+      branch:
+        - tsql-maybe-alter-column-key
+        - tsql-maybe-column-other
+
+  tsql-maybe-alter-column-key:
+    - match: \b(?i:column)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-column-key-noun
+    - match: (?=\S)
+      fail: tsql-alter-column
+
+  tsql-maybe-alter-column-key-noun:
+    - meta_content_scope: meta.key.sql
+    - match: \b(?i:encryption)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-column-key-keyword
+    - match: (?=\S)
+      fail: tsql-alter-column
+
+  tsql-maybe-alter-column-key-keyword:
+    - meta_content_scope: meta.key.sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-alter-key-statement
         - maybe-other-name
+    - match: (?=\S)
+      fail: tsql-alter-column
 
   tsql-maybe-alter-key-keyword:
     - match: \b(?i:key)\b

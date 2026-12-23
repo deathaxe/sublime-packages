@@ -1010,6 +1010,45 @@ ALTER COLUMN ENCRYPTION;
 --^^^^ meta.statement.alter.sql - meta.key
 --    ^^^^^^^^^^^^^^^^^^ - meta.statement - meta.key
 
+-- ALTER COLUMN ENCRYPTION KEY (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
+--^^^ meta.statement.alter.sql - meta.key
+COLUMN
+-- <- meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--^^^^ meta.statement.alter.sql meta.key.sql
+ENCRYPTION
+-- <- meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--^^^^^^^^ meta.statement.alter.sql meta.key.sql
+KEY
+-- <- meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--^ meta.statement.alter.sql meta.key.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- ALTER COLUMN (incomplete)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--^^^ meta.statement.alter.sql
+COLUMN
+-- <- - meta.key
+--^^^^ - meta.key
+x;
+-- <- - meta.key - keyword
+
+-- ALTER COLUMN ENCRYPTION (incomplete)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--^^^ meta.statement.alter.sql
+COLUMN
+-- <- - meta.key
+--^^^^ - meta.key
+ENCRYPTION
+-- <- - meta.key
+--^^^^^^^^ - meta.key
+x;
+-- <- - meta.key - keyword
+
 -- ----------------------------------------------------------------------------
 -- ALTER COLUMN MASTER KEY statements
 -- ----------------------------------------------------------------------------
@@ -8037,6 +8076,22 @@ CREATE COLUMN c;
 --     ^^^^^^ - keyword.other - meta.key
 --            ^ - meta.key - entity.name
 
+-- CREATE COLUMN ENCRYPTION KEY (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
+--^^^^ meta.statement.create.sql - meta.key
+COLUMN
+-- <- meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--^^^^ meta.statement.create.sql meta.key.sql
+ENCRYPTION
+-- <- meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--^^^^^^^^ meta.statement.create.sql meta.key.sql
+KEY
+-- <- meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--^ meta.statement.create.sql meta.key.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement - meta.key
+
 -- ----------------------------------------------------------------------------
 -- CREATE COLUMN MASTER KEY statements
 -- ----------------------------------------------------------------------------
@@ -8120,6 +8175,45 @@ CREATE COLUMN MASTER;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
 --^^^^^ meta.statement.create.sql - meta.key
 --     ^^^^^^^^^^^^^^ - meta.statement - meta.key
+
+-- CREATE COLUMN MASTER KEY (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
+--^^^^ meta.statement.create.sql - meta.key
+COLUMN
+-- <- meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--^^^^ meta.statement.create.sql meta.key.sql
+MASTER
+-- <- meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--^^^^ meta.statement.create.sql meta.key.sql
+KEY
+-- <- meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--^ meta.statement.create.sql meta.key.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- CREATE COLUMN (incomplete)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--^^^^ meta.statement.create.sql
+COLUMN
+-- <- - meta.key
+--^^^^ - meta.key
+x;
+-- <- - meta.key - keyword
+
+-- CREATE COLUMN MASTER (incomplete)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--^^^^ meta.statement.create.sql
+COLUMN
+-- <- - meta.key
+--^^^^ - meta.key
+MASTER
+-- <- - meta.key
+--^^^^ - meta.key
+x;
+-- <- - meta.key - keyword
 
 -- ----------------------------------------------------------------------------
 -- CREATE CONFIGURATION statements
@@ -18029,6 +18123,35 @@ DROP COLUMN ENCRYPTION KEY MyCEK;
 --                     ^^^ keyword.other.noun.sql
 --                         ^^^^^ meta.other-name.sql
 
+-- DROP COLUMN ENCRYPTION KEY (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
+--^^ meta.statement.drop.sql - meta.key
+COLUMN
+-- <- meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--^^^^ meta.statement.drop.sql meta.key.sql
+ENCRYPTION
+-- <- meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--^^^^^^^^ meta.statement.drop.sql meta.key.sql
+KEY
+-- <- meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--^ meta.statement.drop.sql meta.key.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- DROP COLUMN ENCRYPTION (incomplete)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^ meta.statement.drop.sql
+COLUMN
+-- <- - meta.key
+--^^^^ - meta.key
+ENCRYPTION
+-- <- - meta.key
+--^^^^^^^^ - meta.key
+x;
+-- <- - meta.key - keyword
+
 -- ----------------------------------------------------------------------------
 -- DROP COLUMN MASTER KEY statements
 -- ----------------------------------------------------------------------------
@@ -18049,6 +18172,32 @@ DROP COLUMN MASTER;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
 --^^^ meta.statement.drop.sql - meta.key
 --   ^^^^^^^^^^^^^^ - meta.statement - meta.key
+
+-- DROP COLUMN MASTER KEY (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
+--^^ meta.statement.drop.sql - meta.key
+COLUMN
+-- <- meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--^^^^ meta.statement.drop.sql meta.key.sql
+MASTER
+-- <- meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--^^^^ meta.statement.drop.sql meta.key.sql
+KEY
+-- <- meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--^ meta.statement.drop.sql meta.key.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- DROP COLUMN (incomplete)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^ meta.statement.drop.sql
+COLUMN
+-- <- - meta.key
+--^^^^ - meta.key
+x;
+-- <- - meta.key - keyword
 
 -- ----------------------------------------------------------------------------
 -- DROP CONFIGURATION statements
