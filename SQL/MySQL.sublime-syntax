@@ -20,6 +20,7 @@ contexts:
     - meta_prepend: true
     - include: mysql-administration-statement
     - include: mysql-delimiter-statement
+    - include: mysql-do-statement
     - include: mysql-explain-statement
     - include: mysql-flush-statement
     - include: mysql-lock-statement
@@ -2863,6 +2864,20 @@ contexts:
       scope: punctuation.terminator.mysql
       pop: 1
     - include: else-pop
+
+###[ DO STATEMENTS ]###########################################################
+
+  mysql-do-statement:
+    # <do statement> ::= DO <expression> [ , <expression> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/do.html
+    - match: \b(?i:do)\b
+      scope: keyword.other.verb.sql
+      set: mysql-inside-do-statement
+
+  mysql-inside-do-statement:
+    # see <do statement>
+    - meta_scope: meta.statement.do.sql
+    - include: inside-expression-statement
 
 ###[ FLUSH STATEMENTS ]########################################################
 

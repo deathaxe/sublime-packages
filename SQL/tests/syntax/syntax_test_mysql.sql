@@ -15573,6 +15573,44 @@ DESC SELECT * FROM t;
 --                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DO statements
+-- ----------------------------------------------------------------------------
+
+-- <do statement> ::= DO <expression> [ , <expression> ] ...
+DO SLEEP(5), @a := 1;
+-- <- meta.statement.do.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.do.sql meta.function-call.sql - meta.group
+--      ^^^ meta.statement.do.sql meta.function-call.sql meta.group.sql
+--         ^^^^^^^^^ meta.statement.do.sql - meta.function-call - meta.group
+--                  ^ - meta.statement
+--         ^ punctuation.separator.sequence.sql
+--              ^^ keyword.operator.assignment.sql
+DO
+-- <- meta.statement.do.sql keyword.other.verb.sql
+  1 + 1;
+-- <- meta.statement.do.sql
+-- ^^^^ meta.statement.do.sql
+--     ^ punctuation.terminator.statement.sql - meta.statement
+--  ^ keyword.operator.arithmetic.sql
+
+-- DO <expression> (in a routine body)
+CREATE PROCEDURE p() BEGIN DO RELEASE_LOCK('a'); END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.function.body - meta.block
+--                   ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.do
+--                         ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.do.sql - meta.function-call
+--                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.do.sql meta.function-call.sql - meta.group
+--                                        ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.do.sql meta.function-call.sql meta.group.sql
+--                                             ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.do - meta.function-call - meta.group
+--                                                  ^ - meta.statement - meta.function.body - meta.block
+--                         ^^ keyword.other.verb.sql
+--                                               ^^^ keyword.control.flow.end.sql
+
+-- ----------------------------------------------------------------------------
 -- DROP CAST statements
 -- ----------------------------------------------------------------------------
 
