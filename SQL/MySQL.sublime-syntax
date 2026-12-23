@@ -5287,13 +5287,12 @@ contexts:
     - include: host-parameters
     # <system variable> ::= @@ [ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . ] <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
-    - match: (@@){{simple_identifier_begin}}
-      captures:
-        1: punctuation.definition.variable.sql
+    - match: '@@(?={{simple_identifier_start}}|{{backtick_quote}})'
+      scope: punctuation.definition.variable.sql
       push:
         - mysql-maybe-system-variable-member
         - mysql-system-variable-name-meta
-        - inside-unquoted-identifier-part
+        - identifier-part
     # <user variable> ::= @ <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
     # (string-quoted names allowed)

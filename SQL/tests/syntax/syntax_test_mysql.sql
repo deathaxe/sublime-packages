@@ -21303,6 +21303,26 @@ SELECT @@SESSION.sql_mode, @@GLOBAL.max_connections, @@PERSIST.x, @@PERSIST_ONLY
 --                                                                               ^ variable.other.member.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
+-- <system variable> ::= @@ <quoted identifier>
+SELECT @@`sql_mode`, @@SESSION.`sql_mode`;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                       ^ - meta.statement
+--     ^^ variable.language.sql punctuation.definition.variable.sql
+--       ^ variable.language.sql punctuation.definition.identifier.begin.sql
+--        ^^^^^^^^ variable.language.sql
+--                ^ variable.language.sql punctuation.definition.identifier.end.sql
+--                             ^^^^^^^^^^ variable.other.member.sql
+
+-- <set variable statement> ::= SET @@ <quoted identifier> = <expression>
+SET @@`sql_mode` = '';
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                   ^ - meta.statement
+--  ^^ variable.language.sql punctuation.definition.variable.sql
+--     ^^^^^^^^ variable.language.sql
+--               ^ keyword.operator.assignment.sql - variable
+
 -- <collate clause> ::= <expression> COLLATE <collation name>
 SELECT a COLLATE utf8mb4_bin FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
