@@ -650,3 +650,14 @@ LOCK /* c */ TABLES {t} READ;
 --                          ^ - meta.statement
 --           ^^^^^^ keyword.other.noun.sql
 --                  ^^^ meta.table-name.sql constant.other.placeholder.test
+
+-- LOCK TABLES <placeholder> (words on several lines)
+LOCK
+/* c */
+TABLES
+-- <- meta.statement.lock.sql keyword.other.noun.sql
+-- ^^^ meta.statement.lock.sql
+{t} READ;
+-- <- meta.statement.lock.sql meta.table-name.sql constant.other.placeholder.test
+-- ^^^^^ meta.statement.lock.sql
+--      ^ - meta.statement

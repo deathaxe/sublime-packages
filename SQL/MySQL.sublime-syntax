@@ -2525,7 +2525,6 @@ contexts:
   mysql-maybe-lock-target:
     # <lock instance statement> ::= LOCK INSTANCE FOR BACKUP
     # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
-    - include: comments
     - match: \b(?i:instance)\b
       scope: keyword.other.noun.sql
       set: mysql-maybe-instance-for-backup-keyword
