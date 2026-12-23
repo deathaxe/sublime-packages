@@ -3893,8 +3893,9 @@ contexts:
   expect-function-characteristic-list:
     # <characteristic> ::= COMMENT <string literal> | LANGUAGE { SQL | JAVASCRIPT }
     #   | [ NOT ] DETERMINISTIC | { CONTAINS SQL | NO SQL | READS SQL DATA | MODIFIES SQL DATA }
-    #   | SQL SECURITY { DEFINER | INVOKER }
+    #   | SQL SECURITY { DEFINER | INVOKER } | USING ( [ <library reference> [ , ... ] ] )
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-procedure.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-function
     - meta_prepend: true
     # <routine body> ::= <statement> | AS <javascript routine body>
@@ -3904,6 +3905,9 @@ contexts:
     - match: (?=\()
       set: [function-body-meta, routine-body]
     - include: mysql-soname-keywords
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-library-reference-list
     - match: \b(?i:language)\b
       scope: variable.parameter.sql
       set: mysql-inside-function-language-clause
@@ -3918,12 +3922,8 @@ contexts:
         - maybe-function-language-name
 
   mysql-expect-javascript-function-characteristic-list:
-    # <javascript routine characteristics> ::= [ <characteristic> ... ]
-    #   [ USING ( <library reference> [ , ... ] ) ] AS <javascript routine body>
+    # <javascript routine characteristics> ::= [ <characteristic> ... ] AS <javascript routine body>
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      push: mysql-maybe-library-reference-list
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: mysql-expect-javascript-function-body

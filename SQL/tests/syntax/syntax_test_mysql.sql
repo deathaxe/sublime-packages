@@ -1285,6 +1285,20 @@ ALTER FUNCTION f COMMENT 'x';
 --                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                          ^ punctuation.terminator.statement.sql
 
+-- ALTER FUNCTION <function name> USING ( )
+ALTER FUNCTION f USING ();
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--             ^ meta.statement.alter.sql meta.function.identifier.sql meta.procedure-name.sql
+--              ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.group
+--                     ^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.function.body
+--                       ^ punctuation.terminator.statement.sql - meta.statement - meta.function - meta.group
+--    ^^^^^^^^ keyword.other.noun.sql
+--               ^^^^^ keyword.other.sql
+--                     ^ punctuation.section.group.begin.sql
+--                      ^ punctuation.section.group.end.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER INDEX statements
 -- ----------------------------------------------------------------------------
@@ -1461,6 +1475,84 @@ ALTER LIBRARY jslib.lib1 COMMENT "x";
 ALTER MASKING POLICY x;
 --            ^^^^^^ - keyword.other
 --                   ^ - meta.other-name - entity.name
+
+-- ----------------------------------------------------------------------------
+-- ALTER PROCEDURE statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER PROCEDURE <procedure name> USING ( <library reference> , ... )
+ALTER PROCEDURE p USING (lib1, db.lib2 AS a);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql meta.procedure-name.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.function.body
+--                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.function - meta.group
+--    ^^^^^^^^^ keyword.other.noun.sql
+--                ^^^^^ keyword.other.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^ meta.other-name.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^^ meta.other-name.sql
+--                               ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                ^^^^ meta.other-name.sql
+--                                     ^^ keyword.operator.assignment.as.sql
+--                                        ^ meta.alias.library.sql
+--                                         ^ punctuation.section.group.end.sql
+
+-- ALTER PROCEDURE <procedure name> COMMENT <string literal> USING ( <library reference> ) SQL SECURITY INVOKER
+ALTER PROCEDURE p COMMENT 'x'
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql meta.procedure-name.sql
+--               ^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.group
+--    ^^^^^^^^^ keyword.other.noun.sql
+--                ^^^^^^^ variable.parameter.sql
+--                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                         ^ meta.string.sql string.quoted.single.sql
+--                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+USING (lib1 b)
+-- <- meta.statement.alter.sql meta.function.sql keyword.other.sql - meta.group
+-- ^^^ meta.statement.alter.sql meta.function.sql - meta.group
+--    ^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.function.body
+-- ^^ keyword.other.sql
+--    ^ punctuation.section.group.begin.sql
+--     ^^^^ meta.other-name.sql
+--          ^ meta.alias.library.sql
+--           ^ punctuation.section.group.end.sql
+SQL SECURITY INVOKER;
+-- <- meta.statement.alter.sql meta.function.sql variable.parameter.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group
+--                  ^ punctuation.terminator.statement.sql - meta.statement - meta.function
+--  ^^^^^^^^ variable.parameter.sql
+--           ^^^^^^^ constant.language.sql
+
+-- ALTER PROCEDURE <procedure name> USING (incomplete)
+ALTER PROCEDURE p USING;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql meta.procedure-name.sql
+--               ^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.group
+--                     ^ punctuation.terminator.statement.sql - meta.statement - meta.function
+--    ^^^^^^^^^ keyword.other.noun.sql
+--                ^^^^^ keyword.other.sql
+
+-- ALTER PROCEDURE <procedure name> USING ( <library reference> (unterminated list)
+ALTER PROCEDURE p USING (lib1;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql meta.procedure-name.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.group
+--                      ^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.function.body
+--                           ^ punctuation.terminator.statement.sql - meta.statement - meta.function - meta.group
+--    ^^^^^^^^^ keyword.other.noun.sql
+--                ^^^^^ keyword.other.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^ meta.other-name.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER PROPERTY GRAPH statements
