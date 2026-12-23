@@ -18224,6 +18224,46 @@ SELECT * FROM t WHERE a !~~ lower(b) AND c = '%' AND d ~~ '%';
 --                                                     ^^ keyword.operator.comparison.sql
 --                                                         ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 
+-- <like predicate> with the default <escape character> (backslash)
+SELECT * FROM t WHERE a LIKE 'a\_b\%%' AND b NOT ILIKE 'c\\_' OR c ~~ 'd\%' AND d SIMILAR TO 'e\_';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                ^ - meta.statement
+--                             ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                               ^ meta.string.like.sql string.quoted.single.sql - constant.other.wildcard
+--                                ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                       ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                         ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                                            ^^ keyword.operator.logical.sql - meta.string
+--                                                                      ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                             ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+
+-- <like predicate> with a backslash before a quote (no escape of the string)
+SELECT * FROM t WHERE a LIKE 'c\_\' AND b LIKE 'd\''%';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                    ^ - meta.statement
+--                             ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                               ^ meta.string.like.sql string.quoted.single.sql - constant.character
+--                                ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                  ^^^ keyword.operator.logical.sql - meta.string
+--                                               ^ meta.string.like.sql string.quoted.single.sql - constant.character
+--                                                ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                  ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
+-- <like predicate> with an empty <escape character> (no escape)
+SELECT * FROM t WHERE a LIKE 'x\%' ESCAPE '' AND b LIKE 'y\%';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                           ^ - meta.statement
+--                             ^ meta.string.like.sql string.quoted.single.sql - constant.character
+--                              ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                 ^^^^^^ keyword.operator.comparison.sql
+--                                                        ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+
 -- WITH <query name> AS MATERIALIZED ( <query expression> ) ,
 --   <query name> AS NOT MATERIALIZED ( <query expression> ) <query specification>
 WITH c AS MATERIALIZED (SELECT 1), d AS NOT MATERIALIZED (SELECT 2) SELECT * FROM c, d;

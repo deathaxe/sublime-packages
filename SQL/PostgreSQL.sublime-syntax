@@ -4521,6 +4521,19 @@ contexts:
       scope: storage.modifier.psql
       pop: 1
 
+###[ LIKE PREDICATES ]#########################################################
+
+  inside-like-single-quoted-string-without-escape:
+    # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
+    # LIKE 'a\_b' (backslash is the default escape character, unlike in the standard;
+    # of ILIKE and SIMILAR TO as well)
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
+    - meta_prepend: true
+    # (the backslash never escapes the quote which ends the string)
+    - match: '{{backslash}}(?!{{single_quote}}){{escaped_character}}'
+      scope: constant.character.escape.sql
+
 ###[ CAST CLAUSES ]############################################################
 
   inside-data-type-list:
