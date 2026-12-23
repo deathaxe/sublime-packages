@@ -1303,6 +1303,19 @@ SELECT GROUP_CONCAT(DISTINCT a ORDER BY a DESC SEPARATOR ';') FROM t;
 --                                                          ^ punctuation.section.arguments.end.sql
 --                                                            ^^^^ keyword.other.sql
 
+-- <unit> of <timestamp function> ::= [ SQL_TSI_ ] { MICROSECOND | SECOND | ... | YEAR }
+SELECT TIMESTAMPADD(SQL_TSI_DAY, 1, d), TIMESTAMPDIFF(sql_tsi_year, a, b);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                 ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                    ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                   ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                       ^ - meta.statement - meta.function-call - meta.group
+--                  ^^^^^^^^^^^ keyword.other.unit.sql - meta.column-name
+--                                                    ^^^^^^^^^^^^ keyword.other.unit.sql - meta.column-name
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql
