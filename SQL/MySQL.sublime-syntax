@@ -4775,9 +4775,10 @@ contexts:
         1: keyword.other.sql
         2: storage.modifier.sql
       pop: 1
+    # (a <character set clause> may follow ENUM and SET)
     - match: \b(?i:enum)\b
       scope: storage.type.sql
-      set: maybe-group
+      set: [maybe-after-type, maybe-group]
     # <row type> ::= ROW ( <field name> <data type> [ , ... ] )
     # https://mariadb.com/docs/server/reference/data-types/string-data-types/row
     - match: \b(?i:row)\b
@@ -4785,7 +4786,7 @@ contexts:
       set: maybe-column-declaration-list
     - match: \b(?i:set)\b
       scope: storage.type.sql
-      set: maybe-group
+      set: [maybe-after-type, maybe-group]
 
   mysql-intervals:
     # <temporal interval> ::= INTERVAL <expression> <unit>

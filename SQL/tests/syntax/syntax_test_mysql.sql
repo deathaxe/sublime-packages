@@ -12637,6 +12637,50 @@ CREATE TABLE t (a int) AUTOEXTEND_SIZE = 4M;
 --                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                        ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
 
+-- <enum type> ::= ENUM ( <string literal> [ , ... ] ) followed by <character set clause> and
+--   <collate clause>
+CREATE TABLE t (a ENUM('x') CHARSET latin1, b ENUM('y') CHARACTER SET latin1 COLLATE latin1_bin);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                    ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                              ^ - meta.statement - meta.table - meta.group
+--                ^^^^ storage.type.sql
+--                          ^^^^^^^ keyword.other.sql - meta.column-name
+--                                  ^^^^^^ constant.other.sql - meta.column-name
+--                                            ^^^^ storage.type.sql
+--                                                      ^^^^^^^^^ keyword.other.sql
+--                                                                ^^^ keyword.other.sql
+--                                                                    ^^^^^^ constant.other.sql - meta.column-name
+--                                                                           ^^^^^^^ keyword.other.sql
+--                                                                                   ^^^^^^^^^^ constant.other.sql
+
+-- <set type> ::= SET ( <string literal> [ , ... ] ) followed by <character set clause> and
+--   <collate clause>
+CREATE TABLE t (a SET('x') CHARSET latin1, b SET('y') CHARACTER SET latin1 COLLATE latin1_bin);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                   ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                              ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                            ^ - meta.statement - meta.table - meta.group
+--                ^^^ storage.type.sql
+--                         ^^^^^^^ keyword.other.sql - meta.column-name
+--                                 ^^^^^^ constant.other.sql - meta.column-name
+--                                           ^^^ storage.type.sql
+--                                                    ^^^^^^^^^ keyword.other.sql
+--                                                              ^^^ keyword.other.sql
+--                                                                  ^^^^^^ constant.other.sql - meta.column-name
+--                                                                         ^^^^^^^ keyword.other.sql
+--                                                                                 ^^^^^^^^^^ constant.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -14345,6 +14389,17 @@ DEALLOCATE PREPARE stmt ;
 DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ;
 --      ^^^^^^^^^^^^^^^^^^^^^ - meta.table
 --                            ^^^ - entity.name.struct.table
+
+-- DECLARE <variable name> SET ( <string literal> ) <character set clause>
+DECLARE v SET('x') CHARSET latin1;
+-- <- meta.statement.declare.sql - meta.group
+-- ^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--           ^^^^^ meta.statement.declare.sql meta.group.sql
+--                ^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--                               ^ - meta.statement
+--        ^^^ storage.type.sql
+--                 ^^^^^^^ keyword.other.sql
+--                         ^^^^^^ constant.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DELETE statements
