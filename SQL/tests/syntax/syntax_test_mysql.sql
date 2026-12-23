@@ -18823,6 +18823,17 @@ SELECT * FROM t WHERE a LIKE N'x_' AND b LIKE BINARY N'y%';
 --                                                      ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
+-- <like predicate> with an empty double quoted <escape character>
+SELECT a LIKE 'x' ESCAPE "", b FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                   ^ - meta.statement
+--                ^^^^^^ keyword.operator.comparison.sql
+--                       ^ meta.string.escape.sql string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--                        ^ meta.string.escape.sql string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--                           ^ meta.column-name.sql - meta.alias
+--                             ^^^^ keyword.other.sql
+
 -- <like predicate> with a double quoted string <pattern> in a <select list>
 SELECT a LIKE "x\_%" AS b, c NOT LIKE "y""z_" FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

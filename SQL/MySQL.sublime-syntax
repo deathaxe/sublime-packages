@@ -4645,8 +4645,8 @@ contexts:
     - include: mysql-like-double-quoted-escape-character
 
   mysql-like-double-quoted-escape-character:
-    # ESCAPE "!"
-    - match: ({{double_quote}})(?!{{backslash}})([^"])({{double_quote}})
+    # ESCAPE "!", ESCAPE ""
+    - match: ({{double_quote}})(?!{{backslash}})([^"])?({{double_quote}})(?!{{double_quote}})
       scope: meta.string.escape.sql string.quoted.double.sql
       captures:
         1: punctuation.definition.string.begin.sql

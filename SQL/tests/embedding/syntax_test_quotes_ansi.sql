@@ -41,6 +41,7 @@ SELECT a FROM t WHERE b LIKE \'x!%\' ESCAPE \'!\' AND c;
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                     ^ punctuation.terminator.statement.sql - meta.statement
+--                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
 --                                ^^ punctuation.definition.string.end.sql - constant.character.escape
 --                                   ^^^^^^ keyword.operator.comparison.sql
 --                                            ^ constant.character.escape.sql
