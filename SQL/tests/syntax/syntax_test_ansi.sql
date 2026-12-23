@@ -8095,6 +8095,20 @@ CREATE TABLE t OF s.person UNDER super ( REF IS oid SYSTEM GENERATED , a WITH OP
 --                                                                                                                              ^^^^^ keyword.other.verb.sql
 --                                                                                                                                              ^ punctuation.section.group.end.sql
 
+-- <typed table element> : <table constraint definition> after a column option
+CREATE TABLE t OF u (a WITH OPTIONS, CONSTRAINT c CHECK (a > 0));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                  ^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                 ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group
+--                                                      ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                             ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                              ^ - meta.statement - meta.table - meta.group
+--                                   ^^^^^^^^^^ keyword.other.sql - meta.column-name
+--                                              ^ meta.constraint-name.sql
+
 -- CREATE TABLE <table name> OF <path-resolved user-defined type name>
 --   ( <table constraint definition> , <table constraint definition> )
 CREATE TABLE t OF person ( CHECK ( a > 0 ) , FOREIGN KEY ( a ) REFERENCES u ( b ) ) ;

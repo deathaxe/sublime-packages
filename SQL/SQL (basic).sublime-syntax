@@ -842,6 +842,7 @@ contexts:
         - maybe-reference-generation
         - expect-column-name
         - maybe-ref-is-keyword
+    - include: constraint-clauses
     - match: (?=\S)
       push:
         - inside-column-options
