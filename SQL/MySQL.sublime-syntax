@@ -4058,7 +4058,7 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: mysql-table-subquery-begin
-    - match: \{
+    - match: \{(?!\w*\}) # {name} is no braced join: a host's placeholder
       scope: punctuation.section.braces.begin.sql
       set:
         - mysql-table-braced-subquery-body

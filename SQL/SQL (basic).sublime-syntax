@@ -2090,6 +2090,7 @@ contexts:
         - maybe-if-exists-clause
 
   maybe-alter-table-if-exists-clause:
+    - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
 ###[ DDL ALTER TYPE STATEMENTS ]###############################################
@@ -2180,6 +2181,7 @@ contexts:
         - maybe-delete-from-keyword
 
   dml-delete:
+    - meta_include_prototype: false
     - include: expect-target-table-clause
 
   inside-delete-statement:
@@ -2193,6 +2195,8 @@ contexts:
 
   maybe-delete-from-keyword:
     # see <delete statement>: FROM (dialects prepend their modifiers)
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:from)\b
       scope: keyword.other.sql
       pop: 1
@@ -2222,6 +2226,8 @@ contexts:
     # <insert clause> ::= INSERT [ INTO ]
     # see <insert statement>: INTO (dialects prepend their modifiers)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#insert-statement
+    - meta_include_prototype: false
+    - include: comments
     - include: maybe-into
 
   inside-insert-statement:
@@ -2730,6 +2736,8 @@ contexts:
         - dml-update
 
   dml-update:
+    - meta_include_prototype: false
+    - include: comments
     - include: expect-target-table-clause
 
   inside-update-statement:
@@ -7004,6 +7012,7 @@ contexts:
       scope: support.function.sql
 
   maybe-if-exists-clause:
+    - meta_include_prototype: false
     - match: \b(?i:if)\b
       scope: keyword.control.conditional.if.sql
       set: maybe-if-not-exists-keyword
@@ -7023,6 +7032,8 @@ contexts:
 
   maybe-after-if-exists-clause:
     # hook for dialect modifiers following an optional IF [ NOT ] EXISTS
+    - meta_include_prototype: false
+    - include: comments
     - include: else-pop
 
 ###[ IS PREDICATES ]###########################################################
@@ -7835,6 +7846,7 @@ contexts:
     # <target table> ::= <table name> | ONLY ( <table name> )
     # (ONLY without parentheses is PostgreSQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-table
+    - meta_include_prototype: false
     - match: \b(?i:only)\b
       scope: storage.modifier.sql
       set: inside-only-table-name-clause
