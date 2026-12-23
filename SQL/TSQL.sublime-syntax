@@ -4802,10 +4802,15 @@ contexts:
     # <alter service master key statement> ::= ALTER SERVICE MASTER KEY
     #   [ [ FORCE ] REGENERATE | WITH { OLD_ACCOUNT = <role name> , OLD_PASSWORD = <password>
     #   | NEW_ACCOUNT = <role name> , NEW_PASSWORD = <password> } ]
-    # (SERVICE MASTER on one line: the master key tree takes MASTER KEY)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-master-key-transact-sql
-    - match: \b(?i:service)\b(?=\s+(?i:master)\b)
-      scope: keyword.other.noun.sql
+    - match: \b(?i:(service)\s+(master)\s+(key)\b)
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+        3: keyword.other.noun.sql
+      set:
+        - tsql-key-meta
+        - tsql-inside-master-key-statement
     - match: \b(?i:service)\b
       scope: keyword.other.noun.sql
       set:

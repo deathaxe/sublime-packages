@@ -4546,8 +4546,8 @@ ALTER SERVICE s (ADD CONTRACT a;
 -- ALTER SERVICE MASTER KEY REGENERATE
 ALTER SERVICE MASTER KEY REGENERATE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key - meta.service
---^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.service
---                   ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.service
+--^^^^ meta.statement.alter.sql - meta.key - meta.service
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.service
 --                                 ^ - meta.statement - meta.key
 --    ^^^^^^^ keyword.other.noun.sql
 --            ^^^^^^ keyword.other.noun.sql
@@ -4558,8 +4558,8 @@ ALTER SERVICE MASTER KEY REGENERATE;
 -- ALTER SERVICE MASTER KEY FORCE REGENERATE
 ALTER SERVICE MASTER KEY FORCE REGENERATE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key - meta.service
---^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.service
---                   ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.service
+--^^^^ meta.statement.alter.sql - meta.key - meta.service
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.service
 --                                       ^ - meta.statement - meta.key
 --                       ^^^^^ keyword.other.verb.sql
 --                             ^^^^^^^^^^ keyword.other.verb.sql
@@ -4568,10 +4568,10 @@ ALTER SERVICE MASTER KEY FORCE REGENERATE;
 -- ALTER SERVICE MASTER KEY WITH OLD_ACCOUNT = '<account name>' , OLD_PASSWORD = '<password>'
 ALTER SERVICE MASTER KEY WITH OLD_ACCOUNT = 'a', OLD_PASSWORD = 'p';
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key - meta.service
---^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.service
---                   ^^^^ meta.statement.alter.sql meta.key.sql - meta.service - meta.clause.with.sql
+--^^^^ meta.statement.alter.sql - meta.key - meta.service
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with - meta.service
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql - meta.service
---                                                                 ^ - meta.statement - meta.key - meta.clause.with.sql
+--                                                                 ^ - meta.statement - meta.key - meta.clause.with
 --                       ^^^^ keyword.other.sql
 --                            ^^^^^^^^^^^ variable.parameter.sql
 --                                        ^ keyword.operator.assignment.sql
@@ -4585,10 +4585,10 @@ ALTER SERVICE MASTER KEY WITH OLD_ACCOUNT = 'a', OLD_PASSWORD = 'p';
 -- ALTER SERVICE MASTER KEY WITH NEW_ACCOUNT = '<account name>' , NEW_PASSWORD = '<password>'
 ALTER SERVICE MASTER KEY WITH NEW_ACCOUNT = 'a', NEW_PASSWORD = 'p';
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key - meta.service
---^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key - meta.service
---                   ^^^^ meta.statement.alter.sql meta.key.sql - meta.service - meta.clause.with.sql
+--^^^^ meta.statement.alter.sql - meta.key - meta.service
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with - meta.service
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql - meta.service
---                                                                 ^ - meta.statement - meta.key - meta.clause.with.sql
+--                                                                 ^ - meta.statement - meta.key - meta.clause.with
 --                            ^^^^^^^^^^^ variable.parameter.sql
 --                                          ^^^ meta.string.sql string.quoted.single.sql
 --                                               ^^^^^^^^^^^^ variable.parameter.sql
