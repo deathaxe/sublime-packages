@@ -1,0 +1,10 @@
+%YAML 1.2
+---
+scope: source.sql.embedded.placeholders-cql-test
+version: 2
+# Cassandra as embedded by a host injecting {name} and %s
+hidden: true
+
+extends:
+  - Packages/SQL/Cassandra.sublime-syntax
+  - Test Placeholders.sublime-syntax

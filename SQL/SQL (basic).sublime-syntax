@@ -551,6 +551,7 @@ contexts:
       push: expect-role-name
 
   maybe-schema-creation-name:
+    - meta_include_prototype: false
     - match: (?=\b(?i:authorization)\b)
       pop: 1
     - match: '{{identifier_begin}}'
@@ -1800,6 +1801,7 @@ contexts:
         - maybe-if-exists-clause
 
   expect-alter-role-name:
+    - meta_include_prototype: false
     - include: expect-role-name
 
   inside-alter-role-statement:
@@ -1821,6 +1823,7 @@ contexts:
         - maybe-if-exists-clause
 
   expect-alter-schema-name:
+    - meta_include_prototype: false
     - include: expect-database-name
 
   inside-alter-schema-statement:
@@ -2557,6 +2560,7 @@ contexts:
     - include: else-pop
 
   expect-set-role-value:
+    - meta_include_prototype: false
     - include: none-constant
     - include: expect-role-name
 
@@ -3618,11 +3622,14 @@ contexts:
 
   maybe-call-routine-name:
     # see <routine invocation>: <routine name> (MySQL also without <SQL argument list>)
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{identifier_begin}}'
       set: [maybe-function-call-argument-list, inside-call-routine-name]
     - include: else-pop
 
   inside-call-routine-name:
+    - meta_include_prototype: false
     - match: '(?={{identifier_part_for_lookahead}}\s*\.)'
       push: identifier-part
     - match: \.
@@ -4864,6 +4871,7 @@ contexts:
     # <grant on clause> ::= ON <object name>
     # see <specific routine designator>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
+    - meta_include_prototype: false
     - match: \b{{routine_type_modifiers}}\b
       scope: keyword.other.noun.sql
     - match: \b{{routine_types}}\b
@@ -4932,6 +4940,7 @@ contexts:
   expect-grantee:
     # <grantee> ::= PUBLIC | <role name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantee
+    - meta_include_prototype: false
     - match: \b(?i:public)\b
       scope: constant.language.public.sql
       pop: 1
@@ -5273,6 +5282,8 @@ contexts:
   maybe-default-constant:
     # DEFAULT as a value (SET DEFAULT); the NULL of SET NULL, ON NULL and
     # SET | DROP NOT NULL is left to the enclosing context (a constant everywhere)
+    - meta_include_prototype: false
+    - include: comments
     - include: default-constant
     - include: else-pop
 
@@ -9862,7 +9873,7 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: (?={{double_quote}}|{{simple_identifier_start}})
+  identifier_begin: (?={{double_quote}}|{{simple_identifier_start}}|{{interpolation_start}})
   # a possibly qualified name, ahead of a function call
   identifier_for_lookahead: |-
     (?x: (?: {{identifier_part_for_lookahead}} \s* \. \s* )* {{identifier_part_for_lookahead}} )
@@ -9897,6 +9908,9 @@ variables:
   octal_integer_prefix: 0[oO]
   # ANSI strings have no escape sequences, quotes are escaped by doubling them
   string_escape: (?!)
+
+  # The start of a host's placeholder, where it stands for a name (embedding syntaxes override)
+  interpolation_start: (?!x)x
 
   # Braces: may be overidden for embedding in format strings
   brace_end: \}

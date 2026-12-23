@@ -1,0 +1,10 @@
+%YAML 1.2
+---
+scope: source.sql.embedded.jinja-cql-test
+version: 2
+# Cassandra as embedded by a host injecting Jinja
+hidden: true
+
+extends:
+  - Packages/SQL/Cassandra.sublime-syntax
+  - Test Jinja.sublime-syntax

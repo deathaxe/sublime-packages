@@ -1,16 +1,17 @@
 %YAML 1.2
 ---
-scope: source.sql.embedded.interpolation-jinja-test
+scope: source.sql.embedded.jinja-test
 version: 2
 # a template host: {{ output }} is injected through the prototype hooks,
 # {% tags %} and {# comments #} through comments, as they are no operands
 hidden: true
 
-extends: Packages/SQL/SQL.sublime-syntax
+extends: Packages/SQL/SQL (basic).sublime-syntax
 
 variables:
   # {{, {% and {# are no SQL braces
   brace_start: \{(?![{%#])
+  interpolation_start: \{\{
 
 contexts:
 

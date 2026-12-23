@@ -523,6 +523,7 @@ contexts:
   maybe-index-modifier:
     # see <create index statement>: INDEX [ CONCURRENTLY ] [ [ IF NOT EXISTS ] <index name> ]
     # see <drop index statement>: INDEX [ CONCURRENTLY ] [ IF EXISTS ] <index name>
+    - meta_include_prototype: false
     - include: pgsql-maybe-concurrently-keyword
 
 ###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
@@ -3832,6 +3833,8 @@ contexts:
     # <lock mode> ::= ACCESS SHARE | ROW SHARE | ROW EXCLUSIVE | SHARE UPDATE EXCLUSIVE
     #   | SHARE | SHARE ROW EXCLUSIVE | EXCLUSIVE | ACCESS EXCLUSIVE
     # https://www.postgresql.org/docs/current/sql-lock.html
+    - meta_include_prototype: false
+    - include: comments
     - include: pgsql-only-modifiers
     - match: \b(?i:table)\b
       scope: keyword.other.noun.sql

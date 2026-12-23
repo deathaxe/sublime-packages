@@ -1383,6 +1383,7 @@ contexts:
     # <explainable statement> ::= <select statement> | TABLE ... | DELETE ... | INSERT ...
     #   | REPLACE ... | UPDATE ...
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
+    - meta_include_prototype: false
     - include: mysql-replace-statement
     - include: mysql-table-statement
     - include: declare-statement
@@ -1414,6 +1415,8 @@ contexts:
     # <format name> ::= TRADITIONAL | JSON | TREE
     # <schema specification> ::= FOR { SCHEMA | DATABASE } <schema name>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:analyze)\b
       scope: storage.modifier.mysql
     - match: \b(?i:format)\b
@@ -1842,6 +1845,7 @@ contexts:
   mysql-set-role-list:
     # { DEFAULT | NONE | ALL [ EXCEPT <role name> [ , ... ] ] | <role name> [ , ... ] }
     # (also WITH ROLE of <grant statement>)
+    - meta_include_prototype: false
     - match: \b(?i:all)\b
       scope: constant.language.sql
       set: mysql-maybe-set-role-except
@@ -2521,6 +2525,7 @@ contexts:
   mysql-maybe-lock-target:
     # <lock instance statement> ::= LOCK INSTANCE FOR BACKUP
     # https://dev.mysql.com/doc/refman/26.10/en/lock-instance-for-backup.html
+    - include: comments
     - match: \b(?i:instance)\b
       scope: keyword.other.noun.sql
       set: mysql-maybe-instance-for-backup-keyword
@@ -2531,6 +2536,7 @@ contexts:
 
   mysql-lock-tables-list:
     # see <lock tables statement>
+    - meta_include_prototype: false
     - include: comma-separators
     - include: pop-before-statement-end
     - match: (?=\S)
@@ -4728,7 +4734,7 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: (?={{backtick_quote}}|{{double_quote}}|{{simple_identifier_start}})
+  identifier_begin: (?={{backtick_quote}}|{{double_quote}}|{{simple_identifier_start}}|{{interpolation_start}})
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
     | {{backtick_quote}}(?:[^`]|{{backtick_quote}}{2})*{{backtick_quote}}

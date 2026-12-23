@@ -6687,6 +6687,7 @@ contexts:
   tsql-qualified-identifier:
     # <class type> ::= LOGIN | DATABASE | OBJECT | ROLE | SCHEMA | USER
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-transact-sql#syntax
+    - meta_include_prototype: false
     - match: \b(?i:(database|schema))\s*(::)
       captures:
         1: keyword.other.noun.sql
@@ -9461,7 +9462,7 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: (?={{enclosed_identifier_start}}|{{double_quote}}|{{simple_identifier_start}})
+  identifier_begin: (?={{enclosed_identifier_start}}|{{double_quote}}|{{simple_identifier_start}}|{{interpolation_start}})
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
     | {{double_quote}}(?:[^"]|{{double_quote}}{2})*{{double_quote}}

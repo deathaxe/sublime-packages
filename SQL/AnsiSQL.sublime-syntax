@@ -959,6 +959,7 @@ contexts:
     - include: else-pop
 
   maybe-describe-direction-keyword:
+    - meta_include_prototype: false
     - match: \b(?i:input|output)\b
       scope: keyword.other.sql
       pop: 1
@@ -967,6 +968,7 @@ contexts:
   maybe-described-object:
     # <described object> ::= <statement name> | CURSOR <cursor name> STRUCTURE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#described-object
+    - meta_include_prototype: false
     - match: \b(?i:cursor)\b
       scope: keyword.other.noun.sql
       set:

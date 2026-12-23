@@ -5,7 +5,9 @@ version: 2
 # a host writing SQL's braces doubled, as in format strings
 hidden: true
 
-extends: SQL (interpolation test).sublime-syntax
+extends:
+  - Packages/SQL/MySQL.sublime-syntax
+  - Test Placeholders.sublime-syntax
 
 variables:
   brace_start: \{\{

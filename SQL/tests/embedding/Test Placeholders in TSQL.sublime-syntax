@@ -1,0 +1,10 @@
+%YAML 1.2
+---
+scope: source.sql.embedded.placeholders-tsql-test
+version: 2
+# TSQL as embedded by a host injecting {name} and %s
+hidden: true
+
+extends:
+  - Packages/SQL/TSQL.sublime-syntax
+  - Test Placeholders.sublime-syntax

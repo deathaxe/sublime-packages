@@ -1,11 +1,14 @@
 %YAML 1.2
 ---
-scope: source.sql.embedded.interpolation-test
+scope: source.sql.embedded.placeholders-test
 version: 2
 # a host injecting placeholders through the prototype hooks, as embedders do
 hidden: true
 
-extends: Packages/SQL/SQL.sublime-syntax
+extends: Packages/SQL/SQL (basic).sublime-syntax
+
+variables:
+  interpolation_start: \{\w*\}|%s
 
 contexts:
 
