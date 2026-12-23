@@ -21579,6 +21579,26 @@ SELECT * FROM t FOR SHARE NOWAIT;
 --                        ^^^^^^ storage.modifier.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- <locking clause> ::= FOR UPDATE SKIP LOCKED (split over lines)
+SELECT * FROM t FOR
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--            ^ meta.table-name.sql
+--              ^^^ keyword.other.sql
+    UPDATE
+-- <- meta.statement.select.sql
+-- ^^^^^^^ meta.statement.select.sql
+--  ^^^^^^ keyword.other.sql
+    SKIP
+-- <- meta.statement.select.sql
+-- ^^^^^ meta.statement.select.sql
+--  ^^^^ storage.modifier.sql
+    LOCKED;
+-- <- meta.statement.select.sql
+-- ^^^^^^^ meta.statement.select.sql
+--        ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^ storage.modifier.sql
+
 -- <locking read clause> ::= FOR { UPDATE | SHARE } OF <table name> , <table name> [ NOWAIT | SKIP LOCKED ]
 SELECT a FROM t, db.u FOR UPDATE OF t, db.u NOWAIT;
 -- <- meta.statement.select.sql keyword.other.verb.sql

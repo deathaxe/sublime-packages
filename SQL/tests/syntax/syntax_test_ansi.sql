@@ -18559,6 +18559,26 @@ SELECT a FROM t EXCEPT ALL CORRESPONDING BY (a) TABLE u;
 --                                              ^^^^^ keyword.other.noun.sql
 --                                                    ^ meta.table-name.sql
 
+-- <locking clause> ::= FOR UPDATE SKIP LOCKED (split over lines)
+SELECT a FROM t FOR
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--            ^ meta.table-name.sql
+--              ^^^ keyword.other.sql
+    UPDATE
+-- <- meta.statement.select.sql
+--^^^^^^^^ meta.statement.select.sql
+--  ^^^^^^ keyword.other.sql
+    SKIP
+-- <- meta.statement.select.sql
+--^^^^^^ meta.statement.select.sql
+--  ^^^^ storage.modifier.sql
+    LOCKED;
+-- <- meta.statement.select.sql
+--^^^^^^^^ meta.statement.select.sql
+--        ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

@@ -6829,9 +6829,10 @@ contexts:
     - include: row-pattern-recognition-clauses
     - match: (?=\b{{table_alias_end}}\b)
       pop: 1
-    - match: (?=\b(?i:for)\s+{{locking_clause_keywords}}\b)
-      pop: 1
     - include: table-timespecs
+    # FOR is reserved, no alias: a FOR clause, e.g. FOR UPDATE
+    - match: (?=\b(?i:for)\b)
+      pop: 1
     - include: as-table-name-clause
     - match: '{{identifier_begin}}'
       set: [maybe-after-table-alias-name, table-alias-name-meta, single-identifier]
