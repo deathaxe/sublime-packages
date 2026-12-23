@@ -4338,6 +4338,10 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
+  inside-special-function-argument-list:
+    - meta_prepend: true
+    - include: pgsql-from-pattern-clauses
+
   pgsql-assignment:
     - meta_scope: meta.statement.assignment.sql
     - include: pop-before-statement-end
@@ -4601,6 +4605,8 @@ contexts:
     # see <similar predicate>
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - match: (?:{{backslash}}){2}{{double_quote}}
+      scope: punctuation.separator.capture.regexp.sql
     - include: pgsql-similar-escape-string-escapes
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
@@ -4633,6 +4639,111 @@ contexts:
     - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[^[:alnum:]\\'\n]
       scope: constant.character.escape.sql
     - include: pgsql-escape-sequences
+
+###[ FROM PATTERN CLAUSES ]####################################################
+
+  pgsql-from-pattern-clauses:
+    # <from pattern clause> ::= FROM <pattern> FOR <escape character>
+    # see substring(), the <pattern> being that of a <similar predicate>
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+      branch_point: pgsql-from-patterns
+      branch:
+        - pgsql-maybe-from-string-not-followed-by-for
+        - pgsql-maybe-from-pattern-followed-by-slash-escape
+        - pgsql-maybe-from-pattern-followed-by-caret-escape
+        - pgsql-maybe-from-pattern-followed-by-hash-escape
+        - pgsql-maybe-from-pattern-followed-by-exclamation-escape
+        - pgsql-maybe-from-pattern-followed-by-unknown-escape
+
+  pgsql-maybe-from-pattern-followed-by-caret-escape:
+    - include: like-pattern-prefixes
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - pgsql-from-else-fail
+        - like-escape-character-caret
+        - pgsql-maybe-from-for-keyword
+        - inside-similar-single-quoted-string-caret-escape
+    - include: pgsql-from-else-fail
+
+  pgsql-maybe-from-pattern-followed-by-exclamation-escape:
+    - include: like-pattern-prefixes
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - pgsql-from-else-fail
+        - like-escape-character-exclamation
+        - pgsql-maybe-from-for-keyword
+        - inside-similar-single-quoted-string-exclamation-escape
+    - include: pgsql-from-else-fail
+
+  pgsql-maybe-from-pattern-followed-by-hash-escape:
+    - include: like-pattern-prefixes
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - pgsql-from-else-fail
+        - like-escape-character-hash
+        - pgsql-maybe-from-for-keyword
+        - inside-similar-single-quoted-string-hash-escape
+    - include: pgsql-from-else-fail
+
+  pgsql-maybe-from-pattern-followed-by-slash-escape:
+    - include: like-pattern-prefixes
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - pgsql-from-else-fail
+        - like-escape-character-slash
+        - pgsql-maybe-from-for-keyword
+        - inside-similar-single-quoted-string-backslash-escape
+    - include: pgsql-from-else-fail
+
+  pgsql-from-else-fail:
+    - match: (?=\S)
+      fail: pgsql-from-patterns
+
+  pgsql-maybe-from-pattern-followed-by-unknown-escape:
+    - include: like-pattern-prefixes
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - maybe-like-escape-character-any
+        - pgsql-maybe-from-for-keyword
+        - inside-similar-single-quoted-string
+    - include: else-pop
+
+  pgsql-maybe-from-for-keyword:
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-from-string-not-followed-by-for:
+    # a <start position> or a POSIX regular expression
+    - match: (?=\S)
+      set: [pgsql-maybe-from-for-fail, maybe-single-string]
+
+  pgsql-maybe-from-for-fail:
+    - match: (?=\b(?i:for)\b)
+      fail: pgsql-from-patterns
+    - include: else-pop
+
+###[ SIMILAR SUBSTRING CLAUSES ]###############################################
+
+  maybe-similar-substring-pattern-not-followed-by-escape:
+    # see <similar substring clause>
+    # (backslash is the default <escape character>)
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
+    - meta_prepend: true
+    - include: pgsql-similar-escape-strings
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - maybe-similar-substring-escape-fail
+        - inside-similar-single-quoted-string-backslash-escape
 
 ###[ CAST CLAUSES ]############################################################
 
