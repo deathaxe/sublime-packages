@@ -3947,6 +3947,12 @@ contexts:
 
   built-in-scalar-function-calls:
     - meta_prepend: true
+    # <weight string function> ::= WEIGHT_STRING ( <expression>
+    #   [ AS { CHAR | BINARY } ( <length> ) ] ) (arguments like those of CAST)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_weight-string
+    - match: \b(?i:weight_string)(?=\s*\()
+      scope: support.function.sql
+      push: maybe-cast-argument-list
     # <utc datetime function> ::= { UTC_DATE | UTC_TIME | UTC_TIMESTAMP } [ ( [ <precision> ] ) ]
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_utc-date
     - match: \b(?i:utc_(?:date|time(?:stamp)?))\b

@@ -1316,6 +1316,26 @@ SELECT TIMESTAMPADD(SQL_TSI_DAY, 1, d), TIMESTAMPDIFF(sql_tsi_year, a, b);
 --                  ^^^^^^^^^^^ keyword.other.unit.sql - meta.column-name
 --                                                    ^^^^^^^^^^^^ keyword.other.unit.sql - meta.column-name
 
+-- <weight string function> ::= WEIGHT_STRING ( <expression> [ AS { CHAR | BINARY } ( <length> ) ] )
+SELECT WEIGHT_STRING(a AS CHAR(4)), WEIGHT_STRING(b AS BINARY(2)) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                  ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
+--                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                  ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                               ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
+--                                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                                               ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                      ^ - meta.statement
+--                     ^^ keyword.operator.assignment.as.sql
+--                        ^^^^ storage.type.sql - meta.alias
+--                                                     ^^^^^^ storage.type.sql - meta.alias
+--                                                                ^^^^ keyword.other.sql
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql
