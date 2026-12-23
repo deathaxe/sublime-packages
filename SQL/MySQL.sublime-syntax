@@ -648,7 +648,7 @@ contexts:
         - role-meta
         - mysql-user-option-list
         - mysql-maybe-create-user-name-list
-        - mysql-maybe-authentication-option
+        - mysql-authentication-option-list
         - expect-role-name-declaration
         - maybe-if-exists-clause
 
@@ -656,7 +656,7 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push:
-        - mysql-maybe-authentication-option
+        - mysql-authentication-option-list
         - expect-role-name-declaration
     - include: else-pop
 
@@ -1634,9 +1634,9 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - role-meta
-        - mysql-inside-alter-user-statement
+        - mysql-user-option-list
         - mysql-maybe-user-identification-list
-        - mysql-maybe-authentication-option
+        - mysql-alter-authentication-option-list
         - mysql-expect-altered-user
         - maybe-if-exists-clause
 
@@ -1649,26 +1649,6 @@ contexts:
       scope: support.function.user.sql
       set: maybe-function-call-argument-list
     - include: expect-role-name
-
-  mysql-inside-alter-user-statement:
-    # <alter user option> ::= DISCARD OLD PASSWORD
-    #   | { ADD | MODIFY } <factor> FACTOR <authentication option> | DROP <factor> FACTOR
-    #   | <factor> FACTOR { INITIATE REGISTRATION | UNREGISTER
-    #   | FINISH REGISTRATION SET CHALLENGE_RESPONSE AS <string literal> }
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
-    - match: \b(?i:add|modify|discard|initiate|unregister)\b
-      scope: keyword.other.verb.sql
-    - match: \b(?i:drop)\b
-      scope: keyword.other.verb.sql
-      push: mysql-maybe-drop-factor
-    - match: \b(?i:finish)\b
-      scope: keyword.other.verb.sql
-      push: mysql-maybe-registration-keyword
-    - match: \b(?i:old|factor|registration|challenge_response)\b
-      scope: keyword.other.sql
-    - include: assignment-as-operators
-    - include: mysql-authentication-options
-    - include: mysql-user-option-list
 
   mysql-maybe-drop-factor:
     # a DROP statement following an unterminated ALTER USER; a <factor> number
@@ -3467,12 +3447,58 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push:
-        - mysql-maybe-authentication-option
+        - mysql-alter-authentication-option-list
         - expect-role-name
     - include: else-pop
 
-  mysql-maybe-authentication-option:
+  mysql-alter-authentication-option-list:
+    # <alter user option> ::= <authentication option> [ REPLACE <string literal> ]
+    #     [ <retain password clause> ]
+    #   | DISCARD OLD PASSWORD
+    #   | { ADD | MODIFY } <factor> FACTOR <authentication option> | DROP <factor> FACTOR
+    #   | <factor> FACTOR { INITIATE REGISTRATION | UNREGISTER
+    #   | FINISH REGISTRATION SET CHALLENGE_RESPONSE AS <string literal> }
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
+    - match: \b(?i:add|modify|initiate|unregister)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:discard)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-old-password-keyword
+    - match: \b(?i:drop)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-drop-factor
+    - match: \b(?i:finish)\b
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-registration-keyword
+    - match: \b(?i:factor|registration|challenge_response|replace)\b
+      scope: keyword.other.sql
+    - include: mysql-retain-password-clauses
+    - include: assignment-as-operators
+    - include: numbers
+    - include: strings
+    - include: mysql-authentication-option-list
+
+  mysql-authentication-option-list:
+    # <user authentication option> ::= <authentication option> [ AND <authentication option> ] ...
+    #   | <authentication option> INITIAL AUTHENTICATION <authentication option>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - include: mysql-authentication-options
+    - match: \b(?i:and)\b
+      scope: keyword.operator.logical.sql
+    - match: \b(?i:initial|authentication)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
+  mysql-maybe-old-password-keyword:
+    - match: \b(?i:old)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-password-keyword
+    - include: else-pop
+
+  mysql-maybe-password-keyword:
+    - match: \b(?i:password)\b
+      scope: variable.parameter.sql
+      pop: 1
     - include: else-pop
 
   mysql-user-option-list:
@@ -3536,11 +3562,6 @@ contexts:
       scope: variable.parameter.sql
     - match: \b(?i:unbounded)\b
       scope: constant.language.sql
-    # <alter user statement> ... [ REPLACE <string literal> ] [ RETAIN CURRENT PASSWORD ]
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
-    - match: \b(?i:replace)\b
-      scope: keyword.other.sql
-    - include: mysql-retain-password-clauses
 
   mysql-inside-user-password-clause:
     - match: \b(?i:expire|history|reuse|require)\b
@@ -3663,6 +3684,8 @@ contexts:
     - match: \b(?i:password)\b
       scope: support.function.sql
       set: maybe-function-call-argument-list
+    # a password hash may be a hexadecimal literal
+    - include: numbers
     - include: maybe-single-string
 
   mysql-user-auth-by:

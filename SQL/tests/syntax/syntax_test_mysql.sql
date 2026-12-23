@@ -5206,6 +5206,68 @@ ALTER USER user@localhost IDENTIFIED BY 'x';
 --              ^^^^^^^^^ meta.role-name.sql
 --                        ^^^^^^^^^^ keyword.other.sql
 
+-- ALTER USER <account name> IDENTIFIED BY <string literal> REPLACE <string literal> RETAIN CURRENT PASSWORD ,
+--   <account name> IDENTIFIED BY RANDOM PASSWORD , <account name> ACCOUNT UNLOCK
+ALTER USER a IDENTIFIED BY 'x' REPLACE 'y' RETAIN CURRENT PASSWORD, b IDENTIFIED BY RANDOM PASSWORD, c ACCOUNT UNLOCK;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                                                                                                                   ^ - meta.statement - meta.role
+--         ^ meta.role-name.sql
+--                             ^^^^^^^ keyword.other.sql
+--                                         ^^^^^^ keyword.other.sql
+--                                                ^^^^^^^ storage.modifier.mysql
+--                                                        ^^^^^^^^ storage.modifier.mysql
+--                                                                ^ punctuation.separator.sequence.sql
+--                                                                  ^ meta.role-name.sql
+--                                                                                  ^^^^^^ storage.modifier.mysql
+--                                                                                                 ^ punctuation.separator.sequence.sql
+--                                                                                                   ^ meta.role-name.sql
+--                                                                                                     ^^^^^^^ keyword.other.sql
+--                                                                                                             ^^^^^^ storage.modifier.mysql
+
+-- ALTER USER <account name> ADD <factor> FACTOR <authentication option> ADD <factor> FACTOR <authentication option> ,
+--   <account name> DISCARD OLD PASSWORD , <account name> DROP <factor> FACTOR DROP <factor> FACTOR , <account name>
+ALTER USER a ADD 2 FACTOR IDENTIFIED BY 'x' ADD 3 FACTOR IDENTIFIED WITH p AS 'z', b DISCARD OLD PASSWORD, c DROP 2 FACTOR DROP 3 FACTOR, d;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--                                                                  ^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
+--                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--                                                                                                                                         ^ - meta.statement - meta.role
+--                                          ^^^ keyword.other.verb.sql
+--                                                                               ^ punctuation.separator.sequence.sql
+--                                                                                 ^ meta.role-name.sql
+--                                                                                   ^^^^^^^ keyword.other.verb.sql
+--                                                                                           ^^^ keyword.other.sql
+--                                                                                               ^^^^^^^^ variable.parameter.sql
+--                                                                                                       ^ punctuation.separator.sequence.sql
+--                                                                                                         ^ meta.role-name.sql
+--                                                                                                                         ^^^^ keyword.other.verb.sql
+--                                                                                                                              ^ constant.numeric.value.sql
+--                                                                                                                                ^^^^^^ keyword.other.sql
+--                                                                                                                                      ^ punctuation.separator.sequence.sql
+--                                                                                                                                        ^ meta.role-name.sql
+
+-- ALTER USER <account name> DISCARD OLD PASSWORD PASSWORD EXPIRE
+ALTER USER a DISCARD OLD PASSWORD PASSWORD EXPIRE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                                               ^ - meta.statement - meta.role
+--           ^^^^^^^ keyword.other.verb.sql
+--                       ^^^^^^^^ variable.parameter.sql
+--                                ^^^^^^^^ variable.parameter.sql
+--                                         ^^^^^^ variable.parameter.sql
+
+-- ALTER USER <account name> DISCARD (unterminated)
+ALTER USER a DISCARD;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--           ^^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
 -- ----------------------------------------------------------------------------
@@ -14142,6 +14204,98 @@ CREATE USER u IDENTIFIED BY RANDOM REQUIRE SSL;
 --                          ^^^^^^ storage.modifier.mysql
 --                                 ^^^^^^^ keyword.other.sql
 --                                         ^^^ storage.modifier.mysql
+
+-- CREATE USER <account name> IDENTIFIED BY <string literal> AND IDENTIFIED WITH <authentication plugin> BY RANDOM PASSWORD
+--   AND IDENTIFIED WITH <authentication plugin> AS <string literal> , <account name> IDENTIFIED BY <string literal>
+CREATE USER a IDENTIFIED BY 'x' AND IDENTIFIED WITH p BY RANDOM PASSWORD AND IDENTIFIED WITH q AS 'z', b IDENTIFIED BY 'y';
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+-- ^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                                             ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                                                                                      ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                                                                                                                        ^ - meta.statement - meta.role
+--          ^ entity.name.role.sql
+--            ^^^^^^^^^^ keyword.other.sql
+--                              ^^^ keyword.operator.logical.sql
+--                                  ^^^^^^^^^^ keyword.other.sql
+--                                                  ^ meta.other-name.sql
+--                                                    ^^ keyword.other.sql
+--                                                       ^^^^^^ storage.modifier.mysql
+--                                                              ^^^^^^^^ storage.modifier.sql
+--                                                                       ^^^ keyword.operator.logical.sql
+--                                                                           ^^^^^^^^^^ keyword.other.sql
+--                                                                                           ^ meta.other-name.sql
+--                                                                                             ^^ keyword.operator.assignment.as.sql
+--                                                                                                ^^ meta.string.sql string.quoted.single.sql
+--                                                                                                   ^ punctuation.separator.sequence.sql
+--                                                                                                     ^ entity.name.role.sql
+--                                                                                                       ^^^^^^^^^^ keyword.other.sql
+--                                                                                                                  ^^ keyword.other.sql
+
+-- CREATE USER <account name> IDENTIFIED WITH <authentication plugin> BY <string literal> AND IDENTIFIED WITH
+--   <authentication plugin> AS <string literal> , <account name> (split over lines)
+CREATE USER a
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+-- ^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^ meta.statement.create.sql meta.role.sql
+--          ^ entity.name.role.sql
+    IDENTIFIED WITH p
+-- <- meta.statement.create.sql meta.role.sql - meta.clause.with
+-- ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--             ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--  ^^^^^^^^^^ keyword.other.sql
+--             ^^^^ keyword.other.sql
+--                  ^ meta.other-name.sql
+        BY 'y'
+-- <- meta.statement.create.sql meta.role.sql - meta.clause.with
+-- ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--      ^^ keyword.other.sql
+    AND IDENTIFIED WITH q
+-- <- meta.statement.create.sql meta.role.sql - meta.clause.with
+-- ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                 ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--  ^^^ keyword.operator.logical.sql
+--      ^^^^^^^^^^ keyword.other.sql
+--                 ^^^^ keyword.other.sql
+--                      ^ meta.other-name.sql
+        AS 0x12,
+-- <- meta.statement.create.sql meta.role.sql - meta.clause.with
+-- ^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--      ^^ keyword.operator.assignment.as.sql
+--         ^^^^ meta.number.integer.hexadecimal.sql
+    b;
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^ meta.statement.create.sql meta.role.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--  ^ entity.name.role.sql
+
+-- CREATE USER <account name> IDENTIFIED WITH <authentication plugin> INITIAL AUTHENTICATION
+--   IDENTIFIED BY RANDOM PASSWORD , <account name>
+CREATE USER a IDENTIFIED WITH p INITIAL AUTHENTICATION IDENTIFIED BY RANDOM PASSWORD, b;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+-- ^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                       ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--                                                                                     ^ - meta.statement - meta.role
+--                              ^^^^^^^ keyword.other.sql
+--                                      ^^^^^^^^^^^^^^ keyword.other.sql
+--                                                     ^^^^^^^^^^ keyword.other.sql
+--                                                                ^^ keyword.other.sql
+--                                                                   ^^^^^^ storage.modifier.mysql
+--                                                                          ^^^^^^^^ storage.modifier.sql
+--                                                                                  ^ punctuation.separator.sequence.sql
+--                                                                                    ^ entity.name.role.sql
+
+-- CREATE USER <account name> IDENTIFIED BY <string literal> AND (unterminated)
+CREATE USER a IDENTIFIED BY 'x' AND;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+-- ^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--                              ^^^ keyword.operator.logical.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
