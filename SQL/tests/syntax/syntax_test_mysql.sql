@@ -16947,6 +16947,29 @@ GET DIAGNOSTICS @n = NUMBER , @r = ROW_COUNT ;
 --                             ^ variable.other.sql
 --                                 ^^^^^^^^^ variable.language.diagnostics.sql
 
+-- GET DIAGNOSTICS CONDITION <condition number> <local variable> = <condition information item name> , ...
+GET DIAGNOSTICS CONDITION 1 m = MESSAGE_TEXT, e = MYSQL_ERRNO;
+-- <- meta.statement.get.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                                           ^ - meta.statement
+--                          ^ variable.other.sql
+--                            ^ keyword.operator.assignment.sql
+--                              ^^^^^^^^^^^^ variable.language.diagnostics.sql
+--                                            ^ variable.other.sql
+--                                                ^^^^^^^^^^^ variable.language.diagnostics.sql
+
+-- GET DIAGNOSTICS <local variable> = <statement information item name> (split over lines)
+GET DIAGNOSTICS
+-- <- meta.statement.get.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^ meta.statement.get.sql
+  n
+-- <- meta.statement.get.sql
+  = NUMBER;
+-- <- meta.statement.get.sql
+-- ^^^^^^^ meta.statement.get.sql
+--        ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^ variable.language.diagnostics.sql
+
 -- GET STACKED DIAGNOSTICS CONDITION <condition number> <user variable> = <condition information item name>
 GET STACKED DIAGNOSTICS CONDITION 1 @e = MYSQL_ERRNO ;
 -- <- meta.statement.get.sql keyword.other.verb.sql

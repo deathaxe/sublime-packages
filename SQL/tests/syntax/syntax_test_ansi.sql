@@ -10629,6 +10629,22 @@ GET SQL DESCRIPTOR d VALUE 1 :t = TYPE , :v = DATA ;
 --                                          ^ keyword.operator.assignment.sql
 --                                            ^^^^ variable.language.descriptor.sql
 
+-- GET DESCRIPTOR <descriptor name> VALUE <item number> <local variable> = <descriptor item name>
+GET DESCRIPTOR d VALUE 1 t = TYPE;
+-- <- meta.statement.get.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                               ^ - meta.statement
+--                       ^ variable.other.sql
+--                           ^^^^ variable.language.descriptor.sql
+
+-- SET DESCRIPTOR <descriptor name> VALUE <item number> <descriptor item name> = <local variable>
+SET DESCRIPTOR d VALUE 1 DATA = v;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                               ^ - meta.statement
+--                       ^^^^ variable.language.descriptor.sql
+--                              ^ variable.other.sql
+
 -- GET followed by something else stays one statement
 GET x y;
 -- <- meta.statement.get.sql

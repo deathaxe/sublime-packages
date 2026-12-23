@@ -4409,6 +4409,7 @@ contexts:
       scope: keyword.operator.assignment.sql
     - include: host-parameters
     - include: expressions
+    - include: variable-names
 
   maybe-diagnostics-keyword:
     - match: \b(?i:current|stacked)\b
