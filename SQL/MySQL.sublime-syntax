@@ -492,7 +492,8 @@ contexts:
       scope: keyword.other.verb.sql
     - match: (?=\b(?i:select|table|values)\b)
       set: create-query-expression
-    - include: mysql-partition-declaration-lists
+    - match: (?=\()
+      push: mysql-create-table-group
     - include: mysql-partition-options
     - include: mysql-table-options
 
@@ -509,6 +510,56 @@ contexts:
     # (entered at TABLE or VALUES)
     - include: mysql-table-statement
     - include: values-clause
+
+  mysql-create-table-group:
+    # <create table group> ::= ( <table element> [ , ... ] ) | ( <query expression> )
+    #   | ( <partition definition> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
+    # (entered at `(`: the first word after it tells the kind)
+    - match: (?=\()
+      pop: 1
+      branch_point: mysql-create-table-group
+      branch:
+        - mysql-create-table-query-group
+        - mysql-create-table-partition-group
+        - column-declaration-list
+
+  mysql-create-table-partition-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: mysql-inside-create-table-partition-group
+
+  mysql-inside-create-table-partition-group:
+    - meta_scope: meta.group.partitions.sql
+    - match: (?=\b(?i:partition)\b)
+      set:
+        - mysql-inside-partition-declaration-list
+        - expect-partition-creation-name
+        - mysql-maybe-partition
+    - match: (?=\S)
+      fail: mysql-create-table-group
+
+  mysql-create-table-query-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: mysql-inside-create-table-query-group
+
+  mysql-inside-create-table-query-group:
+    - meta_scope: meta.group.sql
+    - match: (?=\b{{subquery_begin}}\b|\()
+      set:
+        - maybe-query-tail
+        - inside-group
+        - maybe-statement
+    - match: (?=\S)
+      fail: mysql-create-table-group
+
+  maybe-create-table-element-list:
+    - meta_prepend: true
+    # (a bracket may hold a query: the statement decides, see `mysql-create-table-group`)
+    - match: (?=\()
+      pop: 1
 
 ###[ DDL CREATE TABLESPACE STATEMENTS ]########################################
 

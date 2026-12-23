@@ -701,7 +701,7 @@ contexts:
       set:
         - table-meta
         - inside-create-table-statement
-        - maybe-column-declaration-list
+        - maybe-create-table-element-list
         - maybe-typed-table-clause
         - expect-table-creation-name
         - maybe-if-exists-clause
@@ -807,6 +807,11 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  maybe-create-table-element-list:
+    # see <table element list>
+    # (hook: dialects prepend other bracketed table contents, MySQL queries without AS)
+    - include: maybe-column-declaration-list
 
   maybe-typed-table-clause:
     # <typed table clause> ::= OF <user-defined type name> [ <subtable clause> ]

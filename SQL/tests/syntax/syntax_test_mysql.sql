@@ -11453,6 +11453,132 @@ CREATE TABLE t3 AS SELECT * FROM t;
 --                               ^ meta.table-name.sql
 --                                ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <query expression> ) UNION ( <query expression> ) ORDER BY
+--   <column name>
+CREATE TABLE t (SELECT a FROM u) UNION (SELECT b FROM v) ORDER BY a;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.statement.select - meta.table
+-- ^^^^ meta.statement.create.sql - meta.statement.select - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.select - meta.group
+--             ^ meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select
+--              ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql
+--                             ^ meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select
+--                              ^ meta.statement.create.sql meta.table.sql - meta.statement.select - meta.group
+--                               ^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.select.sql - meta.group
+--                                     ^ meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select meta.statement.select - meta.statement.select meta.group meta.statement.select
+--                                      ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                                                     ^ meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select meta.statement.select - meta.statement.select meta.group meta.statement.select
+--                                                      ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.select.sql - meta.group
+--                                                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^ keyword.other.noun.sql
+--           ^ entity.name.struct.table.sql
+--              ^^^^^^ keyword.other.verb.sql
+--                     ^ meta.column-name.sql - variable.other.member.declaration
+--                       ^^^^ keyword.other.sql
+--                            ^ meta.table-name.sql
+--                               ^^^^^ keyword.other.sql - variable.parameter
+--                                      ^^^^^^ keyword.other.verb.sql
+--                                                       ^^^^^ keyword.other.sql
+--                                                             ^^ keyword.other.sql
+
+-- CREATE TABLE <table name> ( <create definition> ) <table option> ( <query expression> )
+CREATE TABLE t (a INT) ENGINE = MyISAM (SELECT 1) UNION (SELECT 2);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                     ^ meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select - meta.group.partitions
+--                                      ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql
+--                                              ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select
+--                                               ^ meta.statement.create.sql meta.table.sql - meta.statement.select - meta.group
+--                                                ^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.select.sql - meta.group
+--                                                      ^ meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--                                                       ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                                                               ^ meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--                                                                ^ - meta.statement - meta.table - meta.group
+--                                      ^^^^^^ keyword.other.verb.sql
+--                                                ^^^^^ keyword.other.sql - variable.parameter
+--                                                       ^^^^^^ keyword.other.verb.sql
+
+-- CREATE TABLE <table name> ( ( <query expression> ) UNION ( <query expression> ) )
+--   (split over lines)
+CREATE TABLE t
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^ meta.statement.create.sql meta.table.sql
+(
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.begin.sql
+    (SELECT 1)
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select - meta.group meta.group
+-- ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select - meta.group meta.group
+--  ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select meta.statement.select
+--   ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--           ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--   ^^^^^^ keyword.other.verb.sql
+    UNION
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql
+-- ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql
+--  ^^^^^ keyword.other.sql
+    (SELECT 2)
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql - meta.group meta.group
+-- ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql - meta.group meta.group
+--  ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--   ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--           ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--   ^^^^^^ keyword.other.verb.sql
+);
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE TABLE <table name> ( <with clause> <query expression> )
+CREATE TABLE t (WITH c AS (SELECT 1) SELECT * FROM c);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select - meta.clause.with
+--              ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql - meta.statement.select - meta.group meta.group
+--                        ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.statement.select
+--                         ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.statement.select
+--                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql - meta.statement.select - meta.group meta.group
+--                                   ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql - meta.clause.with
+--                                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select
+--                                                   ^ - meta.statement - meta.table - meta.group
+--              ^^^^ keyword.other.sql
+--                   ^ meta.cte-table-name.sql
+--                                   ^^^^^^ keyword.other.verb.sql
+
+-- CREATE TABLE <table name> IGNORE ( TABLE <table name> ) <table option> ...
+CREATE TABLE t IGNORE (TABLE u);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                    ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.table
+--                     ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.table.sql
+--                            ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.table
+--                             ^ - meta.statement - meta.table - meta.group
+--             ^^^^^^ storage.modifier.sql
+--                     ^^^^^ keyword.other.verb.sql
+--                           ^ meta.table-name.sql
+
+-- CREATE TABLE <table name> ( (incomplete)
+CREATE TABLE t (;
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^ meta.statement.create.sql meta.table.sql meta.group.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.group
+
+-- CREATE TABLE <table name> ( <create definition> ) ( (incomplete)
+CREATE TABLE t (a INT) (;
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^ meta.statement.create.sql meta.table.sql - meta.group
+--                     ^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                      ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.group
+
 -- CREATE TABLE <table name> ( <column name> VECTOR ( <length> ) , <column name> VECTOR , ... )
 CREATE TABLE emb (id INT, v VECTOR(3), w VECTOR);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
