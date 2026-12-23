@@ -5069,6 +5069,16 @@ ALTER SERVICE s (ADD CONTRACT a;
 --                            ^ meta.other-name.sql
 --                             ^ punctuation.terminator.statement.sql
 
+-- ALTER SERVICE <name> (name on the next line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--^^^ meta.statement.alter.sql
+SERVICE
+-- <- meta.statement.alter.sql meta.service.sql keyword.other.noun.sql
+--^^^^^ meta.statement.alter.sql meta.service.sql
+s;
+-- <- meta.statement.alter.sql meta.service.sql - keyword
+
 -- ----------------------------------------------------------------------------
 -- ALTER SERVICE MASTER KEY statements
 -- ----------------------------------------------------------------------------
@@ -5124,6 +5134,34 @@ ALTER SERVICE MASTER KEY WITH NEW_ACCOUNT = 'a', NEW_PASSWORD = 'p';
 --                                               ^^^^^^^^^^^^ variable.parameter.sql
 --                                                              ^^^ meta.string.sql string.quoted.single.sql
 --                                                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER SERVICE MASTER KEY (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
+--^^^ meta.statement.alter.sql - meta.key
+SERVICE
+-- <- meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--^^^^^ meta.statement.alter.sql meta.key.sql
+MASTER
+-- <- meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--^^^^ meta.statement.alter.sql meta.key.sql
+KEY
+-- <- meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--^ meta.statement.alter.sql meta.key.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- ALTER SERVICE MASTER (incomplete)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--^^^ meta.statement.alter.sql
+SERVICE
+-- <- meta.statement.alter.sql meta.service.sql keyword.other.noun.sql
+--^^^^^ meta.statement.alter.sql meta.service.sql
+MASTER;
+-- <- meta.statement.alter.sql meta.service.sql - keyword
+--^^^^ meta.statement.alter.sql meta.service.sql
+--    ^ punctuation.terminator.statement.sql - meta.statement - meta.service
 
 -- ----------------------------------------------------------------------------
 -- ALTER STATISTICS statements

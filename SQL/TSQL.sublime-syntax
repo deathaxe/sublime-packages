@@ -5909,20 +5909,46 @@ contexts:
     #   [ [ FORCE ] REGENERATE | WITH { OLD_ACCOUNT = <role name> , OLD_PASSWORD = <password>
     #   | NEW_ACCOUNT = <role name> , NEW_PASSWORD = <password> } ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-service-master-key-transact-sql
-    - match: \b(?i:(service)\s+(master)\s+(key)\b)
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
-        3: keyword.other.noun.sql
+    - match: (?=\b(?i:service)\b)
+      pop: 1
+      branch_point: tsql-alter-service
+      branch:
+        - tsql-maybe-alter-service-master-key
+        - tsql-maybe-alter-plain-service
+
+  tsql-maybe-alter-service-master-key:
+    - match: \b(?i:service)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-service-master-key-noun
+    - match: (?=\S)
+      fail: tsql-alter-service
+
+  tsql-maybe-alter-service-master-key-noun:
+    - meta_content_scope: meta.key.sql
+    - match: \b(?i:master)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-service-master-key-keyword
+    - match: (?=\S)
+      fail: tsql-alter-service
+
+  tsql-maybe-alter-service-master-key-keyword:
+    - meta_content_scope: meta.key.sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-master-key-statement
+    - match: (?=\S)
+      fail: tsql-alter-service
+
+  tsql-maybe-alter-plain-service:
     - match: \b(?i:service)\b
       scope: keyword.other.noun.sql
       set:
         - tsql-service-meta
         - tsql-inside-alter-service-statement
         - maybe-other-name
+    - include: else-pop
 
   tsql-inside-alter-service-statement:
     - include: tsql-service-clauses
