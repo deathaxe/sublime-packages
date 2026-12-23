@@ -690,7 +690,7 @@ contexts:
     # <udt literal> ::= '{' <identifier> : <term> [ , <identifier> : <term> ... ] '}'
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#udt-literals
-    - match: \{
+    - match: '{{brace_start}}'
       scope: punctuation.section.braces.begin.sql
       push: cql-inside-dict-or-set
 

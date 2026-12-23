@@ -6412,7 +6412,7 @@ contexts:
     #   | '{' <unsigned integer> '}'
     # <lower bound>, <upper bound> ::= <unsigned integer>
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
-    - match: \{\s*\d*\s*(?:,\s*\d*\s*)?\}|[*+?]
+    - match: '{{brace_start}}\s*\d*\s*(?:,\s*\d*\s*)?{{brace_end}}|[*+?]'
       scope: keyword.operator.quantifier.sql
 
   inside-graph-edge:
@@ -6551,7 +6551,7 @@ contexts:
 
   braces-end:
     # used by MySQL
-    - match: \}
+    - match: '{{brace_end}}'
       scope: punctuation.section.braces.end.sql
       pop: 1
 
@@ -6872,11 +6872,11 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: inside-row-pattern
-    - match: '[*+?]\??|\{\s*\d*\s*(?:,\s*\d*\s*)?\}\??'
+    - match: '[*+?]\??|{{brace_start}}\s*\d*\s*(?:,\s*\d*\s*)?{{brace_end}}\??'
       scope: keyword.operator.quantifier.sql
     - match: '[|^$]'
       scope: keyword.operator.sql
-    - match: \{-|-\}
+    - match: '{{brace_start}}-|-{{brace_end}}'
       scope: punctuation.section.braces.sql
     - match: \b(?i:permute)\b
       scope: support.function.sql
@@ -9689,12 +9689,12 @@ contexts:
       pop: 1
 
   pop-before-reserved-word:
-    - match: (?=[;)}]|\b{{reserved}}\b)
+    - match: (?=[;)]|{{brace_end}}|\b{{reserved}}\b)
       pop: 1
 
   pop-before-reserved-word-except-call:
     # (contexts with a meta scope or a closing word must not end at functions like LEFT ( ... ))
-    - match: (?=[;)}]|\b{{reserved}}\b(?!\s*\())
+    - match: (?=[;)]|{{brace_end}}|\b{{reserved}}\b(?!\s*\())
       pop: 1
 
   pop-before-routine-statement-end:
@@ -9895,6 +9895,10 @@ variables:
   octal_integer_prefix: 0[oO]
   # ANSI strings have no escape sequences, quotes are escaped by doubling them
   string_escape: (?!)
+
+  # Braces: may be overidden for embedding in format strings
+  brace_end: \}
+  brace_start: \{
 
   # Quotation marks: may be overidden for embedding in quoted strings
   backtick_quote: \`
