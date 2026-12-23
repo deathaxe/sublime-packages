@@ -4659,7 +4659,6 @@ contexts:
       push: inside-case-expression
 
   inside-case-expression:
-    - meta_scope: meta.statement.conditional.case.sql
     - match: \b(?i:end)\b
       scope: keyword.control.conditional.end.sql
       pop: 1

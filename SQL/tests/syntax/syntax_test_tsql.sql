@@ -25448,9 +25448,8 @@ RECEIVE message_type_name,
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.receive.sql
 --      ^^^^^^^^^^^^^^^^^ meta.column-name.sql
   CASE WHEN validation = 'X' THEN message_body ELSE NULL END AS b,
--- <- meta.statement.receive.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.receive.sql meta.statement.conditional.case.sql
---                                                           ^^^^^ meta.statement.receive.sql - meta.statement.conditional
+-- <- meta.statement.receive.sql - meta.statement.conditional
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.receive.sql - meta.statement.conditional
 --^^^^ keyword.control.conditional.case.sql
 --                                                       ^^^ keyword.control.conditional.end.sql
 --                                                           ^^ keyword.operator.assignment.as.sql
@@ -26710,10 +26709,29 @@ select A.A
 --      ^ meta.column-name.sql punctuation.accessor.dot.sql
 --       ^ meta.column-name.sql
     , CASE WHEN B.B IS NOT NULL THEN B.B ELSE DATEADD(d, 1 - DATEPART(d, GETDATE()), DATEADD(m, B.MonthsInFuture, DATEADD(dd, DATEDIFF(dd, 0, getdate()), 0))) END AS FirstDayOfFutureMonth
--- <- meta.statement.select.sql
---^^^^ meta.statement.select.sql - meta.statement.conditional
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.statement.conditional.case.sql
---                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+-- <- meta.statement.select.sql - meta.statement.conditional - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional - meta.function-call
+--                                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.statement.conditional.case - meta.group
+--                                                   ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case - meta.function-call meta.function-call
+--                                                           ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.sql - meta.statement.conditional.case - meta.group meta.group
+--                                                                   ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case - meta.function-call meta.function-call meta.function-call
+--                                                                       ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.scalar.sql - meta.statement.conditional.case - meta.group meta.group meta.group
+--                                                                              ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case
+--                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql - meta.statement.conditional.case - meta.function-call meta.function-call meta.function-call - meta.group meta.group meta.group
+--                                                                                 ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case - meta.function-call meta.function-call - meta.group meta.group
+--                                                                                   ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.sql - meta.statement.conditional.case - meta.group meta.group
+--                                                                                          ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case - meta.function-call meta.function-call meta.function-call
+--                                                                                                                ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.sql - meta.statement.conditional.case - meta.group meta.group meta.group
+--                                                                                                                       ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case - meta.function-call meta.function-call meta.function-call meta.function-call
+--                                                                                                                            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.sql - meta.statement.conditional.case - meta.group meta.group meta.group meta.group
+--                                                                                                                                    ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case - meta.function-call meta.function-call meta.function-call meta.function-call meta.function-call
+--                                                                                                                                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.scalar.sql - meta.statement.conditional.case - meta.group meta.group meta.group meta.group meta.group
+--                                                                                                                                                   ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case
+--                                                                                                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql - meta.statement.conditional.case - meta.function-call meta.function-call meta.function-call meta.function-call meta.function-call - meta.group meta.group meta.group meta.group meta.group
+--                                                                                                                                                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case - meta.function-call meta.function-call meta.function-call meta.function-call - meta.group meta.group meta.group meta.group
+--                                                                                                                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql - meta.statement.conditional.case - meta.function-call meta.function-call meta.function-call - meta.group meta.group meta.group
+--                                                                                                                                                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql - meta.statement.conditional.case - meta.function-call meta.function-call - meta.group meta.group
+--                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional - meta.function-call - meta.group
 --  ^ punctuation.separator.sequence
 --    ^^^^ keyword.control.conditional.case
 --         ^^^^ keyword.control.conditional.when.sql
@@ -26728,22 +26746,17 @@ select A.A
 --                                    ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                     ^ meta.column-name.sql
 --                                       ^^^^ keyword.control.conditional.else.sql
---                                            ^^^^^^^ support.function.sql
 --                                                   ^ punctuation.section.arguments.begin.sql
 --                                                    ^ constant.language.tsql
 --                                                     ^ punctuation.separator.arguments.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^ keyword.operator.arithmetic.sql
---                                                           ^^^^^^^^ support.function.sql
 --                                                                   ^ punctuation.section.arguments.begin.sql
 --                                                                    ^ constant.language.tsql
 --                                                                     ^ punctuation.separator.arguments.sql
---                                                                       ^^^^^^^ support.function.scalar.sql
 --                                                                              ^ punctuation.section.arguments.begin.sql
 --                                                                               ^ punctuation.section.arguments.end.sql
---                                                                                ^ punctuation.section.arguments.end.sql
 --                                                                                 ^ punctuation.separator.arguments.sql
---                                                                                   ^^^^^^^ support.function.sql
 --                                                                                          ^ punctuation.section.arguments.begin.sql
 --                                                                                           ^ constant.language.tsql
 --                                                                                            ^ punctuation.separator.arguments.sql
@@ -26751,25 +26764,19 @@ select A.A
 --                                                                                               ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                                                                ^^^^^^^^^^^^^^ meta.column-name.sql
 --                                                                                                              ^ punctuation.separator.arguments.sql
---                                                                                                                ^^^^^^^ support.function.sql
 --                                                                                                                       ^ punctuation.section.arguments.begin.sql
 --                                                                                                                        ^^ constant.language.tsql
 --                                                                                                                          ^ punctuation.separator.arguments.sql
---                                                                                                                            ^^^^^^^^ support.function.sql
 --                                                                                                                                    ^ punctuation.section.arguments.begin.sql
 --                                                                                                                                     ^^ constant.language.tsql
 --                                                                                                                                       ^ punctuation.separator.arguments.sql
 --                                                                                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                                          ^ punctuation.separator.arguments.sql
---                                                                                                                                            ^^^^^^^ support.function.scalar.sql
 --                                                                                                                                                   ^ punctuation.section.arguments.begin.sql
 --                                                                                                                                                    ^ punctuation.section.arguments.end.sql
---                                                                                                                                                     ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                      ^ punctuation.separator.arguments.sql
 --                                                                                                                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                                                         ^ punctuation.section.arguments.end.sql
---                                                                                                                                                          ^ punctuation.section.arguments.end.sql
---                                                                                                                                                           ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                             ^^^ keyword.control.conditional.end.sql
 --                                                                                                                                                                 ^^ keyword.operator.assignment.as.sql
 --                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^ meta.alias.column.sql
@@ -30308,9 +30315,8 @@ SET @Blah = 'He said, ''hello world''.'
 -- SET <local variable> = CASE WHEN <search condition> THEN ... (incomplete CASE) ... END
 --   (the outer CASE ends with the statement)
 SET @Blah = CASE WHEN @x = 2 THEN 'Y' CASE WHEN @z = @x THEN 'N' ELSE NULL END
--- <- meta.statement.set.sql keyword.other.verb.sql
---^^^^^^^^^^ meta.statement.set.sql
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql meta.statement.conditional.case.sql
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.statement.conditional.case
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.statement.conditional.case
 --^ keyword.other.verb.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
 --   ^^^^ variable.other.readwrite.sql
@@ -30335,9 +30341,8 @@ SET @Blah = CASE WHEN @x = 2 THEN 'Y' CASE WHEN @z = @x THEN 'N' ELSE NULL END
 
 -- SET <local variable> = CASE <expression> WHEN <expression> THEN ... ELSE NULL END
 SET @Blah = CASE @x WHEN 2 THEN 'Y' WHEN @z THEN 'N' ELSE NULL END
--- <- meta.statement.set.sql keyword.other.verb.sql
---^^^^^^^^^^ meta.statement.set.sql
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql meta.statement.conditional.case.sql
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.statement.conditional.case
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.statement.conditional.case
 --                                                                ^ - meta.statement.conditional
 --^ keyword.other.verb.sql
 --  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
@@ -32689,9 +32694,8 @@ SELECT cte_table.* FROM cte_table
 --          ^^^^^ meta.column-name.sql
 --               ^ punctuation.separator.sequence.sql
             CASE WHEN Character = 'Zoidberg'
--- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
---^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional - meta.statement.select meta.clause.with meta.group meta.statement.select
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
+-- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select - meta.statement.conditional
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select - meta.statement.conditional
 --          ^^^^ keyword.control.conditional.case.sql
 --               ^^^^ keyword.control.conditional.when.sql
 --                    ^^^^^^^^^ meta.column-name.sql
@@ -32700,15 +32704,18 @@ SELECT cte_table.* FROM cte_table
 --                                 ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
                 THEN
--- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
---^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
+-- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
+--^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
 --              ^^^^ keyword.control.conditional.then.sql
                     CASE WHEN SUBSTRING(Universe, 1, 3) IN ('140', '170','290','235')
--- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
+-- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case - meta.function-call
+--                            ^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.function-call.sql support.function.sql - meta.statement.conditional.case - meta.group meta.group
+--                                     ^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.conditional.case
+--                                                     ^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case - meta.function-call - meta.group meta.group
+--                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.conditional.case
 --                  ^^^^ keyword.control.conditional.case.sql
 --                       ^^^^ keyword.control.conditional.when.sql
---                            ^^^^^^^^^ support.function.sql
 --                                     ^ punctuation.section.arguments.begin.sql
 --                                      ^^^^^^^^ meta.column-name.sql
 --                                              ^ punctuation.separator.arguments.sql
@@ -32735,32 +32742,31 @@ SELECT cte_table.* FROM cte_table
 --                                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                  ^ punctuation.section.group.end.sql
                         THEN 'Futurama'
--- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
+-- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
 --                      ^^^^ keyword.control.conditional.then.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
                         ELSE 'Pasturama'
--- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
+-- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
 --                      ^^^^ keyword.control.conditional.else.sql
 --                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                            ^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
                     END
--- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
---^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
+-- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
+--^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
 --                  ^^^ keyword.control.conditional.end.sql
                 ELSE Universe
--- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
+-- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional.case
 --              ^^^^ keyword.control.conditional.else.sql
 --                   ^^^^^^^^ meta.column-name.sql
             END AS Universe,
--- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
---^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.statement.conditional.case.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.statement.conditional.case
---             ^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional - meta.statement.select meta.clause.with meta.group meta.statement.select
+-- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional - meta.statement.select meta.clause.with meta.group meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional - meta.statement.select meta.clause.with meta.group meta.statement.select
 --          ^^^ keyword.control.conditional.end.sql
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^^^ meta.alias.column.sql
