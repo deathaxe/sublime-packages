@@ -1747,7 +1747,7 @@ contexts:
         - tsql-maybe-assignment-operator
 
   tsql-maybe-message-type-validation-value:
-    - match: \b(?i:none|empty|well_formed_xml)\b
+    - match: \b(?i:empty|well_formed_xml)\b
       scope: constant.language.tsql
     - match: \b(?i:valid_xml)\b
       scope: constant.language.tsql
@@ -2291,7 +2291,7 @@ contexts:
   tsql-maybe-containment-value:
     # see <create database statement>: CONTAINMENT = { NONE | PARTIAL }
     - include: equals-assignment-operators
-    - match: \b(?i:none|partial)\b
+    - match: \b(?i:partial)\b
       scope: constant.language.tsql
     - include: else-pop
 

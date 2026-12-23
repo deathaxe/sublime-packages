@@ -3174,7 +3174,7 @@ ALTER MESSAGE TYPE m VALIDATION = NONE;
 --                 ^ meta.other-name.sql
 --                   ^^^^^^^^^^ variable.parameter.sql
 --                              ^ keyword.operator.assignment.sql
---                                ^^^^ constant.language.tsql
+--                                ^^^^ constant.language.null.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- ALTER MESSAGE TYPE <message type name> VALIDATION = VALID_XML WITH SCHEMA COLLECTION
@@ -8023,6 +8023,14 @@ CREATE DATABASE audit;
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^ entity.name.struct.database.sql
 
+-- CREATE DATABASE <database name> CONTAINMENT = NONE
+CREATE DATABASE d CONTAINMENT = NONE;
+-- <- meta.statement.create.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                                  ^ - meta.statement - meta.schema
+--                              ^^^^ constant.language.null.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE AUDIT SPECIFICATION statements
 -- ----------------------------------------------------------------------------
@@ -10833,7 +10841,7 @@ CREATE MESSAGE TYPE m VALIDATION = NONE;
 --                                     ^ - meta.statement - meta.message-type
 --                    ^^^^^^^^^^ variable.parameter.sql
 --                               ^ keyword.operator.assignment.sql
---                                 ^^^^ constant.language.tsql
+--                                 ^^^^ constant.language.null.sql
 --                                     ^ punctuation.terminator.statement.sql
 
 -- CREATE MESSAGE TYPE <message type name> VALIDATION = EMPTY
