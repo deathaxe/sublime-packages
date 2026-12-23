@@ -163,73 +163,28 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
     # <audit specification statement> ::= <create audit specification statement> | <alter audit specification statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-specification-transact-sql
-    - match: \b(?i:audit(?=\s+specification\b))\b
-      scope: keyword.other.noun.sql
-      set: tsql-maybe-create-audit-specification-keyword
     - match: \b(?i:audit)\b
       scope: keyword.other.noun.sql
       set:
         - tsql-audit-meta
-        - tsql-inside-create-audit-statement
-        - expect-other-creation-name
+        - tsql-maybe-create-audit-specification-keyword
 
   tsql-audit-meta:
     - meta_include_prototype: false
     - meta_scope: meta.audit.sql
     - include: immediately-pop
 
-  tsql-inside-create-audit-statement:
-    - include: tsql-inside-audit-statement
-    - include: inside-create-common-statement
-
-  tsql-inside-audit-statement:
-    # <audit clause> ::= <audit to clause> | WITH ( <audit option> [ , ... ] )
-    #   | WHERE <predicate expression>
-    # (of CREATE | ALTER SERVER AUDIT)
-    # <predicate expression> ::= [ NOT ] <predicate factor>
-    #   [ { AND | OR } [ NOT ] <predicate factor> ] [ , ... ]
-    # <predicate factor> ::= <event field name> { = | '<>' | '!=' | '>' | '>=' | '<' | '<=' | LIKE }
-    #   { <numeric literal> | <string literal> }
-    # <event field name> ::= <identifier>
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-transact-sql
-    - include: pop-before-statement-end
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      push: tsql-inside-audit-to-clause
-    - include: with-clause
-    - include: where-search-condition-clauses
-
-  tsql-inside-audit-to-clause:
-    # <audit to clause> ::= TO
-    #   { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL
-    #   | EXTERNAL_MONITOR }
-    # <file option> ::= FILEPATH = <os file path>
-    #   | MAXSIZE = { <max size> { MB | GB | TB } | UNLIMITED }
-    #   | MAX_ROLLOVER_FILES = { <unsigned integer> | UNLIMITED } | MAX_FILES = <unsigned integer>
-    #   | RESERVE_DISK_SPACE = { ON | OFF }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
-    - match: \b(?i:file)\b
-      scope: constant.language.tsql
-      set: tsql-maybe-with-group
-    - match: \b(?i:application_log|security_log|url|external_monitor)\b
-      scope: constant.language.tsql
-      pop: 1
-    - include: else-pop
-
   tsql-maybe-create-audit-specification-keyword:
     - match: \b(?i:specification)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-audit-specification-meta
         - tsql-inside-create-audit-specification-statement
         - expect-other-creation-name
-    - include: else-pop
-
-  tsql-audit-specification-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.audit-specification.sql
-    - include: immediately-pop
+    # (no SPECIFICATION: a server audit)
+    - match: (?=\S)
+      set:
+        - tsql-inside-create-audit-statement
+        - expect-other-creation-name
 
   tsql-inside-create-audit-specification-statement:
     # <create audit specification statement> ::= <create server audit specification statement>
@@ -300,6 +255,47 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: constant.language.tsql
     - include: immediately-pop
+
+  tsql-inside-create-audit-statement:
+    # <create audit statement> ::= <create server audit statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
+    - include: tsql-inside-audit-statement
+    - include: inside-create-common-statement
+
+  tsql-inside-audit-statement:
+    # <audit clause> ::= <audit to clause> | WITH ( <audit option> [ , ... ] )
+    #   | WHERE <predicate expression>
+    # (of CREATE | ALTER SERVER AUDIT)
+    # <predicate expression> ::= [ NOT ] <predicate factor>
+    #   [ { AND | OR } [ NOT ] <predicate factor> ] [ , ... ]
+    # <predicate factor> ::= <event field name> { = | '<>' | '!=' | '>' | '>=' | '<' | '<=' | LIKE }
+    #   { <numeric literal> | <string literal> }
+    # <event field name> ::= <identifier>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-transact-sql
+    - include: pop-before-statement-end
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      push: tsql-inside-audit-to-clause
+    - include: with-clause
+    - include: where-search-condition-clauses
+
+  tsql-inside-audit-to-clause:
+    # <audit to clause> ::= TO
+    #   { FILE ( <file option> [ , ... ] ) | APPLICATION_LOG | SECURITY_LOG | URL
+    #   | EXTERNAL_MONITOR }
+    # <file option> ::= FILEPATH = <os file path>
+    #   | MAXSIZE = { <max size> { MB | GB | TB } | UNLIMITED }
+    #   | MAX_ROLLOVER_FILES = { <unsigned integer> | UNLIMITED } | MAX_FILES = <unsigned integer>
+    #   | RESERVE_DISK_SPACE = { ON | OFF }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
+    - match: \b(?i:file)\b
+      scope: constant.language.tsql
+      set: tsql-maybe-with-group
+    - match: \b(?i:application_log|security_log|url|external_monitor)\b
+      scope: constant.language.tsql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL CREATE AVAILABILITY GROUP STATEMENTS ]################################
 
@@ -2986,24 +2982,23 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-audit-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-audit-specification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-audit-specification-transact-sql
-    - match: \b(?i:audit(?=\s+specification\b))\b
-      scope: keyword.other.noun.sql
-      set: tsql-maybe-drop-audit-specification-keyword
     - match: \b(?i:audit)\b
       scope: keyword.other.noun.sql
       set:
         - tsql-audit-meta
-        - inside-drop-common-statement
-        - maybe-other-name
+        - tsql-maybe-drop-audit-specification-keyword
 
   tsql-maybe-drop-audit-specification-keyword:
     - match: \b(?i:specification)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-audit-specification-meta
         - inside-drop-common-statement
         - maybe-other-name
-    - include: else-pop
+    # (no SPECIFICATION: a server audit)
+    - match: (?=\S)
+      set:
+        - inside-drop-common-statement
+        - maybe-other-name
 
 ###[ DDL DROP AVAILABILITY GROUP STATEMENTS ]##################################
 
@@ -3773,15 +3768,31 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-specification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-audit-specification-transact-sql
-    - match: \b(?i:audit(?=\s+specification\b))\b
-      scope: keyword.other.noun.sql
-      set: tsql-maybe-alter-audit-specification-keyword
     - match: \b(?i:audit)\b
       scope: keyword.other.noun.sql
       set:
         - tsql-audit-meta
+        - tsql-maybe-alter-audit-specification-keyword
+
+  tsql-maybe-alter-audit-specification-keyword:
+    - match: \b(?i:specification)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-inside-alter-audit-specification-statement
+        - maybe-other-name
+    # (no SPECIFICATION: a server audit)
+    - match: (?=\S)
+      set:
         - tsql-inside-alter-audit-statement
         - maybe-other-name
+
+  tsql-inside-alter-audit-specification-statement:
+    # <alter audit specification statement> ::= <alter server audit specification statement>
+    #   | <alter database audit specification statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-specification-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-audit-specification-transact-sql
+    - include: tsql-inside-audit-specification-statement
+    - include: inside-alter-common-statement
 
   tsql-inside-alter-audit-statement:
     # (REMOVE WHERE: the WHERE of tsql-inside-audit-statement without a predicate)
@@ -3803,23 +3814,6 @@ contexts:
         - expect-other-creation-name
         - tsql-maybe-assignment-operator
     - include: else-pop
-
-  tsql-maybe-alter-audit-specification-keyword:
-    - match: \b(?i:specification)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-audit-specification-meta
-        - tsql-inside-alter-audit-specification-statement
-        - maybe-other-name
-    - include: else-pop
-
-  tsql-inside-alter-audit-specification-statement:
-    # <alter audit specification statement> ::= <alter server audit specification statement>
-    #   | <alter database audit specification statement>
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-audit-specification-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-audit-specification-transact-sql
-    - include: tsql-inside-audit-specification-statement
-    - include: inside-alter-common-statement
 
 ###[ DDL ALTER AVAILABILITY GROUP STATEMENTS ]#################################
 
