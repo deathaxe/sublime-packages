@@ -1554,6 +1554,22 @@ ALTER PROCEDURE p USING (lib1;
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^^ meta.other-name.sql
 
+-- ALTER PROCEDURE <procedure name> USING ( <library name> <reserved word> , <library name> AS <reserved word> )
+ALTER PROCEDURE p USING (lib1 SELECT, lib2 AS FROM, WHERE);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.statement.select
+--                                                        ^ - meta.statement - meta.function - meta.group
+--                       ^^^^ meta.other-name.sql
+--                            ^^^^^^ keyword.other.sql - meta.alias
+--                                    ^^^^ meta.other-name.sql
+--                                         ^^ keyword.operator.assignment.as.sql
+--                                            ^^^^ keyword.other.sql - meta.alias
+--                                                  ^^^^^ keyword.other.sql - meta.other-name
+
 -- ----------------------------------------------------------------------------
 -- ALTER PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------

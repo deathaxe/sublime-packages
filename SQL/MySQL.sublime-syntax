@@ -3986,6 +3986,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
+    - include: reserved-words
     - match: (?=\S)
       push:
         - mysql-maybe-library-alias-clause
@@ -3998,7 +3999,7 @@ contexts:
     - include: mysql-maybe-library-alias
 
   mysql-maybe-library-alias:
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       set: [mysql-library-alias-meta, single-identifier]
     - include: else-pop
 
