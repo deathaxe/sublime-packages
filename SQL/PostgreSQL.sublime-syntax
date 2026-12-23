@@ -4013,6 +4013,9 @@ contexts:
     - match: \b{{maintenance_value_options}}\b
       scope: variable.parameter.sql
       push: pgsql-maybe-maintenance-option-value
+    # anything but `,` or `)` following: a setting; else a flag
+    - match: \b{{simple_identifier}}\b(?!\s*[,)])
+      scope: variable.parameter.sql
     - include: pgsql-option-names
 
   pgsql-maybe-maintenance-option-value:

@@ -3656,14 +3656,17 @@ ANALYZE VERBOSE;
 
 -- ANALYZE ( <analyze option> [ <boolean> ] [ , ... ] ) <table name> ( <column name> [ , ... ] )
 ANALYZE (VERBOSE, SKIP_LOCKED true) t (a, b);
--- <- meta.statement.maintenance.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql
---                                          ^ - meta.statement
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.maintenance.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                 ^^^ meta.statement.maintenance.sql - meta.group
+--                                    ^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                          ^ - meta.statement - meta.group
 --^^^^^ keyword.other.verb.sql
 --      ^ punctuation.section.group.begin.sql
 --       ^^^^^^^ storage.modifier.psql
 --              ^ punctuation.separator.sequence.sql
---                ^^^^^^^^^^^ storage.modifier.psql
+--                ^^^^^^^^^^^ variable.parameter.sql
 --                            ^^^^ constant.language.boolean.true.sql
 --                                ^ punctuation.section.group.end.sql
 --                                  ^ meta.table-name.sql
@@ -3676,14 +3679,18 @@ ANALYZE (VERBOSE, SKIP_LOCKED true) t (a, b);
 
 -- ANALYZE ( <option> [ , ... ] ) <table and columns> [ , ... ]
 ANALYZE (VERBOSE, SKIP_LOCKED true) t (a, b), u;
--- <- meta.statement.maintenance.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.maintenance.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                 ^^^ meta.statement.maintenance.sql - meta.group
+--                                    ^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                          ^^^ meta.statement.maintenance.sql - meta.group
 --                                             ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
 --      ^ punctuation.section.group.begin.sql
 --       ^^^^^^^ storage.modifier.psql
 --              ^ punctuation.separator.sequence.sql
---                ^^^^^^^^^^^ storage.modifier.psql
+--                ^^^^^^^^^^^ variable.parameter.sql
 --                            ^^^^ constant.language.boolean.true.sql
 --                                ^ punctuation.section.group.end.sql
 --                                  ^ meta.table-name.sql
@@ -3825,12 +3832,13 @@ CHECKPOINT;
 
 -- CHECKPOINT ( FLUSH_UNLOGGED <boolean> , MODE FAST )
 CHECKPOINT (FLUSH_UNLOGGED true, MODE FAST);
--- <- meta.statement.maintenance.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql
---                                         ^ - meta.statement
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^ meta.statement.maintenance.sql - meta.group
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                         ^ - meta.statement - meta.group
 --^^^^^^^^ keyword.other.verb.sql
 --         ^ punctuation.section.group.begin.sql
---          ^^^^^^^^^^^^^^ storage.modifier.psql
+--          ^^^^^^^^^^^^^^ variable.parameter.sql
 --                         ^^^^ constant.language.boolean.true.sql
 --                             ^ punctuation.separator.sequence.sql
 --                               ^^^^ variable.parameter.sql
@@ -14899,16 +14907,19 @@ EXPLAIN ANALYZE VERBOSE SELECT 1;
 
 -- EXPLAIN ( COSTS <boolean> , BUFFERS <boolean> , FORMAT YAML ) <statement>
 EXPLAIN (COSTS false, BUFFERS on, FORMAT yaml) INSERT INTO t VALUES (1);
--- <- meta.statement.explain.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
---                                             ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.insert.sql
---                                                                     ^ - meta.statement
+-- <- meta.statement.explain.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.explain.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.group.sql
+--                                            ^ meta.statement.explain.sql - meta.statement.insert - meta.group
+--                                             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.insert.sql - meta.group
+--                                                                  ^^^ meta.statement.explain.sql meta.statement.insert.sql meta.group.sql
+--                                                                     ^ - meta.statement - meta.group
 --^^^^^ keyword.other.verb.sql
 --      ^ punctuation.section.group.begin.sql
---       ^^^^^ storage.modifier.psql
+--       ^^^^^ variable.parameter.sql
 --             ^^^^^ constant.language.boolean.false.sql
 --                  ^ punctuation.separator.sequence.sql
---                    ^^^^^^^ storage.modifier.psql
+--                    ^^^^^^^ variable.parameter.sql
 --                            ^^ constant.language.boolean.true.sql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^^^^^^ variable.parameter.sql
@@ -16662,14 +16673,18 @@ REINDEX SYSTEM d;
 -- REPACK ( CONCURRENTLY , VERBOSE <boolean> ) <table name> ( <column name> , <column name> )
 --   USING INDEX <index name>
 REPACK (CONCURRENTLY, VERBOSE true) t (a, b) USING INDEX t_idx;
--- <- meta.statement.maintenance.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^ meta.statement.maintenance.sql - meta.group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                 ^^^ meta.statement.maintenance.sql - meta.group
+--                                    ^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                          ^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql - meta.group
 --                                                            ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^^^^^^^^^^^ storage.modifier.psql
 --                  ^ punctuation.separator.sequence.sql
---                    ^^^^^^^ storage.modifier.psql
+--                    ^^^^^^^ variable.parameter.sql
 --                            ^^^^ constant.language.boolean.true.sql
 --                                ^ punctuation.section.group.end.sql
 --                                  ^ meta.table-name.sql
@@ -18789,9 +18804,14 @@ VACUUM (INDEX_CLEANUP auto, PARALLEL 2, FULL) t;
 
 -- REINDEX ( TABLESPACE <tablespace name> , VERBOSE <boolean> ) TABLE <table name>
 REINDEX (TABLESPACE ts1, VERBOSE false) TABLE t;
+-- <- meta.statement.maintenance.sql - meta.group
+--^^^^^^ meta.statement.maintenance.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                     ^^^^^^^^ meta.statement.maintenance.sql - meta.group
+--                                             ^ - meta.statement
 --       ^^^^^^^^^^ variable.parameter.sql
 --                  ^^^ meta.other-name.sql
---                       ^^^^^^^ storage.modifier.psql
+--                       ^^^^^^^ variable.parameter.sql
 --                               ^^^^^ constant.language.boolean.false.sql
 
 -- EXPLAIN ( FORMAT { TEXT | XML | JSON | YAML } , SERIALIZE , ANALYZE ) <statement>
@@ -18805,6 +18825,29 @@ EXPLAIN (FORMAT text, SERIALIZE, ANALYZE) SELECT 1;
 VACUUM (INDEX_CLEANUP off) t;
 --      ^^^^^^^^^^^^^ variable.parameter.sql
 --                    ^^^ constant.language.boolean.false.sql
+
+-- VACUUM ( <option name> [ <boolean> ] [ , ... ] ) : settings vs. flags
+VACUUM (SKIP_LOCKED false, DISABLE_PAGE_SKIPPING) t;
+-- <- meta.statement.maintenance.sql - meta.group
+--^^^^^ meta.statement.maintenance.sql - meta.group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                               ^^ meta.statement.maintenance.sql - meta.group
+--                                                 ^ - meta.statement
+--      ^^^^^^^^^^^ variable.parameter.sql
+--                  ^^^^^ constant.language.boolean.false.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^ storage.modifier.psql
+--                                                ^ meta.table-name.sql
+VACUUM (PROCESS_TOAST
+-- <- meta.statement.maintenance.sql - meta.group
+--^^^^^ meta.statement.maintenance.sql - meta.group
+--     ^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--      ^^^^^^^^^^^^^ variable.parameter.sql
+    off) t;
+-- <- meta.statement.maintenance.sql meta.group.sql
+--^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--      ^^ meta.statement.maintenance.sql - meta.group
+--        ^ - meta.statement
+--  ^^^ constant.language.boolean.false.sql
 
 -- ----------------------------------------------------------------------------
 -- WAIT statements
