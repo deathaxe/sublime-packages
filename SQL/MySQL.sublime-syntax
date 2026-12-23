@@ -4867,6 +4867,14 @@ contexts:
       scope: storage.type.sql
       set: [maybe-after-type, maybe-group]
 
+  maybe-after-type:
+    - meta_prepend: true
+    # <charset info> ::= CHARACTER SET <character set name> | ASCII | UNICODE | BINARY
+    # https://dev.mysql.com/doc/refman/26.10/en/cast-functions.html#function_cast
+    # https://dev.mysql.com/doc/refman/26.10/en/string-type-syntax.html
+    - match: \b{{charset_shorthands}}\b
+      scope: storage.modifier.sql
+
   mysql-intervals:
     # <temporal interval> ::= INTERVAL <expression> <unit>
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add

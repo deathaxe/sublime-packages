@@ -1269,6 +1269,24 @@ SELECT CAST(t AT TIME ZONE '+00:00' AS DATETIME), CAST(at AT TIME ZONE INTERVAL 
 --                                                                                       ^^ keyword.operator.assignment.as.sql - meta.alias
 --                                                                                          ^^^^^^^^ storage.type.sql - meta.alias
 
+-- <cast type> ::= CHAR [ ( <length> ) ] [ CHARACTER SET <character set name> | ASCII | UNICODE ]
+SELECT CAST(a AS CHAR ASCII), CAST(b AS CHAR(3) UNICODE) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--         ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                          ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                            ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
+--                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                                      ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                             ^ - meta.statement
+--                    ^^^^^ storage.modifier.sql - meta.column-name
+--                                              ^^^^^^^ storage.modifier.sql - meta.column-name
+--                                                     ^ punctuation.section.arguments.end.sql
+--                                                       ^^^^ keyword.other.sql
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql
