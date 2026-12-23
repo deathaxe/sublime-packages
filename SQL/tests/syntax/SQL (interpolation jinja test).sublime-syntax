@@ -1,0 +1,70 @@
+%YAML 1.2
+---
+scope: source.sql.embedded.interpolation-jinja-test
+version: 2
+# a template host: {{ output }} is injected through the prototype hooks,
+# {% tags %} and {# comments #} through comments, as they are no operands
+hidden: true
+
+extends: Packages/SQL/SQL.sublime-syntax
+
+variables:
+  # {{, {% and {# are no SQL braces
+  brace_start: \{(?![{%#])
+
+contexts:
+
+  prototype:
+    - meta_prepend: true
+    - include: jinja-outputs
+
+  comment-prototype:
+    - meta_prepend: true
+    - include: jinja-outputs
+
+  identifier-prototype:
+    - meta_prepend: true
+    - include: jinja-outputs
+
+  string-prototype:
+    - meta_prepend: true
+    - include: jinja-tags
+    - include: jinja-outputs
+
+  comments:
+    - meta_prepend: true
+    - include: jinja-tags
+
+  jinja-outputs:
+    - match: \{\{
+      scope: punctuation.section.interpolation.begin.test
+      push: inside-jinja-output
+
+  inside-jinja-output:
+    - meta_include_prototype: false
+    - meta_scope: meta.interpolation.test
+    - match: \}\}
+      scope: punctuation.section.interpolation.end.test
+      pop: 1
+
+  jinja-tags:
+    - match: \{%
+      scope: punctuation.section.embedded.begin.test
+      push: inside-jinja-tag
+    - match: \{#
+      scope: punctuation.definition.comment.begin.test
+      push: inside-jinja-comment
+
+  inside-jinja-tag:
+    - meta_include_prototype: false
+    - meta_scope: meta.tag.test
+    - match: '%\}'
+      scope: punctuation.section.embedded.end.test
+      pop: 1
+
+  inside-jinja-comment:
+    - meta_include_prototype: false
+    - meta_scope: comment.block.test
+    - match: '#\}'
+      scope: punctuation.definition.comment.end.test
+      pop: 1
