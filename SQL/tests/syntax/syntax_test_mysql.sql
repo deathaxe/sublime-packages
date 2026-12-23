@@ -12397,6 +12397,67 @@ CREATE TABLE t (a int) START;
 --                          ^ punctuation.terminator.statement.sql - meta.statement - meta.table
 --                     ^^^^^ storage.modifier.sql
 
+-- CREATE TABLE <table name> TABLE <table name> [ ORDER BY <column name> ] [ LIMIT <unsigned integer> ]
+CREATE TABLE t TABLE u ORDER BY a LIMIT 10;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.table
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.table.sql
+--                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--             ^^^^^ keyword.other.verb.sql
+--                   ^ meta.table-name.sql
+--                     ^^^^^ keyword.other.sql
+--                           ^^ keyword.other.sql
+--                              ^ meta.column-name.sql
+--                                ^^^^^ keyword.other.sql
+--                                      ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- CREATE TABLE <table name> ( <table element> ) IGNORE AS VALUES <row constructor list>
+CREATE TABLE t (a int) IGNORE AS VALUES ROW(1), ROW(2);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.values - meta.group
+--                               ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.values.sql - meta.group
+--                                         ^^^ meta.statement.create.sql meta.table.sql meta.statement.values.sql meta.group.sql
+--                                            ^^^^^ meta.statement.create.sql meta.table.sql meta.statement.values.sql - meta.group
+--                                                 ^^^ meta.statement.create.sql meta.table.sql meta.statement.values.sql meta.group.sql
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.group
+--                     ^^^^^^ storage.modifier.sql
+--                            ^^ keyword.operator.assignment.as.sql
+--                               ^^^^^^ keyword.other.verb.sql
+--                                      ^^^ keyword.other.sql
+--                                              ^^^ keyword.other.sql
+
+-- CREATE TABLE <table name> REPLACE TABLE <table name>
+CREATE TABLE t REPLACE TABLE u;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.table
+--                     ^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.table.sql
+--                            ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--             ^^^^^^^ keyword.other.verb.sql
+--                     ^^^^^ keyword.other.verb.sql
+--                           ^ meta.table-name.sql
+
+-- CREATE TABLE <table name> REPLACE (incomplete)
+CREATE TABLE t REPLACE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.table
+--                    ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--             ^^^^^^^ keyword.other.verb.sql
+
+-- CREATE TABLE <table name> AS TABLE (incomplete)
+CREATE TABLE t AS TABLE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.table
+--                ^^^^^ meta.statement.create.sql meta.table.sql meta.statement.table.sql keyword.other.verb.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--             ^^ keyword.operator.assignment.as.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -13624,6 +13685,37 @@ CREATE MATERIALIZED;
 --                 ^ - meta.statement - meta.view
 -- ^^^ keyword.other.verb.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- CREATE VIEW <table name> AS TABLE <table name> WITH CHECK OPTION
+CREATE VIEW v AS TABLE u WITH CHECK OPTION;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.table
+--               ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.table.sql - meta.clause.with
+--                       ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.table
+--                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.view - meta.clause.with
+--               ^^^^^ keyword.other.verb.sql
+--                     ^ meta.table-name.sql
+--                       ^^^^ keyword.other.sql
+--                            ^^^^^ keyword.other.verb.sql
+--                                  ^^^^^^ keyword.other.sql
+
+-- CREATE VIEW <table name> AS VALUES <row constructor list> WITH LOCAL CHECK OPTION
+CREATE VIEW v AS VALUES ROW(1) WITH LOCAL CHECK OPTION;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.values
+--               ^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.values.sql - meta.group
+--                         ^^^ meta.statement.create.sql meta.view.sql meta.statement.values.sql meta.group.sql
+--                            ^ meta.statement.create.sql meta.view.sql meta.statement.values.sql - meta.group - meta.clause.with
+--                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.values
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.view - meta.clause.with
+--               ^^^^^^ keyword.other.verb.sql
+--                      ^^^ keyword.other.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^^^^^ storage.modifier.sql
+--                                        ^^^^^ keyword.other.verb.sql
+--                                              ^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements

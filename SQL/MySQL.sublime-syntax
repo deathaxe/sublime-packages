@@ -488,13 +488,27 @@ contexts:
     # <create table select statement> ::= CREATE TABLE <table name>
     #   [ ( <table element> [ , ... ] ) ] [ IGNORE | REPLACE ] [ AS ] <query expression>
     # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
-    - match: \b(?i:replace)\b(?=\s+(?:(?i:as)\s+)?(?i:select)\b)
+    - match: \b(?i:replace)\b
       scope: keyword.other.verb.sql
-    - match: (?=\b(?i:select)\b)
+    - match: (?=\b(?i:select|table|values)\b)
       set: create-query-expression
     - include: mysql-partition-declaration-lists
     - include: mysql-partition-options
     - include: mysql-table-options
+
+  create-query-expression:
+    # <query expression> ::= SELECT ... | TABLE <table name> ... | VALUES <row constructor list> ...
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
+    - meta_prepend: true
+    - match: (?=\b(?i:table|values)\b)
+      set:
+        - maybe-create-query-option-list
+        - mysql-expect-table-or-values-query
+
+  mysql-expect-table-or-values-query:
+    # (entered at TABLE or VALUES)
+    - include: mysql-table-statement
+    - include: values-clause
 
 ###[ DDL CREATE TABLESPACE STATEMENTS ]########################################
 
@@ -2202,6 +2216,9 @@ contexts:
   mysql-inside-table-statement:
     - meta_scope: meta.statement.table.sql
     - include: pop-before-statement-end
+    # (WITH CHECK OPTION of a view)
+    - match: (?=\b(?i:with)\b)
+      pop: 1
     - include: dml-clauses
     - include: sql-fragments
 
