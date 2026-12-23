@@ -3396,6 +3396,7 @@ contexts:
     - include: transition-variables
     # see <temporal interval>
     - include: mysql-intervals
+    - include: mysql-odbc-escapes
     - match: \b{{expression_keywords}}\b
       scope: keyword.other.sql
     # (CHAR ( is no data type in expressions)
@@ -3924,6 +3925,31 @@ contexts:
       scope: keyword.other.sql
       push: mysql-maybe-interval-value
     - include: expressions
+
+  mysql-odbc-escapes:
+    # <odbc escape> ::= { <identifier> <expression> }, among them { d | t | ts <string literal> }
+    # https://dev.mysql.com/doc/refman/26.10/en/expressions.html
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-literals.html
+    # (white space or a string follows the identifier: {name} is a host's placeholder)
+    - match: '{{brace_start}}(?=\s*{{simple_identifier}}(?:\s|{{single_quote}}|{{double_quote}}))'
+      scope: punctuation.section.braces.begin.sql
+      push:
+        - mysql-inside-odbc-escape
+        - mysql-expect-odbc-escape-identifier
+
+  mysql-expect-odbc-escape-identifier:
+    - match: \b(?i:ts|t|d)\b
+      scope: storage.type.sql
+      pop: 1
+    - match: '{{simple_identifier}}'
+      scope: keyword.other.sql
+      pop: 1
+
+  mysql-inside-odbc-escape:
+    - meta_scope: meta.braces.mysql
+    - include: braces-end
+    - include: pop-before-terminator
+    - include: expressions-or-column-names
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 

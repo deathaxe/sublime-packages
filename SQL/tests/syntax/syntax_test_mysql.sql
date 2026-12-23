@@ -1336,6 +1336,42 @@ SELECT WEIGHT_STRING(a AS CHAR(4)), WEIGHT_STRING(b AS BINARY(2)) FROM t;
 --                                                     ^^^^^^ storage.type.sql - meta.alias
 --                                                                ^^^^ keyword.other.sql
 
+-- <odbc escape> ::= { <identifier> <expression> } (dates and times with d, t and ts)
+SELECT {d '2020-01-01'}, {ts'2020-01-01 10:00:00'} x, {fn NOW()} FROM t;
+-- <- meta.statement.select.sql - meta.braces
+-- ^^^^ meta.statement.select.sql - meta.braces
+--     ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.braces.mysql
+--                     ^^ meta.statement.select.sql - meta.braces
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.braces.mysql
+--                                                ^^^^ meta.statement.select.sql - meta.braces
+--                                                    ^^^^ meta.statement.select.sql meta.braces.mysql - meta.function-call
+--                                                        ^^^ meta.statement.select.sql meta.braces.mysql meta.function-call.sql support.function.sql - meta.group
+--                                                           ^^ meta.statement.select.sql meta.braces.mysql meta.function-call.sql meta.group.sql
+--                                                             ^ meta.statement.select.sql meta.braces.mysql punctuation.section.braces.end.sql - meta.function-call - meta.group
+--                                                              ^^^^^^^ meta.statement.select.sql - meta.braces
+--                                                                     ^ - meta.statement
+--     ^ punctuation.section.braces.begin.sql
+--      ^ storage.type.sql - meta.column-name
+--        ^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                    ^ punctuation.section.braces.end.sql
+--                       ^ punctuation.section.braces.begin.sql
+--                        ^^ storage.type.sql - meta.column-name
+--                                                 ^ meta.column-name.sql
+--                                                     ^^ keyword.other.sql - meta.column-name
+--                                                               ^^^^ keyword.other.sql
+
+-- <odbc escape> in a <search condition> (incomplete escapes end with the statement)
+SELECT a FROM t WHERE b = {t '10:00'} AND c = {x 1;
+-- <- meta.statement.select.sql - meta.braces
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.braces
+--                        ^^^^^^^^^^^ meta.statement.select.sql meta.braces.mysql
+--                                   ^^^^^^^^^ meta.statement.select.sql - meta.braces
+--                                            ^^^^ meta.statement.select.sql meta.braces.mysql
+--                                                ^ punctuation.terminator.statement.sql - meta.statement - meta.braces
+--                                    ^^^ keyword.operator.logical.sql
+--                                            ^ punctuation.section.braces.begin.sql
+--                                             ^ keyword.other.sql
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql
