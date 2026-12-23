@@ -20401,6 +20401,24 @@ SELECT * FROM JSON_TABLE(j, '$' COLUMNS (a INT PATH '$.a' DEFAULT '0' ON EMPTY E
 --                                                                                                              ^^^^ constant.language.null.sql
 --                                                                                                                   ^^ keyword.other.sql
 
+-- <json table column> ::= <column name> <data type> EXISTS PATH <string literal>
+SELECT * FROM JSON_TABLE(j, '$' COLUMNS (e INT EXISTS PATH '$.a', f INT PATH '$.b')) AS t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                      ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.json-accessor
+--                                                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.json-accessor.mysql
+--                                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.json-accessor
+--                                                                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.json-accessor.mysql
+--                                                                               ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.json-accessor
+--                                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                                  ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                       ^ - meta.statement
+--                                             ^^^^^^ keyword.other.sql - support
+--                                                    ^^^^ keyword.other.sql
+--                                                                ^ meta.column-name.sql variable.other.member.declaration.sql
+
 -- SELECT <select list> (with merge conflict markers)
 SELECT
 -- <- meta.statement.select.sql keyword.other.verb.sql

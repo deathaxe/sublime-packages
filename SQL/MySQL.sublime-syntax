@@ -3761,6 +3761,9 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     # https://dev.mysql.com/doc/refman/26.10/en/string-type-syntax.html
     # https://dev.mysql.com/doc/refman/26.10/en/spatial-type-overview.html
+    # <json table column> ... EXISTS PATH (no <exists predicate>, which takes a query in brackets)
+    - match: \b(?i:exists)\b(?!\s*\()
+      scope: keyword.other.sql
     - match: \b(?i:auto_increment)\b
       scope: storage.modifier.sql
     - match: \b{{charset_shorthands}}\b
