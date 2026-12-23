@@ -4598,11 +4598,13 @@ contexts:
 ###[ USE STATEMENTS ]##########################################################
 
   use-statement:
-    # used by T-SQL and Cassandra
+    # used by MySQL, T-SQL and Cassandra
     # <use statement> ::= USE <database name>
+    # https://dev.mysql.com/doc/refman/26.10/en/use.html
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/use-transact-sql
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#use-statement
-    - match: \b(?i:use)\b
+    # (USE { INDEX | KEY } is MySQL's index hint)
+    - match: \b(?i:use)\b(?!\s+(?i:index|key)\b)
       scope: keyword.other.verb.sql
       set:
         - use-meta

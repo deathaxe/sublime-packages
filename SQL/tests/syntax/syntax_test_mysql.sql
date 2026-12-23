@@ -19505,9 +19505,10 @@ CALL p()$$
 --      ^^ punctuation.terminator.mysql - meta
 --        ^ - meta.statement
 USE db$$
--- ^^^ - meta.statement
+-- <- meta.statement.use.sql keyword.other.verb.sql
+-- ^^^ meta.statement.use.sql
+--    ^^^ - meta.statement
 --    ^^ punctuation.terminator.mysql - meta
---      ^ - meta.statement
 GRANT SELECT ON t TO u$$
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                    ^^ punctuation.terminator.mysql - meta
@@ -21564,3 +21565,34 @@ UPDATE t1, t2 SET t1.a = t2.a WHERE t1.id = t2.id;
 -- CREATE TABLE <table name> ( <column name> <data type> FULLTEXT )
 CREATE TABLE t (a text FULLTEXT);
 --                     ^^^^^^^^ keyword.other.sql
+
+-- ----------------------------------------------------------------------------
+-- USE statements
+-- ----------------------------------------------------------------------------
+
+-- USE <database name>
+USE db1;
+-- <- meta.statement.use.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.use.sql
+--     ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^ meta.database-name.sql
+
+-- USE <database name> (name on the next line)
+USE
+-- <- meta.statement.use.sql keyword.other.verb.sql
+`db 1`;
+-- <- meta.statement.use.sql meta.database-name.sql
+-- ^^^ meta.statement.use.sql
+--    ^ - meta.statement
+
+-- USE (incomplete)
+USE;
+-- <- meta.statement.use.sql keyword.other.verb.sql
+-- ^ punctuation.terminator.statement.sql - meta.statement
+
+-- USE INDEX stays an index hint
+SELECT a FROM t USE INDEX (i);
+-- <- meta.statement.select.sql - meta.statement.use - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.use - meta.group
+--                        ^^^ meta.statement.select.sql meta.group.sql
+--                           ^ - meta.statement - meta.group
