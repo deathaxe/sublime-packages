@@ -1246,6 +1246,29 @@ CREATE TABLE t (a DATETIME DEFAULT LOCALTIMESTAMP ON UPDATE LOCALTIME, b TIMESTA
 --                                                                     ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                       ^^^^^^^^^ storage.type.sql
 
+-- <cast specification> ::= CAST ( <expression> AT TIME ZONE [ INTERVAL ] <string> AS DATETIME )
+SELECT CAST(t AT TIME ZONE '+00:00' AS DATETIME), CAST(at AT TIME ZONE INTERVAL '+00:00' AS DATETIME(6));
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                              ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                                                                                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
+--                                                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                                                                                      ^ - meta.statement - meta.function-call - meta.group
+--            ^^ keyword.other.sql - meta.column-name
+--               ^^^^ storage.modifier.sql
+--                    ^^^^ storage.modifier.sql
+--                                  ^^ keyword.operator.assignment.as.sql
+--                                     ^^^^^^^^ storage.type.sql
+--                                                     ^^ meta.column-name.sql - keyword
+--                                                        ^^ keyword.other.sql
+--                                                                     ^^^^^^^^ storage.type.interval.sql
+--                                                                                       ^^ keyword.operator.assignment.as.sql - meta.alias
+--                                                                                          ^^^^^^^^ storage.type.sql - meta.alias
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql

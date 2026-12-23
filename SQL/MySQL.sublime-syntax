@@ -3955,6 +3955,12 @@ contexts:
       scope: support.function.sql
       push: mysql-current-user-in-argument-list
 
+  inside-cast-argument-list:
+    - meta_prepend: true
+    # see <time zone>: CAST ( <expression> AT <time zone specifier> AS <data type> )
+    # https://dev.mysql.com/doc/refman/26.10/en/cast-functions.html#function_cast
+    - include: time-zone-expressions
+
   mysql-current-user-in-argument-list:
     - meta_scope: meta.function-call.sql
     - match: \(
@@ -4875,6 +4881,8 @@ contexts:
       scope: keyword.other.unit.sql
       pop: 1
     - include: pop-before-next-item
+    # (no unit follows the INTERVAL of CAST ( ... AT TIME ZONE INTERVAL <string> AS ... ))
+    - include: pop-before-as
     - include: expressions-or-column-names
     - include: else-pop
 
