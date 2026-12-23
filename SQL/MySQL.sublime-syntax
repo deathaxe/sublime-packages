@@ -142,28 +142,6 @@ contexts:
       scope: meta.tablespace.sql keyword.other.noun.sql
       set: mysql-maybe-create-undo-tablespace
 
-  mysql-maybe-create-aggregate-function:
-    - meta_content_scope: meta.function.sql
-    - include: create-function
-    - include: else-pop
-
-  mysql-maybe-create-duality-view:
-    - meta_content_scope: meta.view.sql
-    - match: \b(?i:relational|duality)\b
-      scope: keyword.other.noun.sql
-    - include: create-view
-    - include: else-pop
-
-  mysql-maybe-create-masking-policy:
-    - meta_content_scope: meta.policy.sql
-    - include: mysql-create-masking-policy
-    - include: else-pop
-
-  mysql-maybe-create-special-index:
-    - meta_content_scope: meta.index.sql
-    - include: create-index
-    - include: else-pop
-
   mysql-create-spatial-index:
     - match: \b(?i:spatial)\b
       scope: meta.index.sql keyword.other.noun.sql
@@ -185,7 +163,29 @@ contexts:
         - mysql-spatial-reference-system-meta
         - mysql-inside-create-spatial-reference-system-statement
         - maybe-if-exists-clause
-        - mysql-maybe-reference-system-keywords
+        - mysql-maybe-reference-system-keyword
+    - include: else-pop
+
+  mysql-maybe-create-aggregate-function:
+    - meta_content_scope: meta.function.sql
+    - include: create-function
+    - include: else-pop
+
+  mysql-maybe-create-duality-view:
+    - meta_content_scope: meta.view.sql
+    - match: \b(?i:relational|duality)\b
+      scope: keyword.other.noun.sql
+    - include: create-view
+    - include: else-pop
+
+  mysql-maybe-create-masking-policy:
+    - meta_content_scope: meta.policy.sql
+    - include: mysql-create-masking-policy
+    - include: else-pop
+
+  mysql-maybe-create-special-index:
+    - meta_content_scope: meta.index.sql
+    - include: create-index
     - include: else-pop
 
   mysql-maybe-create-undo-tablespace:
@@ -443,20 +443,6 @@ contexts:
 
 ###[ DDL CREATE SPATIAL REFERENCE SYSTEM STATEMENTS ]##########################
 
-  mysql-spatial-reference-system-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.spatial-reference-system.sql
-    - include: immediately-pop
-
-  mysql-maybe-reference-system-keywords:
-    # REFERENCE SYSTEM of SPATIAL REFERENCE SYSTEM
-    - match: \b(?i:reference)\b
-      scope: keyword.other.noun.sql
-    - match: \b(?i:system)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
   mysql-inside-create-spatial-reference-system-statement:
     # <create spatial reference system statement> ::= CREATE [ OR REPLACE ]
     #   SPATIAL REFERENCE SYSTEM [ IF NOT EXISTS ] <srid> <srs attribute> ...
@@ -470,6 +456,24 @@ contexts:
       scope: keyword.other.sql
       push: maybe-by-keyword
     - include: inside-create-common-statement
+
+  mysql-maybe-reference-system-keyword:
+    # REFERENCE SYSTEM of SPATIAL REFERENCE SYSTEM
+    - match: \b(?i:reference)\b
+      scope: keyword.other.noun.sql
+      set: mysql-maybe-system-keyword
+    - include: else-pop
+
+  mysql-maybe-system-keyword:
+    - match: \b(?i:system)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-spatial-reference-system-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.spatial-reference-system.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -660,7 +664,7 @@ contexts:
         - inside-drop-common-statement
         - mysql-maybe-drop-srid
         - maybe-if-exists-clause
-        - mysql-maybe-reference-system-keywords
+        - mysql-maybe-reference-system-keyword
     - match: \b(?i:undo)\b
       scope: meta.tablespace.sql keyword.other.noun.sql
       set: mysql-maybe-drop-undo-tablespace
@@ -1157,6 +1161,14 @@ contexts:
     - include: comma-separators
     - include: operators
 
+  inside-alter-column-action:
+    # see <alter column action>: SET { VISIBLE | INVISIBLE }
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
+    - meta_prepend: true
+    - match: \b(?i:visible|invisible)\b
+      scope: storage.modifier.sql
+      pop: 1
+
   mysql-alter-table-add-target:
     # <system versioning clause> ::= { ADD | DROP } SYSTEM VERSIONING
     # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
@@ -1379,14 +1391,6 @@ contexts:
         - expect-column-declaration-name
         - maybe-if-exists-clause
         - maybe-column
-
-  inside-alter-column-action:
-    # see <alter column action>: SET { VISIBLE | INVISIBLE }
-    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
-    - meta_prepend: true
-    - match: \b(?i:visible|invisible)\b
-      scope: storage.modifier.sql
-      pop: 1
 
   mysql-maybe-column-position:
     # <column position> ::= FIRST | AFTER <column name>

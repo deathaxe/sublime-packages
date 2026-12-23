@@ -3505,6 +3505,15 @@ ALTER c SET VISIBLE, ALTER d DROP DEFAULT;
 --                                ^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ALTER <column name> SET VISIBLE VISIBLE (invalid): taken once
+ALTER TABLE t ALTER c SET VISIBLE VISIBLE;
+-- <- meta.statement.alter.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                       ^ - meta.statement - meta.table
+--                        ^^^^^^^ storage.modifier.sql
+--                                ^^^^^^^ - storage.modifier
+
 -- ALTER TABLE <table name> ALTER INDEX <index name> INVISIBLE, ALTER INDEX <index name> VISIBLE
 ALTER TABLE t ALTER INDEX i INVISIBLE, ALTER INDEX j VISIBLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
@@ -13981,6 +13990,28 @@ DROP SPATIAL REFERENCE SYSTEM 4120 ;
 --                     ^^^^^^ keyword.other.noun.sql
 --                            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- DROP SPATIAL REFERENCE REFERENCE (invalid): the keyword is taken once
+DROP SPATIAL REFERENCE REFERENCE;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^ meta.statement.drop.sql - meta.spatial-reference-system
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql
+--                     ^^^^^^^^^^ - meta.statement - meta.spatial-reference-system
+--   ^^^^^^^ keyword.other.noun.sql
+--           ^^^^^^^^^ keyword.other.noun.sql
+--                     ^^^^^^^^^ - keyword
+
+-- DROP SPATIAL (incomplete), followed by another statement
+DROP SPATIAL;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^ meta.statement.drop.sql - meta.spatial-reference-system
+--   ^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql keyword.other.noun.sql
+--          ^^ - meta.statement - meta.spatial-reference-system
+--          ^ punctuation.terminator.statement.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^^^^ meta.statement.select.sql - meta.spatial-reference-system
+--      ^ - meta.statement
 
 -- DROP SPATIAL REFERENCE SYSTEM (unterminated, split over lines)
 DROP SPATIAL
