@@ -4801,6 +4801,7 @@ contexts:
   pgsql-inside-regexp-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.regexp.psql string.quoted.single.psql
+    - include: single-quoted-string-escapes
     - include: single-quoted-pattern-end
     - include: string-prototype
 

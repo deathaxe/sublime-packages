@@ -55,6 +55,16 @@ SELECT a FROM t WHERE b LIKE \'it\'\'s\' AND c;
 --                                    ^^ punctuation.definition.string.end.sql
 --                                       ^^^ keyword.operator.logical.sql - meta.string
 
+-- <posix regex match> with a <quote symbol> in the pattern
+SELECT a FROM t WHERE b ~ \'it\'\'s\' AND c;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+--                        ^^ punctuation.definition.string.begin.sql
+--                            ^^^^ meta.string.regexp.psql string.quoted.single.psql constant.character.escape.sql
+--                                 ^^ punctuation.definition.string.end.sql
+--                                    ^^^ keyword.operator.logical.sql - meta.string
+
 -- <delimited identifier> with escaped quotes
 SELECT \"a b\" FROM \"s\".\"t\";
 -- <- meta.statement.select.sql

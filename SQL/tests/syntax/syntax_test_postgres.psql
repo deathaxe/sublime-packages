@@ -18160,6 +18160,19 @@ SELECT * FROM t WHERE a ~ '^x' AND b !~* 'y';
 --                                         ^ punctuation.definition.string.end.sql
 --                                          ^ punctuation.terminator.statement.sql
 
+-- <posix regex match> ::= <string> ~ <pattern> with a <quote symbol> in the pattern
+SELECT * FROM t WHERE a ~ '^it''s' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                          ^ punctuation.terminator.statement.sql - meta.statement
+--                        ^ meta.string.regexp.psql string.quoted.single.psql punctuation.definition.string.begin.sql
+--                         ^^^ meta.string.regexp.psql string.quoted.single.psql
+--                            ^^ meta.string.regexp.psql string.quoted.single.psql constant.character.escape.sql
+--                              ^ meta.string.regexp.psql string.quoted.single.psql
+--                               ^ meta.string.regexp.psql string.quoted.single.psql punctuation.definition.string.end.sql
+--                                 ^^^ keyword.operator.logical.sql - meta.string
+--                                     ^ meta.column-name.sql - meta.string
+
 -- WITH <query name> AS MATERIALIZED ( <query expression> ) ,
 --   <query name> AS NOT MATERIALIZED ( <query expression> ) <query specification>
 WITH c AS MATERIALIZED (SELECT 1), d AS NOT MATERIALIZED (SELECT 2) SELECT * FROM c, d;
