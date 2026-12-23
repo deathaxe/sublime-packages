@@ -26,13 +26,13 @@ GO
 
 -- DECLARE <table variable name> TABLE ( <column definition> [ , ... ] , <table constraint> ) ;
 DECLARE @MyTableVar table(
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--                       ^ meta.statement.declare.sql meta.group.sql punctuation.section.group.begin.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^^^^^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^^^^^^^ variable.other.declaration.sql
 --                  ^^^^^ keyword.other.noun.sql
---                       ^ punctuation.section.group.begin.sql
     EmpID INT NOT NULL,
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
@@ -126,8 +126,8 @@ INTO @MyTableVar;
 --^^^^^^^^^^^^^^ meta.statement.update.sql
 --              ^ - meta.statement
 --^^ keyword.other.sql
---   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^^^^^^^^^^ variable.other.readwrite.sql
+--   ^ variable.other.sql punctuation.definition.variable.sql
+--    ^^^^^^^^^^ variable.other.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- SELECT <select list> FROM <table variable> ;
@@ -148,8 +148,8 @@ FROM @MyTableVar;
 --^^^^^^^^^^^^^^ meta.statement.select.sql
 --              ^ - meta.statement
 --^^ keyword.other.sql
---   ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^^^^^^^^^^ meta.table-name.sql variable.other.readwrite.sql
+--   ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--    ^^^^^^^^^^ meta.table-name.sql variable.other.sql
 --              ^ punctuation.terminator.statement.sql
 GO
 -- <- keyword.control.flow.go.tsql
@@ -187,8 +187,8 @@ DECLARE @XmlDocumentHandle int
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^^^^^^^^^^^^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^^^^^^^^^^^^^^ variable.other.declaration.sql
 --                         ^^^ storage.type.sql
 
 -- DECLARE <local variable> <data type> ( <length> )
@@ -196,8 +196,8 @@ DECLARE @XmlDocument nvarchar(1000)
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^^^^^^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^^^^^^^^ variable.other.declaration.sql
 --                   ^^^^^^^^ storage.type.sql
 --                           ^ storage.type.sql punctuation.section.group.begin.tsql
 --                            ^^^^ storage.type.sql constant.numeric.sql
@@ -233,12 +233,12 @@ EXEC sp_xml_preparedocument @XmlDocumentHandle OUTPUT, @XmlDocument
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^^^^^^^^^^^^^^^ meta.procedure-name.sql
---                          ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                           ^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--                          ^ variable.other.sql punctuation.definition.variable.sql
+--                           ^^^^^^^^^^^^^^^^^ variable.other.sql
 --                                             ^^^^^^ storage.modifier.output.tsql
 --                                                   ^ punctuation.separator.sequence.sql
---                                                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                      ^^^^^^^^^^^ variable.other.readwrite.sql
+--                                                     ^ variable.other.sql punctuation.definition.variable.sql
+--                                                      ^^^^^^^^^^^ variable.other.sql
 
 -- SELECT * FROM OPENXML ( <idoc> , <rowpattern> , <flags> ) WITH ( <schema declaration> )
 -- Execute a SELECT statement using OPENXML rowset provider.
@@ -256,7 +256,7 @@ FROM      OPENXML (@XmlDocumentHandle, '/ROOT/Customer',2) -- TODO: apply xpath 
 --^^ keyword.other.sql
 --        ^^^^^^^ support.function
 --                ^ punctuation.section.arguments.begin
---                 ^^^^^^^^^^^^^^^^^^ variable.other.readwrite
+--                 ^^^^^^^^^^^^^^^^^^ variable.other
 --                                   ^ punctuation.separator.arguments.sql
 --                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                      ^ meta.string.sql string.quoted.single.sql
@@ -293,8 +293,8 @@ EXEC sp_xml_removedocument @XmlDocumentHandle
 --  ^ - meta.procedure-name
 --   ^^^^^^^^^^^^^^^^^^^^^ meta.procedure-name
 --                        ^ - meta.procedure-name
---                         ^ variable.other.readwrite punctuation.definition.variable
---                          ^^^^^^^^^^^^^^^^^ variable.other.readwrite - punctuation
+--                         ^ variable.other punctuation.definition.variable
+--                          ^^^^^^^^^^^^^^^^^ variable.other - punctuation
 
 -- EXEC <module name> <variable> OUTPUT , <variable> ;
 --Create an internal representation of the XML document.
@@ -305,12 +305,12 @@ EXEC sp_xml_preparedocument @idoc OUTPUT, @doc;
 --  ^ - meta.procedure-name
 --   ^^^^^^^^^^^^^^^^^^^^^^ meta.procedure-name
 --                         ^ - meta.procedure-name
---                          ^ variable.other.readwrite punctuation.definition.variable
---                           ^^^^ variable.other.readwrite.sql
+--                          ^ variable.other punctuation.definition.variable
+--                           ^^^^ variable.other.sql
 --                               ^ - variable
 --                                ^^^^^^ storage.modifier.output.tsql
 --                                      ^ punctuation.separator.sequence.sql
---                                        ^^^^ variable.other.readwrite.sql
+--                                        ^^^^ variable.other.sql
 --                                            ^ punctuation.terminator.statement.sql
 
 -- <niladic user function> ::= CURRENT_USER | SESSION_USER | SYSTEM_USER | USER
@@ -5709,8 +5709,10 @@ ALTER TABLE t SWITCH PARTITION 1 TO u PARTITION $PARTITION.pf(2) WITH (WAIT_AT_L
 
 -- <switch action> (unterminated, followed by the next statement)
 ALTER TABLE t SWITCH PARTITION @n TO u
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
---                             ^^ variable.other.readwrite.sql
+--                             ^^ variable.other.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.table
 
@@ -6221,8 +6223,8 @@ BACKUP DATABASE @db TO DISK = 'C:\b.bak';
 --                                      ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
---              ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---               ^^ meta.database-name.sql variable.other.readwrite.sql
+--              ^ meta.database-name.sql variable.other.sql punctuation.definition.variable.sql
+--               ^^ meta.database-name.sql variable.other.sql
 --                  ^^ keyword.other.sql
 --                     ^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
@@ -6239,18 +6241,18 @@ BACKUP DATABASE @db TO DISK = @f, URL = @g;
 --                                        ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
---              ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---               ^^ meta.database-name.sql variable.other.readwrite.sql
+--              ^ meta.database-name.sql variable.other.sql punctuation.definition.variable.sql
+--               ^^ meta.database-name.sql variable.other.sql
 --                  ^^ keyword.other.sql
 --                     ^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
---                            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                             ^ variable.other.readwrite.sql
+--                            ^ variable.other.sql punctuation.definition.variable.sql
+--                             ^ variable.other.sql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^^^ variable.parameter.sql
 --                                    ^ keyword.operator.assignment.sql
---                                      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                       ^ variable.other.readwrite.sql
+--                                      ^ variable.other.sql punctuation.definition.variable.sql
+--                                       ^ variable.other.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- BACKUP DATABASE <database name> TO DISK = '<physical device name>'
@@ -6285,8 +6287,8 @@ BACKUP LOG @db TO DISK = 'x'
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^ keyword.other.noun.sql
---         ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---          ^^ meta.database-name.sql variable.other.readwrite.sql
+--         ^ meta.database-name.sql variable.other.sql punctuation.definition.variable.sql
+--          ^^ meta.database-name.sql variable.other.sql
 --             ^^ keyword.other.sql
 --                ^^^^ variable.parameter.sql
 --                     ^ keyword.operator.assignment.sql
@@ -6346,7 +6348,7 @@ BACKUP DATABASE d FILE = 'f', FILEGROUP = @g, READ_WRITE_FILEGROUPS
 --                          ^ punctuation.separator.sequence.sql
 --                            ^^^^^^^^^ variable.parameter.sql - meta.column-name
 --                                      ^ keyword.operator.assignment.sql
---                                        ^^ variable.other.readwrite.sql
+--                                        ^^ variable.other.sql
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^^^^^^^^^^^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
   TO DISK = 'x' MIRROR TO DISK = 'y', URL = 'z';
@@ -6638,8 +6640,8 @@ BEGIN TRANSACTION @t;
 --                  ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.sql
---                ^ meta.transaction-name.tsql variable.other.readwrite.sql punctuation.definition.variable.sql
---                 ^ meta.transaction-name.tsql variable.other.readwrite.sql
+--                ^ meta.transaction-name.tsql variable.other.sql punctuation.definition.variable.sql
+--                 ^ meta.transaction-name.tsql variable.other.sql
 --                  ^ punctuation.terminator.statement.sql
 
 -- BEGIN TRANSACTION <transaction name> WITH MARK '<description>' ;
@@ -6845,7 +6847,7 @@ BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't';
 --                                           ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.noun.sql
---           ^^ variable.other.readwrite.sql
+--           ^^ variable.other.sql
 --              ^^^^ keyword.other.sql
 --                   ^^^^^^^ keyword.other.noun.sql
 --                           ^ meta.other-name.sql
@@ -6862,7 +6864,7 @@ BEGIN DIALOG CONVERSATION @h FROM SERVICE [//a/s] TO SERVICE '//b/s', 'CURRENT D
 --                                                                                                        ^ - meta.statement
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^ keyword.other.noun.sql
---                        ^^ variable.other.readwrite.sql
+--                        ^^ variable.other.sql
 --                                        ^^^^^^^ meta.other-name.sql
 --                                                           ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                  ^ punctuation.separator.sequence.sql
@@ -6876,14 +6878,14 @@ BEGIN DIALOG CONVERSATION @h FROM SERVICE [//a/s] TO SERVICE '//b/s', 'CURRENT D
 --   TO SERVICE '<target service name>' WITH RELATED_CONVERSATION = <related conversation handle> ,
 --   LIFETIME = <dialog lifetime> , ENCRYPTION = OFF ;
 BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't' WITH RELATED_CONVERSATION = @r, LIFETIME = 60, ENCRYPTION = OFF;
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with.sql
+-- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with
 --                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
---                                                                                                           ^ - meta.statement - meta.clause.with.sql
+--                                                                                                           ^ - meta.statement - meta.clause.with
 --                                            ^^^^ keyword.other.sql
 --                                                 ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                      ^ keyword.operator.assignment.sql
---                                                                        ^^ variable.other.readwrite.sql
+--                                                                        ^^ variable.other.sql
 --                                                                          ^ punctuation.separator.sequence.sql
 --                                                                            ^^^^^^^^ variable.parameter.sql
 --                                                                                     ^ keyword.operator.assignment.sql
@@ -6904,9 +6906,9 @@ BEGIN DIALOG
 --    ^^^^^^ keyword.other.noun.sql
     CONVERSATION @h
 -- <- meta.statement.conversation.sql
---  ^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
 --  ^^^^^^^^^^^^ keyword.other.noun.sql
---               ^^ variable.other.readwrite.sql
+--               ^^ variable.other.sql
     FROM SERVICE [//a/s]
 -- <- meta.statement.conversation.sql
 --  ^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
@@ -6934,12 +6936,13 @@ BEGIN DIALOG
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^ meta.other-name.sql
     WITH RELATED_CONVERSATION_GROUP = @g
--- <- meta.statement.conversation.sql - meta.clause.with.sql
+-- <- meta.statement.conversation.sql - meta.clause.with
+--^^ meta.statement.conversation.sql - meta.clause.with
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                  ^ keyword.operator.assignment.sql
---                                    ^^ variable.other.readwrite.sql
+--                                    ^^ variable.other.sql
     LIFETIME = 600;
 -- <- meta.statement.conversation.sql meta.clause.with.sql
 --  ^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
@@ -6960,16 +6963,16 @@ SELECT 1;
 
 -- BEGIN CONVERSATION TIMER ( <conversation handle> ) TIMEOUT = <timeout> ;
 BEGIN CONVERSATION TIMER (@h) TIMEOUT = 120;
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.group
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group
+-- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.group - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group - meta.function-call
 --                       ^^^^ meta.statement.conversation.sql meta.group.sql
 --                           ^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group
 --                                         ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^^ keyword.other.noun.sql
---                 ^^^^^ keyword.other.tsql - meta.function-call
+--                 ^^^^^ keyword.other.tsql
 --                       ^ punctuation.section.group.begin.sql
---                        ^^ variable.other.readwrite.sql
+--                        ^^ variable.other.sql
 --                          ^ punctuation.section.group.end.sql
 --                            ^^^^^^^ variable.parameter.sql
 --                                    ^ keyword.operator.assignment.sql
@@ -7104,8 +7107,8 @@ CLOSE @c;
 --^^^^^^ meta.statement.cursor.sql
 --      ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^ meta.cursor-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---     ^ meta.cursor-name.sql variable.other.readwrite.sql
+--    ^ meta.cursor-name.sql variable.other.sql punctuation.definition.variable.sql
+--     ^ meta.cursor-name.sql variable.other.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- CLOSE GLOBAL <cursor name>
@@ -7178,8 +7181,8 @@ COMMIT TRANSACTION @t;
 --                   ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.sql
---                 ^ meta.transaction-name.tsql variable.other.readwrite.sql punctuation.definition.variable.sql
---                  ^ meta.transaction-name.tsql variable.other.readwrite.sql
+--                 ^ meta.transaction-name.tsql variable.other.sql punctuation.definition.variable.sql
+--                  ^ meta.transaction-name.tsql variable.other.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- COMMIT TRANSACTION <transaction name> WITH ( DELAYED_DURABILITY = ON ) ;
@@ -10667,8 +10670,8 @@ RETURN
 --        ^ meta.column-name.sql punctuation.accessor.dot.sql
 --         ^^^^^^^^^^^^ meta.column-name.sql
 --                      ^ keyword.operator.comparison.sql
---                        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                         ^^^^^^ variable.other.readwrite.sql
+--                        ^ variable.other.sql punctuation.definition.variable.sql
+--                         ^^^^^^ variable.other.sql
    )
 -- <- meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
@@ -10681,37 +10684,35 @@ GO
 CREATE FUNCTION foo() RETURNS @MyType
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
---              ^^^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
---                 ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                   ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^^^ meta.statement.create.sql meta.function.identifier.sql entity.name.function.sql - meta.function.parameters - meta.group
+--                 ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                   ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.function.return-value
 --                    ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
---              ^^^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 --                    ^^^^^^^ keyword.other.sql
---                            ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---                             ^^^^^^ variable.other.readwrite.declaration.tsql
+--                            ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                             ^^^^^^ variable.other.declaration.sql
 
 -- CREATE FUNCTION <function name> ( ) RETURNS <data type> (invalid name with @)
 CREATE FUNCTION foo() RETURNS My@TypeName
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
---              ^^^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
---                 ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                   ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^^^ meta.statement.create.sql meta.function.identifier.sql entity.name.function.sql - meta.function.parameters - meta.group
+--                 ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                   ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.function.return-value
 --                    ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
---              ^^^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 --                    ^^^^^^^ keyword.other.sql
 --                            ^^ support.type.sql - variable
---                              ^^^^^^^^^ support.type.sql variable.other.readwrite.sql
+--                              ^^^^^^^^^ support.type.sql variable.other.sql
 
 -- CREATE FUNCTION <schema name> . <function name> ( <function parameter> READONLY )
 --   RETURNS TABLE RETURN <select statement>
@@ -10740,14 +10741,14 @@ CREATE FUNCTION dbo.select_something (@input some_type READONLY) RETURNS TABLE
     RETURN SELECT * FROM @input
 -- <- meta.statement.create.sql meta.function.return-value.sql - meta.function.body
 --^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
---  ^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--  ^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select - meta.function.return-value
 --         ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --  ^^^^^^ keyword.control.flow.return.sql
 --         ^^^^^^ keyword.other.verb.sql
 --                ^ constant.other.wildcard.asterisk.sql
 --                  ^^^^ keyword.other.sql
---                       ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                        ^^^^^ meta.table-name.sql variable.other.readwrite.sql
+--                       ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--                        ^^^^^ meta.table-name.sql variable.other.sql
 ;
 -- <- meta.statement.create.sql meta.function.body.sql punctuation.terminator.statement.sql
 
@@ -10784,15 +10785,15 @@ CREATE FUNCTION dbo.select_something_else (@input int, @another_input char(2)) R
     RETURN SELECT @input, @another_input
 -- <- meta.statement.create.sql meta.function.return-value.sql - meta.function.body
 --^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
---  ^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select
+--  ^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.statement.select - meta.function.return-value
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --  ^^^^^^ keyword.control.flow.return.sql
 --         ^^^^^^ keyword.other.verb.sql
---                ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                 ^^^^^ variable.other.readwrite.sql
+--                ^ variable.other.sql punctuation.definition.variable.sql
+--                 ^^^^^ variable.other.sql
 --                      ^ punctuation.separator.sequence.sql
---                        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                         ^^^^^^^^^^^^^ variable.other.readwrite.sql
+--                        ^ variable.other.sql punctuation.definition.variable.sql
+--                         ^^^^^^^^^^^^^ variable.other.sql
 ;
 -- <- meta.statement.create.sql meta.function.body.sql punctuation.terminator.statement.sql
 
@@ -10830,20 +10831,19 @@ GO
 CREATE FUNCTION f (@x INT) RETURNS TABLE AS RETURN (SELECT @x AS x)
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
---              ^ meta.statement.create.sql meta.function.identifier.sql
---               ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql entity.name.function.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group
 --                ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                        ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                        ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.function.return-value
 --                         ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
---                                       ^^^ meta.statement.create.sql meta.function.sql - meta.function.body
+--                                       ^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value - meta.function.body
 --                                          ^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.group
---                                                 ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--                                                 ^ meta.statement.create.sql meta.function.body.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select
 --                                                  ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
---                                                                ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--                                                                ^ meta.statement.create.sql meta.function.body.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
---              ^ entity.name.function.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^ variable.parameter.sql punctuation.definition.variable.tsql
 --                  ^ variable.parameter.sql
@@ -10853,13 +10853,11 @@ CREATE FUNCTION f (@x INT) RETURNS TABLE AS RETURN (SELECT @x AS x)
 --                                 ^^^^^ keyword.other.noun.sql
 --                                       ^^ keyword.operator.assignment.as.sql
 --                                          ^^^^^^ keyword.control.flow.return.sql
---                                                 ^ punctuation.section.group.begin.sql
 --                                                  ^^^^^^ keyword.other.verb.sql
---                                                         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                          ^ variable.other.readwrite.sql
+--                                                         ^ variable.other.sql punctuation.definition.variable.sql
+--                                                          ^ variable.other.sql
 --                                                            ^^ keyword.operator.assignment.as.sql
 --                                                               ^ meta.alias.column.sql
---                                                                ^ punctuation.section.group.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
@@ -10868,13 +10866,13 @@ GO
 CREATE FUNCTION dbo.f (@a INT) RETURNS INT AS BEGIN RETURN @a END
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function - meta.block
 --^^^^^ meta.statement.create.sql - meta.function - meta.block
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.block
 --              ^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.block
---                   ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                   ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group - meta.block
 --                    ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.block
---                            ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--                            ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.function.return-value - meta.block
 --                             ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.block
---                                         ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
+--                                         ^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value - meta.function.body - meta.block
 --                                            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
@@ -10891,8 +10889,8 @@ CREATE FUNCTION dbo.f (@a INT) RETURNS INT AS BEGIN RETURN @a END
 --                                         ^^ keyword.operator.assignment.as.sql
 --                                            ^^^^^ keyword.control.flow.begin.sql
 --                                                  ^^^^^^ keyword.control.flow.return.sql
---                                                         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                          ^ variable.other.readwrite.sql
+--                                                         ^ variable.other.sql punctuation.definition.variable.sql
+--                                                          ^ variable.other.sql
 --                                                            ^^^ keyword.control.flow.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
@@ -10979,25 +10977,24 @@ GO
 CREATE FUNCTION f () RETURNS @t TABLE (a INT) WITH SCHEMABINDING AS BEGIN RETURN END
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function - meta.block
 --^^^^^ meta.statement.create.sql - meta.function - meta.block
---     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block
---              ^ meta.statement.create.sql meta.function.identifier.sql - meta.block
---               ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.block
+--              ^ meta.statement.create.sql meta.function.identifier.sql entity.name.function.sql - meta.block
+--               ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group - meta.block
 --                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.block
---                  ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
---                   ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.block - meta.group
+--                  ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.function.return-value - meta.block
+--                   ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.group - meta.block
 --                                    ^^^^^^^ meta.statement.create.sql meta.function.return-value.sql meta.group.sql - meta.block
---                                           ^ meta.statement.create.sql meta.function.return-value.sql - meta.block - meta.clause.with - meta.group
---                                            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.clause.with.sql - meta.block
---                                                               ^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.clause.with - meta.function.body
+--                                           ^ meta.statement.create.sql meta.function.return-value.sql - meta.group - meta.clause.with - meta.block
+--                                            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql meta.clause.with.sql - meta.function.return-value - meta.block
+--                                                               ^^^ meta.statement.create.sql meta.function.sql - meta.clause.with - meta.function.body - meta.block
 --                                                                  ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
---              ^ entity.name.function.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^ punctuation.section.group.end.sql
 --                   ^^^^^^^ keyword.other.sql
---                           ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---                            ^ variable.other.readwrite.declaration.tsql
+--                           ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                            ^ variable.other.declaration.sql
 --                              ^^^^^ keyword.other.noun.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -12295,8 +12292,8 @@ BEGIN
 -- ^^^^^^ keyword.other.verb.sql
 --        ^^^ keyword.other
 --            ^ punctuation.section.group.begin
---             ^ variable.other.readwrite punctuation.definition.variable
---              ^^^^^ variable.other.readwrite
+--             ^ variable.other punctuation.definition.variable
+--              ^^^^^ variable.other
 --                   ^ punctuation.section.group.end
 --                     ^ constant.other.wildcard.asterisk
 --                       ^^^^ keyword.other.sql
@@ -12351,22 +12348,20 @@ AS
 -- <- meta.statement.create.sql meta.function.sql keyword.operator.assignment.as.sql
 ;WITH CTE AS (SELECT @input1 AS Input1) UPDATE Blah SET X = CTE.Input1 FROM CTE JOIN X ON X.Nonsense = 12.6
 -- <- meta.statement.create.sql meta.function.body.sql punctuation.terminator.statement.sql - meta.statement.update - meta.clause.with
---^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.clause.with.sql - meta.group - meta.statement.create meta.function.body meta.statement.update meta.clause.with
---           ^ meta.statement.create.sql meta.function.body.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.create meta.function.body meta.statement.update meta.clause.with meta.group
+--^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.clause.with.sql - meta.statement.create meta.function.body meta.statement.update meta.clause.with - meta.group
+--           ^ meta.statement.create.sql meta.function.body.sql meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select - meta.statement.create meta.function.body meta.statement.update meta.clause.with meta.group
 --            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.create meta.function.body meta.statement.update meta.clause.with meta.group meta.statement.select
---                                    ^ meta.statement.create.sql meta.function.body.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.create meta.function.body meta.statement.update meta.clause.with meta.group
---                                     ^ meta.statement.create.sql meta.function.body.sql meta.clause.with.sql - meta.group - meta.statement.create meta.function.body meta.statement.update meta.clause.with
+--                                    ^ meta.statement.create.sql meta.function.body.sql meta.clause.with.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select - meta.statement.create meta.function.body meta.statement.update meta.clause.with meta.group
+--                                     ^ meta.statement.create.sql meta.function.body.sql meta.clause.with.sql - meta.statement.update - meta.statement.create meta.function.body meta.statement.update meta.clause.with - meta.group
 --                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.update.sql - meta.clause.with
 --^^^ keyword.other.sql
 --    ^^^ meta.cte-table-name
 --        ^^ keyword.operator.assignment.as
---           ^ punctuation.section.group.begin.sql
 --            ^^^^^^ keyword.other.verb.sql
---                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                    ^^^^^^ variable.other.readwrite.sql
+--                   ^ variable.other.sql punctuation.definition.variable.sql
+--                    ^^^^^^ variable.other.sql
 --                           ^^ keyword.operator.assignment.as.sql
 --                              ^^^^^^ meta.alias.column.sql
---                                    ^ punctuation.section.group.end.sql
 --                                      ^^^^^^ keyword.other.verb.sql
 --                                             ^^^^ meta.table-name
 --                                                  ^^^ keyword.other.verb.sql
@@ -12695,11 +12690,10 @@ BEGIN
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
 --  ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
---           ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--           ^ meta.statement.create.sql meta.function.body.sql meta.block.sql punctuation.terminator.statement.sql - meta.statement.select
 --  ^^^^^^ keyword.other.verb.sql
---         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---          ^ variable.other.readwrite.sql
---           ^ punctuation.terminator.statement.sql
+--         ^ variable.other.sql punctuation.definition.variable.sql
+--          ^ variable.other.sql
 END
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -12733,11 +12727,11 @@ GO
 CREATE PROCEDURE dbo.p @a INT, @b INT AS SELECT @a + @b
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^^^^^ meta.statement.create.sql meta.function.identifier.sql
---                    ^ meta.statement.create.sql meta.function.sql - meta.function.parameters
+--                    ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters
 --                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql
---                                    ^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.function.parameters
+--                                    ^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.parameters - meta.function.body
 --                                       ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
@@ -12753,11 +12747,11 @@ CREATE PROCEDURE dbo.p @a INT, @b INT AS SELECT @a + @b
 --                                ^^^ storage.type.sql
 --                                    ^^ keyword.operator.assignment.as.sql
 --                                       ^^^^^^ keyword.other.verb.sql
---                                              ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                               ^ variable.other.readwrite.sql
+--                                              ^ variable.other.sql punctuation.definition.variable.sql
+--                                               ^ variable.other.sql
 --                                                 ^ keyword.operator.arithmetic.sql
---                                                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                    ^ variable.other.readwrite.sql
+--                                                   ^ variable.other.sql punctuation.definition.variable.sql
+--                                                    ^ variable.other.sql
 
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
@@ -13593,13 +13587,13 @@ CREATE RULE r AS @v > 0;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.rule
 --^^^^^ meta.statement.create.sql - meta.rule
 --     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.rule.sql
---                     ^ - meta.statement
+--                     ^ - meta.statement - meta.rule
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.struct.other.sql
 --            ^^ keyword.operator.assignment.as.sql
---               ^ variable.other.readwrite.sql punctuation.definition.variable.sql - meta.alias
---                ^ variable.other.readwrite.sql - meta.alias
+--               ^ variable.other.sql punctuation.definition.variable.sql - meta.alias
+--                ^ variable.other.sql - meta.alias
 --                  ^ keyword.operator.comparison.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.terminator.statement.sql
@@ -13609,20 +13603,20 @@ CREATE RULE dbo.r AS @v > 0 AND @v < 10;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.rule
 --^^^^^ meta.statement.create.sql - meta.rule
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.rule.sql
---                                     ^ - meta.statement
+--                                     ^ - meta.statement - meta.rule
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^^^ entity.name.struct.other.sql
 --             ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
 --              ^ entity.name.struct.other.sql
 --                ^^ keyword.operator.assignment.as.sql
---                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql - meta.alias
---                    ^ variable.other.readwrite.sql - meta.alias
+--                   ^ variable.other.sql punctuation.definition.variable.sql - meta.alias
+--                    ^ variable.other.sql - meta.alias
 --                      ^ keyword.operator.comparison.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^^^ keyword.operator.logical.sql
---                              ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                               ^ variable.other.readwrite.sql
+--                              ^ variable.other.sql punctuation.definition.variable.sql
+--                               ^ variable.other.sql
 --                                 ^ keyword.operator.comparison.sql
 --                                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.terminator.statement.sql
@@ -16580,7 +16574,7 @@ SCHEMA COLLECTION dbo.sc AS @x;
 --                            ^ - meta.statement - meta.xml-schema-collection
 --     ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^ keyword.operator.assignment.as.sql
---                          ^^ variable.other.readwrite.sql
+--                          ^^ variable.other.sql
 
 -- CREATE XML SCHEMA COLLECTION <sql identifier> AS <expression>
 CREATE XML SCHEMA COLLECTION sc AS @x
@@ -16675,8 +16669,8 @@ DEALLOCATE @c ;
 --^^^^^^^^^^^^ meta.statement.cursor.sql
 --            ^ - meta.statement
 --^^^^^^^^ keyword.other.verb.sql
---         ^ meta.cursor-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---          ^ meta.cursor-name.sql variable.other.readwrite.sql
+--         ^ meta.cursor-name.sql variable.other.sql punctuation.definition.variable.sql
+--          ^ meta.cursor-name.sql variable.other.sql
 --            ^ punctuation.terminator.statement.sql
 
 -- DEALLOCATE GLOBAL <cursor name>
@@ -16698,7 +16692,7 @@ DECLARE @Example INT = 5
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 -- ^^^^ keyword.declaration.variable
---      ^^^^^^^^ variable.other.readwrite
+--      ^^^^^^^^ variable.other
 --               ^^^ storage.type
 --                   ^ keyword.operator
 --                     ^ constant.numeric
@@ -16713,7 +16707,7 @@ DECLARE @name SYSNAME -- database name
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 -- ^^^^ keyword.declaration.variable
 --      ^ punctuation.definition.variable
---       ^^^^ variable.other.readwrite
+--       ^^^^ variable.other
 --            ^^^^^^^ storage.type
 --                    ^^ comment.line.double-dash punctuation.definition.comment
 
@@ -16722,8 +16716,8 @@ DECLARE @path NVARCHAR(256) -- path for backup files
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 -- ^^^^ keyword.declaration.variable
---      ^ variable.other.readwrite punctuation.definition.variable
---       ^^^^ variable.other.readwrite
+--      ^ variable.other punctuation.definition.variable
+--       ^^^^ variable.other
 --            ^^^^^^^^^^^^^ storage.type
 --                     ^^^ constant.numeric
 
@@ -16732,8 +16726,8 @@ DECLARE @fileName NVARCHAR(256) -- filename for backup
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^^^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^^^^^ variable.other.declaration.sql
 --                ^^^^^^^^ storage.type.sql
 --                        ^ storage.type.sql punctuation.section.group.begin.tsql
 --                         ^^^ storage.type.sql constant.numeric.sql
@@ -16744,8 +16738,8 @@ DECLARE @fileDate VARCHAR(20) -- used for file name
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^^^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^^^^^ variable.other.declaration.sql
 --                ^^^^^^^ storage.type.sql
 --                       ^ storage.type.sql punctuation.section.group.begin.tsql
 --                        ^^ storage.type.sql constant.numeric.sql
@@ -16812,9 +16806,9 @@ DECLARE db_cursor CURSOR SCROLL DYNAMIC FOR
 -- DECLARE <local variable> <data type>
 DECLARE @blah int
 -- <- meta.statement.declare.sql keyword.declaration.variable - meta.cursor-declaration
---^^^^^^^^^^^^^^^ meta.statement.declare.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^ variable.other.readwrite.declaration.tsql
+--^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.cursor-declaration
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^ variable.other.declaration.sql
 --            ^^^ storage.type.sql
 
 -- DECLARE <cursor name> CURSOR FAST_FORWARD READ_ONLY FOR <select statement>
@@ -16879,8 +16873,8 @@ DECLARE @FileExists INT
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^^^^^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^^^^^^^ variable.other.declaration.sql
 --                  ^^^ storage.type.sql
 
 -- SET <set option> ON
@@ -16905,8 +16899,8 @@ DECLARE @Data NVARCHAR(MAX)
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^ variable.other.declaration.sql
 --            ^^^^^^^^^^^^^ storage.type.sql
 --                    ^ punctuation.section.group.begin
 --                     ^^^ constant.language.max.sql
@@ -16915,13 +16909,13 @@ DECLARE @Data NVARCHAR(MAX)
 -- SELECT <local variable> = ( <query> FOR XML PATH ( '<element name>' ) ,
 --   ROOT ( '<root name>' ) )
 SELECT @Data = (
--- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--             ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql
 --^^^^ keyword.other.verb.sql
---     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---      ^^^^ variable.other.readwrite.sql
+--     ^ variable.other.sql punctuation.definition.variable.sql
+--      ^^^^ variable.other.sql
 --           ^ keyword.operator.comparison.sql
---             ^ punctuation.section.group.begin.sql
     SELECT [CustomerID] as "@CustomerID",
 -- <- meta.statement.select.sql
 --^^ meta.statement.select.sql
@@ -17165,7 +17159,7 @@ set @test += 2
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^ variable.other.readwrite
+--  ^^^^^ variable.other
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 
@@ -17174,7 +17168,7 @@ set @test -= 2
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^ variable.other.readwrite
+--  ^^^^^ variable.other
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 
@@ -17183,7 +17177,7 @@ set @test *= 2
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^ variable.other.readwrite
+--  ^^^^^ variable.other
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 
@@ -17192,7 +17186,7 @@ set @test /= 2
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^ variable.other.readwrite
+--  ^^^^^ variable.other
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 
@@ -17201,7 +17195,7 @@ set @test %= 2
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^ variable.other.readwrite
+--  ^^^^^ variable.other
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 
@@ -17210,7 +17204,7 @@ set @test ^= 2
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^ variable.other.readwrite
+--  ^^^^^ variable.other
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 
@@ -17219,7 +17213,7 @@ set @test |= 2
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^ variable.other.readwrite
+--  ^^^^^ variable.other
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 
@@ -17273,38 +17267,37 @@ WHERE City = @city_name AND PostalCode = @postal_code
 --^^^ keyword.other.sql
 --    ^^^^ meta.column-name.sql
 --         ^ keyword.operator.comparison.sql
---           ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---            ^^^^^^^^^ variable.other.readwrite.sql
+--           ^ variable.other.sql punctuation.definition.variable.sql
+--            ^^^^^^^^^ variable.other.sql
 --                      ^^^ keyword.operator.logical.sql
 --                          ^^^^^^^^^^ meta.column-name.sql
 --                                     ^ keyword.operator.comparison.sql
---                                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                        ^^^^^^^^^^^ variable.other.readwrite.sql
+--                                       ^ variable.other.sql punctuation.definition.variable.sql
+--                                        ^^^^^^^^^^^ variable.other.sql
 OPTION ( OPTIMIZE FOR (@city_name = 'Seattle', @postal_code UNKNOWN) );
 -- <- meta.statement.create.sql meta.function.body.sql meta.statement.select.sql keyword.other.sql - meta.group
 --^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.group
---     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
+--     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql - meta.group meta.group
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql meta.group.tsql
---                                                                  ^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
---                                                                    ^ meta.statement.create.sql meta.function.body.sql - meta.statement.select - meta.group
+--                                                                  ^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql - meta.group meta.group
+--                                                                    ^ meta.statement.create.sql meta.function.body.sql punctuation.terminator.statement.sql - meta.statement.select - meta.group
 --^^^^ keyword.other.sql
 --     ^ punctuation.section.group.begin.sql
 --       ^^^^^^^^ keyword.other.sql
 --                ^^^ keyword.other.sql
 --                    ^ punctuation.section.group.begin.tsql
---                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                      ^^^^^^^^^ variable.other.readwrite.sql
+--                     ^ variable.other.sql punctuation.definition.variable.sql
+--                      ^^^^^^^^^ variable.other.sql
 --                                ^ keyword.operator.comparison.sql
 --                                  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                   ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                           ^ punctuation.separator.sequence.sql
---                                             ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                              ^^^^^^^^^^^ variable.other.readwrite.sql
+--                                             ^ variable.other.sql punctuation.definition.variable.sql
+--                                              ^^^^^^^^^^^ variable.other.sql
 --                                                          ^^^^^^^ keyword.other.sql
 --                                                                 ^ punctuation.section.group.end.tsql
 --                                                                   ^ punctuation.section.group.end.sql
---                                                                    ^ punctuation.terminator.statement.sql
 GO
 -- <- keyword.control.flow.go.tsql
 
@@ -17314,8 +17307,8 @@ DECLARE @g geography;
 --^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                  ^ - meta.statement
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
 --         ^^^^^^^^^ support.type.sql
 --                  ^ punctuation.terminator.statement.sql
 
@@ -17323,15 +17316,14 @@ DECLARE @g geography;
 SET @g = geography::Point(47.65100, -122.34900, 4326)
 -- <- meta.statement.set.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.function-call
---                  ^^^^^ meta.statement.set.sql meta.function-call.sql - meta.group
+--                  ^^^^^ meta.statement.set.sql meta.function-call.sql support.function.sql - meta.group
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql meta.function-call.sql meta.group.sql
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
 --     ^ keyword.operator.assignment.sql
 --       ^^^^^^^^^ support.type.sql
 --                ^^ punctuation.accessor.double-colon.sql
---                  ^^^^^ support.function.sql
 --                       ^ punctuation.section.arguments.begin.sql
 --                        ^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --                          ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
@@ -17349,14 +17341,13 @@ SET @g = geography::Point(47.65100, -122.34900, 4326)
 SELECT @g.ToString();
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^ meta.statement.select.sql - meta.function-call
---        ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--        ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
 --                ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                  ^ - meta.statement - meta.function-call - meta.group
 -- ^^^ keyword.other.verb.sql
---     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---      ^ variable.other.readwrite.sql
+--     ^ variable.other.sql punctuation.definition.variable.sql
+--      ^ variable.other.sql
 --       ^ punctuation.accessor.dot.tsql
---        ^^^^^^^^ support.function.sql
 --                ^ punctuation.section.arguments.begin.sql
 --                 ^ punctuation.section.arguments.end.sql
 --                  ^ punctuation.terminator.statement.sql
@@ -17366,19 +17357,20 @@ DECLARE @FromTimeUTC DATETIME2, @ToTimeUTC DATETIME2
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 -- ^^^^ keyword.declaration.variable.sql
---      ^^^^^^^^^^^^ variable.other.readwrite.declaration.tsql
+--      ^^^^^^^^^^^^ variable.other.declaration.sql
 --                   ^^^^^^^^^ storage.type.sql
 --                            ^ punctuation.separator.sequence.tsql
---                              ^^^^^^^^^^ variable.other.readwrite.declaration.tsql
+--                              ^^^^^^^^^^ variable.other.declaration.sql
 --                                         ^^^^^^^^^ storage.type.sql
 
 -- DECLARE <table variable name> <table type definition>
 declare @foo table (a int, b int)
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+--^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--                 ^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^ variable.other.declaration.sql
 --           ^^^^^ keyword.other.noun.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -17390,11 +17382,12 @@ declare @foo table (a int, b int)
 
 -- DECLARE <table variable name> <table type definition>
 declare @bar table (a int, b int)
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+--^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--                 ^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^ variable.other.declaration.sql
 --           ^^^^^ keyword.other.noun.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -17406,11 +17399,12 @@ declare @bar table (a int, b int)
 
 -- DECLARE <table variable name> <table type definition>
 declare @inserted table (action nvarchar(10), a int, b int)
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^^^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^^^^^ variable.other.declaration.sql
 --                ^^^^^ keyword.other.noun.sql
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
@@ -17453,8 +17447,8 @@ DECLARE @deadlock_var NCHAR(3);
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                            ^ - meta.statement
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^^^^^^^^^^^^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^^^^^^^^^^^^ variable.other.declaration.sql
 --                    ^^^^^ storage.type.sql
 --                         ^ storage.type.sql punctuation.section.group.begin.tsql
 --                          ^ storage.type.sql constant.numeric.sql
@@ -17467,8 +17461,8 @@ SET @deadlock_var = N'LOW';
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                        ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^^^^^^^^^^^^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^^^^^^^^^^^^ variable.other.sql
 --                ^ keyword.operator.assignment.sql
 --                  ^ meta.string.sql storage.type.string.sql - string
 --                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -17482,12 +17476,12 @@ DECLARE @a INT, @b VARCHAR(10) = 'x';
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                  ^ - meta.statement
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
 --         ^^^ storage.type.sql
 --            ^ punctuation.separator.sequence.tsql
---              ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---               ^ variable.other.readwrite.declaration.tsql
+--              ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--               ^ variable.other.declaration.sql
 --                 ^^^^^^^ storage.type.sql
 --                        ^ storage.type.sql punctuation.section.group.begin.tsql
 --                         ^^ storage.type.sql constant.numeric.sql
@@ -17504,8 +17498,8 @@ DECLARE @c CURSOR;
 --^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --               ^ - meta.statement
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
 --         ^^^^^^ keyword.other.noun.sql
 --               ^ punctuation.terminator.statement.sql
 
@@ -17612,12 +17606,13 @@ DECLARE c
 
 -- DECLARE <table variable name> AS <table type definition> ;
 DECLARE @t AS TABLE (a INT);
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
---                         ^ - meta.statement
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+--^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--                  ^^^^^^^ meta.statement.declare.sql meta.group.sql
+--                         ^ - meta.statement - meta.group
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
 --         ^^ keyword.operator.assignment.as.sql
 --            ^^^^^ keyword.other.noun.sql
 --                  ^ punctuation.section.group.begin.sql
@@ -17632,8 +17627,8 @@ DECLARE @a AS INT;
 --^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --               ^ - meta.statement
 --^^^^^ keyword.declaration.variable.sql
---      ^ variable.other.readwrite.declaration.tsql punctuation.definition.variable.tsql
---       ^ variable.other.readwrite.declaration.tsql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
 --         ^^ keyword.operator.assignment.as.sql
 --            ^^^ storage.type.sql
 --               ^ punctuation.terminator.statement.sql
@@ -20171,7 +20166,7 @@ END CONVERSATION @h;
 --                 ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^^ keyword.other.noun.sql
---               ^^ variable.other.readwrite.sql
+--               ^^ variable.other.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- END CONVERSATION <conversation handle> WITH ERROR = <failure code> DESCRIPTION = '<failure text>' ;
@@ -20203,7 +20198,7 @@ END CONVERSATION @h WITH CLEANUP;
 END CONVERSATION @h
 -- <- meta.statement.conversation.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
---               ^^ variable.other.readwrite.sql
+--               ^^ variable.other.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.conversation
 
@@ -20219,9 +20214,9 @@ EXEC master.dbo.xp_fileexist @FromFile, @FileExists OUTPUT
 --  ^ - meta.procedure-name
 --   ^^^^^^^^^^^^^^^^^^^^^^^ meta.procedure-name
 --                          ^ - meta.procedure-name
---                           ^^^^^^^^^ variable.other.readwrite
+--                           ^^^^^^^^^ variable.other
 --                                    ^ punctuation.separator.sequence
---                                      ^^^^^^^^^^^ variable.other.readwrite
+--                                      ^^^^^^^^^^^ variable.other
 --                                                  ^^^^^^ storage.modifier.output
 
 -- SET <set option> OFF
@@ -20236,8 +20231,8 @@ SET NOCOUNT OFF
 IF @FileExists = 0
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
 --^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
--- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---  ^^^^^^^^^^ variable.other.readwrite.sql
+-- ^ variable.other.sql punctuation.definition.variable.sql
+--  ^^^^^^^^^^ variable.other.sql
 --             ^ keyword.operator.comparison.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 BEGIN
@@ -20247,7 +20242,10 @@ BEGIN
 
 -- RAISERROR ( <msg str> , <severity> , <state> , <argument> )
     RAISERROR ('File "%s" does not exist', 16, -1, @FromFile)
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql
+-- <- meta.block.sql - meta.statement - meta.function-call
+--^^ meta.block.sql - meta.statement - meta.function-call
+--  ^^^^^^^^^^ meta.block.sql meta.statement.raiserror.sql meta.function-call.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.raiserror.sql meta.function-call.sql meta.group.sql
 --  ^^^^^^^^^ support.function.sql
 --            ^ punctuation.section.arguments.begin.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -20263,8 +20261,8 @@ BEGIN
 --                                             ^ keyword.operator.arithmetic.sql
 --                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                               ^ punctuation.separator.arguments.sql
---                                                 ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                  ^^^^^^^^ variable.other.readwrite.sql
+--                                                 ^ variable.other.sql punctuation.definition.variable.sql
+--                                                  ^^^^^^^^ variable.other.sql
 --                                                          ^ punctuation.section.arguments.end.sql
 
 -- RETURN <integer expression>
@@ -20302,8 +20300,8 @@ EXEC p 1, 'x', @v OUTPUT;
 --         ^ meta.string.sql string.quoted.single.sql
 --          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --           ^ punctuation.separator.sequence.sql
---             ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---              ^ variable.other.readwrite.sql
+--             ^ variable.other.sql punctuation.definition.variable.sql
+--              ^ variable.other.sql
 --                ^^^^^^ storage.modifier.output.tsql
 --                      ^ punctuation.terminator.statement.sql
 
@@ -20313,14 +20311,14 @@ EXECUTE @rc = dbo.p @a = 1;
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --                        ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^ variable.other.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^ meta.procedure-name.sql
 --               ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                ^ meta.procedure-name.sql
---                  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                   ^ variable.other.readwrite.sql
+--                  ^ variable.other.sql punctuation.definition.variable.sql
+--                   ^ variable.other.sql
 --                     ^ keyword.operator.assignment.sql
 --                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                        ^ punctuation.terminator.statement.sql
@@ -20332,8 +20330,8 @@ EXEC p @a = DEFAULT;
 --                 ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^ meta.procedure-name.sql
---     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---      ^ variable.other.readwrite.sql
+--     ^ variable.other.sql punctuation.definition.variable.sql
+--      ^ variable.other.sql
 --        ^ keyword.operator.assignment.sql
 --          ^^^^^^^ constant.language.default.sql
 --                 ^ punctuation.terminator.statement.sql
@@ -20344,8 +20342,8 @@ EXEC @proc_var;
 --^^^^^^^^^^^^ meta.statement.execute.sql
 --            ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^^^^^^^^ variable.other.readwrite.sql
+--   ^ variable.other.sql punctuation.definition.variable.sql
+--    ^^^^^^^^ variable.other.sql
 --            ^ punctuation.terminator.statement.sql
 
 -- EXEC <module name> N'<tsql string>' ;
@@ -20378,13 +20376,14 @@ EXEC ('SELECT 1');
 
 -- EXECUTE ( <string variable> ) ;
 EXECUTE (@sql);
--- <- meta.statement.execute.sql keyword.other.verb.sql
---^^^^^^^^^^^^ meta.statement.execute.sql
---            ^ - meta.statement
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.execute.sql - meta.group
+--      ^^^^^^ meta.statement.execute.sql meta.group.sql
+--            ^ - meta.statement - meta.group
 --^^^^^ keyword.other.verb.sql
 --      ^ punctuation.section.group.begin.sql
---       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---        ^^^ variable.other.readwrite.sql
+--       ^ variable.other.sql punctuation.definition.variable.sql
+--        ^^^ variable.other.sql
 --           ^ punctuation.section.group.end.sql
 --            ^ punctuation.terminator.statement.sql
 
@@ -20442,13 +20441,15 @@ EXEC ('SELECT 1') AS USER = 'u';
 
 -- EXECUTE ( <string variable> ) AS LOGIN = '<name>' AT <linked server name> ;
 EXEC (@sql) AS LOGIN = 'l' AT srv;
--- <- meta.statement.execute.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.group
+--^^^ meta.statement.execute.sql - meta.group
+--   ^^^^^^ meta.statement.execute.sql meta.group.sql
+--         ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.group
 --                               ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^ punctuation.section.group.begin.sql
---    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---     ^^^ variable.other.readwrite.sql
+--    ^ variable.other.sql punctuation.definition.variable.sql
+--     ^^^ variable.other.sql
 --        ^ punctuation.section.group.end.sql
 --          ^^ keyword.operator.assignment.as.sql
 --             ^^^^^ keyword.other.noun.sql
@@ -20467,31 +20468,32 @@ EXEC @r = p @a = 1, @b = @c OUTPUT;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --                                ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^ variable.other.readwrite.sql
+--   ^ variable.other.sql punctuation.definition.variable.sql
+--    ^ variable.other.sql
 --      ^ keyword.operator.assignment.sql
 --        ^ meta.procedure-name.sql
---          ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---           ^ variable.other.readwrite.sql
+--          ^ variable.other.sql punctuation.definition.variable.sql
+--           ^ variable.other.sql
 --             ^ keyword.operator.assignment.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^ punctuation.separator.sequence.sql
---                  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                   ^ variable.other.readwrite.sql
+--                  ^ variable.other.sql punctuation.definition.variable.sql
+--                   ^ variable.other.sql
 --                     ^ keyword.operator.assignment.sql
---                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                        ^ variable.other.readwrite.sql
+--                       ^ variable.other.sql punctuation.definition.variable.sql
+--                        ^ variable.other.sql
 --                          ^^^^^^ storage.modifier.output.tsql
 --                                ^ punctuation.terminator.statement.sql
 
 -- EXECUTE ( <string variable> ) AS USER = '<name>' AT <linked server name>
 EXEC (@sql)
--- <- meta.statement.execute.sql keyword.other.verb.sql
---^^^^^^^^^ meta.statement.execute.sql
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.group
+--^^^ meta.statement.execute.sql - meta.group
+--   ^^^^^^ meta.statement.execute.sql meta.group.sql
 --^^ keyword.other.verb.sql
 --   ^ punctuation.section.group.begin.sql
---    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---     ^^^ variable.other.readwrite.sql
+--    ^ variable.other.sql punctuation.definition.variable.sql
+--     ^^^ variable.other.sql
 --        ^ punctuation.section.group.end.sql
     AS
 -- <- meta.statement.execute.sql
@@ -20703,8 +20705,8 @@ FETCH NEXT FROM c INTO @a
 --         ^^^^ keyword.other.sql
 --              ^ meta.cursor-name.sql
 --                ^^^^ keyword.other.sql
---                     ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                      ^ variable.other.sql variable.other.readwrite.sql
+--                     ^ variable.other.sql punctuation.definition.variable.sql
+--                      ^ variable.other.sql
 
 -- FETCH PRIOR FROM GLOBAL <cursor name>
 FETCH PRIOR FROM GLOBAL c;
@@ -20737,17 +20739,55 @@ FETCH RELATIVE @n FROM c INTO @a, @b;
 --                                  ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.sql
---             ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---              ^ variable.other.readwrite.sql
+--             ^ variable.other.sql punctuation.definition.variable.sql
+--              ^ variable.other.sql
 --                ^^^^ keyword.other.sql
 --                     ^ meta.cursor-name.sql
 --                       ^^^^ keyword.other.sql
---                            ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                             ^ variable.other.sql variable.other.readwrite.sql
+--                            ^ variable.other.sql punctuation.definition.variable.sql
+--                             ^ variable.other.sql
 --                              ^ punctuation.separator.sequence.sql
---                                ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                                 ^ variable.other.sql variable.other.readwrite.sql
+--                                ^ variable.other.sql punctuation.definition.variable.sql
+--                                 ^ variable.other.sql
 --                                  ^ punctuation.terminator.statement.sql
+
+-- FETCH <cursor name> INTO @<variable name> [ , ... ] : one variable scope
+FETCH c INTO @a, @b;
+-- <- meta.statement.cursor.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                 ^ - meta.statement
+--           ^ variable.other.sql punctuation.definition.variable.sql - variable.other.sql variable.other.sql
+--            ^ variable.other.sql - variable.other.sql variable.other.sql
+--                ^ variable.other.sql - variable.other.sql variable.other.sql
+
+-- FETCH <cursor name> INTO (incomplete, no target)
+FETCH c INTO;
+-- <- meta.statement.cursor.sql
+--^^^^^^^^^^ meta.statement.cursor.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement
+--      ^^^^ keyword.other.sql
+SELECT 1;
+-- <- meta.statement.select.sql - meta.statement.cursor
+--^^^^^^ meta.statement.select.sql - meta.statement.cursor
+--      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+
+-- FETCH <cursor name> INTO @@<built-in variable> (read-only, scoped like elsewhere)
+FETCH c INTO @@ROWCOUNT, @a;
+-- <- meta.statement.cursor.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                         ^ - meta.statement
+--           ^^ support.variable.global.sql punctuation.definition.variable.sql - variable.other
+--             ^^^^^^^^ support.variable.global.sql - variable.other
+--                        ^ variable.other.sql
+
+-- FETCH <cursor name> INTO @@<built-in variable> (the target ends there)
+FETCH c INTO @@ROWCOUNT x;
+-- <- meta.statement.cursor.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                      ^^ - meta.statement
+--             ^^^^^^^^ support.variable.global.sql
+--                      ^ - variable
 
 -- SELECT <select list> FROM <table name> ORDER BY <column name> OFFSET <n> ROWS
 --   FETCH NEXT <n> ROWS ONLY FETCH NEXT FROM <cursor name> INTO <variable name>  (no terminators)
@@ -20781,8 +20821,8 @@ FETCH NEXT FROM c INTO @a;
 --         ^^^^ keyword.other.sql
 --              ^ meta.cursor-name.sql
 --                ^^^^ keyword.other.sql
---                     ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                      ^ variable.other.sql variable.other.readwrite.sql
+--                     ^ variable.other.sql punctuation.definition.variable.sql
+--                      ^ variable.other.sql
 --                       ^ punctuation.terminator.statement.sql
 
 -- SELECT <variable name> = <value> FETCH <cursor name> INTO <variable name>  (no terminator)
@@ -20790,8 +20830,8 @@ SELECT @a = 1
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
---     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---      ^ variable.other.readwrite.sql
+--     ^ variable.other.sql punctuation.definition.variable.sql
+--      ^ variable.other.sql
 --        ^ keyword.operator.comparison.sql
 --          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 FETCH c INTO @a;
@@ -20801,19 +20841,21 @@ FETCH c INTO @a;
 --^^^ keyword.other.verb.sql
 --    ^ meta.cursor-name.sql
 --      ^^^^ keyword.other.sql
---           ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---            ^ variable.other.sql variable.other.readwrite.sql
+--           ^ variable.other.sql punctuation.definition.variable.sql
+--            ^ variable.other.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- IF ( <search condition> ) FETCH NEXT FROM <cursor name> INTO <variable name>
 IF (@a > 0) FETCH NEXT FROM c INTO @a;
--- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.cursor - meta.statement.select
---^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.cursor
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.cursor - meta.statement.select - meta.group
+--^ meta.statement.conditional.if.sql - meta.statement.cursor - meta.statement.select - meta.group
+-- ^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.cursor
+--         ^ meta.statement.conditional.if.sql - meta.statement.cursor - meta.group
 --          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.conditional
 --                                   ^ - meta.statement
 -- ^ punctuation.section.group.begin.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
 --     ^ keyword.operator.comparison.sql
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --        ^ punctuation.section.group.end.sql
@@ -20822,8 +20864,8 @@ IF (@a > 0) FETCH NEXT FROM c INTO @a;
 --                     ^^^^ keyword.other.sql
 --                          ^ meta.cursor-name.sql
 --                            ^^^^ keyword.other.sql
---                                 ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                                  ^ variable.other.sql variable.other.readwrite.sql
+--                                 ^ variable.other.sql punctuation.definition.variable.sql
+--                                  ^ variable.other.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -20851,7 +20893,7 @@ GET CONVERSATION GROUP @g FROM db.dbo.q;
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^^ keyword.other.noun.sql
 --               ^^^^^ keyword.other.noun.sql
---                     ^^ variable.other.readwrite.sql
+--                     ^^ variable.other.sql
 --                        ^^^^ keyword.other.sql
 --                             ^^^^^^^^ meta.other-name.sql
 --                                     ^ punctuation.terminator.statement.sql
@@ -20868,8 +20910,7 @@ GET CONVERSATION
 --^^^^^ keyword.other.noun.sql
   @g
 -- <- meta.statement.get.sql
---^^ meta.statement.get.sql
---^^ variable.other.readwrite.sql
+--^^ meta.statement.get.sql variable.other.sql
   FROM
 -- <- meta.statement.get.sql
 --^^^^ meta.statement.get.sql
@@ -22426,19 +22467,19 @@ END IF;
 
 -- IF <boolean expression> BEGIN <sql statement> END ELSE BEGIN <sql statement> END
 IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
--- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.block - meta.statement.conditional.else - meta.statement.select
---^^^^^^^^ meta.statement.conditional.if.sql - meta.block - meta.statement.conditional.else - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.conditional.else - meta.statement.select - meta.block
+--^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.else - meta.statement.select - meta.block
 --        ^^^^^^ meta.block.sql - meta.statement
 --              ^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.statement.conditional
 --                      ^^^^^ meta.block.sql - meta.statement
---                           ^ - meta.block - meta.statement
---                            ^^^^ meta.statement.conditional.else.sql - meta.block - meta.statement.conditional.if - meta.statement.select
---                                ^ - meta.block - meta.statement
+--                           ^ - meta.statement - meta.block
+--                            ^^^^ meta.statement.conditional.else.sql keyword.control.conditional.else.sql - meta.statement.conditional.if - meta.statement.select - meta.block
+--                                ^ - meta.statement - meta.block
 --                                 ^^^^^^ meta.block.sql - meta.statement
 --                                       ^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.statement.conditional
 --                                               ^^^^^ meta.block.sql - meta.statement
--- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---  ^ variable.other.readwrite.sql
+-- ^ variable.other.sql punctuation.definition.variable.sql
+--  ^ variable.other.sql
 --    ^ keyword.operator.comparison.sql
 --      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --        ^^^^^ keyword.control.flow.begin.sql
@@ -22446,7 +22487,6 @@ IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                      ^ punctuation.terminator.statement.sql
 --                        ^^^ keyword.control.flow.end.sql
---                            ^^^^ keyword.control.conditional.else.sql
 --                                 ^^^^^ keyword.control.flow.begin.sql
 --                                       ^^^^^^ keyword.other.verb.sql
 --                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -22524,33 +22564,30 @@ IF NOT (SELECT a FROM t) > 0 PRINT 'x';
 
 -- IF <boolean expression> <sql statement> ELSE ( <query expression> ) UNION ( <query expression> )
 IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
--- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.conditional.else - meta.statement.select
---^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.conditional.else - meta.statement.select
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select - meta.statement.conditional.else
+--^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select - meta.statement.conditional.else
 --        ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
---                 ^^^^ meta.statement.conditional.else.sql - meta.statement.conditional.if - meta.statement.select
---                     ^ - meta.statement
---                      ^ meta.statement.select.sql - meta.statement.conditional
---                       ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
---                               ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
---                                        ^^^^^^^^ meta.statement.select.sql meta.statement.select.sql - meta.statement.conditional
---                                                ^ meta.statement.select.sql - meta.statement.conditional
---                                                 ^ - meta.statement
--- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---  ^ variable.other.readwrite.sql
+--                 ^^^^ meta.statement.conditional.else.sql keyword.control.conditional.else.sql - meta.statement.select - meta.statement.conditional.if
+--                     ^ - meta.statement - meta.group
+--                      ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select meta.statement.select - meta.statement.conditional
+--                       ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
+--                               ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select meta.statement.select - meta.statement.conditional
+--                                ^^^^^^^ meta.statement.select.sql - meta.statement.conditional - meta.group
+--                                       ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select meta.statement.select - meta.statement.conditional
+--                                        ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
+--                                                ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select meta.statement.select - meta.statement.conditional
+--                                                 ^ - meta.statement - meta.group
+-- ^ variable.other.sql punctuation.definition.variable.sql
+--  ^ variable.other.sql
 --    ^ keyword.operator.comparison.sql
 --      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --        ^^^^^^ keyword.other.verb.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                 ^^^^ keyword.control.conditional.else.sql
---                      ^ punctuation.section.group.begin.sql
 --                       ^^^^^^ keyword.other.verb.sql
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                               ^ punctuation.section.group.end.sql
 --                                 ^^^^^ keyword.other.sql
---                                       ^ punctuation.section.group.begin.sql
 --                                        ^^^^^^ keyword.other.verb.sql
 --                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
 -- IF <variable> > <value> ( <query expression> ) UNION ( <query expression> )
@@ -22679,12 +22716,13 @@ IF @e <> 0
 --^^^^^^^^ meta.statement.conditional.if.sql
   END CONVERSATION @h WITH ERROR = @e DESCRIPTION = @d;
 -- <- meta.statement.conditional.if.sql - meta.statement.conversation
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.statement.conditional
---                                                    ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.statement.conditional - meta.clause.with
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql - meta.statement.conditional
+--                                                    ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.sql
 --                         ^^^^^ variable.parameter.sql
 --                                    ^^^^^^^^^^^ variable.parameter.sql
---                                                  ^^ variable.other.readwrite.sql
+--                                                  ^^ variable.other.sql
 ELSE
 -- <- meta.statement.conditional.else.sql keyword.control.conditional.else.sql - meta.statement.select
 --^^ meta.statement.conditional.else.sql
@@ -22698,7 +22736,7 @@ ELSE
 IF @a = 1
 -- <- meta.statement.conditional.if.sql
 --^^^^^^^ meta.statement.conditional.if.sql
--- ^^ variable.other.readwrite.sql
+-- ^^ variable.other.sql
     SELECT 1;
 -- <- meta.statement.conditional.if.sql - meta.statement.select
 --^^ meta.statement.conditional.if.sql - meta.statement.select
@@ -22855,15 +22893,15 @@ SELECT (WHILE) FROM t;
 
 -- IF <expression> GO ( <query expression> ) ; (GO after a control statement)
 IF @a = 1 GO (SELECT 1);
--- <- keyword.control.conditional.if.sql
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
 --^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
---        ^^^ - meta.statement.conditional.if - meta.statement.select
---           ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql
+--        ^^^ - meta.statement - meta.group
+--           ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select meta.statement.select
 --            ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                    ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql
---                     ^ punctuation.terminator.statement.sql - meta.statement.select - meta.group
--- ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---  ^ variable.other.readwrite.sql
+--                    ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select meta.statement.select
+--                     ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+-- ^ variable.other.sql punctuation.definition.variable.sql
+--  ^ variable.other.sql
 --    ^ keyword.operator.comparison.sql
 --      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --        ^^ keyword.control.flow.go.tsql
@@ -22958,8 +22996,8 @@ insert into @foo values
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
---          ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---           ^^^ meta.table-name.sql variable.other.readwrite.sql
+--          ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--           ^^^ meta.table-name.sql variable.other.sql
 --               ^^^^^^ keyword.other.sql
     (1,2),
 -- <- meta.statement.insert.sql
@@ -22985,8 +23023,8 @@ insert into @bar values
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
---          ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---           ^^^ meta.table-name.sql variable.other.readwrite.sql
+--          ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--           ^^^ meta.table-name.sql variable.other.sql
 --               ^^^^^^ keyword.other.sql
     (1,22),
 -- <- meta.statement.insert.sql
@@ -23038,22 +23076,21 @@ FROM @table_variable AS main
 -- <- meta.statement.insert.sql meta.statement.select.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
 --^^ keyword.other.sql
---   ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^^^^^^^^^^^^^^ meta.table-name.sql variable.other.readwrite.sql
+--   ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--    ^^^^^^^^^^^^^^ meta.table-name.sql variable.other.sql
 --                   ^^ keyword.operator.assignment.as.sql
 --                      ^^^^ meta.alias.table.sql
 CROSS JOIN some_func(@param) AS other
 -- <- meta.statement.insert.sql meta.statement.select.sql keyword.other.sql - meta.function-call
 --^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql - meta.function-call
---         ^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql meta.function-call.sql - meta.group
+--         ^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
 --                  ^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                          ^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql - meta.function-call - meta.group
 -- ^^ keyword.other.sql
 --    ^^^^ keyword.other.sql
---         ^^^^^^^^^ support.function.sql
 --                  ^ punctuation.section.arguments.begin.sql
---                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                    ^^^^^ variable.other.readwrite.sql
+--                   ^ variable.other.sql punctuation.definition.variable.sql
+--                    ^^^^^ variable.other.sql
 --                         ^ punctuation.section.arguments.end.sql
 --                           ^^ keyword.operator.assignment.as.sql
 --                              ^^^^^ meta.alias.table.sql
@@ -23205,9 +23242,14 @@ INSERT t VALUES (NULL);
 -- INSERT INTO <object> ( <column list> ) OUTPUT <dml select list> INTO <table variable>
 --   ( <column list> ) VALUES ( DEFAULT ) ;
 INSERT INTO t (a) OUTPUT INSERTED.a INTO @log (a) VALUES (DEFAULT);
--- <- meta.statement.insert.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
---                                                                ^ - meta.statement
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^ meta.statement.insert.sql meta.group.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                            ^^^ meta.statement.insert.sql meta.group.sql
+--                                               ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                                       ^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                                                ^ - meta.statement - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
 --          ^ meta.table-name.sql
@@ -23219,8 +23261,8 @@ INSERT INTO t (a) OUTPUT INSERTED.a INTO @log (a) VALUES (DEFAULT);
 --                               ^ meta.column-name.sql constant.language.tsql punctuation.accessor.dot.tsql
 --                                ^ meta.column-name.sql
 --                                  ^^^^ keyword.other.sql
---                                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                        ^^^ variable.other.readwrite.sql
+--                                       ^ variable.other.sql punctuation.definition.variable.sql
+--                                        ^^^ variable.other.sql
 --                                            ^ punctuation.section.group.begin.sql
 --                                             ^ meta.column-name.sql
 --                                              ^ punctuation.section.group.end.sql
@@ -23293,12 +23335,13 @@ INSERT
 --^^^^ meta.statement.insert.sql
 --^^^^ keyword.other.verb.sql
     TOP (@n)
--- <- meta.statement.insert.sql
---^^^^^^^^^^ meta.statement.insert.sql
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^ meta.statement.insert.sql - meta.group
+--      ^^^^ meta.statement.insert.sql meta.group.sql
 --  ^^^ keyword.other.tsql
 --      ^ punctuation.section.group.begin.sql
---       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---        ^ variable.other.readwrite.sql
+--       ^ variable.other.sql punctuation.definition.variable.sql
+--        ^ variable.other.sql
 --         ^ punctuation.section.group.end.sql
     INTO
 -- <- meta.statement.insert.sql
@@ -23347,8 +23390,8 @@ EXECUTE p @a = 1
 --^^^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.execute.sql
 --^^^^^ keyword.other.verb.sql
 --      ^ meta.procedure-name.sql
---        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---         ^ variable.other.readwrite.sql
+--        ^ variable.other.sql punctuation.definition.variable.sql
+--         ^ variable.other.sql
 --           ^ keyword.operator.assignment.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 SELECT 1;
@@ -24171,15 +24214,15 @@ merge @foo foo
 -- <- meta.statement.merge.sql keyword.other.verb.sql
 --^^^^^^^^^^^^ meta.statement.merge.sql
 --^^^ keyword.other.verb.sql
---    ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---     ^^^ meta.table-name.sql variable.other.readwrite.sql
+--    ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--     ^^^ meta.table-name.sql variable.other.sql
 --         ^^^ meta.alias.table.sql
 using @bar bar
 -- <- meta.statement.merge.sql keyword.other.sql
 --^^^^^^^^^^^^ meta.statement.merge.sql
 --^^^ keyword.other.sql
---    ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---     ^^^ meta.table-name.sql variable.other.readwrite.sql
+--    ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--     ^^^ meta.table-name.sql variable.other.sql
 --         ^^^ meta.alias.table.sql
     on foo.a = bar.a
 -- <- meta.statement.merge.sql
@@ -24249,8 +24292,8 @@ into @inserted
 -- <- meta.statement.merge.sql keyword.other.sql
 --^^^^^^^^^^^^ meta.statement.merge.sql
 --^^ keyword.other.sql
---   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^^^^^^^^ variable.other.readwrite.sql
+--   ^ variable.other.sql punctuation.definition.variable.sql
+--    ^^^^^^^^ variable.other.sql
 ;
 -- <- punctuation.terminator.statement.sql
 
@@ -24262,8 +24305,8 @@ merge into @foo foo
 --^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.sql
---         ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---          ^^^ meta.table-name.sql variable.other.readwrite.sql
+--         ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--          ^^^ meta.table-name.sql variable.other.sql
 --              ^^^ meta.alias.table.sql
 using (values (
 -- <- meta.statement.merge.sql keyword.other.sql - meta.group
@@ -24380,8 +24423,8 @@ into @inserted
 -- <- meta.statement.merge.sql keyword.other.sql
 --^^^^^^^^^^^^ meta.statement.merge.sql
 --^^ keyword.other.sql
---   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^^^^^^^^ variable.other.readwrite.sql
+--   ^ variable.other.sql punctuation.definition.variable.sql
+--    ^^^^^^^^ variable.other.sql
 ;
 -- <- punctuation.terminator.statement.sql
 
@@ -24494,18 +24537,18 @@ MERGE a.b WITH (HOLDLOCK, UPDLOCK) lock
 --                               ^ punctuation.section.group.end.sql
 --                                 ^^^^ meta.alias.table.sql
 USING (SELECT @name AS name) job
--- <- meta.statement.merge.sql keyword.other.sql
---^^^^^ meta.statement.merge.sql - meta.statement.select
+-- <- meta.statement.merge.sql keyword.other.sql - meta.statement.select - meta.group
+--^^^^ meta.statement.merge.sql - meta.statement.select - meta.group
+--    ^ meta.statement.merge.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select
 --     ^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.group.sql meta.statement.select.sql
---                         ^^^^^ meta.statement.merge.sql - meta.statement.select
+--                         ^ meta.statement.merge.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select
+--                          ^^^^ meta.statement.merge.sql - meta.statement.select - meta.group
 --^^^ keyword.other.sql
---    ^ punctuation.section.group.begin.sql
 --     ^^^^^^ keyword.other.verb.sql
---            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---             ^^^^ variable.other.readwrite.sql
+--            ^ variable.other.sql punctuation.definition.variable.sql
+--             ^^^^ variable.other.sql
 --                  ^^ keyword.operator.assignment.as.sql
 --                     ^^^^ meta.alias.column.sql
---                         ^ punctuation.section.group.end.sql
 --                           ^^^ meta.alias.table.sql
     ON lock.name = job.name
 -- <- meta.statement.merge.sql
@@ -24519,8 +24562,10 @@ USING (SELECT @name AS name) job
 --                    ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                     ^^^^ meta.column-name.sql
 WHEN MATCHED AND (acquired IS NULL OR @now > timeout) THEN
--- <- meta.statement.merge.sql keyword.control.conditional.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
+-- <- meta.statement.merge.sql keyword.control.conditional.sql - meta.group
+--^^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.group
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql meta.group.sql
+--                                                   ^^^^^ meta.statement.merge.sql - meta.group
 --^^ keyword.control.conditional.sql
 --   ^^^^^^^ keyword.control.conditional.sql
 --           ^^^ keyword.operator.logical.sql
@@ -24529,8 +24574,8 @@ WHEN MATCHED AND (acquired IS NULL OR @now > timeout) THEN
 --                         ^^ keyword.operator.comparison.sql
 --                            ^^^^ constant.language.null.sql
 --                                 ^^ keyword.operator.logical.sql
---                                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                     ^^^ variable.other.readwrite.sql
+--                                    ^ variable.other.sql punctuation.definition.variable.sql
+--                                     ^^^ variable.other.sql
 --                                         ^ keyword.operator.comparison.sql
 --                                           ^^^^^^^ meta.column-name.sql
 --                                                  ^ punctuation.section.group.end.sql
@@ -24545,13 +24590,13 @@ WHEN MATCHED AND (acquired IS NULL OR @now > timeout) THEN
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^ meta.column-name.sql
 --               ^ keyword.operator.assignment.sql
---                 ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                  ^^^ variable.other.readwrite.sql
+--                 ^ variable.other.sql punctuation.definition.variable.sql
+--                  ^^^ variable.other.sql
 --                     ^ punctuation.separator.sequence.sql
 --                       ^^^^^^^ meta.column-name.sql
 --                               ^ keyword.operator.assignment.sql
---                                 ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                  ^^^^^^^ variable.other.readwrite.sql
+--                                 ^ variable.other.sql punctuation.definition.variable.sql
+--                                  ^^^^^^^ variable.other.sql
 WHEN NOT MATCHED AND @insert_if_missing = 1 THEN
 -- <- meta.statement.merge.sql keyword.control.conditional.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
@@ -24559,8 +24604,8 @@ WHEN NOT MATCHED AND @insert_if_missing = 1 THEN
 --   ^^^ keyword.operator.logical.sql
 --       ^^^^^^^ keyword.control.conditional.sql
 --               ^^^ keyword.operator.logical.sql
---                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                    ^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--                   ^ variable.other.sql punctuation.definition.variable.sql
+--                    ^^^^^^^^^^^^^^^^^ variable.other.sql
 --                                      ^ keyword.operator.comparison.sql
 --                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^^^^ keyword.control.conditional.sql
@@ -24583,14 +24628,14 @@ WHEN NOT MATCHED AND @insert_if_missing = 1 THEN
 --                                ^ - meta.statement - meta.group
 --  ^^^^^^ keyword.other.sql
 --         ^ punctuation.section.group.begin.sql
---          ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---           ^^^^ variable.other.readwrite.sql
+--          ^ variable.other.sql punctuation.definition.variable.sql
+--           ^^^^ variable.other.sql
 --               ^ punctuation.separator.sequence.sql
---                 ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                  ^^^ variable.other.readwrite.sql
+--                 ^ variable.other.sql punctuation.definition.variable.sql
+--                  ^^^ variable.other.sql
 --                     ^ punctuation.separator.sequence.sql
---                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                        ^^^^^^^ variable.other.readwrite.sql
+--                       ^ variable.other.sql punctuation.definition.variable.sql
+--                        ^^^^^^^ variable.other.sql
 --                               ^ punctuation.section.group.end.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -24935,9 +24980,9 @@ MOVE CONVERSATION @h TO @g;
 --                        ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^^^^^ keyword.other.noun.sql
---                ^^ variable.other.readwrite.sql
+--                ^^ variable.other.sql
 --                   ^^ keyword.other.sql
---                      ^^ variable.other.readwrite.sql
+--                      ^^ variable.other.sql
 --                        ^ punctuation.terminator.statement.sql
 
 -- MOVE CONVERSATION <conversation handle> TO <conversation group id> ;
@@ -24951,23 +24996,21 @@ MOVE
 --^^^^^^^^^^^^ keyword.other.noun.sql
   @h
 -- <- meta.statement.conversation.sql
---^^ meta.statement.conversation.sql
---^^ variable.other.readwrite.sql
+--^^ meta.statement.conversation.sql variable.other.sql
   TO
 -- <- meta.statement.conversation.sql
 --^^ meta.statement.conversation.sql
 --^^ keyword.other.sql
   @g;
 -- <- meta.statement.conversation.sql
---^^ meta.statement.conversation.sql
+--^^ meta.statement.conversation.sql variable.other.sql
 --  ^ - meta.statement
---^^ variable.other.readwrite.sql
 
 -- MOVE CONVERSATION <conversation handle> TO <conversation group id> (unterminated)
 MOVE CONVERSATION @h TO @g
 -- <- meta.statement.conversation.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
---                      ^^ variable.other.readwrite.sql
+--                      ^^ variable.other.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.conversation
 
@@ -24981,8 +25024,8 @@ OPEN @c;
 --^^^^^ meta.statement.cursor.sql
 --     ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^ meta.cursor-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^ meta.cursor-name.sql variable.other.readwrite.sql
+--   ^ meta.cursor-name.sql variable.other.sql punctuation.definition.variable.sql
+--    ^ meta.cursor-name.sql variable.other.sql
 --     ^ punctuation.terminator.statement.sql
 
 -- OPEN <cursor name>
@@ -25001,8 +25044,8 @@ FETCH NEXT FROM db_cursor INTO @name
 --         ^^^^ keyword.other.sql
 --              ^^^^^^^^^ meta.cursor-name.sql
 --                        ^^^^ keyword.other.sql
---                             ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                              ^^^^ variable.other.sql variable.other.readwrite.sql
+--                             ^ variable.other.sql punctuation.definition.variable.sql
+--                              ^^^^ variable.other.sql
 
 -- OPEN GLOBAL <cursor name>
 OPEN GLOBAL c;
@@ -25135,8 +25178,8 @@ PRINT @msg;
 --^^^^^^^^ meta.statement.print.sql
 --        ^ - meta.statement
 --^^^ support.function.tsql
---    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---     ^^^ variable.other.readwrite.sql
+--    ^ variable.other.sql punctuation.definition.variable.sql
+--     ^^^ variable.other.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- PRINT N'<msg str>' ;
@@ -25153,15 +25196,16 @@ PRINT N'x';
 
 -- PRINT <string expr>
 PRINT 'Record with ID ' + CAST(@RecordID AS VARCHAR(10)) + ' has been updated.'
--- <- meta.statement.print.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.print.sql
+-- <- meta.statement.print.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.print.sql - meta.function-call
+--                        ^^^^ meta.statement.print.sql meta.function-call.sql support.function - meta.group
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.print.sql meta.function-call.sql meta.group.sql
+--                                                      ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.print.sql - meta.function-call - meta.group
 -- ^^ support.function.tsql
 --    ^^^^^^^^^^^^^^^^^ string.quoted.single
 --                      ^ keyword.operator.arithmetic
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call
---                        ^^^^ support.function
 --                            ^ punctuation.section.arguments.begin
---                             ^^^^^^^^^ variable.other.readwrite
+--                             ^^^^^^^^^ variable.other
 --                                       ^^ keyword.operator.assignment
 --                                          ^^^^^^^^^^^ storage.type
 --                                                     ^ punctuation.section.arguments.end
@@ -25200,13 +25244,14 @@ RAISERROR ('x', 16, 1) WITH LOG, NOWAIT;
 
 -- RAISERROR ( <local variable> , <severity> , <state> ) ;
 RAISERROR (@msg, 16, 1);
--- <- meta.statement.raiserror.sql support.function.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql
---                     ^ - meta.statement
+-- <- meta.statement.raiserror.sql meta.function-call.sql support.function.sql - meta.group
+--^^^^^^^^ meta.statement.raiserror.sql meta.function-call.sql - meta.group
+--        ^^^^^^^^^^^^^ meta.statement.raiserror.sql meta.function-call.sql meta.group.sql
+--                     ^ - meta.statement - meta.function-call - meta.group
 --^^^^^^^ support.function.sql
 --        ^ punctuation.section.arguments.begin.sql
---         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---          ^^^ variable.other.readwrite.sql
+--         ^ variable.other.sql punctuation.definition.variable.sql
+--          ^^^ variable.other.sql
 --             ^ punctuation.separator.arguments.sql
 --               ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                 ^ punctuation.separator.arguments.sql
@@ -25285,17 +25330,17 @@ READTEXT t.col @p 0 25 HOLDLOCK;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.readtext.sql
 --                             ^ - meta.statement
 --         ^ meta.column-name.sql
---             ^^ variable.other.readwrite.sql
+--             ^^ variable.other.sql
 --                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^^^^^^^^ storage.modifier.tsql
 
 -- WRITETEXT BULK <column name> <text pointer> WITH LOG <data>
 WRITETEXT BULK t.col @p WITH LOG @d;
--- <- meta.statement.writetext.sql keyword.other.verb.sql
+-- <- meta.statement.writetext.sql keyword.other.verb.sql - meta.clause
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.writetext.sql - meta.clause
---                      ^^^^^^^^  meta.statement.writetext.sql meta.clause.with.sql
---                               ^^ meta.statement.writetext.sql variable.other.readwrite.sql - meta.clause
+--                      ^^^^^^^^^ meta.statement.writetext.sql meta.clause.with.sql
+--                               ^^ meta.statement.writetext.sql variable.other.sql - meta.clause
 --                                 ^ - meta.statement
 --        ^^^^ keyword.other.tsql - keyword.other.verb
 --               ^ meta.column-name.sql
@@ -25312,9 +25357,9 @@ WRITETEXT t.col @p 'text';
 
 -- UPDATETEXT <column name> <text pointer> <insert offset> <delete length> WITH LOG <column name> <text pointer>
 UPDATETEXT t.col @p 0 NULL WITH LOG t.src @q;
--- <- meta.statement.updatetext.sql keyword.other.verb.sql
+-- <- meta.statement.updatetext.sql keyword.other.verb.sql - meta.clause
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.updatetext.sql - meta.clause
---                         ^^^^^^^^  meta.statement.updatetext.sql meta.clause.with.sql
+--                         ^^^^^^^^^ meta.statement.updatetext.sql meta.clause.with.sql
 --                                  ^^^^^^^^ meta.statement.updatetext.sql - meta.clause
 --                                          ^ - meta.statement
 --           ^ meta.column-name.sql
@@ -25323,7 +25368,7 @@ UPDATETEXT t.col @p 0 NULL WITH LOG t.src @q;
 --                         ^^^^ keyword.other.sql
 --                              ^^^ keyword.other.tsql
 --                                    ^ meta.column-name.sql
---                                        ^^ variable.other.readwrite.sql
+--                                        ^^ variable.other.sql
 
 -- UPDATETEXT <column name> <text pointer> NULL <delete length> <inserted data>
 UPDATETEXT t.col @p NULL 1 'b';
@@ -25395,9 +25440,11 @@ GO
 
 -- WRITETEXT ... WITH (incomplete: LOG is missing)
 WRITETEXT t.col @p WITH @d;
--- <- meta.statement.writetext.sql keyword.other.verb.sql
+-- <- meta.statement.writetext.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^ meta.statement.writetext.sql - meta.clause.with
+--                 ^^^^^ meta.statement.writetext.sql meta.clause.with.sql
+--                      ^^ meta.statement.writetext.sql variable.other.sql - meta.clause.with
 --                        ^ - meta.statement
---                      ^^ variable.other.readwrite.sql
 
 -- ----------------------------------------------------------------------------
 -- RECEIVE statements
@@ -25434,11 +25481,11 @@ RECEIVE TOP (1) conversation_handle, message_body AS b FROM db.dbo.q INTO @t WHE
 --                                                     ^^^^ keyword.other.sql
 --                                                          ^^^^^^^^ meta.other-name.sql
 --                                                                   ^^^^ keyword.other.sql
---                                                                        ^^ variable.other.readwrite.sql
+--                                                                        ^^ variable.other.sql
 --                                                                           ^^^^^ keyword.other.sql
 --                                                                                 ^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
 --                                                                                                     ^ keyword.operator.comparison.sql
---                                                                                                       ^^ variable.other.readwrite.sql
+--                                                                                                       ^^ variable.other.sql
 --                                                                                                         ^ punctuation.terminator.statement.sql
 
 -- RECEIVE <column name> , CASE ... END AS <column alias> , ( <query expression> ) AS <column alias>
@@ -25496,8 +25543,7 @@ RECEIVE
 --^^^^ keyword.other.sql
   @t
 -- <- meta.statement.receive.sql
---^^ meta.statement.receive.sql
---^^ variable.other.readwrite.sql
+--^^ meta.statement.receive.sql variable.other.sql
   WHERE
 -- <- meta.statement.receive.sql
 --^^^^^ meta.statement.receive.sql
@@ -25744,8 +25790,8 @@ REVERT WITH COOKIE = @c;
 --     ^^^^ keyword.other.sql
 --          ^^^^^^ variable.parameter.sql
 --                 ^ keyword.operator.assignment.sql
---                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                    ^ variable.other.readwrite.sql
+--                   ^ variable.other.sql punctuation.definition.variable.sql
+--                    ^ variable.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- REVERT WITH COOKIE = @<varbinary variable> (unterminated)
@@ -25758,8 +25804,8 @@ REVERT WITH COOKIE = @c
 --     ^^^^ keyword.other.sql
 --          ^^^^^^ variable.parameter.sql
 --                 ^ keyword.operator.assignment.sql
---                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                    ^ variable.other.readwrite.sql
+--                   ^ variable.other.sql punctuation.definition.variable.sql
+--                    ^ variable.other.sql
 EXEC p;
 -- <- meta.statement.execute.sql keyword.other.verb.sql - meta.statement.revert - meta.clause.with
 --^^^^ meta.statement.execute.sql - meta.statement.revert - meta.clause.with
@@ -25875,8 +25921,8 @@ ROLLBACK TRANSACTION @t;
 --                     ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^^^^^^^^ keyword.other.sql
---                   ^ meta.transaction-name.tsql variable.other.readwrite.sql punctuation.definition.variable.sql
---                    ^ meta.transaction-name.tsql variable.other.readwrite.sql
+--                   ^ meta.transaction-name.tsql variable.other.sql punctuation.definition.variable.sql
+--                    ^ meta.transaction-name.tsql variable.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- ROLLBACK TRANSACTION <savepoint name>
@@ -25906,8 +25952,8 @@ SAVE TRANSACTION @sp ;
 --                   ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^^^^ keyword.other.sql
---               ^ meta.savepoint-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                ^^ meta.savepoint-name.sql variable.other.readwrite.sql
+--               ^ meta.savepoint-name.sql variable.other.sql punctuation.definition.variable.sql
+--                ^^ meta.savepoint-name.sql variable.other.sql
 --                   ^ punctuation.terminator.statement.sql
 
 -- SAVE TRANSACTION <savepoint name>
@@ -25933,14 +25979,15 @@ SAVE
 -- SELECT <select list> FROM <table name> ORDER BY <column name>
 --   OFFSET <variable name> ROWS FETCH NEXT <variable name> ROWS ONLY
 SELECT a FROM t ORDER BY a OFFSET @o ROWS FETCH NEXT @n ROWS ONLY;
+-- <- meta.statement.select.sql - meta.statement.cursor
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.cursor
 --                                                               ^ - meta.statement
 --                         ^^^^^^ keyword.other.sql
---                                ^^ variable.other.readwrite.sql
+--                                ^^ variable.other.sql
 --                                   ^^^^ keyword.other.sql
 --                                        ^^^^^ keyword.other.sql
 --                                              ^^^^ keyword.other.sql
---                                                   ^^ variable.other.readwrite.sql
+--                                                   ^^ variable.other.sql
 --                                                      ^^^^ keyword.other.sql
 --                                                           ^^^^ storage.modifier.sql
 --                                                               ^ punctuation.terminator.statement.sql
@@ -26189,8 +26236,8 @@ SELECT TOP 1 @Example = 4 FROM [dbo].[TableName]
 --^^^^ keyword.other.verb.sql
 --     ^^^ keyword.other.tsql
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---           ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---            ^^^^^^^ variable.other.readwrite.sql
+--           ^ variable.other.sql punctuation.definition.variable.sql
+--            ^^^^^^^ variable.other.sql
 --                    ^ keyword.operator.comparison.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                        ^^^^ keyword.other.sql
@@ -26204,15 +26251,17 @@ SELECT TOP 1 @Example = 4 FROM [dbo].[TableName]
 
 -- SELECT TOP ( <expression> ) <local variable> = <column name> FROM <table name>
 SELECT TOP(1) @Example = y FROM [dbo].[TableName]
--- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^ meta.statement.select.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.group.sql
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^ keyword.other.tsql
 --        ^ punctuation.section.group.begin.sql
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.section.group.end.sql
---            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---             ^^^^^^^ variable.other.readwrite.sql
+--            ^ variable.other.sql punctuation.definition.variable.sql
+--             ^^^^^^^ variable.other.sql
 --                     ^ keyword.operator.comparison.sql
 --                       ^ meta.column-name.sql
 --                         ^^^^ keyword.other.sql
@@ -26228,21 +26277,19 @@ SELECT TOP(1) @Example = y FROM [dbo].[TableName]
 SELECT @fileDate = CONVERT(VARCHAR(20),GETDATE(),112)
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                 ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---                                     ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
+--                 ^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.scalar - meta.group
+--                        ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call
+--                                     ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.scalar - meta.group meta.group
 --                                            ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                                              ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                              ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call - meta.group meta.group
 --                                                   ^ - meta.function-call - meta.group
 --^^^^ keyword.other.verb.sql
---     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---      ^^^^^^^^ variable.other.readwrite.sql
+--     ^ variable.other.sql punctuation.definition.variable.sql
+--      ^^^^^^^^ variable.other.sql
 --               ^ keyword.operator
---                 ^^^^^^^ support.function.scalar
 --                        ^ punctuation.section.arguments.begin
 --                         ^^^^^^^^^^^ storage.type
 --                                    ^ punctuation.separator
---                                     ^^^^^^^ support.function.scalar
 --                                            ^ punctuation.section.arguments.begin
 --                                             ^ punctuation.section.arguments.end
 --                                              ^ punctuation.separator.arguments
@@ -26305,22 +26352,22 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobschedule @job_id=@jobId, @name=N'every 10 
 -- <- meta.statement.execute.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --^^ keyword.other.verb.sql
---   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^^^^^^^^^^ variable.other.readwrite.sql
+--   ^ variable.other.sql punctuation.definition.variable.sql
+--    ^^^^^^^^^^ variable.other.sql
 --               ^ keyword.operator.assignment.sql
 --                 ^^^^ meta.procedure-name.sql
 --                     ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                      ^^^ meta.procedure-name.sql
 --                         ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                          ^^^^^^^^^^^^^^^^^^ meta.procedure-name.sql
---                                             ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                              ^^^^^^ variable.other.readwrite.sql
+--                                             ^ variable.other.sql punctuation.definition.variable.sql
+--                                              ^^^^^^ variable.other.sql
 --                                                    ^ keyword.operator.assignment.sql
---                                                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                      ^^^^^ variable.other.readwrite.sql
+--                                                     ^ variable.other.sql punctuation.definition.variable.sql
+--                                                      ^^^^^ variable.other.sql
 --                                                           ^ punctuation.separator.sequence.sql
---                                                             ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                              ^^^^ variable.other.readwrite.sql
+--                                                             ^ variable.other.sql punctuation.definition.variable.sql
+--                                                              ^^^^ variable.other.sql
 --                                                                  ^ keyword.operator.assignment.sql
 --                                                                   ^ meta.string.sql storage.type.string.sql - string
 --                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -26332,96 +26379,96 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobschedule @job_id=@jobId, @name=N'every 10 
         @enabled=1,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^ variable.other.sql
 --              ^ keyword.operator.assignment.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^ punctuation.separator.sequence.sql
         @freq_type=4,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^ variable.other.sql
 --                ^ keyword.operator.assignment.sql
 --                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                  ^ punctuation.separator.sequence.sql
         @freq_interval=1,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^^ variable.other.sql
 --                    ^ keyword.operator.assignment.sql
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                      ^ punctuation.separator.sequence.sql
         @freq_subday_type=2,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^^^^^ variable.other.sql
 --                       ^ keyword.operator.assignment.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.separator.sequence.sql
         @freq_subday_interval=10,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^^^^^^^^^ variable.other.sql
 --                           ^ keyword.operator.assignment.sql
 --                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.separator.sequence.sql
         @freq_relative_interval=0,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^^^^^^^^^^^ variable.other.sql
 --                             ^ keyword.operator.assignment.sql
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^ punctuation.separator.sequence.sql
         @freq_recurrence_factor=0,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^^^^^^^^^^^ variable.other.sql
 --                             ^ keyword.operator.assignment.sql
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^ punctuation.separator.sequence.sql
         @active_start_date=20150713,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^^^^^^ variable.other.sql
 --                        ^ keyword.operator.assignment.sql
 --                         ^^^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.separator.sequence.sql
         @active_end_date=99991231,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^^^^ variable.other.sql
 --                      ^ keyword.operator.assignment.sql
 --                       ^^^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^ punctuation.separator.sequence.sql
         @active_start_time=0,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^^^^^^ variable.other.sql
 --                        ^ keyword.operator.assignment.sql
 --                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                          ^ punctuation.separator.sequence.sql
         @active_end_time=235959,
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^^^^ variable.other.sql
 --                      ^ keyword.operator.assignment.sql
 --                       ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.separator.sequence.sql
         @schedule_uid=N'564354f8-4985-7408-80b7-afdc2bb92d3c'
 -- <- meta.statement.execute.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^^^^^^^^^^^^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^^^^^^^^^^^^ variable.other.sql
 --                   ^ keyword.operator.assignment.sql
 --                    ^ meta.string.sql storage.type.string.sql - string
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -26430,8 +26477,10 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobschedule @job_id=@jobId, @name=N'every 10 
 
 -- IF ( <boolean expression> ) GOTO <label>
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
--- <- meta.statement.conditional.if.sql keyword.control.conditional
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+-- <- meta.statement.conditional.if.sql keyword.control.conditional - meta.group
+--^ meta.statement.conditional.if.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql
+--                                   ^ meta.statement.conditional.if.sql - meta.group
 --                                    ^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- ^ punctuation.section.group.begin.sql
 --  ^^ support.variable.global.sql punctuation.definition.variable.sql
@@ -26439,8 +26488,8 @@ IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 --          ^^ keyword.operator.comparison.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --               ^^ keyword.operator.logical.sql
---                  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                   ^^^^^^^^^^ variable.other.readwrite.sql
+--                  ^ variable.other.sql punctuation.definition.variable.sql
+--                   ^^^^^^^^^^ variable.other.sql
 --                              ^^ keyword.operator.comparison.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.section.group.end.sql
@@ -26454,22 +26503,22 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'
 -- <- meta.statement.execute.sql keyword.other.verb.sql - meta.statement.conditional
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.statement.conditional
 --^^ keyword.other.verb.sql
---   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^^^^^^^^^^ variable.other.readwrite.sql
+--   ^ variable.other.sql punctuation.definition.variable.sql
+--    ^^^^^^^^^^ variable.other.sql
 --               ^ keyword.operator.assignment.sql
 --                 ^^^^ meta.procedure-name.sql
 --                     ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                      ^^^ meta.procedure-name.sql
 --                         ^ meta.procedure-name.sql punctuation.accessor.dot.sql
 --                          ^^^^^^^^^^^^^^^^ meta.procedure-name.sql
---                                           ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                            ^^^^^^ variable.other.readwrite.sql
+--                                           ^ variable.other.sql punctuation.definition.variable.sql
+--                                            ^^^^^^ variable.other.sql
 --                                                   ^ keyword.operator.assignment.sql
---                                                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                      ^^^^^ variable.other.readwrite.sql
+--                                                     ^ variable.other.sql punctuation.definition.variable.sql
+--                                                      ^^^^^ variable.other.sql
 --                                                           ^ punctuation.separator.sequence.sql
---                                                             ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                              ^^^^^^^^^^^ variable.other.readwrite.sql
+--                                                             ^ variable.other.sql punctuation.definition.variable.sql
+--                                                              ^^^^^^^^^^^ variable.other.sql
 --                                                                          ^ keyword.operator.assignment.sql
 --                                                                            ^ meta.string.sql storage.type.string.sql - string
 --                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -26479,8 +26528,10 @@ EXEC @ReturnCode = msdb.dbo.sp_add_jobserver @job_id = @jobId, @server_name = N'
 
 -- IF ( <boolean expression> ) GOTO <label>
 IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
--- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.group
+--^ meta.statement.conditional.if.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql
+--                                   ^ meta.statement.conditional.if.sql - meta.group
 --                                    ^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- ^ punctuation.section.group.begin.sql
 --  ^^ support.variable.global.sql punctuation.definition.variable.sql
@@ -26488,8 +26539,8 @@ IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 --          ^^ keyword.operator.comparison.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --               ^^ keyword.operator.logical.sql
---                  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                   ^^^^^^^^^^ variable.other.readwrite.sql
+--                  ^ variable.other.sql punctuation.definition.variable.sql
+--                   ^^^^^^^^^^ variable.other.sql
 --                              ^^ keyword.operator.comparison.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.section.group.end.sql
@@ -26796,8 +26847,8 @@ from @A A
 -- <- meta.statement.select.sql
 --^^^^^^^ meta.statement.select.sql
 -- ^ keyword.other.sql
---   ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---    ^ meta.table-name.sql variable.other.readwrite.sql
+--   ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--    ^ meta.table-name.sql variable.other.sql
 --      ^ meta.alias.table
 inner join B ON (SELECT TOP 1 C.ID FROM C WHERE C.B LIKE B.C + '%' ORDER BY LEN(B.C) DESC) = B.ID
 -- <- meta.statement.select.sql keyword.other.sql
@@ -27734,8 +27785,8 @@ FROM   OPENXML (@idoc, '/ROOT/Customer/Order/OrderDetail',2)
 --^^ keyword.other.sql
 --     ^^^^^^^ support.function.tsql
 --             ^ punctuation.section.arguments.begin.sql
---              ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---               ^^^^ variable.other.readwrite.sql
+--              ^ variable.other.sql punctuation.definition.variable.sql
+--               ^^^^ variable.other.sql
 --                   ^ punctuation.separator.arguments.sql
 --                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^ meta.string.sql string.quoted.single.sql
@@ -27935,13 +27986,13 @@ WHERE City = @city_name AND PostalCode = @postal_code
 --^^^ keyword.other.sql
 --    ^^^^ meta.column-name.sql
 --         ^ keyword.operator.comparison.sql
---           ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---            ^^^^^^^^^ variable.other.readwrite.sql
+--           ^ variable.other.sql punctuation.definition.variable.sql
+--            ^^^^^^^^^ variable.other.sql
 --                      ^^^ keyword.operator.logical.sql
 --                          ^^^^^^^^^^ meta.column-name.sql
 --                                     ^ keyword.operator.comparison.sql
---                                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                        ^^^^^^^^^^^ variable.other.readwrite.sql
+--                                       ^ variable.other.sql punctuation.definition.variable.sql
+--                                        ^^^^^^^^^^^ variable.other.sql
 OPTION (OPTIMIZE FOR UNKNOWN);
 -- <- meta.statement.select.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -28381,8 +28432,8 @@ select * from @foo
 --^^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
---            ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---             ^^^ meta.table-name.sql variable.other.readwrite.sql
+--            ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--             ^^^ meta.table-name.sql variable.other.sql
 
 -- SELECT * FROM <table variable>
 select * from @inserted
@@ -28391,8 +28442,8 @@ select * from @inserted
 --^^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
---            ^ meta.table-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---             ^^^^^^^^ meta.table-name.sql variable.other.readwrite.sql
+--            ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--             ^^^^^^^^ meta.table-name.sql variable.other.sql
 
 -- SELECT * FROM <temporary table name> WHERE <column name> IS DISTINCT FROM <expression> ;
 SELECT * FROM #SampleTempTable WHERE id IS DISTINCT FROM 17;
@@ -28647,8 +28698,8 @@ SELECT @x = 1
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.select meta.statement.select
 --^^^^^^^^^^^ meta.statement.select.sql - meta.statement.select meta.statement.select
 --^^^^ keyword.other.verb.sql
---     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---      ^ variable.other.readwrite.sql
+--     ^ variable.other.sql punctuation.definition.variable.sql
+--      ^ variable.other.sql
 --        ^ keyword.operator.comparison.sql
 --          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
@@ -28657,8 +28708,8 @@ SET @y = 2
 -- <- meta.statement.set.sql keyword.other.verb.sql - meta.statement.select
 --^^^^^^^^ meta.statement.set.sql - meta.statement.select
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
 --     ^ keyword.operator.assignment.sql
 --       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
@@ -28792,11 +28843,11 @@ SELECT * FROM t TABLESAMPLE (10 PERCENT)
 -- SELECT * FROM OPENJSON ( <json expression> ) WITH ( <column name> <type> <column path> )
 --   AS <table alias> ;
 SELECT * FROM OPENJSON(@json) WITH (id int '$.id') AS j;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.clause.with
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.clause.with
---            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.clause.with
+--            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.tsql - meta.group - meta.clause.with
 --                    ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with
---                           ^ meta.statement.select.sql - meta.clause.with - meta.function-call - meta.group
+--                           ^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with
 --                            ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
 --                                 ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
 --                                                ^ meta.statement.select.sql meta.clause.with.sql - meta.group
@@ -28805,10 +28856,9 @@ SELECT * FROM OPENJSON(@json) WITH (id int '$.id') AS j;
 --^^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
---            ^^^^^^^^ support.function.tsql
 --                    ^ punctuation.section.arguments.begin.sql
---                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                      ^^^^ variable.other.readwrite.sql
+--                     ^ variable.other.sql punctuation.definition.variable.sql
+--                      ^^^^ variable.other.sql
 --                          ^ punctuation.section.arguments.end.sql
 --                            ^^^^ keyword.other.sql
 --                                 ^ punctuation.section.group.begin.sql
@@ -29073,16 +29123,17 @@ SELECT * FROM GENERATE_SERIES(1, 10, 2);
 
 -- SELECT * FROM OPENJSON ( <json expression> , <path> ) ;
 SELECT * FROM OPENJSON(@json, '$.a');
--- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                  ^ - meta.statement
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.tsql - meta.group
+--                    ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                  ^ - meta.statement - meta.function-call - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
---            ^^^^^^^^ support.function.tsql
 --                    ^ punctuation.section.arguments.begin.sql
---                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                      ^^^^ variable.other.readwrite.sql
+--                     ^ variable.other.sql punctuation.definition.variable.sql
+--                      ^^^^ variable.other.sql
 --                          ^ punctuation.separator.arguments.sql
 --                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^^^ meta.string.sql string.quoted.single.sql
@@ -29451,19 +29502,21 @@ SELECT a INTO t2 ON [PRIMARY] FROM t;
 -- SELECT <select list> FROM CHANGETABLE ( CHANGES <table name> , <last sync version> )
 --   AS <table alias> ;
 SELECT a FROM CHANGETABLE(CHANGES t, @v) AS c;
--- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.tsql - meta.group
+--                       ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                      ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                           ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ meta.column-name.sql
 --       ^^^^ keyword.other.sql
---            ^^^^^^^^^^^ support.function.tsql
 --                       ^ punctuation.section.arguments.begin.sql
 --                        ^^^^^^^ keyword.other.sql
 --                                ^ meta.column-name.sql
 --                                 ^ punctuation.separator.arguments.sql
---                                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                    ^ variable.other.readwrite.sql
+--                                   ^ variable.other.sql punctuation.definition.variable.sql
+--                                    ^ variable.other.sql
 --                                     ^ punctuation.section.arguments.end.sql
 --                                       ^^ keyword.operator.assignment.as.sql
 --                                          ^ meta.alias.table.sql
@@ -29498,20 +29551,24 @@ SELECT a FROM CONTAINSTABLE(t, a, 'x', LANGUAGE 1033) AS c;
 -- SELECT <select list> FROM PREDICT ( MODEL = <model variable> , DATA = <object>
 --   AS <table alias> ) WITH ( <result set definition> ) AS <table alias> ;
 SELECT a FROM PREDICT(MODEL = @m, DATA = t AS d) WITH (s FLOAT) AS p;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
---                                               ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.clause.with
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.clause.with
+--            ^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.tsql - meta.group - meta.clause.with
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with
+--                                              ^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with
+--                                               ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                                                    ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
+--                                                             ^ meta.statement.select.sql meta.clause.with.sql - meta.group
 --                                                              ^^^^ meta.statement.select.sql - meta.clause.with
 --                                                                  ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ meta.column-name.sql
 --       ^^^^ keyword.other.sql
---            ^^^^^^^ support.function.tsql
 --                   ^ punctuation.section.arguments.begin.sql
 --                    ^^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
---                            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                             ^ variable.other.readwrite.sql
+--                            ^ variable.other.sql punctuation.definition.variable.sql
+--                             ^ variable.other.sql
 --                              ^ punctuation.separator.arguments.sql
 --                                ^^^^ variable.parameter.sql
 --                                     ^ keyword.operator.assignment.sql
@@ -29531,17 +29588,20 @@ SELECT a FROM PREDICT(MODEL = @m, DATA = t AS d) WITH (s FLOAT) AS p;
 -- SELECT <select list> FROM OPENJSON ( <json expression> ) WITH ( <column name> <type>
 --   <column path> , <column name> <type> <column path> AS JSON ) ;
 SELECT a FROM OPENJSON(@j) WITH (a INT '$.a', b NVARCHAR(MAX) '$.b' AS JSON);
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
---                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---                                                                          ^ - meta.statement - meta.clause.with
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.clause.with
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.clause.with
+--            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.tsql - meta.group - meta.clause.with
+--                    ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with
+--                        ^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with
+--                         ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
+--                                                                          ^ - meta.statement - meta.clause.with - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^ meta.column-name.sql
 --       ^^^^ keyword.other.sql
---            ^^^^^^^^ support.function.tsql
 --                    ^ punctuation.section.arguments.begin.sql
---                     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                      ^ variable.other.readwrite.sql
+--                     ^ variable.other.sql punctuation.definition.variable.sql
+--                      ^ variable.other.sql
 --                       ^ punctuation.section.arguments.end.sql
 --                         ^^^^ keyword.other.sql
 --                              ^ punctuation.section.group.begin.sql
@@ -29836,9 +29896,12 @@ SELECT a FROM t OPTION (
 
 -- SELECT <select list> FROM <table name> OPTION ( OPTIMIZE FOR ( <local variable> UNKNOWN ) )
 SELECT a FROM t OPTION (OPTIMIZE FOR (@a UNKNOWN));
--- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                                ^ - meta.statement
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
+--                                   ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.tsql
+--                                               ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.group meta.group
+--                                                ^ - meta.statement - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^ meta.column-name.sql
 --       ^^^^ keyword.other.sql
@@ -29848,11 +29911,10 @@ SELECT a FROM t OPTION (OPTIMIZE FOR (@a UNKNOWN));
 --                      ^^^^^^^^ keyword.other.sql
 --                               ^^^ keyword.other.sql
 --                                   ^ punctuation.section.group.begin.tsql
---                                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                     ^ variable.other.readwrite.sql
+--                                    ^ variable.other.sql punctuation.definition.variable.sql
+--                                     ^ variable.other.sql
 --                                       ^^^^^^^ keyword.other.sql
 --                                              ^ punctuation.section.group.end.tsql
---                                               ^ punctuation.section.group.end.sql
 --                                                ^ punctuation.terminator.statement.sql
 
 -- SELECT $IDENTITY , $ROWGUID , $PARTITION . <partition function name> ( <expression> )
@@ -30203,39 +30265,39 @@ SEND ON CONVERSATION @h;
 --^^ keyword.other.verb.sql
 --   ^^ keyword.other.sql
 --      ^^^^^^^^^^^^ keyword.other.noun.sql
---                   ^^ variable.other.readwrite.sql
+--                   ^^ variable.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
 -- SEND ON CONVERSATION <conversation handle> MESSAGE TYPE <message type name>
 --   ( <message body expression> ) ;
 SEND ON CONVERSATION @h MESSAGE TYPE [//a/m] (@b);
--- <- meta.statement.send.sql keyword.other.verb.sql - meta.group
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.group
+-- <- meta.statement.send.sql keyword.other.verb.sql - meta.group - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.group - meta.function-call
 --                                           ^^^^ meta.statement.send.sql meta.group.sql
 --                                               ^ - meta.statement - meta.group
---                   ^^ variable.other.readwrite.sql
+--                   ^^ variable.other.sql
 --                      ^^^^^^^ keyword.other.noun.sql
 --                              ^^^^ keyword.other.noun.sql
---                                   ^^^^^^^ meta.other-name.sql - meta.function-call
+--                                   ^^^^^^^ meta.other-name.sql
 --                                           ^ punctuation.section.group.begin.sql
---                                            ^^ variable.other.readwrite.sql
+--                                            ^^ variable.other.sql
 --                                              ^ punctuation.section.group.end.sql
 --                                               ^ punctuation.terminator.statement.sql
 
 -- SEND ON CONVERSATION ( <conversation handle> , <conversation handle> )
 --   MESSAGE TYPE <message type name> ( <message body expression> ) ;
 SEND ON CONVERSATION (@h1, @h2) MESSAGE TYPE m (@b);
--- <- meta.statement.send.sql keyword.other.verb.sql - meta.group
---^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.group
+-- <- meta.statement.send.sql keyword.other.verb.sql - meta.group - meta.function-call
+--^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.group - meta.function-call
 --                   ^^^^^^^^^^ meta.statement.send.sql meta.group.sql
 --                             ^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.group
 --                                             ^^^^ meta.statement.send.sql meta.group.sql
 --                                                 ^ - meta.statement - meta.group
---      ^^^^^^^^^^^^ keyword.other.noun.sql - meta.function-call
+--      ^^^^^^^^^^^^ keyword.other.noun.sql
 --                   ^ punctuation.section.group.begin.sql
---                    ^^^ variable.other.readwrite.sql
+--                    ^^^ variable.other.sql
 --                       ^ punctuation.separator.sequence.sql
---                         ^^^ variable.other.readwrite.sql
+--                         ^^^ variable.other.sql
 --                            ^ punctuation.section.group.end.sql
 --                              ^^^^^^^ keyword.other.noun.sql
 --                                      ^^^^ keyword.other.noun.sql
@@ -30257,7 +30319,7 @@ SEND
 -- <- meta.statement.send.sql
 --^^^^^^^^^^^^^^^ meta.statement.send.sql
 --^^^^^^^^^^^^ keyword.other.noun.sql
---             ^^ variable.other.readwrite.sql
+--             ^^ variable.other.sql
   MESSAGE
 -- <- meta.statement.send.sql
 --^^^^^^^ meta.statement.send.sql
@@ -30292,7 +30354,7 @@ SET @Path = 'X:\nowayout\'
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^ variable.other.readwrite
+--  ^^^^^ variable.other
 --        ^ keyword.operator
 --          ^^^^^^^^^^^^^^ string.quoted.single - constant
 --          ^ punctuation.definition.string.begin
@@ -30304,8 +30366,8 @@ SET @Blah = 'He said, ''hello world''.'
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^^^^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^^^^ variable.other.sql
 --        ^ keyword.operator.assignment.sql
 --          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single
 --                    ^^ constant.character.escape
@@ -30318,21 +30380,21 @@ SET @Blah = CASE WHEN @x = 2 THEN 'Y' CASE WHEN @z = @x THEN 'N' ELSE NULL END
 -- <- meta.statement.set.sql keyword.other.verb.sql - meta.statement.conditional.case
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.statement.conditional.case
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^^^^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^^^^ variable.other.sql
 --        ^ keyword.operator.assignment.sql
 --          ^^^^ keyword.control.conditional.case
 --               ^^^^ keyword.control.conditional.when
---                    ^^ variable.other.readwrite
+--                    ^^ variable.other
 --                       ^ keyword.operator.comparison
 --                         ^ meta.number.integer.decimal constant.numeric.value
 --                           ^^^^ keyword.control.conditional.then
 --                                ^^^ string.quoted.single
 --                                    ^^^^ keyword.control.conditional.case
 --                                         ^^^^ keyword.control.conditional.when
---                                              ^^ variable.other.readwrite
+--                                              ^^ variable.other
 --                                                 ^ keyword.operator.comparison
---                                                   ^^ variable.other.readwrite
+--                                                   ^^ variable.other
 --                                                      ^^^^ keyword.control.conditional.then
 --                                                           ^^^ string.quoted.single
 --                                                               ^^^^ keyword.control.conditional.else
@@ -30345,17 +30407,17 @@ SET @Blah = CASE @x WHEN 2 THEN 'Y' WHEN @z THEN 'N' ELSE NULL END
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.statement.conditional.case
 --                                                                ^ - meta.statement.conditional
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^^^^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^^^^ variable.other.sql
 --        ^ keyword.operator.assignment.sql
 --          ^^^^ keyword.control.conditional.case
---               ^^ variable.other.readwrite
+--               ^^ variable.other
 --                  ^^^^ keyword.control.conditional.when
 --                       ^ meta.number.integer.decimal constant.numeric.value
 --                         ^^^^ keyword.control.conditional.then
 --                              ^^^ string.quoted.single
 --                                  ^^^^ keyword.control.conditional.when
---                                       ^^ variable.other.readwrite
+--                                       ^^ variable.other
 --                                          ^^^^ keyword.control.conditional.then
 --                                               ^^^ string.quoted.single
 --                                                   ^^^^ keyword.control.conditional.else
@@ -30367,8 +30429,8 @@ SET @path = 'C:\Backup\'
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^^^^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^^^^ variable.other.sql
 --        ^ keyword.operator.assignment.sql
 --          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --           ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -30379,8 +30441,8 @@ SET @Message = 'Importing data from file...'
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^^^^^^^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^^^^^^^ variable.other.sql
 --           ^ keyword.operator.assignment.sql
 --             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --              ^^^^^^^^^ meta.string.sql string.quoted.single.sql
@@ -30391,15 +30453,15 @@ SET @Message = 'Importing data from file...'
 
 -- RAISERROR ( <local variable> , <severity> , <state> ) WITH NOWAIT
 RAISERROR (@Message, 0, 1) WITH NOWAIT
--- <- meta.statement.raiserror.sql meta.function-call.sql support.function.sql - meta.group
+-- <- meta.statement.raiserror.sql meta.function-call.sql support.function.sql - meta.group - meta.clause.with
 --^^^^^^^^ meta.statement.raiserror.sql meta.function-call.sql - meta.group - meta.clause.with
 --        ^^^^^^^^^^^^^^^^ meta.statement.raiserror.sql meta.function-call.sql meta.group.sql - meta.clause.with
---                        ^ meta.statement.raiserror.sql - meta.clause.with - meta.function-call - meta.group
+--                        ^ meta.statement.raiserror.sql - meta.function-call - meta.group - meta.clause.with
 --                         ^^^^^^^^^^^ meta.statement.raiserror.sql meta.clause.with.sql
 -- ^^^^^^ support.function
 --        ^ punctuation.section.arguments.begin.sql
---         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---          ^^^^^^^ variable.other.readwrite.sql
+--         ^ variable.other.sql punctuation.definition.variable.sql
+--          ^^^^^^^ variable.other.sql
 --                 ^ punctuation.separator.arguments.sql
 --                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                    ^ punctuation.separator.arguments.sql
@@ -30411,13 +30473,14 @@ RAISERROR (@Message, 0, 1) WITH NOWAIT
 -- SET <local variable> = CAST ( <at time zone expression> AT TIME ZONE <time zone value>
 --   AS <data type> )
 SET @local_datetime = cast(t.created_date AT TIME ZONE 'UTC' AT TIME ZONE 'Central European Standard Time' as time)
--- <- meta.statement.set.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.function-call
+--                    ^^^^ meta.statement.set.sql meta.function-call.sql support.function.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql meta.function-call.sql meta.group.sql
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^^^^^^^^^^^^^^ variable.other.sql
 --                  ^ keyword.operator.assignment.sql
---                    ^^^^ support.function.sql
 --                        ^ punctuation.section.arguments.begin.sql
 --                         ^ meta.column-name.sql
 --                          ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -30462,7 +30525,7 @@ SET DEADLOCK_PRIORITY @deadlock_var;
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                    ^ punctuation.definition.variable.sql
---                     ^^^^^^^^^^^^ variable.other.readwrite.sql
+--                     ^^^^^^^^^^^^ variable.other.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- SET DEADLOCK_PRIORITY NORMAL ;
@@ -30575,8 +30638,8 @@ SET @g.STSrid = 4326;
 --^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                  ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
 --    ^ meta.column-name.sql punctuation.accessor.dot.sql
 --     ^^^^^^ meta.column-name.sql
 --            ^ keyword.operator.assignment.sql
@@ -30590,8 +30653,8 @@ SET @c = CURSOR FOR SELECT a FROM t;
 --                  ^^^^^^^^^^^^^^^ meta.statement.set.sql meta.statement.select.sql
 --                                 ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
 --     ^ keyword.operator.assignment.sql
 --       ^^^^^^ keyword.other.noun.sql
 --              ^^^ keyword.other.sql
@@ -30606,8 +30669,8 @@ SET @c = CURSOR SCROLL FOR SELECT a FROM t;
 --                         ^^^^^^^^^^^^^^^ meta.statement.set.sql meta.statement.select.sql
 --                                        ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
 --     ^ keyword.operator.assignment.sql
 --       ^^^^^^ keyword.other.noun.sql
 --              ^^^^^^ storage.modifier.tsql
@@ -30624,8 +30687,8 @@ SET @a &= 1;
 --^^^^^^^^^ meta.statement.set.sql
 --         ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---   ^ variable.other.readwrite.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
 --     ^^ keyword.operator.assignment.sql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --         ^ punctuation.terminator.statement.sql
@@ -30990,14 +31053,14 @@ THROW @n, @m, @s;
 -- <- keyword.control.flow.throw.tsql - meta.statement
 --^^^^^^^^^^^^^^^ - meta.statement
 --^^^ keyword.control.flow.throw.tsql
---    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---     ^ variable.other.readwrite.sql
+--    ^ variable.other.sql punctuation.definition.variable.sql
+--     ^ variable.other.sql
 --      ^ punctuation.separator.sequence.sql
---        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---         ^ variable.other.readwrite.sql
+--        ^ variable.other.sql punctuation.definition.variable.sql
+--         ^ variable.other.sql
 --          ^ punctuation.separator.sequence.sql
---            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---             ^ variable.other.readwrite.sql
+--            ^ variable.other.sql punctuation.definition.variable.sql
+--             ^ variable.other.sql
 --              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -31107,8 +31170,8 @@ UPDATE t SET a = 1 OUTPUT INSERTED.a, DELETED.a INTO @log;
 --                                           ^ meta.column-name.sql constant.language.tsql punctuation.accessor.dot.tsql
 --                                            ^ meta.column-name.sql
 --                                              ^^^^ keyword.other.sql
---                                                   ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                    ^^^ variable.other.readwrite.sql
+--                                                   ^ variable.other.sql punctuation.definition.variable.sql
+--                                                    ^^^ variable.other.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
 -- UPDATE <table alias> SET <set clause> , ... FROM <table name> <table alias> WITH ( <table hint>
@@ -31359,8 +31422,8 @@ UPDATE t SET @v = a = a + 1;
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
 --       ^^^ keyword.other.verb.sql
---           ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---            ^ variable.other.readwrite.sql
+--           ^ variable.other.sql punctuation.definition.variable.sql
+--            ^ variable.other.sql
 --              ^ keyword.operator.assignment.sql
 --                ^ meta.column-name.sql
 --                  ^ keyword.operator.assignment.sql
@@ -31375,8 +31438,8 @@ UPDATE t SET @v = a + 1, b = 2;
 --^^^^ keyword.other.verb.sql
 --     ^ meta.table-name.sql
 --       ^^^ keyword.other.verb.sql
---           ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---            ^ variable.other.readwrite.sql
+--           ^ variable.other.sql punctuation.definition.variable.sql
+--            ^ variable.other.sql
 --              ^ keyword.operator.assignment.sql
 --                ^ meta.column-name.sql
 --                  ^ keyword.operator.arithmetic.sql
@@ -31773,8 +31836,8 @@ WAITFOR TIME @t;
 --^^^^^^^^^^^^^^ - meta.statement
 --^^^^^ keyword.control.flow.waitfor.tsql
 --      ^^^^ storage.type.tsql
---           ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---            ^ variable.other.readwrite.sql
+--           ^ variable.other.sql punctuation.definition.variable.sql
+--            ^ variable.other.sql
 --             ^ punctuation.terminator.statement.sql
 
 -- WAITFOR ( RECEIVE * FROM <queue name> ) ;
@@ -31874,23 +31937,25 @@ BEGIN
 
 -- SET <local variable> = <expression>
       SET @fileName = @path + @name + '_' + @fileDate + '.BAK'
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.set.sql
 --    ^^^ keyword.other.verb.sql
---        ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---         ^^^^^^^^ variable.other.readwrite.sql
+--        ^ variable.other.sql punctuation.definition.variable.sql
+--         ^^^^^^^^ variable.other.sql
 --                  ^ keyword.operator.assignment.sql
---                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                     ^^^^ variable.other.readwrite.sql
+--                    ^ variable.other.sql punctuation.definition.variable.sql
+--                     ^^^^ variable.other.sql
 --                          ^ keyword.operator.arithmetic.sql
---                            ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                             ^^^^ variable.other.readwrite.sql
+--                            ^ variable.other.sql punctuation.definition.variable.sql
+--                             ^^^^ variable.other.sql
 --                                  ^ keyword.operator.arithmetic.sql
 --                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                     ^ meta.string.sql string.quoted.single.sql
 --                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                        ^ keyword.operator.arithmetic.sql
---                                          ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                           ^^^^^^^^ variable.other.readwrite.sql
+--                                          ^ variable.other.sql punctuation.definition.variable.sql
+--                                           ^^^^^^^^ variable.other.sql
 --                                                    ^ keyword.operator.arithmetic.sql
 --                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                       ^^^^ meta.string.sql string.quoted.single.sql
@@ -31903,13 +31968,13 @@ BEGIN
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.backup.sql - meta.statement.set
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^^^^^^^ keyword.other.noun.sql
---                    ^ meta.database-name.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                     ^^^^ meta.database-name.sql variable.other.readwrite.sql
+--                    ^ meta.database-name.sql variable.other.sql punctuation.definition.variable.sql
+--                     ^^^^ meta.database-name.sql variable.other.sql
 --                          ^^ keyword.other.sql
 --                             ^^^^ variable.parameter.sql
 --                                  ^ keyword.operator.assignment.sql
---                                    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                     ^^^^^^^^ variable.other.readwrite.sql
+--                                    ^ variable.other.sql punctuation.definition.variable.sql
+--                                     ^^^^^^^^ variable.other.sql
 
 -- FETCH NEXT FROM <cursor name> INTO <variable name>
       FETCH NEXT FROM db_cursor INTO @name
@@ -31921,8 +31986,8 @@ BEGIN
 --               ^^^^ keyword.other.sql
 --                    ^^^^^^^^^ meta.cursor-name.sql
 --                              ^^^^ keyword.other.sql
---                                   ^ variable.other.sql variable.other.readwrite.sql punctuation.definition.variable.sql
---                                    ^^^^ variable.other.sql variable.other.readwrite.sql
+--                                   ^ variable.other.sql punctuation.definition.variable.sql
+--                                    ^^^^ variable.other.sql
 END
 --^ meta.block.sql
 -- <- meta.block.sql keyword.control.flow.end
@@ -31945,17 +32010,17 @@ END
 -- WHILE <boolean expression> <sql statement>
 WHILE @i < 10 SET @i += 1;
 -- <- meta.statement.loop.while.sql keyword.control.loop.sql - meta.statement.set - meta.statement.select
---^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.set
+--^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.set - meta.statement.select
 --            ^^^^^^^^^^^ meta.statement.set.sql - meta.statement.loop
 --                       ^ - meta.statement
 --^^^ keyword.control.loop.sql
---    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---     ^ variable.other.readwrite.sql
+--    ^ variable.other.sql punctuation.definition.variable.sql
+--     ^ variable.other.sql
 --       ^ keyword.operator.comparison.sql
 --         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^^^ keyword.other.verb.sql
---                ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                 ^ variable.other.readwrite.sql
+--                ^ variable.other.sql punctuation.definition.variable.sql
+--                 ^ variable.other.sql
 --                   ^^ keyword.operator.assignment.sql
 --                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                       ^ punctuation.terminator.statement.sql
@@ -31963,10 +32028,10 @@ WHILE @i < 10 SET @i += 1;
 -- WHILE <boolean expression> BEGIN IF <boolean expression> BREAK ; <sql statement> CONTINUE ; END
 WHILE @i < 10
 -- <- meta.statement.loop.while.sql keyword.control.loop.sql - meta.statement.select
---^^^^^^^^^^^ meta.statement.loop.while.sql
+--^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.select
 --^^^ keyword.control.loop.sql
---    ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---     ^ variable.other.readwrite.sql
+--    ^ variable.other.sql punctuation.definition.variable.sql
+--     ^ variable.other.sql
 --       ^ keyword.operator.comparison.sql
 --         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 BEGIN
@@ -31979,21 +32044,22 @@ BEGIN
 --  ^^^^^^^^^^ meta.block.sql meta.statement.conditional.if.sql
 --            ^^^^^^ meta.block.sql - meta.statement
 --  ^^ keyword.control.conditional.if.sql
---     ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---      ^ variable.other.readwrite.sql
+--     ^ variable.other.sql punctuation.definition.variable.sql
+--      ^ variable.other.sql
 --        ^ keyword.operator.comparison.sql
 --          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^^^^^ keyword.control.flow.break.tsql
 --                 ^ punctuation.terminator.statement.sql
     SET @i += 1;
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
 --  ^^^^^^^^^^^ meta.block.sql meta.statement.set.sql
---             ^ meta.block.sql - meta.statement.select
+--             ^ meta.block.sql punctuation.terminator.statement.sql - meta.statement
 --  ^^^ keyword.other.verb.sql
---      ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---       ^ variable.other.readwrite.sql
+--      ^ variable.other.sql punctuation.definition.variable.sql
+--       ^ variable.other.sql
 --         ^^ keyword.operator.assignment.sql
 --            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---             ^ punctuation.terminator.statement.sql
     CONTINUE;
 --  ^^^^^^^^^ meta.block.sql - meta.statement.select
 --  ^^^^^^^^ keyword.control.flow.continue.sql
@@ -32062,7 +32128,7 @@ WHILE @i < 10 (SELECT 1) UNION (SELECT 2);
 WHILE @i < 10
 -- <- meta.statement.loop.while.sql keyword.control.loop.sql
 --^^^^^^^^^^^ meta.statement.loop.while.sql
---    ^^ variable.other.readwrite.sql
+--    ^^ variable.other.sql
 BEGIN
 -- <- meta.block.sql keyword.control.flow.begin.sql
     SET @i += 1;
@@ -32586,10 +32652,11 @@ SELECT cte_table.* FROM cte_table
 --^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
 --          ^^^ meta.table-name.sql
             LEFT JOIN Bar B WITH (NOLOCK) ON B.Something = 1 AND B.Example = Foo.Example AND B.[When] >= @intervalDate_Start AND B.[When] < @intervalDate_End
--- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
---                          ^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.clause.with
---                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
+-- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select - meta.clause.with meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select - meta.clause.with meta.clause.with
+--                          ^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.clause.with.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.clause.with - meta.group meta.group
+--                               ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.clause.with.sql meta.group.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.clause.with
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select - meta.clause.with meta.clause.with - meta.group meta.group
 --          ^^^^ keyword.other.sql
 --               ^^^^ keyword.other.sql
 --                    ^^^ meta.table-name.sql
@@ -32619,8 +32686,8 @@ SELECT cte_table.* FROM cte_table
 --                                                                                              ^^^^ meta.column-name.sql
 --                                                                                                  ^ meta.column-name.sql punctuation.definition.identifier.end.sql
 --                                                                                                    ^^ keyword.operator.comparison.sql
---                                                                                                       ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                                                                        ^^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--                                                                                                       ^ variable.other.sql punctuation.definition.variable.sql
+--                                                                                                        ^^^^^^^^^^^^^^^^^^ variable.other.sql
 --                                                                                                                           ^^^ keyword.operator.logical.sql
 --                                                                                                                               ^ meta.column-name.sql
 --                                                                                                                                ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -32628,8 +32695,8 @@ SELECT cte_table.* FROM cte_table
 --                                                                                                                                  ^^^^ meta.column-name.sql
 --                                                                                                                                      ^ meta.column-name.sql punctuation.definition.identifier.end.sql
 --                                                                                                                                        ^ keyword.operator.comparison.sql
---                                                                                                                                          ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                                                                                                           ^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--                                                                                                                                          ^ variable.other.sql punctuation.definition.variable.sql
+--                                                                                                                                           ^^^^^^^^^^^^^^^^ variable.other.sql
         WHERE
 -- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
 --^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
@@ -32637,8 +32704,8 @@ SELECT cte_table.* FROM cte_table
             @intervalDate_Start <= Foo.CreationTime AND Foo.CreationTime < @intervalDate_End
 -- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
---          ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---           ^^^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--          ^ variable.other.sql punctuation.definition.variable.sql
+--           ^^^^^^^^^^^^^^^^^^ variable.other.sql
 --                              ^^ keyword.operator.comparison.sql
 --                                 ^^^ meta.column-name.sql
 --                                    ^ meta.column-name.sql punctuation.accessor.dot.sql
@@ -32648,8 +32715,8 @@ SELECT cte_table.* FROM cte_table
 --                                                         ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                                          ^^^^^^^^^^^^ meta.column-name.sql
 --                                                                       ^ keyword.operator.comparison.sql
---                                                                         ^ variable.other.readwrite.sql punctuation.definition.variable.sql
---                                                                          ^^^^^^^^^^^^^^^^ variable.other.readwrite.sql
+--                                                                         ^ variable.other.sql punctuation.definition.variable.sql
+--                                                                          ^^^^^^^^^^^^^^^^ variable.other.sql
         GROUP BY
 -- <- meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
 --^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select

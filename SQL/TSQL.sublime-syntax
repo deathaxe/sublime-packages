@@ -8272,7 +8272,7 @@ contexts:
 
   tsql-variable-declaration-name-meta:
     - meta_include_prototype: false
-    - meta_scope: variable.other.readwrite.declaration.tsql
+    - meta_scope: variable.other.declaration.sql
     - include: immediately-pop
 
   tsql-for-replication-clauses:
@@ -9240,6 +9240,18 @@ contexts:
     - meta_prepend: true
     - include: tsql-temporary-table-creation-name
 
+  expect-variable-name:
+    - meta_prepend: true
+    # see tsql-variables; `@` variables bring their own scope
+    - match: (@@){{builtin_variables}}\b
+      scope: support.variable.global.sql
+      captures:
+        1: punctuation.definition.variable.sql
+      pop: 1
+    - match: '@{{simple_identifier_begin}}'
+      scope: punctuation.definition.variable.sql
+      set: [variable-name-meta, inside-unquoted-identifier-part]
+
   expect-table-name:
     - meta_prepend: true
     - include: tsql-temporary-table-name
@@ -9364,12 +9376,11 @@ contexts:
         1: punctuation.definition.variable.sql
     # <local variable> ::= @ <identifier>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/variables-transact-sql
-    - match: (@){{simple_identifier_begin}}
-      captures:
-        1: punctuation.definition.variable.sql
+    - match: '@{{simple_identifier_begin}}'
+      scope: punctuation.definition.variable.sql
       push:
         - tsql-maybe-variable-member
-        - tsql-variable-name-meta
+        - variable-name-meta
         - inside-unquoted-identifier-part
     # see <output clause>
     - match: (\$)action\b # has to be lowercase
@@ -9400,11 +9411,6 @@ contexts:
     # <udt variable> . <property> (SET @g.STSrid = 4326)
     - match: (?=\s*\.)
       set: [column-name-meta, maybe-identifier-accessor]
-    - include: immediately-pop
-
-  tsql-variable-name-meta:
-    - meta_include_prototype: false
-    - meta_scope: variable.other.readwrite.sql
     - include: immediately-pop
 
   tsql-with-option-name-meta:
