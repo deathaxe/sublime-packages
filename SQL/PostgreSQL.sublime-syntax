@@ -234,21 +234,22 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-create-access-method.html
     - match: \b(?i:access)\b
       scope: keyword.other.noun.sql
-      set: pgsql-maybe-create-access-method-keyword
-
-  pgsql-maybe-create-access-method-keyword:
-    - match: \b(?i:method)\b
-      scope: keyword.other.noun.sql
       set:
         - pgsql-access-method-meta
-        - pgsql-inside-create-access-method-statement
-        - expect-other-creation-name
-    - include: else-pop
+        - pgsql-maybe-create-access-method-keyword
 
   pgsql-access-method-meta:
     - meta_include_prototype: false
     - meta_scope: meta.access-method.sql
     - include: immediately-pop
+
+  pgsql-maybe-create-access-method-keyword:
+    - match: \b(?i:method)\b
+      scope: keyword.other.noun.sql
+      set:
+        - pgsql-inside-create-access-method-statement
+        - expect-other-creation-name
+    - include: else-pop
 
   pgsql-inside-create-access-method-statement:
     - match: \b(?i:type)\b
@@ -326,13 +327,14 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createeventtrigger.html
     - match: \b(?i:event)\b
       scope: keyword.other.noun.sql
-      set: pgsql-maybe-event-trigger-keyword
+      set:
+        - trigger-meta
+        - pgsql-maybe-event-trigger-keyword
 
   pgsql-maybe-event-trigger-keyword:
     - match: \b(?i:trigger)\b
       scope: keyword.other.noun.sql
       set:
-        - trigger-meta
         - pgsql-inside-create-event-trigger-statement
         - expect-other-creation-name
     - include: else-pop
@@ -1482,6 +1484,7 @@ contexts:
   maybe-drop-target:
     - meta_prepend: true
     - include: pgsql-drop-access-method
+    - include: pgsql-drop-event-trigger
     - include: pgsql-drop-aggregate
     - include: pgsql-drop-conversion
     - include: pgsql-drop-extension
@@ -1519,14 +1522,34 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-drop-access-method.html
     - match: \b(?i:access)\b
       scope: keyword.other.noun.sql
-      set: pgsql-maybe-drop-access-method-keyword
+      set:
+        - pgsql-access-method-meta
+        - pgsql-maybe-drop-access-method-keyword
 
   pgsql-maybe-drop-access-method-keyword:
     - match: \b(?i:method)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-access-method-meta
         - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+    - include: else-pop
+
+  pgsql-drop-event-trigger:
+    # <drop event trigger statement> ::= DROP EVENT TRIGGER [ IF EXISTS ] <trigger name>
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropeventtrigger.html
+    - match: \b(?i:event)\b
+      scope: keyword.other.noun.sql
+      set:
+        - trigger-meta
+        - pgsql-maybe-drop-event-trigger-keyword
+
+  pgsql-maybe-drop-event-trigger-keyword:
+    - match: \b(?i:trigger)\b
+      scope: keyword.other.noun.sql
+      set:
+        - inside-drop-trigger-statement
         - maybe-other-name
         - maybe-if-exists-clause
     - include: else-pop
@@ -2333,20 +2356,20 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alterlargeobject.html
     - match: \b(?i:large)\b
       scope: keyword.other.noun.sql
-      set: pgsql-maybe-alter-large-object-keyword
-
-  pgsql-maybe-alter-large-object-keyword:
-    - match: \b(?i:object)\b
-      scope: keyword.other.noun.sql
       set:
         - pgsql-large-object-meta
-        - inside-alter-other-statement
-    - include: else-pop
+        - pgsql-maybe-alter-large-object-keyword
 
   pgsql-large-object-meta:
     - meta_include_prototype: false
     - meta_scope: meta.large-object.sql
     - include: immediately-pop
+
+  pgsql-maybe-alter-large-object-keyword:
+    - match: \b(?i:object)\b
+      scope: keyword.other.noun.sql
+      set: inside-alter-other-statement
+    - include: else-pop
 
 ###[ DDL ALTER OPERATOR STATEMENTS ]###########################################
 
@@ -2835,6 +2858,11 @@ contexts:
     #   | ALTER TRIGGER <trigger name> ON <table name> [ NO ] DEPENDS ON EXTENSION <extension name>
     # https://www.postgresql.org/docs/current/sql-altertrigger.html
     # (also ALTER EVENT TRIGGER <event trigger name> { ENABLE | DISABLE | OWNER TO | RENAME TO })
+    - match: \b(?i:event)\b
+      scope: keyword.other.noun.sql
+      set:
+        - trigger-meta
+        - pgsql-maybe-alter-event-trigger-keyword
     - match: \b(?i:trigger)\b
       scope: keyword.other.noun.sql
       set:
@@ -2842,6 +2870,14 @@ contexts:
         - pgsql-inside-alter-trigger-statement
         - maybe-on-table-name-clause
         - maybe-other-name
+
+  pgsql-maybe-alter-event-trigger-keyword:
+    - match: \b(?i:trigger)\b
+      scope: keyword.other.noun.sql
+      set:
+        - pgsql-inside-alter-trigger-statement
+        - maybe-other-name
+    - include: else-pop
 
   pgsql-inside-alter-trigger-statement:
     - include: pgsql-depends-on-extension-clauses

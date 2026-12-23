@@ -570,19 +570,21 @@ ALTER AUTHORIZATION ON SERVER ROLE::auditors TO sa;
 -- ALTER AVAILABILITY GROUP <group name> SET ( <set option spec> )
 ALTER AVAILABILITY GROUP ag SET (HEALTH_CHECK_TIMEOUT = 600);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
---                                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql
+--                                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group - meta.group
 --    ^^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^ keyword.other.noun.sql
 --                       ^^ meta.other-name.sql
 --                          ^^^ keyword.other.verb.sql
---                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                               ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 
 -- ALTER AVAILABILITY GROUP <group name> ADD DATABASE <database name>
 ALTER AVAILABILITY GROUP ag ADD DATABASE db;
---                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                         ^ - meta.statement - meta.availability-group
 --                          ^^^ keyword.other.verb.sql
 --                              ^^^^^^^^ keyword.other.noun.sql
@@ -590,7 +592,9 @@ ALTER AVAILABILITY GROUP ag ADD DATABASE db;
 
 -- ALTER AVAILABILITY GROUP <group name> REMOVE DATABASE <database name>
 ALTER AVAILABILITY GROUP ag REMOVE DATABASE db;
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                            ^ - meta.statement - meta.availability-group
 --                          ^^^^^^ keyword.other.verb.sql
 --                                 ^^^^^^^^ keyword.other.noun.sql
@@ -599,12 +603,12 @@ ALTER AVAILABILITY GROUP ag REMOVE DATABASE db;
 -- ALTER AVAILABILITY GROUP <group name> MODIFY REPLICA ON <server instance> WITH ( SECONDARY_ROLE ( <option> ) )
 ALTER AVAILABILITY GROUP ag MODIFY REPLICA ON 'srv' WITH (SECONDARY_ROLE (ALLOW_CONNECTIONS = ALL));
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause
 --                                                  ^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql - meta.group
---                                                       ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
+--                                                       ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
 --                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql meta.group.sql
---                                                                                                ^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
+--                                                                                                ^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
 --                                                                                                 ^ - meta.statement - meta.availability-group - meta.group - meta.clause
 --                          ^^^^^^ keyword.other.verb.sql
 --                                 ^^^^^^^ keyword.other.sql
@@ -616,7 +620,9 @@ ALTER AVAILABILITY GROUP ag MODIFY REPLICA ON 'srv' WITH (SECONDARY_ROLE (ALLOW_
 
 -- ALTER AVAILABILITY GROUP <group name> REMOVE REPLICA ON <server instance>
 ALTER AVAILABILITY GROUP ag REMOVE REPLICA ON 'srv';
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                                 ^ - meta.statement - meta.availability-group
 --                          ^^^^^^ keyword.other.verb.sql
 --                                 ^^^^^^^ keyword.other.sql
@@ -625,15 +631,17 @@ ALTER AVAILABILITY GROUP ag REMOVE REPLICA ON 'srv';
 
 -- ALTER AVAILABILITY GROUP <group name> JOIN
 ALTER AVAILABILITY GROUP ag JOIN;
---                 ^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                              ^ - meta.statement - meta.availability-group
 --                          ^^^^ keyword.other.verb.sql
 
 -- ALTER AVAILABILITY GROUP <group name> JOIN AVAILABILITY GROUP ON <ag name> WITH ( <option> [ , ... ] )
 ALTER AVAILABILITY GROUP dag JOIN AVAILABILITY GROUP ON 'ag1' WITH (LISTENER_URL = 'TCP://a:5022');
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause
 --                                                            ^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql - meta.group
 --                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
 --                                                                                                ^ - meta.statement - meta.availability-group - meta.group - meta.clause
@@ -647,8 +655,8 @@ ALTER AVAILABILITY GROUP dag JOIN AVAILABILITY GROUP ON 'ag1' WITH (LISTENER_URL
 -- ALTER AVAILABILITY GROUP <group name> MODIFY AVAILABILITY GROUP ON <ag name> WITH ( <option> )
 ALTER AVAILABILITY GROUP dag MODIFY AVAILABILITY GROUP ON 'ag1' WITH (SEEDING_MODE = MANUAL);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause.with
 --                                                              ^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql - meta.group
 --                                                                   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
 --                                                                                          ^ - meta.statement - meta.availability-group - meta.clause.with - meta.group
@@ -659,36 +667,54 @@ ALTER AVAILABILITY GROUP dag MODIFY AVAILABILITY GROUP ON 'ag1' WITH (SEEDING_MO
 
 -- ALTER AVAILABILITY GROUP <group name> MODIFY AVAILABILITY GROUP ON <ag name> WITH ( <option> ) , <ag name> WITH ( <option> )
 ALTER AVAILABILITY GROUP dag MODIFY AVAILABILITY GROUP ON 'ag1' WITH (SEEDING_MODE = MANUAL), 'ag2' WITH (SEEDING_MODE = AUTOMATIC);
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
---                                                                                                                                 ^ - meta.statement - meta.availability-group
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause.with
+--                                                              ^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql - meta.group
+--                                                                   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
+--                                                                                          ^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.clause.with - meta.group
+--                                                                                                  ^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql - meta.group
+--                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                                 ^ - meta.statement - meta.availability-group - meta.clause.with - meta.group
 --                                                                                          ^ punctuation.separator.sequence.sql
 --                                                                                            ^^^^^ meta.string.sql string.quoted.single.sql
 --                                                                                                  ^^^^ keyword.other.sql
 
 -- ALTER AVAILABILITY GROUP <group name> FAILOVER
 ALTER AVAILABILITY GROUP ag FAILOVER;
---                 ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                  ^ - meta.statement - meta.availability-group
 --                          ^^^^^^^^ keyword.other.verb.sql
 
 -- ALTER AVAILABILITY GROUP <group name> FORCE_FAILOVER_ALLOW_DATA_LOSS
 ALTER AVAILABILITY GROUP ag FORCE_FAILOVER_ALLOW_DATA_LOSS;
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                                        ^ - meta.statement - meta.availability-group
 --                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ keyword.other.verb.sql
 
 -- ALTER AVAILABILITY GROUP <group name> OFFLINE
 ALTER AVAILABILITY GROUP ag OFFLINE;
---                 ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                 ^ - meta.statement - meta.availability-group
 --                          ^^^^^^^ keyword.other.verb.sql
 
 -- ALTER AVAILABILITY GROUP <group name> ADD LISTENER '<dns name>' ( WITH IP ( ( '<ipv4 address>' , '<ipv4 mask>' ) ) , PORT = <listener port> )
 ALTER AVAILABILITY GROUP ag ADD LISTENER 'lsn' (WITH IP (('10.0.0.1', '255.0.0.0')), PORT = 1433);
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
 --                                             ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.clause
---                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql
---                                                                                 ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.clause
+--                                              ^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql - meta.group meta.group
+--                                                      ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.group meta.group meta.group
+--                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                                                                ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                                 ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.group meta.group - meta.clause
 --                                                                                               ^ - meta.statement - meta.availability-group - meta.group
 --                          ^^^ keyword.other.verb.sql
 --                              ^^^^^^^^ keyword.other.noun.sql
@@ -701,37 +727,37 @@ ALTER AVAILABILITY GROUP ag ADD LISTENER 'lsn' (WITH IP (('10.0.0.1', '255.0.0.0
 -- ALTER AVAILABILITY GROUP <group name> ADD LISTENER '<dns name>' ( WITH DHCP )
 ALTER AVAILABILITY GROUP ag ADD LISTENER 'lsn' (WITH DHCP);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
---                                             ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
+--                                             ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql punctuation.section.group.begin.sql - meta.clause
 --                                              ^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql
---                                                       ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.clause.with
---                                                        ^ - meta.statement - meta.availability-group - meta.group
---                                             ^ punctuation.section.group.begin.sql - meta.clause
---                                                       ^ punctuation.section.group.end.sql - meta.clause
+--                                                       ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql punctuation.section.group.end.sql - meta.clause
 --                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group - meta.group
 --                                                   ^^^^ variable.parameter.sql
 
 -- ALTER AVAILABILITY GROUP <group name> DENY ( incomplete )
 ALTER AVAILABILITY GROUP ag DENY;
---                 ^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                              ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
 --                          ^^^^ keyword.other.verb.sql
 
 -- ALTER AVAILABILITY ( incomplete )
 ALTER AVAILABILITY;
---^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
---                ^ punctuation.terminator.statement.sql - meta.statement
---    ^^^^^^^^^^^^ keyword.other.noun.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql keyword.other.noun.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
 
 -- ALTER AVAILABILITY GROUP <group name> MODIFY LISTENER '<dns name>' ( ADD IP ( '<ipv4 address>' , '<ipv4 mask>' ) )
 ALTER AVAILABILITY GROUP ag MODIFY LISTENER 'lsn' (ADD IP ('10.0.0.2', '255.0.0.0'));
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
---                                                ^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
+--                                                ^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.group meta.group
 --                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.group.sql
---                                                                                 ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql
+--                                                                                 ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.group meta.group
 --                                                                                  ^ - meta.statement - meta.availability-group - meta.group
 --                          ^^^^^^ keyword.other.verb.sql
 --                                 ^^^^^^^^ keyword.other.noun.sql
@@ -742,18 +768,20 @@ ALTER AVAILABILITY GROUP ag MODIFY LISTENER 'lsn' (ADD IP ('10.0.0.2', '255.0.0.
 -- ALTER AVAILABILITY GROUP <group name> MODIFY LISTENER '<dns name>' ( REMOVE IP ( '<ipv6 address>' ) )
 ALTER AVAILABILITY GROUP ag MODIFY LISTENER 'lsn' (REMOVE IP ('::1'));
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.availability-group
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
---                                                ^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.group
+--                                                ^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.group meta.group
 --                                                           ^^^^^^^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql meta.group.sql
---                                                                  ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql
+--                                                                  ^ meta.statement.alter.sql meta.availability-group.sql meta.group.sql - meta.group meta.group
 --                                                                   ^ - meta.statement - meta.availability-group - meta.group
 --                                                 ^^^^^^ keyword.other.verb.sql
 --                                                        ^^ variable.parameter.sql
 
 -- ALTER AVAILABILITY GROUP <group name> RESTART LISTENER '<dns name>'
 ALTER AVAILABILITY GROUP ag RESTART LISTENER 'lsn';
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                                                ^ - meta.statement - meta.availability-group
 --                          ^^^^^^^ keyword.other.verb.sql
 --                                  ^^^^^^^^ keyword.other.noun.sql
@@ -761,7 +789,9 @@ ALTER AVAILABILITY GROUP ag RESTART LISTENER 'lsn';
 
 -- ALTER AVAILABILITY GROUP <group name> REMOVE LISTENER '<dns name>'
 ALTER AVAILABILITY GROUP ag REMOVE LISTENER 'lsn'
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 --                          ^^^^^^ keyword.other.verb.sql
 --                                 ^^^^^^^^ keyword.other.noun.sql
 --                                          ^^^^^ meta.string.sql string.quoted.single.sql
@@ -770,7 +800,9 @@ GO
 
 -- ALTER AVAILABILITY GROUP <group name> GRANT CREATE ANY DATABASE
 ALTER AVAILABILITY GROUP ag GRANT CREATE ANY DATABASE
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.statement.grant - meta.statement.create
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql - meta.statement.grant - meta.statement.create
 --                          ^^^^^ keyword.other.verb.sql
 --                                ^^^^^^ keyword.other.verb.sql
 --                                       ^^^ keyword.other.sql
@@ -780,7 +812,9 @@ SELECT 1;
 
 -- ALTER AVAILABILITY GROUP <group name> DENY CREATE ANY DATABASE
 ALTER AVAILABILITY GROUP ag
---                 ^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
+-- <- meta.statement.alter.sql - meta.availability-group
+--^^^^ meta.statement.alter.sql - meta.availability-group
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.availability-group.sql
 DENY
 -- <- meta.statement.alter.sql meta.availability-group.sql keyword.other.verb.sql - meta.statement.deny
 --^^ meta.statement.alter.sql meta.availability-group.sql
@@ -820,8 +854,8 @@ WITH q AS (SELECT 1) SELECT * FROM q;
 --   = DEFAULT )
 ALTER BROKER PRIORITY p FOR CONVERSATION SET (PRIORITY_LEVEL = DEFAULT);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.broker-priority
---^^^^^^^^^^^ meta.statement.alter.sql - meta.broker-priority
---           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.broker-priority.sql - meta.group
+--^^^^ meta.statement.alter.sql - meta.broker-priority
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.broker-priority.sql - meta.statement.set - meta.group
 --                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.broker-priority.sql meta.group.sql
 --                                                                     ^ - meta.statement - meta.broker-priority - meta.group
 --^^^ keyword.other.verb.sql
@@ -830,13 +864,20 @@ ALTER BROKER PRIORITY p FOR CONVERSATION SET (PRIORITY_LEVEL = DEFAULT);
 --                    ^ meta.other-name.sql
 --                      ^^^ keyword.other.sql
 --                          ^^^^^^^^^^^^ keyword.other.noun.sql
---                                       ^^^ keyword.other.verb.sql - meta.statement.set
+--                                       ^^^ keyword.other.verb.sql
 --                                           ^ punctuation.section.group.begin.sql
 --                                            ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                           ^ keyword.operator.assignment.sql
 --                                                             ^^^^^^^ constant.language.default.sql
 --                                                                    ^ punctuation.section.group.end.sql
 --                                                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER BROKER (incomplete)
+ALTER BROKER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.broker-priority
+--^^^^ meta.statement.alter.sql - meta.broker-priority
+--    ^^^^^^ meta.statement.alter.sql meta.broker-priority.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.broker-priority
 
 -- ----------------------------------------------------------------------------
 -- ALTER CERTIFICATE statements
@@ -1420,8 +1461,8 @@ ALTER DATABASE SCOPED CREDENTIAL c WITH IDENTITY = 'i';
 -- ALTER CRYPTOGRAPHIC PROVIDER <provider name> DISABLE
 ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider DISABLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
+--^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
 --                                                   ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
 --    ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^^^^^ keyword.other.noun.sql
@@ -1431,8 +1472,8 @@ ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider DISABLE;
 -- ALTER CRYPTOGRAPHIC PROVIDER <provider name> FROM FILE = <path of dll>
 ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider FROM FILE = 'c:\SecurityProvider\SecurityProvider_v2.dll';
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
+--^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
 --                                                                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
 --    ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^^^^^ keyword.other.noun.sql
@@ -1445,11 +1486,11 @@ ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider FROM FILE = 'c:\SecurityProvider\S
 -- ALTER CRYPTOGRAPHIC PROVIDER <provider name> FROM FILE = <path of dll> ENABLE
 ALTER CRYPTOGRAPHIC
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
---    ^^^^^^^^^^^^^ keyword.other.noun.sql
+--^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql keyword.other.noun.sql
     PROVIDER SecurityProvider
---^^ meta.statement.alter.sql - meta.cryptographic-provider
---  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
+-- <- meta.statement.alter.sql meta.cryptographic-provider.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
 --  ^^^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^^^^ meta.other-name.sql
     FROM FILE = 'c:\SecurityProvider\SecurityProvider_v2.dll' ENABLE;
@@ -1465,15 +1506,15 @@ ALTER CRYPTOGRAPHIC
 -- ALTER CRYPTOGRAPHIC (incomplete)
 ALTER CRYPTOGRAPHIC;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
---                 ^ punctuation.terminator.statement.sql - meta.statement
---    ^^^^^^^^^^^^^ keyword.other.noun.sql
+--^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql keyword.other.noun.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
 
 -- ALTER CRYPTOGRAPHIC PROVIDER <provider name> DISABLE (unterminated: ends before ENABLE TRIGGER)
 ALTER CRYPTOGRAPHIC PROVIDER SecurityProvider DISABLE
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.cryptographic-provider
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
+--^^^^ meta.statement.alter.sql - meta.cryptographic-provider
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.cryptographic-provider.sql
 --                                            ^^^^^^^ keyword.other.verb.sql
 ENABLE TRIGGER tr ON t;
 -- <- meta.statement.enable.sql keyword.other.verb.sql - meta.statement.alter - meta.cryptographic-provider
@@ -3125,8 +3166,8 @@ ALTER MASTER KEY FORCE REGENERATE WITH ENCRYPTION BY PASSWORD = 'p';
 -- ALTER MESSAGE TYPE <message type name> VALIDATION = NONE
 ALTER MESSAGE TYPE m VALIDATION = NONE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^ meta.statement.alter.sql - meta.message-type
---            ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.message-type.sql
+--^^^^ meta.statement.alter.sql - meta.message-type
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.message-type.sql
 --                                    ^ - meta.statement - meta.message-type
 --    ^^^^^^^ keyword.other.noun.sql
 --            ^^^^ keyword.other.noun.sql
@@ -3140,8 +3181,8 @@ ALTER MESSAGE TYPE m VALIDATION = NONE;
 --   <schema collection name>
 ALTER MESSAGE
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^ meta.statement.alter.sql - meta.message-type
---    ^^^^^^^ keyword.other.noun.sql
+--^^^^ meta.statement.alter.sql - meta.message-type
+--    ^^^^^^^ meta.statement.alter.sql meta.message-type.sql keyword.other.noun.sql
 TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION sc;
 -- <- meta.statement.alter.sql meta.message-type.sql keyword.other.noun.sql - meta.type
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.message-type.sql - meta.clause.with.sql
@@ -3159,7 +3200,8 @@ TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION sc;
 -- ALTER MESSAGE <name> (incomplete)
 ALTER MESSAGE m;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^ meta.statement.alter.sql - meta.message-type
+--^^^^ meta.statement.alter.sql - meta.message-type
+--    ^^^^^^^^ meta.statement.alter.sql meta.message-type.sql
 --            ^^ - meta.statement - meta.message-type
 --    ^^^^^^^ keyword.other.noun.sql
 --            ^ - meta.other-name
@@ -3369,10 +3411,10 @@ ALTER QUEUE q MOVE;
 -- ALTER REMOTE SERVICE BINDING <binding name> WITH USER = <user name> , ANONYMOUS = OFF
 ALTER REMOTE SERVICE BINDING b WITH USER = u, ANONYMOUS = OFF;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.remote-service-binding
---                   ^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql - meta.clause.with.sql
+--^^^^ meta.statement.alter.sql - meta.remote-service-binding
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql - meta.clause.with
 --                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql meta.clause.with.sql
---                                                           ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
+--                                                           ^ - meta.statement - meta.remote-service-binding - meta.clause.with
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^ keyword.other.noun.sql
 --                   ^^^^^^^ keyword.other.noun.sql
@@ -3389,10 +3431,10 @@ ALTER REMOTE SERVICE BINDING b WITH USER = u, ANONYMOUS = OFF;
 -- ALTER REMOTE SERVICE BINDING <binding name> WITH ANONYMOUS = ON
 ALTER REMOTE SERVICE BINDING b WITH ANONYMOUS = ON;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.remote-service-binding
---                   ^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql - meta.clause.with.sql
+--^^^^ meta.statement.alter.sql - meta.remote-service-binding
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql - meta.clause.with
 --                             ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql meta.clause.with.sql
---                                                ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
+--                                                ^ - meta.statement - meta.remote-service-binding - meta.clause.with
 --                                  ^^^^^^^^^ variable.parameter.sql
 --                                              ^^ constant.language.boolean.true.sql
 --                                                ^ punctuation.terminator.statement.sql
@@ -3400,7 +3442,8 @@ ALTER REMOTE SERVICE BINDING b WITH ANONYMOUS = ON;
 -- ALTER REMOTE <name> (incomplete)
 ALTER REMOTE b;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^^ meta.statement.alter.sql - meta.remote-service-binding
+--^^^^ meta.statement.alter.sql - meta.remote-service-binding
+--    ^^^^^^^ meta.statement.alter.sql meta.remote-service-binding.sql
 --           ^^ - meta.statement - meta.remote-service-binding
 --    ^^^^^^ keyword.other.noun.sql
 --           ^ - meta.other-name
@@ -3908,11 +3951,11 @@ ALTER SCHEMA s TRANSFER TYPE::dbo.t;
 -- ALTER SEARCH PROPERTY LIST <list name> ADD <property name> WITH ( PROPERTY_SET_GUID = <property set guid> , PROPERTY_INT_ID = <property int id> , PROPERTY_DESCRIPTION = <property description> )
 ALTER SEARCH PROPERTY LIST pl ADD 'Title' WITH (PROPERTY_SET_GUID = 'F29F85E0-4FF9-1068-AB91-08002B27B3D9', PROPERTY_INT_ID = 2, PROPERTY_DESCRIPTION = 'x');
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.search-property-list
---^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.search-property-list
---                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.search-property-list.sql - meta.clause
+--^^^^ meta.statement.alter.sql - meta.search-property-list
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.search-property-list.sql - meta.clause
 --                                        ^^^^^ meta.statement.alter.sql meta.search-property-list.sql meta.clause.with.sql - meta.group
 --                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.search-property-list.sql meta.clause.with.sql meta.group.sql
---                                                                                                                                                          ^ - meta.statement - meta.clause.with - meta.group - meta.search-property-list
+--                                                                                                                                                          ^ - meta.statement - meta.search-property-list - meta.clause.with - meta.group
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^ keyword.other.noun.sql
 --                    ^^^^ keyword.other.noun.sql
@@ -3926,7 +3969,9 @@ ALTER SEARCH PROPERTY LIST pl ADD 'Title' WITH (PROPERTY_SET_GUID = 'F29F85E0-4F
 
 -- ALTER SEARCH PROPERTY LIST <list name> DROP <property name>
 ALTER SEARCH PROPERTY LIST pl DROP 'Title'
---                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.search-property-list.sql
+-- <- meta.statement.alter.sql - meta.search-property-list
+--^^^^ meta.statement.alter.sql - meta.search-property-list
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.search-property-list.sql
 --                            ^^^^ keyword.other.verb.sql
 --                                 ^^^^^^^ string.quoted.single.sql
 DROP TABLE t;
@@ -3946,8 +3991,8 @@ ALTER SEARCH;
 --   ALTER BLOCK PREDICATE <function> ( <column name> , <expression> ) ON <table name> AFTER UPDATE
 ALTER SECURITY POLICY rls.SecPol
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
---             ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^^^^^^ keyword.other.noun.sql
 --                    ^^^^^^^^^^ meta.other-name.sql
@@ -3998,12 +4043,11 @@ ALTER SECURITY POLICY rls.SecPol
 -- ALTER SECURITY POLICY <security policy name> WITH ( STATE = OFF ) NOT FOR REPLICATION
 ALTER SECURITY POLICY pol1 WITH ( STATE = OFF ) NOT FOR REPLICATION;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
---             ^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.clause.with
 --                         ^^^^^ meta.statement.alter.sql meta.security-policy.sql meta.clause.with.sql - meta.group
 --                              ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql meta.clause.with.sql meta.group.sql
 --                                             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.clause.with - meta.group
---                                                                 ^ - meta.statement - meta.security-policy
 --                                                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^^^^^^ keyword.other.noun.sql
@@ -4021,24 +4065,24 @@ ALTER SECURITY POLICY pol1 WITH ( STATE = OFF ) NOT FOR REPLICATION;
 -- ALTER SECURITY POLICY <security policy name> WITH ( STATE = ON ) (unterminated statements)
 ALTER SECURITY POLICY pol1 WITH (STATE = ON)
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
---             ^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.clause.with
 --                         ^^^^^ meta.statement.alter.sql meta.security-policy.sql meta.clause.with.sql - meta.group
 --                              ^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql meta.clause.with.sql meta.group.sql
 --                    ^^^^ meta.other-name.sql
 --                               ^^^^^ variable.parameter.sql
 ALTER SECURITY POLICY pol2 DROP BLOCK PREDICATE ON dbo.t
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --                    ^^^^ meta.other-name.sql
 --                         ^^^^ keyword.other.verb.sql
 --                              ^^^^^ keyword.other.sql
 --                                                 ^^^^^ meta.table-name.sql
 DROP SECURITY POLICY pol3
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^ meta.statement.drop.sql - meta.security-policy
---            ^^^^^^^^^^^ meta.statement.drop.sql meta.security-policy.sql
+--^^^ meta.statement.drop.sql - meta.security-policy
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.security-policy.sql
 --                   ^^^^ meta.other-name.sql
 ALTER TABLE t DROP COLUMN c;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy - meta.table
@@ -4049,14 +4093,15 @@ ALTER TABLE t DROP COLUMN c;
 -- ALTER SECURITY (incomplete)
 ALTER SECURITY;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^ meta.statement.alter.sql - meta.security-policy
---            ^ punctuation.terminator.statement.sql - meta.statement
---    ^^^^^^^^ keyword.other.noun.sql
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql keyword.other.noun.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 
 -- ALTER SECURITY POLICY <security policy name> ADD FILTER (incomplete)
 ALTER SECURITY POLICY pol1 ADD FILTER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --                                   ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 --                         ^^^ keyword.other.verb.sql
 --                             ^^^^^^ keyword.other.sql
@@ -4064,7 +4109,8 @@ ALTER SECURITY POLICY pol1 ADD FILTER;
 -- ALTER SECURITY POLICY <security policy name> DROP FILTER PREDICATE (incomplete)
 ALTER SECURITY POLICY pol1 DROP FILTER PREDICATE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 --                         ^^^^ keyword.other.verb.sql
 --                                     ^^^^^^^^^ keyword.other.noun.sql
@@ -4073,7 +4119,11 @@ ALTER SECURITY POLICY pol1 DROP FILTER PREDICATE;
 --   ON <table name> AFTER (incomplete)
 ALTER SECURITY POLICY pol1 ALTER BLOCK PREDICATE f(c) ON t AFTER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.function-call
+--                                               ^ meta.statement.alter.sql meta.security-policy.sql meta.function-call.sql - meta.group
+--                                                ^^^ meta.statement.alter.sql meta.security-policy.sql meta.function-call.sql meta.group.sql
+--                                                   ^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.function-call - meta.group
 --                                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 --                                                         ^^^^^ keyword.other.sql
 
@@ -4081,7 +4131,11 @@ ALTER SECURITY POLICY pol1 ALTER BLOCK PREDICATE f(c) ON t AFTER;
 --   ON <table name> AFTER UPDATE (unterminated: ends before UPDATE)
 ALTER SECURITY POLICY pol1 ALTER BLOCK PREDICATE f(c) ON t AFTER UPDATE
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.function-call
+--                                               ^ meta.statement.alter.sql meta.security-policy.sql meta.function-call.sql - meta.group
+--                                                ^^^ meta.statement.alter.sql meta.security-policy.sql meta.function-call.sql meta.group.sql
+--                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql - meta.function-call - meta.group
 --                                                         ^^^^^ keyword.other.sql
 --                                                               ^^^^^^ keyword.other.verb.sql
 UPDATE t SET c = 1;
@@ -4094,7 +4148,8 @@ UPDATE t SET c = 1;
 --   (unterminated: reaches over a following <with clause>)
 ALTER SECURITY POLICY pol1 DROP FILTER PREDICATE ON t
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.security-policy
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
+--^^^^ meta.statement.alter.sql - meta.security-policy
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.security-policy.sql
 --                                                  ^ meta.table-name.sql
 WITH q AS (SELECT 1 AS a) SELECT a FROM q;
 -- <- meta.statement.alter.sql meta.security-policy.sql meta.clause.with.sql keyword.other.sql - meta.group
@@ -6837,29 +6892,28 @@ CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk' ENCRYPTION BY PASSWORD = 'p';
 -- CREATE AVAILABILITY GROUP <group name> WITH ( <with option spec> [ , ... ] ) FOR DATABASE <database name> [ , ... ] REPLICA ON <server instance> WITH ( <add replica option> [ , ... ] ) [ , ... ] LISTENER '<dns name>' ( WITH IP ( ( '<ipv4 address>' , '<ipv4 mask>' ) , ( '<ipv6 address>' ) ) , PORT = <listener port> )
 CREATE AVAILABILITY GROUP ag WITH (DB_FAILOVER = ON) FOR DATABASE db1, db2 REPLICA ON 'srv1' WITH (ENDPOINT_URL = 'TCP://srv1:5022', SECONDARY_ROLE (ALLOW_CONNECTIONS = ALL)), 'srv2' WITH (FAILOVER_MODE = MANUAL) LISTENER 'lsn' (WITH IP (('10.0.0.1', '255.0.0.0'), ('::1')), PORT = 1433);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.availability-group
---                  ^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause
+--^^^^^ meta.statement.create.sql - meta.availability-group
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause
 --                           ^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql - meta.group
 --                                ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
 --                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.group - meta.clause
 --                                                                                           ^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql - meta.group
---                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
+--                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
 --                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql meta.group.sql
---                                                                                                                                                                           ^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                                                                           ^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
 --                                                                                                                                                                            ^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.group - meta.clause
 --                                                                                                                                                                                     ^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql - meta.group
 --                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
 --                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.group - meta.clause
 --                                                                                                                                                                                                                                  ^ meta.statement.create.sql meta.availability-group.sql meta.group.sql - meta.clause
---                                                                                                                                                                                                                                   ^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql
---                                                                                                                                                                                                                                           ^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                                                                                                                                   ^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql - meta.group meta.group
+--                                                                                                                                                                                                                                           ^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.group meta.group meta.group
 --                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.group.sql
---                                                                                                                                                                                                                                                                     ^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                                                                                                                                                                     ^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.group meta.group meta.group
 --                                                                                                                                                                                                                                                                       ^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.group.sql
---                                                                                                                                                                                                                                                                              ^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql
---                                                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql - meta.clause
---                                                                                                                                                                                                                                                                                             ^ - meta.statement - meta.availability-group - meta.group
---                                                                                                                                                                                                                                                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
+--                                                                                                                                                                                                                                                                              ^ meta.statement.create.sql meta.availability-group.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                                                                                                                                                                                                                               ^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.group.sql - meta.group meta.group - meta.clause
+--                                                                                                                                                                                                                                                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group - meta.group
 --     ^^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^^ keyword.other.noun.sql
 --                        ^^ entity.name.struct.other.sql
@@ -6891,8 +6945,8 @@ CREATE AVAILABILITY GROUP ag WITH (DB_FAILOVER = ON) FOR DATABASE db1, db2 REPLI
 -- CREATE AVAILABILITY GROUP <group name> WITH ( <with option spec> ) FOR REPLICA ON <server instance> WITH ( <add replica option> ) LISTENER '<dns name>' ( WITH DHCP ON ( '<ipv4 address>' , '<ipv4 mask>' ) )
 CREATE AVAILABILITY
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.availability-group
---     ^^^^^^^^^^^^ keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql - meta.availability-group
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql keyword.other.noun.sql
 GROUP ag
 -- <- meta.statement.create.sql meta.availability-group.sql keyword.other.noun.sql
 --^^^^^^ meta.statement.create.sql meta.availability-group.sql
@@ -6940,8 +6994,8 @@ GO
 -- CREATE AVAILABILITY GROUP <group name> WITH ( DISTRIBUTED ) AVAILABILITY GROUP ON <ag name> WITH ( <option> [ , ... ] ) [ , ... ]
 CREATE AVAILABILITY GROUP dag WITH (DISTRIBUTED) AVAILABILITY GROUP ON 'ag1' WITH (LISTENER_URL = 'TCP://a:5022'), 'ag2' WITH (FAILOVER_MODE = MANUAL)
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.availability-group
---                  ^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause.with
+--^^^^^ meta.statement.create.sql - meta.availability-group
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause.with
 --                            ^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql - meta.group
 --                                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql meta.clause.with.sql meta.group.sql
 --                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql - meta.clause.with - meta.group
@@ -6962,9 +7016,10 @@ SELECT 1;
 
 -- CREATE AVAILABILITY ( incomplete )
 CREATE AVAILABILITY;
---^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.availability-group
---                 ^ punctuation.terminator.statement.sql - meta.statement
---     ^^^^^^^^^^^^ keyword.other.noun.sql
+-- <- meta.statement.create.sql - meta.availability-group
+--^^^^^ meta.statement.create.sql - meta.availability-group
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.availability-group.sql keyword.other.noun.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
 
 -- ----------------------------------------------------------------------------
 -- CREATE BROKER PRIORITY statements
@@ -6973,8 +7028,8 @@ CREATE AVAILABILITY;
 -- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION
 CREATE BROKER PRIORITY p FOR CONVERSATION;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.broker-priority
---^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
 --                                       ^ - meta.statement - meta.broker-priority
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.noun.sql
@@ -6989,8 +7044,8 @@ CREATE BROKER PRIORITY p FOR CONVERSATION;
 --   = '<remote service name>' , PRIORITY_LEVEL = <priority value> )
 CREATE BROKER PRIORITY [//a/p] FOR CONVERSATION
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.broker-priority
---^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
+--^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
 --            ^^^^^^^^ keyword.other.noun.sql
 --                     ^^^^^^^ entity.name.struct.other.sql
 --                             ^^^ keyword.other.sql
@@ -7028,8 +7083,8 @@ CREATE BROKER PRIORITY [//a/p] FOR CONVERSATION
 --   = ANY , LOCAL_SERVICE_NAME = ANY , REMOTE_SERVICE_NAME = ANY , PRIORITY_LEVEL = DEFAULT )
 CREATE BROKER PRIORITY p FOR CONVERSATION SET (CONTRACT_NAME = ANY,
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.broker-priority
---^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
+--^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
 --                                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql meta.group.sql
 --                                        ^^^ keyword.other.verb.sql
 --                                            ^ punctuation.section.group.begin.sql
@@ -7053,8 +7108,8 @@ CREATE BROKER PRIORITY p FOR CONVERSATION SET (CONTRACT_NAME = ANY,
 -- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION
 CREATE BROKER
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.broker-priority
---^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
---     ^^^^^^ keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^ meta.statement.create.sql meta.broker-priority.sql keyword.other.noun.sql
 PRIORITY p
 -- <- meta.statement.create.sql meta.broker-priority.sql keyword.other.noun.sql
 --^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
@@ -7075,8 +7130,8 @@ CONVERSATION;
 --   = <priority value> ) (unterminated)
 CREATE BROKER PRIORITY p FOR CONVERSATION SET (PRIORITY_LEVEL = 1)
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.broker-priority
---^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
+--^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
 --                                            ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql meta.group.sql
 --                                        ^^^ keyword.other.verb.sql
 --                                            ^ punctuation.section.group.begin.sql
@@ -7090,8 +7145,8 @@ SELECT 1;
 -- CREATE BROKER PRIORITY <conversation priority name> FOR (incomplete)
 CREATE BROKER PRIORITY p FOR;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.broker-priority
---^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
---            ^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
 --                          ^ - meta.statement - meta.broker-priority - meta.group
 --                       ^^^ keyword.other.sql
 --                          ^ punctuation.terminator.statement.sql
@@ -7099,11 +7154,18 @@ CREATE BROKER PRIORITY p FOR;
 -- CREATE BROKER PRIORITY <conversation priority name> FOR CONVERSATION SET (incomplete)
 CREATE BROKER PRIORITY p FOR CONVERSATION SET;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.broker-priority
---^^^^^^^^^^^^ meta.statement.create.sql - meta.broker-priority
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql
 --                                           ^ - meta.statement - meta.broker-priority - meta.group
 --                                        ^^^ keyword.other.verb.sql
 --                                           ^ punctuation.terminator.statement.sql
+
+-- CREATE BROKER (incomplete)
+CREATE BROKER;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.broker-priority
+--^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^ meta.statement.create.sql meta.broker-priority.sql
+--           ^ punctuation.terminator.statement.sql - meta.statement - meta.broker-priority
 
 -- ----------------------------------------------------------------------------
 -- CREATE CAST statements
@@ -7612,8 +7674,8 @@ CREATE DATABASE SCOPED CREDENTIAL c WITH IDENTITY = 'i', SECRET = 's';
 -- CREATE CRYPTOGRAPHIC PROVIDER <provider name> FROM FILE = <path of dll>
 CREATE CRYPTOGRAPHIC PROVIDER SecurityProvider FROM FILE = 'C:\SecurityProvider\SecurityProvider_v1.dll';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.cryptographic-provider
---                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cryptographic-provider.sql
+--^^^^^ meta.statement.create.sql - meta.cryptographic-provider
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cryptographic-provider.sql
 --                                                                                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
 --     ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                   ^^^^^^^^ keyword.other.noun.sql
@@ -7626,11 +7688,11 @@ CREATE CRYPTOGRAPHIC PROVIDER SecurityProvider FROM FILE = 'C:\SecurityProvider\
 -- CREATE CRYPTOGRAPHIC PROVIDER <provider name> FROM FILE = <path of dll> (split over lines)
 CREATE CRYPTOGRAPHIC
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.cryptographic-provider
---     ^^^^^^^^^^^^^ keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql - meta.cryptographic-provider
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.cryptographic-provider.sql keyword.other.noun.sql
     PROVIDER SecurityProvider
---^^ meta.statement.create.sql - meta.cryptographic-provider
---  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cryptographic-provider.sql
+-- <- meta.statement.create.sql meta.cryptographic-provider.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cryptographic-provider.sql
 --  ^^^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
     FROM FILE = 'C:\SecurityProvider\SecurityProvider_v1.dll';
@@ -7643,9 +7705,9 @@ CREATE CRYPTOGRAPHIC
 -- CREATE CRYPTOGRAPHIC (incomplete)
 CREATE CRYPTOGRAPHIC;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.cryptographic-provider
---                  ^ punctuation.terminator.statement.sql - meta.statement
---     ^^^^^^^^^^^^^ keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql - meta.cryptographic-provider
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.cryptographic-provider.sql keyword.other.noun.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
 
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE statements
@@ -10721,8 +10783,8 @@ CREATE MEMBER x;
 -- CREATE MESSAGE TYPE <message type name>
 CREATE MESSAGE TYPE m;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
---             ^^^^^^ meta.statement.create.sql meta.message-type.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql - meta.type
 --                   ^ - meta.statement - meta.message-type
 --     ^^^^^^^ keyword.other.noun.sql
 --             ^^^^ keyword.other.noun.sql
@@ -10733,8 +10795,8 @@ CREATE MESSAGE TYPE m;
 --   VALIDATION = WELL_FORMED_XML
 CREATE MESSAGE TYPE [//a/m] AUTHORIZATION dbo VALIDATION = WELL_FORMED_XML;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
+--^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
 --                                                                        ^ - meta.statement - meta.message-type
 --     ^^^^^^^ keyword.other.noun.sql
 --             ^^^^ keyword.other.noun.sql
@@ -10750,10 +10812,10 @@ CREATE MESSAGE TYPE [//a/m] AUTHORIZATION dbo VALIDATION = WELL_FORMED_XML;
 --   <schema collection name>
 CREATE MESSAGE TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION dbo.sc;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql - meta.clause.with.sql
+--^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql - meta.clause.with
 --                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql meta.clause.with.sql
---                                                                        ^ - meta.statement - meta.message-type - meta.clause.with.sql
+--                                                                        ^ - meta.statement - meta.message-type - meta.clause.with
 --                    ^^^^^^^^^^ variable.parameter.sql
 --                               ^ keyword.operator.assignment.sql
 --                                 ^^^^^^^^^ constant.language.tsql
@@ -10766,8 +10828,8 @@ CREATE MESSAGE TYPE m VALIDATION = VALID_XML WITH SCHEMA COLLECTION dbo.sc;
 -- CREATE MESSAGE TYPE <message type name> VALIDATION = NONE
 CREATE MESSAGE TYPE m VALIDATION = NONE;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
---             ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
+--^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
 --                                     ^ - meta.statement - meta.message-type
 --                    ^^^^^^^^^^ variable.parameter.sql
 --                               ^ keyword.operator.assignment.sql
@@ -10777,8 +10839,8 @@ CREATE MESSAGE TYPE m VALIDATION = NONE;
 -- CREATE MESSAGE TYPE <message type name> VALIDATION = EMPTY
 CREATE MESSAGE
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
---     ^^^^^^^ keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^ meta.statement.create.sql meta.message-type.sql keyword.other.noun.sql
 TYPE m
 -- <- meta.statement.create.sql meta.message-type.sql keyword.other.noun.sql
 --^^^^ meta.statement.create.sql meta.message-type.sql - meta.type
@@ -10798,7 +10860,8 @@ VALIDATION
 -- CREATE MESSAGE <name> (incomplete)
 CREATE MESSAGE m;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
+--^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^^ meta.statement.create.sql meta.message-type.sql
 --             ^^ - meta.statement - meta.message-type
 --     ^^^^^^^ keyword.other.noun.sql
 --             ^ - entity.name
@@ -10807,8 +10870,8 @@ CREATE MESSAGE m;
 -- CREATE MESSAGE TYPE <message type name> VALIDATION (incomplete)
 CREATE MESSAGE TYPE m VALIDATION;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
---             ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
+--^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
 --                              ^ - meta.statement - meta.message-type - meta.group
 --                    ^^^^^^^^^^ variable.parameter.sql
 --                              ^ punctuation.terminator.statement.sql
@@ -10816,8 +10879,8 @@ CREATE MESSAGE TYPE m VALIDATION;
 -- CREATE MESSAGE TYPE <message type name> VALIDATION = VALID_XML (incomplete)
 CREATE MESSAGE TYPE m VALIDATION = VALID_XML;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
+--^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
 --                                          ^ - meta.statement - meta.message-type - meta.group
 --                                 ^^^^^^^^^ constant.language.tsql
 --                                          ^ punctuation.terminator.statement.sql
@@ -10825,10 +10888,10 @@ CREATE MESSAGE TYPE m VALIDATION = VALID_XML;
 -- CREATE MESSAGE TYPE <message type name> VALIDATION = VALID_XML WITH (incomplete)
 CREATE MESSAGE TYPE m VALIDATION = VALID_XML WITH;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.message-type
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql
---                                               ^ - meta.statement - meta.message-type - meta.group
---                                           ^^^^ keyword.other.sql
+--^^^^^ meta.statement.create.sql - meta.message-type
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.message-type.sql - meta.clause.with
+--                                           ^^^^ meta.statement.create.sql meta.message-type.sql meta.clause.with.sql keyword.other.sql
+--                                               ^ - meta.statement - meta.message-type - meta.clause.with - meta.group
 --                                               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -11923,10 +11986,10 @@ CREATE QUEUE q WITH ACTIVATION;
 --   WITH USER = <user name>
 CREATE REMOTE SERVICE BINDING b TO SERVICE '//a/s' WITH USER = u;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
---                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql - meta.clause.with.sql
+--^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql - meta.clause.with
 --                                                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql meta.clause.with.sql
---                                                              ^ - meta.statement - meta.remote-service-binding - meta.clause.with.sql
+--                                                              ^ - meta.statement - meta.remote-service-binding - meta.clause.with
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^^^^^^ keyword.other.noun.sql
 --                    ^^^^^^^ keyword.other.noun.sql
@@ -11944,8 +12007,8 @@ CREATE REMOTE SERVICE BINDING b TO SERVICE '//a/s' WITH USER = u;
 --   TO SERVICE '<service name>' WITH USER = <user name> , ANONYMOUS = ON
 CREATE REMOTE SERVICE BINDING [//a/b] AUTHORIZATION dbo
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
---                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql
+--^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql
 --                            ^^^^^^^ entity.name.struct.other.sql
 --                                    ^^^^^^^^^^^^^ keyword.other.sql
 --                                                  ^^^ meta.role-name.sql
@@ -11971,11 +12034,11 @@ CREATE REMOTE SERVICE BINDING [//a/b] AUTHORIZATION dbo
 --   WITH USER = <user name>
 CREATE REMOTE
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
---     ^^^^^^ keyword.other.noun.sql
-SERVICE
--- <- meta.statement.create.sql keyword.other.noun.sql - meta.remote-service-binding - meta.service
 --^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--     ^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql keyword.other.noun.sql
+SERVICE
+-- <- meta.statement.create.sql meta.remote-service-binding.sql keyword.other.noun.sql - meta.service
+--^^^^^ meta.statement.create.sql meta.remote-service-binding.sql - meta.service
 BINDING b TO SERVICE 's' WITH USER = u;
 -- <- meta.statement.create.sql meta.remote-service-binding.sql keyword.other.noun.sql
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql - meta.clause.with.sql
@@ -11991,7 +12054,8 @@ BINDING b TO SERVICE 's' WITH USER = u;
 -- CREATE REMOTE <name> (incomplete)
 CREATE REMOTE b;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--     ^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql
 --            ^^ - meta.statement - meta.remote-service-binding
 --     ^^^^^^ keyword.other.noun.sql
 --            ^ - entity.name
@@ -12000,8 +12064,8 @@ CREATE REMOTE b;
 -- CREATE REMOTE SERVICE BINDING <binding name> TO (incomplete)
 CREATE REMOTE SERVICE BINDING b TO;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.remote-service-binding
---                    ^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql
+--^^^^^ meta.statement.create.sql - meta.remote-service-binding
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.remote-service-binding.sql
 --                                ^ - meta.statement - meta.remote-service-binding - meta.group
 --                              ^^ keyword.other.sql
 --                                ^ punctuation.terminator.statement.sql
@@ -12341,9 +12405,9 @@ CREATE RULE dbo.r AS @v > 0 AND @v < 10;
 -- CREATE SEARCH PROPERTY LIST <new list name>
 CREATE SEARCH PROPERTY LIST pl;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.search-property-list
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.search-property-list
---                     ^^^^^^^ meta.statement.create.sql meta.search-property-list.sql
---                            ^ - meta.statement
+--^^^^^ meta.statement.create.sql - meta.search-property-list
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.search-property-list.sql
+--                            ^ - meta.statement - meta.search-property-list
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^^^^^^^ keyword.other.noun.sql
 --                     ^^^^ keyword.other.noun.sql
@@ -12352,9 +12416,11 @@ CREATE SEARCH PROPERTY LIST pl;
 -- CREATE SEARCH PROPERTY LIST <new list name> FROM <database name> . <source list name> AUTHORIZATION <owner name>
 CREATE SEARCH
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.search-property-list
---     ^^^^^^ keyword.other.noun.sql - meta.search-property-list
+--^^^^^ meta.statement.create.sql - meta.search-property-list
+--     ^^^^^^ meta.statement.create.sql meta.search-property-list.sql keyword.other.noun.sql
 PROPERTY
--- <- meta.statement.create.sql keyword.other.noun.sql - meta.search-property-list
+-- <- meta.statement.create.sql meta.search-property-list.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.create.sql meta.search-property-list.sql
 LIST pl FROM db.src AUTHORIZATION dbo;
 -- <- meta.statement.create.sql meta.search-property-list.sql keyword.other.noun.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.search-property-list.sql
@@ -12377,8 +12443,8 @@ CREATE SEARCH;
 --   ON <table name>
 CREATE SECURITY POLICY [FederatedSecurityPolicy]
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^^^ meta.statement.create.sql - meta.security-policy
---              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
+--^^^^^ meta.statement.create.sql - meta.security-policy
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^ keyword.other.noun.sql
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct.other.sql
@@ -12403,8 +12469,8 @@ ADD FILTER PREDICATE [rls].[fn_securitypredicate]([CustomerId])
 --   WITH ( STATE = ON )
 CREATE SECURITY POLICY rls.SecPol
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^^^ meta.statement.create.sql - meta.security-policy
---              ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
+--^^^^^ meta.statement.create.sql - meta.security-policy
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
 --                     ^^^^^^^^^^ entity.name.struct.other.sql
     ADD FILTER PREDICATE rls.tenantAccessPredicate(TenantId) ON dbo.Sales,
 -- <- meta.statement.create.sql meta.security-policy.sql - meta.function-call
@@ -12454,14 +12520,13 @@ CREATE SECURITY POLICY rls.SecPol
 --   WITH ( STATE = OFF , SCHEMABINDING = ON ) NOT FOR REPLICATION
 CREATE SECURITY POLICY pol ADD PREDICATE dbo.fn(col, 1)
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^^^ meta.statement.create.sql - meta.security-policy
---              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql - meta.function-call
---                                       ^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.function-call.sql - meta.group
+--^^^^^ meta.statement.create.sql - meta.security-policy
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql - meta.function-call
+--                                       ^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.function-call.sql variable.function.sql - meta.group
 --                                             ^^^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.function-call.sql meta.group.sql
 --                     ^^^ entity.name.struct.other.sql
 --                         ^^^ keyword.other.verb.sql
 --                             ^^^^^^^^^ keyword.other.noun.sql
---                                       ^^^^^^ variable.function.sql
     ON t BEFORE DELETE WITH (STATE = OFF, SCHEMABINDING = ON) NOT FOR REPLICATION;
 -- <- meta.statement.create.sql meta.security-policy.sql - meta.clause.with
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql - meta.clause.with
@@ -12485,9 +12550,9 @@ CREATE SECURITY POLICY pol ADD PREDICATE dbo.fn(col, 1)
 -- CREATE SECURITY (incomplete)
 CREATE SECURITY;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^^ meta.statement.create.sql - meta.security-policy
---             ^ punctuation.terminator.statement.sql - meta.statement
---     ^^^^^^^^ keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql - meta.security-policy
+--     ^^^^^^^^ meta.statement.create.sql meta.security-policy.sql keyword.other.noun.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 
 -- ----------------------------------------------------------------------------
 -- CREATE SEQUENCE statements
@@ -16604,8 +16669,8 @@ DROP ASYMMETRIC KEY k REMOVE PROVIDER KEY;
 -- DROP AVAILABILITY GROUP <group name>
 DROP AVAILABILITY GROUP ag;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.availability-group
---^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.availability-group
---                ^^^^^^^^ meta.statement.drop.sql meta.availability-group.sql
+--^^^ meta.statement.drop.sql - meta.availability-group
+--   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.availability-group.sql
 --                        ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
 --   ^^^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^^^ keyword.other.noun.sql
@@ -16613,14 +16678,17 @@ DROP AVAILABILITY GROUP ag;
 
 -- DROP AVAILABILITY GROUP <group name> ( whitespace before the terminator )
 DROP AVAILABILITY GROUP ag ;
---                ^^^^^^^^^ meta.statement.drop.sql meta.availability-group.sql
+-- <- meta.statement.drop.sql - meta.availability-group
+--^^^ meta.statement.drop.sql - meta.availability-group
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.availability-group.sql
 --                         ^ - meta.statement - meta.availability-group
 
 -- DROP AVAILABILITY ( incomplete )
 DROP AVAILABILITY;
---^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.availability-group
---               ^ punctuation.terminator.statement.sql - meta.statement
---   ^^^^^^^^^^^^ keyword.other.noun.sql
+-- <- meta.statement.drop.sql - meta.availability-group
+--^^^ meta.statement.drop.sql - meta.availability-group
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.availability-group.sql keyword.other.noun.sql
+--               ^ punctuation.terminator.statement.sql - meta.statement - meta.availability-group
 
 -- ----------------------------------------------------------------------------
 -- DROP BROKER PRIORITY statements
@@ -16629,13 +16697,20 @@ DROP AVAILABILITY;
 -- DROP BROKER PRIORITY <conversation priority name>
 DROP BROKER PRIORITY p;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.broker-priority
---^^^^^^^^^^ meta.statement.drop.sql - meta.broker-priority
---          ^^^^^^^^^^ meta.statement.drop.sql meta.broker-priority.sql
+--^^^ meta.statement.drop.sql - meta.broker-priority
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.broker-priority.sql
 --                    ^ - meta.statement - meta.broker-priority
 --   ^^^^^^ keyword.other.noun.sql
 --          ^^^^^^^^ keyword.other.noun.sql
 --                   ^ meta.other-name.sql
 --                    ^ punctuation.terminator.statement.sql
+
+-- DROP BROKER (incomplete)
+DROP BROKER;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.broker-priority
+--^^^ meta.statement.drop.sql - meta.broker-priority
+--   ^^^^^^ meta.statement.drop.sql meta.broker-priority.sql
+--         ^ punctuation.terminator.statement.sql - meta.statement - meta.broker-priority
 
 -- ----------------------------------------------------------------------------
 -- DROP CAST statements
@@ -16789,8 +16864,8 @@ DROP DATABASE SCOPED CREDENTIAL c;
 -- DROP CRYPTOGRAPHIC PROVIDER <provider name>
 DROP CRYPTOGRAPHIC PROVIDER SecurityProvider;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.cryptographic-provider
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.cryptographic-provider.sql
+--^^^ meta.statement.drop.sql - meta.cryptographic-provider
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.cryptographic-provider.sql
 --                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
 --   ^^^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^^^ keyword.other.noun.sql
@@ -16799,9 +16874,9 @@ DROP CRYPTOGRAPHIC PROVIDER SecurityProvider;
 -- DROP CRYPTOGRAPHIC (incomplete)
 DROP CRYPTOGRAPHIC;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.cryptographic-provider
---^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.cryptographic-provider
---                ^ punctuation.terminator.statement.sql - meta.statement
---   ^^^^^^^^^^^^^ keyword.other.noun.sql
+--^^^ meta.statement.drop.sql - meta.cryptographic-provider
+--   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.cryptographic-provider.sql keyword.other.noun.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement - meta.cryptographic-provider
 
 -- ----------------------------------------------------------------------------
 -- DROP DATABASE statements
@@ -17357,8 +17432,8 @@ DROP MASTER KEY;
 -- DROP MESSAGE TYPE <message type name>
 DROP MESSAGE TYPE m;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^^ meta.statement.drop.sql - meta.message-type
---           ^^^^^^ meta.statement.drop.sql meta.message-type.sql - meta.type
+--^^^ meta.statement.drop.sql - meta.message-type
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.message-type.sql - meta.type
 --                 ^ - meta.statement - meta.message-type
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^^^^ keyword.other.noun.sql
@@ -17368,7 +17443,8 @@ DROP MESSAGE TYPE m;
 -- DROP MESSAGE <name> (incomplete)
 DROP MESSAGE m;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.message-type
---^^^^^^^^^^ meta.statement.drop.sql - meta.message-type
+--^^^ meta.statement.drop.sql - meta.message-type
+--   ^^^^^^^^ meta.statement.drop.sql meta.message-type.sql
 --           ^^ - meta.statement - meta.message-type
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^ - meta.other-name
@@ -17478,11 +17554,11 @@ DROP QUEUE dbo.q;
 -- DROP REMOTE SERVICE BINDING <binding name>
 DROP REMOTE SERVICE BINDING b;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.remote-service-binding
---                  ^^^^^^^^^ meta.statement.drop.sql meta.remote-service-binding.sql
+--^^^ meta.statement.drop.sql - meta.remote-service-binding
+--   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.remote-service-binding.sql - meta.service
 --                           ^ - meta.statement - meta.remote-service-binding
 --   ^^^^^^ keyword.other.noun.sql
---          ^^^^^^^ keyword.other.noun.sql - meta.service
+--          ^^^^^^^ keyword.other.noun.sql
 --                  ^^^^^^^ keyword.other.noun.sql
 --                          ^ meta.other-name.sql
 --                           ^ punctuation.terminator.statement.sql
@@ -17490,7 +17566,8 @@ DROP REMOTE SERVICE BINDING b;
 -- DROP REMOTE <name> (incomplete)
 DROP REMOTE b;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.remote-service-binding
---^^^^^^^^^ meta.statement.drop.sql - meta.remote-service-binding
+--^^^ meta.statement.drop.sql - meta.remote-service-binding
+--   ^^^^^^^ meta.statement.drop.sql meta.remote-service-binding.sql
 --          ^^ - meta.statement - meta.remote-service-binding
 --   ^^^^^^ keyword.other.noun.sql
 --          ^ - meta.other-name
@@ -17561,9 +17638,9 @@ DROP RULE IF EXISTS r;
 -- DROP SEARCH PROPERTY LIST <property list name>
 DROP SEARCH PROPERTY LIST pl;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.search-property-list
---^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.search-property-list
---                   ^^^^^^^ meta.statement.drop.sql meta.search-property-list.sql
---                          ^ - meta.statement
+--^^^ meta.statement.drop.sql - meta.search-property-list
+--   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.search-property-list.sql
+--                          ^ - meta.statement - meta.search-property-list
 --   ^^^^^^ keyword.other.noun.sql
 --          ^^^^^^^^ keyword.other.noun.sql
 --                   ^^^^ keyword.other.noun.sql
@@ -17571,8 +17648,10 @@ DROP SEARCH PROPERTY LIST pl;
 
 -- DROP SEARCH PROPERTY LIST <property list name>
 DROP SEARCH PROPERTY LIST pl ;
---                   ^^^^^^^^ meta.statement.drop.sql meta.search-property-list.sql
---                           ^ punctuation.terminator.statement.sql - meta.statement
+-- <- meta.statement.drop.sql - meta.search-property-list
+--^^^ meta.statement.drop.sql - meta.search-property-list
+--   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.search-property-list.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement - meta.search-property-list
 
 -- DROP SEARCH (incomplete)
 DROP SEARCH;
@@ -17585,8 +17664,8 @@ DROP SEARCH;
 -- DROP SECURITY POLICY IF EXISTS <security policy name>
 DROP SECURITY POLICY IF EXISTS rls.SecPol;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^^ meta.statement.drop.sql - meta.security-policy
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.security-policy.sql
+--^^^ meta.statement.drop.sql - meta.security-policy
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.security-policy.sql
 --                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 --   ^^^^^^^^ keyword.other.noun.sql
 --            ^^^^^^ keyword.other.noun.sql
@@ -17597,9 +17676,9 @@ DROP SECURITY POLICY IF EXISTS rls.SecPol;
 -- DROP SECURITY (incomplete)
 DROP SECURITY;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.security-policy
---^^^^^^^^^^^ meta.statement.drop.sql - meta.security-policy
---           ^ punctuation.terminator.statement.sql - meta.statement
---   ^^^^^^^^ keyword.other.noun.sql
+--^^^ meta.statement.drop.sql - meta.security-policy
+--   ^^^^^^^^ meta.statement.drop.sql meta.security-policy.sql keyword.other.noun.sql
+--           ^ punctuation.terminator.statement.sql - meta.statement - meta.security-policy
 
 -- ----------------------------------------------------------------------------
 -- DROP SENSITIVITY CLASSIFICATION statements

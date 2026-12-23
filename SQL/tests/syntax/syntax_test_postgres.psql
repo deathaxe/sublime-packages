@@ -591,9 +591,9 @@ ALTER DOMAIN d SET SCHEMA s;
 -- ALTER EVENT TRIGGER <name> DISABLE
 ALTER EVENT TRIGGER e DISABLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
---          ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
---                           ^ - meta.statement
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                           ^ - meta.statement - meta.trigger
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
@@ -604,9 +604,9 @@ ALTER EVENT TRIGGER e DISABLE;
 -- ALTER EVENT TRIGGER <name> ENABLE
 ALTER EVENT TRIGGER e ENABLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
---          ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
---                          ^ - meta.statement
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                          ^ - meta.statement - meta.trigger
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
@@ -617,9 +617,9 @@ ALTER EVENT TRIGGER e ENABLE;
 -- ALTER EVENT TRIGGER <name> ENABLE REPLICA
 ALTER EVENT TRIGGER e ENABLE REPLICA;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
---          ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
---                                  ^ - meta.statement
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                  ^ - meta.statement - meta.trigger
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
@@ -631,9 +631,9 @@ ALTER EVENT TRIGGER e ENABLE REPLICA;
 -- ALTER EVENT TRIGGER <name> ENABLE ALWAYS
 ALTER EVENT TRIGGER e ENABLE ALWAYS;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
---          ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
---                                 ^ - meta.statement
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                                 ^ - meta.statement - meta.trigger
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
@@ -645,9 +645,9 @@ ALTER EVENT TRIGGER e ENABLE ALWAYS;
 -- ALTER EVENT TRIGGER <name> OWNER TO <new owner>
 ALTER EVENT TRIGGER e OWNER TO r;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
---          ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
---                              ^ - meta.statement
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                              ^ - meta.statement - meta.trigger
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
@@ -660,41 +660,39 @@ ALTER EVENT TRIGGER e OWNER TO r;
 -- ALTER EVENT TRIGGER <name> OWNER TO CURRENT_ROLE
 ALTER EVENT TRIGGER e OWNER TO CURRENT_ROLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
---          ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call
---                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.function-call.sql
---                                         ^ - meta.statement - meta.function-call - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call
+--                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.function-call.sql support.function.user.sql
+--                                         ^ - meta.statement - meta.trigger - meta.function-call
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
 --                  ^ meta.other-name.sql
 --                    ^^^^^ keyword.other.psql
 --                          ^^ keyword.other.sql
---                             ^^^^^^^^^^^^ support.function.user.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER EVENT TRIGGER <name> OWNER TO SESSION_USER
 ALTER EVENT TRIGGER e OWNER TO SESSION_USER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
---          ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call
---                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.function-call.sql
---                                         ^ - meta.statement - meta.function-call - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql - meta.function-call
+--                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql meta.function-call.sql support.function.user.sql
+--                                         ^ - meta.statement - meta.trigger - meta.function-call
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
 --                  ^ meta.other-name.sql
 --                    ^^^^^ keyword.other.psql
 --                          ^^ keyword.other.sql
---                             ^^^^^^^^^^^^ support.function.user.sql
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER EVENT TRIGGER <name> RENAME TO <new name>
 ALTER EVENT TRIGGER e RENAME TO f;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^ meta.statement.alter.sql - meta.trigger
---          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
---                               ^ - meta.statement
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.trigger.sql
+--                               ^ - meta.statement - meta.trigger
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
@@ -703,6 +701,13 @@ ALTER EVENT TRIGGER e RENAME TO f;
 --                           ^^ keyword.other.sql
 --                              ^ entity.name.struct.other.sql
 --                               ^ punctuation.terminator.statement.sql
+
+-- ALTER EVENT (incomplete)
+ALTER EVENT;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
+--^^^^ meta.statement.alter.sql - meta.trigger
+--    ^^^^^ meta.statement.alter.sql meta.trigger.sql
+--         ^ punctuation.terminator.statement.sql - meta.statement - meta.trigger
 
 -- ----------------------------------------------------------------------------
 -- ALTER EXTENSION statements
@@ -1227,9 +1232,9 @@ ALTER PROCEDURAL LANGUAGE l OWNER TO r;
 -- ALTER LARGE OBJECT <large object oid> OWNER TO <new owner>
 ALTER LARGE OBJECT 1234 OWNER TO joe;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.large-object
---^^^^^^^^^^ meta.statement.alter.sql - meta.large-object
---          ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql
---                                  ^ - meta.statement
+--^^^^ meta.statement.alter.sql - meta.large-object
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.large-object.sql
+--                                  ^ - meta.statement - meta.large-object
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^^^^^^ keyword.other.noun.sql
@@ -4673,9 +4678,9 @@ COPY t FROM STDIN (FORMAT csv, ON_ERROR ignore, HEADER match);
 -- CREATE ACCESS METHOD <name> TYPE INDEX HANDLER <handler function>
 CREATE ACCESS METHOD heptree TYPE INDEX HANDLER heptree_handler;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.access-method
---^^^^^^^^^^^^ meta.statement.create.sql - meta.access-method
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.access-method.sql
---                                                             ^ - meta.statement
+--^^^^^ meta.statement.create.sql - meta.access-method
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.access-method.sql
+--                                                             ^ - meta.statement - meta.access-method
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^^^^^ keyword.other.noun.sql
@@ -4689,9 +4694,9 @@ CREATE ACCESS METHOD heptree TYPE INDEX HANDLER heptree_handler;
 -- CREATE ACCESS METHOD <name> TYPE (incomplete)
 CREATE ACCESS METHOD m TYPE;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.access-method
---^^^^^^^^^^^^ meta.statement.create.sql - meta.access-method
---            ^^^^^^^^^^^^^ meta.statement.create.sql meta.access-method.sql
---                         ^ - meta.statement
+--^^^^^ meta.statement.create.sql - meta.access-method
+--     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.access-method.sql
+--                         ^ - meta.statement - meta.access-method
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^^^^^ keyword.other.noun.sql
@@ -4703,12 +4708,12 @@ CREATE ACCESS METHOD m TYPE;
 --   (METHOD on the next line)
 CREATE ACCESS
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.access-method
---^^^^^^^^^^^ meta.statement.create.sql - meta.access-method
---     ^^^^^^ keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql - meta.access-method
+--     ^^^^^^ meta.statement.create.sql meta.access-method.sql keyword.other.noun.sql
   METHOD m TYPE TABLE HANDLER h;
--- <- meta.statement.create.sql - meta.access-method
+-- <- meta.statement.create.sql meta.access-method.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.access-method.sql
---                             ^ - meta.statement
+--                             ^ - meta.statement - meta.access-method
 --^^^^^^ keyword.other.noun.sql
 --       ^ entity.name.struct.other.sql
 --         ^^^^ keyword.other.sql
@@ -4720,9 +4725,9 @@ CREATE ACCESS
 -- CREATE ACCESS (incomplete)
 CREATE ACCESS;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.access-method
---^^^^^^^^^^^ meta.statement.create.sql - meta.access-method
---           ^ - meta.statement
---     ^^^^^^ keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql - meta.access-method
+--     ^^^^^^ meta.statement.create.sql meta.access-method.sql keyword.other.noun.sql
+--           ^ - meta.statement - meta.access-method
 --           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -5136,9 +5141,13 @@ CREATE DOMAIN d AS int DEFAULT 0 NOT NULL CHECK (VALUE > 0);
 --   EXECUTE FUNCTION <function name> ( )
 CREATE EVENT TRIGGER abort_ddl ON ddl_command_start WHEN TAG IN ('CREATE TABLE', 'DROP TABLE') EXECUTE FUNCTION abort_any_command();
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
---           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
---                                                                                                                                 ^ - meta.statement
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.group
+--                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.group.sql
+--                                                                                            ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.group - meta.function-call
+--                                                                                                              ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.function-call.sql support.function.sql - meta.group
+--                                                                                                                               ^^ meta.statement.create.sql meta.trigger.sql meta.function-call.sql meta.group.sql
+--                                                                                                                                 ^ - meta.statement - meta.trigger - meta.function-call - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.noun.sql
 --           ^^^^^^^ keyword.other.noun.sql
@@ -5161,7 +5170,6 @@ CREATE EVENT TRIGGER abort_ddl ON ddl_command_start WHEN TAG IN ('CREATE TABLE',
 --                                                                                           ^ punctuation.section.group.end.sql
 --                                                                                             ^^^^^^^ keyword.other.verb.sql
 --                                                                                                     ^^^^^^^^ keyword.other.noun.sql
---                                                                                                              ^^^^^^^^^^^^^^^^^ support.function.sql
 --                                                                                                                               ^ punctuation.section.arguments.begin.sql
 --                                                                                                                                ^ punctuation.section.arguments.end.sql
 --                                                                                                                                 ^ punctuation.terminator.statement.sql
@@ -5178,9 +5186,9 @@ CREATE EVENT;
 -- CREATE EVENT TRIGGER <name> ON (incomplete)
 CREATE EVENT TRIGGER e ON;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^^^ meta.statement.create.sql - meta.trigger
---           ^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
---                       ^ - meta.statement
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+--                       ^ - meta.statement - meta.trigger
 --^^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.noun.sql
 --           ^^^^^^^ keyword.other.noun.sql
@@ -12908,9 +12916,9 @@ DO $$ BEGIN <<"my lbl">> LOOP EXIT; END LOOP; END $$;
 -- DROP ACCESS METHOD <access method name>
 DROP ACCESS METHOD m;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.access-method
---^^^^^^^^^^ meta.statement.drop.sql - meta.access-method
---          ^^^^^^^^ meta.statement.drop.sql meta.access-method.sql
---                  ^ - meta.statement
+--^^^ meta.statement.drop.sql - meta.access-method
+--   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.access-method.sql
+--                  ^ - meta.statement - meta.access-method
 --   ^^^^^^ keyword.other.noun.sql
 --          ^^^^^^ keyword.other.noun.sql
 --                 ^ meta.other-name.sql
@@ -12919,9 +12927,9 @@ DROP ACCESS METHOD m;
 -- DROP ACCESS (incomplete)
 DROP ACCESS;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.access-method
---^^^^^^^^^ meta.statement.drop.sql - meta.access-method
---         ^ - meta.statement
---   ^^^^^^ keyword.other.noun.sql
+--^^^ meta.statement.drop.sql - meta.access-method
+--   ^^^^^^ meta.statement.drop.sql meta.access-method.sql keyword.other.noun.sql
+--         ^ - meta.statement - meta.access-method
 --         ^ punctuation.terminator.statement.sql
 
 -- DROP METHOD <method name> (no PostgreSQL statement)
@@ -13129,9 +13137,9 @@ DROP DOMAIN IF EXISTS d, e CASCADE;
 -- DROP EVENT TRIGGER <name>
 DROP EVENT TRIGGER e;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^ meta.statement.drop.sql - meta.trigger
---         ^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
---                  ^ - meta.statement
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                  ^ - meta.statement - meta.trigger
 --^^ keyword.other.verb.sql
 --   ^^^^^ keyword.other.noun.sql
 --         ^^^^^^^ keyword.other.noun.sql
@@ -13141,9 +13149,9 @@ DROP EVENT TRIGGER e;
 -- DROP EVENT TRIGGER IF EXISTS <name> CASCADE
 DROP EVENT TRIGGER IF EXISTS e CASCADE;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^ meta.statement.drop.sql - meta.trigger
---         ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
---                             ^^^^^^^ meta.statement.drop.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                             ^^^^^^^ meta.statement.drop.sql keyword.other.sql - meta.trigger
 --                                    ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^ keyword.other.noun.sql
@@ -13151,22 +13159,27 @@ DROP EVENT TRIGGER IF EXISTS e CASCADE;
 --                 ^^ keyword.control.conditional.if.sql
 --                    ^^^^^^ support.function.sql
 --                           ^ meta.other-name.sql
---                             ^^^^^^^ keyword.other.sql
 --                                    ^ punctuation.terminator.statement.sql
 
 -- DROP EVENT TRIGGER <name> RESTRICT
 DROP EVENT TRIGGER e RESTRICT;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.trigger
---^^^^^^^^^ meta.statement.drop.sql - meta.trigger
---         ^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
---                   ^^^^^^^^ meta.statement.drop.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                   ^^^^^^^^ meta.statement.drop.sql keyword.other.sql - meta.trigger
 --                           ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^ keyword.other.noun.sql
 --         ^^^^^^^ keyword.other.noun.sql
 --                 ^ meta.other-name.sql
---                   ^^^^^^^^ keyword.other.sql
 --                           ^ punctuation.terminator.statement.sql
+
+-- DROP EVENT (incomplete)
+DROP EVENT;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^ meta.statement.drop.sql meta.trigger.sql
+--        ^ punctuation.terminator.statement.sql - meta.statement - meta.trigger
 
 -- ----------------------------------------------------------------------------
 -- DROP EXTENSION statements

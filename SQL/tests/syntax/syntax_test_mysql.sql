@@ -3237,13 +3237,14 @@ ALTER INSTANCE RELOAD KEYRING;
 
 -- ALTER RESOURCE GROUP <group name> VCPU = <vcpu spec> , ... (scopes)
 ALTER RESOURCE GROUP g VCPU = 1, 2;
--- ^^^^^^^^^^^^ meta.statement.alter.sql - meta.resource-group
---             ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-group.sql
+-- <- meta.statement.alter.sql - meta.resource-group
+-- ^^^ meta.statement.alter.sql - meta.resource-group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-group.sql
 --                                ^ - meta.statement - meta.resource-group
 --    ^^^^^^^^ keyword.other.noun.sql
 --                          ^ keyword.operator.assignment.sql
---                             ^ punctuation.separator.sequence.sql
 --                            ^ constant.numeric.value.sql
+--                             ^ punctuation.separator.sequence.sql
 --                               ^ constant.numeric.value.sql
 
 -- ALTER RESOURCE (incomplete)

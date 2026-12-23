@@ -699,13 +699,14 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-resource-group.html
     - match: \b(?i:resource)\b
       scope: keyword.other.noun.sql
-      set: mysql-maybe-alter-resource-group-keyword
+      set:
+        - mysql-resource-group-meta
+        - mysql-maybe-alter-resource-group-keyword
 
   mysql-maybe-alter-resource-group-keyword:
     - match: \b(?i:group)\b
       scope: keyword.other.noun.sql
       set:
-        - mysql-resource-group-meta
         - mysql-inside-alter-resource-group-statement
         - maybe-other-name
     - include: else-pop

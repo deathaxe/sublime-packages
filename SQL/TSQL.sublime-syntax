@@ -312,21 +312,22 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-availability-group-transact-sql
     - match: \b(?i:availability)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-create-availability-group-keyword
-
-  tsql-maybe-create-availability-group-keyword:
-    - match: \b(?i:group)\b
-      scope: keyword.other.noun.sql
       set:
         - tsql-availability-group-meta
-        - tsql-inside-create-availability-group-statement
-        - expect-other-creation-name
-    - include: else-pop
+        - tsql-maybe-create-availability-group-keyword
 
   tsql-availability-group-meta:
     - meta_include_prototype: false
     - meta_scope: meta.availability-group.sql
     - include: immediately-pop
+
+  tsql-maybe-create-availability-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-inside-create-availability-group-statement
+        - expect-other-creation-name
+    - include: else-pop
 
   tsql-inside-create-availability-group-statement:
     - include: tsql-inside-availability-group-statement
@@ -405,19 +406,25 @@ contexts:
     #   [ [ , ] REMOTE_SERVICE_NAME = { <service name> | ANY } ]
     #   [ [ , ] PRIORITY_LEVEL = { <priority value> | DEFAULT } ] ) ]
     # <priority value> ::= <unsigned integer>
-    # (BROKER: ddl_target_other_prefixes)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-broker-priority-transact-sql
-    - match: \b(?i:priority)\b
+    - match: \b(?i:broker)\b
       scope: keyword.other.noun.sql
       set:
         - tsql-broker-priority-meta
-        - tsql-inside-create-broker-priority-statement
-        - expect-other-creation-name
+        - tsql-maybe-create-broker-priority-keyword
 
   tsql-broker-priority-meta:
     - meta_include_prototype: false
     - meta_scope: meta.broker-priority.sql
     - include: immediately-pop
+
+  tsql-maybe-create-broker-priority-keyword:
+    - match: \b(?i:priority)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-inside-create-broker-priority-statement
+        - expect-other-creation-name
+    - include: else-pop
 
   tsql-inside-create-broker-priority-statement:
     - include: tsql-broker-priority-clauses
@@ -689,21 +696,22 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-cryptographic-provider-transact-sql
     - match: \b(?i:cryptographic)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-create-cryptographic-provider-keyword
-
-  tsql-maybe-create-cryptographic-provider-keyword:
-    - match: \b(?i:provider)\b
-      scope: keyword.other.noun.sql
       set:
         - tsql-cryptographic-provider-meta
-        - tsql-inside-create-cryptographic-provider-statement
-        - expect-other-creation-name
-    - include: else-pop
+        - tsql-maybe-create-cryptographic-provider-keyword
 
   tsql-cryptographic-provider-meta:
     - meta_include_prototype: false
     - meta_scope: meta.cryptographic-provider.sql
     - include: immediately-pop
+
+  tsql-maybe-create-cryptographic-provider-keyword:
+    - match: \b(?i:provider)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-inside-create-cryptographic-provider-statement
+        - expect-other-creation-name
+    - include: else-pop
 
   tsql-inside-create-cryptographic-provider-statement:
     - include: tsql-file-source-from-clauses
@@ -1710,13 +1718,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-message-type-transact-sql
     - match: \b(?i:message)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-create-message-type-keyword
+      set:
+        - tsql-message-type-meta
+        - tsql-maybe-create-message-type-keyword
 
   tsql-maybe-create-message-type-keyword:
     - match: \b(?i:type)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-message-type-meta
         - tsql-inside-create-message-type-statement
         - expect-other-creation-name
     - include: else-pop
@@ -1964,14 +1973,15 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-remote-service-binding-transact-sql
     - match: \b(?i:remote)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-create-remote-service-binding-type
+      set:
+        - tsql-remote-service-binding-meta
+        - tsql-maybe-create-remote-service-binding-type
 
   tsql-maybe-create-remote-service-binding-type:
     - include: tsql-remote-service-keywords
     - match: \b(?i:binding)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-remote-service-binding-meta
         - tsql-inside-create-remote-service-binding-statement
         - expect-other-creation-name
     - include: else-pop
@@ -2012,15 +2022,15 @@ contexts:
         - tsql-maybe-assignment-operator
     - include: tsql-database-option-list
 
-  tsql-remote-service-binding-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.remote-service-binding.sql
-    - include: immediately-pop
-
   tsql-remote-service-keywords:
     # SERVICE of REMOTE SERVICE BINDING
     - match: \b(?i:service)\b
       scope: keyword.other.noun.sql
+
+  tsql-remote-service-binding-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.remote-service-binding.sql
+    - include: immediately-pop
 
 ###[ DDL CREATE RESOURCE POOL STATEMENTS ]#####################################
 
@@ -2320,7 +2330,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-create-property-list-keyword
+      set:
+        - tsql-search-property-list-meta
+        - tsql-maybe-create-property-list-keyword
 
   tsql-maybe-create-property-list-keyword:
     - match: \b(?i:property)\b
@@ -2328,7 +2340,6 @@ contexts:
     - match: \b(?i:list)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-search-property-list-meta
         - tsql-inside-create-search-property-list-statement
         - expect-other-creation-name
     - include: else-pop
@@ -2360,13 +2371,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-security-policy-transact-sql
     - match: \b(?i:security)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-create-security-policy-keyword
+      set:
+        - tsql-security-policy-meta
+        - tsql-maybe-create-security-policy-keyword
 
   tsql-maybe-create-security-policy-keyword:
     - match: \b(?i:policy)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-security-policy-meta
         - tsql-inside-create-security-policy-statement
         - expect-other-creation-name
     - include: else-pop
@@ -2994,13 +3006,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-availability-group-transact-sql
     - match: \b(?i:availability)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-drop-availability-group-keyword
+      set:
+        - tsql-availability-group-meta
+        - tsql-maybe-drop-availability-group-keyword
 
   tsql-maybe-drop-availability-group-keyword:
     - match: \b(?i:group)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-availability-group-meta
         - inside-drop-common-statement
         - maybe-other-name
     - include: else-pop
@@ -3010,12 +3023,19 @@ contexts:
   tsql-drop-broker-priority:
     # <drop broker priority statement> ::= DROP BROKER PRIORITY <conversation priority name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-broker-priority-transact-sql
-    - match: \b(?i:priority)\b
+    - match: \b(?i:broker)\b
       scope: keyword.other.noun.sql
       set:
         - tsql-broker-priority-meta
+        - tsql-maybe-drop-broker-priority-keyword
+
+  tsql-maybe-drop-broker-priority-keyword:
+    - match: \b(?i:priority)\b
+      scope: keyword.other.noun.sql
+      set:
         - inside-drop-common-statement
         - maybe-other-name
+    - include: else-pop
 
 ###[ DDL DROP CATALOG STATEMENTS ]#############################################
 
@@ -3076,13 +3096,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-cryptographic-provider-transact-sql
     - match: \b(?i:cryptographic)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-drop-cryptographic-provider-keyword
+      set:
+        - tsql-cryptographic-provider-meta
+        - tsql-maybe-drop-cryptographic-provider-keyword
 
   tsql-maybe-drop-cryptographic-provider-keyword:
     - match: \b(?i:provider)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-cryptographic-provider-meta
         - inside-drop-common-statement
         - maybe-other-name
     - include: else-pop
@@ -3309,13 +3330,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-message-type-transact-sql
     - match: \b(?i:message)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-drop-message-type-keyword
+      set:
+        - tsql-message-type-meta
+        - tsql-maybe-drop-message-type-keyword
 
   tsql-maybe-drop-message-type-keyword:
     - match: \b(?i:type)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-message-type-meta
         - inside-drop-common-statement
         - maybe-other-name
     - include: else-pop
@@ -3352,14 +3374,15 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-remote-service-binding-transact-sql
     - match: \b(?i:remote)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-drop-remote-service-binding-type
+      set:
+        - tsql-remote-service-binding-meta
+        - tsql-maybe-drop-remote-service-binding-type
 
   tsql-maybe-drop-remote-service-binding-type:
     - include: tsql-remote-service-keywords
     - match: \b(?i:binding)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-remote-service-binding-meta
         - inside-drop-common-statement
         - maybe-other-name
     - include: else-pop
@@ -3427,7 +3450,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-drop-property-list-keyword
+      set:
+        - tsql-search-property-list-meta
+        - tsql-maybe-drop-property-list-keyword
 
   tsql-maybe-drop-property-list-keyword:
     - match: \b(?i:property)\b
@@ -3435,7 +3460,6 @@ contexts:
     - match: \b(?i:list)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-search-property-list-meta
         - inside-drop-common-statement
         - maybe-other-name
     - include: else-pop
@@ -3448,13 +3472,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-security-policy-transact-sql
     - match: \b(?i:security)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-drop-security-policy-keyword
+      set:
+        - tsql-security-policy-meta
+        - tsql-maybe-drop-security-policy-keyword
 
   tsql-maybe-drop-security-policy-keyword:
     - match: \b(?i:policy)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-security-policy-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -3811,13 +3836,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-availability-group-transact-sql
     - match: \b(?i:availability)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-alter-availability-group-keyword
+      set:
+        - tsql-availability-group-meta
+        - tsql-maybe-alter-availability-group-keyword
 
   tsql-maybe-alter-availability-group-keyword:
     - match: \b(?i:group)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-availability-group-meta
         - tsql-inside-alter-availability-group-statement
         - maybe-other-name
     - include: else-pop
@@ -3850,12 +3876,19 @@ contexts:
     #   FOR CONVERSATION SET ( [ CONTRACT_NAME = { <contract name> | ANY } ] [ ... ] )
     #   (the options of <create broker priority statement>)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-broker-priority-transact-sql
-    - match: \b(?i:priority)\b
+    - match: \b(?i:broker)\b
       scope: keyword.other.noun.sql
       set:
         - tsql-broker-priority-meta
+        - tsql-maybe-alter-broker-priority-keyword
+
+  tsql-maybe-alter-broker-priority-keyword:
+    - match: \b(?i:priority)\b
+      scope: keyword.other.noun.sql
+      set:
         - tsql-inside-alter-broker-priority-statement
         - maybe-other-name
+    - include: else-pop
 
   tsql-inside-alter-broker-priority-statement:
     - include: tsql-broker-priority-clauses
@@ -3989,13 +4022,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-cryptographic-provider-transact-sql
     - match: \b(?i:cryptographic)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-alter-cryptographic-provider-keyword
+      set:
+        - tsql-cryptographic-provider-meta
+        - tsql-maybe-alter-cryptographic-provider-keyword
 
   tsql-maybe-alter-cryptographic-provider-keyword:
     - match: \b(?i:provider)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-cryptographic-provider-meta
         - tsql-inside-alter-cryptographic-provider-statement
         - maybe-other-name
     - include: else-pop
@@ -4378,13 +4412,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-message-type-transact-sql
     - match: \b(?i:message)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-alter-message-type-keyword
+      set:
+        - tsql-message-type-meta
+        - tsql-maybe-alter-message-type-keyword
 
   tsql-maybe-alter-message-type-keyword:
     - match: \b(?i:type)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-message-type-meta
         - tsql-inside-alter-message-type-statement
         - maybe-other-name
     - include: else-pop
@@ -4453,14 +4488,15 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-remote-service-binding-transact-sql
     - match: \b(?i:remote)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-alter-remote-service-binding-type
+      set:
+        - tsql-remote-service-binding-meta
+        - tsql-maybe-alter-remote-service-binding-type
 
   tsql-maybe-alter-remote-service-binding-type:
     - include: tsql-remote-service-keywords
     - match: \b(?i:binding)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-remote-service-binding-meta
         - tsql-inside-alter-remote-service-binding-statement
         - maybe-other-name
     - include: else-pop
@@ -4713,7 +4749,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-search-property-list-transact-sql
     - match: \b(?i:search)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-alter-property-list-keyword
+      set:
+        - tsql-search-property-list-meta
+        - tsql-maybe-alter-property-list-keyword
 
   tsql-maybe-alter-property-list-keyword:
     - match: \b(?i:property)\b
@@ -4721,7 +4759,6 @@ contexts:
     - match: \b(?i:list)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-search-property-list-meta
         - tsql-inside-alter-search-property-list-statement
         - maybe-other-name
     - include: else-pop
@@ -4749,13 +4786,14 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-security-policy-transact-sql
     - match: \b(?i:security)\b
       scope: keyword.other.noun.sql
-      set: tsql-maybe-alter-security-policy-keyword
+      set:
+        - tsql-security-policy-meta
+        - tsql-maybe-alter-security-policy-keyword
 
   tsql-maybe-alter-security-policy-keyword:
     - match: \b(?i:policy)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-security-policy-meta
         - tsql-inside-alter-security-policy-statement
         - maybe-other-name
     - include: else-pop
