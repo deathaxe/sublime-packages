@@ -17020,8 +17020,10 @@ GET DIAGNOSTICS CONDITION 1 m = MESSAGE_TEXT, e = MYSQL_ERRNO;
 GET DIAGNOSTICS
 -- <- meta.statement.get.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^ meta.statement.get.sql
-  n
+    n
 -- <- meta.statement.get.sql
+-- ^^ meta.statement.get.sql
+--  ^ variable.other.sql
   = NUMBER;
 -- <- meta.statement.get.sql
 -- ^^^^^^^ meta.statement.get.sql
@@ -24526,9 +24528,11 @@ SHOW PROCEDURE CODE
 -- <- meta.statement.show.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^ meta.statement.show.sql
 --             ^^^^ keyword.other.sql
-  p;
+    p;
 -- <- meta.statement.show.sql
--- ^ punctuation.terminator.statement.sql - meta.statement
+-- ^^ meta.statement.show.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement
+--  ^ meta.procedure-name.sql
 SHOW PROCEDURE CODE;
 -- <- meta.statement.show.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^ meta.statement.show.sql
