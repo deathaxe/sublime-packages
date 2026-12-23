@@ -851,6 +851,10 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
       push: mysql-alter-table-add-target
+    # (ALTER TABLE, ALTER VIEW, ... start new statements)
+    - match: \b(?i:alter)\b{{alter_statement_lookahead}}
+      scope: keyword.other.verb.sql
+      push: mysql-alter-table-alter-target
     - match: \b(?i:change)\b
       scope: keyword.other.verb.sql
       push: mysql-alter-table-change-target
@@ -1023,6 +1027,29 @@ contexts:
       scope: keyword.other.sql
     - include: else-pop
 
+  mysql-alter-table-alter-target:
+    # see <alter option>: ALTER [ COLUMN ] <column name> <alter column action>
+    #   | ALTER INDEX <index name> { VISIBLE | INVISIBLE }
+    #   | ALTER { CHECK | CONSTRAINT } <constraint name> [ NOT ] ENFORCED
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
+    - match: \b(?i:check)\b
+      scope: keyword.other.sql
+      set: expect-constraint-name
+    - include: mysql-alter-table-alter-index
+    # (must be the last one)
+    - include: inside-alter-table-alter-action
+
+  mysql-alter-table-alter-index:
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      set: [mysql-maybe-index-visibility, expect-index-name]
+
+  mysql-maybe-index-visibility:
+    - match: \b(?i:visible|invisible)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
   mysql-alter-table-change-target:
     - include: mysql-alter-table-change-column
 
@@ -1101,6 +1128,14 @@ contexts:
         - expect-column-declaration-name
         - maybe-if-exists-clause
         - maybe-column
+
+  inside-alter-column-action:
+    # see <alter column action>: SET { VISIBLE | INVISIBLE }
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
+    - meta_prepend: true
+    - match: \b(?i:visible|invisible)\b
+      scope: storage.modifier.sql
+      pop: 1
 
   mysql-maybe-column-position:
     # <column position> ::= FIRST | AFTER <column name>
@@ -4646,6 +4681,12 @@ variables:
 
 ###[ DATA DEFINITION ]#########################################################
 
+  # ALTER <object> starts a new statement; else it alters a part of a table
+  # (`event`, `user`, ... may be column names, followed by SET | DROP)
+  alter_statement_lookahead: |-
+    (?x)(?! \s+ (?i: algorithm | database | definer | event | function | instance | json
+    | library | logfile | procedure | resource | schema | server | sql | table
+    | tablespace | undo | user | view ) \b (?! \s+ (?i:set|drop) \b ) )
   database_option_keywords: (?i:character|default|encryption|read)
   index_methods: (?i:btree|hash|rtree)
   index_option_keywords: (?i:key_block_size|engine_attribute|secondary_engine_attribute)

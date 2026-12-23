@@ -3412,6 +3412,115 @@ ALTER TABLE t DROP COLUMN comment, DROP engine;
 --                        ^^^^^^^ meta.column-name.sql
 --                                      ^^^^^^ meta.column-name.sql
 
+-- ALTER TABLE <table name> ALTER [ COLUMN ] <column name> SET DEFAULT ..., ADD ...
+ALTER TABLE t ALTER COLUMN c SET DEFAULT 1, ADD d INT;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                   ^ - meta.statement - meta.table
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^^ keyword.other.noun.sql
+--                         ^ meta.column-name.sql
+--                           ^^^ keyword.other.verb.sql
+--                               ^^^^^^^ keyword.other.sql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^^^ keyword.other.verb.sql
+--                                              ^ variable.other.member.declaration.sql
+
+-- ALTER TABLE <table name> ALTER <column name> SET { VISIBLE | INVISIBLE } | DROP DEFAULT (lines)
+ALTER TABLE t
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^ meta.statement.alter.sql meta.table.sql
+ALTER a SET DEFAULT (1 + 1),
+-- <- meta.statement.alter.sql meta.table.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                  ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                         ^^ meta.statement.alter.sql meta.table.sql - meta.group
+--    ^ meta.column-name.sql
+--      ^^^ keyword.other.verb.sql
+--                   ^ constant.numeric.value.sql
+ALTER
+-- <- meta.statement.alter.sql meta.table.sql keyword.other.verb.sql
+-- ^^ meta.statement.alter.sql meta.table.sql
+b SET INVISIBLE,
+-- <- meta.statement.alter.sql meta.table.sql meta.column-name.sql
+-- ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+-- ^^ keyword.other.verb.sql
+--    ^^^^^^^^^ storage.modifier.sql
+ALTER c SET VISIBLE, ALTER d DROP DEFAULT;
+-- <- meta.statement.alter.sql meta.table.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                       ^ - meta.statement - meta.table
+--          ^^^^^^^ storage.modifier.sql
+--                         ^ meta.column-name.sql
+--                           ^^^^ keyword.other.verb.sql
+--                                ^^^^^^^ keyword.other.sql
+
+-- ALTER TABLE <table name> ALTER INDEX <index name> { VISIBLE | INVISIBLE }
+ALTER TABLE t ALTER INDEX i INVISIBLE, ALTER INDEX j VISIBLE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                          ^ - meta.statement - meta.table
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^ keyword.other.noun.sql
+--                        ^ meta.index-name.sql
+--                          ^^^^^^^^^ storage.modifier.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                                 ^ meta.index-name.sql
+--                                                   ^^^^^^^ storage.modifier.sql
+
+-- ALTER TABLE <table name> ALTER { CHECK | CONSTRAINT } <constraint name> [ NOT ] ENFORCED
+ALTER TABLE t ALTER CHECK c NOT ENFORCED, ALTER CONSTRAINT d ENFORCED;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                                   ^ - meta.statement - meta.table
+--                  ^^^^^ keyword.other.sql
+--                        ^ meta.constraint-name.sql
+--                          ^^^ keyword.operator.logical.sql
+--                              ^^^^^^^^ storage.modifier.sql
+--                                              ^^^^^^^^^^ keyword.other.noun.sql
+--                                                         ^ meta.constraint-name.sql
+--                                                           ^^^^^^^^ storage.modifier.sql
+
+-- ALTER TABLE <table name> ALTER [ <incomplete> ] , followed by other ALTER statements
+ALTER TABLE t ALTER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                 ^ - meta.statement - meta.table
+ALTER TABLE t ALTER INDEX i ALTER CHECK c;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                       ^ - meta.statement - meta.table
+--                        ^ meta.index-name.sql
+--                          ^^^^^ keyword.other.verb.sql
+--                                      ^ meta.constraint-name.sql
+ALTER TABLE t ADD d INT
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+ALTER EVENT e DISABLE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.event - meta.table
+-- ^^^ meta.statement.alter.sql - meta.event - meta.table
+--    ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event.sql - meta.table
+--                   ^ - meta.statement - meta.event
+ALTER TABLE t ALTER user SET DEFAULT 1
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                  ^^^^ meta.column-name.sql
+--                       ^^^ keyword.other.verb.sql
+ALTER USER u ACCOUNT LOCK;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role - meta.table
+-- ^^^ meta.statement.alter.sql - meta.role - meta.table
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                       ^ - meta.statement - meta.role
+--    ^^^^ keyword.other.noun.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
