@@ -21865,6 +21865,37 @@ SELECT a FROM t INTO OUTFILE '/x' CHARACTER SET utf8mb4 FIELDS TERMINATED BY ','
 --                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                              ^ punctuation.terminator.statement.sql
 
+-- SELECT <select list> FROM <table name> INTO OUTFILE <file name> FOR UPDATE
+SELECT a FROM t INTO OUTFILE 'x' FOR UPDATE;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.filepath
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.filepath
+--                          ^^^^ meta.statement.select.sql meta.filepath.mysql
+--                              ^^^^^^^^^^^ meta.statement.select.sql - meta.filepath
+--                                         ^ - meta.statement
+--                   ^^^^^^^ keyword.other.sql
+--                               ^^^ keyword.other.sql
+--                                   ^^^^^^ keyword.other.sql
+
+-- SELECT <select list> FROM <table name> INTO OUTFILE <file name> <export options> FOR SHARE SKIP LOCKED
+--   (split over lines)
+SELECT a FROM t INTO OUTFILE 'x' FIELDS TERMINATED BY ','
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.filepath
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.filepath
+--                          ^^^^ meta.statement.select.sql meta.filepath.mysql
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.filepath
+    LINES TERMINATED BY 'n'
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--  ^^^^^ keyword.other.mysql
+    FOR SHARE SKIP LOCKED;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                       ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^ keyword.other.sql
+--      ^^^^^ keyword.other.sql
+--            ^^^^ storage.modifier.sql
+--                 ^^^^^^ storage.modifier.sql
+
 -- SELECT ... INTO OUTFILE <file name> <export options> (split over lines)
 SELECT a FROM t INTO
 -- <- meta.statement.select.sql keyword.other.verb.sql

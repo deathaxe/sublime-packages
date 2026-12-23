@@ -1920,6 +1920,8 @@ contexts:
       scope: variable.parameter.sql
       push: mysql-inside-import-export-by-clause
     - include: numbers
+    # a locking clause may follow INTO OUTFILE
+    - include: pop-before-for
     - include: pop-before-reserved-word
 
   mysql-inside-import-export-by-clause:
