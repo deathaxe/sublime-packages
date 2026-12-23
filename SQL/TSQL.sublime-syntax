@@ -87,8 +87,7 @@ contexts:
     - include: create-type
 
   tsql-create-target-prefixes:
-    - match: \b(?i:database)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:database)\b)
       pop: 1
       branch_point: tsql-create-database
       branch:
@@ -96,14 +95,13 @@ contexts:
         - tsql-maybe-create-database-scoped-credential
         - tsql-maybe-create-database-encryption-key
         - tsql-maybe-create-plain-database
-    - match: \b(?i:server)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:server)\b)
       pop: 1
       branch_point: tsql-create-server
       branch:
         - tsql-maybe-create-server-audit
         - tsql-maybe-create-server-role
-        - immediately-pop
+        - tsql-maybe-create-server-other
     - match: \b(?i:application)\b
       scope: meta.role.sql keyword.other.noun.sql
       set: tsql-maybe-create-application-role
@@ -117,25 +115,39 @@ contexts:
     - include: else-pop
 
   tsql-maybe-create-database-audit-specification:
-    - meta_scope: meta.audit.sql
+    - match: \b(?i:database)\b
+      scope: meta.audit.sql keyword.other.noun.sql
+      set: tsql-maybe-create-database-audit-specification-noun
+    - match: (?=\S)
+      fail: tsql-create-database
+
+  tsql-maybe-create-database-audit-specification-noun:
+    - meta_content_scope: meta.audit.sql
     - match: \b(?i:audit)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-audit-content-meta
-        - tsql-maybe-create-database-audit-specification-keyword
+      scope: meta.audit.sql keyword.other.noun.sql
+      set: tsql-maybe-create-database-audit-specification-keyword
     - match: (?=\S)
       fail: tsql-create-database
 
   tsql-maybe-create-database-audit-specification-keyword:
+    - meta_content_scope: meta.audit.sql
     - match: \b(?i:specification)\b
       scope: keyword.other.noun.sql
       set:
+        - tsql-audit-meta
         - tsql-inside-create-audit-specification-statement
         - expect-other-creation-name
     - match: (?=\S)
       fail: tsql-create-database
 
   tsql-maybe-create-database-encryption-key:
+    - match: \b(?i:database)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-create-database-encryption-key-noun
+    - match: (?=\S)
+      fail: tsql-create-database
+
+  tsql-maybe-create-database-encryption-key-noun:
     # <create database encryption key statement> ::= CREATE DATABASE ENCRYPTION KEY
     #   WITH ALGORITHM = { AES_128 | AES_192 | AES_256 | TRIPLE_DES_3KEY }
     #   ENCRYPTION BY SERVER { CERTIFICATE <certificate name>
@@ -149,71 +161,77 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-encryption-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-encryption-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-encryption-key-transact-sql
-    - meta_scope: meta.key.sql
+    - meta_content_scope: meta.key.sql
     - match: \b(?i:encryption)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-key-content-meta
-        - tsql-maybe-create-database-encryption-key-keyword
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-create-database-encryption-key-keyword
     - match: (?=\S)
       fail: tsql-create-database
 
   tsql-maybe-create-database-encryption-key-keyword:
+    - meta_content_scope: meta.key.sql
     - match: \b(?i:key)\b
       scope: keyword.other.noun.sql
       set:
+        - tsql-key-meta
         - tsql-inside-database-encryption-key-statement
     - match: (?=\S)
       fail: tsql-create-database
 
   tsql-maybe-create-database-scoped-credential:
-    - meta_scope: meta.credential.sql
+    - match: \b(?i:database)\b
+      scope: meta.credential.sql keyword.other.noun.sql
+      set: tsql-maybe-create-database-scoped-credential-noun
+    - match: (?=\S)
+      fail: tsql-create-database
+
+  tsql-maybe-create-database-scoped-credential-noun:
+    - meta_content_scope: meta.credential.sql
     - match: \b(?i:scoped)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-credential-content-meta
-        - tsql-maybe-create-database-scoped-credential-keyword
+      scope: meta.credential.sql keyword.other.noun.sql
+      set: tsql-maybe-create-database-scoped-credential-keyword
     - match: (?=\S)
       fail: tsql-create-database
 
   tsql-maybe-create-database-scoped-credential-keyword:
-    - match: \b(?i:credential)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-inside-create-credential-statement
-        - expect-other-creation-name
+    - meta_content_scope: meta.credential.sql
+    - include: tsql-create-credential
     - match: (?=\S)
       fail: tsql-create-database
 
   tsql-maybe-create-plain-database:
-    - meta_scope: meta.schema.sql
-    - match: ''
-      set:
-        - schema-content-meta
-        - inside-create-schema-statement
-        - maybe-schema-creation-name
-        - maybe-if-exists-clause
+    - include: create-schema
+    - include: else-pop
 
   tsql-maybe-create-server-audit:
-    - meta_scope: meta.audit.sql
-    - match: \b(?i:audit)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-audit-content-meta
-        - tsql-maybe-create-audit-specification-keyword
+    - match: \b(?i:server)\b
+      scope: meta.audit.sql keyword.other.noun.sql
+      set: tsql-maybe-create-server-audit-noun
     - match: (?=\S)
       fail: tsql-create-server
 
-  tsql-maybe-create-server-role:
-    - meta_scope: meta.role.sql
-    - match: \b(?i:role)\b
+  tsql-maybe-create-server-audit-noun:
+    - meta_content_scope: meta.audit.sql
+    - include: tsql-create-audit
+    - match: (?=\S)
+      fail: tsql-create-server
+
+  tsql-maybe-create-server-other:
+    - match: \b(?i:server)\b
       scope: keyword.other.noun.sql
-      set:
-        - role-content-meta
-        - inside-create-role-statement
-        - maybe-role-name-declaration-list
-        - expect-role-name-declaration
-        - maybe-if-exists-clause
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-create-server-role:
+    - match: \b(?i:server)\b
+      scope: meta.role.sql keyword.other.noun.sql
+      set: tsql-maybe-create-server-role-noun
+    - match: (?=\S)
+      fail: tsql-create-server
+
+  tsql-maybe-create-server-role-noun:
+    - meta_content_scope: meta.role.sql
+    - include: create-role
     - match: (?=\S)
       fail: tsql-create-server
 
@@ -281,11 +299,6 @@ contexts:
     - include: inside-create-common-statement
 
 ###[ DDL CREATE AUDIT STATEMENTS ]#############################################
-
-  tsql-audit-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.audit.sql
-    - include: immediately-pop
 
   tsql-create-audit:
     # <create server audit statement> ::= CREATE SERVER AUDIT <audit name>
@@ -616,11 +629,6 @@ contexts:
 
 ###[ DDL CREATE CATALOG STATEMENTS ]###########################################
 
-  tsql-catalog-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.catalog.sql
-    - include: immediately-pop
-
   tsql-create-catalog:
     # <create fulltext catalog statement> ::= CREATE FULLTEXT CATALOG <catalog name>
     #   [ ON FILEGROUP <filegroup> ] [ IN PATH <rootpath> ]
@@ -837,11 +845,6 @@ contexts:
     - include: create-with-clauses
     - include: inside-create-common-statement
 
-  tsql-credential-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.credential.sql
-    - include: immediately-pop
-
 ###[ DDL CREATE CRYPTOGRAPHIC PROVIDER STATEMENTS ]############################
 
   tsql-create-cryptographic-provider:
@@ -873,9 +876,9 @@ contexts:
 
 ###[ DDL CREATE DATA SOURCE STATEMENTS ]#######################################
 
-  tsql-data-source-content-meta:
+  tsql-data-source-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.data-source.sql
+    - meta_scope: meta.data-source.sql
     - include: immediately-pop
 
   tsql-maybe-create-data-source-keyword:
@@ -1020,17 +1023,23 @@ contexts:
     # (options: generic option list)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-notification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
-    - match: \b(?i:event)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:event)\b)
       pop: 1
       branch_point: tsql-create-event
       branch:
         - tsql-maybe-create-event-notification
         - tsql-maybe-create-event-session
-        - immediately-pop
+        - tsql-maybe-create-event-other
 
   tsql-maybe-create-event-notification:
-    - meta_scope: meta.event-notification.sql
+    - match: \b(?i:event)\b
+      scope: meta.event-notification.sql keyword.other.noun.sql
+      set: tsql-maybe-create-event-notification-noun
+    - match: (?=\S)
+      fail: tsql-create-event
+
+  tsql-maybe-create-event-notification-noun:
+    - meta_content_scope: meta.event-notification.sql
     - match: \b(?i:notification)\b
       scope: keyword.other.noun.sql
       set:
@@ -1042,7 +1051,7 @@ contexts:
 
   tsql-event-notification-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.event-notification.sql
+    - meta_scope: meta.event-notification.sql
     - include: immediately-pop
 
   tsql-inside-create-event-notification-statement:
@@ -1080,20 +1089,33 @@ contexts:
       pop: 1
     - include: inside-with-clause
 
+  tsql-maybe-create-event-other:
+    - match: \b(?i:event)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
   tsql-maybe-create-event-session:
-    - meta_scope: meta.event-session.sql
+    - match: \b(?i:event)\b
+      scope: meta.event-session.sql keyword.other.noun.sql
+      set: tsql-maybe-create-event-session-noun
+    - match: (?=\S)
+      fail: tsql-create-event
+
+  tsql-maybe-create-event-session-noun:
+    - meta_content_scope: meta.event-session.sql
     - match: \b(?i:session)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-event-session-content-meta
+        - tsql-event-session-meta
         - tsql-inside-create-event-session-statement
         - expect-other-creation-name
     - match: (?=\S)
       fail: tsql-create-event
 
-  tsql-event-session-content-meta:
+  tsql-event-session-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.event-session.sql
+    - meta_scope: meta.event-session.sql
     - include: immediately-pop
 
   tsql-inside-create-event-session-statement:
@@ -1195,18 +1217,12 @@ contexts:
     - include: literals-and-variables
     - include: else-pop
 
-  tsql-event-session-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.event-session.sql
-    - include: immediately-pop
-
 ###[ DDL CREATE EXTERNAL STATEMENTS ]##########################################
 
   tsql-create-external:
     # CREATE EXTERNAL { DATA SOURCE | FILE FORMAT | LANGUAGE | LIBRARY | MODEL | RESOURCE POOL
     #   | TABLE } (see the statement of each object)
-    - match: \b(?i:external)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:external)\b)
       pop: 1
       branch_point: tsql-create-external
       branch:
@@ -1217,40 +1233,63 @@ contexts:
         - tsql-maybe-create-external-library
         - tsql-maybe-create-external-model
         - tsql-maybe-create-external-resource-pool
-        - immediately-pop
+        - tsql-maybe-create-external-other
 
   tsql-maybe-create-external-data-source:
-    - meta_scope: meta.data-source.sql
+    - match: \b(?i:external)\b
+      scope: meta.data-source.sql keyword.other.noun.sql
+      set: tsql-maybe-create-external-data-source-noun
+    - match: (?=\S)
+      fail: tsql-create-external
+
+  tsql-maybe-create-external-data-source-noun:
+    - meta_content_scope: meta.data-source.sql
     - match: \b(?i:data)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-data-source-content-meta
+        - tsql-data-source-meta
         - tsql-maybe-create-data-source-keyword
     - match: (?=\S)
       fail: tsql-create-external
 
   tsql-maybe-create-external-file-format:
-    - meta_scope: meta.file-format.sql
+    - match: \b(?i:external)\b
+      scope: meta.file-format.sql keyword.other.noun.sql
+      set: tsql-maybe-create-external-file-format-noun
+    - match: (?=\S)
+      fail: tsql-create-external
+
+  tsql-maybe-create-external-file-format-noun:
+    - meta_content_scope: meta.file-format.sql
     - match: \b(?i:file)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-file-format-content-meta
+        - tsql-file-format-meta
         - tsql-maybe-create-file-format-keyword
     - match: (?=\S)
       fail: tsql-create-external
 
   tsql-maybe-create-external-language:
-    - meta_scope: meta.language.sql
-    - match: \b(?i:language)\b
-      scope: keyword.other.noun.sql
-      set:
-        - language-content-meta
-        - inside-create-language-statement
-        - expect-other-creation-name
+    - match: \b(?i:external)\b
+      scope: meta.language.sql keyword.other.noun.sql
+      set: tsql-maybe-create-external-language-noun
+    - match: (?=\S)
+      fail: tsql-create-external
+
+  tsql-maybe-create-external-language-noun:
+    - meta_content_scope: meta.language.sql
+    - include: create-language
     - match: (?=\S)
       fail: tsql-create-external
 
   tsql-maybe-create-external-library:
+    - match: \b(?i:external)\b
+      scope: meta.library.sql keyword.other.noun.sql
+      set: tsql-maybe-create-external-library-noun
+    - match: (?=\S)
+      fail: tsql-create-external
+
+  tsql-maybe-create-external-library-noun:
     # <create external library statement> ::= CREATE EXTERNAL LIBRARY <library name>
     #   [ AUTHORIZATION <role name> ] FROM <library file specification>
     #   [ , ... ] WITH ( LANGUAGE = <language> )
@@ -1258,62 +1297,77 @@ contexts:
     # <language> ::= 'R' | 'Python' | <language name>
     # (file specs: generic option groups)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-library-transact-sql
-    - meta_scope: meta.library.sql
+    - meta_content_scope: meta.library.sql
     - match: \b(?i:library)\b
       scope: keyword.other.noun.sql
       set:
-        - library-content-meta
+        - library-meta
         - tsql-inside-create-library-statement
         - expect-other-creation-name
     - match: (?=\S)
       fail: tsql-create-external
 
   tsql-maybe-create-external-model:
+    - match: \b(?i:external)\b
+      scope: meta.model.sql keyword.other.noun.sql
+      set: tsql-maybe-create-external-model-noun
+    - match: (?=\S)
+      fail: tsql-create-external
+
+  tsql-maybe-create-external-model-noun:
     # <create external model statement> ::= CREATE EXTERNAL MODEL <external model name>
     #   [ AUTHORIZATION <role name> ] WITH ( LOCATION = <url> , API_FORMAT = <api format> ,
     #   MODEL_TYPE = EMBEDDINGS , MODEL = <model> [ , CREDENTIAL = <credential name> ]
     #   [ , PARAMETERS = <json> ] [ , LOCAL_RUNTIME_PATH = <path> ] )
     # (options: generic option list)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql
-    - meta_scope: meta.model.sql
+    - meta_content_scope: meta.model.sql
     - match: \b(?i:model)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-model-content-meta
+        - tsql-model-meta
         - tsql-inside-create-model-statement
         - expect-other-creation-name
     - match: (?=\S)
       fail: tsql-create-external
 
-  tsql-maybe-create-external-resource-pool:
-    - meta_scope: meta.resource-pool.sql
-    - match: \b(?i:resource)\b
+  tsql-maybe-create-external-other:
+    - match: \b(?i:external)\b
       scope: keyword.other.noun.sql
-      set:
-        - tsql-resource-pool-content-meta
-        - tsql-maybe-create-resource-pool-keyword
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-create-external-resource-pool:
+    - match: \b(?i:external)\b
+      scope: meta.resource-pool.sql keyword.other.noun.sql
+      set: tsql-maybe-create-external-resource-pool-noun
+    - match: (?=\S)
+      fail: tsql-create-external
+
+  tsql-maybe-create-external-resource-pool-noun:
+    - meta_content_scope: meta.resource-pool.sql
+    - include: tsql-create-resource-pool
     - match: (?=\S)
       fail: tsql-create-external
 
   tsql-maybe-create-external-table:
-    - meta_scope: meta.table.sql
-    - match: \b(?i:table)\b
-      scope: keyword.other.noun.sql
-      set:
-        - table-content-meta
-        - inside-create-table-statement
-        - maybe-column-declaration-list
-        - maybe-typed-table-clause
-        - expect-table-creation-name
-        - maybe-if-exists-clause
+    - match: \b(?i:external)\b
+      scope: meta.table.sql keyword.other.noun.sql
+      set: tsql-maybe-create-external-table-noun
+    - match: (?=\S)
+      fail: tsql-create-external
+
+  tsql-maybe-create-external-table-noun:
+    - meta_content_scope: meta.table.sql
+    - include: create-table
     - match: (?=\S)
       fail: tsql-create-external
 
 ###[ DDL CREATE FILE FORMAT STATEMENTS ]#######################################
 
-  tsql-file-format-content-meta:
+  tsql-file-format-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.file-format.sql
+    - meta_scope: meta.file-format.sql
     - include: immediately-pop
 
   tsql-maybe-create-file-format-keyword:
@@ -1344,28 +1398,36 @@ contexts:
 
   tsql-create-fulltext:
     # CREATE FULLTEXT { CATALOG | INDEX | STOPLIST } (see the statement of each object)
-    - match: \b(?i:fulltext)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:fulltext)\b)
       pop: 1
       branch_point: tsql-create-fulltext
       branch:
         - tsql-maybe-create-fulltext-catalog
         - tsql-maybe-create-fulltext-index
         - tsql-maybe-create-fulltext-stoplist
-        - immediately-pop
+        - tsql-maybe-create-fulltext-other
 
   tsql-maybe-create-fulltext-catalog:
-    - meta_scope: meta.catalog.sql
-    - match: \b(?i:catalog)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-catalog-content-meta
-        - tsql-inside-create-catalog-statement
-        - expect-other-creation-name
+    - match: \b(?i:fulltext)\b
+      scope: meta.catalog.sql keyword.other.noun.sql
+      set: tsql-maybe-create-fulltext-catalog-noun
+    - match: (?=\S)
+      fail: tsql-create-fulltext
+
+  tsql-maybe-create-fulltext-catalog-noun:
+    - meta_content_scope: meta.catalog.sql
+    - include: tsql-create-catalog
     - match: (?=\S)
       fail: tsql-create-fulltext
 
   tsql-maybe-create-fulltext-index:
+    - match: \b(?i:fulltext)\b
+      scope: meta.index.sql keyword.other.noun.sql
+      set: tsql-maybe-create-fulltext-index-noun
+    - match: (?=\S)
+      fail: tsql-create-fulltext
+
+  tsql-maybe-create-fulltext-index-noun:
     # <create fulltext index statement> ::= CREATE FULLTEXT INDEX ON <table name>
     #   [ ( <fulltext column> [ , ... ] ) ] KEY INDEX <index name>
     #   [ ON <catalog filegroup option> ] [ WITH [ ( ] <with option> [ , ... ] [ ) ] ]
@@ -1373,36 +1435,44 @@ contexts:
     #   | STOPLIST [ = ] { OFF | SYSTEM | <stoplist name> }
     #   | SEARCH PROPERTY LIST [ = ] <search property list name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-index-transact-sql
-    - meta_scope: meta.index.sql
+    - meta_content_scope: meta.index.sql
     - match: \b(?i:index)\b
       scope: keyword.other.noun.sql
       set:
-        - index-content-meta
+        - index-meta
         - tsql-inside-create-fulltext-index-statement
     - match: (?=\S)
       fail: tsql-create-fulltext
 
+  tsql-maybe-create-fulltext-other:
+    - match: \b(?i:fulltext)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
   tsql-maybe-create-fulltext-stoplist:
+    - match: \b(?i:fulltext)\b
+      scope: meta.fulltext-stoplist.sql keyword.other.noun.sql
+      set: tsql-maybe-create-fulltext-stoplist-noun
+    - match: (?=\S)
+      fail: tsql-create-fulltext
+
+  tsql-maybe-create-fulltext-stoplist-noun:
     # <create fulltext stoplist statement> ::= CREATE FULLTEXT STOPLIST <stoplist name>
     #   [ FROM { [ <database name> . ] <stoplist name> | SYSTEM STOPLIST } ]
     #   [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-stoplist-transact-sql
-    - meta_scope: meta.fulltext-stoplist.sql
+    - meta_content_scope: meta.fulltext-stoplist.sql
     - match: \b(?i:stoplist)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-fulltext-stoplist-content-meta
+        - tsql-fulltext-stoplist-meta
         - tsql-inside-create-fulltext-stoplist-statement
         - expect-other-creation-name
     - match: (?=\S)
       fail: tsql-create-fulltext
 
 ###[ DDL CREATE FULLTEXT STOPLIST STATEMENTS ]#################################
-
-  tsql-fulltext-stoplist-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.fulltext-stoplist.sql
-    - include: immediately-pop
 
   tsql-fulltext-stoplist-meta:
     - meta_include_prototype: false
@@ -1762,11 +1832,6 @@ contexts:
         - tsql-maybe-assignment-operator
     - include: else-pop
 
-  tsql-key-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.key.sql
-    - include: immediately-pop
-
   tsql-master-key:
     # <create master key statement> ::= CREATE MASTER KEY
     #   [ ENCRYPTION BY PASSWORD = <password> ]
@@ -2037,9 +2102,9 @@ contexts:
     - include: tsql-option-list-with-clauses
     - include: inside-create-common-statement
 
-  tsql-model-content-meta:
+  tsql-model-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.model.sql
+    - meta_scope: meta.model.sql
     - include: immediately-pop
 
 ###[ DDL CREATE PARTITION STATEMENTS ]#########################################
@@ -2053,17 +2118,23 @@ contexts:
     #   [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-partition-function-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-partition-scheme-transact-sql
-    - match: \b(?i:partition)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:partition)\b)
       pop: 1
       branch_point: tsql-create-partition-object
       branch:
         - tsql-maybe-create-partition-object-function
         - tsql-maybe-create-partition-object-scheme
-        - immediately-pop
+        - tsql-maybe-create-partition-object-other
 
   tsql-maybe-create-partition-object-function:
-    - meta_scope: meta.partition-function.sql
+    - match: \b(?i:partition)\b
+      scope: meta.partition-function.sql keyword.other.noun.sql
+      set: tsql-maybe-create-partition-object-function-noun
+    - match: (?=\S)
+      fail: tsql-create-partition-object
+
+  tsql-maybe-create-partition-object-function-noun:
+    - meta_content_scope: meta.partition-function.sql
     - match: \b(?i:function)\b
       scope: keyword.other.noun.sql
       set:
@@ -2075,11 +2146,24 @@ contexts:
 
   tsql-partition-function-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.partition-function.sql
+    - meta_scope: meta.partition-function.sql
     - include: immediately-pop
 
+  tsql-maybe-create-partition-object-other:
+    - match: \b(?i:partition)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
   tsql-maybe-create-partition-object-scheme:
-    - meta_scope: meta.partition-scheme.sql
+    - match: \b(?i:partition)\b
+      scope: meta.partition-scheme.sql keyword.other.noun.sql
+      set: tsql-maybe-create-partition-object-scheme-noun
+    - match: (?=\S)
+      fail: tsql-create-partition-object
+
+  tsql-maybe-create-partition-object-scheme-noun:
+    - meta_content_scope: meta.partition-scheme.sql
     - match: \b(?i:scheme)\b
       scope: keyword.other.noun.sql
       set:
@@ -2147,7 +2231,7 @@ contexts:
 
   tsql-partition-scheme-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.partition-scheme.sql
+    - meta_scope: meta.partition-scheme.sql
     - include: immediately-pop
 
 ###[ DDL CREATE QUEUE STATEMENTS ]#############################################
@@ -2378,11 +2462,6 @@ contexts:
   tsql-resource-pool-meta:
     - meta_include_prototype: false
     - meta_scope: meta.resource-pool.sql
-    - include: immediately-pop
-
-  tsql-resource-pool-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.resource-pool.sql
     - include: immediately-pop
 
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
@@ -2999,17 +3078,23 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-workload-group-transact-sql
     # <workload group statement> ::= <create workload group statement> | <alter workload group statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-workload-group-transact-sql
-    - match: \b(?i:workload)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:workload)\b)
       pop: 1
       branch_point: tsql-create-workload
       branch:
         - tsql-maybe-create-workload-classifier
         - tsql-maybe-create-workload-group
-        - immediately-pop
+        - tsql-maybe-create-workload-other
 
   tsql-maybe-create-workload-classifier:
-    - meta_scope: meta.workload-classifier.sql
+    - match: \b(?i:workload)\b
+      scope: meta.workload-classifier.sql keyword.other.noun.sql
+      set: tsql-maybe-create-workload-classifier-noun
+    - match: (?=\S)
+      fail: tsql-create-workload
+
+  tsql-maybe-create-workload-classifier-noun:
+    - meta_content_scope: meta.workload-classifier.sql
     - match: \b(?i:classifier)\b
       scope: keyword.other.noun.sql
       set:
@@ -3026,15 +3111,22 @@ contexts:
 
   tsql-workload-classifier-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.workload-classifier.sql
+    - meta_scope: meta.workload-classifier.sql
     - include: immediately-pop
 
   tsql-maybe-create-workload-group:
-    - meta_scope: meta.workload-group.sql
+    - match: \b(?i:workload)\b
+      scope: meta.workload-group.sql keyword.other.noun.sql
+      set: tsql-maybe-create-workload-group-noun
+    - match: (?=\S)
+      fail: tsql-create-workload
+
+  tsql-maybe-create-workload-group-noun:
+    - meta_content_scope: meta.workload-group.sql
     - match: \b(?i:group)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-workload-group-content-meta
+        - tsql-workload-group-meta
         - tsql-inside-create-workload-group-statement
         - expect-other-creation-name
     - match: (?=\S)
@@ -3089,15 +3181,16 @@ contexts:
       scope: keyword.other.noun.sql
       set: maybe-other-name
 
-  tsql-workload-group-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.workload-group.sql
-    - include: immediately-pop
-
   tsql-workload-group-meta:
     - meta_include_prototype: false
     - meta_scope: meta.workload-group.sql
     - include: immediately-pop
+
+  tsql-maybe-create-workload-other:
+    - match: \b(?i:workload)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL CREATE XML SCHEMA COLLECTION STATEMENTS ]#############################
 
@@ -3112,11 +3205,6 @@ contexts:
   tsql-inside-create-xml-schema-collection-statement:
     - include: inside-create-common-statement
 
-  tsql-xml-schema-collection-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.xml-schema-collection.sql
-    - include: immediately-pop
-
   tsql-xml-schema-collection-meta:
     - meta_include_prototype: false
     - meta_scope: meta.xml-schema-collection.sql
@@ -3126,37 +3214,49 @@ contexts:
 
   tsql-create-xml:
     # CREATE XML { INDEX | SCHEMA COLLECTION } (see the statement of each object)
-    - match: \b(?i:xml)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:xml)\b)
       pop: 1
       branch_point: tsql-create-xml
       branch:
         - tsql-maybe-create-xml-schema-collection
         - tsql-maybe-create-xml-index
-        - immediately-pop
+        - tsql-maybe-create-xml-other
 
   tsql-maybe-create-xml-index:
-    - meta_scope: meta.index.sql
-    - match: \b(?i:index)\b
-      scope: keyword.other.noun.sql
-      set:
-        - index-content-meta
-        - inside-create-index-statement
-        - expect-index-creation-name
-        - maybe-if-exists-clause
-        - maybe-index-modifier
+    - match: \b(?i:xml)\b
+      scope: meta.index.sql keyword.other.noun.sql
+      set: tsql-maybe-create-xml-index-noun
     - match: (?=\S)
       fail: tsql-create-xml
 
+  tsql-maybe-create-xml-index-noun:
+    - meta_content_scope: meta.index.sql
+    - include: create-index
+    - match: (?=\S)
+      fail: tsql-create-xml
+
+  tsql-maybe-create-xml-other:
+    - match: \b(?i:xml)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
   tsql-maybe-create-xml-schema-collection:
+    - match: \b(?i:xml)\b
+      scope: meta.xml-schema-collection.sql keyword.other.noun.sql
+      set: tsql-maybe-create-xml-schema-collection-noun
+    - match: (?=\S)
+      fail: tsql-create-xml
+
+  tsql-maybe-create-xml-schema-collection-noun:
     # <create xml schema collection statement> ::= CREATE XML SCHEMA COLLECTION
     #   [ <schema name> . ] <schema collection name> AS <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-xml-schema-collection-transact-sql
-    - meta_scope: meta.xml-schema-collection.sql
+    - meta_content_scope: meta.xml-schema-collection.sql
     - match: \b(?i:schema)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-xml-schema-collection-content-meta
+        - tsql-xml-schema-collection-meta
         - tsql-maybe-create-schema-collection-keyword
     - match: (?=\S)
       fail: tsql-create-xml
@@ -3231,17 +3331,15 @@ contexts:
     - include: drop-type
 
   tsql-drop-target-prefixes:
-    - match: \b(?i:fulltext)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:fulltext)\b)
       pop: 1
       branch_point: tsql-drop-fulltext
       branch:
         - tsql-maybe-drop-fulltext-catalog
         - tsql-maybe-drop-fulltext-index
         - tsql-maybe-drop-fulltext-stoplist
-        - immediately-pop
-    - match: \b(?i:database)\b
-      scope: keyword.other.noun.sql
+        - tsql-maybe-drop-fulltext-other
+    - match: (?=\b(?i:database)\b)
       pop: 1
       branch_point: tsql-drop-database
       branch:
@@ -3249,14 +3347,13 @@ contexts:
         - tsql-maybe-drop-database-scoped-credential
         - tsql-maybe-drop-database-encryption-key
         - tsql-maybe-drop-plain-database
-    - match: \b(?i:server)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:server)\b)
       pop: 1
       branch_point: tsql-drop-server
       branch:
         - tsql-maybe-drop-server-audit
         - tsql-maybe-drop-server-role
-        - immediately-pop
+        - tsql-maybe-drop-server-other
     - match: \b(?i:application)\b
       scope: meta.role.sql keyword.other.noun.sql
       set: tsql-maybe-drop-application-role
@@ -3267,125 +3364,155 @@ contexts:
     - include: else-pop
 
   tsql-maybe-drop-database-audit-specification:
-    - meta_scope: meta.audit.sql
+    - match: \b(?i:database)\b
+      scope: meta.audit.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-database-audit-specification-noun
+    - match: (?=\S)
+      fail: tsql-drop-database
+
+  tsql-maybe-drop-database-audit-specification-noun:
+    - meta_content_scope: meta.audit.sql
     - match: \b(?i:audit)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-audit-content-meta
-        - tsql-maybe-drop-database-audit-specification-keyword
+      scope: meta.audit.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-database-audit-specification-keyword
     - match: (?=\S)
       fail: tsql-drop-database
 
   tsql-maybe-drop-database-audit-specification-keyword:
+    - meta_content_scope: meta.audit.sql
     - match: \b(?i:specification)\b
       scope: keyword.other.noun.sql
       set:
+        - tsql-audit-meta
         - inside-drop-common-statement
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-drop-database
 
   tsql-maybe-drop-database-encryption-key:
-    - meta_scope: meta.key.sql
+    - match: \b(?i:database)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-database-encryption-key-noun
+    - match: (?=\S)
+      fail: tsql-drop-database
+
+  tsql-maybe-drop-database-encryption-key-noun:
+    - meta_content_scope: meta.key.sql
     - match: \b(?i:encryption)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-key-content-meta
-        - tsql-maybe-drop-database-encryption-key-keyword
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-database-encryption-key-keyword
     - match: (?=\S)
       fail: tsql-drop-database
 
   tsql-maybe-drop-database-encryption-key-keyword:
+    - meta_content_scope: meta.key.sql
     - match: \b(?i:key)\b
       scope: keyword.other.noun.sql
       set:
+        - tsql-key-meta
         - tsql-inside-database-encryption-key-statement
     - match: (?=\S)
       fail: tsql-drop-database
 
   tsql-maybe-drop-database-scoped-credential:
-    - meta_scope: meta.credential.sql
+    - match: \b(?i:database)\b
+      scope: meta.credential.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-database-scoped-credential-noun
+    - match: (?=\S)
+      fail: tsql-drop-database
+
+  tsql-maybe-drop-database-scoped-credential-noun:
+    - meta_content_scope: meta.credential.sql
     - match: \b(?i:scoped)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-credential-content-meta
-        - tsql-maybe-drop-database-scoped-credential-keyword
+      scope: meta.credential.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-database-scoped-credential-keyword
     - match: (?=\S)
       fail: tsql-drop-database
 
   tsql-maybe-drop-database-scoped-credential-keyword:
-    - match: \b(?i:credential)\b
-      scope: keyword.other.noun.sql
-      set:
-        - inside-drop-common-statement
-        - maybe-other-name
+    - meta_content_scope: meta.credential.sql
+    - include: tsql-drop-credential
     - match: (?=\S)
       fail: tsql-drop-database
 
   tsql-maybe-drop-fulltext-catalog:
-    - meta_scope: meta.catalog.sql
-    - match: \b(?i:catalog)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-catalog-content-meta
-        - inside-drop-common-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
+    - match: \b(?i:fulltext)\b
+      scope: meta.catalog.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-fulltext-catalog-noun
+    - match: (?=\S)
+      fail: tsql-drop-fulltext
+
+  tsql-maybe-drop-fulltext-catalog-noun:
+    - meta_content_scope: meta.catalog.sql
+    - include: tsql-drop-catalog
     - match: (?=\S)
       fail: tsql-drop-fulltext
 
   tsql-maybe-drop-fulltext-index:
-    - meta_scope: meta.index.sql
-    - match: \b(?i:index)\b
-      scope: keyword.other.noun.sql
-      set:
-        - index-content-meta
-        - inside-drop-index-statement
-        - expect-index-name
-        - maybe-if-exists-clause
-        - maybe-index-modifier
+    - match: \b(?i:fulltext)\b
+      scope: meta.index.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-fulltext-index-noun
     - match: (?=\S)
       fail: tsql-drop-fulltext
 
-  tsql-maybe-drop-fulltext-stoplist:
-    - meta_scope: meta.fulltext-stoplist.sql
-    - match: \b(?i:stoplist)\b
+  tsql-maybe-drop-fulltext-index-noun:
+    - meta_content_scope: meta.index.sql
+    - include: drop-index
+    - match: (?=\S)
+      fail: tsql-drop-fulltext
+
+  tsql-maybe-drop-fulltext-other:
+    - match: \b(?i:fulltext)\b
       scope: keyword.other.noun.sql
-      set:
-        - tsql-fulltext-stoplist-content-meta
-        - inside-drop-common-statement
-        - maybe-other-name
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-drop-fulltext-stoplist:
+    - match: \b(?i:fulltext)\b
+      scope: meta.fulltext-stoplist.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-fulltext-stoplist-noun
+    - match: (?=\S)
+      fail: tsql-drop-fulltext
+
+  tsql-maybe-drop-fulltext-stoplist-noun:
+    - meta_content_scope: meta.fulltext-stoplist.sql
+    - include: tsql-drop-fulltext-stoplist
     - match: (?=\S)
       fail: tsql-drop-fulltext
 
   tsql-maybe-drop-plain-database:
-    - meta_scope: meta.schema.sql
-    - match: ''
-      set:
-        - schema-content-meta
-        - inside-drop-schema-statement
-        - expect-database-name
-        - maybe-if-exists-clause
+    - include: drop-schema
+    - include: else-pop
 
   tsql-maybe-drop-server-audit:
-    - meta_scope: meta.audit.sql
-    - match: \b(?i:audit)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-audit-content-meta
-        - tsql-maybe-drop-audit-specification-keyword
+    - match: \b(?i:server)\b
+      scope: meta.audit.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-server-audit-noun
     - match: (?=\S)
       fail: tsql-drop-server
 
-  tsql-maybe-drop-server-role:
-    - meta_scope: meta.role.sql
-    - match: \b(?i:role)\b
+  tsql-maybe-drop-server-audit-noun:
+    - meta_content_scope: meta.audit.sql
+    - include: tsql-drop-audit
+    - match: (?=\S)
+      fail: tsql-drop-server
+
+  tsql-maybe-drop-server-other:
+    - match: \b(?i:server)\b
       scope: keyword.other.noun.sql
-      set:
-        - role-content-meta
-        - inside-drop-role-statement
-        - expect-role-name
-        - maybe-if-exists-clause
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-drop-server-role:
+    - match: \b(?i:server)\b
+      scope: meta.role.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-server-role-noun
+    - match: (?=\S)
+      fail: tsql-drop-server
+
+  tsql-maybe-drop-server-role-noun:
+    - meta_content_scope: meta.role.sql
+    - include: drop-role
     - match: (?=\S)
       fail: tsql-drop-server
 
@@ -3610,17 +3737,23 @@ contexts:
     #   ON { SERVER | DATABASE }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-event-notification-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-event-session-transact-sql
-    - match: \b(?i:event)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:event)\b)
       pop: 1
       branch_point: tsql-drop-event
       branch:
         - tsql-maybe-drop-event-notification
         - tsql-maybe-drop-event-session
-        - immediately-pop
+        - tsql-maybe-drop-event-other
 
   tsql-maybe-drop-event-notification:
-    - meta_scope: meta.event-notification.sql
+    - match: \b(?i:event)\b
+      scope: meta.event-notification.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-event-notification-noun
+    - match: (?=\S)
+      fail: tsql-drop-event
+
+  tsql-maybe-drop-event-notification-noun:
+    - meta_content_scope: meta.event-notification.sql
     - match: \b(?i:notification)\b
       scope: keyword.other.noun.sql
       set:
@@ -3630,12 +3763,25 @@ contexts:
     - match: (?=\S)
       fail: tsql-drop-event
 
+  tsql-maybe-drop-event-other:
+    - match: \b(?i:event)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
   tsql-maybe-drop-event-session:
-    - meta_scope: meta.event-session.sql
+    - match: \b(?i:event)\b
+      scope: meta.event-session.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-event-session-noun
+    - match: (?=\S)
+      fail: tsql-drop-event
+
+  tsql-maybe-drop-event-session-noun:
+    - meta_content_scope: meta.event-session.sql
     - match: \b(?i:session)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-event-session-content-meta
+        - tsql-event-session-meta
         - tsql-inside-drop-event-statement
         - maybe-other-name
     - match: (?=\S)
@@ -3654,8 +3800,7 @@ contexts:
   tsql-drop-external:
     # DROP EXTERNAL { DATA SOURCE | FILE FORMAT | LANGUAGE | LIBRARY | MODEL | RESOURCE POOL
     #   | TABLE } (see the statement of each object)
-    - match: \b(?i:external)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:external)\b)
       pop: 1
       branch_point: tsql-drop-external
       branch:
@@ -3666,87 +3811,132 @@ contexts:
         - tsql-maybe-drop-external-library
         - tsql-maybe-drop-external-model
         - tsql-maybe-drop-external-resource-pool
-        - immediately-pop
+        - tsql-maybe-drop-external-other
 
   tsql-maybe-drop-external-data-source:
-    - meta_scope: meta.data-source.sql
+    - match: \b(?i:external)\b
+      scope: meta.data-source.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-external-data-source-noun
+    - match: (?=\S)
+      fail: tsql-drop-external
+
+  tsql-maybe-drop-external-data-source-noun:
+    - meta_content_scope: meta.data-source.sql
     - match: \b(?i:data)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-data-source-content-meta
+        - tsql-data-source-meta
         - tsql-maybe-drop-data-source-keyword
     - match: (?=\S)
       fail: tsql-drop-external
 
   tsql-maybe-drop-external-file-format:
-    - meta_scope: meta.file-format.sql
+    - match: \b(?i:external)\b
+      scope: meta.file-format.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-external-file-format-noun
+    - match: (?=\S)
+      fail: tsql-drop-external
+
+  tsql-maybe-drop-external-file-format-noun:
+    - meta_content_scope: meta.file-format.sql
     - match: \b(?i:file)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-file-format-content-meta
+        - tsql-file-format-meta
         - tsql-maybe-drop-file-format-keyword
     - match: (?=\S)
       fail: tsql-drop-external
 
   tsql-maybe-drop-external-language:
+    - match: \b(?i:external)\b
+      scope: meta.language.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-external-language-noun
+    - match: (?=\S)
+      fail: tsql-drop-external
+
+  tsql-maybe-drop-external-language-noun:
     # <drop external language statement> ::= DROP EXTERNAL LANGUAGE <language name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-language-transact-sql
-    - meta_scope: meta.language.sql
+    - meta_content_scope: meta.language.sql
     - match: \b(?i:language)\b
       scope: keyword.other.noun.sql
       set:
-        - language-content-meta
+        - language-meta
         - inside-drop-common-statement
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-drop-external
 
   tsql-maybe-drop-external-library:
+    - match: \b(?i:external)\b
+      scope: meta.library.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-external-library-noun
+    - match: (?=\S)
+      fail: tsql-drop-external
+
+  tsql-maybe-drop-external-library-noun:
     # <drop external library statement> ::= DROP EXTERNAL LIBRARY <library name>
     #   [ AUTHORIZATION <role name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-library-transact-sql
-    - meta_scope: meta.library.sql
+    - meta_content_scope: meta.library.sql
     - match: \b(?i:library)\b
       scope: keyword.other.noun.sql
       set:
-        - library-content-meta
+        - library-meta
         - tsql-inside-drop-library-statement
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-drop-external
 
   tsql-maybe-drop-external-model:
+    - match: \b(?i:external)\b
+      scope: meta.model.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-external-model-noun
+    - match: (?=\S)
+      fail: tsql-drop-external
+
+  tsql-maybe-drop-external-model-noun:
     # <drop external model statement> ::= DROP EXTERNAL MODEL <external model name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-external-model-transact-sql
-    - meta_scope: meta.model.sql
+    - meta_content_scope: meta.model.sql
     - match: \b(?i:model)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-model-content-meta
+        - tsql-model-meta
         - inside-drop-common-statement
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-drop-external
 
-  tsql-maybe-drop-external-resource-pool:
-    - meta_scope: meta.resource-pool.sql
-    - match: \b(?i:resource)\b
+  tsql-maybe-drop-external-other:
+    - match: \b(?i:external)\b
       scope: keyword.other.noun.sql
-      set:
-        - tsql-resource-pool-content-meta
-        - tsql-maybe-drop-resource-pool-keyword
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-drop-external-resource-pool:
+    - match: \b(?i:external)\b
+      scope: meta.resource-pool.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-external-resource-pool-noun
+    - match: (?=\S)
+      fail: tsql-drop-external
+
+  tsql-maybe-drop-external-resource-pool-noun:
+    - meta_content_scope: meta.resource-pool.sql
+    - include: tsql-drop-resource-pool
     - match: (?=\S)
       fail: tsql-drop-external
 
   tsql-maybe-drop-external-table:
-    - meta_scope: meta.table.sql
-    - match: \b(?i:table)\b
-      scope: keyword.other.noun.sql
-      set:
-        - table-content-meta
-        - inside-drop-table-statement
-        - expect-table-name
-        - maybe-if-exists-clause
+    - match: \b(?i:external)\b
+      scope: meta.table.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-external-table-noun
+    - match: (?=\S)
+      fail: tsql-drop-external
+
+  tsql-maybe-drop-external-table-noun:
+    - meta_content_scope: meta.table.sql
+    - include: drop-table
     - match: (?=\S)
       fail: tsql-drop-external
 
@@ -4077,17 +4267,23 @@ contexts:
     # <drop workload group statement> ::= DROP WORKLOAD GROUP <group name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-workload-classifier-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-workload-group-transact-sql
-    - match: \b(?i:workload)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:workload)\b)
       pop: 1
       branch_point: tsql-drop-workload
       branch:
         - tsql-maybe-drop-workload-classifier
         - tsql-maybe-drop-workload-group
-        - immediately-pop
+        - tsql-maybe-drop-workload-other
 
   tsql-maybe-drop-workload-classifier:
-    - meta_scope: meta.workload-classifier.sql
+    - match: \b(?i:workload)\b
+      scope: meta.workload-classifier.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-workload-classifier-noun
+    - match: (?=\S)
+      fail: tsql-drop-workload
+
+  tsql-maybe-drop-workload-classifier-noun:
+    - meta_content_scope: meta.workload-classifier.sql
     - match: \b(?i:classifier)\b
       scope: keyword.other.noun.sql
       set:
@@ -4098,15 +4294,28 @@ contexts:
       fail: tsql-drop-workload
 
   tsql-maybe-drop-workload-group:
-    - meta_scope: meta.workload-group.sql
+    - match: \b(?i:workload)\b
+      scope: meta.workload-group.sql keyword.other.noun.sql
+      set: tsql-maybe-drop-workload-group-noun
+    - match: (?=\S)
+      fail: tsql-drop-workload
+
+  tsql-maybe-drop-workload-group-noun:
+    - meta_content_scope: meta.workload-group.sql
     - match: \b(?i:group)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-workload-group-content-meta
+        - tsql-workload-group-meta
         - inside-drop-common-statement
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-drop-workload
+
+  tsql-maybe-drop-workload-other:
+    - match: \b(?i:workload)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL DROP XML SCHEMA COLLECTION STATEMENTS ]###############################
 
@@ -4179,8 +4388,7 @@ contexts:
       set: inside-grant-statement
 
   tsql-alter-target-prefixes:
-    - match: \b(?i:database)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:database)\b)
       pop: 1
       branch_point: tsql-alter-database
       branch:
@@ -4189,15 +4397,14 @@ contexts:
         - tsql-maybe-alter-database-scoped-configuration
         - tsql-maybe-alter-database-encryption-key
         - tsql-maybe-alter-plain-database
-    - match: \b(?i:server)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:server)\b)
       pop: 1
       branch_point: tsql-alter-server
       branch:
         - tsql-maybe-alter-server-audit
         - tsql-maybe-alter-server-role
         - tsql-maybe-alter-server-configuration
-        - immediately-pop
+        - tsql-maybe-alter-server-other
     - match: \b(?i:application)\b
       scope: meta.role.sql keyword.other.noun.sql
       set: tsql-maybe-alter-application-role
@@ -4208,117 +4415,144 @@ contexts:
     - include: else-pop
 
   tsql-maybe-alter-database-audit-specification:
-    - meta_scope: meta.audit.sql
+    - match: \b(?i:database)\b
+      scope: meta.audit.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-database-audit-specification-noun
+    - match: (?=\S)
+      fail: tsql-alter-database
+
+  tsql-maybe-alter-database-audit-specification-noun:
+    - meta_content_scope: meta.audit.sql
     - match: \b(?i:audit)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-audit-content-meta
-        - tsql-maybe-alter-database-audit-specification-keyword
+      scope: meta.audit.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-database-audit-specification-keyword
     - match: (?=\S)
       fail: tsql-alter-database
 
   tsql-maybe-alter-database-audit-specification-keyword:
+    - meta_content_scope: meta.audit.sql
     - match: \b(?i:specification)\b
       scope: keyword.other.noun.sql
       set:
+        - tsql-audit-meta
         - tsql-inside-alter-audit-specification-statement
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-alter-database
 
   tsql-maybe-alter-database-encryption-key:
-    - meta_scope: meta.key.sql
+    - match: \b(?i:database)\b
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-database-encryption-key-noun
+    - match: (?=\S)
+      fail: tsql-alter-database
+
+  tsql-maybe-alter-database-encryption-key-noun:
+    - meta_content_scope: meta.key.sql
     - match: \b(?i:encryption)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-key-content-meta
-        - tsql-maybe-alter-database-encryption-key-keyword
+      scope: meta.key.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-database-encryption-key-keyword
     - match: (?=\S)
       fail: tsql-alter-database
 
   tsql-maybe-alter-database-encryption-key-keyword:
+    - meta_content_scope: meta.key.sql
     - match: \b(?i:key)\b
       scope: keyword.other.noun.sql
       set:
+        - tsql-key-meta
         - tsql-inside-database-encryption-key-statement
     - match: (?=\S)
       fail: tsql-alter-database
 
   tsql-maybe-alter-database-scoped-configuration:
-    - meta_scope: meta.configuration.sql
+    - match: \b(?i:database)\b
+      scope: meta.configuration.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-database-scoped-configuration-noun
+    - match: (?=\S)
+      fail: tsql-alter-database
+
+  tsql-maybe-alter-database-scoped-configuration-noun:
+    - meta_content_scope: meta.configuration.sql
     - match: \b(?i:scoped)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-configuration-content-meta
-        - tsql-maybe-alter-database-scoped-configuration-keyword
+      scope: meta.configuration.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-database-scoped-configuration-keyword
     - match: (?=\S)
       fail: tsql-alter-database
 
   tsql-maybe-alter-database-scoped-configuration-keyword:
-    - match: \b(?i:configuration)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-inside-alter-configuration-statement
+    - meta_content_scope: meta.configuration.sql
+    - include: tsql-alter-configuration
     - match: (?=\S)
       fail: tsql-alter-database
 
   tsql-maybe-alter-database-scoped-credential:
-    - meta_scope: meta.credential.sql
+    - match: \b(?i:database)\b
+      scope: meta.credential.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-database-scoped-credential-noun
+    - match: (?=\S)
+      fail: tsql-alter-database
+
+  tsql-maybe-alter-database-scoped-credential-noun:
+    - meta_content_scope: meta.credential.sql
     - match: \b(?i:scoped)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-credential-content-meta
-        - tsql-maybe-alter-database-scoped-credential-keyword
+      scope: meta.credential.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-database-scoped-credential-keyword
     - match: (?=\S)
       fail: tsql-alter-database
 
   tsql-maybe-alter-database-scoped-credential-keyword:
-    - match: \b(?i:credential)\b
-      scope: keyword.other.noun.sql
-      set:
-        - inside-alter-other-statement
-        - maybe-other-name
+    - meta_content_scope: meta.credential.sql
+    - include: tsql-alter-credential
     - match: (?=\S)
       fail: tsql-alter-database
 
   tsql-maybe-alter-plain-database:
-    - meta_scope: meta.schema.sql
-    - match: ''
-      set:
-        - schema-content-meta
-        - inside-alter-schema-statement
-        - expect-alter-schema-name
-        - maybe-if-exists-clause
+    - include: alter-schema
+    - include: else-pop
 
   tsql-maybe-alter-server-audit:
-    - meta_scope: meta.audit.sql
-    - match: \b(?i:audit)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-audit-content-meta
-        - tsql-maybe-alter-audit-specification-keyword
+    - match: \b(?i:server)\b
+      scope: meta.audit.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-server-audit-noun
+    - match: (?=\S)
+      fail: tsql-alter-server
+
+  tsql-maybe-alter-server-audit-noun:
+    - meta_content_scope: meta.audit.sql
+    - include: tsql-alter-audit
     - match: (?=\S)
       fail: tsql-alter-server
 
   tsql-maybe-alter-server-configuration:
-    - meta_scope: meta.configuration.sql
-    - match: \b(?i:configuration)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-configuration-content-meta
-        - tsql-inside-alter-configuration-statement
+    - match: \b(?i:server)\b
+      scope: meta.configuration.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-server-configuration-noun
     - match: (?=\S)
       fail: tsql-alter-server
 
-  tsql-maybe-alter-server-role:
-    - meta_scope: meta.role.sql
-    - match: \b(?i:role)\b
+  tsql-maybe-alter-server-configuration-noun:
+    - meta_content_scope: meta.configuration.sql
+    - include: tsql-alter-configuration
+    - match: (?=\S)
+      fail: tsql-alter-server
+
+  tsql-maybe-alter-server-other:
+    - match: \b(?i:server)\b
       scope: keyword.other.noun.sql
-      set:
-        - role-content-meta
-        - inside-alter-role-statement
-        - expect-alter-role-name
-        - maybe-if-exists-clause
+      pop: 1
+    - include: else-pop
+
+  tsql-maybe-alter-server-role:
+    - match: \b(?i:server)\b
+      scope: meta.role.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-server-role-noun
+    - match: (?=\S)
+      fail: tsql-alter-server
+
+  tsql-maybe-alter-server-role-noun:
+    - meta_content_scope: meta.role.sql
+    - include: alter-role
     - match: (?=\S)
       fail: tsql-alter-server
 
@@ -4347,17 +4581,23 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-partition-function-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-partition-function-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-partition-scheme-transact-sql
-    - match: \b(?i:partition)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:partition)\b)
       pop: 1
       branch_point: tsql-partition-object
       branch:
         - tsql-maybe-partition-object-function
         - tsql-maybe-partition-object-scheme
-        - immediately-pop
+        - tsql-maybe-partition-object-other
 
   tsql-maybe-partition-object-function:
-    - meta_scope: meta.partition-function.sql
+    - match: \b(?i:partition)\b
+      scope: meta.partition-function.sql keyword.other.noun.sql
+      set: tsql-maybe-partition-object-function-noun
+    - match: (?=\S)
+      fail: tsql-partition-object
+
+  tsql-maybe-partition-object-function-noun:
+    - meta_content_scope: meta.partition-function.sql
     - match: \b(?i:function)\b
       scope: keyword.other.noun.sql
       set:
@@ -4367,8 +4607,21 @@ contexts:
     - match: (?=\S)
       fail: tsql-partition-object
 
+  tsql-maybe-partition-object-other:
+    - match: \b(?i:partition)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
   tsql-maybe-partition-object-scheme:
-    - meta_scope: meta.partition-scheme.sql
+    - match: \b(?i:partition)\b
+      scope: meta.partition-scheme.sql keyword.other.noun.sql
+      set: tsql-maybe-partition-object-scheme-noun
+    - match: (?=\S)
+      fail: tsql-partition-object
+
+  tsql-maybe-partition-object-scheme-noun:
+    - meta_content_scope: meta.partition-scheme.sql
     - match: \b(?i:scheme)\b
       scope: keyword.other.noun.sql
       set:
@@ -4689,11 +4942,6 @@ contexts:
       scope: keyword.other.tsql
     - include: else-pop
 
-  tsql-configuration-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.configuration.sql
-    - include: immediately-pop
-
 ###[ DDL ALTER CREDENTIAL STATEMENTS ]#########################################
 
   tsql-alter-credential:
@@ -4821,8 +5069,7 @@ contexts:
   tsql-alter-external:
     # ALTER EXTERNAL { DATA SOURCE | LANGUAGE | LIBRARY | MODEL | RESOURCE POOL }
     #   (see the statement of each object; no ALTER EXTERNAL FILE FORMAT | TABLE)
-    - match: \b(?i:external)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:external)\b)
       pop: 1
       branch_point: tsql-alter-external
       branch:
@@ -4831,72 +5078,113 @@ contexts:
         - tsql-maybe-alter-external-library
         - tsql-maybe-alter-external-model
         - tsql-maybe-alter-external-resource-pool
-        - immediately-pop
+        - tsql-maybe-alter-external-other
 
   tsql-maybe-alter-external-data-source:
-    - meta_scope: meta.data-source.sql
+    - match: \b(?i:external)\b
+      scope: meta.data-source.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-external-data-source-noun
+    - match: (?=\S)
+      fail: tsql-alter-external
+
+  tsql-maybe-alter-external-data-source-noun:
+    - meta_content_scope: meta.data-source.sql
     - match: \b(?i:data)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-data-source-content-meta
+        - tsql-data-source-meta
         - tsql-maybe-alter-data-source-keyword
     - match: (?=\S)
       fail: tsql-alter-external
 
   tsql-maybe-alter-external-language:
+    - match: \b(?i:external)\b
+      scope: meta.language.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-external-language-noun
+    - match: (?=\S)
+      fail: tsql-alter-external
+
+  tsql-maybe-alter-external-language-noun:
     # <alter external language statement> ::= ALTER EXTERNAL LANGUAGE <language name>
     #   [ AUTHORIZATION <role name> ] { SET <file specification> | ADD <file specification>
     #   | REMOVE PLATFORM { WINDOWS | LINUX } }
     # (<file specification> as in CREATE EXTERNAL LANGUAGE)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-language-transact-sql
-    - meta_scope: meta.language.sql
+    - meta_content_scope: meta.language.sql
     - match: \b(?i:language)\b
       scope: keyword.other.noun.sql
       set:
-        - language-content-meta
+        - language-meta
         - tsql-inside-alter-language-statement
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-alter-external
 
   tsql-maybe-alter-external-library:
+    - match: \b(?i:external)\b
+      scope: meta.library.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-external-library-noun
+    - match: (?=\S)
+      fail: tsql-alter-external
+
+  tsql-maybe-alter-external-library-noun:
     # <alter external library statement> ::= ALTER EXTERNAL LIBRARY <library name>
     #   [ AUTHORIZATION <role name> ] SET <library file specification>
     #   WITH ( LANGUAGE = <language> )
     # <library file specification> ::= ( CONTENT = { <path> | <binary constant> | NONE }
     #   [ , PLATFORM = { WINDOWS | LINUX } ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-library-transact-sql
-    - meta_scope: meta.library.sql
+    - meta_content_scope: meta.library.sql
     - match: \b(?i:library)\b
       scope: keyword.other.noun.sql
       set:
-        - library-content-meta
+        - library-meta
         - tsql-inside-alter-library-statement
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-alter-external
 
   tsql-maybe-alter-external-model:
+    - match: \b(?i:external)\b
+      scope: meta.model.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-external-model-noun
+    - match: (?=\S)
+      fail: tsql-alter-external
+
+  tsql-maybe-alter-external-model-noun:
     # <alter external model statement> ::= ALTER EXTERNAL MODEL <external model name>
     #   SET ( <option> [ , ... ] )
     # (the options of CREATE EXTERNAL MODEL)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-model-transact-sql
-    - meta_scope: meta.model.sql
+    - meta_content_scope: meta.model.sql
     - match: \b(?i:model)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-model-content-meta
+        - tsql-model-meta
         - tsql-inside-alter-model-statement
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-alter-external
 
+  tsql-maybe-alter-external-other:
+    - match: \b(?i:external)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
   tsql-maybe-alter-external-resource-pool:
-    - meta_scope: meta.resource-pool.sql
+    - match: \b(?i:external)\b
+      scope: meta.resource-pool.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-external-resource-pool-noun
+    - match: (?=\S)
+      fail: tsql-alter-external
+
+  tsql-maybe-alter-external-resource-pool-noun:
+    - meta_content_scope: meta.resource-pool.sql
     - match: \b(?i:resource)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-resource-pool-content-meta
+        - tsql-resource-pool-meta
         - tsql-maybe-alter-external-pool-keyword
     - match: (?=\S)
       fail: tsql-alter-external
@@ -4905,28 +5193,36 @@ contexts:
 
   tsql-alter-fulltext:
     # ALTER FULLTEXT { CATALOG | INDEX | STOPLIST } (see the statement of each object)
-    - match: \b(?i:fulltext)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:fulltext)\b)
       pop: 1
       branch_point: tsql-alter-fulltext
       branch:
         - tsql-maybe-alter-fulltext-catalog
         - tsql-maybe-alter-fulltext-index
         - tsql-maybe-alter-fulltext-stoplist
-        - immediately-pop
+        - tsql-maybe-alter-fulltext-other
 
   tsql-maybe-alter-fulltext-catalog:
-    - meta_scope: meta.catalog.sql
-    - match: \b(?i:catalog)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-catalog-content-meta
-        - tsql-inside-alter-catalog-statement
-        - maybe-other-name
+    - match: \b(?i:fulltext)\b
+      scope: meta.catalog.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-fulltext-catalog-noun
+    - match: (?=\S)
+      fail: tsql-alter-fulltext
+
+  tsql-maybe-alter-fulltext-catalog-noun:
+    - meta_content_scope: meta.catalog.sql
+    - include: tsql-alter-catalog
     - match: (?=\S)
       fail: tsql-alter-fulltext
 
   tsql-maybe-alter-fulltext-index:
+    - match: \b(?i:fulltext)\b
+      scope: meta.index.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-fulltext-index-noun
+    - match: (?=\S)
+      fail: tsql-alter-fulltext
+
+  tsql-maybe-alter-fulltext-index-noun:
     # <alter fulltext index statement> ::= ALTER FULLTEXT INDEX ON <table name>
     #   { ENABLE | DISABLE | SET CHANGE_TRACKING [ = ] { MANUAL | AUTO | OFF }
     #   | ADD ( <fulltext column> [ , ... ] ) [ WITH NO POPULATION ]
@@ -4937,25 +5233,38 @@ contexts:
     #   | SET SEARCH PROPERTY LIST [ = ] { OFF | <search property list name> }
     #   [ WITH NO POPULATION ] }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-index-transact-sql
-    - meta_scope: meta.index.sql
+    - meta_content_scope: meta.index.sql
     - match: \b(?i:index)\b
       scope: keyword.other.noun.sql
       set:
-        - index-content-meta
+        - index-meta
         - tsql-inside-alter-fulltext-index-statement
     - match: (?=\S)
       fail: tsql-alter-fulltext
 
+  tsql-maybe-alter-fulltext-other:
+    - match: \b(?i:fulltext)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
   tsql-maybe-alter-fulltext-stoplist:
+    - match: \b(?i:fulltext)\b
+      scope: meta.fulltext-stoplist.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-fulltext-stoplist-noun
+    - match: (?=\S)
+      fail: tsql-alter-fulltext
+
+  tsql-maybe-alter-fulltext-stoplist-noun:
     # <alter fulltext stoplist statement> ::= ALTER FULLTEXT STOPLIST <stoplist name>
     #   { ADD [ N ] <stopword> LANGUAGE <language term>
     #   | DROP { <stopword> LANGUAGE <language term> | ALL LANGUAGE <language term> | ALL } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-fulltext-stoplist-transact-sql
-    - meta_scope: meta.fulltext-stoplist.sql
+    - meta_content_scope: meta.fulltext-stoplist.sql
     - match: \b(?i:stoplist)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-fulltext-stoplist-content-meta
+        - tsql-fulltext-stoplist-meta
         - tsql-inside-alter-fulltext-stoplist-statement
         - maybe-other-name
     - match: (?=\S)
@@ -5265,17 +5574,23 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-governor-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-resource-pool-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-external-resource-pool-transact-sql
-    - match: \b(?i:resource)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:resource)\b)
       pop: 1
       branch_point: tsql-alter-resource
       branch:
         - tsql-maybe-alter-resource-governor
         - tsql-maybe-alter-resource-pool
-        - immediately-pop
+        - tsql-maybe-alter-resource-other
 
   tsql-maybe-alter-resource-governor:
-    - meta_scope: meta.resource-governor.sql
+    - match: \b(?i:resource)\b
+      scope: meta.resource-governor.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-resource-governor-noun
+    - match: (?=\S)
+      fail: tsql-alter-resource
+
+  tsql-maybe-alter-resource-governor-noun:
+    - meta_content_scope: meta.resource-governor.sql
     - match: \b(?i:governor)\b
       scope: keyword.other.noun.sql
       set:
@@ -5312,15 +5627,28 @@ contexts:
 
   tsql-resource-governor-meta:
     - meta_include_prototype: false
-    - meta_content_scope: meta.resource-governor.sql
+    - meta_scope: meta.resource-governor.sql
     - include: immediately-pop
 
+  tsql-maybe-alter-resource-other:
+    - match: \b(?i:resource)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
   tsql-maybe-alter-resource-pool:
-    - meta_scope: meta.resource-pool.sql
+    - match: \b(?i:resource)\b
+      scope: meta.resource-pool.sql keyword.other.noun.sql
+      set: tsql-maybe-alter-resource-pool-noun
+    - match: (?=\S)
+      fail: tsql-alter-resource
+
+  tsql-maybe-alter-resource-pool-noun:
+    - meta_content_scope: meta.resource-pool.sql
     - match: \b(?i:pool)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-resource-pool-content-meta
+        - tsql-resource-pool-meta
         - tsql-inside-alter-resource-pool-statement
         - maybe-other-name
     - match: (?=\S)

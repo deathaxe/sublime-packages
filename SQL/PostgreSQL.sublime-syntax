@@ -105,14 +105,13 @@ contexts:
     - include: expressions
 
   pgsql-create-target-prefixes:
-    - match: \b(?i:foreign)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:foreign)\b)
       pop: 1
       branch_point: pgsql-create-foreign
       branch:
         - pgsql-maybe-create-foreign-data-wrapper-type
         - pgsql-maybe-create-foreign-table
-        - immediately-pop
+        - pgsql-maybe-create-foreign-other
     - match: \b(?i:materialized)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: pgsql-maybe-create-materialized-view
@@ -132,30 +131,36 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-create-foreign-data-wrapper-type:
-    - meta_scope: meta.foreign-data-wrapper.sql
-    - match: \b(?i:data)\b
-      scope: keyword.other.noun.sql
-    - match: \b(?i:wrapper)\b
-      scope: keyword.other.noun.sql
-      set:
-        - pgsql-foreign-data-wrapper-content-meta
-        - pgsql-inside-create-foreign-data-wrapper-statement
-        - expect-other-creation-name
-        - maybe-if-exists-clause
+    - match: \b(?i:foreign)\b
+      scope: meta.foreign-data-wrapper.sql keyword.other.noun.sql
+      set: pgsql-maybe-create-foreign-data-wrapper-type-noun
     - match: (?=\S)
       fail: pgsql-create-foreign
 
-  pgsql-maybe-create-foreign-table:
-    - meta_scope: meta.table.sql
-    - match: \b(?i:table)\b
+  pgsql-maybe-create-foreign-data-wrapper-type-noun:
+    - meta_content_scope: meta.foreign-data-wrapper.sql
+    - match: \b(?i:data)\b
       scope: keyword.other.noun.sql
-      set:
-        - table-content-meta
-        - inside-create-table-statement
-        - maybe-column-declaration-list
-        - maybe-typed-table-clause
-        - expect-table-creation-name
-        - maybe-if-exists-clause
+    - include: pgsql-create-foreign-data-wrapper
+    - match: (?=\S)
+      fail: pgsql-create-foreign
+
+  pgsql-maybe-create-foreign-other:
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-create-foreign-table:
+    - match: \b(?i:foreign)\b
+      scope: meta.table.sql keyword.other.noun.sql
+      set: pgsql-maybe-create-foreign-table-noun
+    - match: (?=\S)
+      fail: pgsql-create-foreign
+
+  pgsql-maybe-create-foreign-table-noun:
+    - meta_content_scope: meta.table.sql
+    - include: create-table
     - match: (?=\S)
       fail: pgsql-create-foreign
 
@@ -487,11 +492,6 @@ contexts:
     - match: \b(?i:options)\b
       scope: keyword.other.sql
       push: pgsql-maybe-parameter-group
-
-  pgsql-foreign-data-wrapper-content-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.foreign-data-wrapper.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
@@ -1577,14 +1577,13 @@ contexts:
     - include: drop-type
 
   pgsql-drop-target-prefixes:
-    - match: \b(?i:foreign)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:foreign)\b)
       pop: 1
       branch_point: pgsql-drop-foreign
       branch:
         - pgsql-maybe-drop-foreign-data-wrapper-type
         - pgsql-maybe-drop-foreign-table
-        - immediately-pop
+        - pgsql-maybe-drop-foreign-other
     - match: \b(?i:materialized)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: pgsql-maybe-drop-materialized-view
@@ -1593,28 +1592,36 @@ contexts:
       set: pgsql-maybe-drop-text-search
 
   pgsql-maybe-drop-foreign-data-wrapper-type:
-    - meta_scope: meta.foreign-data-wrapper.sql
-    - match: \b(?i:data)\b
-      scope: keyword.other.noun.sql
-    - match: \b(?i:wrapper)\b
-      scope: keyword.other.noun.sql
-      set:
-        - pgsql-foreign-data-wrapper-content-meta
-        - inside-drop-common-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
+    - match: \b(?i:foreign)\b
+      scope: meta.foreign-data-wrapper.sql keyword.other.noun.sql
+      set: pgsql-maybe-drop-foreign-data-wrapper-type-noun
     - match: (?=\S)
       fail: pgsql-drop-foreign
 
-  pgsql-maybe-drop-foreign-table:
-    - meta_scope: meta.table.sql
-    - match: \b(?i:table)\b
+  pgsql-maybe-drop-foreign-data-wrapper-type-noun:
+    - meta_content_scope: meta.foreign-data-wrapper.sql
+    - match: \b(?i:data)\b
       scope: keyword.other.noun.sql
-      set:
-        - table-content-meta
-        - inside-drop-table-statement
-        - expect-table-name
-        - maybe-if-exists-clause
+    - include: pgsql-drop-foreign-data-wrapper
+    - match: (?=\S)
+      fail: pgsql-drop-foreign
+
+  pgsql-maybe-drop-foreign-other:
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-drop-foreign-table:
+    - match: \b(?i:foreign)\b
+      scope: meta.table.sql keyword.other.noun.sql
+      set: pgsql-maybe-drop-foreign-table-noun
+    - match: (?=\S)
+      fail: pgsql-drop-foreign
+
+  pgsql-maybe-drop-foreign-table-noun:
+    - meta_content_scope: meta.table.sql
+    - include: drop-table
     - match: (?=\S)
       fail: pgsql-drop-foreign
 
@@ -2077,14 +2084,13 @@ contexts:
     - include: alter-type
 
   pgsql-alter-target-prefixes:
-    - match: \b(?i:foreign)\b
-      scope: keyword.other.noun.sql
+    - match: (?=\b(?i:foreign)\b)
       pop: 1
       branch_point: pgsql-alter-foreign
       branch:
         - pgsql-maybe-alter-foreign-data-wrapper-type
         - pgsql-maybe-alter-foreign-table
-        - immediately-pop
+        - pgsql-maybe-alter-foreign-other
     - match: \b(?i:materialized)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: pgsql-maybe-alter-materialized-view
@@ -2096,27 +2102,36 @@ contexts:
       set: pgsql-maybe-alter-procedural-language
 
   pgsql-maybe-alter-foreign-data-wrapper-type:
-    - meta_scope: meta.foreign-data-wrapper.sql
-    - match: \b(?i:data)\b
-      scope: keyword.other.noun.sql
-    - match: \b(?i:wrapper)\b
-      scope: keyword.other.noun.sql
-      set:
-        - pgsql-foreign-data-wrapper-content-meta
-        - pgsql-inside-alter-foreign-data-wrapper-statement
-        - maybe-other-name
+    - match: \b(?i:foreign)\b
+      scope: meta.foreign-data-wrapper.sql keyword.other.noun.sql
+      set: pgsql-maybe-alter-foreign-data-wrapper-type-noun
     - match: (?=\S)
       fail: pgsql-alter-foreign
 
-  pgsql-maybe-alter-foreign-table:
-    - meta_scope: meta.table.sql
-    - match: \b(?i:table)\b
+  pgsql-maybe-alter-foreign-data-wrapper-type-noun:
+    - meta_content_scope: meta.foreign-data-wrapper.sql
+    - match: \b(?i:data)\b
       scope: keyword.other.noun.sql
-      set:
-        - table-content-meta
-        - inside-alter-table-statement
-        - expect-table-name
-        - maybe-alter-table-if-exists-clause
+    - include: pgsql-alter-foreign-data-wrapper
+    - match: (?=\S)
+      fail: pgsql-alter-foreign
+
+  pgsql-maybe-alter-foreign-other:
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-alter-foreign-table:
+    - match: \b(?i:foreign)\b
+      scope: meta.table.sql keyword.other.noun.sql
+      set: pgsql-maybe-alter-foreign-table-noun
+    - match: (?=\S)
+      fail: pgsql-alter-foreign
+
+  pgsql-maybe-alter-foreign-table-noun:
+    - meta_content_scope: meta.table.sql
+    - include: alter-table
     - match: (?=\S)
       fail: pgsql-alter-foreign
 

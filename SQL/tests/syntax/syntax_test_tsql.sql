@@ -484,6 +484,7 @@ ALTER SERVER;
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^ meta.statement.alter.sql
 --          ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^ keyword.other.noun.sql
 
 -- ALTER EXTERNAL (incomplete)
 ALTER EXTERNAL;
@@ -496,6 +497,7 @@ ALTER RESOURCE;
 -- <- meta.statement.alter.sql
 --^^^^^^^^^^^^ meta.statement.alter.sql
 --            ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^^ keyword.other.noun.sql
 
 -- ALTER XML SCHEMA (incomplete)
 ALTER XML SCHEMA;
@@ -3179,7 +3181,10 @@ ALTER INDEX ix ON t FOR (ADD p = '/a' AS XQUERY 'node()', REMOVE q);
 
 -- ALTER FULLTEXT (incomplete)
 ALTER FULLTEXT;
+-- <- meta.statement.alter.sql
+--^^^^^^^^^^^^ meta.statement.alter.sql
 --            ^ punctuation.terminator.statement.sql - meta.statement
+--    ^^^^^^^^ keyword.other.noun.sql
 
 -- ALTER FULLTEXT INDEX ON <table name> ALTER (incomplete)
 ALTER FULLTEXT INDEX ON t ALTER;
@@ -6932,6 +6937,7 @@ CREATE SERVER;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^ meta.statement.create.sql
 --           ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^ keyword.other.noun.sql
 
 -- CREATE EVENT (incomplete)
 CREATE EVENT;
@@ -6944,6 +6950,7 @@ CREATE PARTITION;
 -- <- meta.statement.create.sql
 --^^^^^^^^^^^^^^ meta.statement.create.sql
 --              ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^^ keyword.other.noun.sql
 
 -- CREATE DATABASE ENCRYPTION (incomplete)
 CREATE DATABASE ENCRYPTION;
@@ -10688,13 +10695,12 @@ CREATE NONCLUSTERED COLUMNSTORE INDEX ix ON dbo.t (a);
 CREATE PRIMARY XML INDEX ix ON t (x);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
---     ^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.index meta.index
---             ^^^ meta.statement.create.sql meta.index.sql meta.index.sql keyword.other.noun.sql
---                ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.index meta.index - meta.group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --                               ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                                  ^ - meta.statement - meta.index - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^ keyword.other.noun.sql
+--             ^^^ keyword.other.noun.sql
 --                 ^^^^^ keyword.other.noun.sql
 --                       ^^ entity.name.struct.index.sql
 --                          ^^ keyword.other.sql
@@ -10708,14 +10714,13 @@ CREATE PRIMARY XML INDEX ix ON t (x);
 CREATE SELECTIVE XML INDEX ix ON t (x) FOR (p = '/a/b');
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
---     ^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.index meta.index
---               ^^^ meta.statement.create.sql meta.index.sql meta.index.sql keyword.other.noun.sql
---                  ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.index meta.index - meta.group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group - meta.index meta.index
 --                                 ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                                    ^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --                                         ^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.index - meta.group
 --     ^^^^^^^^^ keyword.other.noun.sql
+--               ^^^ keyword.other.noun.sql
 --                                     ^^^ keyword.other.sql
 --                                         ^ punctuation.section.group.begin.sql
 --                                          ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -11032,7 +11037,10 @@ CREATE FULLTEXT INDEX ON t (c) KEY INDEX i ON (cat, JOIN);
 
 -- CREATE FULLTEXT (incomplete)
 CREATE FULLTEXT;
+-- <- meta.statement.create.sql
+--^^^^^^^^^^^^^ meta.statement.create.sql
 --             ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^^^^ keyword.other.noun.sql
 
 -- CREATE INDEX <index name> ON <edge table> ( $from_id , $to_id ) ;
 CREATE INDEX ix ON likes ($from_id, $to_id);
@@ -15729,7 +15737,10 @@ SELECT 1;
 
 -- CREATE XML (incomplete)
 CREATE XML;
+-- <- meta.statement.create.sql
+--^^^^^^^^ meta.statement.create.sql
 --        ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^ keyword.other.noun.sql
 
 -- CREATE XML SCHEMA (incomplete)
 CREATE XML SCHEMA;
@@ -17056,6 +17067,7 @@ DROP SERVER;
 -- <- meta.statement.drop.sql
 --^^^^^^^^^ meta.statement.drop.sql
 --         ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^ keyword.other.noun.sql
 
 -- DROP EVENT (incomplete)
 DROP EVENT;
@@ -17068,12 +17080,14 @@ DROP FULLTEXT;
 -- <- meta.statement.drop.sql
 --^^^^^^^^^^^ meta.statement.drop.sql
 --           ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^^^ keyword.other.noun.sql
 
 -- DROP PARTITION (incomplete)
 DROP PARTITION;
 -- <- meta.statement.drop.sql
 --^^^^^^^^^^^^ meta.statement.drop.sql
 --            ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^^^^ keyword.other.noun.sql
 
 -- DROP XML SCHEMA (incomplete)
 DROP XML SCHEMA;
