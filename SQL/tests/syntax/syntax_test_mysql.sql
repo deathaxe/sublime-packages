@@ -480,11 +480,12 @@ INNER JOIN (SELECT * FROM tbl_name) PARTITION (part1, part2, part3) alias
 --                                                                  ^^^^^ meta.alias.table.sql
 
 -- <joined table> ::= INNER JOIN <escaped table reference>
-INNER JOIN {ON tbl_name LEFT OUTER JOIN other1 other2 ON TRUE}
--- <- keyword.other.sql
+INNER JOIN {OJ tbl_name LEFT OUTER JOIN other1 other2 ON TRUE}
+-- <- keyword.other.sql - meta.braces
+-- ^^^^^^^^ - meta.braces
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.braces.mysql
 -- ^^ keyword.other.sql
 --    ^^^^ keyword.other.sql
---         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.braces.mysql
 --         ^ punctuation.section.braces.begin.sql
 --          ^^ keyword.other.sql
 --             ^^^^^^^^ meta.table-name.sql
@@ -1371,6 +1372,50 @@ SELECT a FROM t WHERE b = {t '10:00'} AND c = {x 1;
 --                                    ^^^ keyword.operator.logical.sql
 --                                            ^ punctuation.section.braces.begin.sql
 --                                             ^ keyword.other.sql
+
+-- <escaped table reference> ::= { OJ <table reference> }
+SELECT l.a FROM { OJ left_tbl LEFT OUTER JOIN right_tbl
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.braces
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.braces
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.braces.mysql
+--              ^ punctuation.section.braces.begin.sql
+--                ^^ keyword.other.sql
+--                   ^^^^^^^^ meta.table-name.sql
+--                                            ^^^^^^^^^ meta.table-name.sql
+    ON left_tbl.id = right_tbl.id } WHERE right_tbl.id IS NULL;
+-- <- meta.statement.select.sql meta.braces.mysql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.braces.mysql
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.braces
+--                                                            ^ punctuation.terminator.statement.sql - meta.statement
+--                                ^ punctuation.section.braces.end.sql
+--                                  ^^^^^ keyword.other.sql
+
+-- { OJ <table reference> } (split over lines)
+SELECT * FROM {
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.braces
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.braces
+--            ^ meta.statement.select.sql meta.braces.mysql
+  OJ
+-- <- meta.statement.select.sql meta.braces.mysql
+-- ^ meta.statement.select.sql meta.braces.mysql keyword.other.sql
+  t1 };
+-- <- meta.statement.select.sql meta.braces.mysql
+-- ^^^ meta.statement.select.sql meta.braces.mysql
+--    ^ - meta.statement - meta.braces
+-- ^ meta.table-name.sql
+--   ^ punctuation.section.braces.end.sql
+
+-- { OJ <table reference> } (missing brace)
+SELECT * FROM { OJ t1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.braces
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.braces
+--            ^^^^^^^ meta.statement.select.sql meta.braces.mysql
+--                   ^ punctuation.terminator.statement.sql - meta.statement - meta.braces
+--                 ^^ meta.table-name.sql
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.braces
+-- ^^^^^ meta.statement.select.sql - meta.braces
+--      ^ - meta.statement
 
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';

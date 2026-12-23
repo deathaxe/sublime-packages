@@ -4742,7 +4742,7 @@ contexts:
       scope: punctuation.section.braces.begin.sql
       set:
         - mysql-table-braced-subquery-body
-        - mysql-maybe-on-table
+        - mysql-maybe-oj-keyword
     # <json table> ::= JSON_TABLE ( <expression> , <json path> <json table columns clause> )
     #   [ AS ] <table alias>
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
@@ -4757,8 +4757,9 @@ contexts:
     - meta_prepend: true
     - include: mysql-insert-partition-clauses
 
-  mysql-maybe-on-table:
-    - match: \b(?i:on)\b
+  mysql-maybe-oj-keyword:
+    # see <escaped table reference>
+    - match: \b(?i:oj)\b
       scope: keyword.other.sql
       set: maybe-table-or-subquery
     - include: else-pop
@@ -4766,6 +4767,7 @@ contexts:
   mysql-table-braced-subquery-body:
     - meta_scope: meta.braces.mysql
     - include: braces-end
+    - include: pop-before-terminator
     - include: join-clauses
 
   mysql-table-subquery-begin:
