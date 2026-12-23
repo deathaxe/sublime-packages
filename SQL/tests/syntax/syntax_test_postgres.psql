@@ -1921,6 +1921,18 @@ ALTER ROLE r IN;
 --           ^^ keyword.other.sql
 --             ^ punctuation.terminator.statement.sql
 
+-- ALTER USER <name> (name on the next line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--^^^ meta.statement.alter.sql
+USER
+-- <- meta.statement.alter.sql meta.role.sql keyword.other.noun.sql
+--^^ meta.statement.alter.sql meta.role.sql
+mapping_user;
+-- <- meta.statement.alter.sql meta.role.sql meta.role-name.sql
+--^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+
 -- ----------------------------------------------------------------------------
 -- ALTER ROUTINE statements
 -- ----------------------------------------------------------------------------
@@ -3573,6 +3585,19 @@ ALTER USER MAPPING FOR bob SERVER foo OPTIONS (SET password 'public');
 --                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                  ^ punctuation.section.group.end.sql
 --                                                                   ^ punctuation.terminator.statement.sql
+
+-- ALTER USER MAPPING (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.user-mapping
+--^^^ meta.statement.alter.sql - meta.user-mapping
+USER
+-- <- meta.statement.alter.sql meta.user-mapping.sql keyword.other.noun.sql
+--^^ meta.statement.alter.sql meta.user-mapping.sql
+MAPPING
+-- <- meta.statement.alter.sql meta.user-mapping.sql keyword.other.noun.sql
+--^^^^^ meta.statement.alter.sql meta.user-mapping.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement - meta.user-mapping
 
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
@@ -9804,6 +9829,18 @@ CREATE GROUP g WITH SUPERUSER;
 --                  ^^^^^^^^^ storage.modifier.psql
 --                           ^ punctuation.terminator.statement.sql
 
+-- CREATE USER <name> (name on the next line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--^^^^ meta.statement.create.sql
+USER
+-- <- meta.statement.create.sql meta.role.sql keyword.other.noun.sql
+--^^ meta.statement.create.sql meta.role.sql
+mapping_user;
+-- <- meta.statement.create.sql meta.role.sql entity.name.role.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+
 -- ----------------------------------------------------------------------------
 -- CREATE RULE statements
 -- ----------------------------------------------------------------------------
@@ -12467,6 +12504,19 @@ CREATE USER MAPPING FOR CURRENT_USER SERVER s;
 --                                          ^ meta.other-name.sql
 --                                           ^ punctuation.terminator.statement.sql
 
+-- CREATE USER MAPPING (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.user-mapping
+--^^^^ meta.statement.create.sql - meta.user-mapping
+USER
+-- <- meta.statement.create.sql meta.user-mapping.sql keyword.other.noun.sql
+--^^ meta.statement.create.sql meta.user-mapping.sql
+MAPPING
+-- <- meta.statement.create.sql meta.user-mapping.sql keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql meta.user-mapping.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement - meta.user-mapping
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------
@@ -14697,6 +14747,19 @@ DROP USER MAPPING FOR PUBLIC SERVER s;
 --                                  ^ meta.other-name.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- DROP USER MAPPING (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.user-mapping
+--^^ meta.statement.drop.sql - meta.user-mapping
+USER
+-- <- meta.statement.drop.sql meta.user-mapping.sql keyword.other.noun.sql
+--^^ meta.statement.drop.sql meta.user-mapping.sql
+MAPPING
+-- <- meta.statement.drop.sql meta.user-mapping.sql keyword.other.noun.sql
+--^^^^^ meta.statement.drop.sql meta.user-mapping.sql
+;
+-- <- punctuation.terminator.statement.sql - meta.statement - meta.user-mapping
+
 -- ----------------------------------------------------------------------------
 -- DROP USER statements
 -- ----------------------------------------------------------------------------
@@ -14711,6 +14774,18 @@ DROP USER mapper;
 --   ^^^^ keyword.other.noun.sql
 --        ^^^^^^ meta.role-name.sql
 --              ^ punctuation.terminator.statement.sql
+
+-- DROP USER <name> (name on the next line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^ meta.statement.drop.sql
+USER
+-- <- meta.statement.drop.sql meta.role.sql keyword.other.noun.sql
+--^^ meta.statement.drop.sql meta.role.sql
+mapping_user;
+-- <- meta.statement.drop.sql meta.role.sql meta.role-name.sql
+--^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.role
 
 -- ----------------------------------------------------------------------------
 -- DROP VIEW statements

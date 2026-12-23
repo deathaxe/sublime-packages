@@ -1496,14 +1496,34 @@ contexts:
 
   pgsql-create-user-mapping:
     # (CREATE USER without MAPPING is a role: see create-role)
-    - match: \b(?i:(user)\s+(mapping))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
+    - match: (?=\b(?i:user)\b)
+      pop: 1
+      branch_point: pgsql-create-user
+      branch:
+        - pgsql-maybe-create-user-mapping
+        - pgsql-maybe-create-plain-user
+
+  pgsql-maybe-create-user-mapping:
+    - match: \b(?i:user)\b
+      scope: meta.user-mapping.sql keyword.other.noun.sql
+      set: pgsql-maybe-create-user-mapping-noun
+    - match: (?=\S)
+      fail: pgsql-create-user
+
+  pgsql-maybe-create-user-mapping-noun:
+    - meta_content_scope: meta.user-mapping.sql
+    - match: \b(?i:mapping)\b
+      scope: keyword.other.noun.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
         - maybe-if-exists-clause
+    - match: (?=\S)
+      fail: pgsql-create-user
+
+  pgsql-maybe-create-plain-user:
+    - include: create-role
+    - include: else-pop
 
   pgsql-inside-create-user-mapping-statement:
     # <create user mapping statement> ::= CREATE USER MAPPING [ IF NOT EXISTS ]
@@ -2036,14 +2056,34 @@ contexts:
     #   FOR { <user name> | USER | CURRENT_ROLE | CURRENT_USER | PUBLIC } SERVER <server name>
     # https://www.postgresql.org/docs/current/sql-dropusermapping.html
     # (DROP USER without MAPPING is a role: see drop-role)
-    - match: \b(?i:(user)\s+(mapping))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
+    - match: (?=\b(?i:user)\b)
+      pop: 1
+      branch_point: pgsql-drop-user
+      branch:
+        - pgsql-maybe-drop-user-mapping
+        - pgsql-maybe-drop-plain-user
+
+  pgsql-maybe-drop-user-mapping:
+    - match: \b(?i:user)\b
+      scope: meta.user-mapping.sql keyword.other.noun.sql
+      set: pgsql-maybe-drop-user-mapping-noun
+    - match: (?=\S)
+      fail: pgsql-drop-user
+
+  pgsql-maybe-drop-user-mapping-noun:
+    - meta_content_scope: meta.user-mapping.sql
+    - match: \b(?i:mapping)\b
+      scope: keyword.other.noun.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-drop-user-mapping-statement
         - maybe-if-exists-clause
+    - match: (?=\S)
+      fail: pgsql-drop-user
+
+  pgsql-maybe-drop-plain-user:
+    - include: drop-role
+    - include: else-pop
 
   pgsql-inside-drop-user-mapping-statement:
     - include: pgsql-user-mapping-for-clauses
@@ -3107,13 +3147,33 @@ contexts:
     #   SERVER <server name>
     #   OPTIONS ( [ ADD | SET | DROP ] <option name> [ <expression> ] [ , ... ] )
     # https://www.postgresql.org/docs/current/sql-alterusermapping.html
-    - match: \b(?i:(user)\s+(mapping))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
+    - match: (?=\b(?i:user)\b)
+      pop: 1
+      branch_point: pgsql-alter-user
+      branch:
+        - pgsql-maybe-alter-user-mapping
+        - pgsql-maybe-alter-plain-user
+
+  pgsql-maybe-alter-user-mapping:
+    - match: \b(?i:user)\b
+      scope: meta.user-mapping.sql keyword.other.noun.sql
+      set: pgsql-maybe-alter-user-mapping-noun
+    - match: (?=\S)
+      fail: pgsql-alter-user
+
+  pgsql-maybe-alter-user-mapping-noun:
+    - meta_content_scope: meta.user-mapping.sql
+    - match: \b(?i:mapping)\b
+      scope: keyword.other.noun.sql
       set:
         - pgsql-user-mapping-meta
         - pgsql-inside-create-user-mapping-statement
+    - match: (?=\S)
+      fail: pgsql-alter-user
+
+  pgsql-maybe-alter-plain-user:
+    - include: alter-role
+    - include: else-pop
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
