@@ -18579,6 +18579,14 @@ SELECT a FROM t FOR
 --        ^ punctuation.terminator.statement.sql - meta.statement
 --  ^^^^^^ storage.modifier.sql
 
+-- <column reference> ::= <identifier chain> (qualifiers spelled like type names)
+SELECT date.x, timestamp . y FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                 ^ - meta.statement
+--     ^^^^ meta.column-name.sql
+--             ^^^^^^^^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

@@ -2007,8 +2007,8 @@ contexts:
         - mysql-select-operator
     # <date and time literal> ::= { DATE | TIME | TIMESTAMP } <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-literals.html
-    # (BINARY <expression>: cast operator)
-    - match: \b{{string_prefix_types}}\b(?!\s*\()
+    # (BINARY <expression>: cast operator; date.x is a column name)
+    - match: \b{{string_prefix_types}}\b(?!\s*[(.])
       scope: storage.type.sql
       push: mysql-maybe-select-operand-list
     - match: '{{character_set_introducer}}'
@@ -5266,7 +5266,8 @@ contexts:
     #   | SECOND_MICROSECOND | MINUTE_MICROSECOND | MINUTE_SECOND | HOUR_MICROSECOND | HOUR_SECOND
     #   | HOUR_MINUTE | DAY_MICROSECOND | DAY_SECOND | DAY_MINUTE | DAY_HOUR | YEAR_MONTH
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
-    - match: \b{{time_units}}(?!\()\b
+    # (no qualifier of a column name, e.g. month.price)
+    - match: \b{{time_units}}(?!\()\b(?!\s*\.)
       scope: keyword.other.unit.sql
 
 ###[ LITERAL STRINGS ]#########################################################

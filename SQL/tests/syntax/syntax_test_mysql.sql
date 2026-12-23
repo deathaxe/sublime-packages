@@ -21581,6 +21581,16 @@ SELECT * FROM t FOR SHARE NOWAIT;
 --                        ^^^^^^ storage.modifier.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- <column reference> ::= <identifier chain> (qualifiers spelled like units and types)
+SELECT month.price, date.x, year . y, time.z FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                 ^ - meta.statement
+--     ^^^^^ meta.column-name.sql
+--                  ^^^^ meta.column-name.sql
+--                          ^^^^ meta.column-name.sql
+--                                    ^^^^ meta.column-name.sql
+
 -- <index hint> ::= USE INDEX FOR JOIN ( <index name> ) (split over lines)
 SELECT * FROM t AS a USE
 -- <- meta.statement.select.sql keyword.other.verb.sql

@@ -8571,7 +8571,8 @@ contexts:
   built-in-types:
     # see <predefined type>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
-    - match: \b{{builtin_type_names}}\b(?={{type_length_args}}|(?!\s*\())
+    # (no qualifier of a column name, e.g. date.year)
+    - match: \b{{builtin_type_names}}\b(?!\s*\.)(?={{type_length_args}}|(?!\s*\())
       scope: storage.type.sql
       push: maybe-type-length-group
     - include: type-modifier-keywords
