@@ -1,4 +1,4 @@
--- SYNTAX TEST "Packages/SQL/tests/syntax/SQL (interpolation test).sublime-syntax"
+-- SYNTAX TEST "Packages/SQL/tests/embedding/SQL (interpolation test).sublime-syntax"
 
 -- FROM <placeholder>
 SELECT a FROM {t};

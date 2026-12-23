@@ -1,4 +1,4 @@
--- SYNTAX TEST "Packages/SQL/tests/syntax/SQL (interpolation jinja test).sublime-syntax"
+-- SYNTAX TEST "Packages/SQL/tests/embedding/SQL (interpolation jinja test).sublime-syntax"
 
 -- output as table name
 SELECT a FROM {{ t }};

@@ -1,4 +1,4 @@
--- SYNTAX TEST "Packages/SQL/tests/syntax/SQL (interpolation braces test).sublime-syntax"
+-- SYNTAX TEST "Packages/SQL/tests/embedding/SQL (interpolation braces test).sublime-syntax"
 
 -- doubled braces are SQL braces
 SELECT a FROM {{ OJ b LEFT JOIN c ON 1 }} WHERE 1;
