@@ -3237,12 +3237,33 @@ contexts:
     #   | LIBRARY STATUS | { FUNCTION | PROCEDURE } STATUS | [ GLOBAL | SESSION ] STATUS
     #   | [ GLOBAL | SESSION ] VARIABLES
     #   | [ EXTENDED ] [ FULL ] TABLES [ { FROM | IN } <database name> ]
-    #   | DATABASES | ...
+    #   | [ STORAGE ] ENGINES | DATABASES | ...
     # https://dev.mysql.com/doc/refman/26.10/en/show.html
     # https://dev.mysql.com/doc/refman/26.10/en/show-binary-log-status.html
     # https://dev.mysql.com/doc/refman/26.10/en/show-library-status.html
     - include: mysql-show-create
     - include: mysql-show-grants-target
+    # <show count statement> ::= SHOW COUNT ( * ) { ERRORS | WARNINGS }
+    # https://dev.mysql.com/doc/refman/26.10/en/show-errors.html
+    # https://dev.mysql.com/doc/refman/26.10/en/show-warnings.html
+    - include: built-in-aggregate-function-calls
+    # <show routine code statement> ::= SHOW { PROCEDURE | FUNCTION } CODE <routine name>
+    # https://dev.mysql.com/doc/refman/26.10/en/show-procedure-code.html
+    # https://dev.mysql.com/doc/refman/26.10/en/show-function-code.html
+    - match: \b(?i:code)\b
+      scope: keyword.other.sql
+      set: expect-function-name
+    # <show parse tree statement> ::= SHOW PARSE_TREE <select statement>
+    # https://dev.mysql.com/doc/refman/26.10/en/show-parse-tree.html
+    - match: \b(?i:parse_tree)\b
+      scope: keyword.other.sql
+      set: maybe-query-statement
+    # <show profile statement> ::= SHOW PROFILE [ <profile type> [ , ... ] ]
+    #   [ FOR QUERY <unsigned integer> ] [ LIMIT <row count> [ OFFSET <row count> ] ]
+    # https://dev.mysql.com/doc/refman/26.10/en/show-profile.html
+    - match: \b(?i:profile)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-profile-type-list
     - match: \b{{show_modifiers}}\b
       scope: storage.modifier.mysql
     # <show columns statement> ::= SHOW [ EXTENDED ] [ FULL ] { COLUMNS | FIELDS }
@@ -3275,6 +3296,17 @@ contexts:
       scope: keyword.other.sql
       push: mysql-show-database-name
     - include: strings
+    - include: else-pop
+
+  mysql-maybe-profile-type-list:
+    # <profile type> ::= ALL | BLOCK IO | CONTEXT SWITCHES | CPU | IPC | MEMORY | PAGE FAULTS
+    #   | SOURCE | SWAPS
+    # https://dev.mysql.com/doc/refman/26.10/en/show-profile.html
+    - match: \b{{profile_types}}\b
+      scope: constant.language.sql
+    - include: comma-separators
+    - match: \b(?i:for|query)\b
+      scope: keyword.other.sql
     - include: else-pop
 
   mysql-maybe-show-from-table:
@@ -5628,14 +5660,16 @@ variables:
   replication_targets: |-
     (?xi: binary | filter | group_replication | logs | replica | replication | slave | source
     | to )
+  profile_types: |-
+    (?xi: all | block | context | cpu | faults | io | ipc | memory | page | source | swaps
+    | switches )
   show_modifiers: (?i:extended|full|global|session)
   show_object_targets: |-
     (?xi: character | charset | collation | databases | engines | event | events | function
-    | library | plugins | procedure | schemas | set | tables | triggers )
+    | library | plugins | procedure | schemas | set | storage | tables | triggers )
   show_targets: |-
     (?xi: binary | binlog | errors | log | logs | mutex | open | privileges | processlist
-    | profile | profiles | relay | relaylog | replica | replicas | status | variables
-    | warnings )
+    | profiles | relay | relaylog | replica | replicas | status | variables | warnings )
 
 ###[ QUERIES ]#################################################################
 

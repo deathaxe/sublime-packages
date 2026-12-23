@@ -24359,6 +24359,98 @@ SHOW
 --     ^^ meta.database-name.sql
 --       ^ punctuation.terminator.statement.sql
 
+-- SHOW [ STORAGE ] ENGINES
+SHOW STORAGE ENGINES;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                  ^ - meta.statement
+--   ^^^^^^^ keyword.other.noun.sql
+--           ^^^^^^^ keyword.other.noun.sql
+
+-- SHOW { PROCEDURE | FUNCTION } CODE <routine name>
+SHOW FUNCTION CODE db.f;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                     ^ - meta.statement
+--   ^^^^^^^^ keyword.other.noun.sql
+--            ^^^^ keyword.other.sql
+--                 ^^^^ meta.procedure-name.sql
+--                   ^ punctuation.accessor.dot.sql
+SHOW PROCEDURE CODE
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--             ^^^^ keyword.other.sql
+  p;
+-- <- meta.statement.show.sql
+-- ^ punctuation.terminator.statement.sql - meta.statement
+SHOW PROCEDURE CODE;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement
+
+-- SHOW COUNT(*) { ERRORS | WARNINGS }
+SHOW COUNT(*) ERRORS;
+-- <- meta.statement.show.sql keyword.other.verb.sql - meta.function-call
+-- ^^ meta.statement.show.sql - meta.function-call
+--   ^^^^^ meta.statement.show.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--        ^^^ meta.statement.show.sql meta.function-call.sql meta.group.sql
+--           ^^^^^^^ meta.statement.show.sql - meta.function-call - meta.group
+--                  ^ - meta.statement
+--            ^^^^^^ keyword.other.sql
+SHOW COUNT(*)
+-- <- meta.statement.show.sql keyword.other.verb.sql - meta.function-call
+-- ^^ meta.statement.show.sql - meta.function-call
+--   ^^^^^ meta.statement.show.sql meta.function-call.sql - meta.group
+--        ^^^ meta.statement.show.sql meta.function-call.sql meta.group.sql
+  WARNINGS;
+-- <- meta.statement.show.sql
+-- ^^^^^^^ meta.statement.show.sql keyword.other.sql
+--        ^ - meta.statement
+
+-- SHOW PROFILE [ <type> [ , ... ] ] [ FOR QUERY <unsigned integer> ] [ LIMIT <row count> [ OFFSET <offset> ] ]
+SHOW PROFILE BLOCK IO, CPU FOR QUERY 2 LIMIT 5 OFFSET 1;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                                                     ^ - meta.statement
+--   ^^^^^^^ keyword.other.sql
+--           ^^^^^ constant.language.sql
+--                 ^^ constant.language.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^^^ constant.language.sql
+--                         ^^^ keyword.other.sql
+--                             ^^^^^ keyword.other.sql
+--                                     ^^^^^ keyword.other.sql
+--                                             ^^^^^^ keyword.other.sql
+SHOW PROFILE CONTEXT SWITCHES,
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--           ^^^^^^^ constant.language.sql
+--                   ^^^^^^^^ constant.language.sql
+    PAGE FAULTS, IPC, MEMORY, SOURCE, SWAPS, ALL;
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                                              ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^ constant.language.sql
+--       ^^^^^^ constant.language.sql
+--               ^^^ constant.language.sql
+--                    ^^^^^^ constant.language.sql
+--                            ^^^^^^ constant.language.sql
+--                                    ^^^^^ constant.language.sql
+--                                           ^^^ constant.language.sql
+
+-- SHOW PARSE_TREE <select statement>
+SHOW PARSE_TREE SELECT a FROM t;
+-- <- meta.statement.show.sql keyword.other.verb.sql - meta.statement.select
+-- ^^^^^^^^^^^^^ meta.statement.show.sql - meta.statement.select
+--              ^^^^^^^^^^^^^^^ meta.statement.show.sql meta.statement.select.sql
+--                             ^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.sql
+--              ^^^^^^ keyword.other.verb.sql
+SHOW PARSE_TREE;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^ meta.statement.show.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SHUTDOWN statements
 -- ----------------------------------------------------------------------------
