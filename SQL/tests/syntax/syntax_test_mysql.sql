@@ -14274,6 +14274,13 @@ GET STACKED DIAGNOSTICS CONDITION 1 @e = MYSQL_ERRNO ;
 --                                     ^ keyword.operator.assignment.sql
 --                                       ^^^^^^^^^^^ variable.language.diagnostics.sql
 
+-- GET followed by something else stays one statement
+GET x y;
+-- <- meta.statement.get.sql
+-- ^^^^ meta.statement.get.sql
+--     ^ punctuation.terminator.statement.sql - meta.statement
+--    ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------

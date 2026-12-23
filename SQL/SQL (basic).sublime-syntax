@@ -4302,7 +4302,7 @@ contexts:
 ###[ DIAGNOSTICS STATEMENTS ]##################################################
 
   get-statement:
-    # used by ANSI SQL, MySQL and PostgreSQL
+    # used by ANSI SQL, MySQL, PostgreSQL and T-SQL
     # <get diagnostics statement> ::= GET [ <which area> ] DIAGNOSTICS
     #   <SQL diagnostics information>
     # <which area> ::= CURRENT | STACKED
@@ -4313,14 +4313,27 @@ contexts:
       scope: keyword.other.verb.sql
       set:
         - get-meta
-        - inside-get-diagnostics-statement
-        - maybe-diagnostics-keyword
+        - inside-get-statement
 
   get-meta:
-    # used by T-SQL
     - meta_include_prototype: false
     - meta_scope: meta.statement.get.sql
     - include: immediately-pop
+
+  inside-get-statement:
+    # <get statement> ::= <get diagnostics statement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-diagnostics-statement
+    # decides by the word after GET: dialects prepend their statements, other
+    # words are plain arguments
+    - match: (?=\S)
+      set: inside-other-get-statement
+
+  get-diagnostics-branch:
+    # see <get diagnostics statement>
+    - match: (?=\b(?i:current|stacked|diagnostics)\b)
+      set:
+        - inside-get-diagnostics-statement
+        - maybe-diagnostics-keyword
 
   inside-get-diagnostics-statement:
     # <SQL diagnostics information> ::= <statement information> | <condition information>
@@ -4367,6 +4380,10 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
+
+  inside-other-get-statement:
+    - include: pop-before-statement-end
+    - include: sql-fragments
 
 ###[ DYNAMIC STATEMENTS ]######################################################
 
@@ -7502,10 +7519,11 @@ contexts:
   descriptor-clause:
     # <using descriptor> ::= USING [ SQL ] DESCRIPTOR <descriptor name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#using-descriptor
-    - match: (?i)\b(?:(sql)\s+)?(descriptor)\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.sql
+    # (sql alone may be a variable name)
+    - match: \b(?i:sql)\b(?=\s+(?i:descriptor)\b|\s*$)
+      scope: keyword.other.sql
+    - match: \b(?i:descriptor)\b
+      scope: keyword.other.sql
       set: maybe-descriptor-name
 
   maybe-descriptor-name:
@@ -7688,6 +7706,21 @@ contexts:
       pop: 1
     - include: else-pop
 
+  json-behavior-clauses:
+    # <json behavior clause> ::= { ERROR | NULL | ... } ON { EMPTY | ERROR | NULL }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-empty-behavior
+    - match: \b(?i:error)\b(?=\s+(?i:on)\b)
+      scope: keyword.other.sql
+    - match: \b(?i:on)\b(?=\s+{{json_behavior_events}}\b)
+      scope: keyword.other.sql
+      push: maybe-json-on-keyword
+
+  maybe-json-on-keyword:
+    - match: \b(?i:empty|error)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: maybe-default-constant
+
   json-input-clauses:
     - match: \b(?i:format)\b
       scope: keyword.other.sql
@@ -7711,21 +7744,6 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
-
-  json-behavior-clauses:
-    # <json behavior clause> ::= { ERROR | NULL | ... } ON { EMPTY | ERROR | NULL }
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-empty-behavior
-    - match: \b(?i:error)\b(?=\s+(?i:on)\b)
-      scope: keyword.other.sql
-    - match: \b(?i:on)\b(?=\s+{{json_behavior_events}}\b)
-      scope: keyword.other.sql
-      push: maybe-json-on-keyword
-
-  maybe-json-on-keyword:
-    - match: \b(?i:empty|error)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: maybe-default-constant
 
   maybe-json-quotes-keyword:
     # see <JSON query quotes behavior>: { KEEP | OMIT } QUOTES [ ON SCALAR STRING ]

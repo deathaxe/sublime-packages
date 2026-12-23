@@ -10547,6 +10547,25 @@ GET SQL DESCRIPTOR d VALUE 1 :t = TYPE , :v = DATA ;
 --                                          ^ keyword.operator.assignment.sql
 --                                            ^^^^ variable.language.descriptor.sql
 
+-- GET followed by something else stays one statement
+GET x y;
+-- <- meta.statement.get.sql
+--^^^^^ meta.statement.get.sql
+--     ^ punctuation.terminator.statement.sql - meta.statement
+--    ^ meta.column-name.sql
+
+-- <get descriptor statement> split after GET
+GET
+-- <- meta.statement.get.sql keyword.other.verb.sql
+--^ meta.statement.get.sql
+SQL
+-- <- meta.statement.get.sql keyword.other.sql
+--^ meta.statement.get.sql
+DESCRIPTOR d :n = COUNT;
+-- <- meta.statement.get.sql keyword.other.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement
+
 -- GET DIAGNOSTICS <simple target specification> = <statement information item name> [ , ... ]
 GET DIAGNOSTICS :n = NUMBER , :r = ROW_COUNT ;
 -- <- meta.statement.get.sql keyword.other.verb.sql

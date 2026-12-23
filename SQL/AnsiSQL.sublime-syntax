@@ -25,7 +25,6 @@ contexts:
     - include: describe-statement
     - include: disconnect-statement
     - include: free-statement
-    - include: get-descriptor-statement
     - include: get-statement
     - include: hold-statement
     - include: pipe-statement
@@ -827,6 +826,20 @@ contexts:
     - include: create-table
     - include: else-pop
 
+###[ DIAGNOSTICS STATEMENTS ]##################################################
+
+  inside-get-statement:
+    # <get statement> ::= <get diagnostics statement> | <get descriptor statement>
+    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
+    #   <get descriptor information>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
+    - meta_prepend: true
+    - include: get-diagnostics-branch
+    - match: (?=\b(?i:sql|descriptor)\b)
+      set:
+        - inside-descriptor-information
+        - maybe-descriptor-clause
+
 ###[ DYNAMIC STATEMENTS ]######################################################
 
   allocate-statement:
@@ -981,18 +994,6 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
-
-  get-descriptor-statement:
-    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
-    #   <get descriptor information>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
-    # (the lookahead tells the dynamic statement from GET DIAGNOSTICS)
-    - match: \b(?i:get)\b(?=\s+(?i:sql|descriptor)\b)
-      scope: keyword.other.verb.sql
-      set:
-        - get-meta
-        - inside-descriptor-information
-        - maybe-descriptor-clause
 
   pipe-statement:
     # <pipe row statement> ::= PIPE ROW <PTF descriptor name>

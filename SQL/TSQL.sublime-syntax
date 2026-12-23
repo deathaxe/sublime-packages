@@ -1750,6 +1750,10 @@ contexts:
         - tsql-maybe-create-column-key
         - tsql-maybe-column-other
 
+  tsql-maybe-column-other:
+    # COLUMN is a noun only before MASTER | ENCRYPTION KEY
+    - include: else-pop
+
   tsql-maybe-create-column-key:
     - match: \b(?i:column)\b
       scope: meta.key.sql keyword.other.noun.sql
@@ -1775,10 +1779,6 @@ contexts:
         - expect-other-creation-name
     - match: (?=\S)
       fail: tsql-create-column
-
-  tsql-maybe-column-other:
-    # COLUMN is a noun only before MASTER | ENCRYPTION KEY
-    - include: else-pop
 
   tsql-maybe-create-key-keyword:
     - match: \b(?i:key)\b
@@ -5989,6 +5989,19 @@ contexts:
         - tsql-maybe-alter-service-master-key
         - tsql-maybe-alter-plain-service
 
+  tsql-maybe-alter-plain-service:
+    - match: \b(?i:service)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-service-meta
+        - tsql-inside-alter-service-statement
+        - maybe-other-name
+    - include: else-pop
+
+  tsql-inside-alter-service-statement:
+    - include: tsql-service-clauses
+    - include: inside-alter-common-statement
+
   tsql-maybe-alter-service-master-key:
     - match: \b(?i:service)\b
       scope: meta.key.sql keyword.other.noun.sql
@@ -6013,19 +6026,6 @@ contexts:
         - tsql-inside-master-key-statement
     - match: (?=\S)
       fail: tsql-alter-service
-
-  tsql-maybe-alter-plain-service:
-    - match: \b(?i:service)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-service-meta
-        - tsql-inside-alter-service-statement
-        - maybe-other-name
-    - include: else-pop
-
-  tsql-inside-alter-service-statement:
-    - include: tsql-service-clauses
-    - include: inside-alter-common-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -7370,6 +7370,18 @@ contexts:
     - match: \b{{cursor_options}}\b
       scope: storage.modifier.tsql
 
+###[ DIAGNOSTICS STATEMENTS ]##################################################
+
+  inside-get-statement:
+    # <get statement> ::= <get conversation group statement>
+    # <get conversation group statement> ::= [ WAITFOR ( ] GET CONVERSATION GROUP
+    #   <local variable> FROM <queue name> [ ) ] [ , TIMEOUT <timeout> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/get-conversation-group-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:conversation)\b
+      scope: keyword.other.noun.sql
+      set: tsql-inside-get-conversation-group-statement
+
 ###[ DYNAMIC STATEMENTS ]######################################################
 
   tsql-execute-statement:
@@ -7536,6 +7548,14 @@ contexts:
 
 ###[ SERVICE BROKER STATEMENTS ]###############################################
 
+  tsql-inside-get-conversation-group-statement:
+    # see <get conversation group statement>
+    - match: \b(?i:conversation|group)\b
+      scope: keyword.other.noun.sql
+    - include: tsql-queue-from-clauses
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
   tsql-service-broker-statement:
     # <send statement> ::= SEND ON CONVERSATION { <conversation handle>
     #   | ( <conversation handle> [ , ... ] ) } [ MESSAGE TYPE <message type name> ]
@@ -7561,15 +7581,8 @@ contexts:
       set:
         - tsql-receive-meta
         - tsql-inside-receive-statement
-    # <get conversation group statement> ::= [ WAITFOR ( ] GET CONVERSATION GROUP
-    #   <local variable> FROM <queue name> [ ) ] [ , TIMEOUT <timeout> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/get-conversation-group-transact-sql
-    # (the lookahead tells it from GET DIAGNOSTICS, which T-SQL lacks)
-    - match: \b(?i:get)\b
-      scope: keyword.other.verb.sql
-      set:
-        - get-meta
-        - tsql-inside-get-conversation-group-statement
+    # see <get conversation group statement>
+    - include: get-statement
     # <begin dialog statement> ::= BEGIN DIALOG [ CONVERSATION ] <local variable>
     #   FROM SERVICE <service name> TO SERVICE <service name>
     #   [ , { <service broker guid> | 'CURRENT DATABASE' } ] [ ON CONTRACT <contract name> ]
@@ -7695,14 +7708,6 @@ contexts:
     - include: onoff-constants
     - include: expressions
     - include: else-pop
-
-  tsql-inside-get-conversation-group-statement:
-    # see <get conversation group statement>
-    - match: \b(?i:conversation|group)\b
-      scope: keyword.other.noun.sql
-    - include: tsql-queue-from-clauses
-    - include: pop-before-statement-end
-    - include: sql-fragments
 
   tsql-inside-move-conversation-statement:
     # see <move conversation statement>

@@ -2937,6 +2937,13 @@ contexts:
         - expect-role-name
     - include: else-pop
 
+###[ DIAGNOSTICS STATEMENTS ]##################################################
+
+  inside-get-statement:
+    # <get statement> ::= <get diagnostics statement>
+    - meta_prepend: true
+    - include: get-diagnostics-branch
+
 ###[ TRANSACTION STATEMENTS ]##################################################
 
   transaction-statement:

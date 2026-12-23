@@ -1504,6 +1504,10 @@ contexts:
         - pgsql-maybe-create-user-mapping
         - pgsql-maybe-create-plain-user
 
+  pgsql-maybe-create-plain-user:
+    - include: create-role
+    - include: else-pop
+
   pgsql-maybe-create-user-mapping:
     - match: \b(?i:user)\b
       scope: meta.user-mapping.sql keyword.other.noun.sql
@@ -1521,10 +1525,6 @@ contexts:
         - maybe-if-exists-clause
     - match: (?=\S)
       fail: pgsql-create-user
-
-  pgsql-maybe-create-plain-user:
-    - include: create-role
-    - include: else-pop
 
   pgsql-inside-create-user-mapping-statement:
     # <create user mapping statement> ::= CREATE USER MAPPING [ IF NOT EXISTS ]
@@ -2064,6 +2064,10 @@ contexts:
         - pgsql-maybe-drop-user-mapping
         - pgsql-maybe-drop-plain-user
 
+  pgsql-maybe-drop-plain-user:
+    - include: drop-role
+    - include: else-pop
+
   pgsql-maybe-drop-user-mapping:
     - match: \b(?i:user)\b
       scope: meta.user-mapping.sql keyword.other.noun.sql
@@ -2081,10 +2085,6 @@ contexts:
         - maybe-if-exists-clause
     - match: (?=\S)
       fail: pgsql-drop-user
-
-  pgsql-maybe-drop-plain-user:
-    - include: drop-role
-    - include: else-pop
 
   pgsql-inside-drop-user-mapping-statement:
     - include: pgsql-user-mapping-for-clauses
@@ -3155,6 +3155,10 @@ contexts:
         - pgsql-maybe-alter-user-mapping
         - pgsql-maybe-alter-plain-user
 
+  pgsql-maybe-alter-plain-user:
+    - include: alter-role
+    - include: else-pop
+
   pgsql-maybe-alter-user-mapping:
     - match: \b(?i:user)\b
       scope: meta.user-mapping.sql keyword.other.noun.sql
@@ -3171,10 +3175,6 @@ contexts:
         - pgsql-inside-create-user-mapping-statement
     - match: (?=\S)
       fail: pgsql-alter-user
-
-  pgsql-maybe-alter-plain-user:
-    - include: alter-role
-    - include: else-pop
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
@@ -3793,6 +3793,13 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.do.sql
     - include: immediately-pop
+
+###[ DIAGNOSTICS STATEMENTS ]##################################################
+
+  inside-get-statement:
+    # <get statement> ::= <get diagnostics statement>
+    - meta_prepend: true
+    - include: get-diagnostics-branch
 
 ###[ DYNAMIC STATEMENTS ]######################################################
 
