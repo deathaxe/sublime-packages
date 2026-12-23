@@ -8129,6 +8129,34 @@ CREATE TABLE t (a DATE, b DATE, PERIOD FOR "p" (a, b));
 --                                         ^ punctuation.definition.identifier.begin.sql
 --                                           ^ punctuation.definition.identifier.end.sql
 
+-- CREATE TABLE <table name> AS ( <query expression> ) EXCEPT ALL ( <query expression> )
+--   WITH DATA
+CREATE TABLE t AS (SELECT a FROM u) EXCEPT ALL (SELECT b FROM v) WITH DATA;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.statement.select - meta.table
+--^^^^^ meta.statement.create.sql - meta.statement.select - meta.table
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.select - meta.group
+--                ^ meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select
+--                 ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql
+--                                ^ meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select
+--                                 ^ meta.statement.create.sql meta.table.sql - meta.statement.select - meta.group
+--                                  ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.select.sql - meta.group
+--                                             ^ meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select meta.statement.select - meta.statement.select meta.group meta.statement.select
+--                                              ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                                                             ^ meta.statement.create.sql meta.table.sql meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select meta.statement.select - meta.statement.select meta.group meta.statement.select
+--                                                              ^ meta.statement.create.sql meta.table.sql meta.statement.select.sql - meta.group - meta.clause.with
+--                                                               ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql - meta.statement.select
+--                                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.clause.with
+--^^^^ keyword.other.verb.sql
+--     ^^^^^ keyword.other.noun.sql
+--           ^ entity.name.struct.table.sql
+--             ^^ keyword.operator.assignment.as.sql
+--                 ^^^^^^ keyword.other.verb.sql
+--                                  ^^^^^^ keyword.other.sql
+--                                         ^^^ keyword.other.sql
+--                                              ^^^^^^ keyword.other.verb.sql
+--                                                               ^^^^ keyword.other.sql
+--                                                                    ^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -9053,6 +9081,46 @@ CREATE VIEW v OF person UNDER w ( REF IS oid USER GENERATED , a WITH OPTIONS SCO
 --                                                                                 ^ meta.table-name.sql
 --                                                                                     ^^ keyword.operator.assignment.as.sql
 --                                                                                        ^^^^^^ keyword.other.verb.sql
+
+-- CREATE VIEW <table name> AS ( <query expression> ) UNION ( <query expression> )
+--   ORDER BY <column name> WITH CHECK OPTION
+CREATE VIEW v AS (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a WITH CHECK OPTION;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.statement.select - meta.view
+--^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
+--     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select - meta.group
+--               ^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select
+--                ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.group.sql meta.statement.select.sql
+--                               ^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select
+--                                ^ meta.statement.create.sql meta.view.sql - meta.statement.select - meta.group
+--                                 ^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql - meta.group
+--                                       ^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select meta.statement.select - meta.statement.select meta.group meta.statement.select
+--                                        ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                                                       ^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select meta.statement.select - meta.statement.select meta.group meta.statement.select
+--                                                        ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql - meta.group - meta.clause.with
+--                                                                    ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.select
+--                                                                                     ^ - meta.statement - meta.view - meta.clause.with
+--                                 ^^^^^ keyword.other.sql
+--                                        ^^^^^^ keyword.other.verb.sql
+--                                                         ^^^^^ keyword.other.sql
+--                                                               ^^ keyword.other.sql
+--                                                                    ^^^^ keyword.other.sql
+--                                                                         ^^^^^ keyword.other.verb.sql
+--                                                                               ^^^^^^ keyword.other.sql
+
+-- CREATE VIEW <table name> AS ( <query expression> ) UNION SELECT ... (split over lines)
+CREATE VIEW v AS (SELECT 1) UNION
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.group
+--               ^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select
+--                ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.group.sql meta.statement.select.sql
+--                        ^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select
+--                         ^ meta.statement.create.sql meta.view.sql - meta.statement.select - meta.group
+--                          ^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql keyword.other.sql
+SELECT 2;
+-- <- meta.statement.create.sql meta.view.sql meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--      ^ - meta.statement - meta.view
 
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements

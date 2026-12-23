@@ -747,6 +747,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       set:
         - maybe-create-query-option-list
+        - maybe-query-tail
         - inside-group
         - maybe-statement
     - match: (?=\S)
@@ -6703,13 +6704,18 @@ contexts:
 
   maybe-query-expression-tail:
     - meta_scope: meta.statement.select.sql
+    - include: maybe-query-tail
+
+  maybe-query-tail:
+    # set operators and trailing clauses of the query before
     - match: (?=\b(?i:union|except|intersect|order|offset|fetch|limit)\b)
       set: inside-query-expression-tail
     - include: else-pop
 
   inside-query-expression-tail:
+    # a SELECT after a set operator is part of the same query
     - meta_scope: meta.statement.select.sql
-    - include: inside-query-expression
+    - include: inside-select-statement
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
