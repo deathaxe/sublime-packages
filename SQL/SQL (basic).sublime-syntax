@@ -3155,6 +3155,13 @@ contexts:
       pop: 1
     - include: else-pop
 
+  locking-of-table-clause:
+    # OF <table name> [ , ... ] (PostgreSQL, MySQL; ISO: OF <column name list>)
+    # see <locking clause>
+    - match: \b(?i:of)\b
+      scope: keyword.other.sql
+      set: [maybe-table-name-sequence, expect-table-name]
+
   maybe-skip-locked-keyword:
     - match: \b(?i:locked)\b
       scope: storage.modifier.sql

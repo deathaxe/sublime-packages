@@ -2400,6 +2400,11 @@ contexts:
       scope: keyword.other.sql
       push: mysql-maybe-in-share-mode-keyword
 
+  inside-locking-clause:
+    # see <locking clause>
+    - meta_prepend: true
+    - include: locking-of-table-clause
+
   mysql-maybe-in-share-mode-keyword:
     - match: \b(?i:in|share|mode)\b
       scope: keyword.other.sql

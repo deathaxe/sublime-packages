@@ -3444,6 +3444,13 @@ contexts:
       set: maybe-set-clause-list
     - include: else-pop
 
+###[ DML ROW LIMITING CLAUSES ]################################################
+
+  inside-locking-clause:
+    # see <locking clause>
+    - meta_prepend: true
+    - include: locking-of-table-clause
+
 ###[ DML WITH CLAUSES ]########################################################
 
   with-list-element:

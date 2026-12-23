@@ -21407,6 +21407,41 @@ SELECT * FROM t FOR SHARE NOWAIT;
 --                        ^^^^^^ storage.modifier.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- <locking read clause> ::= FOR { UPDATE | SHARE } OF <table name> , <table name> [ NOWAIT | SKIP LOCKED ]
+SELECT a FROM t, db.u FOR UPDATE OF t, db.u NOWAIT;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                ^ - meta.statement
+--                               ^^ keyword.other.sql
+--                                  ^ meta.table-name.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^^^^ meta.table-name.sql
+--                                       ^ punctuation.accessor.dot.sql
+--                                          ^^^^^^ storage.modifier.sql
+
+-- FOR SHARE OF <table name> SKIP LOCKED (split over lines)
+SELECT a FROM t FOR SHARE
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+    OF
+-- <- meta.statement.select.sql
+-- ^^^ meta.statement.select.sql
+--  ^^ keyword.other.sql
+    t SKIP LOCKED;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^ meta.statement.select.sql
+--               ^ - meta.statement
+--  ^ meta.table-name.sql
+--    ^^^^ storage.modifier.sql
+--         ^^^^^^ storage.modifier.sql
+
+-- FOR UPDATE OF (missing table name)
+SELECT a FROM t FOR UPDATE OF;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement
+--                         ^^ keyword.other.sql
+
 -- SELECT ... FROM <table name> LOCK IN SHARE MODE
 SELECT * FROM t LOCK IN SHARE MODE;
 -- <- meta.statement.select.sql keyword.other.verb.sql
