@@ -1117,6 +1117,97 @@ SELECT LOWER(a), UPPER(CONCAT(b, 'x')) FROM t;
 --            ^ punctuation.section.arguments.end.sql
 --                                     ^^^^ keyword.other.sql
 
+-- <temporal interval> ::= INTERVAL <expression> YEAR
+SELECT INTERVAL 1 YEAR, d + INTERVAL a + 1 YEAR, DATE_SUB(d, INTERVAL '1' YEAR);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                               ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                       ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                             ^ - meta.statement - meta.function-call - meta.group
+--                ^^^^ keyword.other.unit.sql - storage
+--                                         ^^^^ keyword.other.unit.sql - storage
+--                                                                        ^^^^ keyword.other.unit.sql - storage
+
+-- <unit> as argument of TIMESTAMPDIFF and TIMESTAMPADD, <schedule> ::= EVERY <interval>
+SELECT TIMESTAMPDIFF(YEAR, a, b), TIMESTAMPADD(YEAR, 1, d), YEAR(d);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                  ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                              ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                        ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                          ^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                 ^ - meta.statement - meta.function-call - meta.group
+--                  ^ punctuation.section.arguments.begin.sql
+--                   ^^^^ keyword.other.unit.sql - storage
+--                         ^ meta.column-name.sql
+--                                             ^^^^ keyword.other.unit.sql - storage
+
+-- <schedule> ::= EVERY <expression> YEAR
+CREATE EVENT e ON SCHEDULE EVERY 1 YEAR DO SELECT 1;
+-- <- meta.statement.create.sql - meta.event
+-- ^^^^ meta.statement.create.sql - meta.event
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event.sql - meta.statement.select
+--                                         ^^^^^^^^ meta.statement.create.sql meta.event.sql meta.statement.select.sql
+--                                                 ^ - meta.statement - meta.event
+--                                 ^^^^ keyword.other.unit.sql - storage
+
+-- <data type> ::= YEAR (no unit)
+CREATE TABLE t (y YEAR, c INT DEFAULT (CAST(y AS YEAR) + CONVERT(y, YEAR)));
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                    ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call
+--                                     ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql - meta.group meta.group meta.group
+--                                         ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call - meta.group meta.group meta.group
+--                                                       ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql - meta.group meta.group meta.group
+--                                                              ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                       ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call - meta.group meta.group meta.group
+--                                                                        ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                         ^ - meta.statement - meta.table - meta.group
+--                ^^^^ storage.type.sql
+--                                               ^^^^ storage.type.sql
+--                                                                  ^^^^ storage.type.sql
+
+-- <temporal interval> (incomplete: without unit the value ends before a comma or closing paren)
+SELECT INTERVAL 1, a 'x', DATE_ADD(d, INTERVAL 2) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                        ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                               ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                      ^ - meta.statement
+--                   ^^^ meta.alias.column.sql
+--                                              ^ punctuation.section.arguments.end.sql
+--                                                ^^^^ keyword.other.sql
+
+-- <temporal interval> (incomplete: the statement ends)
+SELECT INTERVAL 1;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^ meta.statement.select.sql
+--               ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- <timestamp function> (the first argument is no unit)
+SELECT TIMESTAMPADD(@u, 1, d) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                 ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                  ^ - meta.statement
+--                  ^^ variable.other.sql
+--                          ^ punctuation.section.arguments.end.sql
+--                            ^^^^ keyword.other.sql
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql

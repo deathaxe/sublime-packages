@@ -2029,8 +2029,6 @@ contexts:
     - include: else-pop
 
   mysql-select-operator:
-    # INTERVAL is a unary operator: a quoted string after it is its value
-    - include: mysql-intervals
     - include: operators
     - include: immediately-pop
 
@@ -3921,12 +3919,19 @@ contexts:
       scope: keyword.other.sql
     - match: \b(?i:every)\b
       scope: keyword.other.sql
+      push: mysql-maybe-interval-value
     - include: expressions
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
   built-in-scalar-function-calls:
     - meta_prepend: true
+    # <timestamp function> ::= { TIMESTAMPADD | TIMESTAMPDIFF } ( <unit> , <expression> ,
+    #   <expression> )
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_timestampadd
+    - match: \b(?i:timestampadd|timestampdiff)(?=\s*\()
+      scope: support.function.sql
+      push: mysql-expect-timestamp-argument-list
     # <json duality object expression> ::= JSON_DUALITY_OBJECT (
     #   [ WITH <table annotations expression> ] <json duality key value pair> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
@@ -3958,6 +3963,18 @@ contexts:
     - include: pop-before-statement-end
     - match: (?=\S)
       push: expect-role-name
+
+  mysql-expect-timestamp-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: [inside-function-call-argument-list, mysql-maybe-timestamp-unit]
+
+  mysql-maybe-timestamp-unit:
+    - match: \b{{time_units}}\b
+      scope: keyword.other.unit.sql
+      pop: 1
+    - include: else-pop
 
   mysql-maybe-against-argument-list:
     - meta_scope: meta.function-call.sql
@@ -4845,6 +4862,16 @@ contexts:
     # (the INTERVAL() function is scoped alike: a comma, maybe lines later, tells them apart)
     - match: \b(?i:interval)\b
       scope: storage.type.interval.sql
+      push: mysql-maybe-interval-value
+
+  mysql-maybe-interval-value:
+    # see <temporal interval>: an <expression> up to its <unit> (also of EVERY)
+    - match: \b{{time_units}}\b(?!\s*\()
+      scope: keyword.other.unit.sql
+      pop: 1
+    - include: pop-before-next-item
+    - include: expressions-or-column-names
+    - include: else-pop
 
 ###[ OBJECTS ]#################################################################
 
@@ -5447,7 +5474,7 @@ variables:
   # what mysql-select-operator consumes
   select_operator_begin: |-
     (?x: := | [-+*/%=<>!&|^~]
-    | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | interval | mod(?!\() | regexp
+    | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | mod(?!\() | regexp
       | rlike | sounds \s+ like ) )\b )
   # TABLE <table name> is a query expression (TABLE statement)
   subquery_begin: (?i:select|with|values|table)
