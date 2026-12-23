@@ -23842,6 +23842,39 @@ SHOW CREATE SCHEMA d;
 --                 ^ meta.other-name.sql
 --                  ^ punctuation.terminator.statement.sql
 
+-- SHOW CREATE DATABASE IF NOT EXISTS <database name>
+SHOW CREATE DATABASE IF NOT EXISTS d;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                                  ^ - meta.statement
+--          ^^^^^^^^ keyword.other.noun.sql
+--                   ^^ keyword.control.conditional.if.sql
+--                      ^^^ keyword.operator.logical.sql
+--                          ^^^^^^ support.function.sql
+--                                 ^ meta.other-name.sql
+
+-- SHOW CREATE SCHEMA IF NOT EXISTS <database name> (split over lines)
+SHOW CREATE SCHEMA IF
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                 ^^ keyword.control.conditional.if.sql
+    NOT EXISTS
+-- <- meta.statement.show.sql
+-- ^^^^^^^^^^^ meta.statement.show.sql
+--  ^^^ keyword.operator.logical.sql
+--      ^^^^^^ support.function.sql
+    d;
+-- <- meta.statement.show.sql
+-- ^^ meta.statement.show.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement
+--  ^ meta.other-name.sql
+
+-- SHOW CREATE DATABASE IF NOT EXISTS (missing name)
+SHOW CREATE DATABASE IF NOT EXISTS;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.show.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement
+
 -- SHOW CREATE FUNCTION <function name>
 SHOW CREATE FUNCTION f;
 -- <- meta.statement.show.sql keyword.other.verb.sql

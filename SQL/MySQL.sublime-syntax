@@ -3290,10 +3290,21 @@ contexts:
       set: mysql-maybe-show-create-target
 
   mysql-maybe-show-create-target:
+    - include: mysql-show-create-database
     - include: mysql-show-create-event
     - include: mysql-show-create-user
     - include: mysql-show-create-other
     - include: else-pop
+
+  mysql-show-create-database:
+    # <show create database statement> ::= SHOW CREATE { DATABASE | SCHEMA }
+    #   [ IF NOT EXISTS ] <database name>
+    # https://dev.mysql.com/doc/refman/26.10/en/show-create-database.html
+    - match: \b(?i:database|schema)\b
+      scope: keyword.other.noun.sql
+      set:
+        - maybe-other-name
+        - maybe-if-exists-clause
 
   mysql-show-create-event:
     # <show create event statement> ::= SHOW CREATE EVENT <event name>
