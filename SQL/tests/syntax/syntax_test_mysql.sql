@@ -1208,6 +1208,44 @@ SELECT TIMESTAMPADD(@u, 1, d) FROM t;
 --                          ^ punctuation.section.arguments.end.sql
 --                            ^^^^ keyword.other.sql
 
+-- <datetime function> ::= { UTC_DATE | UTC_TIME | UTC_TIMESTAMP | LOCALTIME | LOCALTIMESTAMP }
+--   [ ( [ <precision> ] ) ]
+SELECT UTC_DATE, UTC_TIME(3), UTC_TIMESTAMP, LOCALTIME, LOCALTIMESTAMP(6) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.scalar.sql - meta.column-name
+--             ^^ meta.statement.select.sql - meta.function-call
+--               ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.scalar.sql - meta.group
+--                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                          ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.scalar.sql - meta.column-name
+--                                         ^^ meta.statement.select.sql - meta.function-call
+--                                           ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.scalar.sql - storage
+--                                                    ^^ meta.statement.select.sql - meta.function-call
+--                                                      ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.scalar.sql - meta.group - storage
+--                                                                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                       ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                              ^ - meta.statement
+--                       ^ punctuation.section.arguments.begin.sql
+--                                                                        ^^^^ keyword.other.sql
+
+-- <column definition> ::= ... DEFAULT <datetime function> ON UPDATE <datetime function>
+CREATE TABLE t (a DATETIME DEFAULT LOCALTIMESTAMP ON UPDATE LOCALTIME, b TIMESTAMP DEFAULT UTC_TIMESTAMP);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                 ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql
+--                                                ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                          ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql support.function.scalar.sql - storage
+--                                                                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                                         ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql support.function.scalar.sql - meta.column-name
+--                                                                                                      ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                                                       ^ - meta.statement - meta.table - meta.group
+--                                 ^^^^^^^^^^^^^^ support.function.scalar.sql - storage
+--                                                                     ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                       ^^^^^^^^^ storage.type.sql
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql

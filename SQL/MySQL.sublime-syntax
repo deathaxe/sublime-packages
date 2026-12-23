@@ -3926,6 +3926,11 @@ contexts:
 
   built-in-scalar-function-calls:
     - meta_prepend: true
+    # <utc datetime function> ::= { UTC_DATE | UTC_TIME | UTC_TIMESTAMP } [ ( [ <precision> ] ) ]
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_utc-date
+    - match: \b(?i:utc_(?:date|time(?:stamp)?))\b
+      scope: support.function.scalar.sql
+      push: maybe-function-call-argument-list
     # <timestamp function> ::= { TIMESTAMPADD | TIMESTAMPDIFF } ( <unit> , <expression> ,
     #   <expression> )
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_timestampadd
@@ -5348,7 +5353,7 @@ variables:
     | number
     | numeric
     | real
-    | (?: local )?time(?: stamp )?
+    | time(?: stamp )?
     # string data types
     | (?: long | medium | tiny )? (?: blob | text )
     | binary (?: \s+ varying )?
