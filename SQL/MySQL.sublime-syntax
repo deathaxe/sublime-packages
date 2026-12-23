@@ -2029,6 +2029,8 @@ contexts:
     - include: else-pop
 
   mysql-select-operator:
+    # INTERVAL is a unary operator: a quoted string after it is its value
+    - include: mysql-intervals
     - include: operators
     - include: immediately-pop
 
@@ -5360,8 +5362,8 @@ variables:
   # what mysql-select-operator consumes
   select_operator_begin: |-
     (?x: := | \|\| | [-+*/%=<>!]
-    | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | mod | regexp | rlike
-      | sounds \s+ like ) )\b )
+    | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | interval | mod | regexp
+      | rlike | sounds \s+ like ) )\b )
   # TABLE <table name> is a query expression (TABLE statement)
   subquery_begin: (?i:select|with|values|table)
   # (DO, MATCH_RECOGNIZE, NATURAL, OUTPUT, TABLESAMPLE, WITH: base)

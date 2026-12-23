@@ -783,6 +783,39 @@ SELECT DATE_ADD(d, INTERVAL 1 DAY), d + INTERVAL 1 HOUR_MINUTE;
 --                                                 ^^^^^^^^^^^ keyword.other.unit.sql
 --                                                            ^ punctuation.terminator.statement.sql
 
+-- <select item> ::= <expression> [ [ AS ] <column alias> ] (the value of a <temporal interval>
+--   is no alias)
+SELECT INTERVAL '1-2' YEAR_MONTH + d, d - INTERVAL "1:30" MINUTE_SECOND 'x';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                         ^ - meta.statement
+--     ^^^^^^^^ storage.type.interval.sql
+--              ^^^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--              ^ punctuation.definition.string.begin.sql
+--                  ^ punctuation.definition.string.end.sql
+--                    ^^^^^^^^^^ keyword.other.unit.sql
+--                               ^ keyword.operator.arithmetic.sql
+--                                 ^ meta.column-name.sql
+--                                        ^^^^^^^^ storage.type.interval.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^^ - meta.alias
+--                                                 ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                                                      ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.end.sql
+--                                                        ^^^^^^^^^^^^^ keyword.other.unit.sql
+--                                                                      ^^^ meta.alias.column.sql
+
+-- <temporal interval> ::= INTERVAL <expression> <unit> (split over lines)
+SELECT DISTINCT INTERVAL
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--              ^^^^^^^^ storage.type.interval.sql
+    '1' DAY;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^ meta.statement.select.sql
+--         ^ - meta.statement
+--  ^^^ - meta.alias
+--  ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--      ^^^ keyword.other.unit.sql
+
 -- <modulo operator> ::= %
 SELECT a % 2;
 -- <- meta.statement.select.sql keyword.other.verb.sql
