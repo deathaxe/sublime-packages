@@ -656,6 +656,24 @@ contexts:
     - meta_scope: meta.sequence.sql
     - include: immediately-pop
 
+###[ DDL CREATE SERVER STATEMENTS ]############################################
+
+  maybe-foreign-data-wrapper-keyword:
+    # used by MySQL and PostgreSQL
+    # DATA WRAPPER of FOREIGN DATA WRAPPER <foreign data wrapper name>
+    - match: \b(?i:data)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:wrapper)\b
+      scope: keyword.other.noun.sql
+      set: maybe-other-name
+    - include: else-pop
+
+  server-meta:
+    # used by MySQL and PostgreSQL
+    - meta_include_prototype: false
+    - meta_scope: meta.server.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE STATISTICS STATEMENTS ]########################################
 
   statistics-meta:

@@ -59,6 +59,7 @@ contexts:
     - include: mysql-create-event
     - include: mysql-create-library
     - include: mysql-create-masking-policy
+    - include: mysql-create-server
     - include: mysql-create-tablespace
     - include: mysql-create-user
     - include: create-sequence
@@ -362,6 +363,49 @@ contexts:
     - include: numbers
     - include: maybe-default-constant
 
+###[ DDL CREATE SERVER STATEMENTS ]############################################
+
+  mysql-create-server:
+    # <create server statement> ::= CREATE SERVER <server name>
+    #   FOREIGN DATA WRAPPER <foreign data wrapper name> OPTIONS ( <server option> [ , ... ] )
+    # <foreign data wrapper name> ::= <other name>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-server.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.noun.sql
+      set:
+        - server-meta
+        - mysql-inside-server-statement
+        - expect-other-creation-name
+
+  mysql-inside-server-statement:
+    # rest of CREATE | ALTER SERVER
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.noun.sql
+      push: maybe-foreign-data-wrapper-keyword
+    - match: \b(?i:options)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-server-option-list
+    - include: else-pop
+
+  mysql-maybe-server-option-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: mysql-inside-server-option-list
+    - include: else-pop
+
+  mysql-inside-server-option-list:
+    # <server option> ::= { HOST | DATABASE | USER | PASSWORD | SOCKET | OWNER } <string literal>
+    #   | PORT <unsigned integer>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-server.html
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
+    - match: \b{{server_options}}\b
+      scope: variable.parameter.sql
+    - include: reserved-words
+    - include: literals-and-variables
+
 ###[ DDL CREATE SPATIAL REFERENCE SYSTEM STATEMENTS ]##########################
 
   spatial-reference-system-meta:
@@ -558,6 +602,7 @@ contexts:
     - include: mysql-drop-event
     - include: mysql-drop-library
     - include: mysql-drop-masking-policy
+    - include: mysql-drop-server
     - include: mysql-drop-tablespace
     - include: drop-sequence
 
@@ -646,6 +691,18 @@ contexts:
         - maybe-other-name
         - maybe-if-exists-clause
 
+###[ DDL DROP SERVER STATEMENTS ]##############################################
+
+  mysql-drop-server:
+    # <drop server statement> ::= DROP SERVER [ IF EXISTS ] <server name>
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-server.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.noun.sql
+      set:
+        - server-meta
+        - maybe-other-name
+        - maybe-if-exists-clause
+
 ###[ DDL DROP SPATIAL REFERENCE SYSTEM STATEMENTS ]############################
 
   mysql-maybe-drop-srid:
@@ -688,6 +745,7 @@ contexts:
     - include: mysql-alter-event
     - include: mysql-alter-library
     - include: mysql-alter-resource-group
+    - include: mysql-alter-server
     - include: mysql-alter-tablespace
     - include: mysql-alter-user
     - include: mysql-alter-view
@@ -894,6 +952,18 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.resource-group.sql
     - include: immediately-pop
+
+###[ DDL ALTER SERVER STATEMENTS ]#############################################
+
+  mysql-alter-server:
+    # <alter server statement> ::= ALTER SERVER <server name> OPTIONS ( <server option> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-server.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.noun.sql
+      set:
+        - server-meta
+        - mysql-inside-server-statement
+        - maybe-other-name
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -4775,6 +4845,7 @@ variables:
     | remove | reorganize | repair | truncate )
   partition_parameters: (?i:max_rows|min_rows|nodegroup)
   partition_types: (?i:hash|range|list)
+  server_options: (?i:host|database|user|password|socket|owner|port)
   table_parameters: |-
     (?xi: auto_increment | avg_row_length | checksum | connection
     | delay_key_write | encrypted | encryption_key_id | ietf_quotes
@@ -4904,7 +4975,7 @@ variables:
   # names of other objects:
   # <channel name>, <parser name>, <plugin name> ::= <other name>
   ddl_target_other: |-
-    (?xi: database | library | policy | role | schema | sequence
+    (?xi: database | library | policy | role | schema | sequence | server
     | tablespace | trigger | user | view )
   # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY, UNDO TABLESPACE
   ddl_target_other_prefixes: (?i:json|relational|duality|masking|undo)

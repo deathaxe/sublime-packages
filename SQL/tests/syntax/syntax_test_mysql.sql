@@ -1549,6 +1549,26 @@ ALTER SEQUENCE s RESTART WITH 10;
 --                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER SERVER statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER SERVER <server name> OPTIONS ( <server option> , ... ) (split over lines)
+ALTER SERVER s
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.server
+-- ^^^ meta.statement.alter.sql - meta.server
+--    ^^^^^^^^^ meta.statement.alter.sql meta.server.sql
+--    ^^^^^^ keyword.other.noun.sql
+--           ^ meta.other-name.sql
+OPTIONS
+-- <- meta.statement.alter.sql meta.server.sql keyword.other.sql
+-- ^^^^ meta.statement.alter.sql meta.server.sql
+(USER 'x');
+-- <- meta.statement.alter.sql meta.server.sql meta.group.sql punctuation.section.group.begin.sql
+-- ^^^^^^^ meta.statement.alter.sql meta.server.sql meta.group.sql
+--        ^ - meta.statement - meta.server - meta.group
+-- ^^ variable.parameter.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER TABLE statements
 -- ----------------------------------------------------------------------------
 
@@ -9105,6 +9125,73 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1;
 --                                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE SERVER statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE SERVER <server name> FOREIGN DATA WRAPPER <wrapper name> OPTIONS ( <server option> , ... )
+CREATE SERVER s FOREIGN DATA WRAPPER mysql OPTIONS (USER 'r', HOST 'h', DATABASE 'd', PASSWORD 'p', SOCKET 's', OWNER 'o', PORT 3306);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
+-- ^^^^ meta.statement.create.sql - meta.server
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql - meta.group
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql
+--                                                                                                                                   ^ - meta.statement - meta.server - meta.group
+--     ^^^^^^ keyword.other.noun.sql
+--            ^ entity.name.struct.other.sql
+--              ^^^^^^^ keyword.other.noun.sql
+--                      ^^^^ keyword.other.noun.sql
+--                           ^^^^^^^ keyword.other.noun.sql
+--                                   ^^^^^ meta.other-name.sql
+--                                         ^^^^^^^ keyword.other.sql
+--                                                  ^^^^ variable.parameter.sql
+--                                                       ^^^ meta.string.sql string.quoted.single.sql
+--                                                          ^ punctuation.separator.sequence.sql
+--                                                            ^^^^ variable.parameter.sql
+--                                                                      ^^^^^^^^ variable.parameter.sql
+--                                                                                    ^^^^^^^^ variable.parameter.sql
+--                                                                                                  ^^^^^^ variable.parameter.sql
+--                                                                                                              ^^^^^ variable.parameter.sql
+--                                                                                                                         ^^^^ variable.parameter.sql
+--                                                                                                                              ^^^^ constant.numeric.value.sql
+
+-- CREATE SERVER <server name> (incomplete)
+CREATE SERVER s FOREIGN;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
+-- ^^^^ meta.statement.create.sql - meta.server
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql
+--                     ^ - meta.statement - meta.server
+--              ^^^^^^^ keyword.other.noun.sql
+CREATE SERVER s OPTIONS (USER 'r';
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
+-- ^^^^ meta.statement.create.sql - meta.server
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql - meta.group
+--                      ^^^^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql
+--                               ^ - meta.statement - meta.server - meta.group
+CREATE SERVER s OPTIONS (USER 'r')
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
+-- ^^^^ meta.statement.create.sql - meta.server
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql - meta.group
+--                      ^^^^^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.server
+-- ^^^^^ meta.statement.select.sql - meta.server
+--      ^ - meta.statement
+
+-- CREATE SERVER <server name> OPTIONS (incomplete), reserved word in the options
+CREATE SERVER s OPTIONS;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
+-- ^^^^ meta.statement.create.sql - meta.server
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql
+--                     ^ - meta.statement - meta.server
+--              ^^^^^^^ keyword.other.sql
+CREATE SERVER s OPTIONS (USER 'a' SELECT);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
+-- ^^^^ meta.statement.create.sql - meta.server
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql
+--                                       ^ - meta.statement - meta.server - meta.group
+--                                ^^^^^^ keyword.other.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE SPATIAL REFERENCE SYSTEM statements
 -- ----------------------------------------------------------------------------
 
@@ -13299,6 +13386,36 @@ DROP SEQUENCE IF EXISTS s;
 --               ^^^^^^ support.function.sql
 --                      ^ meta.other-name.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DROP SERVER statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SERVER [ IF EXISTS ] <server name>
+DROP SERVER IF EXISTS s;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.server
+-- ^^ meta.statement.drop.sql - meta.server
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.server.sql
+--                     ^ - meta.statement - meta.server
+--   ^^^^^^ keyword.other.noun.sql
+--          ^^ keyword.control.conditional.if.sql
+--             ^^^^^^ support.function.sql
+--                    ^ meta.other-name.sql
+
+-- DROP SERVER (incomplete), DROP SERVER <server name> followed by another statement
+DROP SERVER;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.server
+-- ^^ meta.statement.drop.sql - meta.server
+--   ^^^^^^ meta.statement.drop.sql meta.server.sql
+--         ^ - meta.statement - meta.server
+DROP SERVER s
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.server
+-- ^^ meta.statement.drop.sql - meta.server
+--   ^^^^^^^^ meta.statement.drop.sql meta.server.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.server
+-- ^^^^^ meta.statement.select.sql - meta.server
+--      ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- DROP SPATIAL REFERENCE SYSTEM statements

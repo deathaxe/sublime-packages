@@ -1081,7 +1081,7 @@ contexts:
     - match: \b(?i:server)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-server-meta
+        - server-meta
         - pgsql-inside-create-server-statement
         - expect-other-creation-name
         - maybe-if-exists-clause
@@ -1091,22 +1091,9 @@ contexts:
       scope: keyword.other.sql
     - match: \b(?i:foreign)\b
       scope: keyword.other.noun.sql
-      push: pgsql-maybe-foreign-data-wrapper-keyword
+      push: maybe-foreign-data-wrapper-keyword
     - include: pgsql-options-clauses
     - include: inside-create-common-statement
-
-  pgsql-maybe-foreign-data-wrapper-keyword:
-    - match: \b(?i:data)\b
-      scope: keyword.other.noun.sql
-    - match: \b(?i:wrapper)\b
-      scope: keyword.other.noun.sql
-      set: maybe-other-name
-    - include: else-pop
-
-  pgsql-server-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.server.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE STATISTICS STATEMENTS ]########################################
 
@@ -1982,7 +1969,7 @@ contexts:
     - match: \b(?i:server)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-server-meta
+        - server-meta
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
@@ -2813,7 +2800,7 @@ contexts:
     - match: \b(?i:server)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-server-meta
+        - server-meta
         - pgsql-inside-alter-server-statement
         - maybe-other-name
 
