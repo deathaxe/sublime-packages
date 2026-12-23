@@ -39,6 +39,9 @@ contexts:
     #   | <user-defined ordering definition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-schema-definition-statement
     - meta_prepend: true
+    - match: \b{{routine_type_modifiers}}\b
+      scope: meta.function.sql keyword.other.noun.sql
+      set: ansi-maybe-create-method
     - include: create-assertion
     - include: create-cast
     - include: create-character-set
@@ -50,6 +53,11 @@ contexts:
     - include: create-transform
     - include: create-translation
     - include: create-type
+
+  ansi-maybe-create-method:
+    - meta_content_scope: meta.function.sql
+    - include: create-function
+    - include: else-pop
 
 ###[ DDL CREATE ASSERTION STATEMENTS ]#########################################
 
@@ -399,6 +407,9 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
+    - match: \b{{routine_type_modifiers}}\b
+      scope: meta.function.sql keyword.other.noun.sql
+      set: ansi-maybe-drop-method
     - include: drop-assertion
     - include: drop-cast
     - include: drop-character-set
@@ -410,6 +421,11 @@ contexts:
     - include: drop-transform
     - include: drop-translation
     - include: drop-type
+
+  ansi-maybe-drop-method:
+    - meta_content_scope: meta.function.sql
+    - include: drop-function
+    - include: else-pop
 
 ###[ DDL DROP ASSERTION STATEMENTS ]###########################################
 
@@ -485,12 +501,20 @@ contexts:
 
   maybe-alter-target:
     - meta_prepend: true
+    - match: \b{{routine_type_modifiers}}\b
+      scope: meta.function.sql keyword.other.noun.sql
+      set: ansi-maybe-alter-method
     - include: alter-domain
     - include: alter-function
     - include: alter-property-graph
     - include: alter-sequence
     - include: alter-transform
     - include: alter-type
+
+  ansi-maybe-alter-method:
+    - meta_content_scope: meta.function.sql
+    - include: alter-function
+    - include: else-pop
 
 ###[ DDL ALTER PROPERTY GRAPH STATEMENTS ]#####################################
 

@@ -923,16 +923,15 @@ ALTER INDEX i RENAME TO j;
 -- ALTER STATIC METHOD <method name> <data type list> FOR <type name> <alter routine characteristics> RESTRICT
 ALTER STATIC METHOD s ( ) FOR p NO SQL RESTRICT ;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
---^^^^^^^^^^^ meta.statement.alter.sql - meta.function
---           ^^^^^^^ meta.statement.alter.sql meta.function.sql
---                  ^ meta.statement.alter.sql meta.function.identifier.sql
---                   ^ meta.statement.alter.sql meta.function.sql - meta.function.parameters - meta.group
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--                  ^ meta.statement.alter.sql meta.function.identifier.sql meta.procedure-name.sql
+--                   ^ meta.statement.alter.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group
 --                    ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
 --                       ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.parameters - meta.group
 --                                              ^ - meta.statement - meta.function
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^ keyword.other.noun.sql
---                  ^ meta.procedure-name.sql
 --                        ^^^ keyword.other.sql
 --                            ^ support.type.sql
 --                              ^^ storage.modifier.sql
@@ -946,15 +945,14 @@ ALTER STATIC METHOD s ( ) FOR p NO SQL RESTRICT ;
 -- ALTER SPECIFIC PROCEDURE <specific name> RESTRICT
 ALTER SPECIFIC PROCEDURE p RESTRICT;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
---^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function
---             ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql
---                       ^ meta.statement.alter.sql meta.function.identifier.sql
---                        ^^^^^^^^^ meta.statement.alter.sql meta.function.sql
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--                       ^ meta.statement.alter.sql meta.function.identifier.sql meta.procedure-name.sql
+--                        ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
 --                                 ^ - meta.statement - meta.function
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^^^^^^^^^ keyword.other.noun.sql
---                       ^ meta.procedure-name.sql
 --                         ^^^^^^^^ keyword.other.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -3398,19 +3396,18 @@ CREATE INDEX i ON t (a);
 --   FOR <schema-resolved user-defined type name> <routine body>
 CREATE INSTANCE METHOD m ( x INT ) RETURNS INT FOR s.p RETURN x ;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
---^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
---              ^^^^^^^ meta.statement.create.sql meta.function.sql
---                     ^ meta.statement.create.sql meta.function.identifier.sql
---                      ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--                     ^ meta.statement.create.sql meta.function.identifier.sql entity.name.function.sql
+--                      ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group
 --                       ^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                                ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.function.return-value
 --                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
---                                             ^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body
+--                                             ^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value - meta.function.body
 --                                                     ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
 --                                                              ^ - meta.statement - meta.function.body
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^ keyword.other.noun.sql
---                     ^ entity.name.function.sql
 --                         ^ variable.parameter.sql
 --                                 ^^^^^^^ keyword.other.sql
 --                                             ^^^ keyword.other.sql
@@ -9781,15 +9778,14 @@ DROP PROCEDURE p RESTRICT;
 -- DROP SPECIFIC FUNCTION <specific name> RESTRICT
 DROP SPECIFIC FUNCTION f1 RESTRICT;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
---^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
---            ^^^^^^^^^ meta.statement.drop.sql meta.function.sql
---                     ^^ meta.statement.drop.sql meta.function.identifier.sql
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--                     ^^ meta.statement.drop.sql meta.function.identifier.sql meta.procedure-name.sql
 --                       ^^^^^^^^^ meta.statement.drop.sql - meta.function
 --                                ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^ keyword.other.noun.sql
 --            ^^^^^^^^ keyword.other.noun.sql
---                     ^^ meta.procedure-name.sql
 --                        ^^^^^^^^ keyword.other.sql
 --                                ^ punctuation.terminator.statement.sql
 
@@ -9813,16 +9809,15 @@ DROP FUNCTION f /*a*/ (int) /*b*/ ;
 -- DROP CONSTRUCTOR METHOD <method name> <data type list> FOR <type name> CASCADE
 DROP CONSTRUCTOR METHOD p ( INT ) FOR p CASCADE ;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
---^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
---               ^^^^^^^ meta.statement.drop.sql meta.function.sql
---                      ^ meta.statement.drop.sql meta.function.identifier.sql
---                       ^ meta.statement.drop.sql meta.function.sql - meta.function.parameters - meta.group
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--                      ^ meta.statement.drop.sql meta.function.identifier.sql meta.procedure-name.sql
+--                       ^ meta.statement.drop.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group
 --                        ^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
---                               ^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function - meta.group
+--                               ^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.group - meta.function
 --                                              ^ - meta.statement
 --   ^^^^^^^^^^^ keyword.other.noun.sql
 --               ^^^^^^ keyword.other.noun.sql
---                      ^ meta.procedure-name.sql
 --                          ^^^ storage.type.sql
 --                                ^^^ keyword.other.sql
 --                                    ^ support.type.sql
@@ -9831,14 +9826,13 @@ DROP CONSTRUCTOR METHOD p ( INT ) FOR p CASCADE ;
 -- DROP SPECIFIC METHOD <specific name> RESTRICT
 DROP SPECIFIC METHOD sm RESTRICT ;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
---^^^^^^^^^^^^ meta.statement.drop.sql - meta.function
---            ^^^^^^^ meta.statement.drop.sql meta.function.sql
---                   ^^ meta.statement.drop.sql meta.function.identifier.sql
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--                   ^^ meta.statement.drop.sql meta.function.identifier.sql meta.procedure-name.sql
 --                     ^^^^^^^^^^ meta.statement.drop.sql - meta.function
 --                               ^ - meta.statement
 --   ^^^^^^^^ keyword.other.noun.sql
 --            ^^^^^^ keyword.other.noun.sql
---                   ^^ meta.procedure-name.sql
 --                      ^^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
@@ -18620,3 +18614,82 @@ CREATE VIEW v AS SELECT a FROM t WITH CHECK OPTION data;
 --                                    ^^^^^ keyword.other.verb.sql
 --                                          ^^^^^^ keyword.other.sql
 --                                                 ^^^^ - storage.modifier
+
+-- CREATE INSTANCE METHOD (words on several lines)
+CREATE INSTANCE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^ meta.statement.create.sql meta.function.sql keyword.other.noun.sql
+METHOD m() FOR t;
+-- <- meta.statement.create.sql meta.function.sql keyword.other.noun.sql - meta.function.identifier
+--^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--     ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--      ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--        ^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--              ^ - meta.statement - meta.function
+
+-- CREATE INSTANCE (incomplete)
+CREATE INSTANCE;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^ meta.statement.create.sql meta.function.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement - meta.function
+
+-- ALTER STATIC METHOD (words on several lines)
+ALTER STATIC
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^ meta.statement.alter.sql meta.function.sql keyword.other.noun.sql
+METHOD m() FOR t RESTRICT;
+-- <- meta.statement.alter.sql meta.function.sql keyword.other.noun.sql - meta.function.identifier
+--^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--     ^ meta.statement.alter.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--      ^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--        ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.parameters - meta.group
+--                       ^ - meta.statement - meta.function
+
+-- ALTER STATIC (incomplete)
+ALTER STATIC;
+-- <- meta.statement.alter.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^ meta.statement.alter.sql meta.function.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.function
+
+-- DROP CONSTRUCTOR METHOD (words on several lines)
+DROP CONSTRUCTOR
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql keyword.other.noun.sql
+METHOD m() FOR t RESTRICT;
+-- <- meta.statement.drop.sql meta.function.sql keyword.other.noun.sql - meta.function.identifier
+--^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--     ^ meta.statement.drop.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--      ^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--        ^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.function.parameters - meta.group
+--                       ^ - meta.statement
+
+-- DROP CONSTRUCTOR (incomplete)
+DROP CONSTRUCTOR;
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement - meta.function
+
+-- DROP SPECIFIC FUNCTION (words on several lines)
+DROP SPECIFIC
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^ meta.statement.drop.sql meta.function.sql keyword.other.noun.sql
+FUNCTION f RESTRICT;
+-- <- meta.statement.drop.sql meta.function.sql keyword.other.noun.sql - meta.function.identifier
+--^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--       ^ meta.statement.drop.sql meta.function.identifier.sql
+--        ^^^^^^^^^ meta.statement.drop.sql - meta.function.identifier
+--                 ^ - meta.statement
+
+-- DROP SPECIFIC (incomplete)
+DROP SPECIFIC;
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--           ^ punctuation.terminator.statement.sql - meta.statement - meta.function
