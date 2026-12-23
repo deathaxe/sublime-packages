@@ -4260,7 +4260,12 @@ contexts:
     #   | [ DEFAULT ] CHARACTER SET [ = ] <character set name>
     #   | [ DEFAULT ] COLLATE [ = ] <collation name> | COMMENT [ = ] <string literal>
     #   | ENGINE [ = ] <engine name> | ROW_FORMAT [ = ] <row format> | <tablespace clause>
-    #   | UNION [ = ] ( <table name> [ , ... ] ) | <insert method option> | ...
+    #   | UNION [ = ] ( <table name> [ , ... ] ) | <insert method option>
+    #   | COMPRESSION [ = ] <string literal> | ENCRYPTION [ = ] <string literal>
+    #   | ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | SECONDARY_ENGINE [ = ] { <engine name> | NULL } | STORAGE { DISK | MEMORY }
+    #   | START TRANSACTION | ...
     # <row format> ::= DEFAULT | DYNAMIC | FIXED | COMPRESSED | REDUNDANT | COMPACT | PAGE
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - include: equals-assignment-operators
@@ -4276,6 +4281,12 @@ contexts:
     - match: \b(?i:insert_method)\b
       scope: variable.parameter.sql
       push: mysql-maybe-insert-method-value
+    - match: \b(?i:secondary_engine)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-secondary-engine-name
+    - match: \b(?i:start)\b
+      scope: storage.modifier.sql
+      push: mysql-maybe-start-transaction-keyword
     # common table options
     - include: mysql-engine-options
     - match: \b(?i:charset)\b
@@ -4305,6 +4316,18 @@ contexts:
     - include: equals-assignment-operators
     - match: \b{{insert_methods}}\b
       scope: constant.language.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-secondary-engine-name:
+    # <engine name> | NULL
+    - include: null-constant
+    - include: mysql-maybe-engine-name
+
+  mysql-maybe-start-transaction-keyword:
+    # TRANSACTION of the START TRANSACTION table option
+    - match: \b(?i:transaction)\b
+      scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
@@ -4340,7 +4363,7 @@ contexts:
     - match: \b(?i:directory)\b
       scope: variable.parameter.sql
       pop: 1
-    - include: else-pop
+    - include: mysql-maybe-storage-media-value
 
   mysql-maybe-engine-name:
     # <engine name> ::= <identifier> | <string literal> (reserved words
@@ -4373,13 +4396,7 @@ contexts:
   mysql-maybe-tablespace-storage:
     - match: \b(?i:storage)\b
       scope: variable.parameter.sql
-      set: mysql-maybe-tablespace-storage-value
-    - include: else-pop
-
-  mysql-maybe-tablespace-storage-value:
-    - match: \b(?i:disk|memory)\b
-      scope: constant.language.sql
-      pop: 1
+      set: mysql-maybe-storage-media-value
     - include: else-pop
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
@@ -4995,10 +5012,11 @@ variables:
   partition_types: (?i:hash|range|list)
   server_options: (?i:host|database|user|password|socket|owner|port)
   table_parameters: |-
-    (?xi: auto_increment | avg_row_length | checksum | connection
-    | delay_key_write | encrypted | encryption_key_id | ietf_quotes
+    (?xi: auto_increment | autoextend_size | avg_row_length | checksum | compression | connection
+    | delay_key_write | encrypted | encryption | encryption_key_id | engine_attribute | ietf_quotes
     | key_block_size | max_rows | min_rows | pack_keys | page_checksum
-    | page_compressed | page_compression_level | password | row_format | sequence
+    | page_compressed | page_compression_level | password | row_format | secondary_engine_attribute
+    | sequence
     | stats_auto_recalc | stats_persistent | stats_sample_pages | transactional )
   table_row_formats: |-
     (?xi: dynamic | fixed | compressed | redundant | compact | page )
