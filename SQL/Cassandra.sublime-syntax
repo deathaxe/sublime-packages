@@ -876,6 +876,15 @@ contexts:
     - match: \b(?i:initcond)\b
       scope: keyword.other.cql
 
+###[ LIKE PREDICATES ]#########################################################
+
+  like-wildcards:
+    # see <like predicate>: '%' is the only wildcard of CQL (at the start or end of
+    # the pattern); '_' is a plain character
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/SASI.html
+    - meta_prepend: true
+    - match: _
+
 ###[ RENAME CLAUSES ]##########################################################
 
   maybe-rename-column-separator:

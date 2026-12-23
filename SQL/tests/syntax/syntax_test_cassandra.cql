@@ -4438,6 +4438,18 @@ SELECT * FROM t WHERE a = ? ALLOW FILTERING;
 --                                ^^^^^^^^^ keyword.other.cql
 --                                         ^ punctuation.terminator.statement.sql
 
+-- <like predicate> ::= <column name> LIKE <string literal> ('_' is no wildcard)
+SELECT * FROM t WHERE a LIKE '%x_y%' ALLOW FILTERING;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                  ^ - meta.statement
+--                      ^^^^ keyword.operator.comparison.sql
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                             ^^^ meta.string.like.sql string.quoted.single.sql - constant.other.wildcard
+--                                ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
 -- SELECT JSON * FROM <table name> PER PARTITION LIMIT <integer> ALLOW FILTERING
 SELECT JSON
 -- <- meta.statement.select.sql keyword.other.verb.sql
