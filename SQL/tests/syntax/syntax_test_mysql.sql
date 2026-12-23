@@ -15342,6 +15342,55 @@ DELIMITER $$
 -- ^^^^^^ keyword.other.verb.sql
 --        ^^ punctuation.terminator.mysql
 
+-- DELIMITER // ; <create procedure statement> ; SELECT <expression> ; SELECT <expression> / <expression> (custom delimiter)
+DELIMITER //
+-- <- meta.statement.delimiter.sql keyword.other.verb.sql
+-- ^^^^^^^^^ meta.statement.delimiter.sql
+--        ^^ punctuation.terminator.mysql
+CREATE PROCEDURE p()
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+lbl: BEGIN
+-- <- meta.statement.create.sql meta.function.body.sql - meta.block
+-- ^^ meta.statement.create.sql meta.function.body.sql - meta.block
+--   ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+  SELECT 4 / 2;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+-- ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
+--            ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--         ^ keyword.operator.arithmetic.sql
+END lbl//
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
+-- ^^^^ meta.statement.create.sql meta.function.body.sql - meta.block
+--     ^^ punctuation.terminator.mysql - meta.statement - meta.function.body
+--  ^^^ meta.label-name.sql
+SELECT 2//
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^^ punctuation.terminator.mysql - meta.statement
+SELECT a FROM t WHERE a > 1//
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                         ^^ punctuation.terminator.mysql - meta.statement
+CREATE PROCEDURE q() lbl2: BEGIN END lbl2$$
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.function.body
+--                   ^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.block
+--                         ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                  ^^^^^ meta.statement.create.sql meta.function.body.sql - meta.block
+--                                       ^^ punctuation.terminator.mysql - meta.statement - meta.function.body
+--                                   ^^^^ meta.label-name.sql
+DELIMITER ;
+-- <- meta.statement.delimiter.sql keyword.other.verb.sql
+-- ^^^^^^^^ meta.statement.delimiter.sql
+
 -- ----------------------------------------------------------------------------
 -- DESCRIBE statements
 -- ----------------------------------------------------------------------------

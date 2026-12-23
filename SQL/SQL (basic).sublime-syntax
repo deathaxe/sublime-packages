@@ -9974,7 +9974,7 @@ contexts:
     - match: '[!<>]?=|<>|<|>'
       scope: keyword.operator.comparison.sql
       push: maybe-quantifier
-    - match: '[-+/*]'
+    - match: '{{arithmetic_operators}}'
       scope: keyword.operator.arithmetic.sql
     - include: logical-operators
 
@@ -10075,7 +10075,7 @@ contexts:
     - match: '[!<>]?=|<>|<|>'
       scope: keyword.operator.comparison.sql
       set: maybe-quantifier
-    - match: '[-+/*]'
+    - match: '{{arithmetic_operators}}'
       scope: keyword.operator.arithmetic.sql
       pop: 1
     # <JSON input clause> of a <JSON predicate>
@@ -10368,6 +10368,7 @@ variables:
 
 ###[ EXPRESSIONS ]#############################################################
 
+  arithmetic_operators: '[-+/*]'
   general_value_specification_constants: |-
     (?xi: CURRENT_CATALOG | CURRENT_DEFAULT_TRANSFORM_GROUP | CURRENT_PATH
     | CURRENT_ROLE | CURRENT_SCHEMA | CURRENT_USER | SESSION_USER | SYSTEM_USER

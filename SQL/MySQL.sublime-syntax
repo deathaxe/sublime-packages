@@ -5329,14 +5329,14 @@ contexts:
       scope: constant.language.sql
 
   pop-before-delimiter:
-    # $$ as custom statement delimiter ends statements like ; does
-    - match: (?=(?:{{dollar_quote}}){2})
+    # custom statement delimiters end statements like ; does
+    - match: (?={{statement_delimiter}})
       pop: 1
 
   statement-terminators:
-    # $$ as custom statement delimiter, see <delimiter command>
+    # custom statement delimiters, see <delimiter command>
     - meta_append: true
-    - match: '(?:{{dollar_quote}}){2}'
+    - match: '{{statement_delimiter}}'
       scope: punctuation.terminator.mysql
 
 ###[ VARIABLES ]###############################################################
@@ -5502,6 +5502,8 @@ variables:
 
 ###[ EXPRESSIONS ]#############################################################
 
+  # // is a custom statement delimiter, see <delimiter command>
+  arithmetic_operators: '[-+*]|/(?!/)'
   builtin_constants: |-
     (?xi: all | maxvalue
     # index algorithm/lock values
@@ -5631,9 +5633,12 @@ variables:
     | begin | declare | describe | end | lock | rename | show )
   conditional_keywords: |-
     (?xi: if | else(?:if)? | then )
+  ending_label_end: (?:;|{{statement_delimiter}})
   loop_condition_keywords: (?i:while)
   loop_keywords: (?i:loop|repeat|do)
   # INSERT ( <string>, ... ), TRUNCATE ( <number>, <decimals> ): functions, no statements
+  # custom statement delimiters, see <delimiter command>
+  statement_delimiter: (?:(?:{{dollar_quote}}){2}|//)
   statement_keyword_functions: (?i:insert|truncate)\s*\(
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
