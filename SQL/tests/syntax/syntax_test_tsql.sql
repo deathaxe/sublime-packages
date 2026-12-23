@@ -7673,11 +7673,37 @@ CREATE CREDENTIAL c WITH x = [a].[b], y = "d"."e";
 --     ^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql - meta.clause.with
 --                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql meta.clause.with.sql
 --                                               ^ - meta.statement - meta.credential - meta.clause.with
---                           ^ string.quoted.tsql punctuation.definition.identifier.begin.sql
---                              ^ string.quoted.tsql punctuation.accessor.dot.sql
---                                ^ string.quoted.tsql
---                                           ^ string.quoted.tsql punctuation.accessor.dot.sql
---                                             ^ string.quoted.tsql
+--                           ^ constant.other.sql punctuation.definition.constant.begin.sql
+--                              ^ constant.other.sql punctuation.accessor.dot.sql
+--                                ^ constant.other.sql
+--                                           ^ constant.other.sql punctuation.accessor.dot.sql
+--                                             ^ constant.other.sql
+
+-- <option name> = <delimited identifier> (both parts of a chain, escapes)
+CREATE CREDENTIAL c WITH x = [a]]b].[c], y = "d""e".f;
+-- <- meta.statement.create.sql - meta.credential
+--^^^^^ meta.statement.create.sql - meta.credential
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql - meta.clause.with
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql meta.clause.with.sql
+--                                                   ^ - meta.statement - meta.credential - meta.clause.with
+--                           ^ constant.other.sql punctuation.definition.constant.begin.sql
+--                             ^^ constant.other.sql constant.character.escape.tsql
+--                                ^ constant.other.sql punctuation.definition.constant.end.sql
+--                                  ^ constant.other.sql punctuation.definition.constant.begin.sql
+--                                   ^ constant.other.sql
+--                                    ^ constant.other.sql punctuation.definition.constant.end.sql
+--                                           ^ constant.other.sql punctuation.definition.constant.begin.sql
+--                                             ^^ constant.other.sql constant.character.escape.sql
+--                                                ^ constant.other.sql punctuation.definition.constant.end.sql
+--                                                  ^ constant.other.sql
+
+-- <option name> = <delimited identifier> . (incomplete)
+CREATE CREDENTIAL c WITH x = [a].;
+-- <- meta.statement.create.sql - meta.credential
+--^^^^^ meta.statement.create.sql - meta.credential
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql - meta.clause.with
+--                  ^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql meta.clause.with.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement - meta.credential - meta.clause.with - constant.other
 
 -- ----------------------------------------------------------------------------
 -- CREATE CRYPTOGRAPHIC PROVIDER statements
@@ -9068,9 +9094,9 @@ CREATE EXTERNAL MODEL m AUTHORIZATION u WITH (LOCATION = 'C:\m', API_FORMAT = 'O
 --                                              ^ punctuation.separator.sequence.sql
 --                                                ^^^^^^^^^^ variable.parameter.sql
 --                                                           ^ keyword.operator.assignment.sql
---                                                             ^^^^^^^^^^^^^^^^^^^^ string.quoted.tsql
---                                                             ^ string.quoted.tsql punctuation.definition.identifier.begin.sql
---                                                                                ^ string.quoted.tsql punctuation.definition.identifier.end.sql
+--                                                             ^^^^^^^^^^^^^^^^^^^^ constant.other.sql
+--                                                             ^ constant.other.sql punctuation.definition.constant.begin.sql
+--                                                                                ^ constant.other.sql punctuation.definition.constant.end.sql
 --                                                                                 ^ punctuation.separator.sequence.sql
     PARAMETERS = '{"valid":"JSON"}', LOCAL_RUNTIME_PATH = 'C:\onnx_runtime\');
 -- <- meta.statement.create.sql meta.model.sql meta.clause.with.sql meta.group.sql
@@ -14590,11 +14616,11 @@ CREATE TYPE class FROM int;
 
 -- CREATE USER <user name> FROM EXTERNAL PROVIDER WITH OBJECT_ID = '<object id>' ;
 CREATE USER "some-name-here" FROM external provider with OBJECT_ID="ba5615a6-f2ca-4517-97d1-36fc8a595fc9";
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.clause.with - meta.role
---^^^^^ meta.statement.create.sql - meta.clause.with - meta.role
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role - meta.clause.with
+--^^^^^ meta.statement.create.sql - meta.role - meta.clause.with
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
 --                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                                                                                                       ^ - meta.statement - meta.clause.with
+--                                                                                                       ^ - meta.statement - meta.role - meta.clause.with
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql punctuation.definition.identifier.begin.sql
@@ -14606,9 +14632,9 @@ CREATE USER "some-name-here" FROM external provider with OBJECT_ID="ba5615a6-f2c
 --                                                  ^^^^ keyword.other.sql
 --                                                       ^^^^^^^^^ variable.parameter.sql
 --                                                                ^ keyword.operator.assignment.sql
---                                                                 ^ string.quoted.tsql punctuation.definition.identifier.begin.sql
---                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.tsql
---                                                                                                      ^ string.quoted.tsql punctuation.definition.identifier.end.sql
+--                                                                 ^ constant.other.sql punctuation.definition.constant.begin.sql
+--                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.other.sql
+--                                                                                                      ^ constant.other.sql punctuation.definition.constant.end.sql
 --                                                                                                       ^ punctuation.terminator.statement.sql
 
 -- ALTER ROLE <role name> ADD MEMBER <database principal> ;
@@ -18072,11 +18098,11 @@ DROP USER IF EXISTS [foo]
 
 -- CREATE USER <user name> WITHOUT LOGIN WITH DEFAULT_SCHEMA = <schema name>
 CREATE USER [foo] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[bar]
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.clause.without - meta.role
---^^^^^ meta.statement.create.sql - meta.clause.without - meta.role
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role - meta.clause.without
+--^^^^^ meta.statement.create.sql - meta.role - meta.clause.without
 --     ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.without
 --                ^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.without.sql
---                             ^ meta.statement.create.sql meta.role.sql - meta.clause.with - meta.clause.without
+--                             ^ meta.statement.create.sql meta.role.sql - meta.clause.without - meta.clause.with
 --                              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
@@ -18088,9 +18114,9 @@ CREATE USER [foo] WITHOUT LOGIN WITH DEFAULT_SCHEMA=[bar]
 --                              ^^^^ keyword.other.sql
 --                                   ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                 ^ keyword.operator.assignment.sql
---                                                  ^ string.quoted.tsql punctuation.definition.identifier.begin.sql
---                                                   ^^^ string.quoted.tsql
---                                                      ^ string.quoted.tsql punctuation.definition.identifier.end.sql
+--                                                  ^ constant.other.sql punctuation.definition.constant.begin.sql
+--                                                   ^^^ constant.other.sql
+--                                                      ^ constant.other.sql punctuation.definition.constant.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement.create
 

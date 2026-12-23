@@ -7771,25 +7771,50 @@ contexts:
       scope: constant.language.tsql
       pop: 1
     - include: expressions
-    - match: '{{double_quote}}'
-      scope: punctuation.definition.identifier.begin.sql
-      set:
-        - tsql-generic-identifier-name-meta
-        - maybe-identifier-accessor
-        - inside-double-quoted-identifier-part
-    - match: \[
-      scope: punctuation.definition.identifier.begin.sql
-      set:
-        - tsql-generic-identifier-name-meta
-        - maybe-identifier-accessor
-        - tsql-inside-square-bracketed-identifier-part
+    - include: tsql-delimited-option-values
     - match: '{{simple_identifier_begin}}'
       set: tsql-inside-unquoted-option-value
 
-  tsql-generic-identifier-name-meta:
+  tsql-delimited-option-values:
+    # <delimited identifier> as an arbitrary value, see <delimited identifier>
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.constant.begin.sql
+      set: [tsql-maybe-option-value-accessor, tsql-inside-double-quoted-option-value]
+    - match: \[
+      scope: punctuation.definition.constant.begin.sql
+      set: [tsql-maybe-option-value-accessor, tsql-inside-bracketed-option-value]
+
+  tsql-inside-bracketed-option-value:
     - meta_include_prototype: false
-    - meta_scope: string.quoted.tsql
-    - include: immediately-pop
+    - meta_scope: constant.other.sql
+    - match: \]\]
+      scope: constant.character.escape.tsql
+    - match: \]
+      scope: punctuation.definition.constant.end.sql
+      pop: 1
+    - include: identifier-prototype
+
+  tsql-inside-double-quoted-option-value:
+    - meta_include_prototype: false
+    - meta_scope: constant.other.sql
+    - match: '{{double_quote}}{2}'
+      scope: constant.character.escape.sql
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.constant.end.sql
+      pop: 1
+    - include: identifier-prototype
+
+  tsql-maybe-option-value-accessor:
+    - match: \.
+      scope: constant.other.sql punctuation.accessor.dot.sql
+      set: tsql-option-value-part
+    - include: else-pop
+
+  tsql-option-value-part:
+    - include: tsql-delimited-option-values
+    - match: '{{simple_identifier_begin}}'
+      set: tsql-inside-unquoted-option-value
+    - include: else-pop
 
   tsql-inside-unquoted-option-value:
     # arbitrary names used as values
