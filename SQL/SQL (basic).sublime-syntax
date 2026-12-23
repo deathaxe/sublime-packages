@@ -9871,7 +9871,8 @@ variables:
   # the begin of a name: reserved words are never names
   name_begin: '{{non_reserved_begin}}{{identifier_begin}}'
   # the begin of a token which is no reserved word (a quote, punctuation or another word)
-  non_reserved_begin: (?:(?=\W)|\b(?!{{reserved}}\b))
+  # (\B_ is the rest of a name after a host's placeholder, e.g. %s_suffix)
+  non_reserved_begin: (?:(?=\W)|\b(?!{{reserved}}\b)|\B(?=_[[:alpha:]]))
 
   simple_identifier: (?:{{simple_identifier_start}}{{simple_identifier_char}}*)
   simple_identifier_begin: (?={{simple_identifier_start}})

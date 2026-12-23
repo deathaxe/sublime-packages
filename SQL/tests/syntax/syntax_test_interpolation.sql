@@ -82,6 +82,14 @@ SELECT x.{b}, col_{n} FROM db_{env}.t;
 --                ^^^ meta.column-name.sql constant.other.placeholder.test
 --                            ^^^^^ meta.table-name.sql constant.other.placeholder.test
 
+-- suffix of a placeholder ending in a word character
+SELECT %s_total FROM t;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                    ^ - meta.statement
+--     ^^ constant.other.placeholder.test
+--       ^^^^^^ meta.column-name.sql
+
 -- a placeholder as value stays no name
 SELECT a FROM t WHERE b = {v};
 -- <- meta.statement.select.sql
