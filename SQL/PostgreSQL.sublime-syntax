@@ -4523,8 +4523,16 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
-  inside-like-single-quoted-string-without-escape:
+  maybe-like-string-not-followed-by-escape:
     # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
+    # LIKE E'a%' (a following ESCAPE clause does not change the escapes, hence no
+    # branches)
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
+    - meta_prepend: true
+    - include: pgsql-like-escape-strings
+
+  inside-like-single-quoted-string-without-escape:
+    # see <like predicate>
     # LIKE 'a\_b' (backslash is the default escape character, unlike in the standard;
     # of ILIKE and SIMILAR TO as well)
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
@@ -4533,6 +4541,29 @@ contexts:
     # (the backslash never escapes the quote which ends the string)
     - match: '{{backslash}}(?!{{single_quote}}){{escaped_character}}'
       scope: constant.character.escape.sql
+
+  pgsql-like-escape-strings:
+    # <like predicate> with an <escape string constant> as <pattern>
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
+    - match: \b((?i:E))({{single_quote}})
+      captures:
+        1: meta.string.like.sql storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+      set: [maybe-like-escape-clause, pgsql-inside-like-escape-string]
+
+  pgsql-inside-like-escape-string:
+    # E'a\\_%': string escapes apply first, then those of the pattern
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    # a backslash or a wildcard which is escaped in the pattern
+    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[%_]
+      scope: constant.character.escape.sql
+    - include: pgsql-escape-sequences
+    - include: like-wildcards
 
 ###[ CAST CLAUSES ]############################################################
 
@@ -4741,6 +4772,10 @@ contexts:
     - include: single-quoted-string-escapes
     - include: single-quoted-string-end
     - include: string-prototype
+    - include: pgsql-escape-sequences
+
+  pgsql-escape-sequences:
+    # see <backslash escape sequence>
     - include: pgsql-octal-escapes
     - match: '{{backslash}}x\h{1,2}'
       scope: constant.character.escape.sql
@@ -4808,6 +4843,8 @@ contexts:
 
   pgsql-maybe-like-pattern:
     # string ~~ 'pattern' (see <like operator>)
+    - include: like-pattern-prefixes
+    - include: pgsql-like-escape-strings
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: inside-like-single-quoted-string-without-escape

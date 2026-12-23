@@ -18282,6 +18282,53 @@ SELECT * FROM t WHERE a LIKE 'x\''y\%' ESCAPE '\' AND b = 1;
 --                                                ^^^ keyword.operator.logical.sql - meta.string
 --                                                    ^ meta.column-name.sql - meta.string
 
+-- <like predicate> with <escape string constant> as <pattern>
+SELECT * FROM t WHERE a LIKE E'x\\_y_\\\\%' AND b ILIKE e'it\'s''\n' ESCAPE '!';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                             ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^ meta.string.like.sql storage.type.string.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql
+--                              ^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                   ^^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                       ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                        ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                          ^^^ keyword.operator.logical.sql - meta.string
+--                                                      ^ meta.string.like.sql storage.type.string.sql
+--                                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                        ^^ meta.string.like.sql string.quoted.single.sql
+--                                                          ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                            ^ meta.string.like.sql string.quoted.single.sql
+--                                                             ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                               ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                   ^^^^^^ keyword.operator.comparison.sql
+--                                                                          ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                           ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                            ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
+-- <like operator> with <escape string constant> or <national character string literal> as <pattern>
+SELECT a ~~ E'\\%_' AS b, c !~~ N'd%' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                          ^ - meta.statement
+--          ^ meta.string.like.sql storage.type.string.sql
+--           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--            ^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--               ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                  ^^ keyword.operator.assignment.as.sql
+--                     ^ meta.alias.column.sql
+--                              ^ meta.string.like.sql storage.type.string.sql
+--                               ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                ^ meta.string.like.sql string.quoted.single.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                    ^^^^ keyword.other.sql
+
 -- WITH <query name> AS MATERIALIZED ( <query expression> ) ,
 --   <query name> AS NOT MATERIALIZED ( <query expression> ) <query specification>
 WITH c AS MATERIALIZED (SELECT 1), d AS NOT MATERIALIZED (SELECT 2) SELECT * FROM c, d;

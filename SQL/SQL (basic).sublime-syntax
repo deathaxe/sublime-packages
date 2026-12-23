@@ -7239,6 +7239,7 @@ contexts:
   maybe-like-string-followed-by-escape-caret:
     - meta_include_prototype: false
     - include: similar-predicate-keywords
+    - include: like-pattern-prefixes
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
@@ -7256,6 +7257,7 @@ contexts:
     - include: inside-like-single-quoted-string
 
   like-escape-character-caret:
+    - include: like-escape-prefixes
     - match: ({{single_quote}})(\^)({{single_quote}})
       scope: meta.string.escape.sql string.quoted.single.sql
       captures:
@@ -7268,6 +7270,7 @@ contexts:
   maybe-like-string-followed-by-escape-hash:
     - meta_include_prototype: false
     - include: similar-predicate-keywords
+    - include: like-pattern-prefixes
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
@@ -7284,6 +7287,7 @@ contexts:
     - include: inside-like-single-quoted-string
 
   like-escape-character-hash:
+    - include: like-escape-prefixes
     - match: ({{single_quote}})(#)({{single_quote}})
       scope: meta.string.escape.sql string.quoted.single.sql
       captures:
@@ -7296,6 +7300,7 @@ contexts:
   maybe-like-string-followed-by-escape-slash:
     - meta_include_prototype: false
     - include: similar-predicate-keywords
+    - include: like-pattern-prefixes
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
@@ -7317,18 +7322,9 @@ contexts:
       scope: constant.character.escape.sql
 
   like-escape-character-slash:
+    - include: like-escape-prefixes
     - include: like-backslash-escape-character
     - include: like-else-fail
-
-  like-backslash-escape-character:
-    # ESCAPE '\' (a backslash in a string literal)
-    - match: ({{single_quote}})({{like_escape_backslash}})({{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
 
   like-else-fail:
     - match: (?=\S)
@@ -7337,23 +7333,13 @@ contexts:
   maybe-like-string-followed-by-unknown-escape:
     - meta_include_prototype: false
     - include: similar-predicate-keywords
+    - include: like-pattern-prefixes
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
         - maybe-like-escape-character-any
         - maybe-like-escape-keyword
         - inside-like-single-quoted-string
-    - include: else-pop
-
-  maybe-like-escape-character-any:
-    # (a lone backslash is handled by the slash branch, or escapes the quote)
-    - match: ({{single_quote}})(?!{{backslash}})([^'])({{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
     - include: else-pop
 
   maybe-like-escape-keyword:
@@ -7365,6 +7351,7 @@ contexts:
   maybe-like-string-not-followed-by-escape:
     - meta_include_prototype: false
     - include: similar-predicate-keywords
+    - include: like-pattern-prefixes
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
@@ -7398,6 +7385,51 @@ contexts:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.end.sql
       pop: 1
+
+  like-pattern-prefixes:
+    # LIKE N'a%' (see <national character string literal>)
+    - match: \b(?i:n)(?={{single_quote}})
+      scope: meta.string.like.sql storage.type.string.sql
+
+  maybe-like-escape-clause:
+    # see <like predicate>: [ ESCAPE <escape character> ], after patterns whose
+    # escapes do not depend on it (no branches)
+    - match: \b(?i:escape)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-like-escape-clause-character
+    - include: else-pop
+
+  maybe-like-escape-clause-character:
+    # see <like predicate>
+    - include: like-backslash-escape-character
+    - include: maybe-like-escape-character-any
+
+  like-backslash-escape-character:
+    # ESCAPE '\' (a backslash in a string literal)
+    - match: ({{single_quote}})({{like_escape_backslash}})({{single_quote}})
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
+
+  maybe-like-escape-character-any:
+    # (a lone backslash is handled by the slash branch, or escapes the quote)
+    - include: like-escape-prefixes
+    - match: ({{single_quote}})(?!{{backslash}})([^'])({{single_quote}})
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
+    - include: else-pop
+
+  like-escape-prefixes:
+    # ESCAPE N'!' (see <national character string literal>)
+    - match: \b(?i:n)(?={{single_quote}})
+      scope: meta.string.escape.sql storage.type.string.sql
 
   maybe-like-escape-fail:
     - match: (?=\b(?i:escape)\b)

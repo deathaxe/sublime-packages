@@ -26156,6 +26156,26 @@ SELECT * FROM t WHERE a LIKE '[/*a-c0-9]' AND b = 1;
 --                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                        ^^^ keyword.operator.logical.sql - meta.string - comment
 
+-- <like predicate> with a <national character string literal> with a <character set>
+SELECT * FROM t WHERE a LIKE N'[0-9]!%%' ESCAPE N'!';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.set.like
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                             ^^^^^ meta.statement.select.sql meta.set.like.sql
+--                                  ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                                                  ^ - meta.statement
+--                           ^ meta.string.like.sql storage.type.string.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                               ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.end.sql
+--                                    ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                       ^^^^^^ keyword.operator.comparison.sql
+--                                              ^ meta.string.escape.sql storage.type.string.sql
+--                                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                 ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<like wildcard> ...'
 SELECT columns FROM table WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql

@@ -4594,6 +4594,38 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
+  maybe-like-string-not-followed-by-escape:
+    # see <like predicate>: LIKE "x%" (a string literal unless ANSI_QUOTES is set;
+    # taken here, else a select list reads it as column alias)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
+    - meta_prepend: true
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: [maybe-like-escape-clause, mysql-inside-like-double-quoted-string]
+
+  inside-like-single-quoted-string-without-escape:
+    # see <like predicate>
+    # LIKE 'a\_b' (backslash is the default escape character)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
+    - meta_prepend: true
+    - include: string-escapes
+
+  inside-like-single-quoted-string:
+    # see <like predicate>
+    # string escape sequences apply to every pattern; \% and \_ keep their backslash,
+    # which has a meaning only as the escape character
+    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html#character-escape-sequences
+    - meta_prepend: true
+    - match: '{{backslash}}(?![%_]){{escaped_character}}'
+      scope: constant.character.escape.sql
+
+  like-pattern-prefixes:
+    # LIKE BINARY 'A%' (cast operator, see <like predicate>)
+    # https://dev.mysql.com/doc/refman/26.10/en/cast-functions.html#operator_binary
+    - meta_prepend: true
+    - match: \b(?i:binary)\b
+      scope: storage.type.sql
+
   like-backslash-escape-character:
     # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
     # ESCAPE "\\"
@@ -4622,48 +4654,12 @@ contexts:
         3: punctuation.definition.string.end.sql
       pop: 1
 
-  maybe-like-string-not-followed-by-escape:
-    # see <like predicate>: LIKE "x%" (a string literal unless ANSI_QUOTES is set;
-    # taken here, else a select list reads it as column alias)
-    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
-    - meta_prepend: true
-    - match: '{{double_quote}}'
-      scope: punctuation.definition.string.begin.sql
-      set: [mysql-maybe-like-escape-clause, mysql-inside-like-double-quoted-string]
-
-  inside-like-single-quoted-string-without-escape:
-    # see <like predicate>
-    # LIKE 'a\_b' (backslash is the default escape character)
-    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
-    - meta_prepend: true
-    - include: string-escapes
-
-  inside-like-single-quoted-string:
-    # see <like predicate>
-    # string escape sequences apply to every pattern; \% and \_ keep their backslash,
-    # which has a meaning only as the escape character
-    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html#character-escape-sequences
-    - meta_prepend: true
-    - match: '{{backslash}}(?![%_]){{escaped_character}}'
-      scope: constant.character.escape.sql
-
   mysql-inside-like-double-quoted-string:
     # see <like predicate>
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.double.sql
     - include: mysql-inside-double-quoted-string
     - include: like-wildcards
-
-  mysql-maybe-like-escape-clause:
-    # see <like predicate>: [ ESCAPE <escape character> ]
-    - match: \b(?i:escape)\b
-      scope: keyword.operator.comparison.sql
-      set: mysql-maybe-like-escape-character
-    - include: else-pop
-
-  mysql-maybe-like-escape-character:
-    - include: like-backslash-escape-character
-    - include: maybe-like-escape-character-any
 
 ###[ CHARACTER SET CLAUSES ]###################################################
 

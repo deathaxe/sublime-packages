@@ -18771,6 +18771,58 @@ SELECT a FROM t WHERE b LIKE 'x\'''y\%' ESCAPE '\\' AND c;
 --                                              ^^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                                  ^^^ keyword.operator.logical.sql - meta.string
 
+-- <like predicate> with the BINARY operator before the <pattern> in a <select list>
+SELECT a LIKE BINARY 'x%', b LIKE BINARY "y_" FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                  ^ - meta.statement
+--            ^^^^^^ storage.type.sql
+--                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                    ^ meta.string.like.sql string.quoted.single.sql
+--                     ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                ^^^^^^ storage.type.sql
+--                                       ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                                        ^ meta.string.like.sql string.quoted.double.sql
+--                                         ^ meta.string.like.sql string.quoted.double.sql constant.other.wildcard.underscore.sql
+--                                          ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.end.sql
+--                                            ^^^^ keyword.other.sql
+
+-- <like predicate> with the BINARY operator and <escape character>, or before a column
+SELECT * FROM t WHERE a LIKE BINARY 'z\_%' ESCAPE '\\' AND b LIKE BINARY c;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                        ^ - meta.statement
+--                           ^^^^^^ storage.type.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql
+--                                    ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^^^^^ keyword.operator.comparison.sql
+--                                                ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                 ^^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                   ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                     ^^^ keyword.operator.logical.sql - meta.string
+--                                                                ^^^^^^ storage.type.sql
+--                                                                       ^ meta.column-name.sql - meta.string
+
+-- <like predicate> with <national character string literal> as <pattern>
+SELECT * FROM t WHERE a LIKE N'x_' AND b LIKE BINARY N'y%';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                        ^ - meta.statement
+--                           ^ meta.string.like.sql storage.type.string.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                              ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                               ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                 ^^^ keyword.operator.logical.sql - meta.string
+--                                            ^^^^^^ storage.type.sql
+--                                                   ^ meta.string.like.sql storage.type.string.sql
+--                                                    ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                      ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
 -- <like predicate> with a double quoted string <pattern> in a <select list>
 SELECT a LIKE "x\_%" AS b, c NOT LIKE "y""z_" FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
