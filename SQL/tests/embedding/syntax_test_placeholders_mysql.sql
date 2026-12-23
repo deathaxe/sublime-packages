@@ -102,6 +102,16 @@ SELECT a FROM t WHERE b = {v};
 --                           ^ - meta.statement
 --                        ^^^ constant.other.placeholder.test - meta.column-name - meta.table-name
 
+-- <like predicate> with placeholders in a double quoted <pattern>
+SELECT a FROM t WHERE b LIKE "%s{v}%";
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                   ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                            ^^^^^ constant.other.placeholder.test - constant.other.wildcard
+--                                 ^ meta.string.like.sql string.quoted.double.sql constant.other.wildcard.percent.sql
+--                                  ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.end.sql
+
 -- DELETE <placeholder> (without FROM)
 DELETE {t};
 -- <- meta.statement.delete.sql

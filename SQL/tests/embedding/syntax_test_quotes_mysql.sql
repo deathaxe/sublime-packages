@@ -66,6 +66,19 @@ SELECT a FROM t WHERE b LIKE \'x^\\\'y\' ESCAPE \'^\' AND c;
 --                                                ^ constant.character.escape.sql
 --                                                    ^^^ keyword.operator.logical.sql - meta.string
 
+-- <like predicate> with a double quoted string <pattern>, with escaped quotes
+SELECT a FROM t WHERE b LIKE \"x_\" ESCAPE \"!\" AND c;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                              ^ meta.string.like.sql string.quoted.double.sql constant.other.wildcard.underscore.sql
+--                               ^^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.end.sql
+--                                         ^^ meta.string.escape.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                                           ^ meta.string.escape.sql string.quoted.double.sql constant.character.escape.sql
+--                                            ^^ meta.string.escape.sql string.quoted.double.sql punctuation.definition.string.end.sql
+--                                               ^^^ keyword.operator.logical.sql - meta.string
+
 -- <like predicate> with a <quote symbol> in the pattern
 SELECT a FROM t WHERE b LIKE \'it\'\'s\' AND c;
 -- <- meta.statement.select.sql

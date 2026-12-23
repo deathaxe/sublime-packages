@@ -7315,6 +7315,11 @@ contexts:
 
   like-escape-character-slash:
     - meta_include_prototype: false
+    - include: like-backslash-escape-character
+    - include: like-else-fail
+
+  like-backslash-escape-character:
+    # ESCAPE '\' (a backslash in a string literal)
     - match: ({{single_quote}})({{like_escape_backslash}})({{single_quote}})
       scope: meta.string.escape.sql string.quoted.single.sql
       captures:
@@ -7322,7 +7327,6 @@ contexts:
         2: constant.character.escape.sql
         3: punctuation.definition.string.end.sql
       pop: 1
-    - include: like-else-fail
 
   like-else-fail:
     - match: (?=\S)
@@ -7379,6 +7383,10 @@ contexts:
     - include: single-quoted-string-escapes
     - include: single-quoted-pattern-end
     - include: string-prototype
+    - include: like-wildcards
+
+  like-wildcards:
+    # <like predicate> wildcards
     - include: percent-wildcards
     - match: '_'
       scope: constant.other.wildcard.underscore.sql
