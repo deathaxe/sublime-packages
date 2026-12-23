@@ -487,3 +487,16 @@ ROLE
 -- <- meta.statement.alter.sql meta.role.sql meta.role-name.sql meta.interpolation.test
 --^^^^^^ meta.statement.alter.sql meta.role.sql
 --      ^^^^^^^^^^^^ - meta.statement - meta.role
+
+-- <like wildcard> with the only ] inside an interpolation
+SELECT a FROM t WHERE b LIKE '[{{ a[0] }}' AND c = 1;
+-- <- meta.statement.select.sql - meta.set.like
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                            ^^^^^^^^^^^ meta.statement.select.sql meta.set.like.sql
+--                                       ^^^^^^^^^^^ meta.statement.select.sql - meta.set
+--                                                  ^ punctuation.terminator.statement.sql - meta.statement
+--                            ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                             ^^ meta.interpolation.test punctuation.section.interpolation.begin.test
+--                                     ^^ meta.interpolation.test punctuation.section.interpolation.end.test
+--                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^^ keyword.operator.logical.sql - meta.string

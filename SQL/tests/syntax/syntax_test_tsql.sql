@@ -26068,6 +26068,94 @@ SELECT columns FROM table WHERE
 --                       ^ punctuation.definition.string.end
 --                        ^^ - meta.string - string
 
+-- <like wildcard> ::= '[' <character set> ']' | '[' ^ <character set> ']' with several ranges
+SELECT * FROM t WHERE a LIKE '[0-9A-Za-z]%' AND b LIKE '[^ 0-9A-Z]_';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.set.like
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                            ^^^^^^^^^^^ meta.statement.select.sql meta.set.like.sql
+--                                       ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set
+--                                                      ^^^^^^^^^^ meta.statement.select.sql meta.set.like.sql
+--                                                                ^^ meta.statement.select.sql - meta.set
+--                                                                  ^ - meta.statement
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                              ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                               ^^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                 ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                  ^^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                    ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                      ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.end.sql
+--                                       ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                        ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                      ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                                                       ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.negation.sql
+--                                                        ^^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                                          ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                                           ^^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                                             ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                                              ^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                                               ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.end.sql
+--                                                                ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+
+-- <character set> with a literal - or ] (first or last)
+SELECT * FROM t WHERE a LIKE '[-a-c]' AND b LIKE '[a-]' AND c LIKE '[]]x';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.set.like
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                            ^^^^^^ meta.statement.select.sql meta.set.like.sql
+--                                  ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                                                ^^^^ meta.statement.select.sql meta.set.like.sql
+--                                                    ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                                                                  ^^^ meta.statement.select.sql meta.set.like.sql
+--                                                                     ^^ meta.statement.select.sql - meta.set
+--                                                                       ^ - meta.statement
+--                            ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                             ^^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                               ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                ^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                 ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.end.sql
+--                                                ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                                                 ^^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                                   ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.end.sql
+--                                                                  ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                                                                   ^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                                                    ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.end.sql
+--                                                                     ^ meta.string.like.sql string.quoted.single.sql
+
+-- <character set> with a <quote symbol>; '[' without ']' is no set
+SELECT * FROM t WHERE a LIKE '[''a-c]' AND b LIKE 'x[' AND c = ']';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.set.like
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                            ^^^^^^^ meta.statement.select.sql meta.set.like.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set
+--                                                                ^ - meta.statement
+--                            ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                             ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                               ^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                  ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.end.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                  ^ meta.string.like.sql string.quoted.single.sql - keyword
+--                                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                             ^^^ meta.string.sql string.quoted.single.sql
+
+-- <character set> with <comment> introducers
+SELECT * FROM t WHERE a LIKE '[/*a-c0-9]' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.set.like
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                            ^^^^^^^^^^ meta.statement.select.sql meta.set.like.sql
+--                                      ^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                                                 ^ - meta.statement
+--                            ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                             ^^ meta.string.like.sql string.quoted.single.sql - comment
+--                                ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.end.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                        ^^^ keyword.operator.logical.sql - meta.string - comment
+
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<like wildcard> ...'
 SELECT columns FROM table WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql

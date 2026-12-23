@@ -9057,18 +9057,35 @@ contexts:
     # <character set> ::= { <character> | <character> - <character> } ...
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql
     - meta_append: true
+    # (a '[' without a closing ']' in the string is no set; a ']' right after the
+    # '[' or '[^' is a member of the set)
     - match: |-
         (?x)
-        (\[)(\^)?
-        (?:.|[^]'-]+?)
-        (?:(-)[^]'-]*)?
-        (\])
-      scope: meta.set.like.sql
+        (\[) (\^)?
+        (?: \] (?= (?: (?:{{single_quote}}){2} | [^]'] )* \] )
+        | (?= (?: (?:{{single_quote}}){2} | [^]'] )+ \] ) )
       captures:
         1: keyword.control.set.begin.sql
         2: keyword.control.set.negation.sql
-        3: constant.other.range.sql
-        4: keyword.control.set.end.sql
+      push: tsql-inside-like-set
+
+  tsql-inside-like-set:
+    # see <like wildcard>
+    - meta_include_prototype: false
+    - meta_scope: meta.set.like.sql
+    - match: \]
+      scope: keyword.control.set.end.sql
+      pop: 1
+    # <character> - <character> (a first or last '-' is a member; the second
+    # character is left, as it may start a placeholder of a host)
+    - match: '[^]''](-)(?=[^]''])'
+      captures:
+        1: constant.other.range.sql
+    - include: single-quoted-string-escapes
+    # (the string ends the set if a placeholder holds the only ']')
+    - match: (?={{single_quote}})
+      pop: 1
+    - include: string-prototype
 
 ###[ KEYWORDS ]################################################################
 

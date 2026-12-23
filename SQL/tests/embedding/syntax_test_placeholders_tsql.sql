@@ -102,6 +102,23 @@ SELECT a FROM t WHERE b = {v};
 --                           ^ - meta.statement
 --                        ^^^ constant.other.placeholder.test - meta.column-name - meta.table-name
 
+-- <like wildcard> <character set> with a placeholder
+SELECT a FROM t WHERE b LIKE '[^{x}0-9]%';
+-- <- meta.statement.select.sql - meta.set.like
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.like
+--                            ^^^^^^^^^ meta.statement.select.sql meta.set.like.sql
+--                                     ^^ meta.statement.select.sql - meta.set
+--                                       ^ punctuation.terminator.statement.sql - meta.statement
+--                            ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.begin.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.negation.sql
+--                              ^^^ constant.other.placeholder.test
+--                                 ^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                  ^ meta.string.like.sql string.quoted.single.sql constant.other.range.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql - keyword - constant.other.range
+--                                    ^ meta.string.like.sql string.quoted.single.sql keyword.control.set.end.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
 -- DELETE <placeholder> (without FROM)
 DELETE {t};
 -- <- meta.statement.delete.sql
