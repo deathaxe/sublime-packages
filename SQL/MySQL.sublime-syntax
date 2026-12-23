@@ -2056,6 +2056,7 @@ contexts:
     # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
     - meta_prepend: true
     - include: mysql-variable-scope-modifiers
+    - include: mysql-on-off-constants
 
   mysql-variable-scope-modifiers:
     - match: \b{{variable_scope_modifiers}}\b
@@ -2109,12 +2110,18 @@ contexts:
       set: mysql-set-other-value
 
   mysql-set-other-value:
-    # <set variable value> ::= <expression> | DEFAULT
+    # <set variable value> ::= <expression> | DEFAULT | ON | OFF
     # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
     - include: pop-before-comma
+    - include: mysql-on-off-constants
     - include: pop-before-reserved-word
     - include: default-constants
     - include: expressions
+
+  mysql-on-off-constants:
+    # see <set variable value> (no variable if assigned to)
+    - match: \b(?i:on|off)\b(?!\s*:?=)
+      scope: constant.language.sql
 
   mysql-variable-member:
     - meta_include_prototype: false

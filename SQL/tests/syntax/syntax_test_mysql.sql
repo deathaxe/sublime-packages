@@ -23622,6 +23622,32 @@ SET PASSWORD TO RETAIN CURRENT PASSWORD;
 --              ^^^^^^ keyword.other.sql
 --                     ^^^^^^^ storage.modifier.mysql
 
+-- <set variable value> ::= ON | OFF
+SET autocommit = OFF, sql_log_bin = ON;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                    ^ - meta.statement
+--               ^^^ constant.language.sql
+--                                  ^^ constant.language.sql
+SET @@global.general_log =
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+  ON;
+-- <- meta.statement.set.sql
+-- ^ meta.statement.set.sql constant.language.sql
+--  ^ punctuation.terminator.statement.sql - meta.statement
+SET @x = on, PERSIST a := off;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                           ^ - meta.statement
+--       ^^ constant.language.sql
+--                        ^^^ constant.language.sql
+SET GLOBAL general_log = OFF;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                          ^ - meta.statement
+--                       ^^^ constant.language.sql
+
 -- ----------------------------------------------------------------------------
 -- SHOW statements
 -- ----------------------------------------------------------------------------
