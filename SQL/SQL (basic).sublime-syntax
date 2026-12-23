@@ -7309,9 +7309,14 @@ contexts:
   inside-like-single-quoted-string-slash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: (?!{{single_quote}}){{backslash}}{{escaped_character}}
+    # (never takes a quote of the string literal)
+    - match: (?!{{single_quote}}){{backslash}}(?!{{single_quote}}){{escaped_character}}
       scope: constant.character.escape.sql
     - include: inside-like-single-quoted-string
+    # before ' ' only the escape character: the quote symbol follows
+    # (after the include, so that the string escape \' of dialects wins)
+    - match: '{{backslash}}(?=(?:{{single_quote}}){2})'
+      scope: constant.character.escape.sql
 
   like-escape-character-slash:
     - meta_include_prototype: false

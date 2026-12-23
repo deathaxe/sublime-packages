@@ -96,6 +96,20 @@ SELECT a FROM t WHERE b LIKE \'x\\%\' ESCAPE \'\\\' AND c;
 --                                             ^^ constant.character.escape.sql
 --                                                  ^^^ keyword.operator.logical.sql - meta.string
 
+-- <like predicate> with the escape character '\' before a <quote symbol>, with escaped quotes
+SELECT a FROM t WHERE b LIKE \'x\\\'\'y\' ESCAPE \'\\\' AND c;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                           ^ punctuation.terminator.statement.sql - meta.statement
+--                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                ^^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                    ^ meta.string.like.sql string.quoted.single.sql
+--                                     ^^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                        ^^^^^^ keyword.operator.comparison.sql
+--                                                 ^^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                   ^^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                      ^^^ keyword.operator.logical.sql - meta.string
+
 -- <Unicode character string literal> with escaped backslashes
 SELECT U&\'a\\0041\\\\\' FROM t;
 -- <- meta.statement.select.sql

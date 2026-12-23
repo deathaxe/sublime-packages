@@ -26202,6 +26202,24 @@ SELECT a FROM t WHERE b LIKE 'x^''_' ESCAPE '^' AND c;
 --                                           ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                              ^^^ keyword.operator.logical.sql - meta.string
 
+-- <like predicate> with the escape character '\' before a <quote symbol>
+SELECT * FROM t WHERE a LIKE 'x\''y\%' ESCAPE '\' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                         ^ - meta.statement
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                ^ meta.string.like.sql string.quoted.single.sql
+--                                 ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                     ^^^^^^ keyword.operator.comparison.sql
+--                                            ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                             ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                              ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                ^^^ keyword.operator.logical.sql - meta.string
+--                                                    ^ meta.column-name.sql - meta.string
+
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<pattern>' ESCAPE
 --   '<escape character>'
 SELECT columns FROM table WHERE

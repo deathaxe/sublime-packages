@@ -18756,6 +18756,21 @@ SELECT a FROM t WHERE b LIKE 'x#\'_' ESCAPE '#' AND c;
 --                                           ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                              ^^^ keyword.operator.logical.sql - meta.string
 
+-- <like predicate> with an escaped quote before a <quote symbol> and ESCAPE '\\'
+SELECT a FROM t WHERE b LIKE 'x\'''y\%' ESCAPE '\\' AND c;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                       ^ - meta.statement
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                               ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql
+--                                  ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                    ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                      ^^^^^^ keyword.operator.comparison.sql
+--                                              ^^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                  ^^^ keyword.operator.logical.sql - meta.string
+
 -- <like predicate> with a double quoted string <pattern> in a <select list>
 SELECT a LIKE "x\_%" AS b, c NOT LIKE "y""z_" FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

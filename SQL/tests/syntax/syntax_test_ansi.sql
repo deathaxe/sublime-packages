@@ -14219,6 +14219,24 @@ SELECT * FROM t WHERE a LIKE 'x%' AND b NOT LIKE 'y\_%' ESCAPE '\';
 --                                                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                ^ punctuation.terminator.statement.sql
 
+-- <like predicate> with the <escape character> '\' before a <quote symbol>
+SELECT * FROM t WHERE a LIKE 'x\''y\%' ESCAPE '\' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                         ^ - meta.statement
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                ^ meta.string.like.sql string.quoted.single.sql
+--                                 ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                     ^^^^^^ keyword.operator.comparison.sql
+--                                            ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                             ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                              ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                ^^^ keyword.operator.logical.sql - meta.string
+--                                                    ^ meta.column-name.sql - meta.string
+
 -- <like predicate> with a <quote symbol> in the pattern
 SELECT * FROM t WHERE a LIKE 'it''s' AND b = 1;
 -- <- meta.statement.select.sql
