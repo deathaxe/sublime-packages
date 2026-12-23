@@ -167,11 +167,11 @@ contexts:
   mysql-create-spatial-index:
     - match: \b(?i:spatial)\b
       scope: meta.index.sql keyword.other.noun.sql
-      set: mysql-maybe-create-spatial-index
+      set: mysql-create-spatial-index-noun
     - match: (?=\S)
       fail: mysql-create-spatial
 
-  mysql-maybe-create-spatial-index:
+  mysql-create-spatial-index-noun:
     - meta_content_scope: meta.index.sql
     - match: (?=\b(?i:reference)\b)
       fail: mysql-create-spatial
@@ -182,7 +182,7 @@ contexts:
     - match: \b(?i:spatial)\b
       scope: keyword.other.noun.sql
       set:
-        - spatial-reference-system-meta
+        - mysql-spatial-reference-system-meta
         - mysql-inside-create-spatial-reference-system-statement
         - maybe-if-exists-clause
         - mysql-maybe-reference-system-keywords
@@ -348,13 +348,12 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - mysql-inside-create-resource-group-statement
-        - maybe-other-name
+        - expect-other-creation-name
     - include: else-pop
 
   mysql-inside-create-resource-group-statement:
     - include: mysql-resource-group-options
-    - include: literals-and-variables
-    - include: else-pop
+    - include: inside-create-common-statement
 
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
@@ -405,18 +404,23 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - server-meta
-        - mysql-inside-server-statement
+        - mysql-inside-create-server-statement
         - expect-other-creation-name
 
-  mysql-inside-server-statement:
-    # rest of CREATE | ALTER SERVER
+  mysql-inside-create-server-statement:
+    - include: mysql-server-clauses
+    - include: inside-create-common-statement
+
+  mysql-server-clauses:
+    # <server clause> ::= FOREIGN DATA WRAPPER <foreign data wrapper name>
+    #   | OPTIONS ( <server option> [ , ... ] )
+    # https://dev.mysql.com/doc/refman/26.10/en/create-server.html
     - match: \b(?i:foreign)\b
       scope: keyword.other.noun.sql
       push: maybe-foreign-data-wrapper-keyword
     - match: \b(?i:options)\b
       scope: keyword.other.sql
       push: mysql-maybe-server-option-list
-    - include: else-pop
 
   mysql-maybe-server-option-list:
     - match: \(
@@ -439,7 +443,7 @@ contexts:
 
 ###[ DDL CREATE SPATIAL REFERENCE SYSTEM STATEMENTS ]##########################
 
-  spatial-reference-system-meta:
+  mysql-spatial-reference-system-meta:
     - meta_include_prototype: false
     - meta_scope: meta.spatial-reference-system.sql
     - include: immediately-pop
@@ -465,8 +469,7 @@ contexts:
     - match: \b(?i:identified)\b
       scope: keyword.other.sql
       push: maybe-by-keyword
-    - include: pop-before-reserved-word
-    - include: literals-and-variables
+    - include: inside-create-common-statement
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -653,7 +656,8 @@ contexts:
     - match: \b(?i:spatial)\b
       scope: keyword.other.noun.sql
       set:
-        - spatial-reference-system-meta
+        - mysql-spatial-reference-system-meta
+        - inside-drop-common-statement
         - mysql-maybe-drop-srid
         - maybe-if-exists-clause
         - mysql-maybe-reference-system-keywords
@@ -746,6 +750,7 @@ contexts:
     - match: \b(?i:group)\b
       scope: keyword.other.noun.sql
       set:
+        - inside-drop-common-statement
         - mysql-maybe-force-keyword
         - maybe-other-name
     - include: else-pop
@@ -765,6 +770,7 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - server-meta
+        - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
 
@@ -1054,8 +1060,12 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - server-meta
-        - mysql-inside-server-statement
+        - mysql-inside-alter-server-statement
         - maybe-other-name
+
+  mysql-inside-alter-server-statement:
+    - include: mysql-server-clauses
+    - include: inside-alter-common-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 

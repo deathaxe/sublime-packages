@@ -9062,7 +9062,7 @@ CREATE RESOURCE GROUP rg TYPE = USER VCPU = 0-3, 8 THREAD_PRIORITY = -2 DISABLE;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^ keyword.other.noun.sql
---                    ^^ meta.other-name.sql
+--                    ^^ entity.name.struct.other.sql
 --                       ^^^^ variable.parameter.sql
 --                            ^ keyword.operator.assignment.sql
 --                              ^^^^ constant.language.sql
@@ -9090,7 +9090,7 @@ GROUP rg
 -- <- meta.statement.create.sql meta.resource-group.sql keyword.other.noun.sql
 -- ^^^^^ meta.statement.create.sql meta.resource-group.sql
 -- ^^ keyword.other.noun.sql
---    ^^ meta.other-name.sql
+--    ^^ entity.name.struct.other.sql
 TYPE
 -- <- meta.statement.create.sql meta.resource-group.sql variable.parameter.sql
 -- ^ meta.statement.create.sql meta.resource-group.sql variable.parameter.sql
@@ -9120,7 +9120,7 @@ CREATE RESOURCE GROUP rg TYPE;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^ keyword.other.noun.sql
---                    ^^ meta.other-name.sql
+--                    ^^ entity.name.struct.other.sql
 --                       ^^^^ variable.parameter.sql
 --                           ^ punctuation.terminator.statement.sql
 
@@ -9132,7 +9132,7 @@ CREATE RESOURCE GROUP rg
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^ keyword.other.noun.sql
---                    ^^ meta.other-name.sql
+--                    ^^ entity.name.struct.other.sql
 SELECT user;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.resource-group
 -- ^^^^^^^^ meta.statement.select.sql - meta.statement.create - meta.resource-group
@@ -13830,6 +13830,19 @@ DROP RESOURCE GROUP rg FORCE;
 --                     ^^^^^ storage.modifier.mysql
 --                          ^ punctuation.terminator.statement.sql
 
+-- DROP RESOURCE GROUP <group name> FORCE (space before the terminator)
+DROP RESOURCE GROUP rg FORCE ;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
+-- ^^ meta.statement.drop.sql - meta.resource-group
+--   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.resource-group.sql
+--                           ^ - meta.statement - meta.resource-group
+-- ^ keyword.other.verb.sql
+--   ^^^^^^^^ keyword.other.noun.sql
+--            ^^^^^ keyword.other.noun.sql
+--                  ^^ meta.other-name.sql
+--                     ^^^^^ storage.modifier.mysql
+--                           ^ punctuation.terminator.statement.sql
+
 -- DROP RESOURCE GROUP <group name>
 DROP RESOURCE GROUP rg;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
@@ -13901,6 +13914,17 @@ DROP SERVER IF EXISTS s;
 --                    ^ meta.other-name.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- DROP SERVER <server name> (space before the terminator)
+DROP SERVER s ;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.server
+-- ^^ meta.statement.drop.sql - meta.server
+--   ^^^^^^^^^ meta.statement.drop.sql meta.server.sql
+--            ^ - meta.statement - meta.server
+-- ^ keyword.other.verb.sql
+--   ^^^^^^ keyword.other.noun.sql
+--          ^ meta.other-name.sql
+--            ^ punctuation.terminator.statement.sql
+
 -- DROP SERVER (incomplete)
 DROP SERVER;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.server
@@ -13944,6 +13968,19 @@ DROP SPATIAL REFERENCE SYSTEM IF EXISTS 4120;
 --                               ^^^^^^ support.function.sql
 --                                      ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                          ^ punctuation.terminator.statement.sql
+
+-- DROP SPATIAL REFERENCE SYSTEM <srid> (space before the terminator)
+DROP SPATIAL REFERENCE SYSTEM 4120 ;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.spatial-reference-system
+-- ^^ meta.statement.drop.sql - meta.spatial-reference-system
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql
+--                                 ^ - meta.statement - meta.spatial-reference-system
+-- ^ keyword.other.verb.sql
+--   ^^^^^^^ keyword.other.noun.sql
+--           ^^^^^^^^^ keyword.other.noun.sql
+--                     ^^^^^^ keyword.other.noun.sql
+--                            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^ punctuation.terminator.statement.sql
 
 -- DROP SPATIAL REFERENCE SYSTEM (unterminated, split over lines)
 DROP SPATIAL
