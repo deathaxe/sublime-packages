@@ -4549,6 +4549,15 @@ contexts:
     - meta_prepend: true
     - include: string-escapes
 
+  inside-like-single-quoted-string:
+    # see <like predicate>
+    # string escape sequences apply to every pattern; \% and \_ keep their backslash,
+    # which has a meaning only as the escape character
+    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html#character-escape-sequences
+    - meta_prepend: true
+    - match: '{{backslash}}(?![%_]){{escaped_character}}'
+      scope: constant.character.escape.sql
+
 ###[ CHARACTER SET CLAUSES ]###################################################
 
   character-set-clauses:

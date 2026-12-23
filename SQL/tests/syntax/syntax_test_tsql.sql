@@ -26187,6 +26187,21 @@ SELECT columns FROM table WHERE
 --                                                    ^ constant.character.escape
 --                                                     ^ punctuation.definition.string.end
 
+-- <like predicate> with the escape character '^' before a <quote symbol>
+SELECT a FROM t WHERE b LIKE 'x^''_' ESCAPE '^' AND c;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                   ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                   ^^^^^^ keyword.operator.comparison.sql
+--                                           ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                              ^^^ keyword.operator.logical.sql - meta.string
+
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<pattern>' ESCAPE
 --   '<escape character>'
 SELECT columns FROM table WHERE

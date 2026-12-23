@@ -18468,6 +18468,52 @@ SELECT a FROM t WHERE b LIKE 'x' ESCAPE '\';
 ';
 -- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
+-- <like predicate> with an escaped quote and \% in the pattern, ESCAPE '!'
+SELECT a FROM t WHERE b LIKE 'x\'_\%' ESCAPE '!' AND c;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                    ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql
+--                             ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                               ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                ^ meta.string.like.sql string.quoted.single.sql - constant
+--                                 ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                    ^^^^^^ keyword.operator.comparison.sql
+--                                            ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                               ^^^ keyword.operator.logical.sql - meta.string
+
+-- <like predicate> with the escape character '^' before an escaped quote
+SELECT a FROM t WHERE b LIKE 'x^\'_' ESCAPE '^' AND c;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                   ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                   ^^^^^^ keyword.operator.comparison.sql
+--                                           ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                              ^^^ keyword.operator.logical.sql - meta.string
+
+-- <like predicate> with the escape character '#' before an escaped quote
+SELECT a FROM t WHERE b LIKE 'x#\'_' ESCAPE '#' AND c;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                   ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                   ^^^^^^ keyword.operator.comparison.sql
+--                                           ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                              ^^^ keyword.operator.logical.sql - meta.string
+
 -- <like predicate> ::= <expression> LIKE <pattern> ESCAPE <escape character>
 SELECT *
 -- <- meta.statement.select.sql keyword.other.verb.sql

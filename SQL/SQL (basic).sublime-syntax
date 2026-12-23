@@ -7250,7 +7250,8 @@ contexts:
   inside-like-single-quoted-string-caret-escape:
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: \^(?!{{single_quote}}).
+    # (before a string escape only the escape character: the sequence follows)
+    - match: \^(?:(?={{string_escape}})|(?!{{single_quote}}).)
       scope: constant.character.escape.sql
     - include: inside-like-single-quoted-string
 
@@ -7279,7 +7280,7 @@ contexts:
   inside-like-single-quoted-string-hash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: '#(?!{{single_quote}}).'
+    - match: '#(?:(?={{string_escape}})|(?!{{single_quote}}).)'
       scope: constant.character.escape.sql
     - include: inside-like-single-quoted-string
 
@@ -7367,7 +7368,7 @@ contexts:
     - include: else-pop
 
   inside-like-single-quoted-string-without-escape:
-    # hook for escapes of LIKE patterns without ESCAPE clause (e.g. MySQL backslash)
+    # hook for escapes of LIKE patterns without ESCAPE clause (default escape characters)
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - include: inside-like-single-quoted-string
