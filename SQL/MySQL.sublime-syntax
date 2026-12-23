@@ -3375,7 +3375,6 @@ contexts:
     # [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
     - match: \b(?i:attribute)\b
       scope: variable.parameter.sql
-      push: mysql-maybe-comment-value
 
   mysql-user-default-role-options:
     # DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
@@ -3625,8 +3624,6 @@ contexts:
 
   inside-column-declaration-list:
     - meta_prepend: true
-    - match: \b(?i:auto_increment)\b
-      scope: storage.modifier.sql
     # <json table column> ::= <column name> FOR ORDINALITY
     #   | <column name> <data type> [ EXISTS ] PATH <string literal>
     #   [ <JSON table column empty behavior> ON EMPTY ]
@@ -3640,6 +3637,49 @@ contexts:
       push:
         - mysql-inside-json-table-nested-clause
         - mysql-maybe-json-path-string
+
+  maybe-column-modifier:
+    # see <column attribute>
+    - meta_prepend: true
+    - include: mysql-column-attributes
+
+  mysql-column-attributes:
+    # <column attribute> ::= AUTO_INCREMENT | ASCII | BINARY | UNICODE | SRID <srid>
+    #   | COLUMN_FORMAT { FIXED | DYNAMIC | DEFAULT } | STORAGE { DISK | MEMORY | DEFAULT }
+    #   | ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
+    # https://dev.mysql.com/doc/refman/26.10/en/string-type-syntax.html
+    # https://dev.mysql.com/doc/refman/26.10/en/spatial-type-overview.html
+    - match: \b(?i:auto_increment)\b
+      scope: storage.modifier.sql
+    - match: \b{{charset_shorthands}}\b
+      scope: storage.modifier.sql
+    - match: \b(?i:srid)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:column_format)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-column-format-value
+    - match: \b(?i:storage)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-storage-media-value
+    - match: \b(?i:engine_attribute|secondary_engine_attribute)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-string-option-value
+
+  mysql-maybe-column-format-value:
+    # { FIXED | DYNAMIC | DEFAULT }
+    - match: \b(?i:fixed|dynamic)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: maybe-default-constant
+
+  mysql-maybe-storage-media-value:
+    # { DISK | MEMORY | DEFAULT }
+    - match: \b(?i:disk|memory)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: maybe-default-constant
 
   column-modifiers:
     # <column definition> ::=
@@ -4522,9 +4562,10 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - match: \b(?i:comment)\b
       scope: variable.parameter.sql
-      push: mysql-maybe-comment-value
+      push: mysql-maybe-string-option-value
 
-  mysql-maybe-comment-value:
+  mysql-maybe-string-option-value:
+    # [ = ] <string literal>
     - include: equals-assignment-operators
     - include: maybe-single-string
 
@@ -4979,6 +5020,8 @@ variables:
 
 ###[ DATA TYPES ]##############################################################
 
+  # ASCII, UNICODE: character set shorthands, BINARY: _bin collation
+  charset_shorthands: (?i:ascii|binary|unicode)
   # https://mariadb.com/docs/server/reference/data-types
   simple_types: |-
     (?xi: boolean | bool | uuid | year )

@@ -3739,6 +3739,23 @@ ALTER USER u ACCOUNT LOCK;
 --                   ^^^^ storage.modifier.mysql
 --                       ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> MODIFY <column name> <data type> STORAGE MEMORY ,
+--   ADD <column name> <data type> AUTO_INCREMENT COLUMN_FORMAT DYNAMIC
+ALTER TABLE t MODIFY c int STORAGE MEMORY, ADD d int AUTO_INCREMENT COLUMN_FORMAT DYNAMIC;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                       ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--            ^^^^^^ keyword.other.verb.sql
+--                   ^ meta.column-name.sql
+--                         ^^^^^^^ variable.parameter.sql
+--                                 ^^^^^^ constant.language.sql
+--                                       ^ punctuation.separator.sequence.sql
+--                                         ^^^ keyword.other.verb.sql
+--                                                   ^^^^^^^^^^^^^^ storage.modifier.sql
+--                                                                  ^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                ^^^^^^^ constant.language.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -12016,6 +12033,147 @@ CREATE TABLE t (a INT) STORAGE;
 -- <- meta.statement.create.sql keyword.other.verb.sql
 --                     ^^^^^^^ meta.statement.create.sql meta.table.sql variable.parameter.sql
 --                            ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE TABLE <table name> ( <column name> <data type> COLUMN_FORMAT { FIXED | DYNAMIC | DEFAULT }
+--   STORAGE { DISK | MEMORY } , ... )
+CREATE TABLE t (a int COLUMN_FORMAT FIXED STORAGE DISK, b int COLUMN_FORMAT DYNAMIC STORAGE MEMORY, c int COLUMN_FORMAT DEFAULT);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                                                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.group
+--     ^^^^^ keyword.other.noun.sql
+--           ^ entity.name.struct.table.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^ storage.type.sql
+--                    ^^^^^^^^^^^^^ variable.parameter.sql
+--                                  ^^^^^ constant.language.sql
+--                                        ^^^^^^^ variable.parameter.sql
+--                                                ^^^^ constant.language.sql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                            ^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                          ^^^^^^^ constant.language.sql
+--                                                                                  ^^^^^^^ variable.parameter.sql
+--                                                                                          ^^^^^^ constant.language.sql
+--                                                                                                ^ punctuation.separator.sequence.sql
+--                                                                                                  ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                    ^^^ storage.type.sql
+--                                                                                                        ^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                      ^^^^^^^ constant.language.default.sql
+--                                                                                                                             ^ punctuation.section.group.end.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> ENGINE_ATTRIBUTE [ = ] <string literal>
+--   SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal> , ... )
+CREATE TABLE t (a int ENGINE_ATTRIBUTE 'x' SECONDARY_ENGINE_ATTRIBUTE = 'y', b int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                                 ^ - meta.statement - meta.table - meta.group
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                    ^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                      ^ meta.string.sql string.quoted.single.sql
+--                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                    ^ keyword.operator.assignment.sql
+--                                                                         ^ punctuation.separator.sequence.sql
+--                                                                           ^ meta.column-name.sql variable.other.member.declaration.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> NOT NULL SRID <srid> , ... )
+CREATE TABLE t (g point NOT NULL SRID 4326, b int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                ^ - meta.statement - meta.table - meta.group
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                               ^^^^ variable.parameter.sql
+--                                    ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^ meta.column-name.sql variable.other.member.declaration.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> AUTO_INCREMENT STORAGE DISK PRIMARY KEY , ... )
+CREATE TABLE t (a int AUTO_INCREMENT STORAGE DISK PRIMARY KEY, b int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                   ^ - meta.statement - meta.table - meta.group
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                    ^^^^^^^^^^^^^^ storage.modifier.sql
+--                                   ^^^^^^^ variable.parameter.sql
+--                                           ^^^^ constant.language.sql
+--                                                ^^^^^^^ keyword.other.sql
+--                                                        ^^^ keyword.other.sql
+--                                                           ^ punctuation.separator.sequence.sql
+--                                                             ^ meta.column-name.sql variable.other.member.declaration.sql
+
+-- CREATE TABLE <table name> ( <column name> CHAR ( <length> ) [ BINARY ] [ ASCII | UNICODE ] , ... )
+CREATE TABLE t (c char(1) BINARY ASCII, d char UNICODE BINARY, e text CHARACTER SET utf8mb4 BINARY);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.function-call
+--                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.function-call
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.function-call
+--                                                                                                 ^ - meta.statement - meta.table - meta.group
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                        ^^^^^^ storage.modifier.sql
+--                               ^^^^^ storage.modifier.sql
+--                                    ^ punctuation.separator.sequence.sql
+--                                      ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                             ^^^^^^^ storage.modifier.sql
+--                                                     ^^^^^^ storage.modifier.sql
+--                                                           ^ punctuation.separator.sequence.sql
+--                                                             ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                    ^^^^^^^^^ keyword.other.sql
+--                                                                              ^^^ keyword.other.sql
+--                                                                                  ^^^^^^^ constant.other.sql
+--                                                                                          ^^^^^^ storage.modifier.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> , ... ) (columns spelled like column attributes)
+CREATE TABLE t (storage int, srid int, column_format int, engine_attribute int, ascii int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                                        ^ - meta.statement - meta.table - meta.group
+--              ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                           ^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                     ^^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                        ^^^^^^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                              ^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> COLUMN_FORMAT STORAGE ENGINE_ATTRIBUTE (incomplete) )
+CREATE TABLE t (a int STORAGE, b int COLUMN_FORMAT, c int ENGINE_ATTRIBUTE);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                         ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.group
+--                    ^^^^^^^ variable.parameter.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                   ^^^^^^^^^^^^^ variable.parameter.sql
+--                                                ^ punctuation.separator.sequence.sql
+--                                                  ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                        ^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                        ^ punctuation.section.group.end.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> STORAGE { DISK | MEMORY } (repeated value) )
+CREATE TABLE t (a int STORAGE DISK DISK, b int COLUMN_FORMAT FIXED FIXED);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                       ^ - meta.statement - meta.table - meta.group
+--                            ^^^^ constant.language.sql
+--                                 ^^^^ - constant.language
+--                                                           ^^^^^ constant.language.sql
+--                                                                 ^^^^^ - constant.language
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
