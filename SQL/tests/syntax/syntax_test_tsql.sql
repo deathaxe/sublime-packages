@@ -477,7 +477,7 @@ ALTER APPLICATION ROLE weekly_receipts WITH NAME = receipts_ledger;
 --                                     ^^^^ keyword.other.sql
 --                                          ^^^^ variable.parameter.sql
 --                                               ^ keyword.operator.assignment.sql
---                                                 ^^^^^^^^^^^^^^^ string.unquoted.sql
+--                                                 ^^^^^^^^^^^^^^^ constant.other.sql
 
 -- ALTER APPLICATION ROLE <application role name> WITH NAME = <new application role name> ,
 --   PASSWORD = '<password>' , DEFAULT_SCHEMA = <schema name>
@@ -495,7 +495,7 @@ ALTER APPLICATION ROLE receipts_ledger
 --  ^^^^ keyword.other.sql
 --       ^^^^ variable.parameter.sql
 --            ^ keyword.operator.assignment.sql
---              ^^^^^^^^^^^^^ string.unquoted.sql
+--              ^^^^^^^^^^^^^ constant.other.sql
 --                           ^ punctuation.separator.sequence.sql
     PASSWORD = '897yUUbv77bsrEE00nk2i',
 -- <- meta.statement.alter.sql meta.role.sql meta.clause.with.sql
@@ -510,7 +510,7 @@ ALTER APPLICATION ROLE receipts_ledger
 --                             ^ punctuation.terminator.statement.sql - meta.statement - meta.role - meta.clause
 --  ^^^^^^^^^^^^^^ variable.parameter.sql
 --                 ^ keyword.operator.assignment.sql
---                   ^^^^^^^^^^ string.unquoted.sql
+--                   ^^^^^^^^^^ constant.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER ASSEMBLY statements
@@ -927,7 +927,7 @@ ADD VALUE
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.group.sql
 --  ^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                    ^ keyword.operator.assignment.sql
---                      ^^^^^^ string.unquoted.sql
+--                      ^^^^^^ constant.other.sql
 --                            ^ punctuation.separator.sequence.sql
     ALGORITHM = 'RSA_OAEP',
 -- <- meta.statement.alter.sql meta.key.sql meta.group.sql
@@ -962,7 +962,7 @@ ALTER COLUMN ENCRYPTION KEY MyCEK DROP VALUE (COLUMN_MASTER_KEY = MyCMK);
 --                                           ^ punctuation.section.group.begin.sql
 --                                            ^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                              ^ keyword.operator.assignment.sql
---                                                                ^^^^^ string.unquoted.sql
+--                                                                ^^^^^ constant.other.sql
 --                                                                     ^ punctuation.section.group.end.sql
 
 -- ALTER COLUMN ENCRYPTION (incomplete)
@@ -1014,11 +1014,11 @@ FOR SECONDARY
 --  ^^^^^^^^^ keyword.other.tsql
 SET MAXDOP = PRIMARY;
 -- <- meta.statement.alter.sql meta.configuration.sql keyword.other.verb.sql - meta.statement.set
---^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.configuration.sql - meta.statement.set
 --                  ^ - meta.statement - meta.configuration
 --  ^^^^^^ variable.parameter.sql
 --         ^ keyword.operator.assignment.sql
---           ^^^^^^^ string.unquoted.sql
+--           ^^^^^^^ constant.other.sql
 --                  ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE SCOPED CONFIGURATION SET <option name> = ON
@@ -1590,12 +1590,12 @@ ALTER DATABASE d ADD FILE (NAME = a, FILENAME = 'a.ndf'), (NAME = b, FILENAME = 
 --                   ^^^^ keyword.other.noun.sql
 --                        ^ punctuation.section.group.begin.sql
 --                         ^^^^ variable.parameter.sql
---                                ^ string.unquoted.sql
+--                                ^ constant.other.sql
 --                                              ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                     ^ punctuation.section.group.end.sql
 --                                                      ^ punctuation.separator.sequence.sql
 --                                                        ^ punctuation.section.group.begin.sql
---                                                                ^ string.unquoted.sql
+--                                                                ^ constant.other.sql
 --                                                                                     ^ punctuation.section.group.end.sql
 --                                                                                       ^^ keyword.other.sql
 --                                                                                          ^^^^^^^^^ keyword.other.noun.sql
@@ -1615,10 +1615,10 @@ FILE (NAME = l, FILENAME = 'l.ldf');
 -- <- meta.statement.alter.sql meta.schema.sql keyword.other.noun.sql - meta.group
 --^^^ meta.statement.alter.sql meta.schema.sql - meta.group
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
---                                 ^ - meta.statement - meta.group - meta.schema
+--                                 ^ - meta.statement - meta.schema - meta.group
 --   ^ punctuation.section.group.begin.sql
 --    ^^^^ variable.parameter.sql
---           ^ string.unquoted.sql
+--           ^ constant.other.sql
 --                         ^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                ^ punctuation.section.group.end.sql
 --                                 ^ punctuation.terminator.statement.sql
@@ -1664,12 +1664,12 @@ ALTER DATABASE d MODIFY FILE (NAME = a, SIZE = 20 MB);
 --^^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
 --                           ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
---                                                   ^ - meta.statement - meta.group - meta.schema
+--                                                   ^ - meta.statement - meta.schema - meta.group
 --               ^^^^^^ keyword.other.verb.sql
 --                      ^^^^ keyword.other.noun.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^^^ variable.parameter.sql
---                                   ^ string.unquoted.sql
+--                                   ^ constant.other.sql
 --                                      ^^^^ variable.parameter.sql
 --                                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^^ constant.language.tsql
@@ -2278,7 +2278,7 @@ ALTER EVENT e;
 ALTER EXTERNAL DATA SOURCE ds SET LOCATION = 'abs://c', CREDENTIAL = cred;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.data-source
 --^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.data-source
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.data-source.sql - meta.clause - meta.statement.set
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.data-source.sql - meta.statement.set - meta.clause
 --                                                                       ^ - meta.statement - meta.data-source
 --    ^^^^^^^^ keyword.other.noun.sql
 --             ^^^^ keyword.other.noun.sql
@@ -2291,7 +2291,7 @@ ALTER EXTERNAL DATA SOURCE ds SET LOCATION = 'abs://c', CREDENTIAL = cred;
 --                                                    ^ punctuation.separator.sequence.sql
 --                                                      ^^^^^^^^^^ variable.parameter.sql
 --                                                                 ^ keyword.operator.assignment.sql
---                                                                   ^^^^ string.unquoted.sql
+--                                                                   ^^^^ constant.other.sql
 --                                                                       ^ punctuation.terminator.statement.sql
 
 -- ALTER EXTERNAL DATA SOURCE <data source name> SET RESOURCE_MANAGER_LOCATION = '<ip address;port>'
@@ -3757,24 +3757,24 @@ ALTER RESOURCE GOVERNOR RECONFIGURE
 
 -- ALTER ROLE <role name> WITH NAME = <new name> ;
 ALTER ROLE buyers WITH NAME = purchasing;
--- <- meta.statement.alter.sql - meta.role
---^^^^ meta.statement.alter.sql - meta.clause.with - meta.role
+-- <- meta.statement.alter.sql - meta.role - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.role - meta.clause.with
 --    ^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
 --                ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                                      ^ - meta.statement - meta.clause.with
+--                                      ^ - meta.statement - meta.role - meta.clause.with
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
 --         ^^^^^^ meta.role-name.sql
 --                ^^^^ keyword.other.sql
 --                     ^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
---                            ^^^^^^^^^^ string.unquoted.sql
+--                            ^^^^^^^^^^ constant.other.sql
 --                                      ^ punctuation.terminator.statement.sql
 
 -- ALTER ROLE <role name> WITH NAME = <new name> (ends before GO)
 ALTER ROLE r WITH NAME = n
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.clause.with - meta.role
---^^^^ meta.statement.alter.sql - meta.clause.with - meta.role
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.role - meta.clause.with
 --    ^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
 --           ^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 --^^^ keyword.other.verb.sql
@@ -3783,7 +3783,7 @@ ALTER ROLE r WITH NAME = n
 --           ^^^^ keyword.other.sql
 --                ^^^^ variable.parameter.sql
 --                     ^ keyword.operator.assignment.sql
---                       ^ string.unquoted.sql
+--                       ^ constant.other.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement - meta.clause.with
 
@@ -4523,7 +4523,7 @@ ALTER SERVER ROLE Product WITH NAME = Production;
 --                        ^^^^ keyword.other.sql
 --                             ^^^^ variable.parameter.sql
 --                                  ^ keyword.operator.assignment.sql
---                                    ^^^^^^^^^^ string.unquoted.sql
+--                                    ^^^^^^^^^^ constant.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER SERVICE statements
@@ -6762,7 +6762,7 @@ CREATE APPLICATION
 --                                     ^ punctuation.separator.sequence.sql
 --                                       ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                      ^ keyword.operator.assignment.sql
---                                                        ^^^^^ string.unquoted.sql
+--                                                        ^^^^^ constant.other.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE ASSEMBLY statements
@@ -7380,7 +7380,7 @@ WITH VALUES
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
 --  ^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                    ^ keyword.operator.assignment.sql
---                      ^^^^^ string.unquoted.sql
+--                      ^^^^^ constant.other.sql
 --                           ^ punctuation.separator.sequence.sql
     ALGORITHM = 'RSA_OAEP',
 -- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
@@ -7412,11 +7412,10 @@ CREATE COLUMN ENCRYPTION KEY TwoValueCEK WITH VALUES
 -- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
 --^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
---                                                                              ^ meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
---                                                                              ^ punctuation.separator.sequence.sql - meta.group
+--                                                                              ^ meta.statement.create.sql meta.key.sql meta.clause.with.sql punctuation.separator.sequence.sql - meta.group
 --  ^ punctuation.section.group.begin.sql
 --   ^^^^^^^^^^^^^^^^^ variable.parameter.sql
---                       ^^^^ string.unquoted.sql
+--                       ^^^^ constant.other.sql
 --                             ^^^^^^^^^ variable.parameter.sql
 --                                         ^^^^^^^^^^ meta.string.sql string.quoted.single.sql
 --                                                     ^^^^^^^^^^^^^^^ variable.parameter.sql
@@ -7426,10 +7425,10 @@ CREATE COLUMN ENCRYPTION KEY TwoValueCEK WITH VALUES
 -- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
 --^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
---                                                                              ^ - meta.statement - meta.key - meta.clause - meta.group
+--                                                                              ^ - meta.statement - meta.key - meta.group - meta.clause
 --  ^ punctuation.section.group.begin.sql
 --   ^^^^^^^^^^^^^^^^^ variable.parameter.sql
---                       ^^^^ string.unquoted.sql
+--                       ^^^^ constant.other.sql
 --                                                                             ^ punctuation.section.group.end.sql
 
 -- CREATE COLUMN <column name> (no T-SQL statement: COLUMN only before MASTER | ENCRYPTION)
@@ -7753,7 +7752,7 @@ ON PRIMARY
 --  ^ punctuation.section.group.begin.sql
 --   ^^^^ variable.parameter.sql
 --        ^ keyword.operator.assignment.sql
---          ^ string.unquoted.sql
+--          ^ constant.other.sql
 --           ^ punctuation.separator.sequence.sql
 --             ^^^^^^^^ variable.parameter.sql
 --                      ^ keyword.operator.assignment.sql
@@ -7782,7 +7781,7 @@ ON (NAME = l, FILENAME = 'l.ldf')
 -- ^ punctuation.section.group.begin.sql
 --  ^^^^ variable.parameter.sql
 --       ^ keyword.operator.assignment.sql
---         ^ string.unquoted.sql
+--         ^ constant.other.sql
 --          ^ punctuation.separator.sequence.sql
 --            ^^^^^^^^ variable.parameter.sql
 --                     ^ keyword.operator.assignment.sql
@@ -7805,34 +7804,32 @@ CREATE DATABASE d ON (NAME = a, FILENAME = 'a'), (NAME = b, FILENAME = 'b'),
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
 --                                             ^^ meta.statement.create.sql meta.schema.sql - meta.group
 --                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
---                                                                         ^ meta.statement.create.sql meta.schema.sql - meta.group
+--                                                                         ^ meta.statement.create.sql meta.schema.sql punctuation.separator.sequence.sql - meta.group
 --                ^^ keyword.other.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^^^^ variable.parameter.sql
---                           ^ string.unquoted.sql
+--                           ^ constant.other.sql
 --                                         ^^^ meta.string.sql string.quoted.single.sql
 --                                            ^ punctuation.section.group.end.sql
 --                                             ^ punctuation.separator.sequence.sql
 --                                               ^ punctuation.section.group.begin.sql
 --                                                ^^^^ variable.parameter.sql
---                                                       ^ string.unquoted.sql
+--                                                       ^ constant.other.sql
 --                                                                     ^^^ meta.string.sql string.quoted.single.sql
 --                                                                        ^ punctuation.section.group.end.sql
---                                                                         ^ punctuation.separator.sequence.sql
 FILEGROUP fg CONTAINS FILESTREAM DEFAULT (NAME = c, FILENAME = 'c'),
 -- <- meta.statement.create.sql meta.schema.sql keyword.other.noun.sql - meta.group
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
 --                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
---                                                                 ^ meta.statement.create.sql meta.schema.sql - meta.group
+--                                                                 ^ meta.statement.create.sql meta.schema.sql punctuation.separator.sequence.sql - meta.group
 --        ^^ meta.filegroup-name.tsql
 --           ^^^^^^^^ keyword.other.sql
 --                    ^^^^^^^^^^ constant.language.tsql
 --                               ^^^^^^^ storage.modifier.tsql
 --                                       ^ punctuation.section.group.begin.sql
 --                                        ^^^^ variable.parameter.sql
---                                               ^ string.unquoted.sql
+--                                               ^ constant.other.sql
 --                                                                ^ punctuation.section.group.end.sql
---                                                                 ^ punctuation.separator.sequence.sql
 FILEGROUP fg2 CONTAINS
 -- <- meta.statement.create.sql meta.schema.sql keyword.other.noun.sql
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
@@ -7842,11 +7839,11 @@ MEMORY_OPTIMIZED_DATA (NAME = e, FILENAME = 'e');
 -- <- meta.statement.create.sql meta.schema.sql constant.language.tsql - meta.group
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
---                                              ^ - meta.statement - meta.group - meta.schema
+--                                              ^ - meta.statement - meta.schema - meta.group
 --^^^^^^^^^^^^^^^^^^^ constant.language.tsql
 --                    ^ punctuation.section.group.begin.sql
 --                     ^^^^ variable.parameter.sql
---                            ^ string.unquoted.sql
+--                            ^ constant.other.sql
 --                                          ^^^ meta.string.sql string.quoted.single.sql
 --                                             ^ punctuation.section.group.end.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -8633,10 +8630,10 @@ CREATE EXTERNAL DATA SOURCE [ds] WITH (
     CREDENTIAL = cred, PUSHDOWN = OFF, TYPE = HADOOP);
 -- <- meta.statement.create.sql meta.data-source.sql meta.clause.with.sql meta.group.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.data-source.sql meta.clause.with.sql meta.group.sql
---                                                   ^ - meta.statement - meta.clause.with - meta.data-source - meta.group
+--                                                   ^ - meta.statement - meta.data-source - meta.clause.with - meta.group
 --  ^^^^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
---               ^^^^ string.unquoted.sql
+--               ^^^^ constant.other.sql
 --                   ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^^ variable.parameter.sql
 --                              ^ keyword.operator.assignment.sql
@@ -9272,11 +9269,11 @@ CREATE EXTERNAL TABLE dbo.t (a varchar(10) COLLATE Latin1_General_BIN2 NOT NULL,
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^^^^^^^^^^ variable.parameter.sql
 --                                      ^ keyword.operator.assignment.sql
---                                        ^^ string.unquoted.sql
+--                                        ^^ constant.other.sql
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^^^^^^^^^^^ variable.parameter.sql
 --                                                        ^ keyword.operator.assignment.sql
---                                                          ^^ string.unquoted.sql
+--                                                          ^^ constant.other.sql
 --                                                            ^ punctuation.separator.sequence.sql
     REJECT_TYPE = VALUE, REJECT_VALUE = 0);
 -- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql
@@ -9300,7 +9297,7 @@ CREATE EXTERNAL TABLE t (a int) WITH (DATA_SOURCE = ds, SCHEMA_NAME = N'dbo',
 --^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
 --              ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group - meta.clause.with
 --                      ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
---                             ^ meta.statement.create.sql meta.table.sql - meta.clause.with - meta.group
+--                             ^ meta.statement.create.sql meta.table.sql - meta.group - meta.clause.with
 --                              ^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql - meta.group
 --                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql
 --     ^^^^^^^^ keyword.other.noun.sql
@@ -9314,7 +9311,7 @@ CREATE EXTERNAL TABLE t (a int) WITH (DATA_SOURCE = ds, SCHEMA_NAME = N'dbo',
 --                                   ^ punctuation.section.group.begin.sql
 --                                    ^^^^^^^^^^^ variable.parameter.sql
 --                                                ^ keyword.operator.assignment.sql
---                                                  ^^ string.unquoted.sql
+--                                                  ^^ constant.other.sql
 --                                                    ^ punctuation.separator.sequence.sql
 --                                                      ^^^^^^^^^^^ variable.parameter.sql
 --                                                                  ^ keyword.operator.assignment.sql
@@ -9355,11 +9352,11 @@ CREATE EXTERNAL TABLE t WITH (LOCATION = '/t/', DATA_SOURCE = ds, FILE_FORMAT = 
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^^^^^^^^ variable.parameter.sql
 --                                                          ^ keyword.operator.assignment.sql
---                                                            ^^ string.unquoted.sql
+--                                                            ^^ constant.other.sql
 --                                                              ^ punctuation.separator.sequence.sql
 --                                                                ^^^^^^^^^^^ variable.parameter.sql
 --                                                                            ^ keyword.operator.assignment.sql
---                                                                              ^^ string.unquoted.sql
+--                                                                              ^^ constant.other.sql
 --                                                                                ^ punctuation.section.group.end.sql
     AS SELECT a, b FROM c;
 -- <- meta.statement.create.sql meta.table.sql - meta.clause.with
@@ -9383,7 +9380,7 @@ CREATE EXTERNAL TABLE t (a, b) WITH (LOCATION = '/t/', DATA_SOURCE = ds, FILE_FO
 --^^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
 --              ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                      ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
---                            ^ meta.statement.create.sql meta.table.sql - meta.clause.with - meta.group
+--                            ^ meta.statement.create.sql meta.table.sql - meta.group - meta.clause.with
 --                             ^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql - meta.group
 --                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
 --     ^^^^^^^^ keyword.other.noun.sql
@@ -9402,11 +9399,11 @@ CREATE EXTERNAL TABLE t (a, b) WITH (LOCATION = '/t/', DATA_SOURCE = ds, FILE_FO
 --                                                   ^ punctuation.separator.sequence.sql
 --                                                     ^^^^^^^^^^^ variable.parameter.sql
 --                                                                 ^ keyword.operator.assignment.sql
---                                                                   ^^ string.unquoted.sql
+--                                                                   ^^ constant.other.sql
 --                                                                     ^ punctuation.separator.sequence.sql
 --                                                                       ^^^^^^^^^^^ variable.parameter.sql
 --                                                                                   ^ keyword.operator.assignment.sql
---                                                                                     ^^ string.unquoted.sql
+--                                                                                     ^^ constant.other.sql
 --                                                                                       ^ punctuation.section.group.end.sql
     AS WITH q AS (SELECT 1 AS a, 2 AS b) SELECT a, b FROM q;
 -- <- meta.statement.create.sql meta.table.sql - meta.statement.select - meta.clause.with
@@ -13597,11 +13594,11 @@ CREATE TABLE Customers (
 --                ^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
             COLUMN_ENCRYPTION_KEY = MyCEK,
--- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
 --          ^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                ^ keyword.operator.assignment.sql
---                                  ^^^^^ string.unquoted.sql
+--                                  ^^^^^ constant.other.sql
 --                                       ^ punctuation.separator.sequence.sql
             ENCRYPTION_TYPE = RANDOMIZED,
 -- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
@@ -13637,11 +13634,11 @@ CREATE TABLE Customers (
 --                ^^^^ keyword.other.sql
 --                     ^ punctuation.section.group.begin.sql
             COLUMN_ENCRYPTION_KEY = MyCEK,
--- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
 --          ^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                ^ keyword.operator.assignment.sql
---                                  ^^^^^ string.unquoted.sql
+--                                  ^^^^^ constant.other.sql
 --                                       ^ punctuation.separator.sequence.sql
             ENCRYPTION_TYPE = DETERMINISTIC ,
 -- <- meta.statement.create.sql meta.table.sql meta.clause.with.sql
@@ -14619,18 +14616,18 @@ ALTER ROLE "db_datareader" ADD MEMBER "some-name-here";
 
 -- ALTER USER <user name> WITH DEFAULT_SCHEMA = <schema name> ;
 ALTER USER [yourUser] WITH DEFAULT_SCHEMA = myschema;
--- <- meta.statement.alter.sql - meta.role
---^^^^ meta.statement.alter.sql - meta.clause.with - meta.role
+-- <- meta.statement.alter.sql - meta.role - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.role - meta.clause.with
 --    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
 --                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                                                  ^ - meta.statement - meta.clause.with
+--                                                  ^ - meta.statement - meta.role - meta.clause.with
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
 --         ^^^^^^^^^^ meta.role-name.sql
 --                    ^^^^ keyword.other.sql
 --                         ^^^^^^^^^^^^^^ variable.parameter.sql
 --                                        ^ keyword.operator.assignment.sql
---                                          ^^^^^^^^ string.unquoted.sql
+--                                          ^^^^^^^^ constant.other.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <user name> WITH SID = <binary constant> , TYPE = E ;
@@ -14653,10 +14650,10 @@ create user user_name_in_sql
   type = E;
 -- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
 --^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---        ^ - meta.statement - meta.clause.with
+--        ^ - meta.statement - meta.role - meta.clause.with
 -- ^^^ variable.parameter.sql
 --     ^ keyword.operator.assignment.sql
---       ^ string.unquoted.sql
+--       ^ constant.other.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- CREATE USER <user name> WITHOUT LOGIN ;

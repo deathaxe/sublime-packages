@@ -9393,17 +9393,6 @@ contexts:
     - include: string
     - include: else-pop
 
-  unquoted-string:
-    # used by MySQL and T-SQL
-    - match: '{{simple_identifier_begin}}'
-      set: inside-unquoted-string
-
-  inside-unquoted-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.sql string.unquoted.sql
-    - include: pop-on-identifier-break
-    - include: string-prototype
-
   string-prototype: []
 
 ###[ OPERATORS ]###############################################################

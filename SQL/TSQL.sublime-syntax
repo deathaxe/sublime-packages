@@ -7775,7 +7775,8 @@ contexts:
       set:
         - tsql-generic-identifier-name-meta
         - single-identifier
-    - include: unquoted-string
+    - match: '{{simple_identifier_begin}}'
+      set: tsql-inside-unquoted-option-value
     - match: (?=\[)
       set:
         - tsql-generic-identifier-name-meta
@@ -7785,6 +7786,13 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: string.quoted.tsql
     - include: immediately-pop
+
+  tsql-inside-unquoted-option-value:
+    # arbitrary names used as values
+    - meta_include_prototype: false
+    - meta_scope: constant.other.sql
+    - include: pop-on-identifier-break
+    - include: string-prototype
 
   tsql-with-table-options:
     # <table hint clause> ::= WITH ( <table hint> [ [ , ] ... ] )
