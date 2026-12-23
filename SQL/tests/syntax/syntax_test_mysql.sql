@@ -17843,6 +17843,45 @@ INSERT INTO t (2c) VALUES (1);
 -- <- meta.statement.insert.sql keyword.other.verb.sql
 --             ^^ meta.column-name.sql
 
+-- INSERT INTO <table name> TABLE <table name> ON DUPLICATE KEY UPDATE <assignment list>
+INSERT INTO t TABLE u ON DUPLICATE KEY UPDATE a = 1;
+-- <- meta.statement.insert.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                                                 ^ - meta.statement
+--            ^^^^^ keyword.other.noun.sql
+--                  ^ meta.table-name.sql
+--                    ^^ keyword.other.sql
+--                       ^^^^^^^^^ keyword.other.sql
+--                                 ^^^ keyword.other.sql
+--                                     ^^^^^^ keyword.other.verb.sql
+--                                            ^ meta.column-name.sql
+--                                              ^ keyword.operator.assignment.sql
+
+-- INSERT INTO <table name> ( <column name> ) TABLE <table name> ORDER BY <column name>
+--   LIMIT <unsigned integer> ON DUPLICATE KEY UPDATE <assignment list> (split over lines)
+INSERT INTO t (a)
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^ meta.statement.insert.sql meta.group.sql
+TABLE u
+-- <- meta.statement.insert.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.insert.sql
+--    ^ meta.table-name.sql
+ORDER BY a
+-- <- meta.statement.insert.sql keyword.other.sql
+-- ^^^^^^^ meta.statement.insert.sql
+--    ^^ keyword.other.sql
+--       ^ meta.column-name.sql
+LIMIT 1
+-- <- meta.statement.insert.sql keyword.other.sql
+-- ^^^^ meta.statement.insert.sql
+ON DUPLICATE KEY UPDATE a = 1;
+-- <- meta.statement.insert.sql keyword.other.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement
+-- ^^^^^^^^^ keyword.other.sql
+--               ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- INSTALL statements
 -- ----------------------------------------------------------------------------

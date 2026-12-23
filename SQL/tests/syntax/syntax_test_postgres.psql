@@ -16082,6 +16082,20 @@ INSERT INTO t SELECT * FROM u JOIN v ON u.id = v.id ON CONFLICT DO NOTHING;
 --                                                                 ^^^^^^^ keyword.other.psql
 --                                                                        ^ punctuation.terminator.statement.sql
 
+-- INSERT INTO <table name> TABLE <table name> ON CONFLICT DO NOTHING RETURNING <column name>
+INSERT INTO t TABLE u ON CONFLICT DO NOTHING RETURNING a;
+-- <- meta.statement.insert.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql
+--                                                      ^ - meta.statement
+--            ^^^^^ keyword.other.noun.sql
+--                  ^ meta.table-name.sql
+--                    ^^ keyword.other.sql
+--                       ^^^^^^^^ keyword.other.psql
+--                                ^^ keyword.other.sql
+--                                   ^^^^^^^ keyword.other.psql
+--                                           ^^^^^^^^^ keyword.other.sql
+--                                                     ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- LISTEN statements
 -- ----------------------------------------------------------------------------

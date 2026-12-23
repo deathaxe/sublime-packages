@@ -2279,7 +2279,11 @@ contexts:
     # <from subquery> ::= [ ( <column name list> ) ] [ <override clause> ] <query expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-subquery
     - include: select-statements
-    - include: table-name-clause
+    # see <explicit table>: the statement continues after it (ON CONFLICT,
+    # ON DUPLICATE KEY UPDATE, RETURNING)
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+      push: expect-table-name
     - include: dml-clauses
     - include: sql-fragments
 
