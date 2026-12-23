@@ -4886,14 +4886,18 @@ contexts:
     #     ( <index name> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
     # (the lookahead leaves e.g. CREATE TABLE ... IGNORE SELECT alone)
-    - match: \b(?i:(force|ignore|use)\s+(index|key))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.noun.sql
-      push:
+    - match: \b(?i:force|ignore|use)\b(?=\s*(?:(?i:index|key)\b|$))
+      scope: keyword.other.sql
+      push: mysql-maybe-index-hint-noun
+
+  mysql-maybe-index-hint-noun:
+    - match: \b(?i:index|key)\b
+      scope: keyword.other.noun.sql
+      set:
         - mysql-maybe-next-index-hint
         - mysql-maybe-index-name-list
         - mysql-maybe-index-hint-target
+    - include: else-pop
 
   mysql-maybe-index-hint-target:
     - match: \b(?i:for)\b

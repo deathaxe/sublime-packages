@@ -21581,6 +21581,50 @@ SELECT * FROM t FOR SHARE NOWAIT;
 --                        ^^^^^^ storage.modifier.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- <index hint> ::= USE INDEX FOR JOIN ( <index name> ) (split over lines)
+SELECT * FROM t AS a USE
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                   ^^^ keyword.other.sql
+    INDEX
+-- <- meta.statement.select.sql
+-- ^^^^^^ meta.statement.select.sql
+--  ^^^^^ keyword.other.noun.sql
+    FOR JOIN
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^ meta.statement.select.sql
+--  ^^^ keyword.other.sql
+--      ^^^^ keyword.other.sql
+    (i1), t2 FORCE
+-- <- meta.statement.select.sql - meta.group
+-- ^ meta.statement.select.sql - meta.group
+--  ^^^^ meta.statement.select.sql meta.group.sql
+--      ^^^^^^^^^^ meta.statement.select.sql - meta.group
+--   ^^ meta.index-name.sql
+--        ^^ meta.table-name.sql
+--           ^^^^^ keyword.other.sql
+    KEY (i2);
+-- <- meta.statement.select.sql - meta.group
+-- ^^^^^ meta.statement.select.sql - meta.group
+--      ^^^^ meta.statement.select.sql meta.group.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+--  ^^^ keyword.other.noun.sql
+--       ^^ meta.index-name.sql
+
+-- <index hint> (incomplete)
+SELECT * FROM t USE
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--              ^^^ keyword.other.sql
+    ;
+-- <- meta.statement.select.sql
+-- ^ meta.statement.select.sql
+--  ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
 -- <locking read clause> ::= LOCK IN SHARE MODE (split over lines)
 SELECT * FROM t LOCK
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.lock
