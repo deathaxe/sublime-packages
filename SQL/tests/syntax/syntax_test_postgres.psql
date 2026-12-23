@@ -18474,3 +18474,359 @@ END LOOP;
 --      ^ - meta.statement
 --^^^^^^ keyword.control.loop.end.sql
 --      ^ punctuation.terminator.statement.sql
+
+-- CREATE MATERIALIZED VIEW <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^ meta.statement.create.sql - meta.view
+MATERIALIZED
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+VIEW
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+--^^ meta.statement.create.sql meta.view.sql
+x;
+-- <- meta.statement.create.sql meta.view.sql
+
+-- ALTER MATERIALIZED VIEW <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+--^^^ meta.statement.alter.sql - meta.view
+MATERIALIZED
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+--^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+VIEW
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+--^^ meta.statement.alter.sql meta.view.sql
+x;
+-- <- meta.statement.alter.sql meta.view.sql
+
+-- DROP MATERIALIZED VIEW <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
+--^^ meta.statement.drop.sql - meta.view
+MATERIALIZED
+-- <- meta.statement.drop.sql meta.view.sql keyword.other.noun.sql
+--^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+VIEW
+-- <- meta.statement.drop.sql meta.view.sql keyword.other.noun.sql
+--^^ meta.statement.drop.sql meta.view.sql
+x;
+-- <- meta.statement.drop.sql meta.view.sql
+
+-- CREATE TEXT SEARCH CONFIGURATION <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.text-search
+--^^^^ meta.statement.create.sql - meta.text-search
+TEXT
+-- <- meta.statement.create.sql meta.text-search.sql keyword.other.noun.sql
+--^^ meta.statement.create.sql meta.text-search.sql
+SEARCH
+-- <- meta.statement.create.sql meta.text-search.sql keyword.other.noun.sql
+--^^^^ meta.statement.create.sql meta.text-search.sql
+CONFIGURATION
+-- <- meta.statement.create.sql meta.text-search.sql keyword.other.noun.sql
+--^^^^^^^^^^^ meta.statement.create.sql meta.text-search.sql
+x;
+-- <- meta.statement.create.sql meta.text-search.sql
+
+-- ALTER TEXT SEARCH CONFIGURATION <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
+--^^^ meta.statement.alter.sql - meta.text-search
+TEXT
+-- <- meta.statement.alter.sql meta.text-search.sql keyword.other.noun.sql
+--^^ meta.statement.alter.sql meta.text-search.sql
+SEARCH
+-- <- meta.statement.alter.sql meta.text-search.sql keyword.other.noun.sql
+--^^^^ meta.statement.alter.sql meta.text-search.sql
+CONFIGURATION
+-- <- meta.statement.alter.sql meta.text-search.sql keyword.other.noun.sql
+--^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql
+x;
+-- <- meta.statement.alter.sql meta.text-search.sql
+
+-- DROP TEXT SEARCH CONFIGURATION <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.text-search
+--^^ meta.statement.drop.sql - meta.text-search
+TEXT
+-- <- meta.statement.drop.sql meta.text-search.sql keyword.other.noun.sql
+--^^ meta.statement.drop.sql meta.text-search.sql
+SEARCH
+-- <- meta.statement.drop.sql meta.text-search.sql keyword.other.noun.sql
+--^^^^ meta.statement.drop.sql meta.text-search.sql
+CONFIGURATION
+-- <- meta.statement.drop.sql meta.text-search.sql keyword.other.noun.sql
+--^^^^^^^^^^^ meta.statement.drop.sql meta.text-search.sql
+x;
+-- <- meta.statement.drop.sql meta.text-search.sql
+
+-- CREATE PROCEDURAL LANGUAGE <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.language
+--^^^^ meta.statement.create.sql - meta.language
+PROCEDURAL
+-- <- meta.statement.create.sql meta.language.sql keyword.other.noun.sql
+--^^^^^^^^ meta.statement.create.sql meta.language.sql
+LANGUAGE
+-- <- meta.statement.create.sql meta.language.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.create.sql meta.language.sql
+x;
+-- <- meta.statement.create.sql meta.language.sql
+
+-- ALTER PROCEDURAL LANGUAGE <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.language
+--^^^ meta.statement.alter.sql - meta.language
+PROCEDURAL
+-- <- meta.statement.alter.sql meta.language.sql keyword.other.noun.sql
+--^^^^^^^^ meta.statement.alter.sql meta.language.sql
+LANGUAGE
+-- <- meta.statement.alter.sql meta.language.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.alter.sql meta.language.sql
+x;
+-- <- meta.statement.alter.sql meta.language.sql
+
+-- CREATE CONSTRAINT TRIGGER <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.trigger
+--^^^^ meta.statement.create.sql - meta.trigger
+CONSTRAINT
+-- <- meta.statement.create.sql meta.trigger.sql keyword.other.noun.sql
+--^^^^^^^^ meta.statement.create.sql meta.trigger.sql
+TRIGGER
+-- <- meta.statement.create.sql meta.trigger.sql keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql meta.trigger.sql
+x;
+-- <- meta.statement.create.sql meta.trigger.sql
+
+-- CREATE FOREIGN TABLE <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.create.sql - meta.table
+FOREIGN
+-- <- meta.statement.create.sql meta.table.sql keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql meta.table.sql
+TABLE
+-- <- meta.statement.create.sql meta.table.sql keyword.other.noun.sql
+--^^^ meta.statement.create.sql meta.table.sql
+x;
+-- <- meta.statement.create.sql meta.table.sql
+
+-- ALTER FOREIGN TABLE <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^ meta.statement.alter.sql - meta.table
+FOREIGN
+-- <- meta.statement.alter.sql meta.table.sql keyword.other.noun.sql
+--^^^^^ meta.statement.alter.sql meta.table.sql
+TABLE
+-- <- meta.statement.alter.sql meta.table.sql keyword.other.noun.sql
+--^^^ meta.statement.alter.sql meta.table.sql
+x;
+-- <- meta.statement.alter.sql meta.table.sql
+
+-- DROP FOREIGN TABLE <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table
+--^^ meta.statement.drop.sql - meta.table
+FOREIGN
+-- <- meta.statement.drop.sql meta.table.sql keyword.other.noun.sql
+--^^^^^ meta.statement.drop.sql meta.table.sql
+TABLE
+-- <- meta.statement.drop.sql meta.table.sql keyword.other.noun.sql
+--^^^ meta.statement.drop.sql meta.table.sql
+x;
+-- <- meta.statement.drop.sql meta.table.sql
+
+-- CREATE FOREIGN DATA WRAPPER <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.foreign-data-wrapper
+--^^^^ meta.statement.create.sql - meta.foreign-data-wrapper
+FOREIGN
+-- <- meta.statement.create.sql meta.foreign-data-wrapper.sql keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql meta.foreign-data-wrapper.sql
+DATA
+-- <- meta.statement.create.sql meta.foreign-data-wrapper.sql keyword.other.noun.sql
+--^^ meta.statement.create.sql meta.foreign-data-wrapper.sql
+WRAPPER
+-- <- meta.statement.create.sql meta.foreign-data-wrapper.sql keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql meta.foreign-data-wrapper.sql
+x;
+-- <- meta.statement.create.sql meta.foreign-data-wrapper.sql
+
+-- ALTER FOREIGN DATA WRAPPER <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.foreign-data-wrapper
+--^^^ meta.statement.alter.sql - meta.foreign-data-wrapper
+FOREIGN
+-- <- meta.statement.alter.sql meta.foreign-data-wrapper.sql keyword.other.noun.sql
+--^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql
+DATA
+-- <- meta.statement.alter.sql meta.foreign-data-wrapper.sql keyword.other.noun.sql
+--^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql
+WRAPPER
+-- <- meta.statement.alter.sql meta.foreign-data-wrapper.sql keyword.other.noun.sql
+--^^^^^ meta.statement.alter.sql meta.foreign-data-wrapper.sql
+x;
+-- <- meta.statement.alter.sql meta.foreign-data-wrapper.sql
+
+-- DROP FOREIGN DATA WRAPPER <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.foreign-data-wrapper
+--^^ meta.statement.drop.sql - meta.foreign-data-wrapper
+FOREIGN
+-- <- meta.statement.drop.sql meta.foreign-data-wrapper.sql keyword.other.noun.sql
+--^^^^^ meta.statement.drop.sql meta.foreign-data-wrapper.sql
+DATA
+-- <- meta.statement.drop.sql meta.foreign-data-wrapper.sql keyword.other.noun.sql
+--^^ meta.statement.drop.sql meta.foreign-data-wrapper.sql
+WRAPPER
+-- <- meta.statement.drop.sql meta.foreign-data-wrapper.sql keyword.other.noun.sql
+--^^^^^ meta.statement.drop.sql meta.foreign-data-wrapper.sql
+x;
+-- <- meta.statement.drop.sql meta.foreign-data-wrapper.sql
+
+-- CREATE OPERATOR CLASS <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.operator
+--^^^^ meta.statement.create.sql - meta.operator
+OPERATOR
+-- <- meta.statement.create.sql meta.operator.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.create.sql meta.operator.sql
+CLASS
+-- <- meta.statement.create.sql meta.operator.sql keyword.other.noun.sql
+--^^^ meta.statement.create.sql meta.operator.sql
+x;
+-- <- meta.statement.create.sql meta.operator.sql
+
+-- ALTER OPERATOR CLASS <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.operator
+--^^^ meta.statement.alter.sql - meta.operator
+OPERATOR
+-- <- meta.statement.alter.sql meta.operator.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.alter.sql meta.operator.sql
+CLASS
+-- <- meta.statement.alter.sql meta.operator.sql keyword.other.noun.sql
+--^^^ meta.statement.alter.sql meta.operator.sql
+x;
+-- <- meta.statement.alter.sql meta.operator.sql
+
+-- DROP OPERATOR CLASS <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.operator
+--^^ meta.statement.drop.sql - meta.operator
+OPERATOR
+-- <- meta.statement.drop.sql meta.operator.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.drop.sql meta.operator.sql
+CLASS
+-- <- meta.statement.drop.sql meta.operator.sql keyword.other.noun.sql
+--^^^ meta.statement.drop.sql meta.operator.sql
+x;
+-- <- meta.statement.drop.sql meta.operator.sql
+
+-- CREATE OPERATOR FAMILY <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.operator
+--^^^^ meta.statement.create.sql - meta.operator
+OPERATOR
+-- <- meta.statement.create.sql meta.operator.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.create.sql meta.operator.sql
+FAMILY
+-- <- meta.statement.create.sql meta.operator.sql keyword.other.noun.sql
+--^^^^ meta.statement.create.sql meta.operator.sql
+x;
+-- <- meta.statement.create.sql meta.operator.sql
+
+-- ALTER OPERATOR FAMILY <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.operator
+--^^^ meta.statement.alter.sql - meta.operator
+OPERATOR
+-- <- meta.statement.alter.sql meta.operator.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.alter.sql meta.operator.sql
+FAMILY
+-- <- meta.statement.alter.sql meta.operator.sql keyword.other.noun.sql
+--^^^^ meta.statement.alter.sql meta.operator.sql
+x;
+-- <- meta.statement.alter.sql meta.operator.sql
+
+-- DROP OPERATOR FAMILY <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.operator
+--^^ meta.statement.drop.sql - meta.operator
+OPERATOR
+-- <- meta.statement.drop.sql meta.operator.sql keyword.other.noun.sql
+--^^^^^^ meta.statement.drop.sql meta.operator.sql
+FAMILY
+-- <- meta.statement.drop.sql meta.operator.sql keyword.other.noun.sql
+--^^^^ meta.statement.drop.sql meta.operator.sql
+x;
+-- <- meta.statement.drop.sql meta.operator.sql
+
+-- CREATE EVENT TRIGGER <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.trigger
+--^^^^ meta.statement.create.sql - meta.trigger
+EVENT
+-- <- meta.statement.create.sql meta.trigger.sql keyword.other.noun.sql
+--^^^ meta.statement.create.sql meta.trigger.sql
+TRIGGER
+-- <- meta.statement.create.sql meta.trigger.sql keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql meta.trigger.sql
+x;
+-- <- meta.statement.create.sql meta.trigger.sql
+
+-- ALTER EVENT TRIGGER <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.trigger
+--^^^ meta.statement.alter.sql - meta.trigger
+EVENT
+-- <- meta.statement.alter.sql meta.trigger.sql keyword.other.noun.sql
+--^^^ meta.statement.alter.sql meta.trigger.sql
+TRIGGER
+-- <- meta.statement.alter.sql meta.trigger.sql keyword.other.noun.sql
+--^^^^^ meta.statement.alter.sql meta.trigger.sql
+x;
+-- <- meta.statement.alter.sql meta.trigger.sql
+
+-- DROP EVENT TRIGGER <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.trigger
+--^^ meta.statement.drop.sql - meta.trigger
+EVENT
+-- <- meta.statement.drop.sql meta.trigger.sql keyword.other.noun.sql
+--^^^ meta.statement.drop.sql meta.trigger.sql
+TRIGGER
+-- <- meta.statement.drop.sql meta.trigger.sql keyword.other.noun.sql
+--^^^^^ meta.statement.drop.sql meta.trigger.sql
+x;
+-- <- meta.statement.drop.sql meta.trigger.sql
+
+-- CREATE ACCESS METHOD <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.access-method
+--^^^^ meta.statement.create.sql - meta.access-method
+ACCESS
+-- <- meta.statement.create.sql meta.access-method.sql keyword.other.noun.sql
+--^^^^ meta.statement.create.sql meta.access-method.sql
+METHOD
+-- <- meta.statement.create.sql meta.access-method.sql keyword.other.noun.sql
+--^^^^ meta.statement.create.sql meta.access-method.sql
+x;
+-- <- meta.statement.create.sql meta.access-method.sql
+
+-- DROP ACCESS METHOD <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.access-method
+--^^ meta.statement.drop.sql - meta.access-method
+ACCESS
+-- <- meta.statement.drop.sql meta.access-method.sql keyword.other.noun.sql
+--^^^^ meta.statement.drop.sql meta.access-method.sql
+METHOD
+-- <- meta.statement.drop.sql meta.access-method.sql keyword.other.noun.sql
+--^^^^ meta.statement.drop.sql meta.access-method.sql
+x;
+-- <- meta.statement.drop.sql meta.access-method.sql
