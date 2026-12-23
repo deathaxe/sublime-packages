@@ -1397,16 +1397,28 @@ contexts:
     #   ALGORITHM = <algorithm name> , ENCRYPTED_VALUE = <binary constant> ) [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-encryption-key-transact-sql
-    - match: \b(?i:(?:(a?symmetric)|(column)\s+(master|encryption))\s+(key))\b
+    - match: \b(?i:a?symmetric)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-key-meta
+        - tsql-maybe-create-key-keyword
+    - match: \b(?i:(column)\s+(master|encryption)\s+(key))\b
       captures:
         1: keyword.other.noun.sql
         2: keyword.other.noun.sql
         3: keyword.other.noun.sql
-        4: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-create-key-statement
         - expect-other-creation-name
+
+  tsql-maybe-create-key-keyword:
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-inside-create-key-statement
+        - expect-other-creation-name
+    - include: else-pop
 
   tsql-inside-create-key-statement:
     # (one WITH: another one starts a <with clause> of the next statement)
@@ -1512,13 +1524,22 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-master-key-transact-sql
-    - match: \b(?i:(master)\s+(key))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
+    - match: \b(?i:master)\b
+      scope: keyword.other.noun.sql
       set:
         - tsql-key-meta
-        - tsql-inside-master-key-statement
+        - tsql-maybe-master-key-type
+
+  tsql-key-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.key.sql
+    - include: immediately-pop
+
+  tsql-maybe-master-key-type:
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
+      set: tsql-inside-master-key-statement
+    - include: else-pop
 
   tsql-inside-master-key-statement:
     - include: tsql-encryption-clauses
@@ -1617,11 +1638,6 @@ contexts:
       scope: keyword.operator.assignment.sql
       set: maybe-single-string
     - include: else-pop
-
-  tsql-key-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.key.sql
-    - include: immediately-pop
 
   tsql-maybe-external-provider-keyword:
     - match: \b(?i:provider)\b
@@ -3272,25 +3288,38 @@ contexts:
     #   <column encryption key name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-encryption-key-transact-sql
-    - match: \b(?i:(?:(a?symmetric)|(column)\s+(master|encryption))\s+(key))\b
+    - match: \b(?i:a?symmetric)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-key-meta
+        - tsql-maybe-drop-key-keyword
+    - match: \b(?i:(column)\s+(master|encryption)\s+(key))\b
       captures:
         1: keyword.other.noun.sql
         2: keyword.other.noun.sql
         3: keyword.other.noun.sql
-        4: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-maybe-remove-provider-key-keyword
         - maybe-other-name
         - maybe-if-exists-clause
 
+  tsql-maybe-drop-key-keyword:
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-maybe-remove-provider-key-keyword
+        - maybe-other-name
+        - maybe-if-exists-clause
+    - include: else-pop
+
   tsql-maybe-remove-provider-key-keyword:
     - match: \b(?i:remove)\b
       scope: keyword.other.verb.sql
-    - match: \b(?i:(provider)\s+(key))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
+    - match: \b(?i:provider)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -3491,13 +3520,17 @@ contexts:
     # <drop sensitivity classification statement> ::= DROP SENSITIVITY CLASSIFICATION FROM
     #   <column name> [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-sensitivity-classification-transact-sql
-    - match: \b(?i:(sensitivity)\s+(classification))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
+    - match: \b(?i:sensitivity)\b
+      scope: keyword.other.noun.sql
       set:
         - tsql-sensitivity-classification-meta
-        - tsql-inside-drop-sensitivity-classification-statement
+        - tsql-maybe-drop-sensitivity-classification-keyword
+
+  tsql-maybe-drop-sensitivity-classification-keyword:
+    - match: \b(?i:classification)\b
+      scope: keyword.other.noun.sql
+      set: tsql-inside-drop-sensitivity-classification-statement
+    - include: else-pop
 
   tsql-inside-drop-sensitivity-classification-statement:
     # see <drop sensitivity classification statement>: FROM <column name> [ , ... ]
@@ -4288,16 +4321,28 @@ contexts:
     #   [ , ALGORITHM = <algorithm name> , ENCRYPTED_VALUE = <binary constant> ] )
     # (no ALTER COLUMN MASTER KEY)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-column-encryption-key-transact-sql
-    - match: \b(?i:(?:(a?symmetric)|(column)\s+(encryption))\s+(key))\b
+    - match: \b(?i:a?symmetric)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-key-meta
+        - tsql-maybe-alter-key-keyword
+    - match: \b(?i:(column)\s+(encryption)\s+(key))\b
       captures:
         1: keyword.other.noun.sql
         2: keyword.other.noun.sql
         3: keyword.other.noun.sql
-        4: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-alter-key-statement
         - maybe-other-name
+
+  tsql-maybe-alter-key-keyword:
+    - match: \b(?i:key)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-inside-alter-key-statement
+        - maybe-other-name
+    - include: else-pop
 
   tsql-inside-alter-key-statement:
     # <alter key statement> ::= <alter symmetric key statement> | <alter asymmetric key statement>
@@ -5433,13 +5478,17 @@ contexts:
 
   tsql-add-sensitivity-classification:
     # see <add sensitivity classification statement>: SENSITIVITY CLASSIFICATION
-    - match: \b(?i:(sensitivity)\s+(classification))\b
-      captures:
-        1: keyword.other.noun.sql
-        2: keyword.other.noun.sql
+    - match: \b(?i:sensitivity)\b
+      scope: keyword.other.noun.sql
       set:
         - tsql-sensitivity-classification-meta
-        - tsql-inside-add-sensitivity-classification-statement
+        - tsql-maybe-add-sensitivity-classification-keyword
+
+  tsql-maybe-add-sensitivity-classification-keyword:
+    - match: \b(?i:classification)\b
+      scope: keyword.other.noun.sql
+      set: tsql-inside-add-sensitivity-classification-statement
+    - include: else-pop
 
   tsql-inside-add-sensitivity-classification-statement:
     # <add sensitivity classification statement> ::= ADD SENSITIVITY CLASSIFICATION TO

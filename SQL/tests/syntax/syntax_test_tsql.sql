@@ -451,6 +451,25 @@ ADD
 SENSITIVITY CLASSIFICATION TO t.c WITH (RANK = LOW);
 -- <- meta.statement.add.sql meta.sensitivity-classification.sql keyword.other.noun.sql
 
+-- ADD SENSITIVITY CLASSIFICATION (words on several lines)
+ADD SENSITIVITY
+-- <- meta.statement.add.sql keyword.other.verb.sql - meta.sensitivity-classification
+--^^ meta.statement.add.sql - meta.sensitivity-classification
+--  ^^^^^^^^^^^ meta.statement.add.sql meta.sensitivity-classification.sql keyword.other.noun.sql
+CLASSIFICATION TO t.c WITH (RANK = NONE);
+-- <- meta.statement.add.sql meta.sensitivity-classification.sql keyword.other.noun.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.add.sql meta.sensitivity-classification.sql - meta.clause.with
+--                    ^^^^^ meta.statement.add.sql meta.sensitivity-classification.sql meta.clause.with.sql - meta.group
+--                         ^^^^^^^^^^^^^ meta.statement.add.sql meta.sensitivity-classification.sql meta.clause.with.sql meta.group.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.sensitivity-classification - meta.clause.with - meta.group
+
+-- ADD SENSITIVITY (incomplete)
+ADD SENSITIVITY;
+-- <- meta.statement.add.sql keyword.other.verb.sql - meta.sensitivity-classification
+--^^ meta.statement.add.sql - meta.sensitivity-classification
+--  ^^^^^^^^^^^ meta.statement.add.sql meta.sensitivity-classification.sql keyword.other.noun.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement - meta.sensitivity-classification
+
 -- ----------------------------------------------------------------------------
 -- ALTER AGGREGATE statements
 -- ----------------------------------------------------------------------------
@@ -3159,6 +3178,23 @@ ALTER MASTER KEY FORCE REGENERATE WITH ENCRYPTION BY PASSWORD = 'p';
 --                                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
+-- ALTER MASTER KEY (words on several lines)
+ALTER MASTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^ meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+KEY FORCE REGENERATE;
+-- <- meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- ALTER MASTER (incomplete)
+ALTER MASTER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^ meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
 -- ----------------------------------------------------------------------------
 -- ALTER MESSAGE TYPE statements
 -- ----------------------------------------------------------------------------
@@ -4679,6 +4715,23 @@ ALTER SYMMETRIC KEY k ADD ENCRYPTION BY PASSWORD = 'p';
 --                                                  ^ meta.string.sql string.quoted.single.sql
 --                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                    ^ punctuation.terminator.statement.sql
+
+-- ALTER SYMMETRIC KEY (words on several lines)
+ALTER SYMMETRIC
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^^^^ meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+KEY k;
+-- <- meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--^^^ meta.statement.alter.sql meta.key.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- ALTER SYMMETRIC (incomplete)
+ALTER SYMMETRIC;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^^^^ meta.statement.alter.sql meta.key.sql keyword.other.noun.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement - meta.key
 
 -- ----------------------------------------------------------------------------
 -- ALTER SYNONYM statements
@@ -6884,6 +6937,16 @@ CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk' ENCRYPTION BY PASSWORD = 'p';
 --                                                                    ^ meta.string.sql string.quoted.single.sql
 --                                                                     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                      ^ punctuation.terminator.statement.sql
+
+-- CREATE ASYMMETRIC KEY (words on several lines)
+CREATE ASYMMETRIC
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^ meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+KEY k;
+-- <- meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--^^^ meta.statement.create.sql meta.key.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement - meta.key
 
 -- ----------------------------------------------------------------------------
 -- CREATE AVAILABILITY GROUP statements
@@ -10811,6 +10874,23 @@ CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'p';
 --                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- CREATE MASTER KEY (words on several lines)
+CREATE MASTER
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^ meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+KEY;
+-- <- meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--^ meta.statement.create.sql meta.key.sql
+-- ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- CREATE MASTER (incomplete)
+CREATE MASTER;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^ meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--           ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
 -- ----------------------------------------------------------------------------
 -- CREATE MEMBER statements
 -- ----------------------------------------------------------------------------
@@ -13285,6 +13365,23 @@ CREATE SYMMETRIC KEY k WITH ALGORITHM = AES_256 ENCRYPTION BY CERTIFICATE c;
 --                                                            ^^^^^^^^^^^ keyword.other.noun.sql
 --                                                                        ^ meta.other-name.sql
 --                                                                         ^ punctuation.terminator.statement.sql
+
+-- CREATE SYMMETRIC KEY (words on several lines)
+CREATE SYMMETRIC
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^ meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+KEY k;
+-- <- meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--^^^ meta.statement.create.sql meta.key.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- CREATE SYMMETRIC (incomplete)
+CREATE SYMMETRIC;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^ meta.statement.create.sql meta.key.sql keyword.other.noun.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement - meta.key
 
 -- ----------------------------------------------------------------------------
 -- CREATE SYNONYM statements
@@ -17469,6 +17566,23 @@ DROP MASTER KEY;
 --          ^^^ keyword.other.noun.sql
 --             ^ punctuation.terminator.statement.sql
 
+-- DROP MASTER KEY (words on several lines)
+DROP MASTER
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^ meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+KEY;
+-- <- meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--^ meta.statement.drop.sql meta.key.sql
+-- ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- DROP MASTER (incomplete)
+DROP MASTER;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^ meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--         ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
 -- ----------------------------------------------------------------------------
 -- DROP MESSAGE TYPE statements
 -- ----------------------------------------------------------------------------
@@ -17741,6 +17855,23 @@ DROP SENSITIVITY CLASSIFICATION FROM dbo.t.c, t.d;
 --                                          ^ punctuation.separator.sequence.sql
 --                                              ^ meta.column-name.sql - meta.table-name
 
+-- DROP SENSITIVITY CLASSIFICATION (words on several lines)
+DROP SENSITIVITY
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.sensitivity-classification
+--^^^ meta.statement.drop.sql - meta.sensitivity-classification
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.sensitivity-classification.sql keyword.other.noun.sql
+CLASSIFICATION FROM t.c;
+-- <- meta.statement.drop.sql meta.sensitivity-classification.sql keyword.other.noun.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.sensitivity-classification.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement - meta.sensitivity-classification
+
+-- DROP SENSITIVITY (incomplete)
+DROP SENSITIVITY;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.sensitivity-classification
+--^^^ meta.statement.drop.sql - meta.sensitivity-classification
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.sensitivity-classification.sql keyword.other.noun.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement - meta.sensitivity-classification
+
 -- ----------------------------------------------------------------------------
 -- DROP SEQUENCE statements
 -- ----------------------------------------------------------------------------
@@ -17877,6 +18008,42 @@ DROP SYMMETRIC KEY k;
 --             ^^^ keyword.other.noun.sql
 --                 ^ meta.other-name.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- DROP SYMMETRIC KEY (words on several lines)
+DROP SYMMETRIC
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^ meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+KEY k;
+-- <- meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--^^^ meta.statement.drop.sql meta.key.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- DROP SYMMETRIC (incomplete)
+DROP SYMMETRIC;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^ meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- DROP SYMMETRIC KEY <key name> REMOVE PROVIDER KEY (words on several lines)
+DROP SYMMETRIC KEY k REMOVE PROVIDER
+-- <- meta.statement.drop.sql - meta.key
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
+--                          ^^^^^^^^ keyword.other.noun.sql
+KEY;
+-- <- meta.statement.drop.sql meta.key.sql keyword.other.noun.sql
+--^ meta.statement.drop.sql meta.key.sql
+-- ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+
+-- DROP SYMMETRIC KEY <key name> REMOVE PROVIDER (incomplete)
+DROP SYMMETRIC KEY k REMOVE PROVIDER;
+-- <- meta.statement.drop.sql - meta.key
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
+--                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.key
+--                          ^^^^^^^^ keyword.other.noun.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP SYNONYM statements
