@@ -555,6 +555,7 @@ contexts:
     - include: mysql-comment-keywords
     - include: pop-before-statement-end
     - include: equals-assignment-operators
+    - include: mysql-size-literals
     - include: literals-and-variables
 
   mysql-inside-tablespace-use-clause:
@@ -4320,6 +4321,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - include: equals-assignment-operators
     - include: mysql-comment-keywords
+    - include: mysql-size-literals
     # table options with special treatment
     - include: mysql-tablespaces
     - include: like-clauses
@@ -4843,6 +4845,15 @@ contexts:
   constants:
     - meta_append: true
     - include: mysql-builtin-constants
+
+  mysql-size-literals:
+    # <size number> ::= <unsigned integer> [ K | M | G ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-tablespace.html
+    - match: \b({{decimal_digits}})((?i:[kmg]))\b
+      scope: meta.number.integer.decimal.sql
+      captures:
+        1: constant.numeric.value.sql
+        2: constant.numeric.suffix.sql
 
 ###[ LITERAL CONSTANTS ]#######################################################
 

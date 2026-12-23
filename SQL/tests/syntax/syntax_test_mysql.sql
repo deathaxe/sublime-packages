@@ -4061,6 +4061,15 @@ TABLESPACE
 x;
 -- <- meta.statement.alter.sql meta.tablespace.sql
 
+-- ALTER TABLESPACE <tablespace name> AUTOEXTEND_SIZE [ = ] <size number>
+ALTER TABLESPACE ts AUTOEXTEND_SIZE 64M;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
+-- ^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                                     ^ - meta.statement - meta.tablespace
+--                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                    ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -12458,6 +12467,17 @@ CREATE TABLE t AS TABLE;
 --                     ^ punctuation.terminator.statement.sql - meta.statement - meta.table
 --             ^^ keyword.operator.assignment.as.sql
 
+-- CREATE TABLE <table name> ( <table element> ) AUTOEXTEND_SIZE [ = ] <size number>
+CREATE TABLE t (a int) AUTOEXTEND_SIZE = 4M;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                         ^ - meta.statement - meta.table
+--                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                        ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -12581,6 +12601,32 @@ TABLESPACE
 -- ^^^^^^^ meta.statement.create.sql meta.tablespace.sql
 x;
 -- <- meta.statement.create.sql meta.tablespace.sql
+
+-- CREATE TABLESPACE <tablespace name> ADD DATAFILE <file name> FILE_BLOCK_SIZE = <size number>
+--   AUTOEXTEND_SIZE [ = ] <size number>
+CREATE TABLESPACE ts ADD DATAFILE 'a.ibd' FILE_BLOCK_SIZE = 8K AUTOEXTEND_SIZE = 4M;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
+-- ^^^^ meta.statement.create.sql - meta.tablespace
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
+--                                                                                 ^ - meta.statement - meta.tablespace
+--                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                           ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+
+-- CREATE TABLESPACE <tablespace name> USE LOGFILE GROUP <logfile group name>
+--   EXTENT_SIZE [ = ] <size number> INITIAL_SIZE [ = ] <size number> MAX_SIZE [ = ] <size number>
+CREATE TABLESPACE ts USE LOGFILE GROUP lg EXTENT_SIZE 1M INITIAL_SIZE 256m MAX_SIZE = 1G;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
+-- ^^^^ meta.statement.create.sql - meta.tablespace
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
+--                                                                                      ^ - meta.statement - meta.tablespace
+--                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                     ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                                                    ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                       ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
