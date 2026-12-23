@@ -3079,7 +3079,7 @@ contexts:
         - mysql-maybe-replication-target
     # <start replica statement> ::= START REPLICA [ <thread type> [ , ... ] ] [ <until option> ]
     #   [ <connection option> ... ] [ <channel option> ]
-    # <until option> ::= UNTIL { <option name> = <expression> [ , ... ] | ... }
+    # <until option> ::= UNTIL { <option name> = <expression> [ , ... ] | SQL_AFTER_MTS_GAPS }
     # <connection option> ::= <option name> = <string literal>
     # <stop replica statement> ::= STOP REPLICA [ <thread type> [ , ... ] ] [ <channel option> ]
     # <thread type> ::= IO_THREAD | SQL_THREAD
@@ -3134,6 +3134,11 @@ contexts:
 
   mysql-inside-reset-statement:
     - meta_scope: meta.statement.reset.sql
+    # RESET <reset option> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/reset.html
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: mysql-maybe-reset-target
     - include: mysql-inside-replication-statement
 
   mysql-inside-start-statement:
@@ -3154,6 +3159,9 @@ contexts:
     - include: mysql-channel-options
     - match: \b{{replication_keywords}}\b
       scope: keyword.other.sql
+    # see <until option>
+    - match: \b(?i:sql_after_mts_gaps)\b
+      scope: storage.modifier.mysql
     - include: pop-before-statement-end
     - include: mysql-replication-option-assignments
     - include: expressions
@@ -3183,9 +3191,18 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
     - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=)
       push:
+        - mysql-maybe-replication-option-constant
         - equals-assignment-operator
         - mysql-replication-option-name-meta
         - inside-unquoted-identifier-part
+
+  mysql-maybe-replication-option-constant:
+    # REQUIRE_TABLE_PRIMARY_KEY_CHECK = { STREAM | ON | OFF | GENERATE }
+    #   | ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS = { OFF | LOCAL | <uuid> }
+    - match: \b{{replication_option_constants}}\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
 
   mysql-replication-option-name-meta:
     - meta_include_prototype: false
@@ -5656,7 +5673,8 @@ variables:
   flush_options: |-
     (?xi: binary | engine | error | general | relay | slow | logs
     | privileges | optimizer_costs | status | user_resources | hosts )
-  replication_keywords: (?i:io_thread|sql_thread|all|to|before)
+  replication_keywords: (?i:io_thread|sql_thread|all|to|before|until)
+  replication_option_constants: (?i:generate|local|off|on|stream)
   replication_targets: |-
     (?xi: binary | filter | group_replication | logs | replica | replication | slave | source
     | to )

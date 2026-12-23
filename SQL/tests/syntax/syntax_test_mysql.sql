@@ -5694,6 +5694,26 @@ CHANGE REPLICATION SOURCE TO SOURCE_AUTO_POSITION = 1;
 --                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
+-- <replication source option> ::= <option name> = { ON | OFF | GENERATE | STREAM | LOCAL }
+CHANGE REPLICATION SOURCE TO REQUIRE_TABLE_PRIMARY_KEY_CHECK = STREAM, GTID_ONLY = OFF,
+-- <- meta.statement.change.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
+--                                                             ^^^^^^ constant.language.sql
+--                                                                                 ^^^ constant.language.sql
+    SOURCE_SSL = ON, REQUIRE_TABLE_PRIMARY_KEY_CHECK = GENERATE,
+-- <- meta.statement.change.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
+--               ^^ constant.language.sql
+--                                                     ^^^^^^^^ constant.language.sql
+    ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS =
+-- <- meta.statement.change.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
+    LOCAL;
+-- <- meta.statement.change.sql
+-- ^^^^^^ meta.statement.change.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^ constant.language.sql
+
 -- CHANGE REPLICATION FILTER <replication filter> , <replication filter> <channel option>
 CHANGE REPLICATION FILTER REPLICATE_DO_DB = (), REPLICATE_IGNORE_DB = (db3) FOR CHANNEL 'c';
 -- <- meta.statement.change.sql keyword.other.verb.sql
@@ -19235,6 +19255,23 @@ RESET REPLICA;
 --    ^^^^^^^ keyword.other.sql
 --           ^ punctuation.terminator.statement.sql
 
+-- RESET <reset option> , <reset option> ::= RESET BINARY LOGS AND GTIDS , REPLICA
+RESET BINARY LOGS AND GTIDS, REPLICA;
+-- <- meta.statement.reset.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reset.sql
+--                                  ^ - meta.statement
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^^^^^^ keyword.other.sql
+RESET REPLICA,
+-- <- meta.statement.reset.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^ meta.statement.reset.sql
+  BINARY LOGS AND GTIDS;
+-- <- meta.statement.reset.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.reset.sql
+--                     ^ - meta.statement
+-- ^^^^^ keyword.other.sql
+--                ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- RESTART statements
 -- ----------------------------------------------------------------------------
@@ -24598,6 +24635,14 @@ START TRANSACTION WITH
 --        ^ - meta.statement - meta.clause.with
 -- ^^^^^^^ storage.modifier.mysql
 --        ^ punctuation.terminator.statement.sql
+
+-- <until option> ::= UNTIL SQL_AFTER_MTS_GAPS
+START REPLICA UNTIL SQL_AFTER_MTS_GAPS;
+-- <- meta.statement.start.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.start.sql
+--                                    ^ - meta.statement
+--            ^^^^^ keyword.other.sql
+--                  ^^^^^^^^^^^^^^^^^^ storage.modifier.mysql
 
 -- ----------------------------------------------------------------------------
 -- STOP statements
