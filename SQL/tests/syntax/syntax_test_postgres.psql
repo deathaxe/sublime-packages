@@ -18173,6 +18173,57 @@ SELECT * FROM t WHERE a ~ '^it''s' AND b = 1;
 --                                 ^^^ keyword.operator.logical.sql - meta.string
 --                                     ^ meta.column-name.sql - meta.string
 
+-- <like operator> ::= <expression> { ~~ | ~~* | !~~ | !~~* } <pattern> (LIKE, ILIKE, NOT LIKE, NOT ILIKE)
+SELECT * FROM t WHERE a ~~ 'a_%' OR b !~~* '%b''c' AND c ~~* 'd' OR d !~~ 'e';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                           ^ - meta.statement
+--                      ^^ keyword.operator.comparison.sql
+--                         ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                          ^ meta.string.like.sql string.quoted.single.sql - meta.string.regexp
+--                           ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                            ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                             ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                               ^^ keyword.operator.logical.sql - meta.string
+--                                    ^^^^ keyword.operator.comparison.sql
+--                                         ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                          ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                            ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                               ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                 ^^^ keyword.operator.logical.sql - meta.string
+--                                                       ^^^ keyword.operator.comparison.sql
+--                                                           ^^^ meta.string.like.sql string.quoted.single.sql
+--                                                                    ^^^ keyword.operator.comparison.sql
+--                                                                        ^^^ meta.string.like.sql string.quoted.single.sql
+
+-- <like operator> with a <comment> before the <pattern> in a <select list>
+SELECT a ~~ /* c */ '%x' AS b FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                  ^ - meta.statement
+--       ^^ keyword.operator.comparison.sql
+--          ^^^^^^^ comment.block.sql
+--                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                   ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                     ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                       ^^ keyword.operator.assignment.as.sql
+--                          ^ meta.alias.column.sql
+--                            ^^^^ keyword.other.sql
+
+-- <like operator> with an <expression> as <pattern>
+SELECT * FROM t WHERE a !~~ lower(b) AND c = '%' AND d ~~ '%';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                          ^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                           ^ - meta.statement
+--                      ^^^ keyword.operator.comparison.sql
+--                                           ^^^ meta.string.sql string.quoted.single.sql - meta.string.like
+--                                            ^ meta.string.sql string.quoted.single.sql - constant.other.wildcard
+--                                                     ^^ keyword.operator.comparison.sql
+--                                                         ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+
 -- WITH <query name> AS MATERIALIZED ( <query expression> ) ,
 --   <query name> AS NOT MATERIALIZED ( <query expression> ) <query specification>
 WITH c AS MATERIALIZED (SELECT 1), d AS NOT MATERIALIZED (SELECT 2) SELECT * FROM c, d;
