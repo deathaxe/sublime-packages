@@ -899,6 +899,41 @@ SELECT 1 FROM t WHERE a = _utf8mb4
 --  ^^^ meta.string.sql string.quoted.single.sql
 --          ^^^^^^^ meta.column-name.sql - storage
 
+-- <bit operator> ::= '&' | '|' | '^' | '~' | '<<' | '>>'
+SELECT a & b | c ^ ~d, a << 2 >> 1 FROM t;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                       ^ - meta.statement
+--       ^ keyword.operator.bitwise.sql
+--           ^ keyword.operator.bitwise.sql
+--               ^ keyword.operator.bitwise.sql
+--                 ^ keyword.operator.bitwise.sql
+--                       ^^ keyword.operator.bitwise.sql
+--                            ^^ keyword.operator.bitwise.sql
+
+-- <logical AND operator> ::= && ('||' is scoped as concatenation: the PIPES_AS_CONCAT mode)
+SELECT * FROM t WHERE a && b & 1 || c;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                   ^ - meta.statement
+--                      ^^ keyword.operator.logical.sql
+--                           ^ keyword.operator.bitwise.sql
+--                               ^^ keyword.operator.concatenation.sql
+
+-- <select item> ::= <expression> [ [ AS ] <column alias> ] (a bit or logical operator is no end
+--   of the list: a string after its operand is an alias, one right after it is not)
+SELECT a & '1' 'x', b | 2 'x', ~'3' y, a << c 'z', a && '5', 6 ^ c 'w';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                    ^ - meta.statement
+--         ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--             ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                        ^^^ meta.alias.column.sql
+--                              ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                            ^^^ meta.alias.column.sql
+--                                                      ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                 ^^^ meta.alias.column.sql
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -21518,7 +21553,7 @@ UNION SELECT 'd', (SELECT e 'f') 'g' FOR UPDATE;
 --                                   ^^^ keyword.other.sql
 --                                       ^^^^^^ keyword.other
 
--- SELECT <expression> <operator> <string literal> , ... (* is no wildcard after an operand, & is left to the statement)
+-- SELECT <expression> <operator> <string literal> , ... (* is no wildcard after an operand)
 SELECT -'a', b * 'c', _cp866 'e', _ucs2 'f', g & 'h';
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
