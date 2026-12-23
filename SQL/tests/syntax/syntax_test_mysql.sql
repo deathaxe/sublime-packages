@@ -934,6 +934,83 @@ SELECT a & '1' 'x', b | 2 'x', ~'3' y, a << c 'z', a && '5', 6 ^ c 'w';
 --                                                      ^^^ meta.string.sql string.quoted.single.sql - meta.alias
 --                                                                 ^^^ meta.alias.column.sql
 
+-- <function call> ::= INSERT ( ... ) | TRUNCATE ( ... ) | MOD ( ... ) | DEFAULT ( <column name> )
+--   (functions named like keywords); INTERVAL ( ... ) is scoped like <temporal interval>
+SELECT INSERT('abc', 1, 1, 'x'), TRUNCATE(1.5, 1), MOD(YEAR(a), 4), INTERVAL(3, 1, 2), DEFAULT(a);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.statement.insert - meta.group
+--           ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                             ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                               ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.statement.truncate - meta.group
+--                                       ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                               ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                 ^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call
+--                                                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql - meta.group meta.group
+--                                                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call - meta.group meta.group
+--                                                                ^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                          ^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                                                                   ^^ meta.statement.select.sql - meta.group - meta.function-call
+--                                                                                     ^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                                                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                               ^ - meta.statement - meta.function-call - meta.group
+--                                                                  ^^^^^^^^ storage.type.interval.sql - support
+--                                                                          ^ punctuation.section.group.begin.sql
+--                                                                                            ^ punctuation.section.arguments.begin.sql
+
+-- <function call> in a <search condition> (no statement starts at INSERT ( or TRUNCATE ()
+SELECT a FROM t WHERE b = TRUNCATE(c, 1) AND INSERT(d, 1, 1, 'x') = DEFAULT(d) OR MOD(e, 2) = 0;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                        ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.statement.truncate - meta.group
+--                                ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                      ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                           ^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.statement.insert - meta.group
+--                                                 ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                               ^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                  ^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                            ^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                ^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                                                   ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                         ^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                             ^ - meta.statement
+
+-- <function call> in an <assignment list>
+UPDATE t SET a = TRUNCATE(a, 0), b = INSERT(b, 1, 1, 'x') WHERE c = 1;
+-- <- meta.statement.update.sql - meta.function-call
+-- ^^^^^^^^^^^^^^ meta.statement.update.sql - meta.function-call
+--               ^^^^^^^^ meta.statement.update.sql meta.function-call.sql support.function.sql - meta.statement.truncate - meta.group
+--                       ^^^^^^ meta.statement.update.sql meta.function-call.sql meta.group.sql
+--                             ^^^^^^ meta.statement.update.sql - meta.function-call - meta.group
+--                                   ^^^^^^ meta.statement.update.sql meta.function-call.sql support.function.sql - meta.statement.insert - meta.group
+--                                         ^^^^^^^^^^^^^^ meta.statement.update.sql meta.function-call.sql meta.group.sql
+--                                                       ^^^^^^^^^^^^ meta.statement.update.sql - meta.function-call - meta.group
+--                                                                   ^ - meta.statement
+
+-- <modulo operator> ::= MOD, <temporal interval> ::= INTERVAL <expression> <unit>,
+--   <default clause> ::= DEFAULT ( <expression> ) (no function calls)
+CREATE TABLE t (a INT DEFAULT(a MOD (2)), b DATE DEFAULT (d + INTERVAL (1 + 1) DAY));
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                  ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.group.sql
+--                                     ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                      ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                       ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                     ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                            ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                  ^ - meta.statement - meta.table - meta.group
+--                    ^^^^^^^ keyword.other.sql - support
+--                              ^^^ keyword.operator.arithmetic.sql - support
+--                                               ^^^^^^^ keyword.other.sql - support
+--                                                            ^^^^^^^^ storage.type.interval.sql - support
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql

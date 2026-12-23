@@ -4791,6 +4791,7 @@ contexts:
   mysql-intervals:
     # <temporal interval> ::= INTERVAL <expression> <unit>
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
+    # (the INTERVAL() function is scoped alike: a comma, maybe lines later, tells them apart)
     - match: \b(?i:interval)\b
       scope: storage.type.interval.sql
 
@@ -4926,6 +4927,15 @@ contexts:
     - match: \b(?i:no)\b
       scope: constant.language.boolean.false.sql
 
+  default-constants:
+    - meta_prepend: true
+    # <default function> ::= DEFAULT ( <column name> )
+    # https://dev.mysql.com/doc/refman/26.10/en/miscellaneous-functions.html#function_default
+    # (without space: a column default is DEFAULT ( <expression> ))
+    - match: \b(?i:default)(?=\()
+      scope: support.function.sql
+      push: maybe-function-call-argument-list
+
   mysql-builtin-constants:
     - match: \b{{builtin_constants}}\b
       scope: constant.language.sql
@@ -5051,7 +5061,8 @@ contexts:
     # <modulo operator> ::= MOD | %
     # https://dev.mysql.com/doc/refman/26.10/en/arithmetic-functions.html#operator_div
     # https://dev.mysql.com/doc/refman/26.10/en/arithmetic-functions.html#operator_mod
-    - match: \b(?i:div|mod)\b
+    # (MOD( is the function)
+    - match: \b(?i:div|mod(?!\())\b
       scope: keyword.operator.arithmetic.sql
     - include: modulo-operators
     # <regexp predicate> ::= <expression> [ NOT ] { REGEXP | RLIKE } <pattern>
@@ -5385,7 +5396,7 @@ variables:
   # what mysql-select-operator consumes
   select_operator_begin: |-
     (?x: := | [-+*/%=<>!&|^~]
-    | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | interval | mod | regexp
+    | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | interval | mod(?!\() | regexp
       | rlike | sounds \s+ like ) )\b )
   # TABLE <table name> is a query expression (TABLE statement)
   subquery_begin: (?i:select|with|values|table)
@@ -5406,6 +5417,8 @@ variables:
     (?xi: if | else(?:if)? | then )
   loop_condition_keywords: (?i:while)
   loop_keywords: (?i:loop|repeat|do)
+  # INSERT ( <string>, ... ), TRUNCATE ( <number>, <decimals> ): functions, no statements
+  statement_keyword_functions: (?i:insert|truncate)\s*\(
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 

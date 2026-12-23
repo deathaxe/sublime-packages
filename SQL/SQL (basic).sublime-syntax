@@ -10430,7 +10430,8 @@ variables:
     | natural | offset | on | order | outer | returning | right | union | where | window )
   # keywords starting a new statement, which terminate INSERT, UPDATE and DELETE statements
   dml_statement_end: |-
-    (?xi: (?! select\b | set\b | update\s+{{simple_identifier}}\s*= ) {{statement_begin}}
+    (?xi: (?! select\b | set\b | update\s+{{simple_identifier}}\s*= | {{statement_keyword_functions}} )
+      {{statement_begin}}
     | explain | when \s+ (?: not \s+ )? matched )
   # flow control keywords ending statements (dialects with SQL/PSM-like bodies)
   flow_keywords: |-
@@ -10445,7 +10446,8 @@ variables:
   # (SET ( ... ) is the multiset <set function> there: SQL/PSM multiple variable assignments
   # are terminated statements of their bodies)
   select_statement_end: |-
-    (?xi: (?! select\b | set\s*\( | update\s+{{simple_identifier}}\s*= ) {{statement_begin}}
+    (?xi: (?! select\b | set\s*\( | update\s+{{simple_identifier}}\s*= | {{statement_keyword_functions}} )
+      {{statement_begin}}
     # FOR <name> AS <query> DO ... (SQL/PSM), ON CONFLICT ... DO
     | do (?!\s*\() | explain )
   # SET starting a statement (not the MySQL SET data type `SET ( ... )`)
@@ -10454,6 +10456,8 @@ variables:
   statement_begin: |-
     (?xi: {{schema_statement_begin}} | delete | insert | merge | select | set | truncate
     | update )
+  # statement keywords which name a function before a bracket (MySQL INSERT(), TRUNCATE())
+  statement_keyword_functions: (?!x)x
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
