@@ -1079,14 +1079,14 @@ SELECT CAST(a AS SIGNED), CONVERT(b, UNSIGNED INTEGER), LOWER(c);
 --                      ^^ meta.statement.select.sql - meta.function-call - meta.group
 --                        ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
 --                               ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---                                                    ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                           ^^^ meta.statement.select.sql meta.group.sql
---                                                              ^ - meta.statement - meta.group
+--                                                    ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                      ^^^^^ meta.statement.select.sql meta.function-call.sql support.function.string.sql - meta.group
+--                                                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                              ^ - meta.statement - meta.function-call - meta.group
 --               ^^^^^^ storage.modifier.sql - support.type
 --                                   ^^^^^^^^ storage.modifier.sql - support.type
 --                                            ^^^^^^^ storage.type.sql
 --                                                   ^ punctuation.section.arguments.end.sql
---                                                      ^^^^^ support.function.string.sql
 
 -- <cast type> ::= UNSIGNED [ ARRAY ] (multi-valued index)
 SELECT CAST(a AS UNSIGNED ARRAY);
@@ -1097,6 +1097,25 @@ SELECT CAST(a AS UNSIGNED ARRAY);
 --                              ^ - meta.statement - meta.function-call - meta.group
 --               ^^^^^^^^ storage.modifier.sql
 --                        ^^^^^ storage.type.sql
+
+-- <string function> ::= { LOWER | UPPER | ... } ( <expression> )
+SELECT LOWER(a), UPPER(CONCAT(b, 'x')) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^ meta.statement.select.sql meta.function-call.sql support.function.string.sql - meta.group
+--          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--             ^^ meta.statement.select.sql - meta.function-call - meta.group
+--               ^^^^^ meta.statement.select.sql meta.function-call.sql support.function.string.sql - meta.group
+--                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql - meta.function-call meta.function-call
+--                     ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql - meta.group meta.group
+--                           ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call - meta.group meta.group
+--                                    ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                           ^ - meta.statement
+--          ^ punctuation.section.arguments.begin.sql
+--           ^ meta.column-name.sql
+--            ^ punctuation.section.arguments.end.sql
+--                                     ^^^^ keyword.other.sql
 
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';

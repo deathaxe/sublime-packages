@@ -3409,6 +3409,7 @@ contexts:
       push: mysql-expect-convert-argument-list
     - match: \b{{string_functions}}\b
       scope: support.function.string.sql
+      push: maybe-function-call-argument-list
     - match: \b(?i:using)\b
       scope: keyword.other.sql
     # <json table columns clause> ::= COLUMNS ( <json table column> [ , ... ] )
