@@ -2758,41 +2758,65 @@ contexts:
     - include: mysql-sqlstate-keywords
     - include: expressions
 
-  mysql-maybe-handler-declaration-value:
-    # <handler declaration> ::= DECLARE <handler type> HANDLER
-    #   FOR <condition value> [ , ... ] <handler action>
-    # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
-    - match: (?i:for)\b
-      scope: keyword.other.sql
-      set: mysql-inside-handler-declaration-value
-    - include: else-pop
-
-  mysql-inside-handler-declaration-value:
-    # <condition value> ::= <error code> | SQLSTATE [ VALUE ] <sqlstate value>
-    #   | <condition name> | SQLWARNING | NOT FOUND | SQLEXCEPTION
-    # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
-    - include: pop-before-terminator
-    - match: (?=\b(?:{{reserved}}|{{handler_action_keywords}})\b)
-      set: routine-body
-    - include: mysql-sqlstate-keywords
-    - match: \b(?i:sql(?:exception|warning))\b
-      scope: constant.language.condition.sql
-    - match: \b(?i:not)\b
-      scope: keyword.operator.logical.sql
-      push: maybe-not-found-keyword
-    - include: expressions
-    - match: (?=\S)
-      push:
-        - variable-name-meta
-        - maybe-identifier-accessor
-        - identifier-part
-
   mysql-sqlstate-keywords:
     # see <condition value>
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
     - match: \b(?i:sqlstate)\b
       scope: keyword.other.sql
       push: maybe-value
+
+  mysql-maybe-handler-declaration-value:
+    # <handler declaration> ::= DECLARE <handler type> HANDLER
+    #   FOR <condition value> [ , ... ] <handler action>
+    # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
+    - match: (?i:for)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-maybe-handler-action
+        - mysql-maybe-handler-condition-list
+        - mysql-maybe-handler-condition
+    - include: else-pop
+
+  mysql-maybe-handler-action:
+    # <handler action> ::= <statement>
+    # any word which continues no condition list starts it
+    - match: (?=\S)
+      set: routine-body
+
+  mysql-maybe-handler-condition-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: mysql-maybe-handler-condition
+    - include: else-pop
+
+  mysql-maybe-handler-condition:
+    # <condition value> ::= <error code> | SQLSTATE [ VALUE ] <sqlstate value>
+    #   | <condition name> | SQLWARNING | NOT FOUND | SQLEXCEPTION
+    # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
+    - include: pop-before-terminator
+    - match: \b(?i:sqlstate)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-single-string
+        - maybe-value
+    - match: \b(?i:sql(?:exception|warning))\b
+      scope: constant.language.condition.sql
+      pop: 1
+    - match: \b(?i:not)\b
+      scope: keyword.operator.logical.sql
+      set: maybe-not-found-keyword
+    - match: (?=\d)
+      set: mysql-maybe-error-code
+    - match: (?=\S)
+      set:
+        - variable-name-meta
+        - maybe-identifier-accessor
+        - identifier-part
+
+  mysql-maybe-error-code:
+    # see <condition value>
+    - include: numbers
+    - include: immediately-pop
 
   mysql-maybe-type-of-keyword:
     - match: (?i:of)\b
@@ -5342,8 +5366,6 @@ contexts:
     - meta_scope: variable.language.sql
     - include: immediately-pop
 
-###############################################################################
-
 ###[ PROTOTYPES ]##############################################################
 
   pop-before-reserved-word:
@@ -5361,6 +5383,8 @@ contexts:
   pop-before-terminator:
     - meta_append: true
     - include: pop-before-delimiter
+
+###############################################################################
 
 variables:
 
@@ -5614,7 +5638,6 @@ variables:
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
-  handler_action_keywords: (?i:leave|iterate|signal|resignal|call)
   # no FOR loop
   psm_end_loop_keywords: (?i:loop|repeat|while)
   # (MERGE: base)

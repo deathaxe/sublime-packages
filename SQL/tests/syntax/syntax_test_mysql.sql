@@ -15164,6 +15164,64 @@ DECLARE v SET('x') CHARSET latin1;
 --                 ^^^^^^^ keyword.other.sql
 --                         ^^^^^^ constant.other.sql
 
+-- DECLARE CONTINUE HANDLER FOR SQLWARNING ROLLBACK
+DECLARE CONTINUE HANDLER FOR SQLWARNING ROLLBACK;
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.statement.transaction
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.transaction
+--                                      ^^^^^^^^ meta.statement.declare.sql meta.statement.transaction.sql keyword.other.verb.sql
+--                                              ^ punctuation.terminator.statement.sql - meta.statement
+--                           ^^^^^^^^^^ constant.language.condition.sql
+
+-- DECLARE EXIT HANDLER FOR <error code> , SQLSTATE VALUE <sqlstate value> , <condition name> COMMIT
+DECLARE EXIT HANDLER FOR 1062, SQLSTATE VALUE '23000', dup COMMIT;
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.statement.transaction
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.transaction
+--                                                         ^^^^^^ meta.statement.declare.sql meta.statement.transaction.sql keyword.other.verb.sql
+--                                                               ^ - meta.statement
+--                       ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^^^^^^^^ keyword.other.sql
+--                                      ^^^^^ storage.modifier.sql
+--                                            ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                   ^ punctuation.separator.sequence.sql
+--                                                     ^^^ variable.other.sql
+
+-- DECLARE UNDO HANDLER FOR NOT FOUND <handler action> (split over lines)
+DECLARE UNDO HANDLER
+    FOR NOT FOUND
+-- <- meta.statement.declare.sql
+-- ^^^^^^^^^^^^^^ meta.statement.declare.sql
+--  ^^^ keyword.other.sql
+--      ^^^ keyword.operator.logical.sql
+--          ^^^^^ constant.language.condition.sql
+    SAVEPOINT s;
+-- <- meta.statement.declare.sql - meta.statement.transaction
+-- ^ meta.statement.declare.sql - meta.statement.transaction
+--  ^^^^^^^^^^^ meta.statement.declare.sql meta.statement.transaction.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^^^^ keyword.other.verb.sql
+
+-- DECLARE EXIT HANDLER FOR SQLEXCEPTION START TRANSACTION
+DECLARE EXIT HANDLER FOR SQLEXCEPTION START TRANSACTION;
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.statement.transaction
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.transaction
+--                                    ^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.transaction.sql
+--                                                     ^ - meta.statement
+--                                    ^^^^^ keyword.other.verb.sql
+
+-- DECLARE EXIT HANDLER FOR (unterminated condition list)
+DECLARE EXIT HANDLER FOR ;
+-- <- meta.statement.declare.sql keyword.declaration.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                       ^ punctuation.terminator.statement.sql - meta.statement
+
+-- DECLARE EXIT HANDLER FOR <condition name> (missing handler action)
+DECLARE EXIT HANDLER FOR dup;
+-- <- meta.statement.declare.sql keyword.declaration.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement
+--                       ^^^ variable.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------
