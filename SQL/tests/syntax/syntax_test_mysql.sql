@@ -15260,6 +15260,35 @@ DELETE FROM t PARTITION (p1) WHERE a = 1 ORDER BY a LIMIT 10;
 --                                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                          ^ punctuation.terminator.statement.sql
 
+-- DELETE FROM <table name> AS <table alias> PARTITION ( <partition name> , <partition name> ) WHERE <expression>
+DELETE FROM t AS a PARTITION (p0, p1) WHERE a.x = 1;
+-- <- meta.statement.delete.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.group
+--                           ^^^^^^^^ meta.statement.delete.sql meta.group.partitions.sql
+--                                   ^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.group.partitions
+--                                                 ^ - meta.statement
+--               ^ meta.alias.table.sql
+--                 ^^^^^^^^^ keyword.other.sql
+--                           ^ punctuation.section.group.begin.sql
+--                            ^^ meta.partition-name.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^^ meta.partition-name.sql
+--                                  ^ punctuation.section.group.end.sql
+--                                    ^^^^^ keyword.other.sql
+
+-- DELETE FROM <table name> <table alias> PARTITION ( <partition name> ) (split over lines)
+DELETE FROM t a
+-- <- meta.statement.delete.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^ meta.statement.delete.sql
+  PARTITION
+-- <- meta.statement.delete.sql
+-- ^^^^^^^^ meta.statement.delete.sql keyword.other.sql
+  (p0);
+-- <- meta.statement.delete.sql
+-- ^^^ meta.statement.delete.sql meta.group.partitions.sql
+--    ^ punctuation.terminator.statement.sql - meta.statement - meta.group.partitions
+-- ^^ meta.partition-name.sql
+
 -- DELETE LOW_PRIORITY QUICK IGNORE FROM <table name> WHERE <expression>
 DELETE LOW_PRIORITY QUICK IGNORE FROM t WHERE a = 1;
 -- <- meta.statement.delete.sql keyword.other.verb.sql

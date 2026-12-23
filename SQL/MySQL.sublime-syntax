@@ -1721,10 +1721,12 @@ contexts:
       push:
         - maybe-table-reference-list
         - maybe-table-or-subquery
+    # (after the table alias, unlike in a <table factor>)
+    - include: mysql-insert-partition-clauses
 
   maybe-delete-from-keyword:
     # <delete statement> ::= DELETE [ LOW_PRIORITY ] [ QUICK ] [ IGNORE ] FROM <table name>
-    #   [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <table alias> ] [ WHERE <expression> ]
+    #   [ [ AS ] <table alias> ] [ PARTITION ( <partition name> [ , ... ] ) ] [ WHERE <expression> ]
     #   [ ORDER BY ... ] [ LIMIT <row count> ]
     # https://dev.mysql.com/doc/refman/26.10/en/delete.html
     - meta_prepend: true
@@ -2345,7 +2347,8 @@ contexts:
 
   mysql-insert-partition-clauses:
     # <insert partition clause> ::= PARTITION ( <partition name> [ , ... ] )
-    # (<insert statement>, <replace statement>, <table factor> and <load data statement>)
+    # (<delete statement>, <insert statement>, <replace statement>, <table factor> and
+    # <load data statement>)
     # https://dev.mysql.com/doc/refman/26.10/en/partitioning-selection.html
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
