@@ -18310,6 +18310,30 @@ SELECT * FROM t WHERE a LIKE E'x\\_y_\\\\%' AND b ILIKE e'it\'s''\n' ESCAPE '!';
 --                                                                           ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                                                            ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
+-- <like predicate> with a comment before an <escape string constant> <pattern>
+SELECT a LIKE /**/ E'x_%', b LIKE /**/ 'y!%' ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                            ^ - meta.statement
+--            ^^^^ comment.block.sql
+--                 ^ meta.string.like.sql storage.type.string.sql
+--                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                   ^ meta.string.like.sql string.quoted.single.sql
+--                    ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                     ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                       ^ - meta.string - comment
+--                                ^^^^ comment.block.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql
+--                                       ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                         ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                           ^^^^^^ keyword.operator.comparison.sql
+--                                                  ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                   ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                    ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                      ^^^^ keyword.other.sql
+
 -- <like operator> with <escape string constant> or <national character string literal> as <pattern>
 SELECT a ~~ E'\\%_' AS b, c !~~ N'd%' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

@@ -18834,6 +18834,29 @@ SELECT a LIKE 'x' ESCAPE "", b FROM t;
 --                           ^ meta.column-name.sql - meta.alias
 --                             ^^^^ keyword.other.sql
 
+-- <like predicate> with a comment before a double quoted <pattern> or BINARY
+SELECT a LIKE /**/ "x%", b LIKE /**/ BINARY 'y!%' ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                 ^ - meta.statement
+--            ^^^^ comment.block.sql
+--                 ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                  ^ meta.string.like.sql string.quoted.double.sql
+--                   ^ meta.string.like.sql string.quoted.double.sql constant.other.wildcard.percent.sql
+--                    ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.end.sql
+--                     ^ - meta.string - comment
+--                              ^^^^ comment.block.sql
+--                                   ^^^^^^ storage.type.sql
+--                                          ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                           ^ meta.string.like.sql string.quoted.single.sql
+--                                            ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                              ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                ^^^^^^ keyword.operator.comparison.sql
+--                                                       ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                        ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                         ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                           ^^^^ keyword.other.sql
+
 -- <like predicate> with a double quoted string <pattern> in a <select list>
 SELECT a LIKE "x\_%" AS b, c NOT LIKE "y""z_" FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

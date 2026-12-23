@@ -32,6 +32,24 @@ SELECT a FROM {% if x %} t {% endif %};
 --                                    ^ - meta.statement - meta.tag
 --                       ^ meta.table-name.sql
 
+-- tags around a LIKE pattern
+SELECT a FROM t WHERE b LIKE {% if x %} 'a!%' {% endif %} ESCAPE '!';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.tag
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.tag
+--                           ^^^^^^^^^^ meta.statement.select.sql meta.tag.test - meta.string
+--                                     ^^^^^^^ meta.statement.select.sql - meta.tag
+--                                            ^^^^^^^^^^^ meta.statement.select.sql meta.tag.test - meta.string
+--                                                       ^^^^^^^^^^^ meta.statement.select.sql - meta.tag
+--                                                                  ^ - meta.statement
+--                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                       ^ meta.string.like.sql string.quoted.single.sql
+--                                        ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                          ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                        ^^^^^^ keyword.operator.comparison.sql
+--                                                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                 ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
 -- template comment before a table name
 DELETE FROM {# c #} {{ t }};
 -- <- meta.statement.delete.sql

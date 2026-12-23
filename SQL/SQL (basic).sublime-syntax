@@ -7238,7 +7238,6 @@ contexts:
         - maybe-like-string-followed-by-unknown-escape
 
   maybe-like-string-followed-by-escape-caret:
-    - meta_include_prototype: false
     - include: similar-predicate-keywords
     - include: like-pattern-prefixes
     - match: '{{single_quote}}'
@@ -7299,7 +7298,6 @@ contexts:
     - include: like-else-fail
 
   maybe-like-string-followed-by-escape-hash:
-    - meta_include_prototype: false
     - include: similar-predicate-keywords
     - include: like-pattern-prefixes
     - match: '{{single_quote}}'
@@ -7329,7 +7327,6 @@ contexts:
     - include: like-else-fail
 
   maybe-like-string-followed-by-escape-slash:
-    - meta_include_prototype: false
     - include: similar-predicate-keywords
     - include: like-pattern-prefixes
     - match: '{{single_quote}}'
@@ -7362,7 +7359,6 @@ contexts:
       fail: like-predicates
 
   maybe-like-string-followed-by-unknown-escape:
-    - meta_include_prototype: false
     - include: similar-predicate-keywords
     - include: like-pattern-prefixes
     - match: '{{single_quote}}'
@@ -7380,7 +7376,7 @@ contexts:
     - include: else-pop
 
   maybe-like-string-not-followed-by-escape:
-    - meta_include_prototype: false
+    # (includes the prototype: comments before the <pattern>, in every branch)
     - include: similar-predicate-keywords
     - include: like-pattern-prefixes
     - match: '{{single_quote}}'
