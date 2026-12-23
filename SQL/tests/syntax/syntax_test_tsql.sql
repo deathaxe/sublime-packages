@@ -7666,6 +7666,19 @@ CREATE DATABASE SCOPED CREDENTIAL c WITH IDENTITY = 'i', SECRET = 's';
 --                                       ^^^^^^^^ variable.parameter.sql
 --                                                       ^^^^^^ variable.parameter.sql
 
+-- <option name> = <delimited identifier> . <delimited identifier>
+CREATE CREDENTIAL c WITH x = [a].[b], y = "d"."e";
+-- <- meta.statement.create.sql - meta.credential
+--^^^^^ meta.statement.create.sql - meta.credential
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql - meta.clause.with
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.credential.sql meta.clause.with.sql
+--                                               ^ - meta.statement - meta.credential - meta.clause.with
+--                           ^ string.quoted.tsql punctuation.definition.identifier.begin.sql
+--                              ^ string.quoted.tsql punctuation.accessor.dot.sql
+--                                ^ string.quoted.tsql
+--                                           ^ string.quoted.tsql punctuation.accessor.dot.sql
+--                                             ^ string.quoted.tsql
+
 -- ----------------------------------------------------------------------------
 -- CREATE CRYPTOGRAPHIC PROVIDER statements
 -- ----------------------------------------------------------------------------

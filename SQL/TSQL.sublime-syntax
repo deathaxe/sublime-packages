@@ -7771,20 +7771,24 @@ contexts:
       scope: constant.language.tsql
       pop: 1
     - include: expressions
-    - match: (?={{double_quote}})
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.identifier.begin.sql
       set:
         - tsql-generic-identifier-name-meta
-        - single-identifier
+        - maybe-identifier-accessor
+        - inside-double-quoted-identifier-part
+    - match: \[
+      scope: punctuation.definition.identifier.begin.sql
+      set:
+        - tsql-generic-identifier-name-meta
+        - maybe-identifier-accessor
+        - tsql-inside-square-bracketed-identifier-part
     - match: '{{simple_identifier_begin}}'
       set: tsql-inside-unquoted-option-value
-    - match: (?=\[)
-      set:
-        - tsql-generic-identifier-name-meta
-        - single-identifier
 
   tsql-generic-identifier-name-meta:
     - meta_include_prototype: false
-    - meta_content_scope: string.quoted.tsql
+    - meta_scope: string.quoted.tsql
     - include: immediately-pop
 
   tsql-inside-unquoted-option-value:
