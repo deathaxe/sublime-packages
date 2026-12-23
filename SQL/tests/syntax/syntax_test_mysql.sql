@@ -1011,6 +1011,93 @@ CREATE TABLE t (a INT DEFAULT(a MOD (2)), b DATE DEFAULT (d + INTERVAL (1 + 1) D
 --                                               ^^^^^^^ keyword.other.sql - support
 --                                                            ^^^^^^^^ storage.type.interval.sql - support
 
+-- <char function> ::= CHAR ( <expression> [ , ... ] [ USING <character set name> ] )
+SELECT CHAR(77, 121), CHAR(77 USING utf8mb4) FROM t WHERE a = CHAR(65);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql support.function.string.sql - meta.group
+--         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                  ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                    ^^^^ meta.statement.select.sql meta.function-call.sql support.function.string.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                          ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                            ^^^^ meta.statement.select.sql meta.function-call.sql support.function.string.sql - meta.group
+--                                                                ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                    ^ - meta.statement - meta.function-call - meta.group
+--         ^ punctuation.section.arguments.begin.sql
+--          ^^ meta.number.integer.decimal.sql
+--                            ^^^^^ keyword.other.sql
+--                                  ^^^^^^^ constant.other.sql - meta.column-name
+--                                         ^ punctuation.section.arguments.end.sql
+
+-- <convert function> ::= CONVERT ( <expression> , <data type> )
+--   | CONVERT ( <expression> USING <character set name> )
+SELECT CONVERT(a USING latin1), CONVERT(b, CHAR(10) CHARACTER SET utf8mb4), CONVERT(c, YEAR);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.string.sql - meta.group
+--            ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                            ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                              ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                             ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                                                        ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                          ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                 ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                          ^ - meta.statement - meta.function-call - meta.group
+--            ^ punctuation.section.arguments.begin.sql
+--             ^ meta.column-name.sql
+--               ^^^^^ keyword.other.sql
+--                     ^^^^^^ constant.other.sql - meta.column-name
+--                           ^ punctuation.section.arguments.end.sql
+--                                       ^ punctuation.separator.arguments.sql
+--                                         ^^^^ storage.type.sql
+--                                                  ^^^^^^^^^ keyword.other.sql
+--                                                            ^^^ keyword.other.sql
+--                                                                ^^^^^^^ constant.other.sql - meta.column-name
+--                                                                       ^ - invalid
+--                                                                                     ^^^^ storage.type.sql
+
+-- <convert function> (incomplete)
+SELECT CONVERT(a, ) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--            ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                 ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                        ^ - meta.statement
+--                ^ punctuation.section.arguments.end.sql
+--                  ^^^^ keyword.other.sql
+
+-- <cast type> ::= { SIGNED | UNSIGNED } [ INTEGER ] | ...
+SELECT CAST(a AS SIGNED), CONVERT(b, UNSIGNED INTEGER), LOWER(c);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--         ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                      ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                        ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                               ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                    ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                           ^^^ meta.statement.select.sql meta.group.sql
+--                                                              ^ - meta.statement - meta.group
+--               ^^^^^^ storage.modifier.sql - support.type
+--                                   ^^^^^^^^ storage.modifier.sql - support.type
+--                                            ^^^^^^^ storage.type.sql
+--                                                   ^ punctuation.section.arguments.end.sql
+--                                                      ^^^^^ support.function.string.sql
+
+-- <cast type> ::= UNSIGNED [ ARRAY ] (multi-valued index)
+SELECT CAST(a AS UNSIGNED ARRAY);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--         ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                              ^ - meta.statement - meta.function-call - meta.group
+--               ^^^^^^^^ storage.modifier.sql
+--                        ^^^^^ storage.type.sql
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -20940,30 +21027,36 @@ SELECT a COLLATE utf8mb4_bin FROM t;
 -- CAST ( <expression> AS <data type> ), CONVERT ( <expression> , <data type> ),
 --   CONVERT ( <expression> USING <character set name> )
 SELECT CAST(a AS CHAR), CONVERT(a, SIGNED), CONVERT(a USING utf8mb4) FROM t;
--- <- meta.statement.select.sql keyword.other.verb.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                    ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                      ^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.string.sql - meta.group
+--                             ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                        ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                          ^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.string.sql - meta.group
+--                                                 ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                  ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                         ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
---     ^^^^ support.function.sql
 --         ^ punctuation.section.arguments.begin.sql
 --          ^ meta.column-name.sql
 --            ^^ keyword.operator.assignment.as.sql
 --               ^^^^ storage.type.sql
 --                   ^ punctuation.section.arguments.end.sql
 --                    ^ punctuation.separator.sequence.sql
---                      ^^^^^^^ support.function.string.sql
---                             ^ punctuation.section.group.begin.sql
+--                             ^ punctuation.section.arguments.begin.sql
 --                              ^ meta.column-name.sql
---                               ^ punctuation.separator.sequence.sql
+--                               ^ punctuation.separator.arguments.sql
 --                                 ^^^^^^ storage.modifier.sql
---                                       ^ punctuation.section.group.end.sql
+--                                       ^ punctuation.section.arguments.end.sql
 --                                        ^ punctuation.separator.sequence.sql
---                                          ^^^^^^^ support.function.string.sql
---                                                 ^ punctuation.section.group.begin.sql
+--                                                 ^ punctuation.section.arguments.begin.sql
 --                                                  ^ meta.column-name.sql
 --                                                    ^^^^^ keyword.other.sql
---                                                          ^^^^^^^ meta.column-name.sql
---                                                                 ^ punctuation.section.group.end.sql
+--                                                          ^^^^^^^ constant.other.sql
+--                                                                 ^ punctuation.section.arguments.end.sql
 --                                                                   ^^^^ keyword.other.sql
 --                                                                        ^ meta.table-name.sql
 --                                                                         ^ punctuation.terminator.statement.sql
