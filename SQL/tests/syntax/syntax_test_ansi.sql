@@ -14186,6 +14186,14 @@ SELECT * FROM t WHERE a LIKE 'x%' AND b NOT LIKE 'y\_%' ESCAPE '\';
 --                                                               ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                ^ punctuation.terminator.statement.sql
 
+-- <like predicate> with a <quote symbol> in the pattern
+SELECT * FROM t WHERE a LIKE 'it''s' AND b = 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                            ^ - meta.statement
+--                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                   ^^^ keyword.operator.logical.sql - meta.string
+
 -- <similar predicate> ::= <row value predicand> [ NOT ] SIMILAR TO <pattern>
 SELECT * FROM t WHERE a SIMILAR TO '(x|y)%' AND b NOT SIMILAR TO 'z%';
 -- <- meta.statement.select.sql keyword.other.verb.sql

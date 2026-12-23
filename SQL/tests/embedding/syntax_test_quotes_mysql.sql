@@ -46,6 +46,15 @@ SELECT a FROM t WHERE b LIKE \'x!%\' ESCAPE \'!\' AND c;
 --                                            ^ constant.character.escape.sql
 --                                                ^^^ keyword.operator.logical.sql
 
+-- <like predicate> with a <quote symbol> in the pattern
+SELECT a FROM t WHERE b LIKE \'it\'\'s\' AND c;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                            ^ punctuation.terminator.statement.sql - meta.statement
+--                               ^^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                    ^^ punctuation.definition.string.end.sql
+--                                       ^^^ keyword.operator.logical.sql - meta.string
+
 -- <double quoted string> with escaped quotes
 SELECT \"a b\", \"s\"\"t\" FROM `t`;
 -- <- meta.statement.select.sql
