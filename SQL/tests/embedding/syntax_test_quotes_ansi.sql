@@ -56,6 +56,19 @@ SELECT a FROM t WHERE b LIKE \'it\'\'s\' AND c;
 --                                    ^^ punctuation.definition.string.end.sql
 --                                       ^^^ keyword.operator.logical.sql - meta.string
 
+-- <similar predicate> with an unterminated group and ESCAPE
+SELECT a FROM t WHERE b SIMILAR TO \'(a!\' ESCAPE \'!\' AND c;
+-- <- meta.statement.select.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                   ^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                           ^ - meta.statement
+--                                   ^ punctuation.section.group.begin.regexp.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql - constant.character.escape
+--                                      ^^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^^^^^ keyword.operator.comparison.sql
+--                                                      ^^^ keyword.operator.logical.sql - meta.string
+
 -- <delimited identifier> with escaped quotes
 SELECT \"a b\" FROM \"s\".\"t\";
 -- <- meta.statement.select.sql

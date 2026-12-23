@@ -4565,6 +4565,75 @@ contexts:
     - include: pgsql-escape-sequences
     - include: like-wildcards
 
+###[ SIMILAR PREDICATES ]######################################################
+
+  maybe-similar-string-not-followed-by-escape:
+    # see <similar predicate>
+    # (backslash is the default <escape character>)
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
+    - meta_prepend: true
+    - include: pgsql-similar-escape-strings
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - maybe-like-escape-fail
+        - inside-similar-single-quoted-string-backslash-escape
+
+  similar-backslash-escapes:
+    # the <escape character> followed by a letter: escapes of POSIX regular expressions
+    # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-CLASS-SHORTHAND-ESCAPES-TABLE
+    - meta_prepend: true
+    - match: '{{backslash}}[AmMyYZ]'
+      scope: keyword.control.anchor.regexp.sql
+    - match: '{{backslash}}[dswDSW]'
+      scope: keyword.control.character-class.regexp.sql
+
+  pgsql-similar-escape-strings:
+    # <similar predicate> with an <escape string constant> as <pattern>
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
+    - match: \b((?i:E))({{single_quote}})
+      captures:
+        1: meta.string.like.sql storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+      set: [maybe-like-escape-clause, pgsql-inside-similar-escape-string]
+
+  pgsql-inside-similar-escape-string:
+    # see <similar predicate>
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: pgsql-similar-escape-string-escapes
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push: pgsql-inside-similar-escape-string-group
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: pgsql-inside-regexp-set-escape-string
+    - include: inside-similar-single-quoted-string
+
+  pgsql-inside-regexp-set-escape-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: pgsql-similar-escape-string-escapes
+    - include: inside-regexp-set
+
+  pgsql-inside-similar-escape-string-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: similar-regexp-group-end
+    - include: pgsql-inside-similar-escape-string
+
+  pgsql-similar-escape-string-escapes:
+    # E'a\\_|\\d': string escapes apply first, then those of the pattern
+    - match: (?:{{backslash}}){2}[AmMyYZ]
+      scope: keyword.control.anchor.regexp.sql
+    - match: (?:{{backslash}}){2}[dswDSW]
+      scope: keyword.control.character-class.regexp.sql
+    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[^[:alnum:]\\'\n]
+      scope: constant.character.escape.sql
+    - include: pgsql-escape-sequences
+
 ###[ CAST CLAUSES ]############################################################
 
   inside-data-type-list:

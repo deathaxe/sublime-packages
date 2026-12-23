@@ -14455,8 +14455,10 @@ SELECT * FROM t WHERE a LIKE 'it''s' AND b = 1;
 
 -- <similar predicate> ::= <row value predicand> [ NOT ] SIMILAR TO <pattern>
 SELECT * FROM t WHERE a SIMILAR TO '(x|y)%' AND b NOT SIMILAR TO 'z%';
--- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                  ^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --                                                                   ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -14467,8 +14469,10 @@ SELECT * FROM t WHERE a SIMILAR TO '(x|y)%' AND b NOT SIMILAR TO 'z%';
 --                      ^^^^^^^ keyword.operator.comparison.sql
 --                              ^^ keyword.operator.comparison.sql
 --                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                  ^ meta.string.like.sql string.quoted.single.sql
---                                   ^^^^ meta.string.like.sql string.quoted.single.sql
+--                                  ^ punctuation.section.group.begin.regexp.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql - keyword - constant
+--                                    ^ keyword.operator.alternation.regexp.sql
+--                                      ^ punctuation.section.group.end.regexp.sql
 --                                       ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                        ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                          ^^^ keyword.operator.logical.sql
@@ -14481,6 +14485,360 @@ SELECT * FROM t WHERE a SIMILAR TO '(x|y)%' AND b NOT SIMILAR TO 'z%';
 --                                                                 ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                   ^ punctuation.terminator.statement.sql
+
+-- <similar predicate> with <regular expression> groups, <vertical bar> and <repeat factor>s
+SELECT * FROM t WHERE a SIMILAR TO '(a|bc--)*d+e?f{2}g{1,}h{3,4}_%.^$';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                  ^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                                                    ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql
+--                                    ^ meta.string.like.sql string.quoted.single.sql keyword.operator.alternation.regexp.sql
+--                                     ^^ meta.string.like.sql string.quoted.single.sql
+--                                       ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                         ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                          ^ meta.string.like.sql string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                           ^ meta.string.like.sql string.quoted.single.sql
+--                                            ^ meta.string.like.sql string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                             ^ meta.string.like.sql string.quoted.single.sql
+--                                              ^ meta.string.like.sql string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                               ^ meta.string.like.sql string.quoted.single.sql
+--                                                ^^^ meta.string.like.sql string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                   ^ meta.string.like.sql string.quoted.single.sql
+--                                                    ^^^^ meta.string.like.sql string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                        ^ meta.string.like.sql string.quoted.single.sql
+--                                                         ^^^^^ meta.string.like.sql string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                              ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                                               ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                                ^^^ meta.string.like.sql string.quoted.single.sql - keyword - constant
+--                                                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
+-- <similar predicate> with nested <left paren> <regular expression> <right paren>
+SELECT * FROM t WHERE a SIMILAR TO 'a(b(_)|d)e--%' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                   ^^ meta.statement.select.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                                     ^^^ meta.statement.select.sql meta.group.regexp.sql meta.group.regexp.sql
+--                                        ^^^ meta.statement.select.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                                           ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                                          ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                    ^ meta.string.like.sql string.quoted.single.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                        ^ meta.string.like.sql string.quoted.single.sql keyword.operator.alternation.regexp.sql
+--                                         ^ meta.string.like.sql string.quoted.single.sql
+--                                          ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                           ^ meta.string.like.sql string.quoted.single.sql
+--                                            ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                              ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                               ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                 ^^^ keyword.operator.logical.sql - meta.string
+
+-- <similar predicate> with <regular character set>s and <regular character set identifier>s
+SELECT * FROM t WHERE a SIMILAR TO '[a-z][^0-9_%][[:ALPHA:][:digit:]x|(/*]+' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.set.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.regexp
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.set.regexp.sql
+--                                                                        ^^^^^^^^^^^^ meta.statement.select.sql - meta.set - meta.group
+--                                                                                    ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql constant.other.range.regexp.sql
+--                                    ^ meta.string.like.sql string.quoted.single.sql constant.other.range.regexp.sql punctuation.separator.sequence.regexp.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql constant.other.range.regexp.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                        ^ meta.string.like.sql string.quoted.single.sql keyword.operator.logical.regexp.sql
+--                                         ^ meta.string.like.sql string.quoted.single.sql constant.other.range.regexp.sql
+--                                          ^ meta.string.like.sql string.quoted.single.sql constant.other.range.regexp.sql punctuation.separator.sequence.regexp.sql
+--                                           ^ meta.string.like.sql string.quoted.single.sql constant.other.range.regexp.sql
+--                                            ^^ meta.string.like.sql string.quoted.single.sql - keyword - constant - punctuation - comment
+--                                              ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                               ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                                ^^^^^^^^^^^^^^^^^^ meta.string.like.sql string.quoted.single.sql constant.other.posix-class.regexp.sql
+--                                                ^^^^^^^^^ constant.other.posix-class.regexp.sql
+--                                                         ^^^^^^^^^ constant.other.posix-class.regexp.sql
+--                                                                  ^^^ meta.string.like.sql string.quoted.single.sql - keyword - constant - punctuation - comment
+--                                                                     ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                                                        ^ meta.string.like.sql string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                                         ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                           ^^^ keyword.operator.logical.sql - meta.string
+
+-- <similar predicate> with a <quote symbol> in a group or set, unterminated at the end of the string
+SELECT * FROM t WHERE a SIMILAR TO '(''|b' OR b SIMILAR TO '[a''' AND c = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                  ^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                       ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                                          ^^^^ meta.statement.select.sql meta.set.regexp.sql
+--                                                              ^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                                                         ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                   ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql keyword.operator.alternation.regexp.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql
+--                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^ keyword.operator.logical.sql - meta.string
+--                                              ^^^^^^^ keyword.operator.comparison.sql
+--                                                      ^^ keyword.operator.comparison.sql
+--                                                         ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                          ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                                           ^ meta.string.like.sql string.quoted.single.sql
+--                                                            ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                              ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                ^^^ keyword.operator.logical.sql - meta.string
+
+-- <similar predicate> with <escaped character>s in groups and sets, ESCAPE '!'
+SELECT * FROM t WHERE a SIMILAR TO N'a!%--(!)|!_--)[!]/*][^a]%' ESCAPE '!' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                        ^^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                                 ^^^^^^^^^^ meta.statement.select.sql meta.set.regexp.sql - meta.group.regexp
+--                                                           ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set - meta.group
+--                                                                                  ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql storage.type.string.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql
+--                                    ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                      ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                        ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                         ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                           ^ meta.string.like.sql string.quoted.single.sql keyword.operator.alternation.regexp.sql
+--                                            ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                              ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                                ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                                  ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                    ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                                        ^ meta.string.like.sql string.quoted.single.sql keyword.operator.logical.regexp.sql
+--                                                         ^ meta.string.like.sql string.quoted.single.sql
+--                                                          ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                                           ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                            ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                              ^^^^^^ keyword.operator.comparison.sql
+--                                                                     ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                      ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                       ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                         ^^^ keyword.operator.logical.sql - meta.string
+
+-- <similar predicate> with <escaped character>s in groups and sets, ESCAPE '\'
+SELECT * FROM t WHERE a SIMILAR TO N'x\|--(\)\%--)[\]/*][^a]\''' ESCAPE '\' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                        ^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                                ^^^^^^^^^^ meta.statement.select.sql meta.set.regexp.sql - meta.group.regexp
+--                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set - meta.group
+--                                                                                   ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql storage.type.string.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql
+--                                    ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                      ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                        ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                         ^^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                         ^^ constant.character.escape.sql
+--                                           ^^ constant.character.escape.sql
+--                                             ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                               ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                                ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                                 ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                   ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                                       ^ meta.string.like.sql string.quoted.single.sql keyword.operator.logical.regexp.sql
+--                                                        ^ meta.string.like.sql string.quoted.single.sql
+--                                                         ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                                          ^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                          ^ constant.character.escape.sql
+--                                                           ^^ constant.character.escape.sql
+--                                                             ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                               ^^^^^^ keyword.operator.comparison.sql
+--                                                                      ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                       ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                        ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                          ^^^ keyword.operator.logical.sql - meta.string
+
+-- <similar predicate> with <escaped character>s and a negated set, ESCAPE '^'
+SELECT * FROM t WHERE a SIMILAR TO N'--(x^)^|--)*[^a^]/*]' ESCAPE '^' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                     ^^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                              ^ meta.statement.select.sql meta.string.like.sql string.quoted.single.sql keyword.operator.quantifier.regexp.sql - meta.set.regexp - meta.group
+--                                               ^^^^^^^^ meta.statement.select.sql meta.set.regexp.sql
+--                                                       ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set - meta.group
+--                                                                             ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql storage.type.string.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql
+--                                       ^^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                       ^^ constant.character.escape.sql
+--                                         ^^ constant.character.escape.sql
+--                                           ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                             ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                               ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                                ^ meta.string.like.sql string.quoted.single.sql keyword.operator.logical.regexp.sql
+--                                                 ^ meta.string.like.sql string.quoted.single.sql
+--                                                  ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                    ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                         ^^^^^^ keyword.operator.comparison.sql
+--                                                                ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                 ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                  ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                    ^^^ keyword.operator.logical.sql - meta.string
+
+-- <similar predicate> with <escaped character>s in a group and a set, ESCAPE '#'
+SELECT * FROM t WHERE a SIMILAR TO N'--(a#)|#%--)+[#]/*][^a]#''' ESCAPE '#' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                     ^^^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                               ^ meta.statement.select.sql meta.string.like.sql string.quoted.single.sql keyword.operator.quantifier.regexp.sql - meta.set.regexp - meta.group
+--                                                ^^^^^^^^^^ meta.statement.select.sql meta.set.regexp.sql
+--                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set - meta.group
+--                                                                                   ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql storage.type.string.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql
+--                                       ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                         ^ meta.string.like.sql string.quoted.single.sql keyword.operator.alternation.regexp.sql
+--                                          ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                            ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                              ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                                ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                                 ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                   ^^ meta.string.like.sql string.quoted.single.sql - comment - keyword
+--                                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.begin.regexp.sql
+--                                                       ^ meta.string.like.sql string.quoted.single.sql keyword.operator.logical.regexp.sql
+--                                                        ^ meta.string.like.sql string.quoted.single.sql
+--                                                         ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.set.end.regexp.sql
+--                                                          ^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                          ^ constant.character.escape.sql
+--                                                           ^^ constant.character.escape.sql
+--                                                             ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                               ^^^^^^ keyword.operator.comparison.sql
+--                                                                      ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                       ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                        ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                          ^^^ keyword.operator.logical.sql - meta.string
+
+-- <similar predicate> with any other <escape character>
+SELECT * FROM t WHERE a SIMILAR TO N'a$(b|c)%' ESCAPE '$' AND b = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                     ^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                                                 ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql storage.type.string.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^^ meta.string.like.sql string.quoted.single.sql - keyword - constant
+--                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                      ^ meta.string.like.sql string.quoted.single.sql
+--                                       ^ meta.string.like.sql string.quoted.single.sql keyword.operator.alternation.regexp.sql
+--                                        ^ meta.string.like.sql string.quoted.single.sql
+--                                         ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                          ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                           ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                             ^^^^^^ keyword.operator.comparison.sql
+--                                                    ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                     ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                      ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                        ^^^ keyword.operator.logical.sql - meta.string
+
+-- <similar predicate> without ESCAPE: a backslash is no <escape character>
+SELECT * FROM t WHERE a SIMILAR TO '(\)\%' AND b NOT SIMILAR TO N'(c)_';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                  ^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                                                ^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                                                   ^^ meta.statement.select.sql - meta.group - meta.set
+--                                                                     ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                   ^ meta.string.like.sql string.quoted.single.sql - keyword - constant
+--                                    ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                     ^ meta.string.like.sql string.quoted.single.sql - keyword - constant
+--                                      ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                   ^^^^^^^ keyword.operator.comparison.sql
+--                                                           ^^ keyword.operator.comparison.sql
+--                                                              ^ meta.string.like.sql storage.type.string.sql
+--                                                               ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                                                 ^ meta.string.like.sql string.quoted.single.sql
+--                                                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                                                                   ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                                                    ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
+-- <similar predicate> without a <pattern>
+SELECT a SIMILAR TO '(x)', b SIMILAR TO;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                   ^^^ meta.statement.select.sql meta.group.regexp.sql
+--                      ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                     ^ punctuation.terminator.statement.sql - meta.statement
+--               ^^ keyword.operator.comparison.sql
+--                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                   ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                    ^ meta.string.like.sql string.quoted.single.sql
+--                     ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
+--                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                   ^^ keyword.operator.comparison.sql
+
+-- <similar predicate> with a <pattern> other than a string literal
+SELECT * FROM t WHERE a SIMILAR TO b AND c = '(d)%' OR e SIMILAR TO '(f)';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.set
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                                                   ^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                                                      ^ meta.statement.select.sql meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql - meta.group - meta.set
+--                                                                       ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.column-name.sql
+--                                   ^^^ keyword.operator.logical.sql - meta.string
+--                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                            ^^^^ meta.string.sql string.quoted.single.sql - constant - punctuation
+--                                                                  ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                                                                    ^ meta.string.like.sql string.quoted.single.sql
+--                                                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.section.group.end.regexp.sql
 
 -- <null predicate> ::= <row value predicand> IS [ NOT ] NULL
 SELECT * FROM t WHERE a IS NULL AND b IS NOT NULL;

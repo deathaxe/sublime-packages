@@ -102,6 +102,25 @@ SELECT a FROM t WHERE b = {v};
 --                           ^ - meta.statement
 --                        ^^^ constant.other.placeholder.test - meta.column-name - meta.table-name
 
+-- <similar predicate> with placeholders in groups and sets
+SELECT a FROM t WHERE b SIMILAR TO '{x}%s({y}|%s)[{z}%s]' AND c;
+-- <- meta.statement.select.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                       ^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                               ^^^^^^^ meta.statement.select.sql meta.set.regexp.sql - meta.group.regexp
+--                                                      ^^^^^^^ meta.statement.select.sql - meta.set.regexp
+--                                                             ^ - meta.statement
+--                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                  ^^^ constant.other.placeholder.test - constant.other.wildcard
+--                                     ^^ constant.other.placeholder.test - constant.other.wildcard
+--                                       ^ punctuation.section.group.begin.regexp.sql
+--                                        ^^^ constant.other.placeholder.test - constant.other.wildcard
+--                                           ^ keyword.operator.alternation.regexp.sql
+--                                            ^^ constant.other.placeholder.test - constant.other.wildcard
+--                                               ^ punctuation.definition.set.begin.regexp.sql
+--                                                ^^^ constant.other.placeholder.test - constant.other.wildcard
+--                                                   ^^ constant.other.placeholder.test - constant.other.wildcard
+
 -- DELETE <placeholder> (without FROM)
 DELETE {t};
 -- <- meta.statement.delete.sql
