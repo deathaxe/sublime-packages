@@ -103,11 +103,11 @@ durable_writes = false;
 
 -- ALTER MATERIALIZED VIEW <view name> WITH <table options>
 ALTER MATERIALIZED VIEW mv WITH comment = 'x';
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.clause.with - meta.view
---^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with - meta.view
---                 ^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.clause.with
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.view - meta.clause.with
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.clause.with
 --                         ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.with.sql
---                                           ^ - meta.statement - meta.clause.with
+--                                           ^ - meta.statement - meta.view - meta.clause.with
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^ keyword.other.noun.sql
@@ -119,6 +119,13 @@ ALTER MATERIALIZED VIEW mv WITH comment = 'x';
 --                                         ^ meta.string.sql string.quoted.single.sql
 --                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER MATERIALIZED (incomplete)
+ALTER MATERIALIZED;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+--^^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement - meta.view
 
 -- ----------------------------------------------------------------------------
 -- ALTER PROPERTY GRAPH statements
@@ -1276,14 +1283,15 @@ CREATE INDEX i ON ks.t (b) USING 'sai' WITH OPTIONS = {'case_sensitive': 'false'
 --   USING <index type> WITH OPTIONS = <map literal>
 CREATE CUSTOM INDEX IF NOT EXISTS i ON t (b) USING 'StorageAttachedIndex' WITH OPTIONS = {'case_sensitive': 'false'};
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.index - meta.clause.with
---^^^^^^^^^^^^ meta.statement.create.sql - meta.index - meta.clause.with
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group - meta.clause.with
+--^^^^^ meta.statement.create.sql - meta.index - meta.clause.with
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group - meta.clause.with
 --                                       ^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.clause.with
---                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.clause.with - meta.group
---                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
---                                                                                                                  ^ - meta.statement - meta.clause.with - meta.index
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group - meta.clause.with
+--                                                                        ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql - meta.braces
+--                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql meta.braces.cql
+--                                                                                                                  ^ - meta.statement - meta.index - meta.clause.with - meta.braces
 --^^^^ keyword.other.verb.sql
---     ^^^^^^ keyword.other.noun.sql - meta.index
+--     ^^^^^^ keyword.other.noun.sql
 --            ^^^^^ keyword.other.noun.sql
 --                  ^^ keyword.control.conditional.if.sql
 --                     ^^^ keyword.operator.logical.sql
@@ -1301,15 +1309,15 @@ CREATE CUSTOM INDEX IF NOT EXISTS i ON t (b) USING 'StorageAttachedIndex' WITH O
 --                                                                        ^^^^ keyword.other.sql
 --                                                                             ^^^^^^^ variable.parameter.sql
 --                                                                                     ^ keyword.operator.assignment.sql
---                                                                                       ^ meta.braces.cql punctuation.section.braces.begin.sql
---                                                                                        ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                                                         ^^^^^^^^^^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
---                                                                                                       ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                                        ^ meta.braces.cql punctuation.separator.key-value.sql
---                                                                                                          ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                                                                           ^^^^^ meta.braces.cql meta.string.sql string.quoted.single.sql
---                                                                                                                ^ meta.braces.cql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                                                                 ^ meta.braces.cql punctuation.section.braces.end.sql
+--                                                                                       ^ punctuation.section.braces.begin.sql
+--                                                                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                         ^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                        ^ punctuation.separator.key-value.sql
+--                                                                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                           ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                                                                ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                                 ^ punctuation.section.braces.end.sql
 --                                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- CREATE INDEX ON <table name> ( VALUES ( <column name> ) )
@@ -1333,6 +1341,13 @@ CREATE INDEX ON t (VALUES(m));
 --                         ^ punctuation.section.arguments.end.sql
 --                          ^ punctuation.section.group.end.sql
 --                           ^ punctuation.terminator.statement.sql
+
+-- CREATE CUSTOM (incomplete)
+CREATE CUSTOM;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^ meta.statement.create.sql meta.index.sql keyword.other.noun.sql
+--           ^ punctuation.terminator.statement.sql - meta.statement - meta.index
 
 -- ----------------------------------------------------------------------------
 -- CREATE KEYSPACE statements
@@ -1440,8 +1455,8 @@ CREATE KEYSPACE IF NOT EXISTS k
 --   PRIMARY KEY ( <primary key> ) WITH <identifier> = <constant>
 CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^ keyword.other.noun.sql
@@ -1494,11 +1509,13 @@ CREATE MATERIALIZED VIEW IF NOT EXISTS foo_by_bar AS
 -- CREATE MATERIALIZED VIEW <view name> AS <select statement> PRIMARY KEY ( <primary key> )
 CREATE MATERIALIZED VIEW mv AS SELECT * FROM t WHERE a IS NOT NULL AND b IS NOT NULL PRIMARY KEY (b, a);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.statement.select - meta.view
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
---                  ^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
---                                                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
---                                                                                                     ^ - meta.statement
+--                                                                                   ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select - meta.group.partition-key
+--                                                                                               ^^ meta.statement.create.sql meta.view.sql meta.group.partition-key.cql - meta.statement.select
+--                                                                                                 ^^^^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select - meta.group.partition-key
+--                                                                                                     ^ - meta.statement - meta.view - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^ keyword.other.noun.sql
@@ -1531,10 +1548,12 @@ CREATE MATERIALIZED VIEW mv AS SELECT * FROM t WHERE a IS NOT NULL AND b IS NOT 
 --   WITH CLUSTERING ORDER BY ( <column name> DESC ) AND <option>
 CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a IS NOT NULL AND b IS NOT NULL PRIMARY KEY (b, a)
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.statement.select - meta.view
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
---                  ^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
---                                                                                      ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                                                                                      ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select - meta.group.partition-key
+--                                                                                                  ^^ meta.statement.create.sql meta.view.sql meta.group.partition-key.cql - meta.statement.select
+--                                                                                                    ^^^^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select - meta.group.partition-key
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^ keyword.other.noun.sql
@@ -1587,10 +1606,10 @@ CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a IS NOT NULL AND b IS N
 -- CREATE MATERIALIZED VIEW <view name> AS <select statement> PRIMARY KEY ( <primary key> )
 CREATE MATERIALIZED VIEW mv AS SELECT a FROM t WHERE a IS NOT NULL PRIMARY
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.statement.select - meta.view
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
---                  ^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
---                                                                 ^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                                                                 ^^^^^^^ meta.statement.create.sql meta.view.sql keyword.other.sql - meta.statement.select
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^ keyword.other.noun.sql
@@ -1605,7 +1624,6 @@ CREATE MATERIALIZED VIEW mv AS SELECT a FROM t WHERE a IS NOT NULL PRIMARY
 --                                                     ^^ keyword.operator.comparison.sql
 --                                                        ^^^ keyword.operator.logical.sql
 --                                                            ^^^^ constant.language.null.sql
---                                                                 ^^^^^^^ keyword.other.sql
   KEY (a);
 -- <- meta.statement.create.sql meta.view.sql
 --^^^^^^^ meta.statement.create.sql meta.view.sql
@@ -1615,6 +1633,13 @@ CREATE MATERIALIZED VIEW mv AS SELECT a FROM t WHERE a IS NOT NULL PRIMARY
 --     ^ meta.column-name.sql
 --      ^ punctuation.section.group.end.cql
 --       ^ punctuation.terminator.statement.sql
+
+-- CREATE MATERIALIZED (incomplete)
+CREATE MATERIALIZED;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement - meta.view
 
 -- ----------------------------------------------------------------------------
 -- CREATE ORDERING statements
@@ -2987,9 +3012,9 @@ DROP KEYSPACE IF EXISTS k;
 -- DROP MATERIALIZED VIEW IF EXISTS <view name>
 DROP MATERIALIZED VIEW IF EXISTS mv;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
---^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.view
---                ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
---                                 ^ - meta.statement
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                                 ^ - meta.statement - meta.view
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^^ keyword.other.noun.sql
@@ -3001,11 +3026,13 @@ DROP MATERIALIZED VIEW IF EXISTS mv;
 -- DROP MATERIALIZED VIEW IF EXISTS <view name>
 DROP
     MATERIALIZED
---^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.view
+-- <- meta.statement.drop.sql - meta.view
+--^^ meta.statement.drop.sql - meta.view
+--  ^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
 --  ^^^^^^^^^^^^ keyword.other.noun.sql
     VIEW
---^^ meta.statement.drop.sql - meta.view
---  ^^^^^ meta.statement.drop.sql meta.view.sql
+-- <- meta.statement.drop.sql meta.view.sql
+--^^^^^^^ meta.statement.drop.sql meta.view.sql
 --  ^^^^ keyword.other.noun.sql
     IF
 --^^^^^ meta.statement.drop.sql meta.view.sql
@@ -3017,6 +3044,13 @@ DROP
 --^^^^^ meta.statement.drop.sql meta.view.sql
 --  ^^^ meta.other-name.sql
 --     ^ punctuation.terminator.statement.sql
+
+-- DROP MATERIALIZED (incomplete)
+DROP MATERIALIZED;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql keyword.other.noun.sql
+--               ^ punctuation.terminator.statement.sql - meta.statement - meta.view
 
 -- ----------------------------------------------------------------------------
 -- DROP ORDERING statements

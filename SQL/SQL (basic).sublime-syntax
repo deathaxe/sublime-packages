@@ -415,6 +415,11 @@ contexts:
     - meta_include_prototype: false
     - include: immediately-pop
 
+  index-content-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.index.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE LANGUAGE STATEMENTS ]##########################################
 
   create-language:
@@ -440,7 +445,19 @@ contexts:
     - meta_scope: meta.language.sql
     - include: immediately-pop
 
+  language-content-meta:
+    # used by PostgreSQL and T-SQL
+    - meta_include_prototype: false
+    - meta_content_scope: meta.language.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE LIBRARY STATEMENTS ]###########################################
+
+  library-content-meta:
+    # used by MySQL and T-SQL
+    - meta_include_prototype: false
+    - meta_content_scope: meta.library.sql
+    - include: immediately-pop
 
   library-meta:
     # used by MySQL and T-SQL
@@ -506,6 +523,11 @@ contexts:
     - meta_scope: meta.role.sql
     - include: immediately-pop
 
+  role-content-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.role.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE RULE STATEMENTS ]##############################################
 
   rule-meta:
@@ -560,6 +582,11 @@ contexts:
   schema-meta:
     - meta_include_prototype: false
     - meta_scope: meta.schema.sql
+    - include: immediately-pop
+
+  schema-content-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.schema.sql
     - include: immediately-pop
 
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
@@ -890,6 +917,11 @@ contexts:
   table-meta:
     - meta_include_prototype: false
     - meta_scope: meta.table.sql
+    - include: immediately-pop
+
+  table-content-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.table.sql
     - include: immediately-pop
 
 ###[ DDL CREATE TABLESPACE STATEMENTS ]########################################
@@ -9380,6 +9412,8 @@ contexts:
     - match: '{{string_escape}}'
       scope: constant.character.escape.sql
 
+  string-prototype: []
+
   maybe-unicode-escape-specifier:
     # <Unicode escape specifier> ::= [ UESCAPE ' <Unicode escape character> ' ]
     # <Unicode escape character> ::= <character>
@@ -9392,8 +9426,6 @@ contexts:
   maybe-single-string:
     - include: string
     - include: else-pop
-
-  string-prototype: []
 
 ###[ OPERATORS ]###############################################################
 

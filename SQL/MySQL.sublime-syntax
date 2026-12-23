@@ -53,6 +53,7 @@ contexts:
 
   maybe-create-target:
     - meta_prepend: true
+    - include: mysql-create-target-prefixes
     - include: mysql-create-view-option
     - include: mysql-create-event
     - include: mysql-create-library
@@ -93,6 +94,7 @@ contexts:
       set: mysql-maybe-create-view-security
 
   mysql-maybe-create-definer-target:
+    - include: mysql-create-target-prefixes
     - match: (?=\b{{definer_view_begin}}\b)
       set: mysql-maybe-create-view-security
     # AGGREGATE FUNCTION
@@ -107,6 +109,50 @@ contexts:
     # <trigger order> ::= { FOLLOWS | PRECEDES } <trigger name>
     # https://dev.mysql.com/doc/refman/26.10/en/create-trigger.html
     - include: create-trigger
+    - include: else-pop
+
+  mysql-create-target-prefixes:
+    - match: \b(?i:json|relational|duality)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: mysql-maybe-create-duality-view
+    - match: \b(?i:fulltext|spatial)\b
+      scope: meta.index.sql keyword.other.noun.sql
+      set: mysql-maybe-create-special-index
+    - match: \b(?i:aggregate)\b
+      scope: meta.function.sql keyword.other.noun.sql
+      set: mysql-maybe-create-aggregate-function
+    - match: \b(?i:masking)\b
+      scope: meta.policy.sql keyword.other.noun.sql
+      set: mysql-maybe-create-masking-policy
+    - match: \b(?i:undo)\b
+      scope: meta.tablespace.sql keyword.other.noun.sql
+      set: mysql-maybe-create-undo-tablespace
+
+  mysql-maybe-create-aggregate-function:
+    - meta_content_scope: meta.function.sql
+    - include: create-function
+    - include: else-pop
+
+  mysql-maybe-create-duality-view:
+    - meta_content_scope: meta.view.sql
+    - match: \b(?i:relational|duality)\b
+      scope: keyword.other.noun.sql
+    - include: create-view
+    - include: else-pop
+
+  mysql-maybe-create-masking-policy:
+    - meta_content_scope: meta.policy.sql
+    - include: mysql-create-masking-policy
+    - include: else-pop
+
+  mysql-maybe-create-special-index:
+    - meta_content_scope: meta.index.sql
+    - include: create-index
+    - include: else-pop
+
+  mysql-maybe-create-undo-tablespace:
+    - meta_content_scope: meta.tablespace.sql
+    - include: mysql-create-tablespace
     - include: else-pop
 
 ###[ DDL CREATE EVENT STATEMENTS ]#############################################
@@ -436,6 +482,7 @@ contexts:
     - include: mysql-maybe-create-view
 
   mysql-maybe-create-view:
+    - include: mysql-create-target-prefixes
     - include: ddl-target-modifiers
     - include: create-view
     - include: else-pop
@@ -444,11 +491,30 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
+    - include: mysql-drop-target-prefixes
     - include: mysql-drop-event
     - include: mysql-drop-library
     - include: mysql-drop-masking-policy
     - include: mysql-drop-tablespace
     - include: drop-sequence
+
+  mysql-drop-target-prefixes:
+    - match: \b(?i:masking)\b
+      scope: meta.policy.sql keyword.other.noun.sql
+      set: mysql-maybe-drop-masking-policy
+    - match: \b(?i:undo)\b
+      scope: meta.tablespace.sql keyword.other.noun.sql
+      set: mysql-maybe-drop-undo-tablespace
+
+  mysql-maybe-drop-masking-policy:
+    - meta_content_scope: meta.policy.sql
+    - include: mysql-drop-masking-policy
+    - include: else-pop
+
+  mysql-maybe-drop-undo-tablespace:
+    - meta_content_scope: meta.tablespace.sql
+    - include: mysql-drop-tablespace
+    - include: else-pop
 
   inside-drop-common-statement:
     # <drop view statement> ::= DROP VIEW [ IF EXISTS ] <view name> [ , ... ] [ RESTRICT | CASCADE ]
@@ -536,6 +602,7 @@ contexts:
 
   maybe-alter-target:
     - meta_prepend: true
+    - include: mysql-alter-target-prefixes
     - include: mysql-alter-event-or-view
     - include: mysql-alter-instance
     - include: mysql-alter-event
@@ -546,6 +613,26 @@ contexts:
     - include: mysql-alter-view
     - include: alter-function
     - include: alter-sequence
+
+  mysql-alter-target-prefixes:
+    - match: \b(?i:json|relational|duality)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: mysql-maybe-alter-duality-view
+    - match: \b(?i:undo)\b
+      scope: meta.tablespace.sql keyword.other.noun.sql
+      set: mysql-maybe-alter-undo-tablespace
+
+  mysql-maybe-alter-duality-view:
+    - meta_content_scope: meta.view.sql
+    - match: \b(?i:relational|duality)\b
+      scope: keyword.other.noun.sql
+    - include: mysql-alter-view
+    - include: else-pop
+
+  mysql-maybe-alter-undo-tablespace:
+    - meta_content_scope: meta.tablespace.sql
+    - include: mysql-alter-tablespace
+    - include: else-pop
 
 ###[ DDL ALTER EVENT OR VIEW STATEMENTS ]######################################
 
@@ -1217,6 +1304,7 @@ contexts:
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
   mysql-maybe-alter-view:
+    - include: mysql-alter-target-prefixes
     - include: ddl-target-modifiers
     - include: mysql-alter-view
     - include: else-pop

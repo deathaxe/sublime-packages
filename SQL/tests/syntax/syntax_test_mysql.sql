@@ -1300,11 +1300,14 @@ ALTER INDEX i RENAME TO j;
 
 -- ALTER JSON DUALITY VIEW <view name> AS <json duality select statement>
 ALTER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_id': id) FROM customers;
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
--- ^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.select - meta.view
---                 ^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
---                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
---                                                                                ^ - meta.statement
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.statement.select - meta.view
+-- ^^^ meta.statement.alter.sql - meta.statement.select - meta.view
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
+--                            ^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.function-call
+--                                   ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                      ^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                 ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                ^ - meta.statement - meta.view
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
 --         ^^^^^^^ keyword.other.noun.sql
@@ -1312,7 +1315,6 @@ ALTER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_id': id) FROM custome
 --                      ^^ meta.other-name.sql
 --                         ^^ keyword.operator.assignment.as.sql
 --                            ^^^^^^ keyword.other.verb.sql
---                                   ^^^^^^^^^^^^^^^^^^^ support.function.sql
 --                                                      ^ punctuation.section.arguments.begin.sql
 --                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                        ^^^ meta.string.sql string.quoted.single.sql
@@ -1335,11 +1337,14 @@ SELECT JSON_DUALITY_OBJECT(JOIN);
 
 -- ALTER <sql security clause> JSON DUALITY VIEW <view name> AS <json duality select statement>
 ALTER SQL SECURITY DEFINER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_id': id) FROM t;
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.select - meta.view
---                                      ^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
---                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
---                                                                                             ^ - meta.statement
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.statement.select - meta.view
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.select - meta.view
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
+--                                                 ^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.function-call
+--                                                        ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                                           ^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                      ^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                             ^ - meta.statement - meta.view
 -- ^^ keyword.other.verb.sql
 --    ^^^ variable.parameter.sql
 --        ^^^^^^^^ variable.parameter.sql
@@ -1350,7 +1355,6 @@ ALTER SQL SECURITY DEFINER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_
 --                                           ^^ meta.other-name.sql
 --                                              ^^ keyword.operator.assignment.as.sql
 --                                                 ^^^^^^ keyword.other.verb.sql
---                                                        ^^^^^^^^^^^^^^^^^^^ support.function.sql
 --                                                                           ^ punctuation.section.arguments.begin.sql
 --                                                                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                             ^^^ meta.string.sql string.quoted.single.sql
@@ -1365,9 +1369,10 @@ ALTER SQL SECURITY DEFINER JSON DUALITY VIEW cv AS SELECT JSON_DUALITY_OBJECT('_
 -- ALTER ALGORITHM = MERGE DEFINER = <account name> JSON DUALITY VIEW <view name>
 --   AS <json duality select statement> WITH CASCADED CHECK OPTION
 ALTER ALGORITHM = MERGE DEFINER = CURRENT_USER JSON DUALITY VIEW cv AS
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
---                                                          ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function-call - meta.view
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call - meta.view
+--                                ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function-call.sql - meta.view
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.function-call
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment.sql
@@ -1401,6 +1406,15 @@ SELECT JSON_DUALITY_OBJECT('_id': id) FROM t WITH CASCADED CHECK OPTION;
 --                                                         ^^^^^ keyword.other.verb.sql
 --                                                               ^^^^^^ keyword.other.sql
 --                                                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER JSON DUALITY (incomplete)
+ALTER JSON DUALITY;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+-- ^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement - meta.view
+--    ^^^^ keyword.other.noun.sql
+--         ^^^^^^^ keyword.other.noun.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER LIBRARY statements
@@ -3403,9 +3417,9 @@ ALTER TABLESPACE ts RENAME TO ts2;
 -- ALTER UNDO TABLESPACE <tablespace name> SET INACTIVE
 ALTER UNDO TABLESPACE ts SET INACTIVE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
--- ^^^^^^^^ meta.statement.alter.sql - meta.tablespace
---         ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
---                                   ^ - meta.statement
+-- ^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                                   ^ - meta.statement - meta.tablespace
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
 --         ^^^^^^^^^^ keyword.other.noun.sql
@@ -3417,9 +3431,9 @@ ALTER UNDO TABLESPACE ts SET INACTIVE;
 -- ALTER UNDO TABLESPACE <tablespace name> SET ACTIVE
 ALTER UNDO TABLESPACE ts SET ACTIVE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
--- ^^^^^^^^ meta.statement.alter.sql - meta.tablespace
---         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
---                                 ^ - meta.statement
+-- ^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                                 ^ - meta.statement - meta.tablespace
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
 --         ^^^^^^^^^^ keyword.other.noun.sql
@@ -3541,6 +3555,13 @@ ALTER UNDO TABLESPACE ts SET ENGINE = x;
 --                           ^^^^^^ variable.parameter.sql
 --                                  ^ keyword.operator.assignment.sql
 --                                    ^ constant.other.sql
+
+-- ALTER UNDO (incomplete)
+ALTER UNDO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
+-- ^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^ meta.statement.alter.sql meta.tablespace.sql keyword.other.noun.sql
+--        ^ punctuation.terminator.statement.sql - meta.statement - meta.tablespace
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -5016,19 +5037,17 @@ CREATE DEFINER EVENT e;
 
 -- CREATE <definer clause> AGGREGATE FUNCTION <function name>
 CREATE DEFINER = CURRENT_ROLE AGGREGATE FUNCTION foo
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.function - meta.function-call
--- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.function-call
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function-call - meta.function
+-- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.function
 --               ^^^^^^^^^^^^^ meta.statement.create.sql meta.function-call.sql - meta.function
---                            ^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.function-call
---                                      ^^^^^^^^^ meta.statement.create.sql meta.function.sql
---                                               ^^^ meta.statement.create.sql meta.function.identifier.sql
+--                            ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function-call - meta.function.identifier
+--                                               ^^^ meta.statement.create.sql meta.function.identifier.sql entity.name.function.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ variable.parameter.sql
 --             ^ keyword.operator.assignment.sql
 --               ^^^^^^^^^^^^ support.function.user.sql
 --                            ^^^^^^^^^ keyword.other.noun.sql
 --                                      ^^^^^^^^ keyword.other.noun.sql
---                                               ^^^ entity.name.function.sql
 
 -- CREATE FUNCTION <function name> ( IN <parameter name> <data type> , IN OUT ... ) RETURN
 CREATE FUNCTION func_name(IN param_name number, IN OUT out varchar) RETURN
@@ -5057,8 +5076,8 @@ CREATE FUNCTION func_name(IN param_name number, IN OUT out varchar) RETURN
 -- CREATE AGGREGATE FUNCTION
 CREATE AGGREGATE FUNCTION
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
--- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
---               ^^^^^^^^ meta.statement.create.sql meta.function.sql
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
 --               ^^^^^^^^ keyword.other.noun.sql
@@ -5566,12 +5585,12 @@ USING (jslib.lib1 AS mylib, jslib.lib2 yourlib, lib3) AS $$ return mylib.f(n) $$
 -- CREATE AGGREGATE FUNCTION IF NOT EXISTS <function name> RETURNS INTEGER SONAME <string literal>
 CREATE AGGREGATE FUNCTION IF NOT EXISTS f RETURNS INTEGER SONAME 'f.so';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
--- ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
---               ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
---                                      ^ meta.statement.create.sql meta.function.identifier.sql
---                                       ^ meta.statement.create.sql meta.function.sql
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--                                      ^ meta.statement.create.sql meta.function.identifier.sql entity.name.function.sql
+--                                       ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.return-value
 --                                        ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
---                                                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                                                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                                     ^ - meta.statement - meta.function
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
@@ -5579,7 +5598,6 @@ CREATE AGGREGATE FUNCTION IF NOT EXISTS f RETURNS INTEGER SONAME 'f.so';
 --                        ^^ keyword.control.conditional.if.sql
 --                           ^^^ keyword.operator.logical.sql
 --                               ^^^^^^ support.function.sql
---                                      ^ entity.name.function.sql
 --                                        ^^^^^^^ keyword.other.sql
 --                                                ^^^^^^^ storage.type.sql
 --                                                        ^^^^^^ keyword.other.sql
@@ -5757,6 +5775,13 @@ CREATE METHOD m ( ) FOR p ;
 --     ^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --     ^^^^^^ - keyword.other - meta.function
 
+-- CREATE AGGREGATE (incomplete)
+CREATE AGGREGATE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql keyword.other.noun.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement - meta.function
+
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
 -- ----------------------------------------------------------------------------
@@ -5812,9 +5837,9 @@ CREATE UNIQUE INDEX ON fancy_table(fancy_column,mycount) WHERE myflag IS NULL;
 -- CREATE FULLTEXT INDEX IF NOT EXISTS <index name> ON <table name>
 create fulltext index if not exists `myindex` ON mytable;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
--- ^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
---              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
---                                                      ^ - meta.statement
+-- ^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
+--                                                      ^ - meta.statement - meta.index
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^ keyword.other.noun.sql
 --                    ^^ keyword.control.conditional.if
@@ -5963,14 +5988,14 @@ CREATE UNIQUE INDEX i ON t (a);
 -- CREATE FULLTEXT INDEX <index name> ON <table name> ( <key part> ) WITH PARSER <parser name>
 CREATE FULLTEXT INDEX i ON t (a) WITH PARSER ngram;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
--- ^^^^^^^^^^^^^ meta.statement.create.sql - meta.index
---              ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+-- ^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --                           ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
---                              ^ meta.statement.create.sql meta.index.sql - meta.clause.with - meta.group
+--                              ^ meta.statement.create.sql meta.index.sql - meta.group - meta.clause.with
 --                               ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
---                                                ^ - meta.statement - meta.clause.with - meta.index
+--                                                ^ - meta.statement - meta.index - meta.clause.with
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^ keyword.other.noun.sql - meta.index
+--     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^ keyword.other.noun.sql
 --                    ^ entity.name.struct.index.sql
 --                      ^^ keyword.other.sql
@@ -5986,12 +6011,12 @@ CREATE FULLTEXT INDEX i ON t (a) WITH PARSER ngram;
 -- CREATE SPATIAL INDEX <index name> ON <table name> ( <key part> )
 CREATE SPATIAL INDEX i ON t (g);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
--- ^^^^^^^^^^^^ meta.statement.create.sql - meta.index
---             ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+-- ^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --                          ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
---                             ^ - meta.statement - meta.group - meta.index
+--                             ^ - meta.statement - meta.index - meta.group
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^ keyword.other.noun.sql - meta.index
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^^^^^ keyword.other.noun.sql
 --                   ^ entity.name.struct.index.sql
 --                     ^^ keyword.other.sql
@@ -6139,6 +6164,13 @@ CREATE INDEX i ON t (a(10) DESC, (b + 1) ASC) COMMENT 'x';
 --                                ^ meta.column-name.sql
 --                                       ^^^ keyword.other.sql
 
+-- CREATE SPATIAL (incomplete)
+CREATE SPATIAL;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
+-- ^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^ meta.statement.create.sql meta.index.sql keyword.other.noun.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement - meta.index
+
 -- ----------------------------------------------------------------------------
 -- CREATE JSON RELATIONAL DUALITY VIEW statements
 -- ----------------------------------------------------------------------------
@@ -6147,8 +6179,8 @@ CREATE INDEX i ON t (a(10) DESC, (b + 1) ASC) COMMENT 'x';
 --   IF NOT EXISTS <schema name> . <view name> AS <json duality select statement>
 CREATE OR REPLACE ALGORITHM = MERGE SQL SECURITY INVOKER JSON RELATIONAL DUALITY VIEW IF NOT EXISTS db.cv AS
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
---                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
+--                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
 --        ^^^^^^^ keyword.other.verb.sql
@@ -6255,6 +6287,15 @@ FROM customers AS c;
 --             ^^ keyword.operator.assignment.as.sql
 --                ^ meta.alias.table.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- CREATE JSON DUALITY (incomplete)
+CREATE JSON DUALITY;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement - meta.view
+--     ^^^^ keyword.other.noun.sql
+--          ^^^^^^^ keyword.other.noun.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE LANGUAGE statements
@@ -6390,9 +6431,9 @@ CREATE LIBRARY wasmlib.lib2 LANGUAGE WASM AS X'0061';
 -- CREATE MASKING POLICY IF NOT EXISTS <policy name> ( <policy argument> )
 --   CASE WHEN CURRENT_ROLE_IN ( <role name> ) THEN <policy argument> ELSE <masking expression> END
 CREATE MASKING POLICY IF NOT EXISTS mask_pw(pass_column)
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.function - meta.policy - meta.group
--- ^^^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.policy - meta.group
---             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.function - meta.group
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.policy - meta.function - meta.group
+-- ^^^^ meta.statement.create.sql - meta.policy - meta.function - meta.group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.group - meta.function
 --                                         ^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.function.parameters.sql meta.group.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ keyword.other.noun.sql
@@ -6431,15 +6472,15 @@ CASE WHEN CURRENT_ROLE_IN('admin') THEN pass_column ELSE sha2(pass_column, 256) 
 -- CREATE MASKING POLICY <policy name> ( <policy argument> ) CASE WHEN CURRENT_USER_IN ( <account name> , <account name> )
 --   THEN <policy argument> ELSE <masking expression> END
 CREATE MASKING POLICY p (x) CASE WHEN CURRENT_USER_IN('u1'@'%', u2@localhost) THEN x ELSE 'x' END;
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.function - meta.policy - meta.group - meta.statement.conditional
--- ^^^^^^^^^^^^ meta.statement.create.sql - meta.function - meta.policy - meta.group - meta.statement.conditional
---             ^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.function - meta.group - meta.statement.conditional
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.statement.conditional - meta.policy - meta.function - meta.group
+-- ^^^^ meta.statement.create.sql - meta.statement.conditional - meta.policy - meta.function - meta.group
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.statement.conditional - meta.group - meta.function
 --                      ^^^ meta.statement.create.sql meta.policy.sql meta.function.parameters.sql meta.group.sql - meta.statement.conditional
---                         ^ meta.statement.create.sql meta.policy.sql - meta.function - meta.group - meta.statement.conditional
---                          ^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql - meta.function - meta.function-call
---                                    ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql meta.function-call.sql - meta.function - meta.group
+--                         ^ meta.statement.create.sql meta.policy.sql - meta.statement.conditional - meta.group - meta.function
+--                          ^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql - meta.function-call - meta.function
+--                                    ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql meta.function-call.sql support.function.sql - meta.group - meta.function
 --                                                   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql meta.function-call.sql meta.group.sql - meta.function
---                                                                           ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql - meta.function - meta.function-call - meta.group
+--                                                                           ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.statement.conditional.case.sql - meta.function-call - meta.group - meta.function
 --                                                                                               ^ - meta.statement - meta.policy
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ keyword.other.noun.sql
@@ -6450,7 +6491,6 @@ CREATE MASKING POLICY p (x) CASE WHEN CURRENT_USER_IN('u1'@'%', u2@localhost) TH
 --                        ^ punctuation.section.group.end.sql
 --                          ^^^^ keyword.control.conditional.case.sql
 --                               ^^^^ keyword.control.conditional.when.sql
---                                    ^^^^^^^^^^^^^^^ support.function.sql
 --                                                   ^ punctuation.section.arguments.begin.sql
 --                                                    ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
 --                                                     ^^ meta.role-name.sql
@@ -6472,6 +6512,13 @@ CREATE MASKING POLICY p (x) CASE WHEN CURRENT_USER_IN('u1'@'%', u2@localhost) TH
 --                                                                                          ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                            ^^^ keyword.control.conditional.end.sql
 --                                                                                               ^ punctuation.terminator.statement.sql
+
+-- CREATE MASKING (incomplete)
+CREATE MASKING;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.policy
+-- ^^^^ meta.statement.create.sql - meta.policy
+--     ^^^^^^^ meta.statement.create.sql meta.policy.sql keyword.other.noun.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement - meta.policy
 
 -- ----------------------------------------------------------------------------
 -- CREATE MEMBER statements
@@ -11177,9 +11224,9 @@ CREATE TABLESPACE ts ADD DATAFILE 'ts.ibd' ENGINE = InnoDB;
 -- CREATE UNDO TABLESPACE <tablespace name> ADD DATAFILE <file name>
 CREATE UNDO TABLESPACE ts ADD DATAFILE 'ts.ibu';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
--- ^^^^^^^^^ meta.statement.create.sql - meta.tablespace
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
---                                             ^ - meta.statement
+-- ^^^^ meta.statement.create.sql - meta.tablespace
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
+--                                             ^ - meta.statement - meta.tablespace
 -- ^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^^^^^^^^^^ keyword.other.noun.sql
@@ -11255,6 +11302,13 @@ CREATE TABLESPACE ts ADD DATAFILE 'ts.dat' USE LOGFILE GROUP lg INITIAL_SIZE 512
 --                                                                                                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                                                        ^^^^^^ variable.parameter.sql
 --                                                                                                                                                  ^ punctuation.terminator.statement.sql
+
+-- CREATE UNDO (incomplete)
+CREATE UNDO;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
+-- ^^^^ meta.statement.create.sql - meta.tablespace
+--     ^^^^ meta.statement.create.sql meta.tablespace.sql keyword.other.noun.sql
+--         ^ punctuation.terminator.statement.sql - meta.statement - meta.tablespace
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
@@ -13204,9 +13258,9 @@ DROP LIBRARY lib1;
 -- DROP MASKING POLICY IF EXISTS <policy name>
 DROP MASKING POLICY IF EXISTS mask_pw;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.policy
--- ^^^^^^^^^^ meta.statement.drop.sql - meta.policy
---           ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.policy.sql
---                                   ^ - meta.statement
+-- ^^ meta.statement.drop.sql - meta.policy
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.policy.sql
+--                                   ^ - meta.statement - meta.policy
 -- ^ keyword.other.verb.sql
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^^^^^^ keyword.other.noun.sql
@@ -13218,14 +13272,21 @@ DROP MASKING POLICY IF EXISTS mask_pw;
 -- DROP MASKING POLICY <policy name>
 DROP MASKING POLICY mask_pw;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.policy
--- ^^^^^^^^^^ meta.statement.drop.sql - meta.policy
---           ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.policy.sql
---                         ^ - meta.statement
+-- ^^ meta.statement.drop.sql - meta.policy
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.policy.sql
+--                         ^ - meta.statement - meta.policy
 -- ^ keyword.other.verb.sql
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^^^^^^ keyword.other.noun.sql
 --                  ^^^^^^^ meta.other-name.sql
 --                         ^ punctuation.terminator.statement.sql
+
+-- DROP MASKING (incomplete)
+DROP MASKING;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.policy
+-- ^^ meta.statement.drop.sql - meta.policy
+--   ^^^^^^^ meta.statement.drop.sql meta.policy.sql keyword.other.noun.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement - meta.policy
 
 -- ----------------------------------------------------------------------------
 -- DROP PROCEDURE statements
@@ -13402,9 +13463,9 @@ DROP TABLESPACE class;
 -- DROP UNDO TABLESPACE <tablespace name> ENGINE = <engine name>
 DROP UNDO TABLESPACE ts ENGINE = InnoDB;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.tablespace
--- ^^^^^^^ meta.statement.drop.sql - meta.tablespace
---        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.tablespace.sql
---                                     ^ - meta.statement
+-- ^^ meta.statement.drop.sql - meta.tablespace
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.tablespace.sql
+--                                     ^ - meta.statement - meta.tablespace
 -- ^ keyword.other.verb.sql
 --   ^^^^ keyword.other.noun.sql
 --        ^^^^^^^^^^ keyword.other.noun.sql
@@ -13412,6 +13473,13 @@ DROP UNDO TABLESPACE ts ENGINE = InnoDB;
 --                      ^^^^^^ variable.parameter.sql
 --                             ^ keyword.operator.assignment.sql
 --                                     ^ punctuation.terminator.statement.sql
+
+-- DROP UNDO (incomplete)
+DROP UNDO;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.tablespace
+-- ^^ meta.statement.drop.sql - meta.tablespace
+--   ^^^^ meta.statement.drop.sql meta.tablespace.sql keyword.other.noun.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement - meta.tablespace
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSLATION statements

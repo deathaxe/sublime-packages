@@ -38,6 +38,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtrigger.html
     # (CONSTRAINT is an object type of ALTER | DROP ... CONSTRAINT, but a modifier here)
     - meta_prepend: true
+    - include: pgsql-create-target-prefixes
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
     - include: pgsql-create-access-method
@@ -102,6 +103,78 @@ contexts:
     - include: pgsql-extension-attributes
     - include: pop-before-terminator
     - include: expressions
+
+  pgsql-create-target-prefixes:
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+      branch_point: pgsql-create-foreign
+      branch:
+        - pgsql-maybe-create-foreign-data-wrapper-type
+        - pgsql-maybe-create-foreign-table
+        - immediately-pop
+    - match: \b(?i:materialized)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: pgsql-maybe-create-materialized-view
+    - match: \b(?i:text)\b
+      scope: meta.text-search.sql keyword.other.noun.sql
+      set: pgsql-maybe-create-text-search
+    - match: \b(?i:procedural)\b
+      scope: meta.language.sql keyword.other.noun.sql
+      set: pgsql-maybe-create-procedural-language
+    - match: \b(?i:constraint)\b
+      scope: meta.trigger.sql keyword.other.noun.sql
+      set: pgsql-maybe-create-constraint-trigger
+
+  pgsql-maybe-create-constraint-trigger:
+    - meta_content_scope: meta.trigger.sql
+    - include: create-trigger
+    - include: else-pop
+
+  pgsql-maybe-create-foreign-data-wrapper-type:
+    - meta_scope: meta.foreign-data-wrapper.sql
+    - match: \b(?i:data)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:wrapper)\b
+      scope: keyword.other.noun.sql
+      set:
+        - pgsql-foreign-data-wrapper-content-meta
+        - pgsql-inside-create-foreign-data-wrapper-statement
+        - expect-other-creation-name
+        - maybe-if-exists-clause
+    - match: (?=\S)
+      fail: pgsql-create-foreign
+
+  pgsql-maybe-create-foreign-table:
+    - meta_scope: meta.table.sql
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+      set:
+        - table-content-meta
+        - inside-create-table-statement
+        - maybe-column-declaration-list
+        - maybe-typed-table-clause
+        - expect-table-creation-name
+        - maybe-if-exists-clause
+    - match: (?=\S)
+      fail: pgsql-create-foreign
+
+  pgsql-maybe-create-materialized-view:
+    - meta_content_scope: meta.view.sql
+    - include: create-view
+    - include: else-pop
+
+  pgsql-maybe-create-procedural-language:
+    - meta_content_scope: meta.language.sql
+    - include: create-language
+    - include: else-pop
+
+  pgsql-maybe-create-text-search:
+    - meta_content_scope: meta.text-search.sql
+    - match: \b(?i:search)\b
+      scope: keyword.other.noun.sql
+    - include: pgsql-create-text-search
+    - include: else-pop
 
   inside-create-with-clause:
     # <create with clause> ::= <with parameter clause>
@@ -415,6 +488,11 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-maybe-parameter-group
 
+  pgsql-foreign-data-wrapper-content-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.foreign-data-wrapper.sql
+    - include: immediately-pop
+
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
 
   inside-create-index-statement:
@@ -482,24 +560,23 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createopfamily.html
     - match: \b(?i:operator)\b
       scope: keyword.other.noun.sql
-      set: pgsql-expect-create-operator-target
+      set:
+        - pgsql-operator-meta
+        - pgsql-expect-create-operator-target
 
   pgsql-expect-create-operator-target:
     - match: \b(?i:class)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-operator-class-meta
         - pgsql-inside-create-operator-class-statement
         - expect-other-creation-name
     - match: \b(?i:family)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-operator-family-meta
         - pgsql-inside-create-operator-family-statement
         - expect-other-creation-name
     - match: (?=\S)
       set:
-        - pgsql-operator-meta
         - pgsql-inside-create-definition-statement
         - pgsql-maybe-operator-creation-name
 
@@ -565,16 +642,6 @@ contexts:
         2: punctuation.accessor.dot.sql
       pop: 1
     - include: else-pop
-
-  pgsql-operator-class-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.operator-class.sql
-    - include: immediately-pop
-
-  pgsql-operator-family-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.operator-family.sql
-    - include: immediately-pop
 
   pgsql-operator-meta:
     - meta_include_prototype: false
@@ -1483,6 +1550,7 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
+    - include: pgsql-drop-target-prefixes
     - include: pgsql-drop-access-method
     - include: pgsql-drop-event-trigger
     - include: pgsql-drop-aggregate
@@ -1507,6 +1575,60 @@ contexts:
     - include: drop-statistics
     - include: drop-transform
     - include: drop-type
+
+  pgsql-drop-target-prefixes:
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+      branch_point: pgsql-drop-foreign
+      branch:
+        - pgsql-maybe-drop-foreign-data-wrapper-type
+        - pgsql-maybe-drop-foreign-table
+        - immediately-pop
+    - match: \b(?i:materialized)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: pgsql-maybe-drop-materialized-view
+    - match: \b(?i:text)\b
+      scope: meta.text-search.sql keyword.other.noun.sql
+      set: pgsql-maybe-drop-text-search
+
+  pgsql-maybe-drop-foreign-data-wrapper-type:
+    - meta_scope: meta.foreign-data-wrapper.sql
+    - match: \b(?i:data)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:wrapper)\b
+      scope: keyword.other.noun.sql
+      set:
+        - pgsql-foreign-data-wrapper-content-meta
+        - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+    - match: (?=\S)
+      fail: pgsql-drop-foreign
+
+  pgsql-maybe-drop-foreign-table:
+    - meta_scope: meta.table.sql
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+      set:
+        - table-content-meta
+        - inside-drop-table-statement
+        - expect-table-name
+        - maybe-if-exists-clause
+    - match: (?=\S)
+      fail: pgsql-drop-foreign
+
+  pgsql-maybe-drop-materialized-view:
+    - meta_content_scope: meta.view.sql
+    - include: drop-view
+    - include: else-pop
+
+  pgsql-maybe-drop-text-search:
+    - meta_content_scope: meta.text-search.sql
+    - match: \b(?i:search)\b
+      scope: keyword.other.noun.sql
+    - include: pgsql-drop-text-search
+    - include: else-pop
 
   inside-drop-common-statement:
     # DROP <object type> [ IF EXISTS ] <other name> [ , ... ] [ CASCADE | RESTRICT ]
@@ -1694,26 +1816,25 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-dropopfamily.html
     - match: \b(?i:operator)\b
       scope: keyword.other.noun.sql
-      set: pgsql-expect-drop-operator-target
+      set:
+        - pgsql-operator-meta
+        - pgsql-expect-drop-operator-target
 
   pgsql-expect-drop-operator-target:
     - match: \b(?i:class)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-operator-class-meta
         - pgsql-inside-drop-operator-class-statement
         - maybe-other-name
         - maybe-if-exists-clause
     - match: \b(?i:family)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-operator-family-meta
         - pgsql-inside-drop-operator-class-statement
         - maybe-other-name
         - maybe-if-exists-clause
     - match: (?=\S)
       set:
-        - pgsql-operator-meta
         - pgsql-maybe-operator-signature-list
         - maybe-data-type-list
         - pgsql-maybe-operator-name
@@ -1926,6 +2047,7 @@ contexts:
 
   maybe-alter-target:
     - meta_prepend: true
+    - include: pgsql-alter-target-prefixes
     - include: pgsql-alter-aggregate
     - include: pgsql-alter-collation
     - include: pgsql-alter-conversion
@@ -1953,6 +2075,67 @@ contexts:
     - include: alter-role
     - include: alter-sequence
     - include: alter-type
+
+  pgsql-alter-target-prefixes:
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+      branch_point: pgsql-alter-foreign
+      branch:
+        - pgsql-maybe-alter-foreign-data-wrapper-type
+        - pgsql-maybe-alter-foreign-table
+        - immediately-pop
+    - match: \b(?i:materialized)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: pgsql-maybe-alter-materialized-view
+    - match: \b(?i:text)\b
+      scope: meta.text-search.sql keyword.other.noun.sql
+      set: pgsql-maybe-alter-text-search
+    - match: \b(?i:procedural)\b
+      scope: meta.language.sql keyword.other.noun.sql
+      set: pgsql-maybe-alter-procedural-language
+
+  pgsql-maybe-alter-foreign-data-wrapper-type:
+    - meta_scope: meta.foreign-data-wrapper.sql
+    - match: \b(?i:data)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:wrapper)\b
+      scope: keyword.other.noun.sql
+      set:
+        - pgsql-foreign-data-wrapper-content-meta
+        - pgsql-inside-alter-foreign-data-wrapper-statement
+        - maybe-other-name
+    - match: (?=\S)
+      fail: pgsql-alter-foreign
+
+  pgsql-maybe-alter-foreign-table:
+    - meta_scope: meta.table.sql
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+      set:
+        - table-content-meta
+        - inside-alter-table-statement
+        - expect-table-name
+        - maybe-alter-table-if-exists-clause
+    - match: (?=\S)
+      fail: pgsql-alter-foreign
+
+  pgsql-maybe-alter-materialized-view:
+    - meta_content_scope: meta.view.sql
+    - include: pgsql-alter-view
+    - include: else-pop
+
+  pgsql-maybe-alter-procedural-language:
+    - meta_content_scope: meta.language.sql
+    - include: pgsql-alter-language
+    - include: else-pop
+
+  pgsql-maybe-alter-text-search:
+    - meta_content_scope: meta.text-search.sql
+    - match: \b(?i:search)\b
+      scope: keyword.other.noun.sql
+    - include: pgsql-alter-text-search
+    - include: else-pop
 
   alter-common:
     # <alter domain statement> ::= ALTER DOMAIN <domain name>
@@ -2382,7 +2565,9 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-alteroperator.html
     - match: \b(?i:operator)\b
       scope: keyword.other.noun.sql
-      set: pgsql-expect-alter-operator-target
+      set:
+        - pgsql-operator-meta
+        - pgsql-expect-alter-operator-target
 
   pgsql-expect-alter-operator-target:
     # <alter operator class statement> ::= ALTER OPERATOR CLASS <operator class name> USING
@@ -2400,18 +2585,15 @@ contexts:
     - match: \b(?i:class)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-operator-class-meta
         - pgsql-inside-alter-operator-class-statement
         - maybe-other-name
     - match: \b(?i:family)\b
       scope: keyword.other.noun.sql
       set:
-        - pgsql-operator-family-meta
         - pgsql-inside-alter-operator-class-statement
         - maybe-other-name
     - match: (?=\S)
       set:
-        - pgsql-operator-meta
         - pgsql-inside-alter-operator-statement
         - maybe-data-type-list
         - pgsql-maybe-operator-name
