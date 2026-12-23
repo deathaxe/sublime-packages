@@ -18871,6 +18871,22 @@ SELECT a LIKE "%/* -- #" FROM t;
 --                     ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.end.sql
 --                       ^^^^ keyword.other.sql
 
+-- <sounds like predicate> ::= <expression> SOUNDS LIKE <expression> (no <pattern>)
+SELECT a SOUNDS LIKE "b_%" AS c FROM t WHERE d SOUNDS LIKE 'e_%';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                              ^ - meta.statement
+--       ^^^^^^ keyword.operator.comparison.sql
+--              ^^^^ keyword.operator.comparison.sql
+--                   ^^^^^ meta.string.sql string.quoted.double.sql - meta.string.like
+--                     ^^ meta.string.sql string.quoted.double.sql - constant.other.wildcard
+--                         ^^ keyword.operator.assignment.as.sql
+--                                     ^^^^^ keyword.other.sql
+--                                             ^^^^^^ keyword.operator.comparison.sql
+--                                                    ^^^^ keyword.operator.comparison.sql
+--                                                         ^^^^^ meta.string.sql string.quoted.single.sql - meta.string.like
+--                                                           ^^ meta.string.sql string.quoted.single.sql - constant.other.wildcard
+
 -- <like predicate> ::= <expression> LIKE <pattern> ESCAPE <escape character>
 SELECT *
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -20996,13 +21012,17 @@ SELECT a + 'b' + c 'd', a = 'e', a REGEXP 'f', a RLIKE 'g', a XOR 'h', a AND NOT
 
 -- SELECT <predicate> <string quoted column alias> , ...
 SELECT a LIKE 'b' 'c', a SOUNDS LIKE 'd', a IN ('e') 'f', a BETWEEN 'g' AND 'h', a IS NULL 'i', a DIV 'j', a->'$.k' 'l';
--- <- meta.statement.select.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                             ^^^^^ meta.statement.select.sql meta.group.sql
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.json-accessor
+--                                                                                                             ^^^ meta.statement.select.sql meta.json-accessor.mysql
+--                                                                                                                ^^^^^ meta.statement.select.sql - meta.json-accessor
 --                                                                                                                     ^ - meta.statement
 --            ^^^ meta.string.like.sql string.quoted.single.sql
 --                ^^^ meta.alias.column.sql - string
 --                       ^^^^^^ keyword.operator.comparison.sql
---                                   ^^^ meta.string.like.sql string.quoted.single.sql
+--                                   ^^^ meta.string.sql string.quoted.single.sql - meta.alias
 --                                              ^^^ meta.string.sql string.quoted.single.sql - meta.alias
 --                                                   ^^^ meta.alias.column.sql - string
 --                                                                  ^^^ meta.string.sql string.quoted.single.sql - meta.alias
