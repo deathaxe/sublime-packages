@@ -59,6 +59,7 @@ contexts:
     - include: mysql-create-event
     - include: mysql-create-library
     - include: mysql-create-masking-policy
+    - include: mysql-create-resource-group
     - include: mysql-create-server
     - include: mysql-create-tablespace
     - include: mysql-create-user
@@ -324,6 +325,32 @@ contexts:
     - include: pop-before-terminator
     - match: (?=\S)
       push: expect-parameter-name
+
+###[ DDL CREATE RESOURCE GROUP STATEMENTS ]####################################
+
+  mysql-create-resource-group:
+    # <create resource group statement> ::= CREATE RESOURCE GROUP <group name>
+    #   TYPE [ = ] { SYSTEM | USER } [ VCPU [ = ] <vcpu specification> [ , ... ] ]
+    #   [ THREAD_PRIORITY [ = ] [ - ] <n> ] [ ENABLE | DISABLE ]
+    # https://dev.mysql.com/doc/refman/26.10/en/create-resource-group.html
+    - match: \b(?i:resource)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-resource-group-meta
+        - mysql-maybe-create-resource-group-keyword
+
+  mysql-maybe-create-resource-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-inside-create-resource-group-statement
+        - maybe-other-name
+    - include: else-pop
+
+  mysql-inside-create-resource-group-statement:
+    - include: mysql-resource-group-options
+    - include: literals-and-variables
+    - include: else-pop
 
 ###[ DDL CREATE SCHEMA STATEMENTS ]############################################
 
@@ -602,6 +629,7 @@ contexts:
     - include: mysql-drop-event
     - include: mysql-drop-library
     - include: mysql-drop-masking-policy
+    - include: mysql-drop-resource-group
     - include: mysql-drop-server
     - include: mysql-drop-tablespace
     - include: drop-sequence
@@ -690,6 +718,31 @@ contexts:
         - inside-drop-common-statement
         - maybe-other-name
         - maybe-if-exists-clause
+
+###[ DDL DROP RESOURCE GROUP STATEMENTS ]######################################
+
+  mysql-drop-resource-group:
+    # <drop resource group statement> ::= DROP RESOURCE GROUP <group name> [ FORCE ]
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-resource-group.html
+    - match: \b(?i:resource)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-resource-group-meta
+        - mysql-maybe-drop-resource-group-keyword
+
+  mysql-maybe-drop-resource-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-maybe-force-keyword
+        - maybe-other-name
+    - include: else-pop
+
+  mysql-maybe-force-keyword:
+    - match: \b(?i:force)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL DROP SERVER STATEMENTS ]##############################################
 
@@ -937,16 +990,31 @@ contexts:
     - include: else-pop
 
   mysql-inside-alter-resource-group-statement:
-    - match: \b(?i:enable|disable)\b
-      scope: keyword.other.verb.sql
     - match: \b(?i:force)\b
       scope: storage.modifier.mysql
+    - include: mysql-resource-group-options
+    - include: inside-alter-common-statement
+
+  mysql-resource-group-options:
+    # options of CREATE | ALTER RESOURCE GROUP
+    - match: \b(?i:enable|disable)\b
+      scope: keyword.other.verb.sql
+    - match: \b(?i:type)\b
+      scope: variable.parameter.sql
+      push: mysql-maybe-resource-group-type
     - match: \b(?i:vcpu|thread_priority)\b
       scope: variable.parameter.sql
     - include: equals-assignment-operators
     - include: comma-separators
     - include: operators
-    - include: inside-alter-common-statement
+
+  mysql-maybe-resource-group-type:
+    # [ = ] { SYSTEM | USER }
+    - include: equals-assignment-operators
+    - match: \b(?i:system|user)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
 
   mysql-resource-group-meta:
     - meta_include_prototype: false
@@ -4975,7 +5043,7 @@ variables:
   # names of other objects:
   # <channel name>, <parser name>, <plugin name> ::= <other name>
   ddl_target_other: |-
-    (?xi: database | library | policy | role | schema | sequence | server
+    (?xi: database | library | policy | resource\s+group | role | schema | sequence | server
     | tablespace | trigger | user | view )
   # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY, UNDO TABLESPACE
   ddl_target_other_prefixes: (?i:json|relational|duality|masking|undo)

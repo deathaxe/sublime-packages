@@ -8915,6 +8915,66 @@ CREATE PROPERTY GRAPH g VERTEX TABLES (t);
 --                    ^ - meta.graph - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
+-- CREATE RESOURCE GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE RESOURCE GROUP <group name> TYPE = { SYSTEM | USER } VCPU = <vcpu spec> , ... THREAD_PRIORITY = <n> { ENABLE | DISABLE }
+CREATE RESOURCE GROUP rg TYPE = USER VCPU = 0-3, 8 THREAD_PRIORITY = -2 DISABLE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
+-- ^^^^ meta.statement.create.sql - meta.resource-group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
+--                                                                             ^ - meta.statement - meta.resource-group
+--     ^^^^^^^^ keyword.other.noun.sql
+--              ^^^^^ keyword.other.noun.sql
+--                    ^^ meta.other-name.sql
+--                       ^^^^ variable.parameter.sql
+--                            ^ keyword.operator.assignment.sql
+--                              ^^^^ constant.language.sql
+--                                   ^^^^ variable.parameter.sql
+--                                          ^ constant.numeric.value.sql
+--                                             ^ punctuation.separator.sequence.sql
+--                                               ^ constant.numeric.value.sql
+--                                                 ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                      ^^^^^^^ keyword.other.verb.sql
+
+-- CREATE RESOURCE GROUP <group name> TYPE SYSTEM ENABLE (split over lines)
+CREATE RESOURCE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
+-- ^^^^ meta.statement.create.sql - meta.resource-group
+--     ^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
+GROUP rg
+-- <- meta.statement.create.sql meta.resource-group.sql keyword.other.noun.sql
+-- ^^^^^ meta.statement.create.sql meta.resource-group.sql
+TYPE
+-- <- meta.statement.create.sql meta.resource-group.sql variable.parameter.sql
+-- ^ meta.statement.create.sql meta.resource-group.sql
+SYSTEM ENABLE;
+-- <- meta.statement.create.sql meta.resource-group.sql constant.language.sql
+-- ^^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
+--           ^ - meta.statement - meta.resource-group
+--     ^^^^^^ keyword.other.verb.sql
+
+-- CREATE RESOURCE GROUP (incomplete), followed by another statement
+CREATE RESOURCE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
+-- ^^^^ meta.statement.create.sql - meta.resource-group
+--     ^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
+--             ^ - meta.statement - meta.resource-group
+CREATE RESOURCE GROUP rg TYPE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
+-- ^^^^ meta.statement.create.sql - meta.resource-group
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
+--                           ^ - meta.statement - meta.resource-group
+CREATE RESOURCE GROUP rg
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
+-- ^^^^ meta.statement.create.sql - meta.resource-group
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
+SELECT user;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.resource-group
+-- ^^^^^^^^ meta.statement.select.sql - meta.resource-group
+--         ^ - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
 -- ----------------------------------------------------------------------------
 
@@ -13370,6 +13430,36 @@ DROP ORDERING FOR t RESTRICT ;
 DROP PROPERTY GRAPH g;
 --            ^^^^^ - keyword.other - meta.graph
 --                  ^ - meta.graph - entity.name - meta.other-name
+
+-- ----------------------------------------------------------------------------
+-- DROP RESOURCE GROUP statements
+-- ----------------------------------------------------------------------------
+
+-- DROP RESOURCE GROUP <group name> [ FORCE ]
+DROP RESOURCE GROUP rg FORCE;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
+-- ^^ meta.statement.drop.sql - meta.resource-group
+--   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.resource-group.sql
+--                          ^ - meta.statement - meta.resource-group
+--   ^^^^^^^^ keyword.other.noun.sql
+--            ^^^^^ keyword.other.noun.sql
+--                  ^^ meta.other-name.sql
+--                     ^^^^^ storage.modifier.mysql
+
+-- DROP RESOURCE GROUP (incomplete), followed by another statement
+DROP RESOURCE;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
+-- ^^ meta.statement.drop.sql - meta.resource-group
+--   ^^^^^^^^ meta.statement.drop.sql meta.resource-group.sql
+--           ^ - meta.statement - meta.resource-group
+DROP RESOURCE GROUP rg
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
+-- ^^ meta.statement.drop.sql - meta.resource-group
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.resource-group.sql
+SELECT force;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.resource-group
+-- ^^^^^^^^^ meta.statement.select.sql - meta.resource-group
+--          ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- DROP SEQUENCE statements
