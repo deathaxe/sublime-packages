@@ -17158,6 +17158,23 @@ WHERE supplier_name LIKE 'H%\__' ESCAPE '\\';
 --                                         ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                          ^ punctuation.terminator.statement.sql
 
+-- ESCAPE '\'' (a backslash escapes the quote in MySQL strings)
+SELECT a FROM t WHERE b LIKE 'x' ESCAPE '\'' AND c;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                ^ punctuation.terminator.statement.sql - meta.statement
+--                                       ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                           ^^^ keyword.operator.logical.sql - meta.string
+
+-- ESCAPE '\' leaves the string open
+SELECT a FROM t WHERE b LIKE 'x' ESCAPE '\';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                       ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                         ^ meta.string.sql string.quoted.single.sql - punctuation.terminator
+';
+-- <- meta.statement.select.sql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+
 -- <like predicate> ::= <expression> LIKE <pattern> ESCAPE <escape character>
 SELECT *
 -- <- meta.statement.select.sql keyword.other.verb.sql

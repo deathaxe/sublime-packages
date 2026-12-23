@@ -106,6 +106,16 @@ SELECT U&\'a\\0041\\\\\' FROM t;
 --                    ^^ punctuation.definition.string.end.sql
 --                       ^^^^ keyword.other.sql
 
+-- <Unicode escape specifier> UESCAPE backslash with escaped backslashes
+SELECT U&\'a\\0041\' UESCAPE \'\\\' FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                        ^ punctuation.terminator.statement.sql - meta.statement
+--          ^^^^^^ constant.character.escape.sql
+--                   ^^^^^^^ keyword.other.sql
+--                               ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                  ^^^^ keyword.other.sql
+
 -- <escape string constant> with escaped backslashes
 SELECT E\'\\n\\x41\\u0041\\U00000041\\101\' FROM t;
 -- <- meta.statement.select.sql

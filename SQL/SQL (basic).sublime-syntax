@@ -7304,7 +7304,8 @@ contexts:
 
   maybe-like-escape-character-any:
     - meta_include_prototype: false
-    - match: ({{single_quote}})([^'])({{single_quote}})
+    # (a lone backslash is handled by the slash branch, or escapes the quote)
+    - match: ({{single_quote}})(?!{{backslash}})([^'])({{single_quote}})
       scope: meta.string.escape.sql string.quoted.single.sql
       captures:
         1: punctuation.definition.string.begin.sql
