@@ -827,6 +827,78 @@ SELECT a % 2;
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
 
+-- <character string literal> ::= [ _<character set name> ] <string literal> (the introducer may
+--   be followed by a space and also precedes hexadecimal and bit value literals)
+SELECT 1 FROM t WHERE a = _utf8mb4 'y' AND b = _binary 0x41 OR c IN (_utf8mb4"x", _latin1 X'4D');
+-- <- meta.statement.select.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                                                              ^ - meta.statement - meta.group
+--                        ^^^^^^^^ storage.modifier.charset.sql - meta.column-name
+--                                 ^^^ meta.string.sql string.quoted.single.sql
+--                                             ^^^^^^^ storage.modifier.charset.sql - meta.column-name
+--                                                     ^^^^ meta.number.integer.hexadecimal.sql
+--                                                                   ^^^^^^^^ storage.modifier.charset.sql - meta.column-name
+--                                                                            ^ meta.string.sql string.quoted.double.sql
+--                                                                                ^^^^^^^ storage.modifier.charset.sql - meta.column-name
+--                                                                                        ^^^^^ meta.string.sql
+
+-- INSERT INTO <table name> VALUES ( <character string literal> , ... )
+INSERT INTO t VALUES (_utf8mb4 'y', CONCAT(_latin1 b'1', _binary 0b1));
+-- <- meta.statement.insert.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                   ^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql - meta.function-call
+--                                  ^^^^^^ meta.statement.insert.sql meta.group.sql meta.function-call.sql - meta.group meta.group
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                   ^ meta.statement.insert.sql meta.group.sql - meta.function-call - meta.group meta.group
+--                                                                    ^ - meta.statement - meta.group
+--                    ^^^^^^^^ storage.modifier.charset.sql - meta.column-name
+--                             ^^^ meta.string.sql string.quoted.single.sql
+--                                         ^^^^^^^ storage.modifier.charset.sql - meta.column-name
+--                                                 ^^^^ meta.string.sql
+--                                                       ^^^^^^^ storage.modifier.charset.sql - meta.column-name
+--                                                               ^^^ meta.number.integer.binary.sql
+
+-- <default clause> ::= DEFAULT <character string literal> (the introducer is no column declaration)
+CREATE TABLE t (a CHAR(1) DEFAULT _utf8mb4 'y', b CHAR(1) DEFAULT _binary"z");
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--                                                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql
+--                                                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--                                                                           ^ - meta.statement - meta.table - meta.group
+--                        ^^^^^^^ keyword.other.sql
+--                                ^^^^^^^^ storage.modifier.charset.sql - meta.column-name
+--                                         ^^^ meta.string.sql string.quoted.single.sql
+--                                              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                ^^^^^^^ storage.modifier.charset.sql - meta.column-name
+--                                                                        ^ meta.string.sql string.quoted.double.sql
+
+-- <column definition> (_<character set name> is a column name in a table element list)
+CREATE TABLE t (_binary INT, _utf8mb4 TEXT);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                         ^ - meta.statement - meta.table - meta.group
+--              ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                           ^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+
+-- _<character set name> (split from its literal over lines; a column name before an operator)
+SELECT 1 FROM t WHERE a = _utf8mb4
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                        ^^^^^^^^ storage.modifier.charset.sql - meta.column-name
+    'y' AND _binary = 1;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                     ^ - meta.statement
+--  ^^^ meta.string.sql string.quoted.single.sql
+--          ^^^^^^^ meta.column-name.sql - storage
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql

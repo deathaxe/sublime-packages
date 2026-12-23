@@ -4889,12 +4889,23 @@ contexts:
 
   literals-and-variables:
     - meta_append: true
+    # (after `strings`, which take an introducer adjacent to a single quote)
+    - include: mysql-character-set-introducers
     - include: mysql-time-units
     - include: mysql-variables
 
   constants:
     - meta_append: true
     - include: mysql-builtin-constants
+
+  mysql-character-set-introducers:
+    # see <character string literal>: a space may follow the introducer, which also precedes
+    # hexadecimal and bit value literals
+    # https://dev.mysql.com/doc/refman/26.10/en/charset-introducer.html
+    # (a literal or the line end must follow: _<name> may be a column name, e.g. in
+    # a table element list, which shares the expression rules)
+    - match: '{{character_set_introducer}}(?=\s*(?:{{introduced_literal_begin}}|$))'
+      scope: storage.modifier.charset.sql
 
   mysql-size-literals:
     # <size number> ::= <unsigned integer> [ K | M | G ]
@@ -5307,6 +5318,8 @@ variables:
   decimal_digits: \d+
   hex_digits: \h+
   hex_integer_prefix: 0x
+  # a literal after an introducer: '..', "..", X'..', B'..', 0x.., 0b..
+  introduced_literal_begin: (?:[xXbB]?{{single_quote}}|{{double_quote}}|0[xb])
   # ESCAPE '\\' (backslashes are escaped in MySQL strings)
   like_escape_backslash: (?:{{backslash}}){2}
   octal_integer_prefix: (?!)
