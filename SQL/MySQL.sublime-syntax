@@ -1627,6 +1627,7 @@ contexts:
     #     [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
     #   | ALTER USER [ IF EXISTS ] <role name>
     #     DEFAULT ROLE { NONE | ALL | <role name> [ , ... ] }
+    #   | ALTER USER [ IF EXISTS ] USER ( ) <alter user option>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/alter-user
     - match: \b(?i:user)\b
@@ -1636,8 +1637,18 @@ contexts:
         - mysql-inside-alter-user-statement
         - mysql-maybe-user-identification-list
         - mysql-maybe-authentication-option
-        - expect-role-name
+        - mysql-expect-altered-user
         - maybe-if-exists-clause
+
+  mysql-expect-altered-user:
+    # <altered user> ::= <role name> | USER ( )
+    # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - match: \b(?i:user)(?=\s*\()
+      scope: support.function.user.sql
+      set: maybe-function-call-argument-list
+    - include: expect-role-name
 
   mysql-inside-alter-user-statement:
     # <alter user option> ::= DISCARD OLD PASSWORD

@@ -423,6 +423,15 @@ GRANT SELECT ON t TO /* c */ {t};
 --                   ^^^^^^^ comment.block.sql
 --                           ^^^ meta.role-name.sql constant.other.placeholder.test
 
+-- ALTER USER <placeholder> IDENTIFIED BY 'x';
+ALTER USER {t} IDENTIFIED BY 'x';
+-- <- meta.statement.alter.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+--                              ^ - meta.statement - meta.role
+--         ^^^ meta.role-name.sql constant.other.placeholder.test
+--             ^^^^^^^^^^ keyword.other.sql
+
 -- SET ROLE <placeholder>;
 SET ROLE {t};
 -- <- meta.statement.set.sql

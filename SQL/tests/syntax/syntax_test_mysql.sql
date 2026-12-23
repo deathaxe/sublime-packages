@@ -5142,6 +5142,70 @@ ALTER USER u RETAIN ACCOUNT LOCK;
 --                  ^^^^^^^ keyword.other.sql
 --                          ^^^^ storage.modifier.mysql
 
+-- ALTER USER [ IF EXISTS ] USER ( ) IDENTIFIED BY <string literal> [ REPLACE <string literal> ]
+--   [ RETAIN CURRENT PASSWORD ]
+ALTER USER IF EXISTS USER() IDENTIFIED BY 'x' REPLACE 'y' RETAIN CURRENT PASSWORD;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call
+--                   ^^^^ meta.statement.alter.sql meta.role.sql meta.function-call.sql support.function.user.sql - meta.group
+--                       ^^ meta.statement.alter.sql meta.role.sql meta.function-call.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call - meta.group
+--                                                                               ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--    ^^^^ keyword.other.noun.sql
+--         ^^ keyword.control.conditional.if.sql
+--            ^^^^^^ support.function.sql
+--                       ^ punctuation.section.arguments.begin.sql
+--                        ^ punctuation.section.arguments.end.sql
+--                          ^^^^^^^^^^ keyword.other.sql
+--                                     ^^ keyword.other.sql
+--                                        ^^^ meta.string.sql string.quoted.single.sql
+--                                            ^^^^^^^ keyword.other.sql
+--                                                    ^^^ meta.string.sql string.quoted.single.sql
+--                                                        ^^^^^^ keyword.other.sql
+--                                                               ^^^^^^^ storage.modifier.mysql
+--                                                                       ^^^^^^^^ storage.modifier.mysql
+
+-- ALTER USER USER ( ) DISCARD OLD PASSWORD
+ALTER USER USER() DISCARD OLD PASSWORD;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call
+--         ^^^^ meta.statement.alter.sql meta.role.sql meta.function-call.sql support.function.user.sql - meta.group
+--             ^^ meta.statement.alter.sql meta.role.sql meta.function-call.sql meta.group.sql
+--               ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call - meta.group
+--                                    ^ - meta.statement - meta.role
+--             ^ punctuation.section.arguments.begin.sql
+--              ^ punctuation.section.arguments.end.sql
+--                ^^^^^^^ keyword.other.verb.sql
+--                        ^^^ keyword.other.sql
+--                            ^^^^^^^^ variable.parameter.sql
+
+-- ALTER USER USER ( ) <factor> FACTOR INITIATE REGISTRATION
+ALTER USER USER () 2 FACTOR INITIATE REGISTRATION;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call
+--         ^^^^^ meta.statement.alter.sql meta.role.sql meta.function-call.sql - meta.group
+--              ^^ meta.statement.alter.sql meta.role.sql meta.function-call.sql meta.group.sql
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call - meta.group
+--                                               ^ - meta.statement - meta.role
+--         ^^^^ support.function.user.sql
+--                   ^^^^^^ keyword.other.sql
+--                          ^^^^^^^^ keyword.other.verb.sql
+--                                   ^^^^^^^^^^^^ keyword.other.sql
+
+-- ALTER USER <role name> (a user named like the USER function) IDENTIFIED BY <string literal>
+ALTER USER user@localhost IDENTIFIED BY 'x';
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.function-call
+--                                         ^ - meta.statement - meta.role
+--         ^^^^ meta.role-name.sql - support.function
+--             ^ punctuation.accessor.at.sql
+--              ^^^^^^^^^ meta.role-name.sql
+--                        ^^^^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
 -- ----------------------------------------------------------------------------
