@@ -1416,6 +1416,22 @@ ALTER JSON DUALITY;
 --    ^^^^ keyword.other.noun.sql
 --         ^^^^^^^ keyword.other.noun.sql
 
+-- ALTER JSON DUALITY VIEW <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+-- ^^ meta.statement.alter.sql - meta.view
+JSON
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+-- ^ meta.statement.alter.sql meta.view.sql
+DUALITY
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.alter.sql meta.view.sql
+VIEW
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+-- ^ meta.statement.alter.sql meta.view.sql
+x;
+-- <- meta.statement.alter.sql meta.view.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER LIBRARY statements
 -- ----------------------------------------------------------------------------
@@ -3563,6 +3579,19 @@ ALTER UNDO;
 --    ^^^^ meta.statement.alter.sql meta.tablespace.sql keyword.other.noun.sql
 --        ^ punctuation.terminator.statement.sql - meta.statement - meta.tablespace
 
+-- ALTER UNDO TABLESPACE <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
+-- ^^ meta.statement.alter.sql - meta.tablespace
+UNDO
+-- <- meta.statement.alter.sql meta.tablespace.sql keyword.other.noun.sql
+-- ^ meta.statement.alter.sql meta.tablespace.sql
+TABLESPACE
+-- <- meta.statement.alter.sql meta.tablespace.sql keyword.other.noun.sql
+-- ^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+x;
+-- <- meta.statement.alter.sql meta.tablespace.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -4202,6 +4231,25 @@ ALTER DEFINER VIEW v;
 --                  ^ punctuation.terminator.statement.sql - meta.statement
 --    ^^^^^^^ variable.parameter.sql
 --            ^^^^ keyword.other.noun.sql
+
+-- ALTER JSON RELATIONAL DUALITY VIEW <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+-- ^^ meta.statement.alter.sql - meta.view
+JSON
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+-- ^ meta.statement.alter.sql meta.view.sql
+RELATIONAL
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+-- ^^^^^^^ meta.statement.alter.sql meta.view.sql
+DUALITY
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.alter.sql meta.view.sql
+VIEW
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+-- ^ meta.statement.alter.sql meta.view.sql
+x;
+-- <- meta.statement.alter.sql meta.view.sql
 
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
@@ -5782,6 +5830,19 @@ CREATE AGGREGATE;
 --     ^^^^^^^^^ meta.statement.create.sql meta.function.sql keyword.other.noun.sql
 --              ^ punctuation.terminator.statement.sql - meta.statement - meta.function
 
+-- CREATE AGGREGATE FUNCTION <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+-- ^^^ meta.statement.create.sql - meta.function
+AGGREGATE
+-- <- meta.statement.create.sql meta.function.sql keyword.other.noun.sql
+-- ^^^^^^ meta.statement.create.sql meta.function.sql
+FUNCTION
+-- <- meta.statement.create.sql meta.function.sql keyword.other.noun.sql
+-- ^^^^^ meta.statement.create.sql meta.function.sql
+x;
+-- <- meta.statement.create.sql meta.function.identifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
 -- ----------------------------------------------------------------------------
@@ -6171,6 +6232,32 @@ CREATE SPATIAL;
 --     ^^^^^^^ meta.statement.create.sql meta.index.sql keyword.other.noun.sql
 --            ^ punctuation.terminator.statement.sql - meta.statement - meta.index
 
+-- CREATE SPATIAL INDEX <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
+-- ^^^ meta.statement.create.sql - meta.index
+SPATIAL
+-- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.create.sql meta.index.sql
+INDEX
+-- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
+-- ^^ meta.statement.create.sql meta.index.sql
+x;
+-- <- meta.statement.create.sql meta.index.sql
+
+-- CREATE FULLTEXT INDEX <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
+-- ^^^ meta.statement.create.sql - meta.index
+FULLTEXT
+-- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
+-- ^^^^^ meta.statement.create.sql meta.index.sql
+INDEX
+-- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
+-- ^^ meta.statement.create.sql meta.index.sql
+x;
+-- <- meta.statement.create.sql meta.index.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE JSON RELATIONAL DUALITY VIEW statements
 -- ----------------------------------------------------------------------------
@@ -6296,6 +6383,25 @@ CREATE JSON DUALITY;
 --                 ^ punctuation.terminator.statement.sql - meta.statement - meta.view
 --     ^^^^ keyword.other.noun.sql
 --          ^^^^^^^ keyword.other.noun.sql
+
+-- CREATE JSON RELATIONAL DUALITY VIEW <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^ meta.statement.create.sql - meta.view
+JSON
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+-- ^ meta.statement.create.sql meta.view.sql
+RELATIONAL
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+-- ^^^^^^^ meta.statement.create.sql meta.view.sql
+DUALITY
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.create.sql meta.view.sql
+VIEW
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+-- ^ meta.statement.create.sql meta.view.sql
+x;
+-- <- meta.statement.create.sql meta.view.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE LANGUAGE statements
@@ -6519,6 +6625,19 @@ CREATE MASKING;
 -- ^^^^ meta.statement.create.sql - meta.policy
 --     ^^^^^^^ meta.statement.create.sql meta.policy.sql keyword.other.noun.sql
 --            ^ punctuation.terminator.statement.sql - meta.statement - meta.policy
+
+-- CREATE MASKING POLICY <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.policy
+-- ^^^ meta.statement.create.sql - meta.policy
+MASKING
+-- <- meta.statement.create.sql meta.policy.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.create.sql meta.policy.sql
+POLICY
+-- <- meta.statement.create.sql meta.policy.sql keyword.other.noun.sql
+-- ^^^ meta.statement.create.sql meta.policy.sql
+x;
+-- <- meta.statement.create.sql meta.policy.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE MEMBER statements
@@ -11310,6 +11429,19 @@ CREATE UNDO;
 --     ^^^^ meta.statement.create.sql meta.tablespace.sql keyword.other.noun.sql
 --         ^ punctuation.terminator.statement.sql - meta.statement - meta.tablespace
 
+-- CREATE UNDO TABLESPACE <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
+-- ^^^ meta.statement.create.sql - meta.tablespace
+UNDO
+-- <- meta.statement.create.sql meta.tablespace.sql keyword.other.noun.sql
+-- ^ meta.statement.create.sql meta.tablespace.sql
+TABLESPACE
+-- <- meta.statement.create.sql meta.tablespace.sql keyword.other.noun.sql
+-- ^^^^^^^ meta.statement.create.sql meta.tablespace.sql
+x;
+-- <- meta.statement.create.sql meta.tablespace.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -12288,6 +12420,22 @@ CREATE DEFINER SQL SECURITY INVOKER VIEW v;
 --                 ^^^^^^^^ variable.parameter.sql
 --                          ^^^^^^^ constant.language.sql
 --                                  ^^^^ keyword.other.noun.sql
+
+-- CREATE JSON DUALITY VIEW <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^ meta.statement.create.sql - meta.view
+JSON
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+-- ^ meta.statement.create.sql meta.view.sql
+DUALITY
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.create.sql meta.view.sql
+VIEW
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+-- ^ meta.statement.create.sql meta.view.sql
+x;
+-- <- meta.statement.create.sql meta.view.sql
 
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
@@ -13288,6 +13436,19 @@ DROP MASKING;
 --   ^^^^^^^ meta.statement.drop.sql meta.policy.sql keyword.other.noun.sql
 --          ^ punctuation.terminator.statement.sql - meta.statement - meta.policy
 
+-- DROP MASKING POLICY <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.policy
+-- ^ meta.statement.drop.sql - meta.policy
+MASKING
+-- <- meta.statement.drop.sql meta.policy.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.drop.sql meta.policy.sql
+POLICY
+-- <- meta.statement.drop.sql meta.policy.sql keyword.other.noun.sql
+-- ^^^ meta.statement.drop.sql meta.policy.sql
+x;
+-- <- meta.statement.drop.sql meta.policy.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP PROCEDURE statements
 -- ----------------------------------------------------------------------------
@@ -13480,6 +13641,19 @@ DROP UNDO;
 -- ^^ meta.statement.drop.sql - meta.tablespace
 --   ^^^^ meta.statement.drop.sql meta.tablespace.sql keyword.other.noun.sql
 --       ^ punctuation.terminator.statement.sql - meta.statement - meta.tablespace
+
+-- DROP UNDO TABLESPACE <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.tablespace
+-- ^ meta.statement.drop.sql - meta.tablespace
+UNDO
+-- <- meta.statement.drop.sql meta.tablespace.sql keyword.other.noun.sql
+-- ^ meta.statement.drop.sql meta.tablespace.sql
+TABLESPACE
+-- <- meta.statement.drop.sql meta.tablespace.sql keyword.other.noun.sql
+-- ^^^^^^^ meta.statement.drop.sql meta.tablespace.sql
+x;
+-- <- meta.statement.drop.sql meta.tablespace.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSLATION statements
@@ -21400,177 +21574,3 @@ UPDATE t1, t2 SET t1.a = t2.a WHERE t1.id = t2.id;
 -- CREATE TABLE <table name> ( <column name> <data type> FULLTEXT )
 CREATE TABLE t (a text FULLTEXT);
 --                     ^^^^^^^^ keyword.other.sql
-
--- CREATE JSON DUALITY VIEW <name> (one word per line)
-CREATE
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
--- ^^^ meta.statement.create.sql - meta.view
-JSON
--- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
--- ^ meta.statement.create.sql meta.view.sql
-DUALITY
--- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
--- ^^^^ meta.statement.create.sql meta.view.sql
-VIEW
--- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
--- ^ meta.statement.create.sql meta.view.sql
-x;
--- <- meta.statement.create.sql meta.view.sql
-
--- ALTER JSON DUALITY VIEW <name> (one word per line)
-ALTER
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
--- ^^ meta.statement.alter.sql - meta.view
-JSON
--- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
--- ^ meta.statement.alter.sql meta.view.sql
-DUALITY
--- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
--- ^^^^ meta.statement.alter.sql meta.view.sql
-VIEW
--- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
--- ^ meta.statement.alter.sql meta.view.sql
-x;
--- <- meta.statement.alter.sql meta.view.sql
-
--- CREATE JSON RELATIONAL DUALITY VIEW <name> (one word per line)
-CREATE
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
--- ^^^ meta.statement.create.sql - meta.view
-JSON
--- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
--- ^ meta.statement.create.sql meta.view.sql
-RELATIONAL
--- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
--- ^^^^^^^ meta.statement.create.sql meta.view.sql
-DUALITY
--- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
--- ^^^^ meta.statement.create.sql meta.view.sql
-VIEW
--- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
--- ^ meta.statement.create.sql meta.view.sql
-x;
--- <- meta.statement.create.sql meta.view.sql
-
--- ALTER JSON RELATIONAL DUALITY VIEW <name> (one word per line)
-ALTER
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
--- ^^ meta.statement.alter.sql - meta.view
-JSON
--- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
--- ^ meta.statement.alter.sql meta.view.sql
-RELATIONAL
--- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
--- ^^^^^^^ meta.statement.alter.sql meta.view.sql
-DUALITY
--- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
--- ^^^^ meta.statement.alter.sql meta.view.sql
-VIEW
--- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
--- ^ meta.statement.alter.sql meta.view.sql
-x;
--- <- meta.statement.alter.sql meta.view.sql
-
--- CREATE MASKING POLICY <name> (one word per line)
-CREATE
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.policy
--- ^^^ meta.statement.create.sql - meta.policy
-MASKING
--- <- meta.statement.create.sql meta.policy.sql keyword.other.noun.sql
--- ^^^^ meta.statement.create.sql meta.policy.sql
-POLICY
--- <- meta.statement.create.sql meta.policy.sql keyword.other.noun.sql
--- ^^^ meta.statement.create.sql meta.policy.sql
-x;
--- <- meta.statement.create.sql meta.policy.sql
-
--- DROP MASKING POLICY <name> (one word per line)
-DROP
--- <- meta.statement.drop.sql keyword.other.verb.sql - meta.policy
--- ^ meta.statement.drop.sql - meta.policy
-MASKING
--- <- meta.statement.drop.sql meta.policy.sql keyword.other.noun.sql
--- ^^^^ meta.statement.drop.sql meta.policy.sql
-POLICY
--- <- meta.statement.drop.sql meta.policy.sql keyword.other.noun.sql
--- ^^^ meta.statement.drop.sql meta.policy.sql
-x;
--- <- meta.statement.drop.sql meta.policy.sql
-
--- CREATE UNDO TABLESPACE <name> (one word per line)
-CREATE
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
--- ^^^ meta.statement.create.sql - meta.tablespace
-UNDO
--- <- meta.statement.create.sql meta.tablespace.sql keyword.other.noun.sql
--- ^ meta.statement.create.sql meta.tablespace.sql
-TABLESPACE
--- <- meta.statement.create.sql meta.tablespace.sql keyword.other.noun.sql
--- ^^^^^^^ meta.statement.create.sql meta.tablespace.sql
-x;
--- <- meta.statement.create.sql meta.tablespace.sql
-
--- ALTER UNDO TABLESPACE <name> (one word per line)
-ALTER
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
--- ^^ meta.statement.alter.sql - meta.tablespace
-UNDO
--- <- meta.statement.alter.sql meta.tablespace.sql keyword.other.noun.sql
--- ^ meta.statement.alter.sql meta.tablespace.sql
-TABLESPACE
--- <- meta.statement.alter.sql meta.tablespace.sql keyword.other.noun.sql
--- ^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
-x;
--- <- meta.statement.alter.sql meta.tablespace.sql
-
--- DROP UNDO TABLESPACE <name> (one word per line)
-DROP
--- <- meta.statement.drop.sql keyword.other.verb.sql - meta.tablespace
--- ^ meta.statement.drop.sql - meta.tablespace
-UNDO
--- <- meta.statement.drop.sql meta.tablespace.sql keyword.other.noun.sql
--- ^ meta.statement.drop.sql meta.tablespace.sql
-TABLESPACE
--- <- meta.statement.drop.sql meta.tablespace.sql keyword.other.noun.sql
--- ^^^^^^^ meta.statement.drop.sql meta.tablespace.sql
-x;
--- <- meta.statement.drop.sql meta.tablespace.sql
-
--- CREATE SPATIAL INDEX <name> (one word per line)
-CREATE
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
--- ^^^ meta.statement.create.sql - meta.index
-SPATIAL
--- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
--- ^^^^ meta.statement.create.sql meta.index.sql
-INDEX
--- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
--- ^^ meta.statement.create.sql meta.index.sql
-x;
--- <- meta.statement.create.sql meta.index.sql
-
--- CREATE FULLTEXT INDEX <name> (one word per line)
-CREATE
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
--- ^^^ meta.statement.create.sql - meta.index
-FULLTEXT
--- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
--- ^^^^^ meta.statement.create.sql meta.index.sql
-INDEX
--- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
--- ^^ meta.statement.create.sql meta.index.sql
-x;
--- <- meta.statement.create.sql meta.index.sql
-
--- CREATE AGGREGATE FUNCTION <name> (one word per line)
-CREATE
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
--- ^^^ meta.statement.create.sql - meta.function
-AGGREGATE
--- <- meta.statement.create.sql meta.function.sql keyword.other.noun.sql
--- ^^^^^^ meta.statement.create.sql meta.function.sql
-FUNCTION
--- <- meta.statement.create.sql meta.function.sql keyword.other.noun.sql
--- ^^^^^ meta.statement.create.sql meta.function.sql
-x;
--- <- meta.statement.create.sql meta.function.identifier.sql

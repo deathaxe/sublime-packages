@@ -127,6 +127,19 @@ ALTER MATERIALIZED;
 --    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
 --                ^ punctuation.terminator.statement.sql - meta.statement - meta.view
 
+-- ALTER MATERIALIZED VIEW <name> (one word per line)
+ALTER
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+--^^^ meta.statement.alter.sql - meta.view
+MATERIALIZED
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+--^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+VIEW
+-- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+--^^ meta.statement.alter.sql meta.view.sql
+x;
+-- <- meta.statement.alter.sql meta.view.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -1349,6 +1362,19 @@ CREATE CUSTOM;
 --     ^^^^^^ meta.statement.create.sql meta.index.sql keyword.other.noun.sql
 --           ^ punctuation.terminator.statement.sql - meta.statement - meta.index
 
+-- CREATE CUSTOM INDEX <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
+--^^^^ meta.statement.create.sql - meta.index
+CUSTOM
+-- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
+--^^^^ meta.statement.create.sql meta.index.sql
+INDEX
+-- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
+--^^^ meta.statement.create.sql meta.index.sql
+x;
+-- <- meta.statement.create.sql meta.index.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE KEYSPACE statements
 -- ----------------------------------------------------------------------------
@@ -1640,6 +1666,19 @@ CREATE MATERIALIZED;
 --^^^^^ meta.statement.create.sql - meta.view
 --     ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql keyword.other.noun.sql
 --                 ^ punctuation.terminator.statement.sql - meta.statement - meta.view
+
+-- CREATE MATERIALIZED VIEW <name> (one word per line)
+CREATE
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^ meta.statement.create.sql - meta.view
+MATERIALIZED
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+VIEW
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+--^^ meta.statement.create.sql meta.view.sql
+x;
+-- <- meta.statement.create.sql meta.view.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE ORDERING statements
@@ -3051,6 +3090,19 @@ DROP MATERIALIZED;
 --^^^ meta.statement.drop.sql - meta.view
 --   ^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql keyword.other.noun.sql
 --               ^ punctuation.terminator.statement.sql - meta.statement - meta.view
+
+-- DROP MATERIALIZED VIEW <name> (one word per line)
+DROP
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
+--^^ meta.statement.drop.sql - meta.view
+MATERIALIZED
+-- <- meta.statement.drop.sql meta.view.sql keyword.other.noun.sql
+--^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+VIEW
+-- <- meta.statement.drop.sql meta.view.sql keyword.other.noun.sql
+--^^ meta.statement.drop.sql meta.view.sql
+x;
+-- <- meta.statement.drop.sql meta.view.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ORDERING statements
@@ -4721,55 +4773,3 @@ USE ks;
 --^ keyword.other.verb.sql
 --  ^^ meta.database-name.sql
 --    ^ punctuation.terminator.statement.sql
-
--- CREATE MATERIALIZED VIEW <name> (one word per line)
-CREATE
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
---^^^^ meta.statement.create.sql - meta.view
-MATERIALIZED
--- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
---^^^^^^^^^^ meta.statement.create.sql meta.view.sql
-VIEW
--- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
---^^ meta.statement.create.sql meta.view.sql
-x;
--- <- meta.statement.create.sql meta.view.sql
-
--- ALTER MATERIALIZED VIEW <name> (one word per line)
-ALTER
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
---^^^ meta.statement.alter.sql - meta.view
-MATERIALIZED
--- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
---^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
-VIEW
--- <- meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
---^^ meta.statement.alter.sql meta.view.sql
-x;
--- <- meta.statement.alter.sql meta.view.sql
-
--- DROP MATERIALIZED VIEW <name> (one word per line)
-DROP
--- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
---^^ meta.statement.drop.sql - meta.view
-MATERIALIZED
--- <- meta.statement.drop.sql meta.view.sql keyword.other.noun.sql
---^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
-VIEW
--- <- meta.statement.drop.sql meta.view.sql keyword.other.noun.sql
---^^ meta.statement.drop.sql meta.view.sql
-x;
--- <- meta.statement.drop.sql meta.view.sql
-
--- CREATE CUSTOM INDEX <name> (one word per line)
-CREATE
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
---^^^^ meta.statement.create.sql - meta.index
-CUSTOM
--- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
---^^^^ meta.statement.create.sql meta.index.sql
-INDEX
--- <- meta.statement.create.sql meta.index.sql keyword.other.noun.sql
---^^^ meta.statement.create.sql meta.index.sql
-x;
--- <- meta.statement.create.sql meta.index.sql
