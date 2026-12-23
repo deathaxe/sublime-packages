@@ -17820,6 +17820,28 @@ left join another_table.id = ids.id;
 --                              ^ punctuation.accessor.dot.sql
 --                                 ^ punctuation.terminator.statement.sql
 
+-- <JSON table column empty behavior> and error behavior in JSON_TABLE columns
+SELECT * FROM JSON_TABLE(j, '$' COLUMNS (a INT PATH '$.a' DEFAULT '0' ON EMPTY ERROR ON ERROR, b INT PATH '$.b' NULL ON NULL));
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.json-accessor
+--                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.json-accessor.mysql
+--                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.json-accessor
+--                                                                                                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.json-accessor.mysql
+--                                                                                                            ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.json-accessor
+--                                                                                                                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                                                                            ^ - meta.statement - meta.function-call - meta.group
+--                                                        ^^^^^^^ keyword.other.sql
+--                                                                    ^^ keyword.other.sql
+--                                                                       ^^^^^ keyword.other.sql
+--                                                                             ^^^^^ keyword.other.sql
+--                                                                                   ^^ keyword.other.sql
+--                                                                                      ^^^^^ keyword.other.sql
+--                                                                                                              ^^^^ constant.language.null.sql
+--                                                                                                                   ^^ keyword.other.sql
+
 -- SELECT <select list> (with merge conflict markers)
 SELECT
 -- <- meta.statement.select.sql keyword.other.verb.sql

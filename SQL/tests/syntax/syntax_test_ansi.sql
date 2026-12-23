@@ -14884,11 +14884,13 @@ SELECT JSON_OBJECT('a' VALUE 1 NULL ON NULL WITH UNIQUE KEYS) FROM t;
 -- <JSON value function> ::= JSON_VALUE ( <JSON API common syntax> NULL ON EMPTY
 --   DEFAULT <value expression> ON ERROR )
 SELECT JSON_VALUE(doc, '$.a' NULL ON EMPTY DEFAULT 0 ON ERROR) FROM t;
--- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                            ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                   ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ support.function.sql
 --               ^ punctuation.section.arguments.begin.sql
 --                ^^^ meta.column-name.sql
 --                   ^ punctuation.separator.arguments.sql
@@ -14898,7 +14900,7 @@ SELECT JSON_VALUE(doc, '$.a' NULL ON EMPTY DEFAULT 0 ON ERROR) FROM t;
 --                           ^^^^ constant.language.null.sql
 --                                ^^ keyword.other.sql
 --                                   ^^^^^ keyword.other.sql
---                                         ^^^^^^^ constant.language.default.sql
+--                                         ^^^^^^^ keyword.other.sql
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                   ^^ keyword.other.sql
 --                                                      ^^^^^ keyword.other.sql
@@ -17057,8 +17059,15 @@ SELECT a LIKE_REGEX N'^a', a LIKE_REGEX _utf8'b', a LIKE_REGEX X'0a';
 --   <JSON table nested columns> ::= NESTED [ PATH ] <path> [ AS <JSON table nested path name> ]
 --     <JSON table columns clause>
 SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON ERROR , c INT PATH '$.c' DEFAULT 0 ON EMPTY ERROR ON ERROR , NESTED PATH '$.n[*]' AS pn COLUMNS ( d INT ) ) ) AS jt ;
--- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                       ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                                                                                                                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                                                                                                                                        ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                                                                                                                                          ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                                                                                                                                            ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                                                                                                   ^ - meta.statement
 --                                           ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                             ^^^^^^^ storage.type.sql
@@ -17070,7 +17079,7 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON
 --                                                                                     ^ punctuation.separator.sequence.sql
 --                                                                                       ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                         ^^^ storage.type.sql
---                                                                                                        ^^^^^^^ constant.language.default.sql
+--                                                                                                        ^^^^^^^ keyword.other.sql
 --                                                                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                  ^^ keyword.other.sql
 --                                                                                                                     ^^^^^ keyword.other.sql
@@ -17085,6 +17094,20 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON
 --                                                                                                                                                                                 ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                                                                                                                   ^^^ storage.type.sql
 --                                                                                                                                                                                                ^^ meta.alias.table.sql
+
+-- <JSON value error behavior> ::= DEFAULT <expression> (the expression is several tokens, ON on the next line)
+SELECT JSON_VALUE(doc, '$.a' DEFAULT -1 + 2
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                           ^^^^^^^ keyword.other.sql - constant
+ON ERROR) FROM t;
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+--^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--       ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--              ^ - meta.statement
+-- ^^^^^ keyword.other.sql
 
 -- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( ... ) <JSON table specific plan> ) AS jt
 --   <JSON table specific plan> ::= PLAN ( <JSON table plan> )

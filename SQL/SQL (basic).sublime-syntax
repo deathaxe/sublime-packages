@@ -7642,11 +7642,10 @@ contexts:
     # <JSON value empty behavior> ::= ERROR | NULL | DEFAULT <expression> ON EMPTY
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-constructor-null-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-empty-behavior
-    - match: \b(?i:default)\b(?=\s+\S+\s+(?i:on\s+(?:empty|error))\b)
-      scope: constant.language.default.sql
-    - match: \b(?i:on)\b(?=\s+{{json_behavior_events}}\b)
+    # (DEFAULT introduces the expression, it is no value of its own)
+    - match: \b(?i:default)\b
       scope: keyword.other.sql
-      push: maybe-json-on-keyword
+    - include: json-behavior-clauses
     # <JSON query wrapper behavior> ::= WITHOUT [ ARRAY ]
     #   | WITH [ CONDITIONAL | UNCONDITIONAL ] [ ARRAY ]
     # <JSON key uniqueness constraint> ::= WITH UNIQUE [ KEYS ] | WITHOUT UNIQUE [ KEYS ]
@@ -7712,6 +7711,15 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
+
+  json-behavior-clauses:
+    # <json behavior clause> ::= { ERROR | NULL | ... } ON { EMPTY | ERROR | NULL }
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-empty-behavior
+    - match: \b(?i:error)\b(?=\s+(?i:on)\b)
+      scope: keyword.other.sql
+    - match: \b(?i:on)\b(?=\s+{{json_behavior_events}}\b)
+      scope: keyword.other.sql
+      push: maybe-json-on-keyword
 
   maybe-json-on-keyword:
     - match: \b(?i:empty|error)\b
