@@ -722,6 +722,7 @@ contexts:
       set:
         - maybe-create-query-option-list
         - inside-select-statement
+        - maybe-select-list
         - maybe-select-modifier-list
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -2372,6 +2373,7 @@ contexts:
       scope: keyword.other.verb.sql
       push:
         - inside-select-statement
+        - maybe-select-list
         - maybe-select-modifier-list
 
   select-statement:
@@ -2379,6 +2381,7 @@ contexts:
       scope: keyword.other.verb.sql
       set:
         - inside-select-statement
+        - maybe-select-list
         - maybe-select-modifier-list
 
   inside-select-statement:
@@ -2392,6 +2395,9 @@ contexts:
     # UNION/INTERSECT/EXCEPT SELECT ... is part of the same statement
     - match: \b(?i:select)\b
       scope: keyword.other.verb.sql
+      push:
+        - maybe-select-list
+        - maybe-select-modifier-list
     - include: all-quantifiers
     - include: inside-query-expression
 
@@ -2405,6 +2411,11 @@ contexts:
       pop: 1
     - include: dml-clauses
     - include: sql-fragments
+
+  maybe-select-list:
+    # hook: dialects prepend rules which need to know the operands of a <select list>
+    # (its other parts are left to the enclosing statement)
+    - include: else-pop
 
   maybe-select-modifier-list:
     # the modifiers right after SELECT (dialects prepend theirs)

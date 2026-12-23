@@ -18979,6 +18979,179 @@ SELECT a REGEXP b, a NOT RLIKE b, a XOR b, a SOUNDS LIKE b, @a := b, sounds;
 --                                                             ^^ keyword.operator.assignment.sql
 --                                                                   ^^^^^^ meta.column-name.sql
 
+-- SELECT <column name> <string quoted column alias> , ... FROM <table name>
+SELECT b 'y', a.b "q", `c` 'z\'s', d e, f 'g' FROM t WHERE a = 'n';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                ^ - meta.statement
+--       ^^^ meta.alias.column.sql - string
+--                ^^^ meta.alias.column.sql - string
+--                         ^^^^^^ meta.alias.column.sql - string
+--                           ^^ constant.character.escape.sql
+--                                 ^ meta.column-name.sql - meta.alias
+--                                   ^ meta.column-name.sql
+--                                        ^^^ meta.alias.column.sql - string
+--                                                             ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+
+-- SELECT <expression> <string quoted column alias> , ...
+SELECT COUNT(*) 'n', 1 'one', (1) 'g', NULL 'nil', @v 'v', CASE a WHEN 'w' THEN 'x' END 'c';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                         ^ - meta.statement
+--              ^^^ meta.alias.column.sql - string
+--                     ^^^^^ meta.alias.column.sql - string
+--                                ^^^ meta.alias.column.sql - string
+--                                          ^^^^^ meta.alias.column.sql - string
+--                                                    ^^^ meta.alias.column.sql - string
+--                                                                     ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                              ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                                      ^^^ meta.alias.column.sql - string
+
+-- SELECT <expression> <operator> <string literal> <string quoted column alias> , ...
+SELECT a + 'b' + c 'd', a = 'e', a REGEXP 'f', a RLIKE 'g', a XOR 'h', a AND NOT 'i', @a := 'j', a || "k";
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                       ^ - meta.statement
+--         ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                 ^^^ meta.alias.column.sql - string
+--                          ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                 ^^^^^^ keyword.operator.comparison.sql
+--                                        ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                               ^^^^^ keyword.operator.comparison.sql
+--                                                     ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                            ^^^ keyword.operator.logical.sql
+--                                                                ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                               ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                                       ^^ keyword.operator.assignment.sql
+--                                                                                          ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                                                    ^^^ meta.string.sql string.quoted.double.sql - meta.alias
+
+-- SELECT <predicate> <string quoted column alias> , ...
+SELECT a LIKE 'b' 'c', a SOUNDS LIKE 'd', a IN ('e') 'f', a BETWEEN 'g' AND 'h', a IS NULL 'i', a DIV 'j', a->'$.k' 'l';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                     ^ - meta.statement
+--            ^^^ meta.string.like.sql string.quoted.single.sql
+--                ^^^ meta.alias.column.sql - string
+--                       ^^^^^^ keyword.operator.comparison.sql
+--                                   ^^^ meta.string.like.sql string.quoted.single.sql
+--                                              ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                   ^^^ meta.alias.column.sql - string
+--                                                                  ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                          ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                                         ^^^ meta.alias.column.sql - string
+--                                                                                                    ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                                                                  ^^^ meta.alias.column.sql - string
+
+-- SELECT <string literal> <string literal> , ... (adjacent strings are one literal)
+SELECT 'a' 'b' "c", 'd' 'e', 'f' COLLATE utf8mb4_bin 'g', *;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                         ^ - meta.statement
+--     ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--         ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--             ^^^ meta.string.sql string.quoted.double.sql - meta.alias
+--                  ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                      ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                   ^^^ meta.alias.column.sql - string
+--                                                        ^ constant.other.wildcard.asterisk.sql
+
+-- SELECT <date literal> <string quoted column alias> , <character set introducer> <string literal> , ...
+SELECT DATE '2020-01-01' , a, TIME '10:00', BINARY 'b', _utf8mb4 'c', _latin1"d", _id 'e', DATE(a) 'f';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                    ^ - meta.statement
+--     ^^^^ storage.type.sql
+--          ^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                            ^^^^ storage.type.sql
+--                                 ^^^^^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                 ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                      ^^^^^^^^ storage.modifier.charset.sql
+--                                                               ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                                    ^^^^^^^ storage.modifier.charset.sql
+--                                                                           ^^^ meta.string.sql string.quoted.double.sql - meta.alias
+--                                                                                ^^^ meta.column-name.sql
+--                                                                                    ^^^ meta.alias.column.sql - string
+--                                                                                                 ^^^ meta.alias.column.sql - string
+
+-- SELECT <select modifier> ... <string literal>
+SELECT DISTINCT 'a';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                 ^ - meta.statement
+--     ^^^^^^^^ keyword.other.sql
+--              ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+SELECT ALL 'a', b;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^ meta.statement.select.sql
+--               ^ - meta.statement
+--     ^^^ keyword.other.sql
+--         ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+SELECT DISTINCTROW HIGH_PRIORITY STRAIGHT_JOIN SQL_NO_CACHE SQL_CALC_FOUND_ROWS 'a';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                 ^ - meta.statement
+--     ^^^^^^^^^^^ keyword.other.sql
+--                 ^^^^^^^^^^^^^ storage.modifier.mysql
+--                               ^^^^^^^^^^^^^ storage.modifier.mysql
+--                                             ^^^^^^^^^^^^ storage.modifier.mysql
+--                                                          ^^^^^^^^^^^^^^^^^^^ storage.modifier.mysql
+--                                                                              ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+
+-- SELECT <expression> <string quoted column alias> UNION SELECT <string literal> , <expression> <string quoted column alias> (split over lines)
+SELECT a
+-- <- meta.statement.select.sql
+-- ^^^^^ meta.statement.select.sql
+--     ^ meta.column-name.sql - meta.alias
+  'b',
+-- <- meta.statement.select.sql
+-- ^^^ meta.statement.select.sql
+-- ^^ meta.alias.column.sql - string
+  'c'
+-- <- meta.statement.select.sql
+-- ^^ meta.statement.select.sql meta.string.sql string.quoted.single.sql - meta.alias
+UNION SELECT 'd', (SELECT e 'f') 'g' FOR UPDATE;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                             ^ - meta.statement
+--           ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                          ^^^ meta.alias.column.sql - string
+--                               ^^^ meta.alias.column.sql - string
+--                                   ^^^ keyword.other.sql
+--                                       ^^^^^^ keyword.other
+
+-- SELECT <expression> <operator> <string literal> , ... (* is no wildcard after an operand, & is left to the statement)
+SELECT -'a', b * 'c', _cp866 'e', _ucs2 'f', g & 'h';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                  ^ - meta.statement
+--     ^ keyword.operator.arithmetic.sql
+--      ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--             ^ keyword.operator.arithmetic.sql - constant
+--               ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                    ^^^^^^ storage.modifier.charset.sql
+--                           ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                ^^^^^ storage.modifier.charset.sql
+--                                      ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                               ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+
+-- CREATE VIEW <view name> AS SELECT <column name> <string quoted column alias>
+CREATE VIEW v AS SELECT a 'b';
+-- <- meta.statement.create.sql
+--               ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                           ^ - meta.statement
+--                      ^ meta.column-name.sql - meta.alias
+--                        ^^^ meta.alias.column.sql - string
+
+-- INSERT INTO <table name> SELECT <column name> <string quoted column alias> ON DUPLICATE KEY UPDATE <assignment list>
+INSERT INTO t SELECT a 'b' ON DUPLICATE KEY UPDATE c = 'd';
+-- <- meta.statement.insert.sql
+--            ^^^^^^^^^^^^ meta.statement.insert.sql meta.statement.select.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.statement.select
+--                                                        ^ - meta.statement
+--                     ^^^ meta.alias.column.sql - string
+--                                                     ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+
 -- SELECT * FROM <qualified join> , <table name> (the list continues after a join)
 SELECT * FROM a JOIN b ON a.x = b.x, c;
 -- <- meta.statement.select.sql keyword.other.verb.sql

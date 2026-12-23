@@ -1503,6 +1503,71 @@ contexts:
       pop: 1
     - include: pop-before-delimiter
 
+  maybe-select-list:
+    # <select list> ::= <select item> [ , ... ]
+    # <select item> ::= * | <expression> [ [ AS ] <column alias> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/select.html
+    # after an operand: a quoted string is a <column alias>; after separators, operators and
+    # prefixes of literals mysql-maybe-select-operand-list takes it as <string literal>
+    - meta_prepend: true
+    - match: (?={{single_quote}}|{{double_quote}})
+      push: expect-column-alias-name
+    - include: pop-before-reserved-word-except-call
+    # (words which may precede a bracket without being function names)
+    - match: (?=\b(?:{{select_list_end}}|{{select_statement_end}}|{{additional_select_statement_end}})\b)
+      pop: 1
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: mysql-maybe-select-operand-list
+    # see <json column path>
+    - match: ->>?
+      scope: punctuation.accessor.arrow.mysql
+      push: mysql-maybe-json-path-string
+    - match: (?={{select_operator_begin}})
+      push:
+        - mysql-maybe-select-operand-list
+        - mysql-select-operator
+    # <date and time literal> ::= { DATE | TIME | TIMESTAMP } <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-literals.html
+    # (BINARY <expression>: cast operator)
+    - match: \b{{string_prefix_types}}\b(?!\s*\()
+      scope: storage.type.sql
+      push: mysql-maybe-select-operand-list
+    - match: '{{character_set_introducer}}'
+      scope: storage.modifier.charset.sql
+      push: mysql-maybe-select-operand-list
+    - include: expressions
+    # (operators after names are matched above)
+    - match: '{{name_begin}}'
+      push: [column-name-meta, single-identifier]
+
+  mysql-maybe-select-operand-list:
+    # adjacent strings are one literal
+    - include: mysql-select-operands
+    - include: else-pop
+
+  mysql-select-operator:
+    - include: operators
+    - include: immediately-pop
+
+  maybe-select-modifier-list:
+    # <select modifier> ::= ALL | DISTINCT | DISTINCTROW | HIGH_PRIORITY | STRAIGHT_JOIN
+    #   | SQL_SMALL_RESULT | SQL_BIG_RESULT | SQL_BUFFER_RESULT | SQL_CACHE | SQL_NO_CACHE
+    #   | SQL_CALC_FOUND_ROWS
+    # https://dev.mysql.com/doc/refman/26.10/en/select.html
+    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/select
+    - meta_prepend: true
+    - include: all-quantifiers
+    - match: \b(?i:distinct(?:row)?)\b
+      scope: keyword.other.sql
+    - match: \b{{select_modifiers}}\b
+      scope: storage.modifier.mysql
+    - include: mysql-select-operands
+
+  mysql-select-operands:
+    - include: wildcard-identifiers
+    - include: strings
+
 ###[ DML SET STATEMENTS ]######################################################
 
   mysql-maybe-system-variable-member:
@@ -4506,12 +4571,17 @@ variables:
   load_data_format_keywords: (?i:fields|columns|lines)
   load_data_modifiers: (?i:low_priority|concurrent|local)
   load_data_separator_keywords: (?i:terminated|enclosed|escaped|starting)
+  select_modifiers: |-
+    (?xi: high_priority | sql_big_result | sql_buffer_result | sql_cache | sql_calc_found_rows
+    | sql_no_cache | sql_small_result | straight_join )
 
 ###[ DATA TYPES ]##############################################################
 
   # https://mariadb.com/docs/server/reference/data-types
   simple_types: |-
     (?xi: boolean | bool | uuid | year )
+  # types which are prefixes of a string literal
+  string_prefix_types: (?i:binary|date|time(?:stamp)?)
   type_modifiers: |-
     (?xi: signed | unsigned | zerofill )
   types_with_optional_number: |-
@@ -4579,6 +4649,15 @@ variables:
 
 ###[ LITERALS ]################################################################
 
+  # _<character set name> before a string literal
+  # https://dev.mysql.com/doc/refman/26.10/en/charset-introducer.html
+  # (a list, as _<name> may be a column name before an alias)
+  character_set_introducer: |-
+    \b(?xi: _(?: armscii8 | ascii | big5 | binary | cp1250 | cp1251 | cp1256 | cp1257 | cp850
+    | cp852 | cp866 | cp932 | dec8 | eucjpms | euckr | gb18030 | gb2312 | gbk | geostd8
+    | greek | hebrew | hp8 | keybcs2 | koi8r | koi8u | latin1 | latin2 | latin5 | latin7
+    | macce | macroman | sjis | swe7 | tis620 | ucs2 | ujis | utf16 | utf16le | utf32
+    | utf8 | utf8mb3 | utf8mb4 ))\b
   # numeric literals: 0x/0b prefixes are case-sensitive, no 0o, no underscores
   # https://dev.mysql.com/doc/refman/26.10/en/hexadecimal-literals.html
   # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
@@ -4637,6 +4716,14 @@ variables:
 
 ###[ QUERIES ]#################################################################
 
+  # clauses after a select list: words which are not reserved or may precede a bracket
+  select_list_end: |-
+    (?xi: except | for | from | having | intersect | into | procedure | union | where | with )
+  # what mysql-select-operator consumes
+  select_operator_begin: |-
+    (?x: := | \|\| | [-+*/%=<>!]
+    | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | mod | regexp | rlike
+      | sounds \s+ like ) )\b )
   # TABLE <table name> is a query expression (TABLE statement)
   subquery_begin: (?i:select|with|values|table)
   # (DO, MATCH_RECOGNIZE, NATURAL, OUTPUT, TABLESAMPLE, WITH: base)
