@@ -1099,7 +1099,8 @@ contexts:
     #   | CONVERT TO CHARACTER SET <character set name> [ COLLATE <collation name> ]
     #   | ORDER BY <column name> [ , ... ]
     #   | CONVERT PARTITION <partition name> TO TABLE <table name>
-    #   | CONVERT TABLE <table name> TO <partition definition> | ...
+    #   | CONVERT TABLE <table name> TO <partition definition>
+    #   | { WITHOUT | WITH } VALIDATION | ...
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
     - meta_prepend: true
@@ -1144,11 +1145,28 @@ contexts:
     # partition commands
     # <partition option> ::= ... | CHECK PARTITION { <partition name> [ , ... ] | ALL }
     #   | { ANALYZE | OPTIMIZE | REBUILD | REPAIR | ... } PARTITION ... | REMOVE PARTITIONING
-    #   | { DISCARD | IMPORT } [ PARTITION ... ] TABLESPACE
+    #   | { DISCARD | IMPORT } [ PARTITION ... ] TABLESPACE | COALESCE PARTITION <unsigned integer>
+    #   | REORGANIZE PARTITION <partition name> [ , ... ] INTO ( <partition definition> [ , ... ] )
+    #   | EXCHANGE PARTITION <partition name> WITH TABLE <table name>
+    #     [ { WITH | WITHOUT } VALIDATION ]
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - match: \b{{partition_commands}}\b
       scope: keyword.other.verb.sql
       push: mysql-inside-alter-table-partition-action
+    # (COALESCE PARTITION takes a number instead of partition names)
+    - match: \b(?i:coalesce)\b
+      scope: keyword.other.verb.sql
+    # see <alter option> and <partition option>
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - mysql-maybe-alter-table-with-target
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push:
+        - without-clause-meta
+        - mysql-maybe-alter-table-with-target
     # table options
     - include: mysql-index-algorithm-options
     - include: mysql-index-lock-options
@@ -1459,7 +1477,7 @@ contexts:
     - match: \b(?i:partition)\b
       scope: keyword.other.noun.sql
       set:
-        - mysql-maybe-tablespace-keyword
+        - mysql-maybe-partition-action-keyword
         - mysql-alter-partition-name-list
     - match: \b(?i:partitioning)\b
       scope: keyword.other.sql
@@ -1483,12 +1501,27 @@ contexts:
       push: expect-partition-name
     - include: else-pop
 
-  mysql-maybe-tablespace-keyword:
+  mysql-maybe-partition-action-keyword:
     # DISCARD | IMPORT PARTITION ... TABLESPACE
+    # REORGANIZE PARTITION <partition name> [ , ... ] INTO ( <partition definition> [ , ... ] )
     - match: \b(?i:tablespace)\b
       scope: keyword.other.noun.sql
       pop: 1
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-partition-declaration-list
     - include: else-pop
+
+  mysql-maybe-alter-table-with-target:
+    # VALIDATION | TABLE <table name> | SYSTEM VERSIONING (MariaDB column option)
+    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
+    - match: \b(?i:validation)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+      set: expect-table-name
+    - include: maybe-system-versioning-clause
 
   mysql-maybe-keys-keyword:
     # (KEYS is reserved: no name, however often it occurs)
@@ -5015,8 +5048,8 @@ variables:
   index_option_keywords: (?i:key_block_size|engine_attribute|secondary_engine_attribute)
   insert_methods: (?i:no|first|last)
   partition_commands: |-
-    (?xi: analyze | check | coalesce | discard | exchange | import | optimize | rebuild
-    | remove | reorganize | repair | truncate )
+    (?xi: analyze | check | discard | exchange | import | optimize | rebuild | remove
+    | reorganize | repair | truncate )
   partition_parameters: (?i:max_rows|min_rows|nodegroup)
   partition_types: (?i:hash|range|list)
   server_options: (?i:host|database|user|password|socket|owner|port)

@@ -3777,6 +3777,110 @@ ALTER TABLE t AUTOEXTEND_SIZE 8388608, COMPRESSION 'none', ENCRYPTION = 'N', SEC
 --                                                                                            ^ keyword.operator.assignment.sql
 --                                                                                              ^^^^ constant.language.null.sql
 
+-- ALTER TABLE <table name> COALESCE PARTITION <unsigned integer>
+ALTER TABLE t COALESCE PARTITION 4;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                                ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--            ^^^^^^^^ keyword.other.verb.sql
+--                     ^^^^^^^^^ keyword.other.noun.sql
+--                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql - meta.partition-name
+
+-- ALTER TABLE <table name> REORGANIZE PARTITION <partition name> [ , ... ]
+--   INTO ( <partition definition> [ , ... ] )
+ALTER TABLE t REORGANIZE PARTITION p0, p1 INTO (PARTITION n0 VALUES LESS THAN (10), PARTITION n1 VALUES LESS THAN MAXVALUE);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.partitions.sql - meta.group.sql
+--                                                                            ^^^^ meta.statement.alter.sql meta.table.sql meta.group.partitions.sql meta.group.sql
+--                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.partitions.sql - meta.group.sql
+--                                                                                                                         ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.group.partitions
+--            ^^^^^^^^^^ keyword.other.verb.sql
+--                       ^^^^^^^^^ keyword.other.noun.sql
+--                                 ^^ meta.partition-name.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^^ meta.partition-name.sql
+--                                        ^^^^ keyword.other.sql
+--                                              ^^^^^^^^^ keyword.other.noun.sql
+--                                                        ^^ entity.name.struct.partition.sql
+--                                                           ^^^^^^ keyword.other.sql
+--                                                                  ^^^^ keyword.operator.comparison.sql
+--                                                                       ^^^^ keyword.operator.comparison.sql
+--                                                                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                            ^^ entity.name.struct.partition.sql
+--                                                                                                                ^^^^^^^^ constant.language.sql
+
+-- ALTER TABLE <table name> REORGANIZE PARTITION <partition name> INTO (incomplete)
+ALTER TABLE t REORGANIZE PARTITION p0 INTO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--                                 ^^ meta.partition-name.sql
+--                                    ^^^^ keyword.other.sql
+
+-- ALTER TABLE <table name> EXCHANGE PARTITION <partition name> WITH TABLE <table name>
+--   [ { WITH | WITHOUT } VALIDATION ]
+ALTER TABLE t EXCHANGE PARTITION p0 WITH TABLE db.nt WITHOUT VALIDATION;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                                  ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
+--                                                  ^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.without.sql
+--                                                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.clause.without
+--            ^^^^^^^^ keyword.other.verb.sql
+--                     ^^^^^^^^^ keyword.other.noun.sql
+--                               ^^ meta.partition-name.sql
+--                                  ^^^^ keyword.other.sql
+--                                       ^^^^^ keyword.other.noun.sql
+--                                             ^^^^^ meta.table-name.sql
+--                                                   ^^^^^^^ keyword.other.sql
+--                                                           ^^^^^^^^^^ storage.modifier.sql
+
+-- ALTER TABLE <table name> <alter option> , { WITHOUT | WITH } VALIDATION (repeated word)
+ALTER TABLE t ALGORITHM = COPY, WITH VALIDATION, WITHOUT VALIDATION VALIDATION;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                              ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
+--                                             ^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                                               ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.without.sql
+--                                                                 ^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                                                                            ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--                              ^^^^ keyword.other.sql
+--                                   ^^^^^^^^^^ storage.modifier.sql
+--                                             ^ punctuation.separator.sequence.sql
+--                                               ^^^^^^^ keyword.other.sql
+--                                                       ^^^^^^^^^^ storage.modifier.sql
+--                                                                  ^^^^^^^^^^ - storage.modifier
+
+-- ALTER TABLE <table name> EXCHANGE PARTITION <partition name> WITH (incomplete)
+ALTER TABLE t EXCHANGE PARTITION p0 WITH;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                                  ^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql keyword.other.sql
+--                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.clause.with
+
+-- ALTER TABLE <table name> ADD <column name> <column definition> { WITH | WITHOUT } SYSTEM VERSIONING
+ALTER TABLE t ADD c int WITH SYSTEM VERSIONING, ADD d int WITHOUT SYSTEM VERSIONING;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
+--                                            ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.without.sql
+--                                                                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.clause.without
+--                      ^^^^ keyword.other.sql
+--                           ^^^^^^ storage.modifier.sql
+--                                  ^^^^^^^^^^ storage.modifier.sql
+--                                                        ^^^^^^^ keyword.other.sql
+--                                                                ^^^^^^ storage.modifier.sql
+--                                                                       ^^^^^^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
