@@ -12529,7 +12529,7 @@ WITH (
 IF @@ERROR != 0
 -- <- meta.statement.conditional.if.sql keyword.control.conditional
 --^^^^^^^^^^^^^ meta.statement.conditional.if.sql
--- ^^^^^^^ support.variable.global
+-- ^^^^^^^ variable.language
 --         ^^ keyword.operator.comparison
 --            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
     UPDATE tempdb..continue_script SET proceed = 0
@@ -20777,8 +20777,8 @@ FETCH c INTO @@ROWCOUNT, @a;
 -- <- meta.statement.cursor.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
 --                         ^ - meta.statement
---           ^^ support.variable.global.sql punctuation.definition.variable.sql - variable.other
---             ^^^^^^^^ support.variable.global.sql - variable.other
+--           ^^ variable.language.sql punctuation.definition.variable.sql - variable.other
+--             ^^^^^^^^ variable.language.sql - variable.other
 --                        ^ variable.other.sql
 
 -- FETCH <cursor name> INTO @@<built-in variable> (the target ends there)
@@ -20786,7 +20786,7 @@ FETCH c INTO @@ROWCOUNT x;
 -- <- meta.statement.cursor.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
 --                      ^^ - meta.statement
---             ^^^^^^^^ support.variable.global.sql
+--             ^^^^^^^^ variable.language.sql
 --                      ^ - variable
 
 -- SELECT <select list> FROM <table name> ORDER BY <column name> OFFSET <n> ROWS
@@ -26483,8 +26483,8 @@ IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 --                                   ^ meta.statement.conditional.if.sql - meta.group
 --                                    ^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- ^ punctuation.section.group.begin.sql
---  ^^ support.variable.global.sql punctuation.definition.variable.sql
---    ^^^^^ support.variable.global.sql
+--  ^^ variable.language.sql punctuation.definition.variable.sql
+--    ^^^^^ variable.language.sql
 --          ^^ keyword.operator.comparison.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --               ^^ keyword.operator.logical.sql
@@ -26534,8 +26534,8 @@ IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 --                                   ^ meta.statement.conditional.if.sql - meta.group
 --                                    ^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 -- ^ punctuation.section.group.begin.sql
---  ^^ support.variable.global.sql punctuation.definition.variable.sql
---    ^^^^^ support.variable.global.sql
+--  ^^ variable.language.sql punctuation.definition.variable.sql
+--    ^^^^^ variable.language.sql
 --          ^^ keyword.operator.comparison.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --               ^^ keyword.operator.logical.sql
@@ -26572,12 +26572,14 @@ QuitWithRollback:
     IF (@@TRANCOUNT > 0) ROLLBACK TRANSACTION
 -- <- - meta.statement
 --^^ - meta.statement
---  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.transaction
+--  ^^^ meta.statement.conditional.if.sql - meta.statement.transaction - meta.group
+--     ^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.transaction
+--                      ^ meta.statement.conditional.if.sql - meta.statement.transaction - meta.group
 --                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.statement.conditional
 --  ^^ keyword.control.conditional.if.sql
 --     ^ punctuation.section.group.begin.sql
---      ^^ support.variable.global.sql punctuation.definition.variable.sql
---        ^^^^^^^^^ support.variable.global.sql
+--      ^^ variable.language.sql punctuation.definition.variable.sql
+--        ^^^^^^^^^ variable.language.sql
 --                  ^ keyword.operator.comparison.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.section.group.end.sql
@@ -27646,7 +27648,7 @@ AND r.session_Id NOT IN (@@SPID)  -- Don't include request from current spid.
 --               ^^^ keyword.operator.logical.sql
 --                   ^^ keyword.operator.comparison.sql
 --                      ^ punctuation.section.group.begin
---                       ^^^^^^ support.variable.global
+--                       ^^^^^^ variable.language
 --                       ^^ punctuation.definition.variable
 --                             ^ punctuation.section.group.end
 
@@ -29198,11 +29200,11 @@ SELECT @@ROWCOUNT, @@VERSION;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                          ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^ support.variable.global.sql punctuation.definition.variable.sql
---       ^^^^^^^^ support.variable.global.sql
+--     ^^ variable.language.sql punctuation.definition.variable.sql
+--       ^^^^^^^^ variable.language.sql
 --               ^ punctuation.separator.sequence.sql
---                 ^^ support.variable.global.sql punctuation.definition.variable.sql
---                   ^^^^^^^ support.variable.global.sql
+--                 ^^ variable.language.sql punctuation.definition.variable.sql
+--                   ^^^^^^^ variable.language.sql
 --                          ^ punctuation.terminator.statement.sql
 
 -- SELECT DATEADD ( <datepart> , <number> , <getdate function> ) ,
@@ -31926,8 +31928,8 @@ WHILE @@FETCH_STATUS = 0
 -- <- meta.statement.loop.while.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.while.sql
 -- ^^ keyword.control.loop
---    ^^^^^^^^^^^^^^ support.variable.global
---    ^^ support.variable.global
+--    ^^^^^^^^^^^^^^ variable.language
+--    ^^ variable.language
 --                   ^ keyword.operator.comparison
 --                     ^ meta.number.integer.decimal constant.numeric.value
 BEGIN

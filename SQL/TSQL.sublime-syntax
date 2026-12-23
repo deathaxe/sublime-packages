@@ -9244,7 +9244,7 @@ contexts:
     - meta_prepend: true
     # see tsql-variables; `@` variables bring their own scope
     - match: (@@){{builtin_variables}}\b
-      scope: support.variable.global.sql
+      scope: variable.language.sql
       captures:
         1: punctuation.definition.variable.sql
       pop: 1
@@ -9371,7 +9371,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/procid-transact-sql
     # ...
     - match: (@@){{builtin_variables}}\b
-      scope: support.variable.global.sql
+      scope: variable.language.sql
       captures:
         1: punctuation.definition.variable.sql
     # <local variable> ::= @ <identifier>
