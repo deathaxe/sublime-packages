@@ -56,7 +56,6 @@ contexts:
     - include: tsql-create-broker-priority
     - include: tsql-create-catalog
     - include: tsql-create-certificate
-    - include: tsql-create-column-key
     - include: tsql-create-contract
     - include: tsql-create-credential
     - include: tsql-create-cryptographic-provider
@@ -1369,27 +1368,6 @@ contexts:
 
 ###[ DDL CREATE KEY STATEMENTS ]###############################################
 
-  tsql-create-column-key:
-    # <create column master key statement> ::= CREATE COLUMN MASTER KEY <column master key name>
-    #   WITH ( KEY_STORE_PROVIDER_NAME = <key store provider name> , KEY_PATH = <key path>
-    #   [ , ENCLAVE_COMPUTATIONS ( SIGNATURE = <signature> ) ] )
-    # <signature> ::= <binary constant>
-    # <create column encryption key statement> ::= CREATE COLUMN ENCRYPTION KEY
-    #   <column encryption key name>
-    #   WITH VALUES ( COLUMN_MASTER_KEY = <column master key name> ,
-    #   ALGORITHM = <algorithm name> , ENCRYPTED_VALUE = <binary constant> ) [ , ... ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-master-key-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-encryption-key-transact-sql
-    - match: \b(?i:column(?=\s+(?:master|encryption)\b))\b
-      scope: keyword.other.noun.sql
-      set: tsql-maybe-create-column-key-keyword
-
-  tsql-maybe-create-column-key-keyword:
-    - match: \b(?i:master|encryption)\b
-      scope: keyword.other.noun.sql
-    - include: tsql-create-key
-    - include: else-pop
-
   tsql-create-key:
     # <create asymmetric key statement> ::= CREATE ASYMMETRIC KEY <asymmetric key name>
     #   [ AUTHORIZATION <role name> ] [ FROM <asym key source> ]
@@ -1401,8 +1379,22 @@ contexts:
     #   WITH { <option> | ENCRYPTION BY <encrypting mechanism> } [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-asymmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
-    - match: \b(?i:key)\b
-      scope: keyword.other.noun.sql
+    # <create column master key statement> ::= CREATE COLUMN MASTER KEY <column master key name>
+    #   WITH ( KEY_STORE_PROVIDER_NAME = <key store provider name> , KEY_PATH = <key path>
+    #   [ , ENCLAVE_COMPUTATIONS ( SIGNATURE = <signature> ) ] )
+    # <signature> ::= <binary constant>
+    # <create column encryption key statement> ::= CREATE COLUMN ENCRYPTION KEY
+    #   <column encryption key name>
+    #   WITH VALUES ( COLUMN_MASTER_KEY = <column master key name> ,
+    #   ALGORITHM = <algorithm name> , ENCRYPTED_VALUE = <binary constant> ) [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-column-encryption-key-transact-sql
+    - match: \b(?i:(?:(a?symmetric)|(column)\s+(master|encryption))\s+(key))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+        3: keyword.other.noun.sql
+        4: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-create-key-statement
@@ -1512,17 +1504,13 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-master-key-transact-sql
-    - match: \b(?i:master)\b
-      scope: keyword.other.noun.sql
-      set: tsql-maybe-master-key-type
-
-  tsql-maybe-master-key-type:
-    - match: \b(?i:key)\b
-      scope: keyword.other.noun.sql
+    - match: \b(?i:(master)\s+(key))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-master-key-statement
-    - include: else-pop
 
   tsql-inside-master-key-statement:
     - include: tsql-encryption-clauses
@@ -2904,7 +2892,6 @@ contexts:
     - include: tsql-drop-broker-priority
     - include: tsql-drop-catalog
     - include: tsql-drop-certificate
-    - include: tsql-drop-column-key
     - include: tsql-drop-contract
     - include: tsql-drop-credential
     - include: tsql-drop-cryptographic-provider
@@ -3252,22 +3239,6 @@ contexts:
 
 ###[ DDL DROP KEY STATEMENTS ]#################################################
 
-  tsql-drop-column-key:
-    # <drop column master key statement> ::= DROP COLUMN MASTER KEY <column master key name>
-    # <drop column encryption key statement> ::= DROP COLUMN ENCRYPTION KEY
-    #   <column encryption key name>
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-master-key-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-encryption-key-transact-sql
-    - match: \b(?i:column(?=\s+(?:master|encryption)\b))\b
-      scope: keyword.other.noun.sql
-      set: tsql-maybe-drop-column-key-keyword
-
-  tsql-maybe-drop-column-key-keyword:
-    - match: \b(?i:master|encryption)\b
-      scope: keyword.other.noun.sql
-    - include: tsql-drop-key
-    - include: else-pop
-
   tsql-drop-key:
     # <drop asymmetric key statement> ::= DROP ASYMMETRIC KEY <asymmetric key name>
     #   [ REMOVE PROVIDER KEY ]
@@ -3275,8 +3246,17 @@ contexts:
     #   [ REMOVE PROVIDER KEY ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-asymmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-symmetric-key-transact-sql
-    - match: \b(?i:key)\b
-      scope: keyword.other.noun.sql
+    # <drop column master key statement> ::= DROP COLUMN MASTER KEY <column master key name>
+    # <drop column encryption key statement> ::= DROP COLUMN ENCRYPTION KEY
+    #   <column encryption key name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-master-key-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-column-encryption-key-transact-sql
+    - match: \b(?i:(?:(a?symmetric)|(column)\s+(master|encryption))\s+(key))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+        3: keyword.other.noun.sql
+        4: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-maybe-remove-provider-key-keyword
@@ -3286,10 +3266,10 @@ contexts:
   tsql-maybe-remove-provider-key-keyword:
     - match: \b(?i:remove)\b
       scope: keyword.other.verb.sql
-    - match: \b(?i:provider)\b
-      scope: keyword.other.sql
-    - match: \b(?i:key)\b
-      scope: keyword.other.sql
+    - match: \b(?i:(provider)\s+(key))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -3602,7 +3582,6 @@ contexts:
     - include: tsql-alter-broker-priority
     - include: tsql-alter-catalog
     - include: tsql-alter-certificate
-    - include: tsql-alter-column-key
     - include: tsql-alter-configuration
     - include: tsql-alter-credential
     - include: tsql-alter-cryptographic-provider
@@ -4261,23 +4240,6 @@ contexts:
 
 ###[ DDL ALTER KEY STATEMENTS ]################################################
 
-  tsql-alter-column-key:
-    # <alter column encryption key statement> ::= ALTER COLUMN ENCRYPTION KEY
-    #   <column encryption key name>
-    #   { ADD | DROP } VALUE ( COLUMN_MASTER_KEY = <column master key name>
-    #   [ , ALGORITHM = <algorithm name> , ENCRYPTED_VALUE = <binary constant> ] )
-    # (no ALTER COLUMN MASTER KEY)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-column-encryption-key-transact-sql
-    - match: \b(?i:column(?=\s+encryption\b))\b
-      scope: keyword.other.noun.sql
-      set: tsql-maybe-alter-column-key-keyword
-
-  tsql-maybe-alter-column-key-keyword:
-    - match: \b(?i:encryption)\b
-      scope: keyword.other.noun.sql
-    - include: tsql-alter-key
-    - include: else-pop
-
   tsql-alter-key:
     # <alter symmetric key statement> ::= ALTER SYMMETRIC KEY <symmetric key name>
     #   { ADD | DROP } ENCRYPTION BY <encrypting mechanism> [ , ... ]
@@ -4286,8 +4248,18 @@ contexts:
     #   | REMOVE PRIVATE KEY }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-symmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-asymmetric-key-transact-sql
-    - match: \b(?i:key)\b
-      scope: keyword.other.noun.sql
+    # <alter column encryption key statement> ::= ALTER COLUMN ENCRYPTION KEY
+    #   <column encryption key name>
+    #   { ADD | DROP } VALUE ( COLUMN_MASTER_KEY = <column master key name>
+    #   [ , ALGORITHM = <algorithm name> , ENCRYPTED_VALUE = <binary constant> ] )
+    # (no ALTER COLUMN MASTER KEY)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-column-encryption-key-transact-sql
+    - match: \b(?i:(?:(a?symmetric)|(column)\s+(encryption))\s+(key))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+        3: keyword.other.noun.sql
+        4: keyword.other.noun.sql
       set:
         - tsql-key-meta
         - tsql-inside-alter-key-statement

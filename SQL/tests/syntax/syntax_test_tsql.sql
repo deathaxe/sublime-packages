@@ -868,8 +868,8 @@ ALTER CERTIFICATE c WITH ACTIVE FOR BEGIN_DIALOG = ON;
 --   ALGORITHM = '<algorithm name>' , ENCRYPTED_VALUE = <varbinary literal> )
 ALTER COLUMN ENCRYPTION KEY MyCEK
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key
---                      ^^^^^^^^^ meta.statement.alter.sql meta.key.sql
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^ keyword.other.noun.sql
 --                      ^^^ keyword.other.noun.sql
@@ -908,10 +908,9 @@ ADD VALUE
 --   ( COLUMN_MASTER_KEY = <column master key name> )
 ALTER COLUMN ENCRYPTION KEY MyCEK DROP VALUE (COLUMN_MASTER_KEY = MyCMK);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key
---                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.group
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.group
 --                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.group.sql
---                                                                      ^ - meta.statement - meta.group - meta.key
 --                                                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.key - meta.group
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^ keyword.other.noun.sql
@@ -928,10 +927,8 @@ ALTER COLUMN ENCRYPTION KEY MyCEK DROP VALUE (COLUMN_MASTER_KEY = MyCMK);
 -- ALTER COLUMN ENCRYPTION (incomplete)
 ALTER COLUMN ENCRYPTION;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key
---                     ^ punctuation.terminator.statement.sql - meta.statement
---    ^^^^^^ keyword.other.noun.sql
---           ^^^^^^^^^^ keyword.other.noun.sql
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^^^^^^^^^^^^^ - meta.statement - meta.key
 
 -- ----------------------------------------------------------------------------
 -- ALTER COLUMN MASTER KEY statements
@@ -3085,9 +3082,9 @@ DROP CREDENTIAL c;
 -- ALTER MASTER KEY ADD ENCRYPTION BY SERVICE MASTER KEY ;
 ALTER MASTER KEY ADD ENCRYPTION BY SERVICE MASTER KEY;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^ meta.statement.alter.sql - meta.key
---           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
---                                                   ^ - meta.statement
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
+--                                                   ^ - meta.statement - meta.key
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^ keyword.other.noun.sql
@@ -3101,11 +3098,11 @@ ALTER MASTER KEY ADD ENCRYPTION BY SERVICE MASTER KEY;
 
 -- ALTER MASTER KEY FORCE REGENERATE WITH ENCRYPTION BY PASSWORD = '<password>' ;
 ALTER MASTER KEY FORCE REGENERATE WITH ENCRYPTION BY PASSWORD = 'p';
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.clause.with - meta.key
---^^^^^^^^^^^ meta.statement.alter.sql - meta.clause.with - meta.key
---           ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.key - meta.clause.with
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql - meta.clause.with
 --                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql meta.clause.with.sql
---                                                                 ^ - meta.statement - meta.clause.with
+--                                                                 ^ - meta.statement - meta.key - meta.clause.with
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^ keyword.other.noun.sql
@@ -4611,9 +4608,9 @@ ALTER STATISTICS x;
 -- ALTER SYMMETRIC KEY <key name> ADD ENCRYPTION BY PASSWORD = '<password>' ;
 ALTER SYMMETRIC KEY k ADD ENCRYPTION BY PASSWORD = 'p';
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.key
---              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
---                                                    ^ - meta.statement
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
+--                                                    ^ - meta.statement - meta.key
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^ keyword.other.noun.sql
 --              ^^^ keyword.other.noun.sql
@@ -6776,9 +6773,9 @@ CREATE ASSERTION a CHECK (1 = 1);
 -- CREATE ASYMMETRIC KEY <asym key name> FROM FILE = '<path>' ;
 CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
---                ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
---                                         ^ - meta.statement
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
+--                                         ^ - meta.statement - meta.key
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^ keyword.other.noun.sql
@@ -6794,9 +6791,9 @@ CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk';
 -- CREATE ASYMMETRIC KEY <asym key name> AUTHORIZATION <owner name> FROM PROVIDER <provider name>
 CREATE ASYMMETRIC KEY k AUTHORIZATION dbo FROM PROVIDER p;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
---                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
---                                                       ^ - meta.statement
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
+--                                                       ^ - meta.statement - meta.key
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^ keyword.other.noun.sql
@@ -6811,9 +6808,9 @@ CREATE ASYMMETRIC KEY k AUTHORIZATION dbo FROM PROVIDER p;
 -- CREATE ASYMMETRIC KEY <asym key name> FROM FILE = '<path>' ENCRYPTION BY PASSWORD = '<password>'
 CREATE ASYMMETRIC KEY k FROM FILE = 'k.snk' ENCRYPTION BY PASSWORD = 'p';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
---                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
---                                                                      ^ - meta.statement
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
+--                                                                      ^ - meta.statement - meta.key
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^ keyword.other.noun.sql
@@ -7304,8 +7301,8 @@ CREATE COLLATION c FROM "C";
 --   ENCRYPTED_VALUE = <varbinary literal> )
 CREATE COLUMN ENCRYPTION KEY MyCEK
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
---                       ^^^^^^^^^ meta.statement.create.sql meta.key.sql
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^^^^^^^^^ keyword.other.noun.sql
 --                       ^^^ keyword.other.noun.sql
@@ -7343,8 +7340,8 @@ WITH VALUES
 --   ( <value option> [ , ... ] ) (two values)
 CREATE COLUMN ENCRYPTION KEY TwoValueCEK WITH VALUES
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
---                       ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
 --                                       ^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql
 --                           ^^^^^^^^^^^ entity.name.struct.other.sql
 --                                       ^^^^ keyword.other.sql
@@ -7387,8 +7384,8 @@ CREATE COLUMN c;
 --   ( KEY_STORE_PROVIDER_NAME = '<key store provider name>' , KEY_PATH = '<key path>' )
 CREATE COLUMN MASTER KEY MyCMK
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
---                   ^^^^^^^^^ meta.statement.create.sql meta.key.sql
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^^^^^ keyword.other.noun.sql
 --                   ^^^ keyword.other.noun.sql
@@ -7417,25 +7414,23 @@ WITH (
 -- CREATE COLUMN MASTER KEY <key name> WITH
 --   ( KEY_STORE_PROVIDER_NAME = N'<key store provider name>' , KEY_PATH = N'<key path>' ,
 --   ENCLAVE_COMPUTATIONS ( SIGNATURE = <signature> ) )
-CREATE COLUMN MASTER
+CREATE COLUMN MASTER KEY MyCMK WITH (KEY_STORE_PROVIDER_NAME = N'AZURE_KEY_VAULT',
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+--                             ^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^^^^^ keyword.other.noun.sql
-    KEY MyCMK WITH (KEY_STORE_PROVIDER_NAME = N'AZURE_KEY_VAULT',
---^^ meta.statement.create.sql - meta.key
---  ^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
---            ^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql - meta.group
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
---  ^^^ keyword.other.noun.sql
---      ^^^^^ entity.name.struct.other.sql
---            ^^^^ keyword.other.sql
---                 ^ punctuation.section.group.begin.sql
---                  ^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
---                                          ^ keyword.operator.assignment.sql
---                                            ^ meta.string.sql storage.type.string.sql - string
---                                             ^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
---                                                              ^ punctuation.separator.sequence.sql
+--                   ^^^ keyword.other.noun.sql
+--                       ^^^^^ entity.name.struct.other.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^ punctuation.section.group.begin.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                           ^ keyword.operator.assignment.sql
+--                                                             ^ meta.string.sql storage.type.string.sql - string
+--                                                              ^^^^^^^^^^^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                                               ^ punctuation.separator.sequence.sql
     KEY_PATH = N'https://myvault.vault.azure.net:443/keys/MyCMK/4c05f1a41b12488f9cba2ea964b6a700',
 -- <- meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql meta.group.sql
@@ -7462,10 +7457,8 @@ CREATE COLUMN MASTER
 -- CREATE COLUMN MASTER (incomplete)
 CREATE COLUMN MASTER;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.key
---                  ^ punctuation.terminator.statement.sql - meta.statement
---     ^^^^^^ keyword.other.noun.sql
---            ^^^^^^ keyword.other.noun.sql
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^^^^^ - meta.statement - meta.key
 
 -- ----------------------------------------------------------------------------
 -- CREATE CONFIGURATION statements
@@ -10697,9 +10690,9 @@ SELECT 1;
 -- CREATE MASTER KEY ENCRYPTION BY PASSWORD = '<password>' ;
 CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'p';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^ meta.statement.create.sql - meta.key
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
---                                            ^ - meta.statement
+--^^^^^ meta.statement.create.sql - meta.key
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql
+--                                            ^ - meta.statement - meta.key
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.noun.sql
 --            ^^^ keyword.other.noun.sql
@@ -13165,11 +13158,11 @@ CREATE STATISTICS st ON dbo.t (a, b) WITH FULLSCAN;
 -- CREATE SYMMETRIC KEY <key name> WITH ALGORITHM = <algorithm>
 --   ENCRYPTION BY CERTIFICATE <certificate name> ;
 CREATE SYMMETRIC KEY k WITH ALGORITHM = AES_256 ENCRYPTION BY CERTIFICATE c;
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.clause.with - meta.key
---^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with - meta.key
---               ^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.key - meta.clause.with
+--^^^^^ meta.statement.create.sql - meta.key - meta.clause.with
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql - meta.clause.with
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.key.sql meta.clause.with.sql
---                                                                         ^ - meta.statement - meta.clause.with
+--                                                                         ^ - meta.statement - meta.key - meta.clause.with
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
 --               ^^^ keyword.other.noun.sql
@@ -16592,16 +16585,16 @@ DROP ASSEMBLY IF EXISTS a, b WITH NO DEPENDENTS;
 -- DROP ASYMMETRIC KEY <key name> REMOVE PROVIDER KEY
 DROP ASYMMETRIC KEY k REMOVE PROVIDER KEY;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
---              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
---                                       ^ - meta.statement
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
+--                                       ^ - meta.statement - meta.key
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^^^ keyword.other.noun.sql
 --              ^^^ keyword.other.noun.sql
 --                  ^ meta.other-name.sql
 --                    ^^^^^^ keyword.other.verb.sql
---                           ^^^^^^^^ keyword.other.sql
---                                    ^^^ keyword.other.sql
+--                           ^^^^^^^^ keyword.other.noun.sql
+--                                    ^^^ keyword.other.noun.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -16702,8 +16695,8 @@ DROP COLUMN x;
 -- DROP COLUMN ENCRYPTION KEY <key name>
 DROP COLUMN ENCRYPTION KEY MyCEK;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
---                     ^^^^^^^^^ meta.statement.drop.sql meta.key.sql
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
 --                              ^ punctuation.terminator.statement.sql - meta.statement - meta.key
 --   ^^^^^^ keyword.other.noun.sql
 --          ^^^^^^^^^^ keyword.other.noun.sql
@@ -16717,8 +16710,8 @@ DROP COLUMN ENCRYPTION KEY MyCEK;
 -- DROP COLUMN MASTER KEY <key name>
 DROP COLUMN MASTER KEY MyCMK;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
---                 ^^^^^^^^^ meta.statement.drop.sql meta.key.sql
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
 --                          ^ punctuation.terminator.statement.sql - meta.statement - meta.key
 --   ^^^^^^ keyword.other.noun.sql
 --          ^^^^^^ keyword.other.noun.sql
@@ -16728,10 +16721,8 @@ DROP COLUMN MASTER KEY MyCMK;
 -- DROP COLUMN MASTER (incomplete)
 DROP COLUMN MASTER;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
---                ^ punctuation.terminator.statement.sql - meta.statement
---   ^^^^^^ keyword.other.noun.sql
---          ^^^^^^ keyword.other.noun.sql
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^^^^^^ - meta.statement - meta.key
 
 -- ----------------------------------------------------------------------------
 -- DROP CONFIGURATION statements
@@ -17351,9 +17342,9 @@ DROP LOGIN l;
 -- DROP MASTER KEY ;
 DROP MASTER KEY;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^ meta.statement.drop.sql - meta.key
---          ^^^ meta.statement.drop.sql meta.key.sql
---             ^ - meta.statement
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
+--             ^ - meta.statement - meta.key
 --^^ keyword.other.verb.sql
 --   ^^^^^^ keyword.other.noun.sql
 --          ^^^ keyword.other.noun.sql
@@ -17755,9 +17746,9 @@ DROP STATISTICS t.s;
 -- DROP SYMMETRIC KEY <key name> ;
 DROP SYMMETRIC KEY k;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.key
---^^^^^^^^^^^^^ meta.statement.drop.sql - meta.key
---             ^^^^^ meta.statement.drop.sql meta.key.sql
---                  ^ - meta.statement
+--^^^ meta.statement.drop.sql - meta.key
+--   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.key.sql
+--                  ^ - meta.statement - meta.key
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^^ keyword.other.noun.sql
 --             ^^^ keyword.other.noun.sql
