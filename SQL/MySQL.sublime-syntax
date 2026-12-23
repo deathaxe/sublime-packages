@@ -2339,7 +2339,9 @@ contexts:
       set:
         - mysql-meta-filepath
         - maybe-single-string
-    - include: expect-table-name
+    # LOAD XML ... INTO TABLE
+    - include: table-name-clause
+    - include: fetch-target-list
 
   mysql-insert-partition-clauses:
     # <insert partition clause> ::= PARTITION ( <partition name> [ , ... ] )
@@ -5040,6 +5042,13 @@ contexts:
     - match: (?={{single_quote}})
       set: [column-alias-name-meta, single-quoted-identifier-part]
 
+  expect-variable-name:
+    # see <user variable> of mysql-variables
+    - meta_prepend: true
+    - match: '{{user_variable_begin}}'
+      scope: punctuation.definition.variable.sql
+      set: [variable-name-meta, mysql-identifier-or-string-part]
+
   role-names:
     - meta_prepend: true
     - match: (?={{single_quote}})
@@ -5367,9 +5376,8 @@ contexts:
     # <user variable> ::= @ <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/user-variables.html
     # (string-quoted names allowed)
-    - match: (@)(?={{single_quote}}|{{double_quote}}|{{backtick_quote}}|\w)
-      captures:
-        1: punctuation.definition.variable.sql
+    - match: '{{user_variable_begin}}'
+      scope: punctuation.definition.variable.sql
       push: [variable-name-meta, mysql-identifier-or-string-part]
 
   mysql-system-variable-name-meta:
@@ -5529,6 +5537,8 @@ variables:
     (?xi: year(?: _month )? | day(?: _hour | _minute | _second | _microsecond )?
     | hour(?: _minute | _second  | _microsecond )? | minute(?: _second | _microsecond )?
     | second(?: _microsecond )? | quarter | month | week )
+  # see <user variable>
+  user_variable_begin: '@(?={{single_quote}}|{{double_quote}}|{{backtick_quote}}|\w)'
 
 ###[ FUNCTIONS ]###############################################################
 

@@ -21983,6 +21983,69 @@ SELECT a FROM t INTO OUTFILE 'x' FOR UPDATE;
 --                               ^^^ keyword.other.sql
 --                                   ^^^^^^ keyword.other.sql
 
+-- SELECT <select list> INTO <variable name> , <variable name> FROM <table name>
+SELECT a INTO x, y FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                       ^ - meta.statement
+--       ^^^^ keyword.other.sql
+--            ^ variable.other.sql
+--             ^ punctuation.separator.sequence.sql
+--               ^ variable.other.sql
+--                 ^^^^ keyword.other.sql
+--                      ^ meta.table-name.sql
+
+-- SELECT <select list> FROM <table name> INTO <variable name> , <variable name> FOR UPDATE (split over lines)
+SELECT a, b FROM t INTO
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+    x,
+-- <- meta.statement.select.sql
+-- ^^^ meta.statement.select.sql
+--  ^ variable.other.sql
+    @y, z FOR UPDATE;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
+--      ^ variable.other.sql
+--        ^^^ keyword.other.sql
+--            ^^^^^^ keyword.other.sql
+
+-- SELECT <select list> INTO <variable name> (unterminated, in a procedure)
+CREATE PROCEDURE p() BEGIN SELECT COUNT(*) INTO total FROM t; END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.function.body - meta.block
+--                   ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                         ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.function-call
+--                                ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.function-call.sql - meta.group
+--                                     ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                        ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.function-call - meta.group
+--                                                          ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
+--                                                               ^ - meta.statement - meta.function.body - meta.block
+--                                              ^^^^^ variable.other.sql
+--                                                    ^^^^ keyword.other.sql
+
+-- SELECT <select list> INTO (missing target)
+SELECT a INTO;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^ meta.statement.select.sql
+--           ^ punctuation.terminator.statement.sql - meta.statement
+--       ^^^^ keyword.other.sql
+
+-- LOAD XML INFILE <file name> INTO TABLE <table name> (a table, no variable)
+LOAD XML INFILE 'f.xml' INTO TABLE t;
+-- <- meta.statement.load.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
+--                                  ^ - meta.statement
+--                           ^^^^^ keyword.other.noun.sql
+--                                 ^ meta.table-name.sql
+
 -- SELECT <select list> FROM <table name> INTO OUTFILE <file name> <export options> FOR SHARE SKIP LOCKED
 --   (split over lines)
 SELECT a FROM t INTO OUTFILE 'x' FIELDS TERMINATED BY ','
