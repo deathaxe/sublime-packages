@@ -1552,21 +1552,27 @@ ALTER SEQUENCE s RESTART WITH 10;
 -- ALTER SERVER statements
 -- ----------------------------------------------------------------------------
 
--- ALTER SERVER <server name> OPTIONS ( <server option> , ... ) (split over lines)
+-- ALTER SERVER <server name> OPTIONS ( <server option> <string literal> )
 ALTER SERVER s
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.server
 -- ^^^ meta.statement.alter.sql - meta.server
---    ^^^^^^^^^ meta.statement.alter.sql meta.server.sql
+--    ^^^^^^^^ meta.statement.alter.sql meta.server.sql
+-- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.noun.sql
 --           ^ meta.other-name.sql
 OPTIONS
--- <- meta.statement.alter.sql meta.server.sql keyword.other.sql
--- ^^^^ meta.statement.alter.sql meta.server.sql
+-- <- meta.statement.alter.sql meta.server.sql keyword.other.sql - meta.group
+-- ^^^^ meta.statement.alter.sql meta.server.sql keyword.other.sql - meta.group
 (USER 'x');
 -- <- meta.statement.alter.sql meta.server.sql meta.group.sql punctuation.section.group.begin.sql
 -- ^^^^^^^ meta.statement.alter.sql meta.server.sql meta.group.sql
 --        ^ - meta.statement - meta.server - meta.group
 -- ^^ variable.parameter.sql
+--    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--     ^ meta.string.sql string.quoted.single.sql
+--      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--       ^ punctuation.section.group.end.sql
+--        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLE statements
@@ -3432,114 +3438,189 @@ ALTER TABLE t DROP COLUMN comment, DROP engine;
 --                        ^^^^^^^ meta.column-name.sql
 --                                      ^^^^^^ meta.column-name.sql
 
--- ALTER TABLE <table name> ALTER [ COLUMN ] <column name> SET DEFAULT ..., ADD ...
+-- ALTER TABLE <table name> ALTER COLUMN <column name> SET DEFAULT <literal>, ADD <column name> <data type>
 ALTER TABLE t ALTER COLUMN c SET DEFAULT 1, ADD d INT;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                   ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
 --            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^^ keyword.other.noun.sql
 --                         ^ meta.column-name.sql
 --                           ^^^ keyword.other.verb.sql
 --                               ^^^^^^^ keyword.other.sql
+--                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                        ^ punctuation.separator.sequence.sql
 --                                          ^^^ keyword.other.verb.sql
---                                              ^ variable.other.member.declaration.sql
+--                                              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                ^^^ storage.type.sql
+--                                                   ^ punctuation.terminator.statement.sql
 
--- ALTER TABLE <table name> ALTER <column name> SET { VISIBLE | INVISIBLE } | DROP DEFAULT (lines)
+-- ALTER TABLE <table name> ALTER <column name> SET DEFAULT ( <expression> ), ALTER <column name> SET INVISIBLE, ALTER <column name> SET VISIBLE, ALTER <column name> DROP DEFAULT
 ALTER TABLE t
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--    ^^^^^^^ meta.statement.alter.sql meta.table.sql
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
 ALTER a SET DEFAULT (1 + 1),
 -- <- meta.statement.alter.sql meta.table.sql keyword.other.verb.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                  ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
---                         ^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                         ^ meta.statement.alter.sql meta.table.sql punctuation.separator.sequence.sql - meta.group
+-- ^^ keyword.other.verb.sql
 --    ^ meta.column-name.sql
 --      ^^^ keyword.other.verb.sql
---                   ^ constant.numeric.value.sql
+--          ^^^^^^^ keyword.other.sql
+--                  ^ punctuation.section.group.begin.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^ keyword.operator.arithmetic.sql
+--                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                        ^ punctuation.section.group.end.sql
 ALTER
 -- <- meta.statement.alter.sql meta.table.sql keyword.other.verb.sql
--- ^^ meta.statement.alter.sql meta.table.sql
+-- ^^ meta.statement.alter.sql meta.table.sql keyword.other.verb.sql
 b SET INVISIBLE,
 -- <- meta.statement.alter.sql meta.table.sql meta.column-name.sql
 -- ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^ storage.modifier.sql
+--             ^ punctuation.separator.sequence.sql
 ALTER c SET VISIBLE, ALTER d DROP DEFAULT;
 -- <- meta.statement.alter.sql meta.table.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                       ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^ meta.column-name.sql
+--      ^^^ keyword.other.verb.sql
 --          ^^^^^^^ storage.modifier.sql
+--                 ^ punctuation.separator.sequence.sql
+--                   ^^^^^ keyword.other.verb.sql
 --                         ^ meta.column-name.sql
 --                           ^^^^ keyword.other.verb.sql
 --                                ^^^^^^^ keyword.other.sql
+--                                       ^ punctuation.terminator.statement.sql
 
--- ALTER TABLE <table name> ALTER INDEX <index name> { VISIBLE | INVISIBLE }
+-- ALTER TABLE <table name> ALTER INDEX <index name> INVISIBLE, ALTER INDEX <index name> VISIBLE
 ALTER TABLE t ALTER INDEX i INVISIBLE, ALTER INDEX j VISIBLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                          ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
 --            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^ keyword.other.noun.sql
 --                        ^ meta.index-name.sql
 --                          ^^^^^^^^^ storage.modifier.sql
 --                                   ^ punctuation.separator.sequence.sql
+--                                     ^^^^^ keyword.other.verb.sql
+--                                           ^^^^^ keyword.other.noun.sql
 --                                                 ^ meta.index-name.sql
 --                                                   ^^^^^^^ storage.modifier.sql
+--                                                          ^ punctuation.terminator.statement.sql
 
--- ALTER TABLE <table name> ALTER { CHECK | CONSTRAINT } <constraint name> [ NOT ] ENFORCED
+-- ALTER TABLE <table name> ALTER CHECK <constraint name> NOT ENFORCED, ALTER CONSTRAINT <constraint name> ENFORCED
 ALTER TABLE t ALTER CHECK c NOT ENFORCED, ALTER CONSTRAINT d ENFORCED;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                                   ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^^ keyword.other.sql
 --                        ^ meta.constraint-name.sql
 --                          ^^^ keyword.operator.logical.sql
 --                              ^^^^^^^^ storage.modifier.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                        ^^^^^ keyword.other.verb.sql
 --                                              ^^^^^^^^^^ keyword.other.noun.sql
 --                                                         ^ meta.constraint-name.sql
 --                                                           ^^^^^^^^ storage.modifier.sql
+--                                                                   ^ punctuation.terminator.statement.sql
 
--- ALTER TABLE <table name> ALTER [ <incomplete> ] , followed by other ALTER statements
+-- ALTER TABLE <table name> ALTER (incomplete)
 ALTER TABLE t ALTER;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                 ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER INDEX <index name> (incomplete) ALTER CHECK <constraint name> (incomplete)
 ALTER TABLE t ALTER INDEX i ALTER CHECK c;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                       ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^ keyword.other.noun.sql
 --                        ^ meta.index-name.sql
 --                          ^^^^^ keyword.other.verb.sql
+--                                ^^^^^ keyword.other.sql
 --                                      ^ meta.constraint-name.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD <column name> <data type> (unterminated, followed by ALTER EVENT)
 ALTER TABLE t ADD d INT
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^ storage.type.sql
 ALTER EVENT e DISABLE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.event - meta.table
 -- ^^^ meta.statement.alter.sql - meta.event - meta.table
---    ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event.sql - meta.table
+--    ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event.sql
 --                   ^ - meta.statement - meta.event
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.event-name.sql
+--            ^^^^^^^ keyword.other.verb.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER <column name> SET DEFAULT <literal> (unterminated, followed by ALTER USER)
 ALTER TABLE t ALTER user SET DEFAULT 1
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
 --                  ^^^^ meta.column-name.sql
 --                       ^^^ keyword.other.verb.sql
+--                           ^^^^^^^ keyword.other.sql
+--                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 ALTER USER u ACCOUNT LOCK;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role - meta.table
 -- ^^^ meta.statement.alter.sql - meta.role - meta.table
 --    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --                       ^ - meta.statement - meta.role
+-- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
+--         ^ meta.role-name.sql
+--           ^^^^^^^ keyword.other.sql
+--                   ^^^^ storage.modifier.mysql
+--                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
@@ -4380,7 +4461,7 @@ VIEW
 x;
 -- <- meta.statement.alter.sql meta.view.sql
 
--- ALTER [ ALGORITHM ] MATERIALIZED [ DEFINER ] [ SQL SECURITY ] VIEW <view name> AS <query expression>
+-- ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = <user> SQL SECURITY DEFINER VIEW <view name> AS <query expression>
 ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = CURRENT_USER SQL SECURITY DEFINER VIEW v AS SELECT 1;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function-call
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call
@@ -4389,23 +4470,48 @@ ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = CURRENT_USER SQL SECURITY DEF
 --                                                                                   ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
 --                                                                                             ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                                                                                                     ^ - meta.statement - meta.view
+-- ^^ keyword.other.verb.sql
+--    ^^^^^^^^^ variable.parameter.sql
+--              ^ keyword.operator.assignment.sql
+--                ^^^^^^^^^ constant.language.sql
 --                          ^^^^^^^^^^^^ storage.modifier.sql
 --                                       ^^^^^^^ variable.parameter.sql
+--                                               ^ keyword.operator.assignment.sql
+--                                                 ^^^^^^^^^^^^ support.function.user.sql
+--                                                              ^^^ variable.parameter.sql
+--                                                                  ^^^^^^^^ variable.parameter.sql
+--                                                                           ^^^^^^^ constant.language.sql
 --                                                                                   ^^^^ keyword.other.noun.sql
 --                                                                                        ^ meta.other-name.sql
+--                                                                                          ^^ keyword.operator.assignment.as.sql
+--                                                                                             ^^^^^^ keyword.other.verb.sql
+--                                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER MATERIALIZED VIEW <view name> AS <query expression>
 ALTER MATERIALIZED VIEW v AS SELECT 1;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
 -- ^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
 --                 ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
 --                           ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                                   ^ - meta.statement - meta.view
+-- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^^ storage.modifier.sql
 --                 ^^^^ keyword.other.noun.sql
+--                      ^ meta.other-name.sql
+--                        ^^ keyword.operator.assignment.as.sql
+--                           ^^^^^^ keyword.other.verb.sql
+--                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- ALTER MATERIALIZED (incomplete)
 ALTER MATERIALIZED;
 -- <- meta.statement.alter.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^ meta.statement.alter.sql
 --                ^ - meta.statement
+-- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^^ storage.modifier.sql
+--                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
@@ -8945,12 +9051,13 @@ CREATE PROPERTY GRAPH g VERTEX TABLES (t);
 -- CREATE RESOURCE GROUP statements
 -- ----------------------------------------------------------------------------
 
--- CREATE RESOURCE GROUP <group name> TYPE = { SYSTEM | USER } VCPU = <vcpu spec> , ... THREAD_PRIORITY = <n> { ENABLE | DISABLE }
+-- CREATE RESOURCE GROUP <group name> TYPE = USER VCPU = <vcpu spec>, <n> THREAD_PRIORITY = - <n> DISABLE
 CREATE RESOURCE GROUP rg TYPE = USER VCPU = 0-3, 8 THREAD_PRIORITY = -2 DISABLE;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
 -- ^^^^ meta.statement.create.sql - meta.resource-group
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
 --                                                                             ^ - meta.statement - meta.resource-group
+-- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^ keyword.other.noun.sql
 --                    ^^ meta.other-name.sql
@@ -8958,48 +9065,79 @@ CREATE RESOURCE GROUP rg TYPE = USER VCPU = 0-3, 8 THREAD_PRIORITY = -2 DISABLE;
 --                            ^ keyword.operator.assignment.sql
 --                              ^^^^ constant.language.sql
 --                                   ^^^^ variable.parameter.sql
---                                          ^ constant.numeric.value.sql
+--                                        ^ keyword.operator.assignment.sql
+--                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                           ^ keyword.operator.arithmetic.sql
+--                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^ punctuation.separator.sequence.sql
---                                               ^ constant.numeric.value.sql
+--                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                 ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                 ^ keyword.operator.assignment.sql
+--                                                                   ^ keyword.operator.arithmetic.sql
+--                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                      ^^^^^^^ keyword.other.verb.sql
+--                                                                             ^ punctuation.terminator.statement.sql
 
 -- CREATE RESOURCE GROUP <group name> TYPE SYSTEM ENABLE (split over lines)
 CREATE RESOURCE
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
 -- ^^^^ meta.statement.create.sql - meta.resource-group
---     ^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
+--     ^^^^^^^^ meta.statement.create.sql meta.resource-group.sql keyword.other.noun.sql
+-- ^^^ keyword.other.verb.sql
 GROUP rg
 -- <- meta.statement.create.sql meta.resource-group.sql keyword.other.noun.sql
 -- ^^^^^ meta.statement.create.sql meta.resource-group.sql
+-- ^^ keyword.other.noun.sql
+--    ^^ meta.other-name.sql
 TYPE
 -- <- meta.statement.create.sql meta.resource-group.sql variable.parameter.sql
--- ^ meta.statement.create.sql meta.resource-group.sql
+-- ^ meta.statement.create.sql meta.resource-group.sql variable.parameter.sql
 SYSTEM ENABLE;
 -- <- meta.statement.create.sql meta.resource-group.sql constant.language.sql
 -- ^^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
 --           ^ - meta.statement - meta.resource-group
+-- ^^^ constant.language.sql
 --     ^^^^^^ keyword.other.verb.sql
+--           ^ punctuation.terminator.statement.sql
 
--- CREATE RESOURCE GROUP (incomplete), followed by another statement
+-- CREATE RESOURCE (incomplete)
 CREATE RESOURCE;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
 -- ^^^^ meta.statement.create.sql - meta.resource-group
---     ^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
+--     ^^^^^^^^ meta.statement.create.sql meta.resource-group.sql keyword.other.noun.sql
 --             ^ - meta.statement - meta.resource-group
+-- ^^^ keyword.other.verb.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- CREATE RESOURCE GROUP <group name> TYPE (incomplete)
 CREATE RESOURCE GROUP rg TYPE;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
 -- ^^^^ meta.statement.create.sql - meta.resource-group
 --     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
 --                           ^ - meta.statement - meta.resource-group
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^ keyword.other.noun.sql
+--              ^^^^^ keyword.other.noun.sql
+--                    ^^ meta.other-name.sql
+--                       ^^^^ variable.parameter.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- CREATE RESOURCE GROUP <group name> (unterminated)
 CREATE RESOURCE GROUP rg
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.resource-group
 -- ^^^^ meta.statement.create.sql - meta.resource-group
---     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.resource-group.sql - meta.statement.select
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^ keyword.other.noun.sql
+--              ^^^^^ keyword.other.noun.sql
+--                    ^^ meta.other-name.sql
 SELECT user;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.resource-group
--- ^^^^^^^^ meta.statement.select.sql - meta.resource-group
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.resource-group
+-- ^^^^^^^^ meta.statement.select.sql - meta.statement.create - meta.resource-group
 --         ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^ meta.column-name.sql
+--         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
@@ -9215,13 +9353,14 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1;
 -- CREATE SERVER statements
 -- ----------------------------------------------------------------------------
 
--- CREATE SERVER <server name> FOREIGN DATA WRAPPER <wrapper name> OPTIONS ( <server option> , ... )
+-- CREATE SERVER <server name> FOREIGN DATA WRAPPER <foreign data wrapper name> OPTIONS ( <server option> , ... )
 CREATE SERVER s FOREIGN DATA WRAPPER mysql OPTIONS (USER 'r', HOST 'h', DATABASE 'd', PASSWORD 'p', SOCKET 's', OWNER 'o', PORT 3306);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
 -- ^^^^ meta.statement.create.sql - meta.server
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql - meta.group
 --                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql
 --                                                                                                                                   ^ - meta.statement - meta.server - meta.group
+-- ^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.noun.sql
 --            ^ entity.name.struct.other.sql
 --              ^^^^^^^ keyword.other.noun.sql
@@ -9229,115 +9368,220 @@ CREATE SERVER s FOREIGN DATA WRAPPER mysql OPTIONS (USER 'r', HOST 'h', DATABASE
 --                           ^^^^^^^ keyword.other.noun.sql
 --                                   ^^^^^ meta.other-name.sql
 --                                         ^^^^^^^ keyword.other.sql
+--                                                 ^ punctuation.section.group.begin.sql
 --                                                  ^^^^ variable.parameter.sql
---                                                       ^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                        ^ meta.string.sql string.quoted.single.sql
+--                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                          ^ punctuation.separator.sequence.sql
 --                                                            ^^^^ variable.parameter.sql
+--                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                  ^ meta.string.sql string.quoted.single.sql
+--                                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                    ^ punctuation.separator.sequence.sql
 --                                                                      ^^^^^^^^ variable.parameter.sql
+--                                                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                ^ meta.string.sql string.quoted.single.sql
+--                                                                                 ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                  ^ punctuation.separator.sequence.sql
 --                                                                                    ^^^^^^^^ variable.parameter.sql
+--                                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                              ^ meta.string.sql string.quoted.single.sql
+--                                                                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                ^ punctuation.separator.sequence.sql
 --                                                                                                  ^^^^^^ variable.parameter.sql
+--                                                                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                          ^ meta.string.sql string.quoted.single.sql
+--                                                                                                           ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                            ^ punctuation.separator.sequence.sql
 --                                                                                                              ^^^^^ variable.parameter.sql
+--                                                                                                                    ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                                     ^ meta.string.sql string.quoted.single.sql
+--                                                                                                                      ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                                       ^ punctuation.separator.sequence.sql
 --                                                                                                                         ^^^^ variable.parameter.sql
---                                                                                                                              ^^^^ constant.numeric.value.sql
+--                                                                                                                              ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                  ^ punctuation.section.group.end.sql
+--                                                                                                                                   ^ punctuation.terminator.statement.sql
 
--- CREATE SERVER <server name> (incomplete)
+-- CREATE SERVER <server name> FOREIGN (incomplete)
 CREATE SERVER s FOREIGN;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
 -- ^^^^ meta.statement.create.sql - meta.server
 --     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql
 --                     ^ - meta.statement - meta.server
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^ keyword.other.noun.sql
+--            ^ entity.name.struct.other.sql
 --              ^^^^^^^ keyword.other.noun.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- CREATE SERVER <server name> OPTIONS (incomplete list)
 CREATE SERVER s OPTIONS (USER 'r';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
 -- ^^^^ meta.statement.create.sql - meta.server
 --     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql - meta.group
 --                      ^^^^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql
 --                               ^ - meta.statement - meta.server - meta.group
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^ keyword.other.noun.sql
+--            ^ entity.name.struct.other.sql
+--              ^^^^^^^ keyword.other.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^ variable.parameter.sql
+--                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^ meta.string.sql string.quoted.single.sql
+--                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- CREATE SERVER <server name> OPTIONS ( <server option> ) (unterminated)
 CREATE SERVER s OPTIONS (USER 'r')
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
 -- ^^^^ meta.statement.create.sql - meta.server
 --     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql - meta.group
---                      ^^^^^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql
+--                      ^^^^^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql - meta.statement.select
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^ keyword.other.noun.sql
+--            ^ entity.name.struct.other.sql
+--              ^^^^^^^ keyword.other.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^ variable.parameter.sql
+--                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^ meta.string.sql string.quoted.single.sql
+--                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                               ^ punctuation.section.group.end.sql
 SELECT 1;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.server
--- ^^^^^ meta.statement.select.sql - meta.server
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.server - meta.group
+-- ^^^^^ meta.statement.select.sql - meta.statement.create - meta.server - meta.group
 --      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
 
--- CREATE SERVER <server name> OPTIONS (incomplete), reserved word in the options
+-- CREATE SERVER <server name> OPTIONS (incomplete)
 CREATE SERVER s OPTIONS;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
 -- ^^^^ meta.statement.create.sql - meta.server
 --     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql
 --                     ^ - meta.statement - meta.server
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^ keyword.other.noun.sql
+--            ^ entity.name.struct.other.sql
 --              ^^^^^^^ keyword.other.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- CREATE SERVER <server name> OPTIONS ( <server option> <reserved word> )
 CREATE SERVER s OPTIONS (USER 'a' SELECT);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
 -- ^^^^ meta.statement.create.sql - meta.server
 --     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql - meta.group
 --                      ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql
 --                                       ^ - meta.statement - meta.server - meta.group
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^ keyword.other.noun.sql
+--            ^ entity.name.struct.other.sql
+--              ^^^^^^^ keyword.other.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^ variable.parameter.sql
+--                            ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                             ^ meta.string.sql string.quoted.single.sql
+--                              ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^^^^^^ keyword.other.sql
+--                                      ^ punctuation.section.group.end.sql
+--                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE SPATIAL REFERENCE SYSTEM statements
 -- ----------------------------------------------------------------------------
 
--- CREATE [ OR REPLACE ] SPATIAL REFERENCE SYSTEM [ IF NOT EXISTS ] <srid> <srs attribute> ...
+-- CREATE OR REPLACE SPATIAL REFERENCE SYSTEM <srid> NAME <string literal> ORGANIZATION <string literal> IDENTIFIED BY <unsigned integer> DEFINITION <string literal> DESCRIPTION <string literal>
 CREATE OR REPLACE SPATIAL REFERENCE SYSTEM 4120 NAME 'Greek' ORGANIZATION 'EPSG' IDENTIFIED BY 4120 DEFINITION 'x' DESCRIPTION 'd';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.spatial-reference-system
 -- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.spatial-reference-system
 --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
 --                                                                                                                                ^ - meta.statement - meta.spatial-reference-system
+-- ^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
 --        ^^^^^^^ keyword.other.verb.sql
 --                ^^^^^^^ keyword.other.noun.sql
 --                        ^^^^^^^^^ keyword.other.noun.sql
 --                                  ^^^^^^ keyword.other.noun.sql
---                                         ^^^^ constant.numeric.value.sql
+--                                         ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^^^^ variable.parameter.sql
---                                                   ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                    ^^^^^ meta.string.sql string.quoted.single.sql
+--                                                         ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                           ^^^^^^^^^^^^ variable.parameter.sql
+--                                                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                         ^^^^ meta.string.sql string.quoted.single.sql
+--                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                               ^^^^^^^^^^ keyword.other.sql
 --                                                                                          ^^ keyword.other.sql
---                                                                                             ^^^^ constant.numeric.value.sql
+--                                                                                             ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                  ^^^^^^^^^^ variable.parameter.sql
+--                                                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                              ^ meta.string.sql string.quoted.single.sql
+--                                                                                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                                 ^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                             ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                                              ^ meta.string.sql string.quoted.single.sql
+--                                                                                                                               ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                                                ^ punctuation.terminator.statement.sql
 
--- CREATE SPATIAL REFERENCE SYSTEM IF NOT EXISTS <srid> (split over lines)
+-- CREATE SPATIAL REFERENCE SYSTEM IF NOT EXISTS <srid> NAME <string literal> (split over lines)
 CREATE SPATIAL
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.spatial-reference-system
 -- ^^^^ meta.statement.create.sql - meta.spatial-reference-system
 --     ^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql keyword.other.noun.sql
+-- ^^^ keyword.other.verb.sql
 REFERENCE
 -- <- meta.statement.create.sql meta.spatial-reference-system.sql keyword.other.noun.sql
--- ^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
+-- ^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql keyword.other.noun.sql
 SYSTEM IF NOT EXISTS 4120
 -- <- meta.statement.create.sql meta.spatial-reference-system.sql keyword.other.noun.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
+-- ^^^ keyword.other.noun.sql
 --     ^^ keyword.control.conditional.if.sql
 --        ^^^ keyword.operator.logical.sql
 --            ^^^^^^ support.function.sql
---                   ^^^^ constant.numeric.value.sql
+--                   ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 NAME 'x';
 -- <- meta.statement.create.sql meta.spatial-reference-system.sql variable.parameter.sql
 -- ^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
 --      ^ - meta.statement - meta.spatial-reference-system
+-- ^ variable.parameter.sql
+--   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--    ^ meta.string.sql string.quoted.single.sql
+--     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--      ^ punctuation.terminator.statement.sql
 
--- CREATE SPATIAL REFERENCE SYSTEM (incomplete)
+-- CREATE SPATIAL REFERENCE (incomplete)
 CREATE SPATIAL REFERENCE;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.spatial-reference-system
 -- ^^^^ meta.statement.create.sql - meta.spatial-reference-system
 --     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
 --                      ^ - meta.statement - meta.spatial-reference-system
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^ keyword.other.noun.sql
 --             ^^^^^^^^^ keyword.other.noun.sql
+--                      ^ punctuation.terminator.statement.sql
+
+-- CREATE SPATIAL REFERENCE SYSTEM (unterminated)
 CREATE SPATIAL REFERENCE SYSTEM
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.spatial-reference-system
 -- ^^^^ meta.statement.create.sql - meta.spatial-reference-system
---     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.spatial-reference-system.sql - meta.statement.select
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^ keyword.other.noun.sql
+--             ^^^^^^^^^ keyword.other.noun.sql
+--                       ^^^^^^ keyword.other.noun.sql
 SELECT 1;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.spatial-reference-system
--- ^^^^^ meta.statement.select.sql - meta.spatial-reference-system
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.create - meta.spatial-reference-system
+-- ^^^^^ meta.statement.select.sql - meta.statement.create - meta.spatial-reference-system
 --      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLE statements
@@ -12780,18 +13024,76 @@ CREATE MATERIALIZED VIEW v AS SELECT 1;
 --                  ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                            ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                    ^ - meta.statement - meta.view
+-- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^ storage.modifier.sql
 --                  ^^^^ keyword.other.noun.sql
 --                       ^ entity.name.struct.other.sql
+--                         ^^ keyword.operator.assignment.as.sql
 --                            ^^^^^^ keyword.other.verb.sql
+--                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                    ^ punctuation.terminator.statement.sql
 
--- CREATE [ OR REPLACE ] [ ALGORITHM ] MATERIALIZED [ DEFINER ] [ SQL SECURITY ] VIEW ... (split over lines)
+-- CREATE MATERIALIZED VIEW <view name> ( <column name> , ... ) AS <query expression> (split over lines)
+CREATE MATERIALIZED
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^^ storage.modifier.sql
+VIEW v (a, b)
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql - meta.group
+-- ^^^^ meta.statement.create.sql meta.view.sql - meta.group
+--     ^^^^^^ meta.statement.create.sql meta.view.sql meta.group.sql
+-- ^ keyword.other.noun.sql
+--   ^ entity.name.struct.other.sql
+--     ^ punctuation.section.group.begin.sql
+--      ^ meta.column-name.sql variable.other.member.declaration.sql
+--       ^ punctuation.separator.sequence.sql
+--         ^ meta.column-name.sql variable.other.member.declaration.sql
+--          ^ punctuation.section.group.end.sql
+AS SELECT 1, 2;
+-- <- meta.statement.create.sql meta.view.sql keyword.operator.assignment.as.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--            ^ - meta.statement - meta.view
+-- ^^^^^^ keyword.other.verb.sql
+--        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--         ^ punctuation.separator.sequence.sql
+--           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--            ^ punctuation.terminator.statement.sql
+
+-- CREATE MATERIALIZED DEFINER = <user> VIEW <view name> AS <query expression>
+CREATE MATERIALIZED DEFINER = u@h VIEW v AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
+--                                ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                                          ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                                  ^ - meta.statement - meta.view
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^^ storage.modifier.sql
+--                  ^^^^^^^ variable.parameter.sql
+--                          ^ keyword.operator.assignment.sql
+--                            ^ meta.role-name.sql
+--                             ^ meta.role-name.sql punctuation.accessor.at.sql
+--                              ^ meta.role-name.sql
+--                                ^^^^ keyword.other.noun.sql
+--                                     ^ entity.name.struct.other.sql
+--                                       ^^ keyword.operator.assignment.as.sql
+--                                          ^^^^^^ keyword.other.verb.sql
+--                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                  ^ punctuation.terminator.statement.sql
+
+-- CREATE OR REPLACE ALGORITHM = MERGE MATERIALIZED DEFINER = <user> SQL SECURITY INVOKER VIEW <view name> AS <query expression>
 CREATE OR REPLACE ALGORITHM = MERGE
 -- <- meta.statement.create.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- ^^^ keyword.other.verb.sql
+--     ^^ keyword.other.sql
+--        ^^^^^^^ keyword.other.verb.sql
+--                ^^^^^^^^^ variable.parameter.sql
+--                          ^ keyword.operator.assignment.sql
+--                            ^^^^^ constant.language.sql
 MATERIALIZED
 -- <- meta.statement.create.sql storage.modifier.sql
--- ^^^^^^^^^ meta.statement.create.sql
+-- ^^^^^^^^^ meta.statement.create.sql storage.modifier.sql
 DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v AS SELECT 1;
 -- <- meta.statement.create.sql variable.parameter.sql - meta.function-call
 -- ^^^^^^^ meta.statement.create.sql - meta.function-call
@@ -12800,15 +13102,27 @@ DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v AS SELECT 1;
 --                                          ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                                                    ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                                            ^ - meta.statement - meta.view
+-- ^^^^ variable.parameter.sql
+--      ^ keyword.operator.assignment.sql
+--        ^^^^^^^^^^^^ support.function.user.sql
+--                     ^^^ variable.parameter.sql
+--                         ^^^^^^^^ variable.parameter.sql
+--                                  ^^^^^^^ constant.language.sql
 --                                          ^^^^ keyword.other.noun.sql
 --                                               ^ entity.name.struct.other.sql
+--                                                 ^^ keyword.operator.assignment.as.sql
+--                                                    ^^^^^^ keyword.other.verb.sql
+--                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                            ^ punctuation.terminator.statement.sql
 
 -- CREATE MATERIALIZED (incomplete)
 CREATE MATERIALIZED;
 -- <- meta.statement.create.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^ meta.statement.create.sql
 --                 ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^ storage.modifier.sql
+--                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
@@ -13499,31 +13813,56 @@ DROP PROPERTY GRAPH g;
 -- DROP RESOURCE GROUP statements
 -- ----------------------------------------------------------------------------
 
--- DROP RESOURCE GROUP <group name> [ FORCE ]
+-- DROP RESOURCE GROUP <group name> FORCE
 DROP RESOURCE GROUP rg FORCE;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
 -- ^^ meta.statement.drop.sql - meta.resource-group
 --   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.resource-group.sql
 --                          ^ - meta.statement - meta.resource-group
+-- ^ keyword.other.verb.sql
 --   ^^^^^^^^ keyword.other.noun.sql
 --            ^^^^^ keyword.other.noun.sql
 --                  ^^ meta.other-name.sql
 --                     ^^^^^ storage.modifier.mysql
+--                          ^ punctuation.terminator.statement.sql
 
--- DROP RESOURCE GROUP (incomplete), followed by another statement
-DROP RESOURCE;
--- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
--- ^^ meta.statement.drop.sql - meta.resource-group
---   ^^^^^^^^ meta.statement.drop.sql meta.resource-group.sql
---           ^ - meta.statement - meta.resource-group
-DROP RESOURCE GROUP rg
+-- DROP RESOURCE GROUP <group name>
+DROP RESOURCE GROUP rg;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
 -- ^^ meta.statement.drop.sql - meta.resource-group
 --   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.resource-group.sql
+--                    ^ - meta.statement - meta.resource-group
+-- ^ keyword.other.verb.sql
+--   ^^^^^^^^ keyword.other.noun.sql
+--            ^^^^^ keyword.other.noun.sql
+--                  ^^ meta.other-name.sql
+--                    ^ punctuation.terminator.statement.sql
+
+-- DROP RESOURCE (incomplete)
+DROP RESOURCE;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
+-- ^^ meta.statement.drop.sql - meta.resource-group
+--   ^^^^^^^^ meta.statement.drop.sql meta.resource-group.sql keyword.other.noun.sql
+--           ^ - meta.statement - meta.resource-group
+-- ^ keyword.other.verb.sql
+--           ^ punctuation.terminator.statement.sql
+
+-- DROP RESOURCE GROUP <group name> (unterminated)
+DROP RESOURCE GROUP rg
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.resource-group
+-- ^^ meta.statement.drop.sql - meta.resource-group
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.resource-group.sql - meta.statement.select
+-- ^ keyword.other.verb.sql
+--   ^^^^^^^^ keyword.other.noun.sql
+--            ^^^^^ keyword.other.noun.sql
+--                  ^^ meta.other-name.sql
 SELECT force;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.resource-group
--- ^^^^^^^^^ meta.statement.select.sql - meta.resource-group
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.drop - meta.resource-group
+-- ^^^^^^^^^ meta.statement.select.sql - meta.statement.drop - meta.resource-group
 --          ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^ meta.column-name.sql
+--          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP SEQUENCE statements
@@ -13545,61 +13884,81 @@ DROP SEQUENCE IF EXISTS s;
 -- DROP SERVER statements
 -- ----------------------------------------------------------------------------
 
--- DROP SERVER [ IF EXISTS ] <server name>
+-- DROP SERVER IF EXISTS <server name>
 DROP SERVER IF EXISTS s;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.server
 -- ^^ meta.statement.drop.sql - meta.server
 --   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.server.sql
 --                     ^ - meta.statement - meta.server
+-- ^ keyword.other.verb.sql
 --   ^^^^^^ keyword.other.noun.sql
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^^^^ support.function.sql
 --                    ^ meta.other-name.sql
+--                     ^ punctuation.terminator.statement.sql
 
--- DROP SERVER (incomplete), DROP SERVER <server name> followed by another statement
+-- DROP SERVER (incomplete)
 DROP SERVER;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.server
 -- ^^ meta.statement.drop.sql - meta.server
---   ^^^^^^ meta.statement.drop.sql meta.server.sql
+--   ^^^^^^ meta.statement.drop.sql meta.server.sql keyword.other.noun.sql
 --         ^ - meta.statement - meta.server
+-- ^ keyword.other.verb.sql
+--         ^ punctuation.terminator.statement.sql
+
+-- DROP SERVER <server name> (unterminated)
 DROP SERVER s
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.server
 -- ^^ meta.statement.drop.sql - meta.server
---   ^^^^^^^^ meta.statement.drop.sql meta.server.sql
+--   ^^^^^^^^ meta.statement.drop.sql meta.server.sql - meta.statement.select
+-- ^ keyword.other.verb.sql
+--   ^^^^^^ keyword.other.noun.sql
+--          ^ meta.other-name.sql
 SELECT 1;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.server
--- ^^^^^ meta.statement.select.sql - meta.server
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.drop - meta.server
+-- ^^^^^ meta.statement.select.sql - meta.statement.drop - meta.server
 --      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP SPATIAL REFERENCE SYSTEM statements
 -- ----------------------------------------------------------------------------
 
--- DROP SPATIAL REFERENCE SYSTEM [ IF EXISTS ] <srid>
+-- DROP SPATIAL REFERENCE SYSTEM IF EXISTS <srid>
 DROP SPATIAL REFERENCE SYSTEM IF EXISTS 4120;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.spatial-reference-system
 -- ^^ meta.statement.drop.sql - meta.spatial-reference-system
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql
 --                                          ^ - meta.statement - meta.spatial-reference-system
+-- ^ keyword.other.verb.sql
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^ keyword.other.noun.sql
 --                     ^^^^^^ keyword.other.noun.sql
 --                            ^^ keyword.control.conditional.if.sql
 --                               ^^^^^^ support.function.sql
---                                      ^^^^ constant.numeric.value.sql
+--                                      ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                          ^ punctuation.terminator.statement.sql
 
--- DROP SPATIAL REFERENCE SYSTEM (incomplete), followed by another statement
+-- DROP SPATIAL REFERENCE SYSTEM (unterminated, split over lines)
 DROP SPATIAL
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.spatial-reference-system
 -- ^^ meta.statement.drop.sql - meta.spatial-reference-system
---   ^^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql
+--   ^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql keyword.other.noun.sql
+-- ^ keyword.other.verb.sql
 REFERENCE SYSTEM
--- <- meta.statement.drop.sql meta.spatial-reference-system.sql keyword.other.noun.sql
--- ^^^^^^^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql
+-- <- meta.statement.drop.sql meta.spatial-reference-system.sql keyword.other.noun.sql - meta.statement.select
+-- ^^^^^^^^^^^^^ meta.statement.drop.sql meta.spatial-reference-system.sql - meta.statement.select
+-- ^^^^^^ keyword.other.noun.sql
+--        ^^^^^^ keyword.other.noun.sql
 SELECT 1;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.spatial-reference-system
--- ^^^^^ meta.statement.select.sql - meta.spatial-reference-system
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.drop - meta.spatial-reference-system
+-- ^^^^^ meta.statement.select.sql - meta.statement.drop - meta.spatial-reference-system
 --      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSFORM statements
