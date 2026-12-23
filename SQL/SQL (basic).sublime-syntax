@@ -7214,7 +7214,7 @@ contexts:
   inside-like-single-quoted-string-caret-escape:
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: \^.
+    - match: \^(?!{{single_quote}}).
       scope: constant.character.escape.sql
     - include: inside-like-single-quoted-string
 
@@ -7243,7 +7243,7 @@ contexts:
   inside-like-single-quoted-string-hash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: '#.'
+    - match: '#(?!{{single_quote}}).'
       scope: constant.character.escape.sql
     - include: inside-like-single-quoted-string
 
@@ -7272,7 +7272,7 @@ contexts:
   inside-like-single-quoted-string-slash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: \\.
+    - match: (?!{{single_quote}})\\.
       scope: constant.character.escape.sql
     - include: inside-like-single-quoted-string
 
@@ -8792,7 +8792,7 @@ contexts:
   inside-backtick-quoted-identifier-part:
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
-    - match: '{{backtick_quote}}{2}'
+    - match: '(?:{{backtick_quote}}){2}'
       scope: constant.character.escape.sql
     - match: '{{backtick_quote}}'
       scope: punctuation.definition.identifier.end.sql
@@ -8901,7 +8901,7 @@ contexts:
     - meta_include_prototype: false
     # <doublequote symbol> ::= ""
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#doublequote-symbol
-    - match: '{{double_quote}}{2}'
+    - match: '(?:{{double_quote}}){2}'
       scope: constant.character.escape.sql
     - match: '{{double_quote}}'
       scope: punctuation.definition.identifier.end.sql
@@ -9397,7 +9397,7 @@ contexts:
   single-quoted-string-escapes:
     # <quote symbol> ::= ' '
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#quote-symbol
-    - match: '{{single_quote}}{2}'
+    - match: '(?:{{single_quote}}){2}'
       scope: constant.character.escape.sql
 
   string-escapes:
@@ -9880,7 +9880,7 @@ variables:
   # one part of it: dialects add their delimiters
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
-    | {{double_quote}}(?:[^"]|{{double_quote}}{2})*{{double_quote}} )
+    | {{double_quote}}(?:[^"]|(?:{{double_quote}}){2})*{{double_quote}} )
   # the begin of a name: reserved words are never names
   name_begin: '{{non_reserved_begin}}{{identifier_begin}}'
   # the begin of a token which is no reserved word (a quote, punctuation or another word)

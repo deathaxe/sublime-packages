@@ -1,0 +1,9 @@
+%YAML 1.2
+---
+scope: source.sql.embedded.escaped-quotes-tsql-test
+version: 2
+hidden: true
+
+extends:
+  - Packages/SQL/TSQL.sublime-syntax
+  - Test Escaped Quotes.sublime-syntax

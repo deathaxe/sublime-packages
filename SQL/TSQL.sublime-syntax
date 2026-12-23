@@ -8999,7 +8999,7 @@ contexts:
   tsql-inside-double-quoted-option-value:
     - meta_include_prototype: false
     - meta_scope: constant.other.sql
-    - match: '{{double_quote}}{2}'
+    - match: '(?:{{double_quote}}){2}'
       scope: constant.character.escape.sql
     - match: '{{double_quote}}'
       scope: punctuation.definition.constant.end.sql
@@ -9465,7 +9465,7 @@ variables:
   identifier_begin: (?={{enclosed_identifier_start}}|{{double_quote}}|{{simple_identifier_start}}|{{interpolation_start}})
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
-    | {{double_quote}}(?:[^"]|{{double_quote}}{2})*{{double_quote}}
+    | {{double_quote}}(?:[^"]|(?:{{double_quote}}){2})*{{double_quote}}
     | {{enclosed_identifier_start}}(?:[^\]]|{{enclosed_identifier_end}}{2})*{{enclosed_identifier_end}} )
   enclosed_identifier_start: \[
   enclosed_identifier_end: \]
@@ -9478,7 +9478,7 @@ variables:
   binary_integer_prefix: (?!)
   decimal_digits: \d+
   octal_integer_prefix: (?!)
-  string_escape: (?:{{single_quote}}{2})
+  string_escape: (?:(?:{{single_quote}}){2})
 
 ###[ OBJECT TYPES ]############################################################
 

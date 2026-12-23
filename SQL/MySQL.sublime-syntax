@@ -4455,7 +4455,7 @@ contexts:
 
   mysql-double-quoted-string-escapes:
     # " " inside a double-quoted string
-    - match: '{{double_quote}}{2}'
+    - match: '(?:{{double_quote}}){2}'
       scope: constant.character.escape.sql
 
   mysql-single-quoted-bit-strings:
@@ -4547,13 +4547,13 @@ contexts:
 
   pop-before-delimiter:
     # $$ as custom statement delimiter ends statements like ; does
-    - match: (?={{dollar_quote}}{2})
+    - match: (?=(?:{{dollar_quote}}){2})
       pop: 1
 
   statement-terminators:
     # $$ as custom statement delimiter, see <delimiter command>
     - meta_append: true
-    - match: '{{dollar_quote}}{2}'
+    - match: '(?:{{dollar_quote}}){2}'
       scope: punctuation.terminator.mysql
 
 ###[ VARIABLES ]###############################################################
@@ -4736,8 +4736,8 @@ variables:
   identifier_begin: (?={{backtick_quote}}|{{double_quote}}|{{simple_identifier_start}}|{{interpolation_start}})
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
-    | {{backtick_quote}}(?:[^`]|{{backtick_quote}}{2})*{{backtick_quote}}
-    | {{double_quote}}(?:[^"]|{{double_quote}}{2})*{{double_quote}} )
+    | {{backtick_quote}}(?:[^`]|(?:{{backtick_quote}}){2})*{{backtick_quote}}
+    | {{double_quote}}(?:[^"]|(?:{{double_quote}}){2})*{{double_quote}} )
   # unquoted names may contain $ and start with digits, but do not consist of
   # digits only; $$ is no part of them (see <delimiter command>)
   simple_identifier_start: (?:\d*[[:alpha:]_]|\$(?=[[:alnum:]_]))
