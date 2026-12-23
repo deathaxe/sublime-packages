@@ -1,0 +1,3 @@
+# exclude extended embedding tests from final .sublime-package files
+tests/embedding/    export-ignore
+.gitattributes      export-ignore
