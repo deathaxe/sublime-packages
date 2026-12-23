@@ -67,7 +67,8 @@ contexts:
 
   mysql-create-view-option:
     # <create view statement> ::= CREATE [ OR REPLACE ] [ ALGORITHM = <view algorithm> ]
-    #   [ <definer clause> ] [ <sql security clause> ] VIEW [ IF NOT EXISTS ] <view name>
+    #   [ MATERIALIZED ] [ <definer clause> ] [ <sql security clause> ]
+    #   VIEW [ IF NOT EXISTS ] <view name>
     #   [ <view column list> ] AS <query expression> [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
     # <create json duality view statement> ::= CREATE [ OR REPLACE ]
     #   [ ALGORITHM = { UNDEFINED | MERGE } ] [ <definer clause> ] [ <sql security clause> ]
@@ -83,6 +84,9 @@ contexts:
       set:
         - mysql-maybe-create-view-definer
         - mysql-maybe-algorithm-assignment
+    - match: \b(?i:materialized)\b
+      scope: storage.modifier.sql
+      set: mysql-maybe-create-view-definer
     # <definer clause> ::= DEFINER = <role name>
     #   (precedes PROCEDURE | FUNCTION | TRIGGER | EVENT | [ JSON [ RELATIONAL ] DUALITY ] VIEW)
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
@@ -599,6 +603,8 @@ contexts:
         - inside-column-declaration-list
 
   mysql-maybe-create-view-definer:
+    - match: \b(?i:materialized)\b
+      scope: storage.modifier.sql
     - match: \b(?i:definer)\b
       scope: variable.parameter.sql
       set:
@@ -828,7 +834,8 @@ contexts:
 ###[ DDL ALTER EVENT OR VIEW STATEMENTS ]######################################
 
   mysql-alter-event-or-view:
-    # <alter view statement> ::= ALTER [ ALGORITHM = <view algorithm> ] [ <definer clause> ]
+    # <alter view statement> ::= ALTER [ ALGORITHM = <view algorithm> ] [ MATERIALIZED ]
+    #   [ <definer clause> ]
     #   [ <sql security clause> ] VIEW <view name> [ <view column list> ] AS <query expression>
     #   [ WITH [ CASCADED | LOCAL ] CHECK OPTION ]
     # <alter json duality view statement> ::= ALTER [ ALGORITHM = <view algorithm> ]
@@ -841,6 +848,9 @@ contexts:
       set:
         - mysql-maybe-alter-view-definer
         - mysql-maybe-algorithm-assignment
+    - match: \b(?i:materialized)\b
+      scope: storage.modifier.sql
+      set: mysql-maybe-alter-view-definer
     # see <definer clause>, <alter event statement>, <alter view statement>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
     - match: \b(?i:definer)\b
@@ -859,6 +869,8 @@ contexts:
     - include: mysql-maybe-alter-view-security
 
   mysql-maybe-alter-view-definer:
+    - match: \b(?i:materialized)\b
+      scope: storage.modifier.sql
     - match: \b(?i:definer)\b
       scope: variable.parameter.sql
       set:

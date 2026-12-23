@@ -4380,6 +4380,33 @@ VIEW
 x;
 -- <- meta.statement.alter.sql meta.view.sql
 
+-- ALTER [ ALGORITHM ] MATERIALIZED [ DEFINER ] [ SQL SECURITY ] VIEW <view name> AS <query expression>
+ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = CURRENT_USER SQL SECURITY DEFINER VIEW v AS SELECT 1;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call
+--                                                 ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function-call.sql
+--                                                              ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call - meta.view
+--                                                                                   ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
+--                                                                                             ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
+--                                                                                                     ^ - meta.statement - meta.view
+--                          ^^^^^^^^^^^^ storage.modifier.sql
+--                                       ^^^^^^^ variable.parameter.sql
+--                                                                                   ^^^^ keyword.other.noun.sql
+--                                                                                        ^ meta.other-name.sql
+ALTER MATERIALIZED VIEW v AS SELECT 1;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+-- ^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
+--                 ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
+--                           ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
+--                                   ^ - meta.statement - meta.view
+--    ^^^^^^^^^^^^ storage.modifier.sql
+--                 ^^^^ keyword.other.noun.sql
+ALTER MATERIALIZED;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                ^ - meta.statement
+--    ^^^^^^^^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
 -- ----------------------------------------------------------------------------
@@ -12745,6 +12772,43 @@ VIEW
 -- ^ meta.statement.create.sql meta.view.sql
 x;
 -- <- meta.statement.create.sql meta.view.sql
+
+-- CREATE MATERIALIZED VIEW <view name> AS <query expression>
+CREATE MATERIALIZED VIEW v AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
+--                  ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                            ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                    ^ - meta.statement - meta.view
+--     ^^^^^^^^^^^^ storage.modifier.sql
+--                  ^^^^ keyword.other.noun.sql
+--                       ^ entity.name.struct.other.sql
+--                            ^^^^^^ keyword.other.verb.sql
+
+-- CREATE [ OR REPLACE ] [ ALGORITHM ] MATERIALIZED [ DEFINER ] [ SQL SECURITY ] VIEW ... (split over lines)
+CREATE OR REPLACE ALGORITHM = MERGE
+-- <- meta.statement.create.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+MATERIALIZED
+-- <- meta.statement.create.sql storage.modifier.sql
+-- ^^^^^^^^^ meta.statement.create.sql
+DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v AS SELECT 1;
+-- <- meta.statement.create.sql variable.parameter.sql - meta.function-call
+-- ^^^^^^^ meta.statement.create.sql - meta.function-call
+--        ^^^^^^^^^^^^^ meta.statement.create.sql meta.function-call.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.view
+--                                          ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                                                    ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                                            ^ - meta.statement - meta.view
+--                                          ^^^^ keyword.other.noun.sql
+--                                               ^ entity.name.struct.other.sql
+
+-- CREATE MATERIALIZED (incomplete)
+CREATE MATERIALIZED;
+-- <- meta.statement.create.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.create.sql
+--                 ^ - meta.statement
+--     ^^^^^^^^^^^^ storage.modifier.sql
 
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
