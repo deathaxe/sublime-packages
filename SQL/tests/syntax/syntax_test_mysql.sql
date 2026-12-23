@@ -1287,6 +1287,22 @@ SELECT CAST(a AS CHAR ASCII), CAST(b AS CHAR(3) UNICODE) FROM t;
 --                                                     ^ punctuation.section.arguments.end.sql
 --                                                       ^^^^ keyword.other.sql
 
+-- <group concat function> ::= GROUP_CONCAT ( [ DISTINCT ] <expression> [ , ... ]
+--   [ ORDER BY <sort specification list> ] [ SEPARATOR <string literal> ] )
+SELECT GROUP_CONCAT(DISTINCT a ORDER BY a DESC SEPARATOR ';') FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                  ^ - meta.statement
+--                 ^ punctuation.section.arguments.begin.sql
+--                  ^^^^^^^^ keyword.other.sql
+--                                             ^^^^^^^^^ keyword.other.sql - meta.column-name
+--                                                       ^^^ meta.string.sql string.quoted.single.sql
+--                                                          ^ punctuation.section.arguments.end.sql
+--                                                            ^^^^ keyword.other.sql
+
 -- <bit value literal> ::= b ' { 0 | 1 } ... ' (invalid digit)
 SELECT b'0102';
 -- <- meta.statement.select.sql keyword.other.verb.sql
