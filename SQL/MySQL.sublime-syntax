@@ -85,8 +85,8 @@ contexts:
         - mysql-maybe-create-view-definer
         - mysql-maybe-algorithm-assignment
     - match: \b(?i:materialized)\b
-      scope: storage.modifier.sql
-      set: mysql-maybe-create-view-definer
+      scope: meta.view.sql keyword.other.noun.sql
+      set: mysql-maybe-create-materialized-view
     # <definer clause> ::= DEFINER = <role name>
     #   (precedes PROCEDURE | FUNCTION | TRIGGER | EVENT | [ JSON [ RELATIONAL ] DUALITY ] VIEW)
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
@@ -604,13 +604,19 @@ contexts:
 
   mysql-maybe-create-view-definer:
     - match: \b(?i:materialized)\b
-      scope: storage.modifier.sql
+      scope: meta.view.sql keyword.other.noun.sql
+      set: mysql-maybe-create-materialized-view
     - match: \b(?i:definer)\b
       scope: variable.parameter.sql
       set:
         - mysql-maybe-create-view-security
         - mysql-maybe-user-assignment
     - include: mysql-maybe-create-view-security
+
+  mysql-maybe-create-materialized-view:
+    # [ <definer clause> ] [ <sql security clause> ] may follow MATERIALIZED
+    - meta_content_scope: meta.view.sql
+    - include: mysql-maybe-create-view-definer
 
   mysql-maybe-create-view-security:
     # see <sql security clause>
@@ -849,8 +855,8 @@ contexts:
         - mysql-maybe-alter-view-definer
         - mysql-maybe-algorithm-assignment
     - match: \b(?i:materialized)\b
-      scope: storage.modifier.sql
-      set: mysql-maybe-alter-view-definer
+      scope: meta.view.sql keyword.other.noun.sql
+      set: mysql-maybe-alter-materialized-view
     # see <definer clause>, <alter event statement>, <alter view statement>
     # https://dev.mysql.com/doc/refman/26.10/en/alter-event.html
     - match: \b(?i:definer)\b
@@ -870,13 +876,19 @@ contexts:
 
   mysql-maybe-alter-view-definer:
     - match: \b(?i:materialized)\b
-      scope: storage.modifier.sql
+      scope: meta.view.sql keyword.other.noun.sql
+      set: mysql-maybe-alter-materialized-view
     - match: \b(?i:definer)\b
       scope: variable.parameter.sql
       set:
         - mysql-maybe-alter-view-security
         - mysql-maybe-user-assignment
     - include: mysql-maybe-alter-view-security
+
+  mysql-maybe-alter-materialized-view:
+    # see <alter view statement>: MATERIALIZED [ <definer clause> ] [ <sql security clause> ]
+    - meta_content_scope: meta.view.sql
+    - include: mysql-maybe-alter-view-definer
 
   mysql-maybe-alter-view-security:
     - match: \b(?i:sql)\b

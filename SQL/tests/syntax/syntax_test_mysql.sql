@@ -4463,8 +4463,10 @@ x;
 
 -- ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = <user> SQL SECURITY DEFINER VIEW <view name> AS <query expression>
 ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = CURRENT_USER SQL SECURITY DEFINER VIEW v AS SELECT 1;
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function-call
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
+--                          ^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                                       ^^^^^^^^^^ meta.statement.alter.sql - meta.view - meta.function-call
 --                                                 ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function-call.sql
 --                                                              ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.function-call - meta.view
 --                                                                                   ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
@@ -4474,7 +4476,7 @@ ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = CURRENT_USER SQL SECURITY DEF
 --    ^^^^^^^^^ variable.parameter.sql
 --              ^ keyword.operator.assignment.sql
 --                ^^^^^^^^^ constant.language.sql
---                          ^^^^^^^^^^^^ storage.modifier.sql
+--                          ^^^^^^^^^^^^ keyword.other.noun.sql
 --                                       ^^^^^^^ variable.parameter.sql
 --                                               ^ keyword.operator.assignment.sql
 --                                                 ^^^^^^^^^^^^ support.function.user.sql
@@ -4491,12 +4493,12 @@ ALTER ALGORITHM = TEMPTABLE MATERIALIZED DEFINER = CURRENT_USER SQL SECURITY DEF
 -- ALTER MATERIALIZED VIEW <view name> AS <query expression>
 ALTER MATERIALIZED VIEW v AS SELECT 1;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
--- ^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
---                 ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
+-- ^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
 --                           ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
 --                                   ^ - meta.statement - meta.view
 -- ^^ keyword.other.verb.sql
---    ^^^^^^^^^^^^ storage.modifier.sql
+--    ^^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^ keyword.other.noun.sql
 --                      ^ meta.other-name.sql
 --                        ^^ keyword.operator.assignment.as.sql
@@ -4506,11 +4508,11 @@ ALTER MATERIALIZED VIEW v AS SELECT 1;
 
 -- ALTER MATERIALIZED (incomplete)
 ALTER MATERIALIZED;
--- <- meta.statement.alter.sql keyword.other.verb.sql
--- ^^^^^^^^^^^^^^^ meta.statement.alter.sql
---                ^ - meta.statement
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.view
+-- ^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql keyword.other.noun.sql
+--                ^ - meta.statement - meta.view
 -- ^^ keyword.other.verb.sql
---    ^^^^^^^^^^^^ storage.modifier.sql
 --                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -13020,12 +13022,12 @@ x;
 -- CREATE MATERIALIZED VIEW <view name> AS <query expression>
 CREATE MATERIALIZED VIEW v AS SELECT 1;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
--- ^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
---                  ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                            ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                    ^ - meta.statement - meta.view
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^ keyword.other.noun.sql
 --                       ^ entity.name.struct.other.sql
 --                         ^^ keyword.operator.assignment.as.sql
@@ -13036,9 +13038,9 @@ CREATE MATERIALIZED VIEW v AS SELECT 1;
 -- CREATE MATERIALIZED VIEW <view name> ( <column name> , ... ) AS <query expression> (split over lines)
 CREATE MATERIALIZED
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
--- ^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql keyword.other.noun.sql
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ storage.modifier.sql
 VIEW v (a, b)
 -- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql - meta.group
 -- ^^^^ meta.statement.create.sql meta.view.sql - meta.group
@@ -13063,12 +13065,14 @@ AS SELECT 1, 2;
 -- CREATE MATERIALIZED DEFINER = <user> VIEW <view name> AS <query expression>
 CREATE MATERIALIZED DEFINER = u@h VIEW v AS SELECT 1;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
+--                  ^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
 --                                ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --                                          ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                                                  ^ - meta.statement - meta.view
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ storage.modifier.sql
+--     ^^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^^^^ variable.parameter.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^ meta.role-name.sql
@@ -13083,8 +13087,8 @@ CREATE MATERIALIZED DEFINER = u@h VIEW v AS SELECT 1;
 
 -- CREATE OR REPLACE ALGORITHM = MERGE MATERIALIZED DEFINER = <user> SQL SECURITY INVOKER VIEW <view name> AS <query expression>
 CREATE OR REPLACE ALGORITHM = MERGE
--- <- meta.statement.create.sql keyword.other.verb.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
 -- ^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
 --        ^^^^^^^ keyword.other.verb.sql
@@ -13092,11 +13096,11 @@ CREATE OR REPLACE ALGORITHM = MERGE
 --                          ^ keyword.operator.assignment.sql
 --                            ^^^^^ constant.language.sql
 MATERIALIZED
--- <- meta.statement.create.sql storage.modifier.sql
--- ^^^^^^^^^ meta.statement.create.sql storage.modifier.sql
+-- <- meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+-- ^^^^^^^^^ meta.statement.create.sql meta.view.sql keyword.other.noun.sql
 DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v AS SELECT 1;
--- <- meta.statement.create.sql variable.parameter.sql - meta.function-call
--- ^^^^^^^ meta.statement.create.sql - meta.function-call
+-- <- meta.statement.create.sql variable.parameter.sql - meta.function-call - meta.view
+-- ^^^^^^^ meta.statement.create.sql - meta.function-call - meta.view
 --        ^^^^^^^^^^^^^ meta.statement.create.sql meta.function-call.sql
 --                     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function-call - meta.view
 --                                          ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
@@ -13117,11 +13121,11 @@ DEFINER = CURRENT_USER SQL SECURITY INVOKER VIEW v AS SELECT 1;
 
 -- CREATE MATERIALIZED (incomplete)
 CREATE MATERIALIZED;
--- <- meta.statement.create.sql keyword.other.verb.sql
--- ^^^^^^^^^^^^^^^^ meta.statement.create.sql
---                 ^ - meta.statement
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql keyword.other.noun.sql
+--                 ^ - meta.statement - meta.view
 -- ^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^ storage.modifier.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
