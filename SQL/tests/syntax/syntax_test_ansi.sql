@@ -18532,6 +18532,17 @@ SELECT a LIKE 'x^%' ESCAPE /* c */ '^', b LIKE 'y#%' ESCAPE /* c */ '#', c LIKE 
 --                                                                                                    ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                                                                                     ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
 
+-- <query expression body> EXCEPT ALL CORRESPONDING BY ( <column name> ) <explicit table>
+SELECT a FROM t EXCEPT ALL CORRESPONDING BY (a) TABLE u;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                          ^^^ meta.statement.select.sql meta.group.sql
+--                                             ^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                     ^ - meta.statement
+--              ^^^^^^ keyword.other.sql
+--                                              ^^^^^ keyword.other.noun.sql
+--                                                    ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

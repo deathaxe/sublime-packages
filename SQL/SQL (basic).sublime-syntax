@@ -2799,6 +2799,7 @@ contexts:
     - match: \b(?i:union|intersect|except)\b
       scope: keyword.other.sql
       push:
+        - maybe-table-name-clause
         - maybe-corresponding-clause
         - maybe-set-quantifier-keyword
     - include: distinct-quantifiers
@@ -8426,7 +8427,7 @@ contexts:
       set: maybe-table-or-subquery
 
   maybe-table-name-clause:
-    # used by MySQL
+    # the <explicit table> operand of a set operator, MySQL IMPORT TABLE
     - include: table-name-clause
     - include: else-pop
 

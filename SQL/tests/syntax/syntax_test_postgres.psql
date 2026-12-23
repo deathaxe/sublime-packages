@@ -19054,6 +19054,15 @@ SELECT * FROM JSON_TABLE(d, '$' COLUMNS (a int PATH '$.a')) AS j;
 --                                             ^^^^ keyword.other.sql
 --                                                             ^ meta.alias.table.sql
 
+-- <query expression body> UNION ALL TABLE <table name> ORDER BY <column name>
+SELECT a FROM t1 UNION ALL TABLE t2 ORDER BY a;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                            ^ - meta.statement
+--                         ^^^^^ keyword.other.noun.sql
+--                               ^^ meta.table-name.sql
+--                                  ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

@@ -24321,6 +24321,43 @@ TABLE t INTO DUMPFILE '/tmp/t.bin';
 --                               ^ meta.filepath.mysql meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^ punctuation.terminator.statement.sql
 
+-- <query expression body> UNION TABLE <table name> ORDER BY <column name>
+SELECT a FROM t1 UNION TABLE t2 ORDER BY a;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                        ^ - meta.statement
+--               ^^^^^ keyword.other.sql
+--                     ^^^^^ keyword.other.noun.sql
+--                           ^^ meta.table-name.sql
+--                              ^^^^^ keyword.other.sql
+--                                       ^ meta.column-name.sql
+
+-- TABLE <table name> INTERSECT ALL TABLE <table name> EXCEPT DISTINCT TABLE <table name> (split over lines)
+TABLE t INTERSECT ALL
+-- <- meta.statement.table.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.table.sql
+--      ^^^^^^^^^ keyword.other.sql
+TABLE u EXCEPT DISTINCT
+-- <- meta.statement.table.sql keyword.other.noun.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.table.sql
+--    ^ meta.table-name.sql
+--      ^^^^^^ keyword.other.sql
+--             ^^^^^^^^ keyword.other.sql
+TABLE v;
+-- <- meta.statement.table.sql keyword.other.noun.sql
+-- ^^^^ meta.statement.table.sql
+--     ^ punctuation.terminator.statement.sql - meta.statement
+--    ^ meta.table-name.sql
+
+-- VALUES <row constructor list> UNION TABLE (unterminated)
+VALUES ROW(1) UNION TABLE;
+-- <- meta.statement.values.sql - meta.group
+-- ^^^^^^^ meta.statement.values.sql - meta.group
+--        ^^^ meta.statement.values.sql meta.group.sql
+--           ^^^^^^^^^^^^ meta.statement.values.sql - meta.group
+--                       ^ punctuation.terminator.statement.sql - meta.statement
+--                  ^^^^^ keyword.other.noun.sql
+
 -- ----------------------------------------------------------------------------
 -- TRUNCATE statements
 -- ----------------------------------------------------------------------------
