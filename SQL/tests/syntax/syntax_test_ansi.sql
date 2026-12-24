@@ -897,6 +897,30 @@ ALTER DOMAIN d DROP CONSTRAINT c;
 --                             ^ meta.constraint-name.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- ALTER DOMAIN <domain name> ADD <check constraint definition>
+ALTER DOMAIN d ADD CHECK (VALUE > 0);
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.group - meta.function-call
+--                       ^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.domain
+--             ^^^ keyword.other.verb.sql
+--                 ^^^^^ keyword.other.verb.sql
+--                       ^ punctuation.section.group.begin.sql
+--                                 ^ punctuation.section.group.end.sql
+
+-- ALTER DOMAIN <domain name> ADD (incomplete)
+ALTER DOMAIN d ADD;
+--             ^^^ keyword.other.verb.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER DOMAIN <domain name> SET DEFAULT <default option>
+ALTER DOMAIN d SET DEFAULT - 1;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql
+--                            ^ - meta.statement - meta.domain
+--             ^^^ keyword.other.verb.sql
+--                 ^^^^^^^ keyword.other.sql
+--                         ^ keyword.operator.arithmetic.sql
+--                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER FUNCTION statements
 -- ----------------------------------------------------------------------------
@@ -2802,6 +2826,17 @@ CREATE DOMAIN d INTEGER DEFAULT 0 CHECK (VALUE > 0);
 --                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
+
+-- CREATE DOMAIN <domain name> AS <user-defined type name> CHECK ( <search condition> )
+CREATE DOMAIN d AS s.t CHECK (VALUE > 0);
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                           ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql
+--                                      ^ - meta.statement - meta.domain
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^ support.type.sql
+--                  ^ support.type.sql punctuation.accessor.dot.sql
+--                   ^ support.type.sql
+--                     ^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements

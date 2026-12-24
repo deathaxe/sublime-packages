@@ -319,6 +319,8 @@ contexts:
       set:
         - domain-meta
         - inside-create-domain-statement
+        - expect-type
+        - maybe-assignment-as
         - expect-other-creation-name
         - maybe-if-exists-clause
 
@@ -328,7 +330,6 @@ contexts:
     - include: immediately-pop
 
   inside-create-domain-statement:
-    - include: assignment-as-operators
     - include: column-modifiers
     - include: inside-create-common-statement
 
@@ -1756,7 +1757,7 @@ contexts:
   inside-alter-domain-add-action:
     # <alter domain add action> ::= <add domain constraint definition>
     - include: add-constraint-clause
-    - include: else-pop
+    - include: maybe-column-modifier
 
   inside-alter-domain-set-action:
     # <alter domain set action> ::= <set domain default clause> | <drop domain default clause>
@@ -2000,6 +2001,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-identity-property-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-generation-expression-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-scope-clause
+    - include: default-clause
     - match: \b{{alter_column_action_targets}}\b
       scope: keyword.other.sql
       pop: 1
@@ -2012,7 +2014,7 @@ contexts:
       scope: storage.modifier.sql
       set: maybe-identity-generation-keyword
     - include: not-operators
-    - include: maybe-default-constant
+    - include: else-pop
 
   inside-data-type-clause:
     - match: \b(?i:type)\b
@@ -9150,11 +9152,14 @@ contexts:
     - include: inside-unquoted-identifier-part
 
   maybe-default-value:
+    - include: default-clause
+    - include: else-pop
+
+  default-clause:
     # see <default clause>
     - match: \b(?i:default)\b
       scope: keyword.other.sql
       set: maybe-inside-default-value
-    - include: else-pop
 
   maybe-inside-default-value:
     # a <column constraint definition> may follow
@@ -11005,7 +11010,7 @@ variables:
 
 ###[ DATA DEFINITION ]#########################################################
 
-  alter_column_action_targets: (?i:default|expression|identity|scope)
+  alter_column_action_targets: (?i:expression|identity|scope)
   column_constraint_begin: (?i:check|constraint|references|unique|primary|collate|generated)
   constraint_name_end: (?i:check|foreign|primary|unique|index|key|using|with)
   create_query_option_modifiers: (?i:cascaded|local|no|check)

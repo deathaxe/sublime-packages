@@ -588,6 +588,26 @@ ALTER DOMAIN d SET SCHEMA s;
 --                        ^ meta.database-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- ALTER DOMAIN <domain name> ADD NOT NULL
+ALTER DOMAIN d ADD NOT NULL;
+--^^^^ meta.statement.alter.sql - meta.domain
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql
+--                         ^ punctuation.terminator.statement.sql - meta.statement - meta.domain
+--             ^^^ keyword.other.verb.sql
+--                 ^^^ keyword.operator.logical.sql
+--                     ^^^^ constant.language.null.sql
+
+-- ALTER DOMAIN <domain name> SET DEFAULT <expression>
+ALTER DOMAIN d SET DEFAULT 1 + f(2);
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.function-call - meta.group
+--                             ^ meta.statement.alter.sql meta.domain.sql meta.function-call.sql support.function.sql - meta.group
+--                              ^^^ meta.statement.alter.sql meta.domain.sql meta.function-call.sql meta.group.sql
+--                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.domain
+--             ^^^ keyword.other.verb.sql
+--                 ^^^^^^^ keyword.other.sql
+--                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^ keyword.operator.arithmetic.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER EVENT TRIGGER statements
 -- ----------------------------------------------------------------------------
@@ -5911,6 +5931,30 @@ CREATE DOMAIN d AS int DEFAULT 0 NOT NULL CHECK (VALUE > 0);
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                        ^ punctuation.section.group.end.sql
 --                                                         ^ punctuation.terminator.statement.sql
+
+-- CREATE DOMAIN <domain name> AS <user-defined type name> COLLATE <collation name> DEFAULT <expression>
+--   CONSTRAINT <constraint name> NOT NULL CHECK ( <expression> )
+CREATE DOMAIN d AS s.t COLLATE c DEFAULT f(1) CONSTRAINT n NOT NULL CHECK (VALUE > 0);
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.function-call - meta.group
+--                                       ^ meta.statement.create.sql meta.domain.sql meta.function-call.sql support.function.sql - meta.group
+--                                        ^^^ meta.statement.create.sql meta.domain.sql meta.function-call.sql meta.group.sql
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.function-call - meta.group
+--                                                                        ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                                                   ^ - meta.statement - meta.domain
+--            ^ entity.name.struct.other.sql
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^ support.type.sql
+--                  ^ support.type.sql punctuation.accessor.dot.sql
+--                   ^ support.type.sql
+--                     ^^^^^^^ keyword.other.sql
+--                             ^ constant.other.sql
+--                               ^^^^^^^ keyword.other.sql
+--                                            ^^^^^^^^^^ keyword.other.sql
+--                                                       ^ meta.constraint-name.sql
+--                                                         ^^^ keyword.operator.logical.sql
+--                                                             ^^^^ constant.language.null.sql
+--                                                                  ^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE EVENT TRIGGER statements

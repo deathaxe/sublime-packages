@@ -2277,6 +2277,7 @@ contexts:
 
   pgsql-inside-alter-set-action:
     - meta_include_prototype: false
+    - include: comments
     # <alter set action> ::= <set schema clause> | <alter table set action>
     #   | <set configuration clause>
     # <set schema clause> ::= SET SCHEMA <schema name>
