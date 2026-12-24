@@ -4540,6 +4540,73 @@ ALTER TABLE t ALTER s DROP MASKING;
 --                                ^ punctuation.terminator.statement.sql - meta.statement - meta.table
 --                         ^^^^^^^ keyword.other.noun.sql
 
+-- <alter option> SECONDARY_LOAD | SECONDARY_UNLOAD [ PARTITION ( <partition name>, ... ) ] (HeatWave)
+ALTER TABLE t SECONDARY_LOAD PARTITION (p0, p1) GUIDED OFF, ALGORITHM = INPLACE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group.partitions
+--                                     ^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.partitions.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group.partitions
+--                                                                             ^ - meta.statement - meta.table
+--            ^^^^^^^^^^^^^^ keyword.other.verb.sql
+--                           ^^^^^^^^^ keyword.other.noun.sql
+--                                      ^^ meta.partition-name.sql
+--                                          ^^ meta.partition-name.sql
+--                                              ^^^^^^ keyword.other.sql
+--                                                     ^^^ constant.language.sql
+--                                                          ^^^^^^^^^ variable.parameter.sql
+ALTER TABLE t SECONDARY_UNLOAD;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                            ^ - meta.statement - meta.table
+--            ^^^^^^^^^^^^^^^^ keyword.other.verb.sql
+ALTER TABLE t SECONDARY_LOAD
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--            ^^^^^^^^^^^^^^ keyword.other.verb.sql
+    PARTITION
+-- <- meta.statement.alter.sql meta.table.sql
+-- ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--  ^^^^^^^^^ keyword.other.noun.sql
+    (p0) GUIDED
+-- <- meta.statement.alter.sql meta.table.sql - meta.group.partitions
+-- ^ meta.statement.alter.sql meta.table.sql - meta.group.partitions
+--  ^^^^ meta.statement.alter.sql meta.table.sql meta.group.partitions.sql
+--      ^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group.partitions
+--   ^^ meta.partition-name.sql
+--       ^^^^^^ keyword.other.sql
+    ON;
+-- <- meta.statement.alter.sql meta.table.sql
+-- ^^^ meta.statement.alter.sql meta.table.sql
+--    ^ - meta.statement - meta.table
+--  ^^ constant.language.sql
+
+-- <alter option> SECONDARY_LOAD (incomplete)
+ALTER TABLE t SECONDARY_LOAD PARTITION;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--                           ^^^^^^^^^ keyword.other.noun.sql
+ALTER TABLE t SECONDARY_UNLOAD PARTITION (p0;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group.partitions
+--                                       ^^^ meta.statement.alter.sql meta.table.sql meta.group.partitions.sql
+--                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.group.partitions
+ALTER TABLE t SECONDARY_LOAD GUIDED;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--                           ^^^^^^ keyword.other.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------

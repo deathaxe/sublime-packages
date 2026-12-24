@@ -1224,6 +1224,17 @@ contexts:
     - match: \b{{partition_commands}}\b
       scope: keyword.other.verb.sql
       push: mysql-inside-alter-table-partition-action
+    # see <alter option>: { SECONDARY_LOAD | SECONDARY_UNLOAD }
+    #   [ PARTITION ( <partition name> [ , ... ] ) ] [ GUIDED { ON | OFF } ]
+    # (HeatWave)
+    # https://dev.mysql.com/doc/heatwave/en/mys-hw-secondary-load.html
+    # https://dev.mysql.com/doc/heatwave/en/mys-hw-secondary-load-partitions.html
+    - match: \b(?i:secondary_(?:load|unload))\b
+      scope: keyword.other.verb.sql
+      push:
+        - mysql-maybe-guided-clause
+        - mysql-maybe-partition-name-list
+        - mysql-maybe-partition
     # (COALESCE PARTITION takes a number instead of partition names)
     - match: \b(?i:coalesce)\b
       scope: keyword.other.verb.sql
@@ -1597,6 +1608,17 @@ contexts:
       scope: keyword.other.noun.sql
       set: expect-table-name
     - include: maybe-system-versioning-clause
+
+  mysql-maybe-guided-clause:
+    # GUIDED { ON | OFF }
+    - match: \b(?i:guided)\b
+      scope: keyword.other.sql
+      set: mysql-maybe-on-off-constant
+    - include: else-pop
+
+  mysql-maybe-on-off-constant:
+    - include: mysql-on-off-constants
+    - include: else-pop
 
   mysql-maybe-keys-keyword:
     # (KEYS is reserved: no name, however often it occurs)
