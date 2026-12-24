@@ -5700,6 +5700,75 @@ SELECT 1;
 --      ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- CACHE statements
+-- ----------------------------------------------------------------------------
+
+-- CACHE INDEX <table index list> [ , ... ] IN <key cache name>
+CACHE INDEX t1, db.t2 IN hot_cache;
+-- <- meta.statement.cache.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cache.sql
+--                                ^ - meta.statement
+--    ^^^^^ keyword.other.noun.sql
+--          ^^ meta.table-name.sql
+--            ^ punctuation.separator.sequence.sql
+--              ^^^^^ meta.table-name.sql
+--                    ^^ keyword.other.sql
+--                       ^^^^^^^^^ meta.other-name.sql
+CACHE INDEX t1 INDEX (`PRIMARY`, i1), t2 KEY (i2)
+-- <- meta.statement.cache.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.cache.sql - meta.group
+--                   ^^^^^^^^^^^^^^^ meta.statement.cache.sql meta.group.sql
+--                                  ^^^^^^^^^ meta.statement.cache.sql - meta.group
+--                                           ^^^^ meta.statement.cache.sql meta.group.sql
+--             ^^^^^ keyword.other.noun.sql
+--                     ^^^^^^^ meta.index-name.sql
+--                               ^^ meta.index-name.sql
+--                                  ^ punctuation.separator.sequence.sql
+--                                    ^^ meta.table-name.sql
+--                                       ^^^ keyword.other.noun.sql
+--                                            ^^ meta.index-name.sql
+    IN kc;
+-- <- meta.statement.cache.sql
+-- ^^^^^^ meta.statement.cache.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^ keyword.other.sql
+--     ^^ meta.other-name.sql
+
+-- CACHE INDEX <table name> PARTITION ( { <partition name> [ , ... ] | ALL } ) IN <key cache name>
+CACHE INDEX pt PARTITION (p0, p1) IN kc;
+-- <- meta.statement.cache.sql keyword.other.verb.sql - meta.group.partitions
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cache.sql - meta.group.partitions
+--                       ^^^^^^^^ meta.statement.cache.sql meta.group.partitions.sql
+--                               ^^^^^^ meta.statement.cache.sql - meta.group.partitions
+--                                     ^ - meta.statement
+--          ^^ meta.table-name.sql
+--             ^^^^^^^^^ keyword.other.sql
+--                        ^^ meta.partition-name.sql
+--                            ^^ meta.partition-name.sql
+--                                ^^ keyword.other.sql
+CACHE INDEX pt PARTITION (ALL) IN kc;
+-- <- meta.statement.cache.sql keyword.other.verb.sql - meta.group.partitions
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cache.sql - meta.group.partitions
+--                       ^^^^^ meta.statement.cache.sql meta.group.partitions.sql
+--                            ^^^^^^ meta.statement.cache.sql - meta.group.partitions
+--                                  ^ - meta.statement
+--                        ^^^ keyword.other.sql
+
+-- CACHE INDEX (incomplete)
+CACHE INDEX;
+-- <- meta.statement.cache.sql keyword.other.verb.sql
+-- ^^^^^^^^ meta.statement.cache.sql
+--         ^ punctuation.terminator.statement.sql - meta.statement
+CACHE;
+-- <- meta.statement.cache.sql keyword.other.verb.sql
+-- ^^ meta.statement.cache.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- CALL statements
 -- ----------------------------------------------------------------------------
 

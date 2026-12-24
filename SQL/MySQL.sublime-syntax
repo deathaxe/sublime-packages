@@ -2591,11 +2591,46 @@ contexts:
       set:
         - mysql-inside-binlog-statement
         - maybe-single-string
+    # <cache index statement> ::= CACHE INDEX
+    #   { <table index list> [ , ... ] | <table name> PARTITION ( <partition list> ) }
+    #   IN <key cache name>
+    # <key cache name> ::= <identifier>
+    # https://dev.mysql.com/doc/refman/26.10/en/cache-index.html
+    - match: \b(?i:cache)\b
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-cache-statement
+        - mysql-maybe-cache-index-keyword
 
   mysql-inside-binlog-statement:
     # see <binlog statement>
     - meta_scope: meta.statement.binlog.sql
     - include: pop-before-statement-end
+
+  mysql-inside-cache-statement:
+    # <cache statement> ::= <cache index statement>
+    # https://dev.mysql.com/doc/refman/26.10/en/cache-index.html
+    - meta_scope: meta.statement.cache.sql
+    - match: \b(?i:in)\b
+      scope: keyword.other.sql
+      push: maybe-other-name
+    - include: mysql-table-index-list-clauses
+    - include: pop-before-statement-end
+
+  mysql-table-index-list-clauses:
+    # <table index list> ::= <table name> [ PARTITION ( <partition list> ) ]
+    #   [ { INDEX | KEY } ( <index name> [ , ... ] ) ] [ IGNORE LEAVES ]
+    # <table index list clause> ::= , <table name> | PARTITION ( <partition list> )
+    #   | { INDEX | KEY } ( <index name> [ , ... ] ) | IGNORE LEAVES
+    # <partition list> ::= <partition name> [ , ... ] | ALL
+    # https://dev.mysql.com/doc/refman/26.10/en/load-index.html
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-table-name
+    - match: \b(?i:index|key)\b
+      scope: keyword.other.noun.sql
+      push: mysql-maybe-index-name-list
+    - include: mysql-insert-partition-clauses
 
   mysql-inside-clone-statement:
     - meta_scope: meta.statement.clone.sql
@@ -2663,6 +2698,12 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
     - include: pop-before-statement-end
     - include: expressions
+
+  mysql-maybe-cache-index-keyword:
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      set: expect-table-name
+    - include: else-pop
 
   mysql-maybe-import-target:
     - match: \b(?i:table)\b
@@ -4864,6 +4905,9 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
+    # PARTITION ( ALL ) (<cache index statement>, <load index statement>)
+    - match: \b(?i:all)\b
+      scope: keyword.other.sql
     - include: reserved-words
     - include: partition-names
 
