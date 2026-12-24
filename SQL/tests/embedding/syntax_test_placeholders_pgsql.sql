@@ -838,3 +838,13 @@ DO $$ BEGIN <<l_{x}>> LOOP EXIT; END LOOP; <<"a {y}">> LOOP EXIT; END LOOP; END 
 --                                         ^^^^^^^^^^^ entity.name.label.sql
 --                                              ^^^ constant.other.placeholder.test
 --                                                     ^^^^ keyword.control.loop.sql - entity
+
+-- (placeholders end operators)
+SELECT * FROM t WHERE a=%s AND b<{c} AND d @>%s AND e <->{f};
+--                     ^ keyword.operator.comparison.sql
+--                      ^^ constant.other.placeholder.test
+--                              ^ keyword.operator.comparison.sql
+--                                         ^^ keyword.operator.sql
+--                                           ^^ constant.other.placeholder.test
+--                                                    ^^^ keyword.operator.psql
+--                                                       ^^^ constant.other.placeholder.test

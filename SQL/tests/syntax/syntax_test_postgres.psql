@@ -22710,6 +22710,7 @@ SELECT f(a = b, c >= d, e.f, g => h >= i, j) FROM t;
 SELECT f(a
 --       ^ meta.column-name.sql
 => 1, b =>, c := );
+-- <- keyword.operator.assignment.sql
 --    ^ variable.parameter.sql - meta.column-name
 --      ^^ keyword.operator.assignment.sql
 --        ^ punctuation.separator.arguments.sql
@@ -23411,6 +23412,66 @@ SELECT * FROM a JOIN b USING; SELECT c FROM d;
 --                            ^^^^^^ keyword.other.verb.sql
 --                                   ^ meta.column-name.sql
 --                                          ^ meta.table-name.sql
+
+-- SELECT <expression> <arithmetic operator> <expression> <bitwise operator> <expression> , ...
+SELECT a % 2 ^ 3, b & 1 | c << 2 >> d # e, f =-1, g*-1, h||-1;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--       ^ keyword.operator.arithmetic.sql
+--           ^ keyword.operator.arithmetic.sql
+--                  ^ keyword.operator.bitwise.sql
+--                      ^ keyword.operator.bitwise.sql
+--                          ^^ keyword.operator.bitwise.sql
+--                               ^^ keyword.operator.bitwise.sql
+--                                    ^ keyword.operator.psql
+--                                           ^ keyword.operator.comparison.sql
+--                                            ^ keyword.operator.arithmetic.sql
+--                                                 ^ keyword.operator.arithmetic.sql
+--                                                  ^ keyword.operator.arithmetic.sql
+--                                                       ^^ keyword.operator.concatenation.sql
+--                                                         ^ keyword.operator.arithmetic.sql
+
+-- SELECT <expression> <operator> <expression> , ... (operators of geometric, range, text search and extension types)
+SELECT a && b, c <-> d, e @@ f, g -|- h, i &<| j, k ?-| l, m *<> n, |/ 25, ||/ 27, o <% p, q ->> 'r', s @> t;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--       ^^ keyword.operator.psql
+--               ^^^ keyword.operator.psql
+--                        ^^ keyword.operator.psql
+--                                ^^^ keyword.operator.psql
+--                                         ^^^ keyword.operator.psql
+--                                                  ^^^ keyword.operator.psql
+--                                                           ^^^ keyword.operator.psql
+--                                                                  ^^ keyword.operator.psql
+--                                                                         ^^^ keyword.operator.psql
+--                                                                                   ^^ keyword.operator.psql
+--                                                                                           ^^^ keyword.operator.sql
+--                                                                                                      ^^ keyword.operator.sql
+
+-- SELECT <expression> <operator> <comment> <expression> (operators end at comments)
+SELECT a &&/* c */ b, c =-- d
+--       ^^ keyword.operator.psql
+--         ^^^^^^^ comment.block.sql
+--                      ^ keyword.operator.comparison.sql
+--                       ^^^^^ comment.line.double-dash.sql
+  5 <->-- e
+--  ^^^ keyword.operator.psql
+--     ^^^^^ comment.line.double-dash.sql
+  f;
+--^ meta.column-name.sql
+-- ^ punctuation.terminator.statement.sql - meta.statement
+
+-- SELECT <expression> OPERATOR ( <schema name> . <operator> ) <expression> , OPERATOR ( <expression> )
+SELECT a OPERATOR(pg_catalog.+) b, OPERATOR(*) c, operator(d);
+--^^^^^^ meta.statement.select.sql - meta.group
+--               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                         ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                                ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--       ^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^^^ meta.other-name.sql
+--                           ^ keyword.operator.sql
+--                              ^ meta.column-name.sql
+--                                 ^^^^^^^^ keyword.other.sql
+--                                          ^ keyword.operator.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

@@ -6114,11 +6114,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/logical-operators.html#operator_and
     - match: '&&'
       scope: keyword.operator.logical.sql
-    # <bit operator> ::= '&' | '|' | '^' | '~' | '<<' | '>>'
-    # (the base takes '||')
-    # https://dev.mysql.com/doc/refman/26.10/en/bit-functions.html
-    - match: <<|>>|[&^~]|\|(?!\|)
-      scope: keyword.operator.bitwise.sql
+    - include: bitwise-operators
     # <integer division operator> ::= DIV
     # <modulo operator> ::= MOD | %
     # https://dev.mysql.com/doc/refman/26.10/en/arithmetic-functions.html#operator_div

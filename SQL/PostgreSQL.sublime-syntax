@@ -5261,7 +5261,7 @@ contexts:
     # LIKE a::text ESCAPE '!' (see <type cast>), LIKE a->>'b' ESCAPE '!' (see <json operator>)
     - meta_prepend: true
     - include: pgsql-cast-operators
-    - match: (?=->|#>)
+    - match: (?=->|{{other_operators}})
       push: [maybe-pattern-operand, expression-operator]
 
   maybe-pattern-operator:
@@ -5270,6 +5270,8 @@ contexts:
     - match: \[
       scope: punctuation.section.brackets.begin.psql
       push: pgsql-inside-pattern-subscript
+    - match: (?={{other_operators}})
+      pop: 1
 
   pgsql-inside-pattern-subscript:
     - include: pgsql-pattern-array-end
@@ -6164,9 +6166,26 @@ contexts:
     # array slice: <expression> '[' <lower subscript> : <upper subscript> ']' (see <subscript>)
     - match: ':(?!:)'
       scope: keyword.operator.range.psql
+    # <qualified operator> ::= OPERATOR ( [ <schema name> . ] <operator characters> )
+    # (the lookahead decides whether OPERATOR is a function name)
+    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-OPERATOR-CALLS
+    - match: \b(?i:operator)\b(?=\s*\(\s*(?:{{identifier_part_for_lookahead}}\s*\.\s*)?{{operator_chars}})
+      scope: keyword.other.sql
+      push: pgsql-maybe-operator-name-group
+    # operators of geometric, network, range, text search, extension and user-defined types;
+    # the longest sequence of characters is one operator
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-OPERATORS
+    - match: '{{other_operators}}'
+      scope: keyword.operator.psql
     # (before the regex operators, whose prefix they share)
     - include: pgsql-like-operators
     - include: pgsql-regex-operators
+    # <exponentiation operator> ::= ^
+    # https://www.postgresql.org/docs/current/functions-math.html#FUNCTIONS-MATH-OP-TABLE
+    - match: \^
+      scope: keyword.operator.arithmetic.sql
+    - include: modulo-operators
+    - include: bitwise-operators
     # <null test> ::= <expression> ISNULL | <expression> NOTNULL
     # https://www.postgresql.org/docs/current/functions-comparison.html#FUNCTIONS-COMPARISON-PRED-TABLE
     - match: \b(?i:isnull|notnull)\b
@@ -6174,21 +6193,9 @@ contexts:
     # integer FOR loop range: <expression> .. <expression> (see <integer for loop>)
     - match: \.\.
       scope: keyword.operator.psql
-
-      # NOTE: PostgreSQL 'number-sign-operators'
-      #
-      #      | ?#|   |  |  |  | |   Geometric intersection test
-      #      |   |#>>|  |  |  | |   JSON path extraction as text
-      #      |   |   |#>|  |  | |   JSON path extraction
-      #      |   |   |  |#-|  | |   JSONB path deletion
-      #      |   |   |  |  |##| |   Closest geometric point
-      #      |   |   |  |  |  |#|   Bitwise XOR, geometric intersection, point count
-      # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-OPERATORS
-    - match: '\?#|#>>|#>|#-|##|#'
-      scope: keyword.operator.psql
-      # <json operator> ::= -> | ->> | @> | <@ | ? | ?| | ?&
-      # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
-      # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSONB-OP-TABLE
+    # <json operator> ::= -> | ->> | @> | <@ | ? | ?| | ?&
+    # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
+    # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSONB-OP-TABLE
     - match: '->>|->|@>|<@|\?\||\?&|\?'
       scope: keyword.operator.sql
 
@@ -6224,7 +6231,10 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - meta_prepend: true
     # leave PostgreSQL specific operators to `operators`
-    - match: (?=->|@>|<@|::|[#?~]|!~)
+    - match: '{{other_operators}}'
+      scope: keyword.operator.psql
+      pop: 1
+    - match: (?=->|@>|<@|::|<<|>>|[?~]|!~)
       pop: 1
 
 ###[ VARIABLES ]###############################################################
@@ -6343,8 +6353,20 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  # characters of operator names (CREATE | DROP OPERATOR)
-  operator_chars: '[-+*/<>=~!@#%^&|`?]+'
+  # operators with rules of their own
+  common_operators: |-
+    (?x: [-+*/%^&|~<>=?] | << | >> | [!<>]= | <> | => | \|\| | ->>? | @> | <@ | \?[|&]
+    | !?~~?\*? | ~[<>]=?~ | ~= )
+  # <operator characters> end before comments and placeholders of hosts;
+  # more than one character ending with + or - need one of ~ ! @ # % ^ & | ` ?
+  # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-OPERATORS
+  operator_break: (?!{{operator_char}}*{{operator_last_char}})
+  operator_char: (?:(?!--|/\*|{{interpolation_start}})[-+*/<>=~!@#%^&|`?])
+  operator_chars: |-
+    (?x: {{operator_char}}* (?=[~!@#%^&|`?]) {{operator_char}}+
+    | {{operator_char}}* {{operator_last_char}} | (?!--)[-+] )
+  operator_last_char: (?:(?!/\*|{{interpolation_start}})[*/<>=~!@#%^&|`?])
+  other_operators: (?!{{common_operators}}{{operator_break}}){{operator_chars}}
 
 ###[ LITERAL STRINGS ]#########################################################
 

@@ -10758,6 +10758,16 @@ contexts:
       scope: keyword.operator.arithmetic.sql
     - include: logical-operators
 
+  bitwise-operators:
+    # used by MySQL, PostgreSQL and T-SQL
+    # <bit operator> ::= '&' | '|' | '^' | '~' | '<<' | '>>'
+    # (not ISO; '||' is a concatenation)
+    # https://dev.mysql.com/doc/refman/26.10/en/bit-functions.html
+    # https://www.postgresql.org/docs/current/functions-bitstring.html
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/bitwise-operators-transact-sql
+    - match: <<|>>|[&^~]|\|(?!\|)
+      scope: keyword.operator.bitwise.sql
+
   logical-operators:
     - include: is-predicates
     # <in predicate> ::= <expression> [ NOT ] IN <in predicate value>
