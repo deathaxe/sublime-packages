@@ -2241,7 +2241,7 @@ contexts:
         - insert-statement-meta
         - pop-before-next-token
         - inside-insert-statement
-        - maybe-column-name-list
+        - maybe-insert-column-group
         - expect-table-name
         - inside-insert-clause
 
@@ -2296,6 +2296,23 @@ contexts:
 
   insert-statement-end:
     - include: pop-before-dml-statement-end
+
+  maybe-insert-column-group:
+    # see <from subquery>: a column name list or a bracketed query expression
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-insert-column-group-start
+    - include: else-pop
+
+  inside-insert-column-group-start:
+    # the first token tells which one it is
+    - meta_scope: meta.group.sql
+    - match: (?=\b{{subquery_begin}}\b|\()
+      set:
+        - inside-group
+        - maybe-statement
+    - match: (?=\S)
+      set: inside-column-name-list
 
 ###[ DML MERGE STATEMENTS ]####################################################
 

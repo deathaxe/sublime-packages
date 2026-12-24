@@ -11357,6 +11357,74 @@ INSERT INTO t DEFAULT VALUES SELECT 1;
 --                    ^^^^^^ keyword.other.sql
 --                           ^^^^^^ keyword.other.verb.sql
 
+-- <from subquery> with a bracketed <query expression>
+INSERT INTO t (SELECT a FROM u);
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^ meta.statement.insert.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement.select
+--             ^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql meta.statement.select.sql
+--                            ^ meta.statement.insert.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select
+--                             ^ - meta.statement - meta.group
+--             ^^^^^^ keyword.other.verb.sql
+--                      ^^^^ keyword.other.sql
+INSERT INTO t ((SELECT 1));
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^ meta.statement.insert.sql meta.group.sql - meta.statement.select - meta.group meta.group
+--             ^ meta.statement.insert.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--              ^^^^^^^^ meta.statement.insert.sql meta.group.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                      ^ meta.statement.insert.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--                       ^ meta.statement.insert.sql meta.group.sql - meta.statement.select - meta.group meta.group
+--                        ^ - meta.statement - meta.group
+--              ^^^^^^ keyword.other.verb.sql
+INSERT INTO t ( -- query
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--              ^^ punctuation.definition.comment.sql
+    WITH q AS (SELECT 1) SELECT * FROM q);
+-- <- meta.statement.insert.sql meta.group.sql - meta.clause.with
+--^^ meta.statement.insert.sql meta.group.sql - meta.clause.with
+--  ^^^^^^^^^^ meta.statement.insert.sql meta.group.sql meta.clause.with.sql - meta.group meta.group
+--            ^ meta.statement.insert.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.statement.select
+--             ^^^^^^^^ meta.statement.insert.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                     ^ meta.statement.insert.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.statement.select
+--                      ^ meta.statement.insert.sql meta.group.sql meta.clause.with.sql - meta.statement.select - meta.group meta.group
+--                       ^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql meta.statement.select.sql - meta.clause.with
+--                                      ^ meta.statement.insert.sql meta.group.sql punctuation.section.group.end.sql - meta.statement.select
+--                                       ^ - meta.statement - meta.group
+--  ^^^^ keyword.other.sql
+INSERT INTO t () VALUES ();
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^ meta.statement.insert.sql meta.group.sql
+--              ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                      ^^ meta.statement.insert.sql meta.group.sql
+--                        ^ - meta.statement - meta.group
+--               ^^^^^^ keyword.other.sql
+INSERT INTO t (;
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^ meta.statement.insert.sql meta.group.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- <column name list> with words which start statements
+INSERT INTO t (begin, end, set, truncate) VALUES (1);
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                       ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                               ^^^ meta.statement.insert.sql meta.group.sql
+--                                                  ^ - meta.statement - meta.group
+--                    ^^^ - keyword.control
+--                         ^^^ - keyword.other.verb
+--                              ^^^^^^^^ - keyword.other.verb
+--                                        ^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- MERGE statements
 -- ----------------------------------------------------------------------------

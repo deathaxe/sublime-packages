@@ -18844,6 +18844,23 @@ ON DUPLICATE KEY UPDATE a = 1;
 -- ^^^^^^^^^ keyword.other.sql
 --               ^^^^^^ keyword.other.verb.sql
 
+-- <query expression> in brackets: INSERT INTO <table name> ( TABLE <table name> )
+INSERT INTO t (TABLE u);
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^ meta.statement.insert.sql meta.group.sql - meta.statement.table
+--             ^^^^^^^ meta.statement.insert.sql meta.group.sql meta.statement.table.sql
+--                    ^ meta.statement.insert.sql meta.group.sql - meta.statement.table
+--                     ^ - meta.statement - meta.group
+INSERT INTO t (SELECT 1);
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^ meta.statement.insert.sql meta.group.sql - meta.statement.select
+--             ^^^^^^^^ meta.statement.insert.sql meta.group.sql meta.statement.select.sql
+--                     ^ meta.statement.insert.sql meta.group.sql - meta.statement.select
+--                      ^ - meta.statement - meta.group
+--             ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- INSTALL statements
 -- ----------------------------------------------------------------------------
