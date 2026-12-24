@@ -15564,6 +15564,16 @@ DEALLOCATE PREPARE stmt ;
 --                                                                        ^ punctuation.section.group.end.sql
 --                                                                         ^ punctuation.terminator.statement.sql
 
+-- <type declaration> ::= DECLARE TYPE <type name> IS RECORD (incomplete)
+    DECLARE TYPE rec_t IS RECORD;
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^^ keyword.declaration.sql
+--          ^^^^ keyword.other.noun.sql
+--               ^^^^^ entity.name.type.sql
+--                     ^^ keyword.other.is.sql
+--                        ^^^^^^ storage.type.struct.sql
+
 -- <type declaration> ::= DECLARE TYPE <type name> IS REF CURSOR
     DECLARE TYPE rc IS REF CURSOR;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
@@ -24452,6 +24462,22 @@ SELECT * FROM a JOIN b USING; SELECT c FROM d;
 --                            ^^^^^^ keyword.other.verb.sql
 --                                   ^ meta.column-name.sql
 --                                          ^ meta.table-name.sql
+
+-- SELECT * FROM JSON_TABLE ( <expression> , <json path> COLUMNS ( NESTED PATH <json path>
+--   COLUMNS (incomplete) ) ) AS <alias> ; SELECT <column name>
+SELECT * FROM JSON_TABLE(j, '$' COLUMNS (NESTED PATH '$.b' COLUMNS)) AS jt; SELECT c;
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                   ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                        ^ punctuation.terminator.statement.sql - meta.statement
+--                                                                          ^^^^^^^^ meta.statement.select.sql
+--                                                                                  ^ punctuation.terminator.statement.sql - meta.statement
+--                                                         ^^^^^^^ keyword.other.sql
+--                                                                ^ punctuation.section.group.end.sql
+--                                                                 ^ punctuation.section.arguments.end.sql
+--                                                                   ^^ keyword.operator.assignment.as.sql
+--                                                                      ^^ meta.alias.table.sql
+--                                                                          ^^^^^^ keyword.other.verb.sql
+--                                                                                 ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

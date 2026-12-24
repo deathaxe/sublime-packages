@@ -2864,7 +2864,7 @@ contexts:
   mysql-maybe-type-declaration-type:
     - match: (?i:record)\b
       scope: storage.type.struct.sql
-      set: column-declaration-list
+      set: maybe-column-declaration-list
     - match: (?i:table)\b
       scope: keyword.other.noun.sql
       set:
@@ -3932,7 +3932,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
     - match: \b(?i:columns)\b(?=\s*\()
       scope: keyword.other.sql
-      push: column-declaration-list
+      push: maybe-column-declaration-list
 
 ###[ ACCESS CONTROL EXPRESSIONS ]##############################################
 
@@ -4435,7 +4435,7 @@ contexts:
     - include: mysql-json-table-paths
     - match: \b(?i:columns)\b
       scope: keyword.other.sql
-      set: column-declaration-list
+      set: maybe-column-declaration-list
     - include: else-pop
 
   mysql-json-table-paths:
