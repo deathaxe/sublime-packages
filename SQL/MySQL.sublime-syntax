@@ -5420,6 +5420,39 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
+  like-escape-character-caret:
+    # ESCAPE "^" (see <like predicate>)
+    - meta_prepend: true
+    - match: ({{double_quote}})(\^)({{double_quote}})
+      scope: meta.string.escape.sql string.quoted.double.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 2
+
+  like-escape-character-exclamation:
+    # ESCAPE "!" (see <like predicate>)
+    - meta_prepend: true
+    - match: ({{double_quote}})(!)({{double_quote}})
+      scope: meta.string.escape.sql string.quoted.double.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 2
+
+  like-escape-character-hash:
+    # ESCAPE "#" (see <like predicate>)
+    - meta_prepend: true
+    - match: ({{double_quote}})(#)({{double_quote}})
+      scope: meta.string.escape.sql string.quoted.double.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 2
+
   inside-like-single-quoted-string-slash-escape:
     # see <like predicate>
     - meta_prepend: true

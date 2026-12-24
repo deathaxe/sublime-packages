@@ -24356,6 +24356,31 @@ SELECT a FROM t WHERE b LIKE 'x\\%y\\\\%' AND c LIKE "\\_\\\\_" AND d LIKE '\\%'
 --                                                           ^ constant.other.wildcard.underscore.sql
 --                                                                          ^^^ constant.character.escape.sql
 
+-- <like predicate> ESCAPE with a double-quoted <escape character>
+SELECT a FROM t WHERE b LIKE '^%x' ESCAPE "^" AND c LIKE '#_y' ESCAPE "#" AND d LIKE '!%' ESCAPE "!";
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                  ^ - meta.statement
+--                            ^^ constant.character.escape.sql
+--                                        ^ punctuation.definition.string.begin.sql
+--                                         ^ constant.character.escape.sql
+--                                                        ^^ constant.character.escape.sql
+--                                                                     ^ constant.character.escape.sql
+--                                                                                    ^^ constant.character.escape.sql
+--                                                                                                ^ constant.character.escape.sql
+
+-- <escape character> in double quotes
+SELECT a FROM t WHERE b LIKE 'x' ESCAPE "^" AND c LIKE 'y' ESCAPE "#";
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                   ^ - meta.statement
+--                                      ^^^ meta.string.escape.sql string.quoted.double.sql
+--                                      ^ punctuation.definition.string.begin.sql
+--                                        ^ punctuation.definition.string.end.sql
+--                                                                ^^^ meta.string.escape.sql string.quoted.double.sql
+--                                                                ^ punctuation.definition.string.begin.sql
+--                                                                  ^ punctuation.definition.string.end.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
