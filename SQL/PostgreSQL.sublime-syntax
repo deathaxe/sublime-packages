@@ -4667,6 +4667,15 @@ contexts:
 
 ###[ SIMILAR PREDICATES ]######################################################
 
+  inside-similar-single-quoted-string-caret-escape:
+    # see <similar predicate>: the <escape character> ^ becomes a backslash, also
+    # inside brackets, so that [^ negates no set
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
+    - meta_prepend: true
+    - match: \[\]?
+      scope: punctuation.definition.set.begin.regexp.sql
+      push: inside-regexp-set-caret-escape
+
   maybe-similar-string-not-followed-by-escape:
     # see <similar predicate>
     # (backslash is the default <escape character>)

@@ -19467,6 +19467,18 @@ SELECT a SIMILAR TO U&'z' ESCAPE '!' FROM t;
 --                        ^^^^^^ keyword.operator.comparison.sql
 --                                ^ constant.character.escape.sql
 
+-- <similar predicate> with ESCAPE '^' (PostgreSQL: [^ negates no set then)
+SELECT a SIMILAR TO 'x[^-a]y' ESCAPE '^' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.set.regexp
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.regexp
+--                    ^^^^^ meta.statement.select.sql meta.set.regexp.sql
+--                         ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set.regexp
+--                                             ^ - meta.statement
+--                    ^ punctuation.definition.set.begin.regexp.sql
+--                     ^ constant.character.escape.sql
+--                      ^ constant.character.escape.sql
+--                        ^ punctuation.definition.set.end.regexp.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
