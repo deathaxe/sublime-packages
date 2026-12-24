@@ -8205,6 +8205,31 @@ contexts:
 
   built-in-scalar-function-calls:
     - meta_prepend: true
+    # <regexp function> ::=
+    #     { REGEXP_LIKE | REGEXP_MATCHES | REGEXP_SPLIT_TO_TABLE }
+    #       ( <expression> , <pattern> [ , <regexp flags> ] )
+    #   | REGEXP_COUNT ( <expression> , <pattern> [ , <start> [ , <regexp flags> ] ] )
+    #   | REGEXP_SUBSTR ( <expression> , <pattern> [ , <start> [ , <occurrence>
+    #     [ , <regexp flags> [ , <group> ] ] ] ] )
+    #   | REGEXP_INSTR ( <expression> , <pattern> [ , <start> [ , <occurrence>
+    #     [ , <return option> [ , <regexp flags> [ , <group> ] ] ] ] ] )
+    #   | REGEXP_REPLACE ( <expression> , <pattern> [ , <expression> [ , <start>
+    #     [ , <occurrence> [ , <regexp flags> ] ] ] ] )
+    # <start>, <occurrence>, <return option>, <group> ::= <expression>
+    # <regexp flags> ::= <string literal> of the flags c, i, m and s
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/regular-expressions-functions-transact-sql
+    - match: \b(?i:regexp_(?:like|matches|split_to_table))\b(?=\s*\()
+      scope: support.function.sql
+      push: expect-regexp-flags-third-argument-list
+    - match: \b(?i:regexp_count)\b(?=\s*\()
+      scope: support.function.sql
+      push: expect-regexp-flags-fourth-argument-list
+    - match: \b(?i:regexp_substr)\b(?=\s*\()
+      scope: support.function.sql
+      push: expect-regexp-flags-fifth-argument-list
+    - match: \b(?i:regexp_(?:instr|replace))\b(?=\s*\()
+      scope: support.function.sql
+      push: expect-regexp-flags-sixth-argument-list
     # <patindex function> ::= PATINDEX ( <pattern> , <expression> )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/patindex-transact-sql
     - match: \b(?i:patindex)\b(?=\s*\()
@@ -8521,6 +8546,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/containstable-transact-sql
     # https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/freetexttable-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/predict-transact-sql
+    # see <regexp function>
+    - match: \b(?i:regexp_(?:matches|split_to_table))\b(?=\s*\()
+      scope: support.function.tsql
+      set:
+        - maybe-table-alias
+        - expect-regexp-flags-third-argument-list
     - match: \b{{table_valued_functions}}(?=\s*\()
       scope: support.function.tsql
       set:
@@ -9369,6 +9400,26 @@ contexts:
       captures:
         1: constant.numeric.base.tsql
         2: constant.numeric.value.tsql
+
+###[ LITERAL REGULAR EXPRESSIONS ]#############################################
+
+  regexp-content:
+    - meta_prepend: true
+    - include: tsql-regexp-escapes
+
+  inside-regexp-set:
+    - meta_prepend: true
+    - include: tsql-regexp-escapes
+
+  tsql-regexp-escapes:
+    # escapes of the RE2 library
+    # https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview
+    - match: '{{backslash}}[AzbB]'
+      scope: keyword.control.anchor.regexp.sql
+    - match: '{{backslash}}(?:[pP](?:\{\^?\w+\}|[A-Z])|[dswDSW])'
+      scope: keyword.control.character-class.regexp.sql
+    - match: '{{backslash}}(?:x\h{2}|x\{\h+\}|0[0-7]*|[^''\n])'
+      scope: constant.character.escape.sql
 
 ###[ OPERATORS ]###############################################################
 

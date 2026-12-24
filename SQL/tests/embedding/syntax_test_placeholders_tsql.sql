@@ -627,3 +627,34 @@ SELECT PATINDEX('%{a}%', x) FROM t WHERE y LIKE '{b}%';
 --              ^^^^^^^ meta.string.like.sql
 --                ^^^ constant.other.placeholder.test
 --                                               ^^^ constant.other.placeholder.test
+
+-- <regular expression function> with placeholders and comment markers
+SELECT REGEXP_LIKE(a, '{x}({y}[{z}])', '{f}') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp
+--                        ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.regexp.sql - meta.set.regexp
+--                            ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.regexp.sql - meta.set.regexp
+--                                  ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp
+--                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                  ^ - meta.statement
+--                    ^^^^^^^^^^^^^^^ meta.string.regexp.sql
+--                     ^^^ constant.other.placeholder.test
+--                         ^^^ constant.other.placeholder.test
+--                             ^^^ constant.other.placeholder.test
+--                                      ^^^ constant.other.placeholder.test
+SELECT REGEXP_LIKE(a, '--(--[--])', '--') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp
+--                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.regexp.sql - meta.set.regexp
+--                          ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.regexp.sql meta.set.regexp.sql
+--                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.regexp.sql - meta.set.regexp
+--                               ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp
+--                                       ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                              ^ - meta.statement
+--                    ^^^^^^^^^^^^ meta.string.regexp.sql - comment
+--                                  ^^^^ meta.string.sql - comment

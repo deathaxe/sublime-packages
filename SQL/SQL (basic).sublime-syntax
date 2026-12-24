@@ -5718,6 +5718,89 @@ contexts:
       scope: support.function.scalar.sql
       push: expect-user-defined-type-name
 
+  expect-regexp-flags-fifth-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+
+  expect-regexp-flags-fourth-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+
+  expect-regexp-flags-sixth-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+
+  expect-regexp-flags-third-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+
+  inside-function-call-argument:
+    # one argument, up to the , or ) which follows it
+    - match: (?=[,)])
+      pop: 1
+    - include: pop-before-terminator
+    - include: expressions-or-column-names
+    - include: reserved-words
+
+  maybe-function-call-argument-separator:
+    # , before the next argument of a function with special arguments
+    - match: ','
+      scope: punctuation.separator.arguments.sql
+      pop: 1
+    - include: else-pop
+
   maybe-cast-argument-list:
     # <cast specification> ::=
     #   CAST ( <cast operand> AS <cast target> [ FORMAT <cast template> ] )
@@ -5932,14 +6015,6 @@ contexts:
     - include: expressions-or-column-names
     - include: reserved-words
 
-  inside-function-call-argument:
-    # one argument, up to the , or ) which follows it
-    - match: (?=[,)])
-      pop: 1
-    - include: pop-before-terminator
-    - include: expressions-or-column-names
-    - include: reserved-words
-
   json-table-function:
     # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
     #   [ <JSON table plan clause> ] [ <JSON table error behavior> ON ERROR ] )
@@ -5985,13 +6060,6 @@ contexts:
   function-call-argument-separators:
     - match: ','
       scope: punctuation.separator.arguments.sql
-
-  maybe-function-call-argument-separator:
-    # , before the next argument of a function with special arguments
-    - match: ','
-      scope: punctuation.separator.arguments.sql
-      pop: 1
-    - include: else-pop
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
@@ -9628,9 +9696,38 @@ contexts:
 
 ###[ LITERAL REGULAR EXPRESSIONS ]#############################################
 
+  maybe-regexp-flags:
+    # the flags of a regular expression function
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-regexp-flags-string
+    - include: else-pop
+
+  inside-regexp-flags-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.single.sql
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: regexp-flags
+
+  regexp-flags:
+    - match: '{{regexp_flags}}'
+      scope: storage.modifier.mode.regexp.sql
+
+  maybe-regexp-string:
+    # a string literal holding a regular expression
+    - match: \b(?i:n)(?={{single_quote}})
+      scope: meta.string.regexp.sql storage.type.string.sql
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-regexp-string
+    - include: else-pop
+
   inside-regexp-string:
     # the content of a string literal holding a regular expression, in which a
     # backslash has no meaning for the string literal
+    - meta_include_prototype: false
+    - meta_scope: meta.string.regexp.sql string.quoted.single.sql
     - include: single-quoted-string-escapes
     - include: single-quoted-pattern-end
     - include: string-prototype
@@ -10505,6 +10602,7 @@ variables:
   rank_function_types: (?i:rank|dense_rank|percent_rank|cume_dist)
   regex_function_keywords: (?i:flag|in|with|from|occurrence|group|all)
   regex_functions: (?i:substring_regex|occurrences_regex|position_regex|translate_regex)
+  regexp_flags: '[cims]'
   # REPEAT ( <expression> , <count> ): a bracket not starting a query
   repeat_function_args: \s*\((?!\s*{{subquery_begin}}\b)
   special_argument_functions: (?i:position|substring|trim|overlay|char(?:acter)?_length)
