@@ -3370,6 +3370,27 @@ CREATE FUNCTION f () RETURNS INT STATIC DISPATCH RETURN 1;
 --                                      ^^^^^^^^ storage.modifier.sql
 --                                               ^^^^^^ keyword.control.flow.return.sql
 
+-- CREATE FUNCTION <schema qualified routine name> ( <parameter type> , <parameter mode> <parameter type> , ... ) RETURNS <returns type> <SQL routine body>
+CREATE FUNCTION f(DOUBLE PRECISION, IN INTEGER DEFAULT 1, x TIME WITH TIME ZONE, NATIONAL CHAR(5)) RETURNS INTEGER RETURN 1;
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                ^^^^^^ storage.type.sql
+--                       ^^^^^^^^^ storage.type.sql
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^^ storage.modifier.sql
+--                                     ^^^^^^^ storage.type.sql
+--                                             ^^^^^^^ keyword.other.sql
+--                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                        ^ variable.parameter.sql
+--                                                          ^^^^ storage.type.sql
+--                                                               ^^^^ meta.clause.with.sql keyword.other.sql
+--                                                                    ^^^^ meta.clause.with.sql storage.modifier.sql
+--                                                                         ^^^^ meta.clause.with.sql storage.modifier.sql
+--                                                                               ^^^^^^^^ storage.type.sql
+--                                                                                        ^^^^ storage.type.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------

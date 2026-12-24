@@ -1793,17 +1793,13 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-dropfunction.html
     - meta_prepend: true
     # see <aggregate signature>: * | ... ORDER BY ...
-    - match: (?={{simple_identifier}}\s+(?i:order)\b)
-      set:
-        - maybe-type-modifier
-        - expect-type
     - match: \*
       scope: constant.other.wildcard.asterisk.sql
       pop: 1
     - match: \b(?i:order|by)\b
       scope: keyword.other.sql
       pop: 1
-    - match: (?=\b{{parameter_modes}}\b|{{simple_identifier}}\s+[^\s,)])
+    - match: (?=\b{{parameter_modes}}\b|{{named_parameter}})
       set:
         - maybe-type-modifier
         - expect-type
@@ -4587,6 +4583,10 @@ contexts:
       scope: constant.language.psql
       pop: 1
     - include: else-pop
+
+  expect-parameter-name:
+    - meta_prepend: true
+    - include: unnamed-parameters
 
 ###[ OBJECT DESIGNATOR EXPRESSIONS ]###########################################
 

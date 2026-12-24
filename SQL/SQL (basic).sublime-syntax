@@ -6578,6 +6578,14 @@ contexts:
         - variable-parameter
         - single-identifier
 
+  unnamed-parameters:
+    # used by ANSI SQL and PostgreSQL
+    # (the <parameter name> is optional: a name is followed by its data type on the same line,
+    # else the first word belongs to the data type)
+    - include: comments
+    - match: (?!{{named_parameter}})(?=\S)
+      pop: 1
+
   variable-parameter:
     - meta_include_prototype: false
     - meta_content_scope: variable.parameter.sql
@@ -11014,6 +11022,13 @@ variables:
   # <multiplier> ::= K | M | G | T | P
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#large-object-length
   large_object_length_multiplier: (?i:[kmgtp]\b)?
+  # words of data types which are followed by further words
+  multi_word_types: |-
+    (?xi: double \s+ precision
+    | (?: binary | bit | char(?:acter)? | national\s+char(?:acter)? | nchar ) \s+ (?: varying | large )
+    | national \s+ char(?:acter)?
+    | time(?:stamp)? \s+ with(?:out)?
+    | interval \s+ (?: year | month | day | hour | minute | second ) )
   simple_types: |-
     (?xi: bigint | smallint | integer | int | real | double\s+precision
     | boolean | date | xml | json
@@ -11074,6 +11089,8 @@ variables:
   json_clause_keywords: |-
     (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
   json_wrapper_modifiers: (?i:conditional|unconditional|array)
+  # words behind the data type of an unnamed parameter
+  data_type_suffixes: (?i:array|as|collate|default|multiset|order|result)
   named_argument_begin: (?={{identifier_part_for_lookahead}}\s*{{named_argument_operator}})
   # between the name and the value of a named argument
   named_argument_operator: '=>'
@@ -11120,6 +11137,9 @@ variables:
   # (\B_ is the rest of a name after a host's placeholder, e.g. %s_suffix)
   non_reserved_begin: (?:(?=\W)|\b(?!{{reserved}}\b)|\B(?=_[[:alpha:]]))
 
+  named_parameter: |-
+    (?x: (?! \b{{multi_word_types}}\b )
+      {{identifier_part_for_lookahead}} \s+ (?! \b{{data_type_suffixes}}\b ) {{identifier_begin}} )
   simple_identifier: (?:{{simple_identifier_start}}{{simple_identifier_char}}*)
   simple_identifier_begin: (?={{simple_identifier_start}}|{{interpolation_start}})
   simple_identifier_break: (?!{{simple_identifier_char}})

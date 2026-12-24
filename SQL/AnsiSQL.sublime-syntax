@@ -1152,6 +1152,12 @@ contexts:
     - include: reserved-words
     - include: table-names
 
+###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
+
+  expect-parameter-name:
+    - meta_prepend: true
+    - include: unnamed-parameters
+
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   maybe-after-group:

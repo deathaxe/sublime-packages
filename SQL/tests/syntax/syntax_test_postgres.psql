@@ -7589,7 +7589,7 @@ CREATE FUNCTION f (int) RETURNS int SUPPORT s.g AS 'x' LANGUAGE internal;
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^ entity.name.function.sql
 --                ^ punctuation.section.group.begin.sql
---                 ^^^ variable.parameter.sql
+--                 ^^^ storage.type.sql
 --                    ^ punctuation.section.group.end.sql
 --                      ^^^^^^^ keyword.other.sql
 --                              ^^^ storage.type.sql
@@ -8600,6 +8600,56 @@ $$ LANGUAGE plpgsql;
 -- ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
 --                 ^ - meta.statement - meta.function
 -- ^^^^^^^^ variable.parameter.sql
+
+-- CREATE FUNCTION <function name> ( <data type> DEFAULT <expression> , <data type> = <expression> ) ...
+CREATE FUNCTION f(timestamptz DEFAULT now(), int = 5) RETURNS int IMMUTABLE;
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                           ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                                   ^ meta.statement.create.sql meta.function.sql - meta.group
+--                                                    ^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.group
+--                                                                ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group
+--                                                                         ^ punctuation.terminator.statement.sql - meta.statement
+--                ^^^^^^^^^^^ storage.type.sql
+--                            ^^^^^^^ keyword.other.sql
+--                                    ^^^ support.function.sql
+--                                         ^ punctuation.separator.sequence.sql
+--                                           ^^^ storage.type.sql
+--                                               ^ keyword.operator.assignment.sql
+--                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- CREATE FUNCTION <function name> ( <data type> , <argmode> <parameter name> <data type> , ... ) ...
+CREATE FUNCTION f(double precision, INOUT double double precision,
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                ^^^^^^ storage.type.sql
+--                       ^^^^^^^^^ storage.type.sql
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^^^^^ storage.modifier.sql
+--                                        ^^^^^^ variable.parameter.sql
+--                                               ^^^^^^ storage.type.sql
+--                                                      ^^^^^^^^^ storage.type.sql
+  character varying, timestamp with time zone, OUT interval day, date,
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--^^^^^^^^^ storage.type.sql
+--          ^^^^^^^ storage.type.sql
+--                   ^^^^^^^^^ storage.type.sql
+--                             ^^^^ meta.clause.with.sql keyword.other.sql
+--                                  ^^^^ meta.clause.with.sql storage.modifier.sql
+--                                       ^^^^ meta.clause.with.sql storage.modifier.sql
+--                                             ^^^ storage.modifier.sql
+--                                                 ^^^^^^^^ storage.type.sql
+--                                                          ^^^ storage.modifier.sql
+--                                                               ^^^^ storage.type.sql
+  "a b" int, VARIADIC s.t
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+-- ^^^ variable.parameter.sql
+--      ^^^ storage.type.sql
+--           ^^^^^^^^ storage.modifier.sql
+--                    ^^^ support.type.sql
+) RETURNS int;
+-- <- meta.statement.create.sql meta.function.parameters.sql meta.group.sql punctuation.section.group.end.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
@@ -14253,6 +14303,24 @@ DROP FUNCTION f (int) /*a*/ , g /*b*/ (text);
 --                    ^^^^^ comment.block.sql
 --                          ^ punctuation.separator.sequence.sql
 --                              ^^^^^ comment.block.sql
+
+-- DROP FUNCTION <function name> ( <data type> , ... )
+DROP FUNCTION f(double precision, a timestamp with time zone, bit varying(3));
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.group
+--            ^ meta.statement.drop.sql meta.function.identifier.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
+--                                                                           ^ punctuation.terminator.statement.sql - meta.statement
+--              ^^^^^^ storage.type.sql
+--                     ^^^^^^^^^ storage.type.sql
+--                                ^ variable.parameter.sql
+--                                  ^^^^^^^^^ storage.type.sql
+--                                            ^^^^ meta.clause.with.sql keyword.other.sql
+--                                                 ^^^^ meta.clause.with.sql storage.modifier.sql
+--                                                      ^^^^ meta.clause.with.sql storage.modifier.sql
+--                                                            ^^^ storage.type.sql
+--                                                                ^^^^^^^ storage.type.sql
+--                                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP INDEX statements
