@@ -3658,6 +3658,10 @@ contexts:
   dml-clauses:
     - meta_prepend: true
     - include: join-clauses
+    # see <returning with clause>
+    - match: \b(?i:returning)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-returning-with-clause
     - include: select-into-clauses
     # <delete using clause> ::= USING <from item> [ , ... ]
     # https://www.postgresql.org/docs/current/sql-delete.html
@@ -3674,6 +3678,33 @@ contexts:
     - match: \b(?i:distinct)\b
       scope: keyword.other.sql
       push: pgsql-maybe-on-keyword
+  pgsql-maybe-returning-with-clause:
+    # <returning with clause> ::= RETURNING WITH ( { OLD | NEW } AS <table alias> [ , ... ] )
+    # https://www.postgresql.org/docs/current/dml-returning.html
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - pgsql-maybe-returning-alias-list
+    - include: else-pop
+
+  pgsql-maybe-returning-alias-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-returning-alias-list
+    - include: else-pop
+
+  pgsql-inside-returning-alias-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
+    - match: \b(?i:old|new)\b
+      scope: variable.language.transition.sql
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-table-alias-name
+
 
   maybe-table-reference-list:
     - meta_prepend: true

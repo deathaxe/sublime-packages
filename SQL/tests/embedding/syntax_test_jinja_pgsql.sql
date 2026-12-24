@@ -1466,4 +1466,10 @@ SELECT * FROM ROWS FROM ({{ f }}(1), g{{ e }}(2)) x;
 --                       ^^ meta.group.sql meta.function-call.sql support.function.sql
 --                                   ^ meta.group.sql meta.function-call.sql support.function.sql
 --                                    ^^ meta.function-call.sql support.function.sql
+
+-- <insert statement> AS <table alias> ... RETURNING WITH ( OLD AS <table alias> ) (interpolated names)
+INSERT INTO t AS {{ x }} (a) VALUES (1) RETURNING WITH (OLD AS {{ o }}) a;
+--               ^^ meta.alias.table.sql
+--                       ^ meta.group.sql punctuation.section.group.begin.sql
+--                                                             ^^ meta.clause.with.sql meta.group.sql meta.alias.table.sql
 --                                                ^ meta.alias.table.sql
