@@ -1371,3 +1371,17 @@ SECURITY LABEL FOR {{ p }} ON TABLE {{ t }} IS NULL;
 --                                         ^^^^^^^^ meta.statement.security-label.sql - meta.interpolation
 --                                                 ^ - meta.statement
 --                                          ^^ keyword.operator.assignment.is.sql
+
+-- (outputs as names of attributes)
+ALTER TYPE t RENAME {{ a }} TO {{ b }};
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--           ^^^^^^ keyword.other.verb.sql
+--                  ^^^^^^^ meta.column-name.sql meta.interpolation.test
+--                          ^^ keyword.other.sql
+--                             ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql meta.interpolation.test
+ALTER TYPE t ALTER ATTRIBUTE {{ a }} TYPE {{ b }};
+--           ^^^^^ keyword.other.verb.sql
+--                 ^^^^^^^^^ keyword.other.noun.sql
+--                           ^^^^^^^ meta.column-name.sql meta.interpolation.test
+--                                   ^^^^ keyword.other.sql
+--                                        ^^^^^^^ support.type.sql meta.interpolation.test

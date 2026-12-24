@@ -3209,6 +3209,66 @@ contexts:
       set: pgsql-expect-extension-name
     - include: else-pop
 
+###[ DDL ALTER TYPE STATEMENTS ]###############################################
+
+  inside-alter-type-statement:
+    # <alter type statement> ::= ALTER TYPE <user-defined type name>
+    #   { <alter type action> [ , ... ]
+    #   | ADD VALUE [ IF NOT EXISTS ] <enum label> [ { BEFORE | AFTER } <enum label> ]
+    #   | RENAME ATTRIBUTE <attribute name> TO <attribute name> [ <drop behavior> ]
+    #   | RENAME VALUE <enum label> TO <enum label> | <rename clause> | <owner to clause>
+    #   | <alter set action> }
+    # <enum label> ::= <character string literal>
+    # <alter type action> ::= ADD ATTRIBUTE <attribute name> <data type>
+    #   [ COLLATE <collation name> ] [ <drop behavior> ]
+    #   | DROP ATTRIBUTE [ IF EXISTS ] <attribute name> [ <drop behavior> ]
+    #   | ALTER ATTRIBUTE <attribute name> [ SET DATA ] TYPE <data type>
+    #   [ COLLATE <collation name> ] [ <drop behavior> ]
+    # https://www.postgresql.org/docs/current/sql-altertype.html
+    - meta_prepend: true
+    - match: \b(?i:alter)\b
+      scope: keyword.other.verb.sql
+      push: pgsql-inside-alter-type-alter-action
+    - match: \b(?i:rename)\b
+      scope: keyword.other.verb.sql
+      push: pgsql-inside-alter-type-rename-action
+    - include: behaviors
+    - include: comma-separators
+
+  inside-alter-type-add-action:
+    - meta_prepend: true
+    - match: \b(?i:value)\b
+      scope: keyword.other.noun.sql
+      set:
+        - pgsql-inside-alter-type-value-clause
+        - maybe-if-exists-clause
+
+  pgsql-inside-alter-type-alter-action:
+    - match: \b(?i:attribute)\b
+      scope: keyword.other.noun.sql
+      set:
+        - alter-column-action
+        - expect-column-name
+    - include: else-pop
+
+  pgsql-inside-alter-type-rename-action:
+    - meta_include_prototype: false
+    - match: \b(?i:value)\b
+      scope: keyword.other.noun.sql
+      set: pgsql-inside-alter-type-value-clause
+    - include: maybe-alter-rename-target
+
+  pgsql-inside-alter-type-value-clause:
+    # <alter type value clause> ::= VALUE [ IF NOT EXISTS ] <enum label>
+    #   [ { BEFORE | AFTER | TO } <enum label> ]
+    # https://www.postgresql.org/docs/current/sql-altertype.html
+    - match: \b(?i:before|after)\b
+      scope: keyword.other.position.sql
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+    - include: strings
+    - include: else-pop
+
 ###[ DDL ALTER USER MAPPING STATEMENTS ]#######################################
 
   pgsql-alter-user-mapping:

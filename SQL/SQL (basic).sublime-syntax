@@ -2218,6 +2218,7 @@ contexts:
       set:
         - maybe-drop-behavior
         - expect-column-name
+        - maybe-if-exists-clause
     - include: else-pop
 
 ###[ DML DELETE STATEMENTS ]###################################################

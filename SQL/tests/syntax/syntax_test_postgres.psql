@@ -3895,6 +3895,93 @@ ALTER TYPE t SET (storage = external, receive = NONE);
 --                                    ^^^^^^^ variable.parameter.sql
 --                                              ^^^^ constant.language.null.sql
 
+-- ALTER TYPE <type name> ADD ATTRIBUTE <attribute name> <data type> COLLATE <collation name> CASCADE ,
+--   DROP ATTRIBUTE IF EXISTS <attribute name> RESTRICT ,
+--   ALTER ATTRIBUTE <attribute name> SET DATA TYPE <data type> CASCADE , ALTER ATTRIBUTE <attribute name> TYPE <data type>
+ALTER TYPE t ADD ATTRIBUTE a int COLLATE "C" CASCADE, DROP ATTRIBUTE IF EXISTS b RESTRICT,
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--         ^ meta.other-name.sql
+--           ^^^ keyword.other.verb.sql
+--               ^^^^^^^^^ keyword.other.noun.sql
+--                         ^ meta.column-name.sql variable.other.member.declaration.sql
+--                           ^^^ storage.type.sql
+--                               ^^^^^^^ keyword.other.sql
+--                                           ^^^^^^^ keyword.other.sql
+--                                                  ^ punctuation.separator.sequence.sql
+--                                                    ^^^^ keyword.other.verb.sql
+--                                                         ^^^^^^^^^ keyword.other.noun.sql
+--                                                                   ^^ keyword.control.conditional.if.sql
+--                                                                      ^^^^^^ support.function.sql
+--                                                                             ^ meta.column-name.sql
+--                                                                               ^^^^^^^^ keyword.other.sql
+--                                                                                       ^ punctuation.separator.sequence.sql
+  ALTER ATTRIBUTE c SET DATA TYPE text CASCADE, ALTER ATTRIBUTE d TYPE int;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--                                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.type
+--^^^^^ keyword.other.verb.sql
+--      ^^^^^^^^^ keyword.other.noun.sql
+--                ^ meta.column-name.sql
+--                  ^^^ keyword.other.verb.sql
+--                      ^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.sql
+--                                ^^^^ storage.type.sql
+--                                     ^^^^^^^ keyword.other.sql
+--                                              ^^^^^ keyword.other.verb.sql
+--                                                    ^^^^^^^^^ keyword.other.noun.sql
+--                                                              ^ meta.column-name.sql
+--                                                                ^^^^ keyword.other.sql
+--                                                                     ^^^ storage.type.sql
+
+-- ALTER TYPE <type name> ALTER (incomplete)
+ALTER TYPE t ALTER;
+--           ^^^^^ keyword.other.verb.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TYPE <type name> ADD VALUE IF NOT EXISTS <enum label> BEFORE <enum label>
+ALTER TYPE t ADD VALUE IF NOT EXISTS 'x' BEFORE 'y';
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.string
+--                                   ^^^ meta.statement.alter.sql meta.type.sql meta.string.sql
+--                                      ^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.string
+--                                              ^^^ meta.statement.alter.sql meta.type.sql meta.string.sql string.quoted.single.sql
+--                                                 ^ punctuation.terminator.statement.sql - meta.statement - meta.type
+--           ^^^ keyword.other.verb.sql
+--               ^^^^^ keyword.other.noun.sql
+--                     ^^ keyword.control.conditional.if.sql
+--                        ^^^ keyword.operator.logical.sql
+--                            ^^^^^^ support.function.sql
+--                                   ^^^ string.quoted.single.sql
+--                                       ^^^^^^ keyword.other.position.sql
+
+-- ALTER TYPE <type name> ADD VALUE <enum label> AFTER (incomplete)
+ALTER TYPE t ADD VALUE 'x' AFTER;
+--               ^^^^^ keyword.other.noun.sql
+--                         ^^^^^ keyword.other.position.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TYPE <type name> RENAME VALUE <enum label> TO <enum label>
+ALTER TYPE t RENAME VALUE 'x' TO 'y';
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.string
+--                        ^^^ meta.statement.alter.sql meta.type.sql meta.string.sql
+--                           ^^^^ meta.statement.alter.sql meta.type.sql - meta.string
+--                               ^^^ meta.statement.alter.sql meta.type.sql meta.string.sql string.quoted.single.sql
+--                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.type
+--           ^^^^^^ keyword.other.verb.sql
+--                  ^^^^^ keyword.other.noun.sql
+--                        ^^^ string.quoted.single.sql
+--                            ^^ keyword.other.sql
+
+-- ALTER TYPE <type name> RENAME ATTRIBUTE <attribute name> TO <attribute name> CASCADE
+ALTER TYPE t RENAME ATTRIBUTE a TO b CASCADE;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--                                          ^ punctuation.terminator.statement.sql - meta.statement - meta.type
+--           ^^^^^^ keyword.other.verb.sql
+--                  ^^^^^^^^^ keyword.other.noun.sql
+--                            ^ meta.column-name.sql
+--                              ^^ keyword.other.sql
+--                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                   ^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER USER MAPPING statements
 -- ----------------------------------------------------------------------------
