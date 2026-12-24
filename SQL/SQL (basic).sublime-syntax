@@ -4851,6 +4851,9 @@ contexts:
     - match: \b(?i:isolation)\b
       scope: variable.parameter.sql
       push: maybe-isolation-level-keyword
+    # (no further word belongs to SERIALIZABLE, e.g. READ ONLY is the next mode)
+    - match: \b(?i:serializable)\b
+      scope: constant.language.transaction.sql
     - match: \b{{transaction_mode_constants}}\b
       scope: constant.language.transaction.sql
       push: maybe-transaction-mode-keyword
@@ -11637,4 +11640,4 @@ variables:
     | transaction_active )
   transaction_work_keywords: (?i:work)
   transaction_mode_arguments: (?i:uncommitted|committed|only|write|read|size)
-  transaction_mode_constants: (?i:read|repeatable|serializable|diagnostics)
+  transaction_mode_constants: (?i:read|repeatable|diagnostics)

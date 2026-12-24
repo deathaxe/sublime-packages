@@ -26518,6 +26518,17 @@ START TRANSACTION ISOLATION LEVEL REPEATABLE READ, NOT DEFERRABLE;
 --                                                 ^^^ keyword.operator.logical.sql
 --                                                     ^^^^^^^^^^ constant.language.transaction.psql
 
+-- START TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY
+START TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY;
+-- <- meta.statement.transaction.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                                                      ^ punctuation.terminator.statement.sql - meta.statement
+--                ^^^^^^^^^ variable.parameter.sql
+--                          ^^^^^ variable.parameter.sql
+--                                ^^^^^^^^^^^^ constant.language.transaction.sql
+--                                             ^^^^ constant.language.transaction.sql
+--                                                  ^^^^ constant.language.transaction.sql
+
 -- ----------------------------------------------------------------------------
 -- TABLE statements
 -- ----------------------------------------------------------------------------
