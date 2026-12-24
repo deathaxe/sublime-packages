@@ -8205,6 +8205,11 @@ contexts:
 
   built-in-scalar-function-calls:
     - meta_prepend: true
+    # <patindex function> ::= PATINDEX ( <pattern> , <expression> )
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/patindex-transact-sql
+    - match: \b(?i:patindex)\b(?=\s*\()
+      scope: support.function.sql
+      push: tsql-expect-patindex-argument-list
     # <try cast function> ::= TRY_CAST ( <expression> AS <data type> [ ( <length> ) ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/try-cast-transact-sql
     - match: \b(?i:try_cast)(?=\s*\()
@@ -8219,6 +8224,15 @@ contexts:
     - match: \b(?i:getdate)(?=\s*\()
       scope: support.function.scalar.sql
       push: maybe-function-call-argument-list
+
+  tsql-expect-patindex-argument-list:
+    # see <patindex function>
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - maybe-like-pattern
 
   tsql-maybe-convert-argument-list:
     - meta_include_prototype: false

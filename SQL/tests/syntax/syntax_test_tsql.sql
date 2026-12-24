@@ -30396,6 +30396,60 @@ SELECT match, graph, path, node_id FROM t WHERE match = 1 ORDER BY graph DESC;
 --                                              ^^^^^ meta.column-name.sql - support.function
 --                                                                 ^^^^^ meta.column-name.sql - keyword
 
+-- PATINDEX ( <pattern> , <expression> ) (a <pattern> like that of a <like predicate>)
+SELECT PATINDEX('%a[^b-c]_%', x), patindex(N'x%', y) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--             ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.set.like
+--                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.set.like.sql
+--                       ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.set.like
+--                              ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                        ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                  ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                         ^ - meta.statement
+--              ^^^^^^^^^^^^ meta.string.like.sql
+--               ^ constant.other.wildcard.percent.sql
+--                       ^ constant.other.wildcard.underscore.sql
+--                                         ^^^^^ meta.string.like.sql
+--                                         ^ storage.type.string.sql
+SELECT PATINDEX(
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+    'a%', 'b%') FROM t;
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--             ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                    ^ - meta.statement
+--  ^^^^ meta.string.like.sql
+--        ^^^^ meta.string.sql - meta.string.like
+
+-- PATINDEX (incomplete)
+SELECT PATINDEX(@p, x), PATINDEX( FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--             ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                    ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                      ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                              ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                      ^ - meta.statement - meta.function-call - meta.group
+--              ^ variable.other.sql punctuation.definition.variable.sql
+--                                ^^^^ keyword.other.sql
+SELECT PATINDEX('a%';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--             ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement - meta.function-call - meta.group
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------

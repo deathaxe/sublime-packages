@@ -615,3 +615,15 @@ ROLE
 -- <- meta.statement.alter.sql meta.role.sql meta.role-name.sql constant.other.placeholder.test
 --^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^^^^^^ - meta.statement - meta.role
+
+-- LIKE and PATINDEX patterns with placeholders
+SELECT PATINDEX('%{a}%', x) FROM t WHERE y LIKE '{b}%';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--             ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                    ^ - meta.statement
+--              ^^^^^^^ meta.string.like.sql
+--                ^^^ constant.other.placeholder.test
+--                                               ^^^ constant.other.placeholder.test

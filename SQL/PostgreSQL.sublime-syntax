@@ -4582,6 +4582,11 @@ contexts:
     - meta_prepend: true
     - include: pgsql-like-escape-strings
 
+  maybe-like-pattern:
+    # string ~~ E'pattern' (see <like operator>)
+    - meta_prepend: true
+    - include: pgsql-like-escape-strings
+
   inside-like-single-quoted-string-without-escape:
     # see <like predicate>
     # LIKE 'a\_b' (backslash is the default escape character, unlike in the standard;
@@ -5139,16 +5144,7 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
     - match: '!?~~\*?'
       scope: keyword.operator.comparison.sql
-      push: pgsql-maybe-like-pattern
-
-  pgsql-maybe-like-pattern:
-    # string ~~ 'pattern' (see <like operator>)
-    - include: like-pattern-prefixes
-    - include: pgsql-like-escape-strings
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-like-single-quoted-string-without-escape
-    - include: else-pop
+      push: maybe-like-pattern
 
   pgsql-regex-operators:
     # <pattern comparison operator> ::= '~<~' | '~<=~' | '~>=~' | '~>~'
