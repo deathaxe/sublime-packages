@@ -5942,6 +5942,58 @@ CHANGE REPLICATION FILTER REPLICATE_DO_DB = (), REPLICATE_IGNORE_DB = (db3) FOR 
 --                                                                                        ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                         ^ punctuation.terminator.statement.sql
 
+-- <replication filter> REPLICATE_WILD_DO_TABLE, REPLICATE_WILD_IGNORE_TABLE (<like pattern>s)
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE = ('db%.t\_%', "d_.x%"), REPLICATE_DO_DB = (d_1);
+-- <- meta.statement.change.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql - meta.group
+--                                                  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql meta.group.sql
+--                                                                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql - meta.group
+--                                                                                           ^^^^^ meta.statement.change.sql meta.group.sql
+--                                                                                                ^ - meta.statement - meta.group
+--                        ^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                ^ keyword.operator.assignment.sql
+--                                                  ^ punctuation.section.group.begin.sql
+--                                                   ^^^^^^^^^^ meta.string.like.sql
+--                                                      ^ constant.other.wildcard.percent.sql
+--                                                         ^ constant.character.escape.sql
+--                                                           ^ constant.other.wildcard.percent.sql
+--                                                             ^ punctuation.separator.sequence.sql
+--                                                               ^^^^^^^ meta.string.like.sql
+--                                                                 ^ constant.other.wildcard.underscore.sql
+--                                                                      ^ punctuation.section.group.end.sql
+--                                                                         ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                             ^ - constant.other
+CHANGE REPLICATION FILTER REPLICATE_WILD_IGNORE_TABLE =
+-- <- meta.statement.change.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+    ('a%', @v, 'b_');
+-- <- meta.statement.change.sql - meta.group
+-- ^ meta.statement.change.sql - meta.group
+--  ^^^^^^^^^^^^^^^^ meta.statement.change.sql meta.group.sql
+--                  ^ - meta.statement - meta.group
+--     ^ constant.other.wildcard.percent.sql
+--               ^ constant.other.wildcard.underscore.sql
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE;
+-- <- meta.statement.change.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql
+--                                               ^ punctuation.terminator.statement.sql - meta.statement
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE = (;
+-- <- meta.statement.change.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql - meta.group
+--                                                  ^ meta.statement.change.sql meta.group.sql
+--                                                   ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+
+-- <replication filter> with other expressions
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE = (@v, "a");
+-- <- meta.statement.change.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql - meta.group
+--                                                  ^^^^^^^^^ meta.statement.change.sql meta.group.sql
+--                                                           ^ - meta.statement - meta.group
+--                                                   ^ variable.other.sql
+--                                                       ^^^ meta.string.like.sql
+--                                                       ^ punctuation.definition.string.begin.sql
+
 -- ----------------------------------------------------------------------------
 -- CHECK statements
 -- ----------------------------------------------------------------------------
@@ -17849,6 +17901,77 @@ GRANT 'r1'@'%', r2 TO u;
 --        ^ punctuation.accessor.at.sql
 --          ^ constant.other.wildcard.percent.sql
 --              ^^ meta.role-name.sql
+
+-- <database name> with the wildcards % and _ (database level grants)
+GRANT SELECT ON `db\_%_x`.* TO u@`10._.%.\%`;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                          ^ - meta.statement
+--              ^^^^^^^^^^^ meta.table-name.sql
+--              ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
+--                 ^^ constant.character.escape.sql
+--                   ^ constant.other.wildcard.percent.sql
+--                    ^ constant.other.wildcard.underscore.sql
+--                      ^ punctuation.definition.identifier.end.sql
+--                       ^ punctuation.accessor.dot.sql
+--                        ^ constant.other.wildcard.asterisk.sql
+--                          ^^ keyword.other.sql
+--                               ^ punctuation.definition.identifier.begin.sql
+--                                   ^ constant.other.wildcard.underscore.sql
+--                                     ^ constant.other.wildcard.percent.sql
+--                                       ^^ constant.character.escape.sql
+REVOKE SELECT ON "db%" . * FROM "u"@"%.ex_ample\_com";
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                                                   ^ - meta.statement
+--               ^^^^^^^^^ meta.table-name.sql
+--                  ^ constant.other.wildcard.percent.sql
+--                         ^^^^ keyword.other.sql
+--                                   ^ constant.other.wildcard.percent.sql
+--                                       ^ constant.other.wildcard.underscore.sql
+--                                             ^^ constant.character.escape.sql
+GRANT SELECT ON `db_%`.t_1 TO 'u'@'%';
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                   ^ - meta.statement
+--                 ^ - constant.other
+--                  ^ - constant.other
+--                                ^ punctuation.definition.identifier.begin.sql
+--                                 ^ constant.other.wildcard.percent.sql
+--                                  ^ punctuation.definition.identifier.end.sql
+GRANT SELECT ON `db_
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+    `.* TO u@'
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^ meta.statement.grant.sql
+--    ^ constant.other.wildcard.asterisk.sql
+    ex_%';
+-- <- meta.statement.grant.sql
+-- ^^^^^^ meta.statement.grant.sql
+--       ^ - meta.statement
+--    ^ constant.other.wildcard.underscore.sql
+--     ^ constant.other.wildcard.percent.sql
+
+-- <host name> with wildcards
+CREATE USER 'bob'@'%.ex_ample.com', 'jim'@'192.168.1._';
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+-- ^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                                                     ^ - meta.statement - meta.role
+--                 ^ constant.other.wildcard.percent.sql
+--                     ^ constant.other.wildcard.underscore.sql
+--                                                   ^ constant.other.wildcard.underscore.sql
+
+-- <host name> (comment markers are part of the name)
+CREATE USER u@'-- %', v@"# %", w@`/*%`;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+-- ^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                                    ^ punctuation.terminator.statement.sql - meta.statement - meta.role
+--                ^ constant.other.wildcard.percent.sql - comment
+--                         ^ constant.other.wildcard.percent.sql - comment
+--                                  ^ constant.other.wildcard.percent.sql - comment
 
 -- ----------------------------------------------------------------------------
 -- HANDLER statements

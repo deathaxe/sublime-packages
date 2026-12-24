@@ -718,3 +718,23 @@ SELECT REGEXP_LIKE(a, 'x', '{f}'), REGEXP_LIKE(a, 'y', "{g}") FROM t;
 --                                                                  ^ - meta.statement
 --                          ^^^ constant.other.placeholder.test
 --                                                      ^^^ constant.other.placeholder.test
+
+-- wildcard names and patterns with placeholders
+GRANT SELECT ON `db_{x}`.* TO '{u}'@'%{h}', "{v}"@"{i}", `{w}`@`{j}`;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                  ^ - meta.statement
+--                  ^^^ constant.other.placeholder.test
+--                             ^^^ constant.other.placeholder.test
+--                                    ^^^ constant.other.placeholder.test
+--                                           ^^^ constant.other.placeholder.test
+--                                                 ^^^ constant.other.placeholder.test
+--                                                        ^^^ constant.other.placeholder.test
+--                                                              ^^^ constant.other.placeholder.test
+CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE = ('{d}%', "{e}");
+-- <- meta.statement.change.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql - meta.group
+--                                                  ^^^^^^^^^^^^^^^ meta.statement.change.sql meta.group.sql
+--                                                                 ^ - meta.statement - meta.group
+--                                                    ^^^ constant.other.placeholder.test
+--                                                            ^^^ constant.other.placeholder.test

@@ -3411,12 +3411,22 @@ contexts:
     # <replication filter> ::= <option name> = ( [ <expression> [ , ... ] ] )
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-source-to.html
     # https://dev.mysql.com/doc/refman/26.10/en/change-replication-filter.html
+    # (the wild table filters take <like pattern>s of database and table names)
+    - match: \b(?i:replicate_wild_(?:do|ignore)_table)\b
+      scope: variable.parameter.sql
+      push:
+        - mysql-maybe-replication-wild-table-list
+        - mysql-maybe-equals-assignment-operator
     - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=)
       push:
         - mysql-maybe-replication-option-constant
         - equals-assignment-operator
         - mysql-replication-option-name-meta
         - inside-unquoted-identifier-part
+
+  mysql-maybe-equals-assignment-operator:
+    - include: equals-assignment-operator
+    - include: else-pop
 
   mysql-maybe-replication-option-constant:
     # REQUIRE_TABLE_PRIMARY_KEY_CHECK = { STREAM | ON | OFF | GENERATE }
@@ -3425,6 +3435,24 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: else-pop
+
+  mysql-maybe-replication-wild-table-list:
+    # ( [ <like pattern> [ , ... ] ] )
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - mysql-inside-replication-wild-table-list
+        - maybe-like-pattern
+    - include: else-pop
+
+  mysql-inside-replication-wild-table-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-like-pattern
+    - include: expressions
 
   mysql-replication-option-name-meta:
     - meta_include_prototype: false
@@ -3880,6 +3908,22 @@ contexts:
       push: column-declaration-list
 
 ###[ ACCESS CONTROL EXPRESSIONS ]##############################################
+
+  inside-grant-on-clause:
+    # <grant on clause> of database level grants: <database name> . *
+    - meta_prepend: true
+    - match: (`)(?=(?:``|[^`])*`\s*\.\s*\*)
+      scope: meta.table-name.sql punctuation.definition.identifier.begin.sql
+      set:
+        - table-name-meta
+        - maybe-identifier-accessor
+        - mysql-inside-backtick-quoted-wildcard-name
+    - match: (")(?=(?:""|[^"])*"\s*\.\s*\*)
+      scope: meta.table-name.sql punctuation.definition.identifier.begin.sql
+      set:
+        - table-name-meta
+        - maybe-identifier-accessor
+        - mysql-inside-double-quoted-wildcard-name
 
   inside-grant-with-clause:
     # <grant with clause> ::= WITH <with option> ...
@@ -5349,12 +5393,12 @@ contexts:
         3: punctuation.definition.string.end.sql
       pop: 1
 
-  mysql-inside-like-double-quoted-string:
+  maybe-like-pattern:
     # see <like predicate>
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.double.sql
-    - include: mysql-inside-double-quoted-string
-    - include: like-wildcards
+    - meta_prepend: true
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-like-double-quoted-string
 
   inside-like-single-quoted-string-without-escape:
     # see <like predicate>
@@ -5378,6 +5422,13 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:binary)\b
       scope: storage.type.sql
+
+  mysql-inside-like-double-quoted-string:
+    # see <like predicate>
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.double.sql
+    - include: mysql-inside-double-quoted-string
+    - include: like-wildcards
 
 ###[ CHARACTER SET CLAUSES ]###################################################
 
@@ -5538,24 +5589,15 @@ contexts:
     - match: \%
       scope: constant.other.wildcard.percent.sql
       pop: 1
-    - match: ({{single_quote}})(%)({{single_quote}})
-      captures:
-        1: punctuation.definition.identifier.begin.sql
-        2: constant.other.wildcard.percent.sql
-        3: punctuation.definition.identifier.end.sql
-      pop: 1
-    - match: ({{double_quote}})(%)({{double_quote}})
-      captures:
-        1: punctuation.definition.identifier.begin.sql
-        2: constant.other.wildcard.percent.sql
-        3: punctuation.definition.identifier.end.sql
-      pop: 1
-    - match: ({{backtick_quote}})(%)({{backtick_quote}})
-      captures:
-        1: punctuation.definition.identifier.begin.sql
-        2: constant.other.wildcard.percent.sql
-        3: punctuation.definition.identifier.end.sql
-      pop: 1
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.identifier.begin.sql
+      set: mysql-inside-single-quoted-wildcard-name
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.identifier.begin.sql
+      set: mysql-inside-double-quoted-wildcard-name
+    - match: '{{backtick_quote}}'
+      scope: punctuation.definition.identifier.begin.sql
+      set: mysql-inside-backtick-quoted-wildcard-name
     - include: mysql-identifier-or-string-part
 
   mysql-identifier-or-string-part:
@@ -5565,6 +5607,30 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/account-names.html
     - include: single-quoted-identifier-part
     - include: identifier-part
+
+  mysql-inside-backtick-quoted-wildcard-name:
+    - meta_include_prototype: false
+    - include: mysql-name-wildcards
+    - include: inside-backtick-quoted-identifier-part
+
+  mysql-inside-double-quoted-wildcard-name:
+    - meta_include_prototype: false
+    - include: mysql-name-wildcards
+    - include: inside-double-quoted-identifier-part
+
+  mysql-inside-single-quoted-wildcard-name:
+    - meta_include_prototype: false
+    - include: mysql-name-wildcards
+    - include: inside-single-quoted-identifier-part
+
+  mysql-name-wildcards:
+    # <host name>s and <database name>s of database level grants take the wildcards
+    # of <like predicate>s; \_ and \% are literal
+    # https://dev.mysql.com/doc/refman/26.10/en/account-names.html
+    # https://dev.mysql.com/doc/refman/26.10/en/grant.html
+    - match: '{{backslash}}[%_]'
+      scope: constant.character.escape.sql
+    - include: like-wildcards
 
   identifier-part:
     # <quoted identifier> ::= ` <character> ... `
