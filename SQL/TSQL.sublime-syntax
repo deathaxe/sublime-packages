@@ -231,8 +231,6 @@ contexts:
 
   tsql-maybe-create-special-index:
     - meta_content_scope: meta.index.sql
-    - match: \b(?i:columnstore|json|primary|selective|vector)\b
-      scope: keyword.other.noun.sql
     - include: create-index
     - include: tsql-create-xml
     - include: else-pop

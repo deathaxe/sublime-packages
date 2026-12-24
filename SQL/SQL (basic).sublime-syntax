@@ -9142,8 +9142,6 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: inside-json-table-plan
-    - match: \b(?i:cross|inner|outer|union)\b
-      scope: keyword.other.sql
     - include: reserved-words
     - include: other-names
 
