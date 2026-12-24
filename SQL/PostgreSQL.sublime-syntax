@@ -3453,13 +3453,14 @@ contexts:
 
 ###[ DML WITH CLAUSES ]########################################################
 
-  with-list-element:
+  maybe-cte-query-group:
     # <with query> ::= <query name> [ ( <column name> [ , ... ] ) ]
     #   AS [ [ NOT ] MATERIALIZED ] ( { <query expression> | <insert statement>
     #   | <update statement> | <delete statement> | <merge statement> } )
     #   [ <search clause> ] [ <cycle clause> ]
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-WITH
     - meta_prepend: true
+    - include: not-operators
     - match: \b(?i:materialized)\b
       scope: storage.modifier.psql
 

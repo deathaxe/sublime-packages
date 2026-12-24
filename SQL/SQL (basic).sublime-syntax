@@ -3498,7 +3498,9 @@ contexts:
     # <with list element> ::= <query name> [ ( <column name list> ) ] AS <query expression group>
     #   [ <search or cycle clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-list-element
-    - include: assignment-as-operators
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: maybe-cte-query-group
     # <search or cycle clause> ::= <search clause> | <cycle clause> | <search clause> <cycle clause>
     # <search clause> ::= SEARCH <recursive search order> SET <sequence column>
     # <sequence column> ::= <column name>
@@ -3516,6 +3518,12 @@ contexts:
       scope: keyword.other.verb.sql
     - match: \b{{cte_cycle_keywords}}\b
       scope: keyword.other.sql
+      push: maybe-group
+    # any other bracket starts the query following the <with clause>
+    # (pop: 2 ends the clause, too)
+    - match: (?=\()
+      pop: 2
+      push: maybe-query-expression-group
     - include: pop-before-reserved-word
     - match: ','
       scope: punctuation.separator.sequence.cte.sql
@@ -3533,6 +3541,11 @@ contexts:
     - match: \b(?i:depth|breadth|first)\b
       scope: keyword.other.sql
     - include: maybe-by-keyword
+
+  maybe-cte-query-group:
+    # AS <query expression group> (see <with list element>)
+    - include: group
+    - include: else-pop
 
   with-clause-meta:
     # a WITH clause including its values or arguments

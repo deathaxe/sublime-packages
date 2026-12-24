@@ -19965,3 +19965,82 @@ CREATE VIEW v AS SELECT a FROM t WITH CHECK OPTION data;
 --                                    ^^^^^ keyword.other.verb.sql
 --                                          ^^^^^^ keyword.other.sql
 --                                                 ^^^^ - storage.modifier
+
+-- <with clause> <query expression> in brackets
+WITH q AS (SELECT 1) (SELECT 2) UNION (SELECT 3);
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                  ^ meta.clause.with.sql - meta.statement - meta.group
+--                   ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.clause.with
+--                    ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.clause.with
+--                            ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.clause.with
+--                             ^^^^^^^ meta.statement.select.sql - meta.group - meta.clause.with
+--                                    ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.clause.with
+--                                     ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.clause.with
+--                                             ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.clause.with
+--                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+--                              ^^^^^ keyword.other.sql
+WITH q AS (SELECT 1), r (a) AS (SELECT 2)
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                  ^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                      ^^^ meta.clause.with.sql meta.group.sql - meta.statement
+--                         ^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                             ^ meta.clause.with.sql meta.group.sql punctuation.section.group.begin.sql - meta.statement
+--                              ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                                      ^ meta.clause.with.sql meta.group.sql - meta.statement
+    (SELECT * FROM r) ORDER BY a;
+-- <- meta.clause.with.sql - meta.statement - meta.group
+--^^ meta.clause.with.sql - meta.statement - meta.group
+--  ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.clause.with
+--   ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.clause.with
+--                  ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.clause.with
+--                   ^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.clause.with
+--                              ^ - meta.statement
+--                    ^^^^^ keyword.other.sql
+
+-- <cycle clause> values in brackets
+WITH q AS (SELECT 1) CYCLE n SET c TO (1) DEFAULT (0) USING p SELECT * FROM q;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                  ^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                                    ^^^ meta.clause.with.sql meta.group.sql - meta.statement
+--                                       ^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                                                ^^^ meta.clause.with.sql meta.group.sql - meta.statement
+--                                                   ^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                                                            ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                                                           ^ - meta.statement
+--                                 ^^ keyword.other.sql
+--                                                            ^^^^^^ keyword.other.verb.sql
+
+-- <with clause> (incomplete)
+WITH q AS (SELECT 1) (;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                  ^ meta.clause.with.sql - meta.statement - meta.group
+--                   ^ meta.group.sql - meta.statement - meta.clause.with
+--                    ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- <with list element> (incomplete: no <query expression group>)
+WITH q AS SELECT 1;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^ meta.clause.with.sql - meta.statement
+--        ^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                ^ punctuation.terminator.statement.sql - meta.statement
+--        ^^^^^^ keyword.other.verb.sql
