@@ -5233,6 +5233,15 @@ contexts:
         - column-declaration-name-meta
         - single-identifier
 
+  column-declaration:
+    # see <column definition>
+    - match: '{{name_begin}}'
+      set:
+        - maybe-column-modifier
+        - expect-type
+        - column-declaration-name-meta
+        - single-identifier
+
   maybe-column-modifier:
     - include: column-modifiers
     - include: maybe-type-modifier
@@ -5541,9 +5550,13 @@ contexts:
 
   maybe-table-element:
     # used by MySQL
-    # see <table element>: elements starting with a keyword (MySQL index definitions)
+    # see <table element>: elements starting with a keyword (MySQL index definitions), else a
+    # column; it may have the name of a non-reserved word (KEY, VALID, STORAGE)
     - meta_include_prototype: false
     - include: comments
+    - match: (?=\b{{table_element_keywords}}\b)
+      pop: 1
+    - include: column-declaration
     - include: else-pop
 
 ###[ FILTER EXPRESSIONS ]######################################################
@@ -11026,6 +11039,8 @@ variables:
   # (the lookahead decides whether SYSTEM is a column name)
   system_versioning_begin: (?i:system\s+versioning)
   table_constraint_begin: (?i:check|primary|foreign|unique)
+  # words beginning a <table element> which is no column
+  table_element_keywords: (?:{{table_constraint_begin}}|{{table_period_begin}}|(?i:constraint|like))
   # (the lookahead decides whether PERIOD is a column name)
   table_period_begin: (?i:period\s+for)
 

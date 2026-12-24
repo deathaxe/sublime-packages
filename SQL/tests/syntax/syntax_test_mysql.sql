@@ -14340,6 +14340,17 @@ CREATE EXTERNAL TABLE t (ts TIMESTAMP EXTERNAL_FORMAT) ALLOW_MISSING_FILES = 1 A
 --                                                                             ^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> , ... )
+--   (non-reserved words of constraints and options as column names)
+CREATE TABLE t (enforced int, no int, nested int, storage int, comment int);
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                         ^ - meta.statement
+--              ^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                            ^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                    ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                             ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

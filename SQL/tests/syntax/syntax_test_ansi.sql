@@ -8334,6 +8334,18 @@ CREATE TABLE t AS (SELECT a FROM u) EXCEPT ALL (SELECT b FROM v) WITH DATA;
 --                                                               ^^^^ keyword.other.sql
 --                                                                    ^^^^ storage.modifier.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> , ... )
+--   (non-reserved words of constraints and options as column names)
+CREATE TABLE t (key int, enforced int PRIMARY KEY, generated int, initially int);
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                              ^ - meta.statement
+--              ^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                       ^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                    ^^^^^^^ keyword.other.sql
+--                                            ^^^ keyword.other.sql
+--                                                 ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------

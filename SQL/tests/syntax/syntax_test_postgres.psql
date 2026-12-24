@@ -12288,6 +12288,21 @@ CREATE TABLE t (a int GENERATED ALWAYS AS IDENTITY (SEQUENCE));
 --                                                           ^ punctuation.section.group.end.sql
 --                                                            ^ punctuation.terminator.statement.sql - meta.statement
 
+-- CREATE TABLE <table name> ( <column name> <data type> , ... )
+--   (non-reserved words of constraints and options as column names)
+CREATE TABLE t (key int, valid int NOT NULL, storage int, generated int, compression int STORAGE main);
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                                                    ^ - meta.statement
+--              ^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^ storage.type.sql
+--                       ^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                 ^^^ keyword.operator.logical.sql
+--                                     ^^^^ constant.language.null.sql
+--                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                        ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                       ^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                       ^^^^^^^ variable.parameter.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

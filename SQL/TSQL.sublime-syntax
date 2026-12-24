@@ -8225,6 +8225,13 @@ contexts:
     - meta_prepend: true
     - include: tsql-filegroup-clause
 
+  maybe-table-element:
+    # see <table index>, <edge constraint>
+    # (CONNECTION without a list is a column name)
+    - meta_prepend: true
+    - match: (?=\b(?i:index\b|connection\s*(?:\(|$)))
+      pop: 1
+
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
   built-in-scalar-function-calls:

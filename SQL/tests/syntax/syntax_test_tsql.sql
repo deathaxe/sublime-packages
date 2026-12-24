@@ -15763,6 +15763,17 @@ CREATE TABLE t (a INT PRIMARY KEY ON fg, CONSTRAINT c UNIQUE (a) ON ps(a), INDEX
 --                                                                                                   ^^ meta.filegroup-name.tsql
 --                                                                                                       ^ meta.column-name.sql variable.other.member.declaration.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> , ... )
+--   (non-reserved words of constraints and options as column names)
+CREATE TABLE t (enforced int, generated int, connection int, sparse int SPARSE);
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                             ^ - meta.statement
+--              ^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                            ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                           ^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                           ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                      ^^^^^^ storage.modifier.tsql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
