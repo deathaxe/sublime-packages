@@ -1,10 +1,5 @@
 -- SYNTAX TEST "Packages/SQL/tests/embedding/Test Placeholders in MySQL.sublime-syntax"
 
--- SYNTAX TEST "Packages/SQL/tests/embedding/Test Placeholders in MySQL.sublime-syntax"
--- SYNTAX TEST "Packages/SQL/tests/embedding/Test Placeholders in PostgreSQL.sublime-syntax"
--- SYNTAX TEST "Packages/SQL/tests/embedding/Test Placeholders in TSQL.sublime-syntax"
--- SYNTAX TEST "Packages/SQL/tests/embedding/Test Placeholders in Cassandra.sublime-syntax"
-
 -- FROM <placeholder>
 SELECT a FROM {t};
 -- <- meta.statement.select.sql - meta.braces

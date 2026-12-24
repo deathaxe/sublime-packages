@@ -1,10 +1,5 @@
 -- SYNTAX TEST "Packages/SQL/tests/embedding/Test Jinja in MySQL.sublime-syntax"
 
--- SYNTAX TEST "Packages/SQL/tests/embedding/Test Jinja in MySQL.sublime-syntax"
--- SYNTAX TEST "Packages/SQL/tests/embedding/Test Jinja in PostgreSQL.sublime-syntax"
--- SYNTAX TEST "Packages/SQL/tests/embedding/Test Jinja in TSQL.sublime-syntax"
--- SYNTAX TEST "Packages/SQL/tests/embedding/Test Jinja in Cassandra.sublime-syntax"
-
 -- output as table name
 SELECT a FROM {{ t }};
 -- <- meta.statement.select.sql - meta.braces
