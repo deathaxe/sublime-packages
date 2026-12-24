@@ -7618,7 +7618,13 @@ contexts:
         2: punctuation.definition.string.begin.sql
       set:
         - maybe-unicode-escape-specifier
-        - inside-like-unicode-string
+        - inside-like-unicode-string-without-escape
+
+  inside-like-unicode-string-without-escape:
+    # hook, see inside-like-single-quoted-string-without-escape
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: inside-like-unicode-string
 
   inside-like-unicode-string:
     # see <Unicode escape value>
@@ -7629,13 +7635,6 @@ contexts:
     - include: single-quoted-pattern-end
     - include: string-prototype
     - include: like-wildcards
-
-  like-double-backslash-escapes:
-    # used by MySQL and PostgreSQL
-    # the string literal reads \\ as a backslash, which escapes a following wildcard;
-    # \\\\ is an escaped backslash of the pattern
-    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[%_]
-      scope: constant.character.escape.sql
 
   like-wildcards:
     # <like predicate> wildcards
@@ -7649,6 +7648,13 @@ contexts:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.end.sql
       pop: 1
+
+  like-double-backslash-escapes:
+    # used by MySQL and PostgreSQL
+    # the string literal reads \\ as a backslash, which escapes a following wildcard;
+    # \\\\ is an escaped backslash of the pattern
+    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[%_]
+      scope: constant.character.escape.sql
 
   maybe-pattern-expression:
     # a <pattern> other than a string literal

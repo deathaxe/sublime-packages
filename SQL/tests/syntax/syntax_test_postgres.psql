@@ -21435,6 +21435,21 @@ SELECT a LIKE E'x\\_#%' ESCAPE '\', b LIKE $$y\_#%$$ ESCAPE E'\\', c LIKE U&'z!_
 --                                                                                                        ^ constant.other.wildcard.underscore.sql
 --                                                                                                                   ^ string.quoted.single.sql constant.character.escape.sql
 
+-- <like predicate> with an ESCAPE clause whose character is recognised: it replaces the default one
+SELECT a LIKE U&'b!%\\_\0041' ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                           ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                   ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                      ^^^^^^^ meta.statement.select.sql - meta.string
+--                                             ^ - meta.statement
+--                ^^ constant.character.escape.sql
+--                  ^^ constant.character.escape.sql
+--                    ^ constant.other.wildcard.underscore.sql - constant.character
+--                     ^^^^^ constant.character.escape.sql
+--                                    ^ constant.character.escape.sql
+
 -- <like predicate> with a <subscript> in the <pattern>
 SELECT a LIKE b[1] ESCAPE '!', c LIKE d[f(2):g][3] || 'e' ESCAPE '#' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

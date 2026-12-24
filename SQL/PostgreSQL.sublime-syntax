@@ -4704,7 +4704,8 @@ contexts:
     - match: '{{backslash}}(?!{{single_quote}}){{escaped_character}}'
       scope: constant.character.escape.sql
 
-  inside-like-unicode-string:
+  inside-like-unicode-string-without-escape:
+    # see inside-like-single-quoted-string-without-escape
     - meta_prepend: true
     - include: like-double-backslash-escapes
 
