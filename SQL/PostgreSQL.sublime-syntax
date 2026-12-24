@@ -7017,6 +7017,11 @@ variables:
 
 ###[ FUNCTIONS ]###############################################################
 
+  # https://www.postgresql.org/docs/current/functions-aggregate.html
+  additional_aggregate_functions: |-
+    (?xi: bit_(?: and | or | xor ) | bool_(?: and | or ) | mode | stddev | variance
+    | string_agg | range(?:_intersect)?_agg
+    | jsonb?_(?:object_)?agg(?:_unique)?(?:_strict)? )
   # := is the older notation (see <named argument specification>)
   # https://www.postgresql.org/docs/current/sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-NAMED
   named_argument_operator: (?:=>|:=)

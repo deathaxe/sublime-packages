@@ -26102,6 +26102,45 @@ SELECT times, timestamps FROM t;
 --     ^^^^^ meta.column-name.sql - storage
 --            ^^^^^^^^^^ meta.column-name.sql - storage
 
+-- SELECT <aggregate function> ( ... ) , ...
+SELECT string_agg(a, ',' ORDER BY a), bool_and(b), jsonb_object_agg(k, v), range_agg(r), stddev(x), json_agg(t);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--               ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                      ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                  ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                    ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                               ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                 ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                       ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                                                                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                     ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                       ^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                                                                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                  ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                                                                                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                             ^ - meta.statement - meta.function-call - meta.group
+--                       ^^^^^ keyword.other.sql
+
+-- SELECT MODE ( ) WITHIN GROUP ( ORDER BY <expression> ) , <column name>
+SELECT mode() WITHIN GROUP (ORDER BY x), mode FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--           ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                         ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                     ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                  ^ - meta.statement
+--            ^^^^^^ keyword.other.sql
+--                                       ^^^^ meta.column-name.sql - support
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
