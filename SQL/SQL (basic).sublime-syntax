@@ -9580,8 +9580,9 @@ contexts:
 
   maybe-after-table-alias-name:
     # <table factor> ::= <table or subquery> [ <sample clause> ]
-    # (the <table or subquery> includes the correlation name)
+    # (the <table or subquery> includes the correlation name and its column names)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-factor
+    - include: column-name-lists
     - include: sample-clauses
     - include: else-pop
 

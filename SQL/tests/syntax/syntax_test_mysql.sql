@@ -25651,6 +25651,18 @@ SELECT * FROM JSON_TABLE(j, '$' COLUMNS (NESTED PATH '$.b' COLUMNS)) AS jt; SELE
 --                                                                          ^^^^^^ keyword.other.verb.sql
 --                                                                                 ^ meta.column-name.sql
 
+-- SELECT * FROM <table name> JOIN <query expression group> AS <table alias> ( <column alias> , ... ) ON <search condition>
+SELECT * FROM t JOIN (SELECT 1, 2) AS x (a, b) ON a = b LEFT JOIN u v (c) ON c = a;
+--                                    ^ meta.alias.table.sql
+--                                       ^ meta.group.sql meta.column-name.sql
+--                                          ^ meta.group.sql meta.column-name.sql
+--                                             ^^ keyword.control.conditional.sql
+--                                                      ^^^^ keyword.other.sql
+--                                                                  ^ meta.alias.table.sql
+--                                                                     ^ meta.group.sql meta.column-name.sql
+--                                                                        ^^ keyword.control.conditional.sql
+--                                                                                ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

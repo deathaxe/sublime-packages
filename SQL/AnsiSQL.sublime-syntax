@@ -1227,9 +1227,7 @@ contexts:
 ###[ OBJECTS ]#################################################################
 
   maybe-after-table-alias-name:
-    # (the column names of the alias precede the clause)
     - meta_prepend: true
-    - include: column-name-lists
     - include: partitioned-join-clauses
 
 ###[ IDENTIFIERS ]#############################################################
