@@ -5129,7 +5129,36 @@ contexts:
         2: keyword.other.sql
       set:
         - maybe-table-alias
-        - maybe-group
+        - pgsql-maybe-rows-from-group
+
+  pgsql-maybe-rows-from-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-rows-from-group
+    - include: else-pop
+
+  pgsql-inside-rows-from-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.sql
+    - include: comments
+    - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
+    - match: '{{name_begin}}'
+      push: maybe-table-or-subquery
+
+  pgsql-inside-column-definition-list:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.sql
+    - include: comments
+    - include: group-end
+    - include: pop-before-terminator
+    - include: comma-separators
+    - match: '{{identifier_begin}}'
+      push:
+        - expect-type
+        - column-name-meta
+        - identifier-part
 
 ###[ IF EXISTS PREDICATES ]####################################################
 
@@ -5770,6 +5799,16 @@ contexts:
       set: maybe-inside-default-value
 
 ###[ OBJECTS ]#################################################################
+
+  maybe-after-table-alias-name:
+    # <column definition list> ::= ( <column name> [ <data type> ] [ COLLATE <collation name> ]
+    #   [ , ... ] )
+    # (the columns of functions returning records, else names only)
+    # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-TABLEFUNCTIONS
+    - meta_prepend: true
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: pgsql-inside-column-definition-list
 
   pgsql-expect-extension-declaration-name:
     # prevent prototypes from inheriting syntaxes

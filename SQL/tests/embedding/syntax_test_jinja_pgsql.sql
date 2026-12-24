@@ -1450,3 +1450,20 @@ SELECT a INTO {{ x }}, u{{ e }}/* c */ FROM t;
 --                      ^^ variable.other.sql
 --                             ^^ comment.block.sql - variable
 --                                     ^^^^ keyword.other.sql
+
+-- SELECT * FROM <function call> AS ( <column name> <data type> , ... ) (interpolated names)
+SELECT * FROM f() AS ({{ a }} int, b{{ e }}/* c */ {{ t }}) WHERE c;
+--                    ^^ meta.group.sql meta.column-name.sql
+--                            ^^^ storage.type.sql
+--                                 ^ meta.column-name.sql
+--                                  ^^ meta.column-name.sql
+--                                         ^^ comment.block.sql - meta.column-name
+--                                                 ^^ support.type.sql
+--                                                          ^^^^^ keyword.other.sql
+
+-- SELECT * FROM ROWS FROM ( <function call> , ... ) (interpolated function names)
+SELECT * FROM ROWS FROM ({{ f }}(1), g{{ e }}(2)) x;
+--                       ^^ meta.group.sql meta.function-call.sql support.function.sql
+--                                   ^ meta.group.sql meta.function-call.sql support.function.sql
+--                                    ^^ meta.function-call.sql support.function.sql
+--                                                ^ meta.alias.table.sql
