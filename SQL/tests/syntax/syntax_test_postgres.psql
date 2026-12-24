@@ -18748,12 +18748,14 @@ SELECT substring(s FROM /**/ '#"a' FOR /**/ '#') FROM t;
 --                                             ^ punctuation.section.arguments.end.sql
 --                                               ^^^^ keyword.other.sql
 
--- substring(<string> FROM <start> FOR <count>), and a <pattern> without FOR is no SQL regular expression
+-- substring(<string> FROM <start> FOR <count>), and a <pattern> without FOR is a POSIX regular expression
 SELECT substring(s FROM '#"(a)'), substring(s FROM 2 FOR 3) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
 --     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
---              ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set
+--                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.regexp.sql
+--                            ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set
 --                              ^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
 --                                         ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
@@ -18761,7 +18763,7 @@ SELECT substring(s FROM '#"(a)'), substring(s FROM 2 FOR 3) FROM t;
 --                                                                ^ - meta.statement
 --              ^ punctuation.section.arguments.begin.sql
 --                 ^^^^ keyword.other.sql
---                      ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                      ^^^^^^^ meta.string.regexp.psql string.quoted.single.psql
 --                             ^ punctuation.section.arguments.end.sql
 --                                         ^ punctuation.section.arguments.begin.sql
 --                                            ^^^^ keyword.other.sql
@@ -18793,6 +18795,123 @@ SELECT substring(s SIMILAR E'a\\"_' ESCAPE '\') FROM t;
 --                                          ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                           ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                            ^ punctuation.section.arguments.end.sql
+
+-- regexp_like(<string>, <pattern> [, <flags> ]) and the other regexp_* functions
+SELECT regexp_like(a, '^x+', 'i'), regexp_replace(lower(b), E'\\s+', 'y+') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                               ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                 ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call
+--                                                ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql - meta.group meta.group
+--                                                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                        ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call - meta.group meta.group
+--                                                                        ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                               ^ - meta.statement
+--                    ^^^^^ meta.string.regexp.psql
+--                           ^^^ meta.string.sql - meta.string.regexp
+--                                                          ^^^^^^^ meta.string.regexp.psql
+--                                                                   ^^^^ meta.string.sql - meta.string.regexp
+--                                                                         ^^^^ keyword.other.sql
+SELECT * FROM regexp_matches(a, '(x)') m, regexp_split_to_table(b, '\s') s;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.psql - meta.group
+--                          ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp
+--                               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.psql meta.group.regexp.sql
+--                                  ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp
+--                                    ^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                        ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.psql - meta.group
+--                                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                      ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                        ^ - meta.statement
+--                                     ^ meta.alias.table.sql
+--                                                                  ^ meta.string.regexp.psql keyword.control.character-class.regexp.sql
+--                                                                       ^ meta.alias.table.sql
+SELECT regexp_count(a, /* c */
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                 ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+    'x+') FROM t;
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+--^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--       ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--              ^ - meta.statement
+--  ^^^^ meta.string.regexp.psql
+--        ^^^^ keyword.other.sql
+
+-- regexp_* functions (incomplete)
+SELECT regexp_like(a), regexp_like(a, ) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                   ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                     ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                            ^ - meta.statement
+--                  ^ punctuation.section.arguments.end.sql
+--                                    ^ punctuation.section.arguments.end.sql
+--                                      ^^^^ keyword.other.sql
+SELECT regexp_like(a;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement - meta.function-call - meta.group
+SELECT regexp_like;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+
+-- regexp_* functions (separators and reserved words before the <pattern>)
+SELECT regexp_like(a, 'x'), regexp_like(a FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                        ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                          ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                              ^ - meta.statement - meta.function-call - meta.group
+--                  ^ punctuation.separator.arguments.sql
+--                                        ^^^^ keyword.other.sql
+
+-- substring(<string> FROM <pattern>) is a POSIX regular expression
+SELECT substring(s FROM 'o.b'), substring(s FROM E'\\w+'), substring(s FROM 2) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--              ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                            ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                              ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                       ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                       ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                  ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                            ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                   ^ - meta.statement
+--                      ^^^^^ meta.string.regexp.psql
+--                                               ^^^^^^^ meta.string.regexp.psql
+--                                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- trim(FROM <string>) and overlay have no patterns
+SELECT trim(FROM 'a.b'), overlay(s PLACING 'x.y' FROM 2) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--         ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                     ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                       ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                      ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                             ^ - meta.statement
+--               ^^^^^ meta.string.sql - meta.string.regexp
+--                                         ^^^^^ meta.string.sql - meta.string.regexp
 
 -- substring(<string> SIMILAR <pattern>) without ESCAPE (incomplete): backslash is the default
 SELECT substring(s SIMILAR '\d_'), substring(s SIMILAR E'a\\_') FROM t;

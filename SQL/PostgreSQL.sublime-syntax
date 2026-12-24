@@ -4345,9 +4345,53 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
-  inside-special-function-argument-list:
+  built-in-scalar-function-calls:
     - meta_prepend: true
+    # <substring function> ::=
+    #     SUBSTRING ( <expression> FROM <pattern> [ FOR <escape character> ] )
+    #   | SUBSTRING ( <expression> SIMILAR <pattern> ESCAPE <escape character> ) | ...
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
+    - match: \b(?i:substring)\b(?=\s*\()
+      scope: support.function.sql
+      push: pgsql-expect-substring-argument-list
+    # <regexp function> ::= <regexp function name> ( <expression> , <pattern> [ , ... ] )
+    # <regexp function name> ::= regexp_count | regexp_instr | regexp_like | regexp_match
+    #   | regexp_matches | regexp_replace | regexp_split_to_array | regexp_split_to_table
+    #   | regexp_substr
+    # https://www.postgresql.org/docs/current/functions-string.html#FUNCTIONS-STRING-OTHER
+    - match: \b{{regexp_functions}}(?=\s*\()
+      scope: support.function.sql
+      push: pgsql-expect-regexp-argument-list
+
+  pgsql-expect-regexp-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - pgsql-maybe-regexp-pattern-argument
+
+  pgsql-maybe-regexp-pattern-argument:
+    # <expression> , <pattern> (the first argument is no pattern)
+    - match: ','
+      scope: punctuation.separator.arguments.sql
+      set: pgsql-maybe-regexp
+    - match: (?=\))
+      pop: 1
+    - include: pop-before-terminator
+    - include: expressions-or-column-names
+    - include: reserved-words
+
+  pgsql-expect-substring-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: pgsql-inside-substring-argument-list
+
+  pgsql-inside-substring-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: pgsql-from-pattern-clauses
+    - include: inside-special-function-argument-list
 
   pgsql-assignment:
     - meta_scope: meta.statement.assignment.sql
@@ -4493,6 +4537,11 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-srf.html
     # https://www.postgresql.org/docs/current/functions-json.html
     # https://www.postgresql.org/docs/current/functions-matching.html
+    - match: \b(?i:regexp_(?:matches|split_to_table))(?=\s*\()
+      scope: support.function.psql
+      set:
+        - maybe-table-alias
+        - pgsql-expect-regexp-argument-list
     - match: \b{{set_returning_functions}}(?=\s*\()
       scope: support.function.psql
       set:
@@ -4728,12 +4777,17 @@ contexts:
   pgsql-maybe-from-string-not-followed-by-for:
     # a <start position> or a POSIX regular expression
     - match: (?=\S)
-      set: [pgsql-maybe-from-for-fail, maybe-single-string]
+      set: [pgsql-maybe-from-for-fail, pgsql-maybe-from-regexp]
 
   pgsql-maybe-from-for-fail:
     - match: (?=\b(?i:for)\b)
       fail: pgsql-from-patterns
     - include: else-pop
+
+  pgsql-maybe-from-regexp:
+    # other strings are consumed too, to see a following FOR
+    - include: pgsql-regexp-strings
+    - include: maybe-single-string
 
 ###[ SIMILAR SUBSTRING CLAUSES ]###############################################
 
@@ -5119,11 +5173,15 @@ contexts:
 
   pgsql-maybe-regexp:
     # string ~ 'pattern' (see <posix regex match>)
+    - include: pgsql-regexp-strings
+    - include: else-pop
+
+  pgsql-regexp-strings:
+    # a string literal holding a POSIX regular expression
     - include: pgsql-regexp-escape-strings
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: pgsql-inside-regexp-string
-    - include: else-pop
 
   pgsql-inside-regexp-string:
     - meta_include_prototype: false
@@ -5219,6 +5277,8 @@ variables:
 
 ###[ FUNCTIONS ]###############################################################
 
+  regexp_functions: |-
+    (?xi: regexp_(?:count|instr|like|matches|match|replace|split_to_array|split_to_table|substr) )
   set_returning_functions: |-
     (?xi: generate_series | generate_subscripts | regexp_matches | regexp_split_to_table
     | string_to_table | jsonb?_each(?:_text)? | jsonb?_array_elements(?:_text)?
