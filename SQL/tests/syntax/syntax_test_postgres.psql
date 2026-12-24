@@ -775,32 +775,6 @@ ALTER EXTENSION extension_name SET SCHEMA new_schema;
 --                                        ^^^^^^^^^^ meta.database-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
--- ALTER EXTENSION <extension name> ADD <member object>
-ALTER EXTENSION extension_name ADD member_object;
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.extension
---^^^^ meta.statement.alter.sql - meta.extension
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql
---                                              ^ - meta.statement
--- ^^ keyword.other.verb.sql
---    ^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^^^^^^ meta.extension-name.psql
---                             ^^^ keyword.other.verb.sql
---                                 ^^^^^^^^^^^^^ meta.member-name.psql
---                                              ^ punctuation.terminator.statement.sql
-
--- ALTER EXTENSION <extension name> DROP <member object>
-ALTER EXTENSION extension_name DROP member_object;
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.extension
---^^^^ meta.statement.alter.sql - meta.extension
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql
---                                               ^ - meta.statement
--- ^^ keyword.other.verb.sql
---    ^^^^^^^^^ keyword.other.noun.sql
---              ^^^^^^^^^^^^^^ meta.extension-name.psql
---                             ^^^^ keyword.other.verb.sql
---                                  ^^^^^^^^^^^^^ meta.member-name.psql
---                                               ^ punctuation.terminator.statement.sql
-
 -- ALTER EXTENSION <extension name> UPDATE
 ALTER EXTENSION e UPDATE;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.extension
@@ -812,6 +786,57 @@ ALTER EXTENSION e UPDATE;
 --              ^ meta.extension-name.psql
 --                ^^^^^^ keyword.other.verb.sql
 --                      ^ punctuation.terminator.statement.sql
+
+-- ALTER EXTENSION <extension name> ADD TABLE <object name>
+ALTER EXTENSION hstore ADD TABLE public.t;
+--^^^^ meta.statement.alter.sql - meta.extension
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql
+--                                       ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^ keyword.other.verb.sql
+--                         ^^^^^ keyword.other.noun.sql
+--                               ^^^^^^^^ meta.table-name.sql
+
+-- ALTER EXTENSION <extension name> DROP FUNCTION <function name> ( <data type> , <data type> )
+ALTER EXTENSION hstore DROP FUNCTION populate_record(anyelement, hstore);
+--^^^^ meta.statement.alter.sql - meta.extension
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql - meta.function
+--                          ^^^^^^^^^ meta.statement.alter.sql meta.extension.sql meta.function.sql - meta.group
+--                                   ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql meta.function.identifier.sql meta.procedure-name.sql - meta.group
+--                                                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql meta.function.parameters.sql meta.group.sql
+--                                                                      ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^^ keyword.other.verb.sql
+--                          ^^^^^^^^ keyword.other.noun.sql
+--                                                   ^^^^^^^^^^ support.type.sql
+--                                                               ^^^^^^ support.type.sql
+
+-- ALTER EXTENSION <extension name> ADD OPERATOR <operator name> ( <left type> , <right type> )
+ALTER EXTENSION hstore ADD OPERATOR public.=== (int, NONE);
+--^^^^ meta.statement.alter.sql - meta.extension
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql - meta.group
+--                                             ^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql meta.group.sql
+--                                                        ^ punctuation.terminator.statement.sql - meta.statement
+--                         ^^^^^^^^ keyword.other.noun.sql
+--                                  ^^^^^^^^^^ meta.other-name.sql
+--                                              ^^^ storage.type.sql
+--                                         ^^^ keyword.operator.sql
+
+-- ALTER EXTENSION <extension name> DROP OPERATOR FAMILY <object name> USING <index method name>
+ALTER EXTENSION hstore DROP OPERATOR FAMILY hash_ops USING hash;
+--^^^^ meta.statement.alter.sql - meta.extension
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql
+--                                                             ^ punctuation.terminator.statement.sql - meta.statement
+--                          ^^^^^^^^ keyword.other.noun.sql
+--                                   ^^^^^^ keyword.other.noun.sql
+--                                          ^^^^^^^^ meta.other-name.sql
+--                                                   ^^^^^ keyword.other.sql
+--                                                         ^^^^ constant.language.sql
+
+-- ALTER EXTENSION <extension name> ADD <incomplete member object>
+ALTER EXTENSION hstore ADD;
+--^^^^ meta.statement.alter.sql - meta.extension
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.extension.sql
+--                        ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER FOREIGN DATA WRAPPER statements
@@ -3953,23 +3978,20 @@ CLUSTER VERBOSE t;
 -- ----------------------------------------------------------------------------
 
 -- COMMENT ON AGGREGATE <aggregate name> ( <aggregate signature> ) IS <string literal>
-    COMMENT ON AGGREGATE aggregate_name ( aggregate_signature ) IS 'comment';
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string
---                                      ^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql - meta.string
---                                                                 ^^^^^^^^^ meta.statement.comment.sql meta.string.sql
---                                                                          ^ - meta.statement
+    COMMENT ON AGGREGATE my_aggregate(real, integer) IS 'comment';
+--  ^^^^^^^^^^^ meta.statement.comment.sql - meta.function - meta.string
+--             ^^^^^^^^^^ meta.statement.comment.sql meta.function.sql - meta.group - meta.string
+--                       ^^^^^^^^^^^^ meta.statement.comment.sql meta.function.identifier.sql meta.procedure-name.sql - meta.group - meta.string
+--                                   ^^^^^^^^^^^^^^^ meta.statement.comment.sql meta.function.parameters.sql meta.group.sql - meta.string
+--                                                 ^^^^ meta.statement.comment.sql - meta.string
+--                                                      ^^^^^^^^^ meta.statement.comment.sql meta.string.sql string.quoted.single.sql
+--                                                               ^ punctuation.terminator.statement.sql - meta.statement
 --  ^^^^^^^ keyword.other.verb.sql
 --          ^^ keyword.other.sql
 --             ^^^^^^^^^ keyword.other.noun.sql
---                       ^^^^^^^^^^^^^^ meta.other-name.sql
---                                      ^ punctuation.section.group.begin.sql
---                                        ^^^^^^^^^^^^^^^^^^^ meta.column-name.sql
---                                                            ^ punctuation.section.group.end.sql
---                                                              ^^ keyword.operator.comparison.sql
---                                                                 ^^^^^^^^^ string.quoted.single.sql
---                                                                 ^ punctuation.definition.string.begin.sql
---                                                                         ^ punctuation.definition.string.end.sql
---                                                                          ^ punctuation.terminator.statement.sql
+--                                    ^^^^ storage.type.sql
+--                                          ^^^^^^^ storage.type.sql
+--                                                   ^^ keyword.operator.assignment.is.sql
 
 -- COMMENT ON CAST ( <source type> AS <target type> ) IS <string literal>
     COMMENT ON CAST (source_type AS target_type) IS 'comment';
@@ -4201,20 +4223,14 @@ CLUSTER VERBOSE t;
 --                                           ^ punctuation.terminator.statement.sql
 
 -- COMMENT ON LARGE OBJECT <large object oid> IS <string literal>
-    COMMENT ON LARGE OBJECT large_object_oid IS 'comment';
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string
---                                              ^^^^^^^^^ meta.statement.comment.sql meta.string.sql
---                                                       ^ - meta.statement
---  ^^^^^^^ keyword.other.verb.sql
---          ^^ keyword.other.sql
+    COMMENT ON LARGE OBJECT 346344 IS 'comment';
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string
+--                                    ^^^^^^^^^ meta.statement.comment.sql meta.string.sql string.quoted.single.sql
+--                                             ^ punctuation.terminator.statement.sql - meta.statement
 --             ^^^^^ keyword.other.noun.sql
 --                   ^^^^^^ keyword.other.noun.sql
---                          ^^^^^^^^^^^^^^^^ meta.other-name.sql
---                                           ^^ keyword.operator.assignment.is.sql
---                                              ^^^^^^^^^ string.quoted.single.sql
---                                              ^ punctuation.definition.string.begin.sql
---                                                      ^ punctuation.definition.string.end.sql
---                                                       ^ punctuation.terminator.statement.sql
+--                          ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^^ keyword.operator.assignment.is.sql
 
 -- COMMENT ON MATERIALIZED VIEW <object name> IS <string literal>
     COMMENT ON MATERIALIZED VIEW object_name IS 'comment';
@@ -4232,26 +4248,18 @@ CLUSTER VERBOSE t;
 --                                                      ^ punctuation.definition.string.end.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
--- COMMENT ON OPERATOR <operator name> ( <left type> , <right type> ) IS <string literal>
-    COMMENT ON OPERATOR operator_name (left_type, right_type) IS 'comment';
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string
---                                    ^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql - meta.string
---                                                               ^^^^^^^^^ meta.statement.comment.sql meta.string.sql
---                                                                        ^ - meta.statement
---  ^^^^^^^ keyword.other.verb.sql
---          ^^ keyword.other.sql
+-- COMMENT ON OPERATOR <operator name> ( <left type> , <right type> ) IS NULL
+    COMMENT ON OPERATOR ^ (text, text) IS NULL;
+--  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.group
+--                        ^^^^^^^^^^^^ meta.statement.comment.sql meta.group.sql
+--                                   ^^^^ meta.statement.comment.sql
+--                                            ^ punctuation.terminator.statement.sql - meta.statement
 --             ^^^^^^^^ keyword.other.noun.sql
---                      ^^^^^^^^^^^^^ meta.other-name.sql
---                                    ^ punctuation.section.group.begin.sql
---                                     ^^^^^^^^^ support.type.sql
---                                              ^ punctuation.separator.sequence.sql
---                                                ^^^^^^^^^^ support.type.sql
---                                                          ^ punctuation.section.group.end.sql
---                                                            ^^ keyword.operator.assignment.is.sql
---                                                               ^^^^^^^^^ string.quoted.single.sql
---                                                               ^ punctuation.definition.string.begin.sql
---                                                                       ^ punctuation.definition.string.end.sql
---                                                                        ^ punctuation.terminator.statement.sql
+--                      ^ meta.other-name.sql keyword.operator.sql
+--                         ^^^^ storage.type.sql
+--                             ^ punctuation.separator.sequence.sql
+--                                     ^^ keyword.operator.assignment.is.sql
+--                                        ^^^^ constant.language.null.sql
 
 -- COMMENT ON OPERATOR CLASS <object name> USING <index method> IS <string literal>
     COMMENT ON OPERATOR CLASS object_name USING BTREE IS 'comment';
@@ -17272,6 +17280,52 @@ REVOKE SET OPTION FOR r FROM bob;
 --                    ^ meta.role-name.sql
 --                      ^^^^ keyword.other.sql
 --                           ^^^ meta.role-name.sql
+
+-- ----------------------------------------------------------------------------
+-- SECURITY LABEL statements
+-- ----------------------------------------------------------------------------
+
+-- SECURITY LABEL FOR <provider name> ON TABLE <object name> IS <string literal>
+SECURITY LABEL FOR selinux ON TABLE mytable IS 'system_u:object_r:sepgsql_table_t:s0';
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.security-label.sql - meta.string
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.security-label.sql meta.string.sql string.quoted.single.sql
+--                                                                                   ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^ keyword.other.verb.sql
+--             ^^^ keyword.other.sql
+--                 ^^^^^^^ meta.other-name.sql
+--                         ^^ keyword.other.sql
+--                            ^^^^^ keyword.other.noun.sql
+--                                  ^^^^^^^ meta.table-name.sql
+--                                          ^^ keyword.operator.assignment.is.sql
+
+-- SECURITY LABEL ON COLUMN <table name> . <column name> IS NULL
+SECURITY
+-- <- keyword.other.verb.sql
+--^^^^^^^ meta.statement.security-label.sql
+LABEL ON COLUMN t.c IS NULL;
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.security-label.sql
+--                         ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.sql
+--       ^^^^^^ keyword.other.noun.sql
+--              ^^^ meta.column-name.sql
+--                  ^^ keyword.operator.assignment.is.sql
+--                     ^^^^ constant.language.null.sql
+
+-- SECURITY <incomplete>
+SECURITY
+;
+-- <- - meta.statement
+
+-- SECURITY LABEL <incomplete>
+SECURITY LABEL;
+--^^^^^^^^^^^^ meta.statement.security-label.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
+--       ^^^^^ keyword.other.verb.sql
+
+-- <column name>
+SELECT security, label FROM t;
+--     ^^^^^^^^ meta.column-name.sql - keyword
 
 -- ----------------------------------------------------------------------------
 -- SELECT statements

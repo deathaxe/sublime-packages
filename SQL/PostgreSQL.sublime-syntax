@@ -25,6 +25,7 @@ contexts:
     - include: pgsql-notify-statement
     - include: pgsql-perform-statement
     - include: pgsql-refresh-statement
+    - include: pgsql-security-label-statement
     - include: pgsql-show-statement
     - include: pgsql-wait-statement
     - include: deallocate-statement
@@ -2469,9 +2470,7 @@ contexts:
     # <alter extension statement> ::= ALTER EXTENSION <extension name>
     #   { UPDATE [ TO <new version> ] | SET SCHEMA <schema name>
     #   | { ADD | DROP } <member object> }
-    # <member object> ::= ACCESS METHOD <object name>
-    #   | AGGREGATE <aggregate name> ( <aggregate signature> )
-    #   | CAST ( <source data type> AS <target data type> ) | ... | VIEW <object name>
+    # <member object> ::= <object designator>
     # https://www.postgresql.org/docs/current/sql-alterextension.html
     - match: \b(?i:extension)\b
       scope: keyword.other.noun.sql
@@ -2483,13 +2482,19 @@ contexts:
   pgsql-inside-alter-extension-statement:
     - match: \b(?i:add|drop)\b
       scope: keyword.other.verb.sql
-      push: pgsql-expect-member-name
+      push: pgsql-inside-alter-extension-member-action
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-set-action
     - match: \b(?i:update)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-extension-update-clause
+    - include: else-pop
+
+  pgsql-inside-alter-extension-member-action:
+    # <alter extension member action> ::= { ADD | DROP } <member object>
+    # https://www.postgresql.org/docs/current/sql-alterextension.html
+    - include: pgsql-object-designators
     - include: else-pop
 
   pgsql-inside-alter-extension-update-clause:
@@ -3217,16 +3222,9 @@ contexts:
     - include: sql-fragments
 
   pgsql-maybe-comment-target:
-    # <comment target> ::= ACCESS METHOD <object name>
-    #   | AGGREGATE <aggregate name> ( <aggregate signature> )
-    #   | CAST ( <source data type> AS <target data type> ) | COLUMN <table name> . <column name>
+    # <comment target> ::= <object designator> | COLUMN <table name> . <column name>
     #   | CONSTRAINT <constraint name> ON [ DOMAIN ] { <table name> | <domain name> }
-    #   | EXTENSION <object name> | { FUNCTION | PROCEDURE | ROUTINE } <routine name>
-    #     [ ( [ [ <argmode> ] [ <parameter name> ] <data type> [ , ... ] ] ) ]
-    #   | OPERATOR <operator name> ( <left type> , <right type> )
-    #   | OPERATOR { CLASS | FAMILY } <object name> USING <index method name>
-    #   | { POLICY | RULE | TRIGGER } <object name> ON <table name>
-    #   | TABLE <object name> | ... | VIEW <object name>
+    #   | EXTENSION <object name> | { POLICY | RULE | TRIGGER } <object name> ON <table name>
     # https://www.postgresql.org/docs/current/sql-comment.html
     # final comment value
     - match: \b(?i:is)\b
@@ -3236,11 +3234,7 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: pgsql-constraint-target-type
-    - include: index-methods
     # targets
-    - match: \b(?i:cast)\b
-      scope: keyword.other.noun.sql
-      push: [cast-meta, maybe-cast-data-type-list]
     - match: \b(?i:column)\b
       scope: keyword.other.noun.sql
       push: expect-column-name
@@ -3250,28 +3244,7 @@ contexts:
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
       push: expect-constraint-name
-    - match: \b{{ddl_target_routine}}\b
-      scope: keyword.other.noun.sql
-      push:
-        - function-meta
-        - maybe-function-signature
-        - expect-function-signature-name
-    - match: \b(?i:operator)\b
-      scope: keyword.other.noun.sql
-      push: pgsql-inside-comment-operator-clause
-    - match: \b(?i:table)\b
-      scope: keyword.other.noun.sql
-      push: expect-table-name
-    # first words of multi-word object types
-    - match: \b{{comment_target_prefixes}}\b
-      scope: keyword.other.noun.sql
-    # TRANSFORM FOR <user-defined type name> LANGUAGE <language name>
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      push: expect-type
-    - match: \b{{other_comment_target_types}}\b
-      scope: keyword.other.noun.sql
-      push: maybe-other-name
+    - include: pgsql-object-designators
     - include: else-pop
 
   pgsql-constraint-target-type:
@@ -3280,15 +3253,6 @@ contexts:
       scope: keyword.other.noun.sql
       set: maybe-other-name
     - include: expect-table-name
-
-  pgsql-inside-comment-operator-clause:
-    - match: \b(?i:class|family)\b
-      scope: keyword.other.noun.sql
-      set: maybe-other-name
-    - match: (?=\S)
-      set:
-        - maybe-data-type-list
-        - maybe-other-name
 
   pgsql-maybe-on-keyword:
     - match: \b(?i:on)\b
@@ -4134,6 +4098,41 @@ contexts:
         - pgsql-maybe-concurrently-keyword
     - include: else-pop
 
+###[ SECURITY LABEL STATEMENTS ]###############################################
+
+  pgsql-security-label-statement:
+    # <security label statement> ::= SECURITY LABEL [ FOR <provider name> ]
+    #   ON <security label target> IS { <string literal> | NULL }
+    # <provider name> ::= <other name>
+    # <security label target> ::= <comment target>
+    # https://www.postgresql.org/docs/current/sql-security-label.html
+    # (SECURITY can be a name)
+    - match: \b(?i:security)\b(?=\s*(?:\b(?i:label)\b|$))
+      scope: keyword.other.verb.sql
+      set:
+        - pgsql-inside-security-label-statement
+        - pgsql-maybe-comment-target
+        - pgsql-maybe-on-keyword
+        - pgsql-maybe-security-provider-clause
+        - pgsql-maybe-label-keyword
+
+  pgsql-inside-security-label-statement:
+    - meta_scope: meta.statement.security-label.sql
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  pgsql-maybe-label-keyword:
+    - match: \b(?i:label)\b
+      scope: keyword.other.verb.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-security-provider-clause:
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: maybe-other-name
+    - include: else-pop
+
 ###[ SHOW STATEMENTS ]#########################################################
 
   pgsql-show-statement:
@@ -4301,14 +4300,18 @@ contexts:
 
   pgsql-maybe-large-object-keyword:
     # LARGE OBJECT <large object oid> [ , ... ]
+    # <large object oid> ::= <unsigned integer>
     - match: \b(?i:object)\b
       scope: keyword.other.noun.sql
-      set: pgsql-maybe-large-object-oid-list
+      set:
+        - pgsql-maybe-large-object-oid-list
+        - pgsql-maybe-unsigned-integer
     - include: else-pop
 
   pgsql-maybe-large-object-oid-list:
-    - include: numbers
-    - include: comma-separators
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: pgsql-maybe-unsigned-integer
     - include: else-pop
 
   inside-grant-with-option-clause:
@@ -4584,6 +4587,60 @@ contexts:
       scope: constant.language.psql
       pop: 1
     - include: else-pop
+
+###[ OBJECT DESIGNATOR EXPRESSIONS ]###########################################
+
+  pgsql-object-designators:
+    # <object designator> ::= ACCESS METHOD <object name>
+    #   | AGGREGATE <aggregate name> ( <aggregate signature> )
+    #   | CAST ( <source data type> AS <target data type> )
+    #   | { FUNCTION | PROCEDURE | ROUTINE } <routine name>
+    #     [ ( [ [ <argmode> ] [ <parameter name> ] <data type> [ , ... ] ] ) ]
+    #   | OPERATOR <operator name> ( <left type> , <right type> )
+    #   | OPERATOR { CLASS | FAMILY } <object name> USING <index method name>
+    #   | TABLE <object name> | TRANSFORM FOR <user-defined type name> LANGUAGE <language name>
+    #   | ... | VIEW <object name>
+    # (COMMENT ON, SECURITY LABEL ON, ALTER EXTENSION ... { ADD | DROP })
+    # https://www.postgresql.org/docs/current/sql-comment.html
+    # https://www.postgresql.org/docs/current/sql-alterextension.html
+    - match: \b(?i:cast)\b
+      scope: keyword.other.noun.sql
+      push: [cast-meta, maybe-cast-data-type-list]
+    - match: \b(?:{{ddl_target_routine}}|(?i:aggregate))\b
+      scope: keyword.other.noun.sql
+      push:
+        - function-meta
+        - maybe-function-signature
+        - expect-function-signature-name
+    - match: \b(?i:operator)\b
+      scope: keyword.other.noun.sql
+      push: pgsql-inside-operator-designator
+    - include: index-methods
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+      push: expect-table-name
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      push: expect-type
+    # first words of multi-word object types
+    - match: \b(?:{{ddl_target_other_prefixes}}|(?i:large|transform))\b
+      scope: keyword.other.noun.sql
+    - match: \b(?:{{ddl_target_other}}|(?i:index))\b
+      scope: keyword.other.noun.sql
+      push: maybe-other-name
+    # LARGE OBJECT <large object oid>
+    - match: \b(?i:object)\b
+      scope: keyword.other.noun.sql
+      push: pgsql-maybe-unsigned-integer
+
+  pgsql-inside-operator-designator:
+    - match: \b(?i:class|family)\b
+      scope: keyword.other.noun.sql
+      set: maybe-other-name
+    - match: (?=\S)
+      set:
+        - maybe-data-type-list
+        - pgsql-maybe-operator-name
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
@@ -5286,18 +5343,6 @@ contexts:
     - meta_content_scope: meta.extension-name.psql
     - include: immediately-pop
 
-  pgsql-expect-member-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [pgsql-member-name-meta, single-identifier]
-
-  pgsql-member-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.member-name.psql
-    - include: immediately-pop
-
 ###[ IDENTIFIERS ]#############################################################
 
   identifier-part:
@@ -5954,9 +5999,6 @@ variables:
 
 ###[ OBJECT TYPES ]############################################################
 
-  comment_target_prefixes: |-
-    (?xi: access | event | foreign | data | large | materialized | procedural | text | search
-    | transform )
   # names of other objects:
   # <access method name>, <conversion name>, <dictionary name> ::= <other name>
   # <event trigger name>, <foreign data wrapper name>, <operator class name> ::= <other name>
@@ -5974,11 +6016,6 @@ variables:
   # MATERIALIZED VIEW, TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
   ddl_target_other_prefixes: (?i:access|data|event|foreign|materialized|procedural|search|text)
   ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?|unlogged|foreign)
-  other_comment_target_types: |-
-    (?xi: method | aggregate | collation | conversion | database | domain | trigger | wrapper
-    | table | index | object | view | policy | language | publication | role | rule | schema
-    | sequence | server | statistics | subscription | tablespace | configuration | dictionary
-    | parser | template | type )
   plural_object_types: (?i:tables|sequences|functions|procedures|routines)
   role_object_types: (?i:group|role|user)
   schema_object_types: (?i:database|schema)

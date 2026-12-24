@@ -1361,3 +1361,13 @@ CALL
 --^^^^^ meta.statement.call.sql meta.function-call.sql - meta.group
 --     ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
 --        ^ - meta.statement - meta.function-call - meta.group
+
+-- outputs as names of labelled objects
+SECURITY LABEL FOR {{ p }} ON TABLE {{ t }} IS NULL;
+--^^^^^^^^^^^^^^^^^ meta.statement.security-label.sql - meta.interpolation
+--                 ^^^^^^^ meta.statement.security-label.sql meta.other-name.sql meta.interpolation.test
+--                        ^^^^^^^^^^ meta.statement.security-label.sql - meta.interpolation
+--                                  ^^^^^^^ meta.statement.security-label.sql meta.table-name.sql meta.interpolation.test
+--                                         ^^^^^^^^ meta.statement.security-label.sql - meta.interpolation
+--                                                 ^ - meta.statement
+--                                          ^^ keyword.operator.assignment.is.sql
