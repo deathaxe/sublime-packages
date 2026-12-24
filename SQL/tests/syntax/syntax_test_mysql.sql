@@ -19196,6 +19196,78 @@ SELECT 1;
 -- ^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
 
+-- LOAD INDEX INTO CACHE <table index list> [ , ... ]
+LOAD INDEX INTO CACHE t1, db.t2 IGNORE LEAVES;
+-- <- meta.statement.load.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
+--                                           ^ - meta.statement
+--   ^^^^^ keyword.other.noun.sql
+--         ^^^^ keyword.other.sql
+--              ^^^^^ keyword.other.noun.sql
+--                    ^^ meta.table-name.sql
+--                      ^ punctuation.separator.sequence.sql
+--                        ^^^^^ meta.table-name.sql
+--                              ^^^^^^ storage.modifier.mysql
+--                                     ^^^^^^ storage.modifier.mysql
+LOAD INDEX
+-- <- meta.statement.load.sql keyword.other.verb.sql
+-- ^^^^^^^ meta.statement.load.sql
+--   ^^^^^ keyword.other.noun.sql
+    INTO
+-- <- meta.statement.load.sql
+-- ^^^^^ meta.statement.load.sql
+--  ^^^^ keyword.other.sql
+    CACHE
+-- <- meta.statement.load.sql
+-- ^^^^^^ meta.statement.load.sql
+--  ^^^^^ keyword.other.noun.sql
+    t1 PARTITION (p0) KEY (i1) IGNORE
+-- <- meta.statement.load.sql - meta.group.partitions
+-- ^^^^^^^^^^^^^^ meta.statement.load.sql - meta.group.partitions
+--               ^^^^ meta.statement.load.sql meta.group.partitions.sql
+--                   ^^^^^ meta.statement.load.sql - meta.group
+--                        ^^^^ meta.statement.load.sql meta.group.sql
+--                            ^^^^^^^ meta.statement.load.sql - meta.group
+--  ^^ meta.table-name.sql
+--     ^^^^^^^^^ keyword.other.sql
+--                ^^ meta.partition-name.sql
+--                    ^^^ keyword.other.noun.sql
+--                         ^^ meta.index-name.sql
+--                             ^^^^^^ storage.modifier.mysql
+    LEAVES, t2 INDEX (`PRIMARY`);
+-- <- meta.statement.load.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.group
+--                   ^^^^^^^^^^^ meta.statement.load.sql meta.group.sql
+--                              ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+--  ^^^^^^ storage.modifier.mysql
+--          ^^ meta.table-name.sql
+--             ^^^^^ keyword.other.noun.sql
+--                     ^^^^^^^ meta.index-name.sql
+
+-- LOAD INDEX INTO CACHE (incomplete)
+LOAD INDEX;
+-- <- meta.statement.load.sql keyword.other.verb.sql
+-- ^^^^^^^ meta.statement.load.sql
+--        ^ punctuation.terminator.statement.sql - meta.statement
+LOAD INDEX INTO CACHE;
+-- <- meta.statement.load.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- LOAD (incomplete)
+LOAD;
+-- <- meta.statement.load.sql keyword.other.verb.sql
+-- ^ meta.statement.load.sql
+--  ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- LOCK statements
 -- ----------------------------------------------------------------------------

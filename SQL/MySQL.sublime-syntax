@@ -1862,6 +1862,7 @@ contexts:
 
   mysql-load-statement:
     # <load statement> ::= <load data statement> | <load xml statement>
+    #   | <load index statement>
     # https://dev.mysql.com/doc/refman/26.10/en/load-data.html
     - match: \b(?i:load)\b
       scope: keyword.other.verb.sql
@@ -1879,6 +1880,28 @@ contexts:
     - match: \b(?i:data|xml)\b
       scope: keyword.other.sql
       set: mysql-maybe-load-infile-clause
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-inside-load-index-statement
+        - mysql-maybe-load-index-target
+    - include: else-pop
+
+  mysql-inside-load-index-statement:
+    # <load index statement> ::= LOAD INDEX INTO CACHE <table index list> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/load-index.html
+    - match: \b(?i:ignore|leaves)\b
+      scope: storage.modifier.mysql
+    - include: mysql-table-index-list-clauses
+    - include: pop-before-statement-end
+
+  mysql-maybe-load-index-target:
+    # INTO CACHE <table name>
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+    - match: \b(?i:cache)\b
+      scope: keyword.other.noun.sql
+      set: expect-table-name
     - include: else-pop
 
   mysql-maybe-load-infile-clause:
