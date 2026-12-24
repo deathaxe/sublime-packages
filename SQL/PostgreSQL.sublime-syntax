@@ -24,6 +24,7 @@ contexts:
     - include: pgsql-copy-statement
     - include: pgsql-do-statement
     - include: pgsql-explain-statement
+    - include: pgsql-import-statement
     - include: pgsql-load-statement
     - include: pgsql-lock-statement
     - include: pgsql-maintenance-statement
@@ -4210,6 +4211,52 @@ contexts:
     - match: \b(?i:transaction)\b
       scope: keyword.other.sql
       pop: 1
+
+###[ IMPORT STATEMENTS ]#######################################################
+
+  pgsql-import-statement:
+    # <import foreign schema statement> ::= IMPORT FOREIGN SCHEMA <schema name>
+    #   [ { LIMIT TO | EXCEPT } ( <table name> [ , ... ] ) ]
+    #   FROM SERVER <server name> INTO <schema name> [ <options clause> ]
+    # https://www.postgresql.org/docs/current/sql-importforeignschema.html
+    - match: \b(?i:import)\b
+      scope: keyword.other.verb.sql
+      set:
+        - pgsql-inside-import-statement
+        - pgsql-maybe-import-schema-name
+
+  pgsql-inside-import-statement:
+    - meta_scope: meta.statement.import.sql
+    - match: \b(?i:limit|except)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-import-table-name-list
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      push: expect-database-name
+    - include: pgsql-server-clauses
+    - include: pgsql-options-clauses
+    - include: else-pop
+
+  pgsql-maybe-import-table-name-list:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-group-end
+        - maybe-table-name-sequence
+        - expect-table-name
+    - include: else-pop
+
+  pgsql-maybe-import-schema-name:
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.noun.sql
+    - match: \b(?i:schema)\b
+      scope: keyword.other.noun.sql
+      set: expect-database-name
+    - include: else-pop
 
 ###[ LOAD STATEMENTS ]#########################################################
 

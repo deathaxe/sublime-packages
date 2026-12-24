@@ -1499,6 +1499,13 @@ PREPARE {{ p }} AS SELECT 1;
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^ keyword.other.verb.sql
 
+-- IMPORT FOREIGN SCHEMA <schema name> LIMIT TO ( <table name> ) FROM SERVER <server name> INTO <schema name> (interpolated names)
+IMPORT FOREIGN SCHEMA {{ s }} LIMIT TO ({{ t }}) FROM SERVER {{ v }} INTO {{ x }};
+--                    ^^ meta.statement.import.sql meta.database-name.sql
+--                                      ^^ meta.group.sql meta.table-name.sql
+--                                                           ^^ meta.other-name.sql
+--                                                                        ^^ meta.database-name.sql
+
 -- REASSIGN OWNED BY <role name> TO <role name> (interpolated names)
 REASSIGN OWNED BY {{ a }} TO {{ b }};
 --                ^^ meta.role-name.sql
