@@ -1284,6 +1284,21 @@ ALTER INDEX i ALTER 2 SET STATISTICS 10;
 --                                   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^ punctuation.terminator.statement.sql
 
+-- ALTER INDEX ALL IN TABLESPACE <tablespace name> SET TABLESPACE <tablespace name> NOWAIT
+ALTER INDEX ALL IN TABLESPACE a SET TABLESPACE d NOWAIT;
+--^^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                                     ^ - meta.statement - meta.index
+--    ^^^^^ keyword.other.noun.sql
+--          ^^^ keyword.other.sql
+--              ^^ keyword.other.sql
+--                 ^^^^^^^^^^ keyword.other.noun.sql
+--                            ^ meta.other-name.sql
+--                              ^^^ keyword.other.verb.sql
+--                                  ^^^^^^^^^^ keyword.other.noun.sql
+--                                             ^ meta.other-name.sql
+--                                               ^^^^^^ storage.modifier.psql
+
 -- ----------------------------------------------------------------------------
 -- ALTER LANGUAGE statements
 -- ----------------------------------------------------------------------------
@@ -1409,6 +1424,24 @@ VIEW
 --^^ meta.statement.alter.sql meta.view.sql
 x;
 -- <- meta.statement.alter.sql meta.view.sql
+
+-- ALTER MATERIALIZED VIEW ALL IN TABLESPACE <tablespace name> OWNED BY <role name>
+--   SET TABLESPACE <tablespace name> NOWAIT
+ALTER MATERIALIZED VIEW ALL IN TABLESPACE a OWNED BY b SET TABLESPACE d NOWAIT;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                                                                            ^ - meta.statement - meta.view
+--                 ^^^^ keyword.other.noun.sql
+--                      ^^^ keyword.other.sql
+--                          ^^ keyword.other.sql
+--                             ^^^^^^^^^^ keyword.other.noun.sql
+--                                        ^ meta.other-name.sql
+--                                          ^^^^^ keyword.other.psql
+--                                                ^^ keyword.other.sql
+--                                                   ^ meta.role-name.sql
+--                                                     ^^^ keyword.other.verb.sql
+--                                                         ^^^^^^^^^^ keyword.other.noun.sql
+--                                                                    ^ meta.other-name.sql
+--                                                                      ^^^^^^ storage.modifier.psql
 
 -- ----------------------------------------------------------------------------
 -- ALTER OPERATOR statements
@@ -3376,6 +3409,52 @@ ALTER TABLE t SET (autovacuum_enabled, fillfactor = 70),
 ALTER TABLE t ALTER a RESET;
 --                    ^^^^^ keyword.other.verb.sql
 --                         ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE ALL IN TABLESPACE <tablespace name> OWNED BY <role name> , <role name>
+--   SET TABLESPACE <tablespace name> NOWAIT
+ALTER TABLE ALL IN TABLESPACE a OWNED BY b, CURRENT_USER SET TABLESPACE d NOWAIT;
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                                              ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--    ^^^^^ keyword.other.noun.sql
+--          ^^^ keyword.other.sql
+--              ^^ keyword.other.sql
+--                 ^^^^^^^^^^ keyword.other.noun.sql
+--                            ^ meta.other-name.sql
+--                              ^^^^^ keyword.other.psql
+--                                    ^^ keyword.other.sql
+--                                       ^ meta.role-name.sql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^^^^^^^^^^^^ meta.function-call.sql support.function.user.sql
+--                                                       ^^^ keyword.other.verb.sql
+--                                                           ^^^^^^^^^^ keyword.other.noun.sql
+--                                                                      ^ meta.other-name.sql
+--                                                                        ^^^^^^ storage.modifier.psql
+
+-- ALTER TABLE ALL IN TABLESPACE <tablespace name> SET TABLESPACE <tablespace name>
+ALTER TABLE ALL IN TABLESPACE a SET TABLESPACE d;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                              ^ - meta.statement - meta.table
+--          ^^^ keyword.other.sql
+--                            ^ meta.other-name.sql
+--                              ^^^ keyword.other.verb.sql
+--                                  ^^^^^^^^^^ keyword.other.noun.sql
+--                                             ^ meta.other-name.sql
+
+-- ALTER TABLE ALL IN TABLESPACE <tablespace name> OWNED (incomplete)
+ALTER TABLE ALL IN TABLESPACE a OWNED;
+--                              ^^^^^ keyword.other.psql
+--                                   ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE ALL IN (incomplete)
+ALTER TABLE ALL IN;
+--              ^^ keyword.other.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE ALL (incomplete)
+ALTER TABLE ALL;
+--          ^^^ keyword.other.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements

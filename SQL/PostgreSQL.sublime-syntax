@@ -2279,7 +2279,9 @@ contexts:
       set: expect-database-name
     - match: \b(?i:tablespace)\b
       scope: keyword.other.noun.sql
-      set: maybe-other-name
+      set:
+        - pgsql-maybe-nowait-modifier
+        - maybe-other-name
     - match: \b(?i:logged|unlogged)\b
       scope: storage.modifier.psql
       pop: 1
@@ -2337,6 +2339,13 @@ contexts:
       pop: 1
     - include: else-pop
 
+  pgsql-maybe-nowait-modifier:
+    # see <all in tablespace clause>
+    - match: \b(?i:nowait)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
+
   pgsql-inside-alter-validate-action:
     - include: alter-constraint-clause
     - include: else-pop
@@ -2356,6 +2365,33 @@ contexts:
     - meta_include_prototype: false
     - include: pgsql-parameter-group
     - include: pgsql-expect-setting-name
+
+  pgsql-all-in-tablespace-clause:
+    # <all in tablespace clause> ::= ALL IN TABLESPACE <tablespace name>
+    #   [ OWNED BY <role specification> [ , ... ] ] SET TABLESPACE <tablespace name> [ NOWAIT ]
+    # (in the place of the name, whose context ends at SET: ALTER TABLE | INDEX | MATERIALIZED VIEW)
+    # https://www.postgresql.org/docs/current/sql-altertable.html
+    - match: \b(?i:all)\b
+      scope: keyword.other.sql
+      set:
+        - pgsql-maybe-owned-by-clause
+        - pgsql-maybe-in-tablespace-clause
+
+  pgsql-maybe-in-tablespace-clause:
+    - match: \b(?i:in)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-tablespace-clause
+    - include: else-pop
+
+  pgsql-maybe-tablespace-clause:
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.noun.sql
+      set: maybe-other-name
+    - include: else-pop
+
+  pgsql-maybe-owned-by-clause:
+    - include: pgsql-drop-owned
+    - include: else-pop
 
   pgsql-refresh-version-clauses:
     # <refresh version clause> ::= REFRESH VERSION (ALTER COLLATION)
@@ -2580,6 +2616,10 @@ contexts:
       scope: keyword.other.noun.sql
       set: expect-index-name
     - include: else-pop
+
+  maybe-alter-index-if-exists-clause:
+    - meta_prepend: true
+    - include: pgsql-all-in-tablespace-clause
 
 ###[ DDL ALTER LANGUAGE STATEMENTS ]###########################################
 
@@ -3026,6 +3066,7 @@ contexts:
   maybe-alter-table-if-exists-clause:
     # see <alter table statement>: [ IF EXISTS ] [ ONLY ] <table name> [ * ]
     - meta_prepend: true
+    - include: pgsql-all-in-tablespace-clause
     - include: pgsql-only-modifiers
 
   pgsql-only-modifiers:
@@ -3204,7 +3245,12 @@ contexts:
         - view-meta
         - inside-alter-other-statement
         - maybe-other-name
-        - maybe-if-exists-clause
+        - pgsql-maybe-alter-view-if-exists-clause
+
+  pgsql-maybe-alter-view-if-exists-clause:
+    - meta_include_prototype: false
+    - include: pgsql-all-in-tablespace-clause
+    - include: maybe-if-exists-clause
 
 ###[ DDL COMMENT STATEMENTS ]##################################################
 
