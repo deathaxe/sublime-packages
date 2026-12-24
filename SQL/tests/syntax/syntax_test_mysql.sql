@@ -23796,6 +23796,124 @@ SELECT a REGEXP '(\\d[^\\s])', b REGEXP "(\\d[^\\s])";
 --                                            ^ keyword.operator.logical.regexp.sql
 --                                             ^^^ keyword.control.character-class.regexp.sql
 
+-- REGEXP_LIKE ( <expression> , <pattern> [ , <match type> ] )
+SELECT REGEXP_LIKE(a, '^x+', 'ci'), regexp_like(lower(b), "y|z", "m") FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                  ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call
+--                                              ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql - meta.group meta.group
+--                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call - meta.group meta.group
+--                                                                   ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                          ^ - meta.statement
+--                  ^ punctuation.separator.arguments.sql
+--                    ^^^^^ meta.string.regexp.sql
+--                            ^^ storage.modifier.mode.regexp.sql
+--                                                        ^^^^^ meta.string.regexp.sql
+--                                                                ^ storage.modifier.mode.regexp.sql
+--                                                                    ^^^^ keyword.other.sql
+
+-- REGEXP_SUBSTR ( <expression> , <pattern> [ , <position> [ , <occurrence> [ , <match type> ] ] ] )
+SELECT REGEXP_SUBSTR(a, 'b+', 1, 2, 'c') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                      ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                             ^ - meta.statement
+--                      ^^^^ meta.string.regexp.sql
+--                             ^ punctuation.separator.arguments.sql
+--                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                   ^ storage.modifier.mode.regexp.sql
+
+-- REGEXP_INSTR and REGEXP_REPLACE: the <match type> is the sixth argument
+SELECT REGEXP_INSTR(a, 'b.', 1, 1, 0, 'i'), REGEXP_REPLACE(a, 'c*', 'i', 1, 0, 'n') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                 ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                        ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                          ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                 ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                        ^ - meta.statement
+--                     ^^^^ meta.string.regexp.sql
+--                                     ^ storage.modifier.mode.regexp.sql
+--                                                            ^^^^ meta.string.regexp.sql
+--                                                                  ^^^ meta.string.sql - meta.string.regexp
+--                                                                   ^ meta.string.sql - storage.modifier
+--                                                                              ^ storage.modifier.mode.regexp.sql
+
+-- regexp functions with arguments on several lines
+SELECT REGEXP_SUBSTR(a,
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+    'b+', 1,
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--  ^^^^ meta.string.regexp.sql
+    2
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+    , 'c') FROM t;
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--        ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--               ^ - meta.statement
+--     ^ storage.modifier.mode.regexp.sql
+--         ^^^^ keyword.other.sql
+
+-- regexp functions (incomplete)
+SELECT REGEXP_LIKE(a), REGEXP_LIKE(a, ), REGEXP_SUBSTR(a, 'x' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                   ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                     ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                       ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                    ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                  ^ punctuation.terminator.statement.sql - meta.statement - meta.function-call - meta.group
+--                  ^ punctuation.section.arguments.end.sql
+--                                    ^ punctuation.section.arguments.end.sql
+--                                                            ^^^^ keyword.other.sql
+SELECT REGEXP_REPLACE(a, 'x', 'y';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                   ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement - meta.function-call - meta.group
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- <match type> (quotes and comment markers)
+SELECT REGEXP_LIKE(a, 'x', 'i#'), REGEXP_LIKE(a, 'y', "m#/*") FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                              ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                           ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                  ^ - meta.statement
+--                         ^^^^ meta.string.sql string.quoted.single.sql - comment
+--                         ^ punctuation.definition.string.begin.sql
+--                                                    ^^^^^^ meta.string.sql string.quoted.double.sql - comment
+--                                                    ^ punctuation.definition.string.begin.sql
+--                                                         ^ punctuation.definition.string.end.sql
+--                                                            ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

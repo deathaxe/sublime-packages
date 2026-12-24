@@ -704,3 +704,17 @@ SELECT a REGEXP '{x}({y}|[{z}](--))', b RLIKE "{v}({w}[{u}](--))" FROM t;
 --                                             ^^^ constant.other.placeholder.test
 --                                                 ^^^ constant.other.placeholder.test
 --                                                     ^^^ constant.other.placeholder.test
+
+-- <match type> with placeholders
+SELECT REGEXP_LIKE(a, 'x', '{f}'), REGEXP_LIKE(a, 'y', "{g}") FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                               ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                 ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                            ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                  ^ - meta.statement
+--                          ^^^ constant.other.placeholder.test
+--                                                      ^^^ constant.other.placeholder.test

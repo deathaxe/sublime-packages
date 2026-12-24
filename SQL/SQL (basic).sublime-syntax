@@ -5932,6 +5932,14 @@ contexts:
     - include: expressions-or-column-names
     - include: reserved-words
 
+  inside-function-call-argument:
+    # one argument, up to the , or ) which follows it
+    - match: (?=[,)])
+      pop: 1
+    - include: pop-before-terminator
+    - include: expressions-or-column-names
+    - include: reserved-words
+
   json-table-function:
     # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
     #   [ <JSON table plan clause> ] [ <JSON table error behavior> ON ERROR ] )
@@ -5977,6 +5985,13 @@ contexts:
   function-call-argument-separators:
     - match: ','
       scope: punctuation.separator.arguments.sql
+
+  maybe-function-call-argument-separator:
+    # , before the next argument of a function with special arguments
+    - match: ','
+      scope: punctuation.separator.arguments.sql
+      pop: 1
+    - include: else-pop
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 

@@ -4481,6 +4481,26 @@ contexts:
 
   built-in-scalar-function-calls:
     - meta_prepend: true
+    # <regexp function> ::=
+    #     REGEXP_LIKE ( <expression> , <pattern> [ , <match type> ] )
+    #   | REGEXP_SUBSTR ( <expression> , <pattern> [ , <position> [ , <occurrence>
+    #     [ , <match type> ] ] ] )
+    #   | REGEXP_INSTR ( <expression> , <pattern> [ , <position> [ , <occurrence>
+    #     [ , <return option> [ , <match type> ] ] ] ] )
+    #   | REGEXP_REPLACE ( <expression> , <pattern> , <expression> [ , <position>
+    #     [ , <occurrence> [ , <match type> ] ] ] )
+    # <position>, <occurrence>, <return option> ::= <expression>
+    # <match type> ::= <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/regexp.html
+    - match: \b(?i:regexp_like)\b(?=\s*\()
+      scope: support.function.sql
+      push: mysql-expect-regexp-like-argument-list
+    - match: \b(?i:regexp_substr)\b(?=\s*\()
+      scope: support.function.sql
+      push: mysql-expect-regexp-substr-argument-list
+    - match: \b(?i:regexp_(?:instr|replace))\b(?=\s*\()
+      scope: support.function.sql
+      push: mysql-expect-regexp-position-argument-list
     # <weight string function> ::= WEIGHT_STRING ( <expression>
     #   [ AS { CHAR | BINARY } ( <length> ) ] ) (arguments like those of CAST)
     # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_weight-string
@@ -5628,6 +5648,83 @@ contexts:
       scope: keyword.other.unit.sql
 
 ###[ LITERAL REGULAR EXPRESSIONS ]#############################################
+
+  mysql-expect-regexp-like-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - mysql-maybe-match-type
+        - maybe-function-call-argument-separator
+        - mysql-maybe-regexp-pattern
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+
+  mysql-expect-regexp-position-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - mysql-maybe-match-type
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - mysql-maybe-regexp-pattern
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+
+  mysql-expect-regexp-substr-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - mysql-maybe-match-type
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - mysql-maybe-regexp-pattern
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+
+  mysql-maybe-match-type:
+    # see <match type>: a string of the flags c, i, m, n and u
+    # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#function_regexp-like
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-match-type-string
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-double-quoted-match-type-string
+    - include: else-pop
+
+  mysql-inside-double-quoted-match-type-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.double.sql
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - include: string-prototype
+    - include: mysql-match-type-flags
+
+  mysql-inside-match-type-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.single.sql
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: mysql-match-type-flags
+
+  mysql-match-type-flags:
+    - match: '[cimnu]'
+      scope: storage.modifier.mode.regexp.sql
 
   mysql-maybe-regexp-pattern:
     # <pattern> given as string literal
