@@ -3679,6 +3679,31 @@ CREATE FUNCTION f(DOUBLE PRECISION, IN INTEGER DEFAULT 1, x TIME WITH TIME ZONE,
 --                                                                               ^^^^^^^^ storage.type.sql
 --                                                                                        ^^^^ storage.type.sql
 
+-- CREATE FUNCTION <name> ( <data type of several words> , ... ) RETURNS <returns type> <SQL routine body>
+CREATE FUNCTION f(NCHAR VARYING(5), CHAR LARGE OBJECT, BINARY VARYING(3)) RETURNS INTEGER RETURN 1;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.group
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier - meta.parens
+--                             ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.parens.sql
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.parens
+--                                                                   ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.parens.sql
+--                                                                      ^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.parens
+--                                                                       ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                                                        ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--                                                                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.function.return-value
+--                                                                                                ^ - meta.statement - meta.function.body
+--                ^^^^^ storage.type.sql
+--                      ^^^^^^^ storage.type.sql
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^^^^ storage.type.sql
+--                                       ^^^^^ storage.type.sql
+--                                             ^^^^^^ storage.type.sql
+--                                                   ^ punctuation.separator.sequence.sql
+--                                                     ^^^^^^ storage.type.sql
+--                                                            ^^^^^^^ storage.type.sql
+
 -- CREATE FUNCTION <name> ( <reserved word> ... , <parameter name> <data type> <reserved word> ... ) RETURNS TABLE ( <reserved word> ... )
 CREATE FUNCTION f(WHERE x int, a int FROM b int) RETURNS TABLE (WHERE c int, d int ON);
 -- <- meta.statement.create.sql - meta.function
@@ -7969,6 +7994,30 @@ CREATE TABLE ty (a CHARACTER(10), b CHAR VARYING(10), c CLOB, e NCHAR(5));
 --                                                                     ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
 --                                                                      ^ punctuation.section.group.end.sql
 --                                                                       ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column name> { CHAR | NCHAR | NATIONAL CHARACTER } LARGE OBJECT , ... )
+CREATE TABLE ty (a CHAR LARGE OBJECT(1M), b NCHAR LARGE OBJECT, c NATIONAL CHARACTER LARGE OBJECT);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--              ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group - meta.parens
+--                                  ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.group meta.group
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group - meta.parens
+--                                                                                                ^ - meta.statement
+--               ^ variable.other.member.declaration.sql
+--                 ^^^^ storage.type.sql
+--                      ^^^^^ storage.type.sql
+--                            ^^^^^^ storage.type.sql
+--                                   ^^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                        ^ variable.other.member.declaration.sql
+--                                          ^^^^^ storage.type.sql
+--                                                ^^^^^ storage.type.sql
+--                                                      ^^^^^^ storage.type.sql
+--                                                              ^ variable.other.member.declaration.sql
+--                                                                ^^^^^^^^ storage.type.sql
+--                                                                         ^^^^^^^^^ storage.type.sql
+--                                                                                   ^^^^^ storage.type.sql
+--                                                                                         ^^^^^^ storage.type.sql
 
 -- CREATE TABLE <table name> ( <column name> <binary string type> , ... )
 CREATE TABLE ty (a BINARY(16), b BINARY VARYING(16), c VARBINARY(16), d BINARY LARGE OBJECT, e BLOB);

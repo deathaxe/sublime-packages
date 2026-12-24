@@ -11461,7 +11461,8 @@ variables:
     | national \s+ char(?:acter)? | setof | time(?:stamp)? \s+ with(?:out)? )
   simple_types: |-
     (?xi: bigint
-    | (?: binary | character | national\s+character ) \s+ large \s+ object
+    | (?: binary | char(?:acter)? | national\s+character | nchar )
+      \s+ large \s+ object
     | blob | boolean | date | double\s+precision | integer | int | json
     | n?clob | real | smallint | xml )
   # ( <length> [ , <scale> ] ) after a built-in type name (any other bracket makes the name a
