@@ -6124,6 +6124,12 @@ contexts:
       captures:
         1: keyword.operator.comparison.sql
         2: keyword.operator.comparison.sql
+    # (LIKE may follow on a later line)
+    - match: (?={{sounds_before_line_end}})
+      branch_point: mysql-sounds-like
+      branch:
+        - mysql-sounds-like-operator
+        - mysql-sounds-column-name
     # see <assignment operator>
     - include: colon-equals-assignment-operators
     # <member of operator> ::= <expression> MEMBER OF ( <json array> )
@@ -6133,6 +6139,23 @@ contexts:
     - match: \b(?i:member)\b(?=\s+(?i:of)\b)
       scope: keyword.operator.comparison.sql
       push: maybe-predicate-of-keyword
+
+  mysql-sounds-column-name:
+    - match: \b(?i:sounds)\b
+      scope: meta.column-name.sql
+      pop: 1
+
+  mysql-sounds-like-operator:
+    - match: \b(?i:sounds)\b
+      scope: keyword.operator.comparison.sql
+      set: mysql-inside-sounds-like-operator
+
+  mysql-inside-sounds-like-operator:
+    - match: \b(?i:like)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - match: (?=\S)
+      fail: mysql-sounds-like
 
   maybe-operator:
     # see <null-safe equal operator>
@@ -6458,7 +6481,9 @@ variables:
   select_operator_begin: |-
     (?x: := | [-+*/%=<>!&|^~]
     | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | mod(?!\() | regexp
-      | rlike | sounds \s+ like ) )\b )
+      | rlike | sounds \s+ like ) )\b | {{sounds_before_line_end}} )
+  # SOUNDS whose LIKE may follow on a later line
+  sounds_before_line_end: \b(?i:sounds)\b(?=\s*(?:$|{{comment_begin}}))
   # TABLE <table name> is a query expression (TABLE statement)
   subquery_begin: (?i:select|with|values|table)
   # (DO, MATCH_RECOGNIZE, NATURAL, OUTPUT, TABLESAMPLE, WITH: base)

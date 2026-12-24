@@ -24405,6 +24405,43 @@ SELECT a LIKE _utf8mb4
 --             ^ - meta.statement
 --    ^ constant.other.wildcard.percent.sql
 
+-- <sounds like predicate> split over lines (no <pattern>)
+SELECT a SOUNDS
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^ meta.statement.select.sql
+--       ^^^^^^ keyword.operator.comparison.sql
+    LIKE 'b_%' FROM t WHERE c SOUNDS -- d
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--  ^^^^ keyword.operator.comparison.sql
+--       ^^^^^ meta.string.sql string.quoted.single.sql - meta.string.like
+--                            ^^^^^^ keyword.operator.comparison.sql
+    LIKE 'e';
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^ meta.statement.select.sql
+--          ^ - meta.statement
+--  ^^^^ keyword.operator.comparison.sql
+
+-- SOUNDS is no reserved word: a <column name> unless LIKE follows
+SELECT sounds
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^ meta.statement.select.sql
+--     ^^^^^^ meta.column-name.sql
+FROM t WHERE sounds
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- ^ keyword.other.sql
+--           ^^^^^^ meta.column-name.sql
+    = ANY (SELECT 1);
+-- <- meta.statement.select.sql - meta.group
+-- ^^^^^^^ meta.statement.select.sql - meta.group
+--        ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--         ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--                  ^ - meta.statement - meta.group
+--  ^ keyword.operator.comparison.sql
+--    ^^^ keyword.operator.comparison.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
