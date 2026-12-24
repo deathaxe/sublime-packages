@@ -6333,7 +6333,7 @@ variables:
   mysql_like_double_quoted_custom_escape_character: |-
     (?x: (?={{like_escape_symbols}})
       (?={{mysql_like_double_quoted_custom_escape}}) \1 )
-  octal_integer_prefix: (?!)
+  octal_integer_prefix: (?!x)x
   pattern_string_begin: |-
     (?x: {{single_quote}} | {{double_quote}} )
   string_escape: (?:{{backslash}}{{escaped_character}})

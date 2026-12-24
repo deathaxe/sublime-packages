@@ -11392,7 +11392,7 @@ variables:
 
 ###[ ACCESS CONTROL ]##########################################################
 
-  additional_privilege_keywords: (?!)
+  additional_privilege_keywords: (?!x)x
   # (routines: routine_types)
   grant_object_types: |-
     (?xi: collation | domain | graph | sequence | set | translation | type )
@@ -11425,7 +11425,7 @@ variables:
   drop_behaviors: |-
     (?xi: cascade | restrict )
   # USING <index method name> (index-methods)
-  index_methods: (?!)
+  index_methods: (?!x)x
   # <like option> of a <like clause>
   like_options: |-
     (?xi: defaults | generation | identity )
@@ -11467,7 +11467,7 @@ variables:
   # function call, e.g. MySQL DATE ( <expression> ))
   type_length_args: \s*\(\s*\d+{{large_object_length_multiplier}}\s*(?:,\s*\d+\s*)?\)
   # modifiers following a type name, e.g. UNSIGNED (WITH TIME ZONE has its own rule)
-  type_modifiers: (?!)
+  type_modifiers: (?!x)x
   types_with_optional_number: |-
     (?xi: binary(?:\s+varying)? | char(?:acter)?(?:\s+varying)? | dec(?:imal)?
     | decfloat | float | national\s+char(?:acter)?(?:\s+varying)?
@@ -11688,7 +11688,7 @@ variables:
     | sequence | set | transform | translation | trigger | type | view )
   ddl_target_other_modifiers: (?i:recursive)
   # first words of multi-word object types (CHARACTER SET, PROPERTY GRAPH)
-  ddl_target_other_prefixes: (?!)
+  ddl_target_other_prefixes: (?!x)x
   # routine types of CREATE | ALTER | DROP (ISO SQL adds METHOD)
   ddl_target_routine: '{{ddl_target_function}}'
   ddl_target_table_modifiers: |-
@@ -11732,12 +11732,12 @@ variables:
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
-  additional_clause_begin: (?!)
+  additional_clause_begin: (?!x)x
   # dialects without mandatory statement terminators add keywords here
-  additional_insert_statement_end: (?!)
+  additional_insert_statement_end: (?!x)x
   # dialects add their additional_statement_begin words ending SELECT statements here
-  additional_select_statement_end: (?!)
-  additional_statement_begin: (?!)
+  additional_select_statement_end: (?!x)x
+  additional_statement_begin: (?!x)x
   # reserved words starting a clause, a join or a set operation
   clause_begin: |-
     (?xi: cross | except | fetch | from | full | group | having | inner
@@ -11811,14 +11811,14 @@ variables:
     (?xi: ; | \b (?: {{schema_statement_begin}} | rename ) \b )
   # SPECIFIC, [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD (see <specific routine designator>):
   # ISO SQL only, opt-in (AnsiSQL)
-  routine_type_modifiers: (?!)
+  routine_type_modifiers: (?!x)x
   # see <routine type> (ISO SQL adds METHOD)
   routine_types: |-
     (?xi: function | procedure | routine )
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 
-  additional_condition_information_items: (?!)
+  additional_condition_information_items: (?!x)x
   # <condition information item name> ::= CATALOG_NAME | ... | TRIGGER_SCHEMA
   #   (SIGNAL ... SET, GET DIAGNOSTICS)
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name

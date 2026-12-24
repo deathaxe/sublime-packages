@@ -9511,7 +9511,7 @@ variables:
 
   # numeric literals: no octal/binary integers, no underscores (0x binary constants
   # have their own rule)
-  binary_integer_prefix: (?!)
+  binary_integer_prefix: (?!x)x
   decimal_digits: \d+
   # wildcards and the characters with a meaning in a set
   like_escapable: |-
@@ -9522,7 +9522,7 @@ variables:
     (?x: (\[) (\^)?
       (?: \] (?= (?: (?:{{single_quote}}){2} | [^]'] )* \] )
       | (?= (?: (?:{{single_quote}}){2} | [^]'] )+ \] ) ) )
-  octal_integer_prefix: (?!)
+  octal_integer_prefix: (?!x)x
   string_escape: (?:(?:{{single_quote}}){2})
 
 ###[ OBJECT TYPES ]############################################################

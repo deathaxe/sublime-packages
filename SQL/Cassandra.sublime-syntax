@@ -1051,7 +1051,7 @@ variables:
     (?xi: ASCII | BIGINT | BLOB | BOOLEAN | COUNTER | DATE | DECIMAL | DOUBLE
     | DURATION | FLOAT | INET | INT | SMALLINT | TEXT | TIME | TIMESTAMP
     | TIMEUUID | TINYINT | UUID | VARCHAR | VARINT )
-  types_with_optional_number: (?!)
+  types_with_optional_number: (?!x)x
 
 ###[ FUNCTIONS ]###############################################################
 
@@ -1064,12 +1064,12 @@ variables:
   # <unsigned integer> ::= <digit>...
   # <blob> ::= 0 { x | X } <hexit>...
   # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
-  binary_integer_prefix: (?!)
+  binary_integer_prefix: (?!x)x
   decimal_digits: \d+
   # $$ strings have no tag
   dollar_quote_tag: ''
   hex_digits: \h+
-  octal_integer_prefix: (?!)
+  octal_integer_prefix: (?!x)x
 
 ###[ OBJECT TYPES ]############################################################
 
