@@ -62,6 +62,20 @@ value := E'\u1234 \U9876A001'
 --                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
 
 -- ----------------------------------------------------------------------------
+-- ABORT statements
+-- ----------------------------------------------------------------------------
+
+-- ABORT [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
+ABORT TRANSACTION AND NO CHAIN;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                            ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^^^^ keyword.other.sql
+--                ^^^ keyword.other.sql
+--                    ^^ keyword.other.sql
+--                       ^^^^^ keyword.other.sql
+
+-- ----------------------------------------------------------------------------
 -- ALLOCATE statements
 -- ----------------------------------------------------------------------------
 
@@ -5515,6 +5529,32 @@ COMMENT ON TABLE t IS '\xDEADBEEF'::bytea;
 --                               ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                ^^ keyword.operator.cast.psql
 --                                  ^^^^^ storage.type.sql
+
+-- ----------------------------------------------------------------------------
+-- COMMIT statements
+-- ----------------------------------------------------------------------------
+
+-- COMMIT [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
+COMMIT TRANSACTION AND CHAIN;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^ keyword.other.sql
+--                 ^^^ keyword.other.sql
+--                     ^^^^^ keyword.other.sql
+
+-- COMMIT PREPARED <transaction id>
+COMMIT PREPARED 'foo';
+--^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^ keyword.other.sql
+--              ^^^^^ string.quoted.single.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement
+
+-- COMMIT PREPARED (incomplete)
+COMMIT PREPARED;
+--     ^^^^^^^^ keyword.other.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
@@ -16587,6 +16627,24 @@ DROP VIEW IF EXISTS foo;
 --                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- END statements
+-- ----------------------------------------------------------------------------
+
+-- END [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
+END;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^ punctuation.terminator.statement.sql - meta.statement
+
+-- END [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
+END WORK AND CHAIN;
+--^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+--^ keyword.other.verb.sql
+--  ^^^^ keyword.other.sql
+--       ^^^ keyword.other.sql
+--           ^^^^^ keyword.other.sql
+
+-- ----------------------------------------------------------------------------
 -- EXECUTE statements
 -- ----------------------------------------------------------------------------
 
@@ -18372,6 +18430,19 @@ PREPARE q ( int , text ) AS SELECT $1 ;
 --                       ^^ keyword.operator.assignment.as.sql
 --                          ^^^^^^ keyword.other.verb.sql
 
+-- PREPARE TRANSACTION <transaction id>
+PREPARE TRANSACTION 'foo';
+--^^^^^ keyword.other.verb.sql
+--      ^^^^^^^^^^^ keyword.other.sql - meta.other-name
+--                  ^^^^^ string.quoted.single.sql
+--                       ^ punctuation.terminator.statement.sql - meta.statement
+
+-- PREPARE TRANSACTION <cluster statement> (missing transaction id and terminator)
+PREPARE TRANSACTION CLUSTER t;
+--      ^^^^^^^^^^^ keyword.other.sql
+--                  ^^^^^^^ keyword.other.verb.sql - meta.statement.prepare
+--                          ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- RAISE statements
 -- ----------------------------------------------------------------------------
@@ -18923,6 +18994,26 @@ REVOKE a FROM GROUP b, GROUP c GRANTED BY GROUP d CASCADE;
 --                                        ^^^^^ keyword.other.noun.sql
 --                                              ^ meta.role-name.sql
 --                                                ^^^^^^^ keyword.other.sql
+
+-- ----------------------------------------------------------------------------
+-- ROLLBACK statements
+-- ----------------------------------------------------------------------------
+
+-- ROLLBACK [ WORK | TRANSACTION ] TO [ SAVEPOINT ] <savepoint name>
+ROLLBACK TRANSACTION TO SAVEPOINT s;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                                 ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^^^^ keyword.other.sql
+--                   ^^ keyword.other.sql
+--                      ^^^^^^^^^ keyword.other.noun.sql
+--                                ^ meta.savepoint-name.sql
+
+-- ROLLBACK PREPARED <transaction id>
+ROLLBACK PREPARED 'foo';
+--       ^^^^^^^^ keyword.other.sql
+--                ^^^^^ meta.statement.transaction.sql meta.string.sql string.quoted.single.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- SECURITY LABEL statements
@@ -24502,6 +24593,13 @@ SET a = b, 'c', 1;
 --       ^ punctuation.separator.sequence.sql
 --              ^ constant.numeric.value.sql
 
+-- SET TRANSACTION SNAPSHOT <snapshot id>
+SET TRANSACTION SNAPSHOT '0000-1';
+--  ^^^^^^^^^^^ keyword.other.sql
+--              ^^^^^^^^ variable.parameter.sql
+--                       ^^^^^^^^ string.quoted.single.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SHOW statements
 -- ----------------------------------------------------------------------------
@@ -24560,6 +24658,23 @@ SHOW TIME
 --      ^ - meta.statement
 --  ^^^^ variable.parameter.sql
 --      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- START statements
+-- ----------------------------------------------------------------------------
+
+-- START TRANSACTION <transaction mode> , ...
+START TRANSACTION ISOLATION LEVEL REPEATABLE READ, NOT DEFERRABLE;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                                                               ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^ variable.parameter.sql
+--                          ^^^^^ variable.parameter.sql
+--                                ^^^^^^^^^^ constant.language.transaction.sql
+--                                           ^^^^ constant.language.transaction.sql
+--                                                 ^^^ keyword.operator.logical.sql
+--                                                     ^^^^^^^^^^ constant.language.transaction.psql
 
 -- ----------------------------------------------------------------------------
 -- TABLE statements

@@ -1492,3 +1492,9 @@ SELECT XMLELEMENT(NAME {{ n }}, a), XMLPI(NAME p{{ e }}/* c */);
 --                                             ^ meta.function-call.sql meta.group.sql meta.other-name.sql
 --                                              ^^ meta.other-name.sql
 --                                                     ^^ comment.block.sql - meta.other-name
+
+-- PREPARE <statement name> AS <statement> (interpolated name)
+PREPARE {{ p }} AS SELECT 1;
+--      ^^ meta.statement.prepare.sql meta.other-name.sql
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^^^^^^ keyword.other.verb.sql

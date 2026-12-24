@@ -4198,6 +4198,14 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       set: maybe-statement
 
+  maybe-prepare-target:
+    # <prepare transaction statement> ::= PREPARE TRANSACTION <transaction id>
+    # https://www.postgresql.org/docs/current/sql-prepare-transaction.html
+    - meta_prepend: true
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.sql
+      pop: 1
+
 ###[ LOCK STATEMENTS ]#########################################################
 
   pgsql-lock-statement:
@@ -4549,13 +4557,25 @@ contexts:
 
   transaction-statement:
     # <begin statement> ::= BEGIN [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
+    # <commit statement> ::= { COMMIT | END } [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
+    #   | COMMIT PREPARED <transaction id>
+    # <rollback statement> ::= { ROLLBACK | ABORT } [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
+    #   | ROLLBACK [ WORK | TRANSACTION ] TO [ SAVEPOINT ] <savepoint name>
+    #   | ROLLBACK PREPARED <transaction id>
+    # <transaction id> ::= <string literal>
     # https://www.postgresql.org/docs/current/sql-begin.html
+    # https://www.postgresql.org/docs/current/sql-commit.html
+    # https://www.postgresql.org/docs/current/sql-commit-prepared.html
+    # https://www.postgresql.org/docs/current/sql-rollback.html
+    # https://www.postgresql.org/docs/current/sql-rollback-to.html
+    # https://www.postgresql.org/docs/current/sql-rollback-prepared.html
     - meta_prepend: true
     - match: \b(?i:begin)\b
       scope: keyword.other.verb.sql
       set:
         - transaction-meta
-        - pgsql-inside-begin-statement
+        - maybe-transaction-characteristics
+        - maybe-transaction-work
 
   maybe-transaction-characteristics:
     # <transaction mode> ::= ISOLATION LEVEL <level> | READ WRITE | READ ONLY
@@ -4565,13 +4585,18 @@ contexts:
     - include: not-operators
     - match: \b(?i:deferrable)\b
       scope: constant.language.transaction.psql
+    # SET TRANSACTION SNAPSHOT <snapshot id>
+    # <snapshot id> ::= <string literal>
+    # https://www.postgresql.org/docs/current/sql-set-transaction.html
+    - match: \b(?i:snapshot)\b
+      scope: variable.parameter.sql
 
-  pgsql-inside-begin-statement:
-    # see <begin statement>: [ WORK | TRANSACTION ] [ <transaction mode> [ , ... ] ]
-    - match: \b(?i:work|transaction)\b
+  maybe-transaction-work:
+    # see <commit statement>, <rollback statement>
+    - meta_prepend: true
+    - match: \b(?i:prepared)\b
       scope: keyword.other.sql
-      set: maybe-transaction-characteristics
-    - include: maybe-transaction-characteristics
+      set: maybe-single-string
 
 ###[ WAIT STATEMENTS ]#########################################################
 
@@ -6805,10 +6830,14 @@ variables:
   function_clause_begin: |-
     (?xi: as | begin | called | cost | external | language | not | parallel | reset | restrict
     | return | returns | rows | security | set | support | transform )
+  # see <commit statement>, <rollback statement>
+  # (not END IF | LOOP | CASE of PL/pgSQL fragments)
+  commit_keywords: (?:(?i:abort|commit)|(?i:end)(?!\s+{{compound_statement_end_exclusions}}\b))
   fetch_keywords: (?i:fetch|move)
   # <fetch orientation> of <fetch statement> and <move statement>
   fetch_orientations: |-
     (?xi: next | prior | first | last | absolute | relative | forward | backward | all )
+  transaction_work_keywords: (?i:work|transaction)
   # <argmode> ::= IN | OUT | INOUT | VARIADIC
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   parameter_modes: (?i:inout|in|out|variadic)
