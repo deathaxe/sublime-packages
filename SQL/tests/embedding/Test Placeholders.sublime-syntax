@@ -8,7 +8,8 @@ hidden: true
 extends: Packages/SQL/SQL (basic).sublime-syntax
 
 variables:
-  interpolation_start: \{\w*\}|%s
+  interpolation_start: |-
+    (?x: \{\w*\} | %s )
 
 contexts:
 

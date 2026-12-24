@@ -6937,96 +6937,112 @@ variables:
   # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-ESCAPE-SEQUENCES
   regexp_anchor_escapes: '[AmMyYZ]'
   regexp_backref_escapes: '[1-9]\d*'
-  regexp_character_escapes: (?:c[^'\n]|x\h+|u\h{4}|U\h{8}|[0-7]{1,3}|[^'\n])
+  regexp_character_escapes: |-
+    (?x: c[^'\n] | x\h+ | u\h{4} | U\h{8} | [0-7]{1,3} | [^'\n] )
   regexp_class_escapes: '[dswDSW]'
   # see pgsql-maybe-regexp-prefix
   regexp_flags: '[bcegimnpqstwx]'
   # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
   regexp_replacement_backref: '{{backslash}}[1-9&]'
   regexp_replacement_escape: (?:{{backslash}}){2}
-  regexp_third_flags_functions: (?i:regexp_(?:like|match(?:es)?|split_to_(?:array|table)))
+  regexp_third_flags_functions: |-
+    (?xi: regexp_(?: like | match(?:es)? | split_to_(?: array | table ) ) )
   regexp_expanded_prefix: \(\?[a-z]*x[a-z]*\)
-  regexp_literal_prefix: \*\*\*=|\(\?[a-z]*[bq][a-z]*\)
+  regexp_literal_prefix: |-
+    (?x: \*\*\*= | \(\?[a-z]*[bq][a-z]*\) )
   # (no character class subtraction)
   regexp_subtracted_class: (?!x)x
 
 ###[ ACCESS CONTROL ]##########################################################
 
-  additional_privilege_keywords: (?i:connect|temp(?:orary)?|maintain)
+  additional_privilege_keywords: |-
+    (?xi: connect | temp(?:orary)? | maintain )
   grant_object_types: |-
-    (?xi: database | domain | function | procedure | routine | language | parameter | schema
-    | sequence | tablespace | type )
+    (?xi: database | domain | function | procedure | routine | language
+    | parameter | schema | sequence | tablespace | type )
   # WITH { ADMIN | INHERIT | SET } OPTION, REVOKE { GRANT | ADMIN | INHERIT | SET } OPTION FOR
-  grant_option_kinds: (?i:grant|admin|inherit|set)
+  grant_option_kinds: |-
+    (?xi: grant | admin | inherit | set )
   role_options: |-
-    (?xi: (?:no)?(?:superuser|createdb|createrole|inherit|login|replication|bypassrls) )
+    (?xi: (?:no)?(?: superuser | createdb | createrole | inherit | login
+      | replication | bypassrls ) )
   # options followed by a value
-  role_settings: (?i:encrypted|password|sysid)
+  role_settings: |-
+    (?xi: encrypted | password | sysid )
 
 ###[ DATA DEFINITION ]#########################################################
 
-  column_storage_modes: (?i:plain|external|extended|main)
-  database_option_constants: (?i:true|false|on|off|default)
+  column_storage_modes: |-
+    (?xi: plain | external | extended | main )
+  database_option_constants: |-
+    (?xi: true | false | on | off | default )
   database_options: |-
-    (?xi: encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype | builtin_locale
-    | icu_locale | icu_rules | collation_version | allow_connections | connection_limit
-    | is_template | oid )
+    (?xi: encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
+    | builtin_locale | icu_locale | icu_rules | collation_version
+    | allow_connections | connection_limit | is_template | oid )
   # <option name>s of a <definition> with a data type as value
-  definition_type_options: (?i:basetype|stype|mstype|leftarg|rightarg|subtype|like|element)
-  enable_disable_actions: (?i:enable|disable|force)
-  extension_options: (?i:cascade|restrict)
-  fdw_function_kinds: (?i:handler|validator|connection)
-  index_methods: (?i:btree|hash|gist|spgist|gin|brin)
+  definition_type_options: |-
+    (?xi: basetype | stype | mstype | leftarg | rightarg | subtype | like
+    | element )
+  enable_disable_actions: |-
+    (?xi: enable | disable | force )
+  extension_options: |-
+    (?xi: cascade | restrict )
+  fdw_function_kinds: |-
+    (?xi: handler | validator | connection )
+  index_methods: |-
+    (?xi: btree | hash | gist | spgist | gin | brin )
   # LIKE <source table> [ { INCLUDING | EXCLUDING } <like option> ... ]
   # https://www.postgresql.org/docs/current/sql-createtable.html
   like_options: |-
-    (?xi: all | comments | compression | constraints | defaults | generated | identity | indexes
-    | statistics | storage )
+    (?xi: all | comments | compression | constraints | defaults | generated
+    | identity | indexes | statistics | storage )
   # (the lookahead decides whether EXCLUDE is a column name)
   table_constraint_begin: |-
-    (?xi: check | primary | foreign | unique | exclude (?= \s* (?: \( | using\b | $ ) ) )
+    (?xi: check | primary | foreign | unique
+    | exclude (?= \s* (?: \( | using\b | $ ) ) )
   parameter_values: |-
-    (?xi: auto | binary | cascaded | csv | ignore | local | match | silent | stop | stored
-    | text | verbose | virtual )
-  partition_bound_keywords: (?i:in|from|to)
-  partition_strategies: (?i:range|list|hash)
-  publication_list_actions: (?i:add|drop|set)
+    (?xi: auto | binary | cascaded | csv | ignore | local | match | silent
+    | stop | stored | text | verbose | virtual )
+  partition_bound_keywords: |-
+    (?xi: in | from | to )
+  partition_strategies: |-
+    (?xi: range | list | hash )
+  publication_list_actions: |-
+    (?xi: add | drop | set )
 
 ###[ DATA MANIPULATION ]#######################################################
 
   configuration_parameter_begin: |-
-    (?x: (?= {{simple_identifier}} (?:\.{{simple_identifier}})?
-             \s* (?: = | \b(?i:to|from)\b ) ) )
-  copy_sources: (?i:stdin|stdout)
+    (?xi: (?= {{simple_identifier}} (?:\.{{simple_identifier}})?
+      \s* (?: = | \b (?: to | from ) \b ) ) )
+  copy_sources: |-
+    (?xi: stdin | stdout )
 
 ###[ DATA TYPES ]##############################################################
 
   simple_types: |-
-    (?xi: smallint | int(?:eger | [248])? | bigint | real | double\s+precision | float[48]
-    | smallserial | serial[248]? | bigserial
-    | money
-    | bytea
-    | bool(?:ean)?
-    | time(?:tz)? | timestamp(?:tz)? | date | interval
-    | (?: int4 | int8 | num | ts | tstz | date )(?:multi)?range
-    | point | line | lseg | box | path | polygon | circle
-    | cidr | inet | macaddr8?
-    | tsvector | tsquery
-    | reg(?: class | collation | config | database | dictionary | namespace | oper(?:ator)?
-      | proc(?:edure)? | role | type )
-    | pg_lsn | pg_snapshot | txid_snapshot
-    | uuid
-    | text | xml | jsonb? | jsonpath )
+    (?xi: smallint | int(?: eger | [248] )? | bigint | real
+    | double\s+precision | float[48] | smallserial | serial[248]? | bigserial
+    | money | bytea | bool(?:ean)? | time(?:tz)? | timestamp(?:tz)? | date
+    | interval | (?: int4 | int8 | num | ts | tstz | date )(?:multi)?range
+    | point | line | lseg | box | path | polygon | circle | cidr | inet
+    | macaddr8? | tsvector | tsquery
+    | reg(?: class | collation | config | database | dictionary | namespace
+      | oper(?:ator)? | proc(?:edure)? | role | type ) | pg_lsn | pg_snapshot
+    | txid_snapshot | uuid | text | xml | jsonb? | jsonpath )
   # types whose names are no reserved words and common names of columns
   type_position_types: |-
-    (?xi: name | oid(?: 8 | vector )? | int2vector | [ctx]id | xid8 | aclitem | refcursor
+    (?xi: name | oid(?: 8 | vector )? | int2vector | [ctx]id | xid8 | aclitem
+    | refcursor
     | any(?: array | element | enum | multirange | nonarray | range )?
-    | anycompatible(?: array | multirange | nonarray | range )?
-    | cstring | internal | record | trigger | event_trigger | unknown | void
-    | (?: fdw | index_am | language | table_am | tsm )_handler | pg_ddl_command )
+    | anycompatible(?: array | multirange | nonarray | range )? | cstring
+    | internal | record | trigger | event_trigger | unknown | void
+    | (?: fdw | index_am | language | table_am | tsm )_handler
+    | pg_ddl_command )
   types_with_optional_number: |-
-    (?xi: (?: bit | (?:national\s+)? char(?:acter)? | nchar ) (?:\s+varying)? | varchar | bpchar
-    | varbit | dec(?:imal)? | numeric | float )
+    (?xi: (?: bit | (?:national\s+)? char(?:acter)? | nchar ) (?:\s+varying)?
+    | varchar | bpchar | varbit | dec(?:imal)? | numeric | float )
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -7037,24 +7053,26 @@ variables:
 
   # https://www.postgresql.org/docs/current/functions-aggregate.html
   additional_aggregate_functions: |-
-    (?xi: bit_(?: and | or | xor ) | bool_(?: and | or ) | mode | stddev | variance
-    | string_agg | range(?:_intersect)?_agg
+    (?xi: bit_(?: and | or | xor ) | bool_(?: and | or ) | mode | stddev
+    | variance | string_agg | range(?:_intersect)?_agg
     | jsonb?_(?:object_)?agg(?:_unique)?(?:_strict)? )
   # := is the older notation (see <named argument specification>)
   # https://www.postgresql.org/docs/current/sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-NAMED
-  named_argument_operator: (?:=>|:=)
+  named_argument_operator: |-
+    (?x: => | := )
   set_returning_functions: |-
-    (?xi: generate_series | generate_subscripts | regexp_matches | regexp_split_to_table
-    | string_to_table | jsonb?_each(?:_text)? | jsonb?_array_elements(?:_text)?
-    | jsonb?_to_record(?:set)? | jsonb?_populate_record(?:set)? | jsonb?_object_keys
-    | jsonb_path_query | pg_options_to_table | pg_get_keywords | pg_ls_dir )
+    (?xi: generate_series | generate_subscripts | regexp_matches
+    | regexp_split_to_table | string_to_table | jsonb?_each(?:_text)?
+    | jsonb?_array_elements(?:_text)? | jsonb?_to_record(?:set)?
+    | jsonb?_populate_record(?:set)? | jsonb?_object_keys | jsonb_path_query
+    | pg_options_to_table | pg_get_keywords | pg_ls_dir )
 
 ###[ IDENTIFIERS ]#############################################################
 
   # operators with rules of their own
   common_operators: |-
-    (?x: [-+*/%^&|~<>=?] | << | >> | [!<>]= | <> | => | \|\| | ->>? | @> | <@ | \?[|&]
-    | !?~~?\*? | ~[<>]=?~ | ~= )
+    (?x: [-+*/%^&|~<>=?] | << | >> | [!<>]= | <> | => | \|\| | ->>? | @> | <@
+    | \?[|&] | !?~~?\*? | ~[<>]=?~ | ~= )
   # <operator characters> end before comments and placeholders of hosts;
   # more than one character ending with + or - need one of ~ ! @ # % ^ & | ` ?
   # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-OPERATORS
@@ -7068,20 +7086,43 @@ variables:
 
 ###[ LITERAL STRINGS ]#########################################################
 
-  pattern_string_begin: (?:(?:\b(?i:E|U&))?{{single_quote}}|{{pgsql_dollar_string_begin}})
+  pattern_string_begin: |-
+    (?xi: (?: \b (?: E | U& ) )? {{single_quote}}
+    | {{pgsql_dollar_string_begin}} )
   pgsql_dollar_string_begin: '{{dollar_quote}}{{dollar_quote_tag}}{{dollar_quote}}'
   pgsql_dollar_string_characters: (?:(?!{{pgsql_dollar_string_begin}}).)*
-  pgsql_escape_string_characters: (?>{{backslash}}{{escaped_character}}|(?:{{single_quote}}){2}|[^'])*
+  pgsql_escape_string_characters: |-
+    (?x: (?> {{backslash}} {{escaped_character}} | (?:{{single_quote}}){2}
+      | [^'] )* )
   # (see like_custom_escape)
-  pgsql_like_dollar_string_custom_escape: '{{pgsql_dollar_string_characters}}(?!{{pgsql_dollar_string_begin}})({{like_escape_symbols}})(?!{{pgsql_dollar_string_begin}}){{like_escapable}}'
-  pgsql_like_dollar_string_custom_escape_character: (?={{like_escape_symbols}})(?={{pgsql_like_dollar_string_custom_escape}})\1
-  pgsql_like_escape_string_custom_escape: '{{pgsql_escape_string_characters}}({{like_escape_symbols}})(?:{{backslash}}|{{like_escapable}})'
-  pgsql_like_escape_string_custom_escape_character: (?={{like_escape_symbols}})(?={{pgsql_like_escape_string_custom_escape}})\1
-  pgsql_similar_dollar_string_custom_escape: '{{pgsql_dollar_string_characters}}(?!{{pgsql_dollar_string_begin}})({{similar_escape_symbols}})(?!{{pgsql_dollar_string_begin}}){{similar_escapable}}'
-  pgsql_similar_dollar_string_custom_escape_character: (?={{similar_escape_symbols}})(?={{pgsql_similar_dollar_string_custom_escape}})\1
-  pgsql_similar_escape_string_custom_escape: '{{pgsql_escape_string_characters}}({{similar_escape_symbols}}){{similar_escapable}}'
-  pgsql_similar_escape_string_custom_escape_character: (?={{similar_escape_symbols}})(?={{pgsql_similar_escape_string_custom_escape}})\1
-  similar_escapable: (?:[^\s']|(?:{{single_quote}}){2})
+  pgsql_like_dollar_string_custom_escape: |-
+    (?x: {{pgsql_dollar_string_characters}}
+      (?!{{pgsql_dollar_string_begin}}) ({{like_escape_symbols}})
+      (?!{{pgsql_dollar_string_begin}}) {{like_escapable}} )
+  pgsql_like_dollar_string_custom_escape_character: |-
+    (?x: (?={{like_escape_symbols}})
+      (?={{pgsql_like_dollar_string_custom_escape}}) \1 )
+  pgsql_like_escape_string_custom_escape: |-
+    (?x: {{pgsql_escape_string_characters}} ({{like_escape_symbols}})
+      (?: {{backslash}} | {{like_escapable}} ) )
+  pgsql_like_escape_string_custom_escape_character: |-
+    (?x: (?={{like_escape_symbols}})
+      (?={{pgsql_like_escape_string_custom_escape}}) \1 )
+  pgsql_similar_dollar_string_custom_escape: |-
+    (?x: {{pgsql_dollar_string_characters}}
+      (?!{{pgsql_dollar_string_begin}}) ({{similar_escape_symbols}})
+      (?!{{pgsql_dollar_string_begin}}) {{similar_escapable}} )
+  pgsql_similar_dollar_string_custom_escape_character: |-
+    (?x: (?={{similar_escape_symbols}})
+      (?={{pgsql_similar_dollar_string_custom_escape}}) \1 )
+  pgsql_similar_escape_string_custom_escape: |-
+    (?x: {{pgsql_escape_string_characters}} ({{similar_escape_symbols}})
+      {{similar_escapable}} )
+  pgsql_similar_escape_string_custom_escape_character: |-
+    (?x: (?={{similar_escape_symbols}})
+      (?={{pgsql_similar_escape_string_custom_escape}}) \1 )
+  similar_escapable: |-
+    (?x: [^\s'] | (?:{{single_quote}}){2} )
 
 ###[ OBJECT TYPES ]############################################################
 
@@ -7092,70 +7133,99 @@ variables:
   # <text search name> ::= <other name>
   ddl_target_other: |-
     (?xi: aggregate | collation | configuration | conversion | database
-    | dictionary | domain | group | language | method | operator | parser | policy
-    | publication | role | rule | schema | sequence | server | statistics | subscription
-    | tablespace | template | transform | trigger | type | user | view | wrapper )
+    | dictionary | domain | group | language | method | operator | parser
+    | policy | publication | role | rule | schema | sequence | server
+    | statistics | subscription | tablespace | template | transform | trigger
+    | type | user | view | wrapper )
   # CREATE RECURSIVE VIEW, CREATE DEFAULT CONVERSION, CREATE TRUSTED LANGUAGE
-  ddl_target_flags: (?i:global|local|temp(?:orary)?|unique|unlogged)
-  ddl_target_other_modifiers: (?i:recursive|default|trusted)
+  ddl_target_flags: |-
+    (?xi: global | local | temp(?:orary)? | unique | unlogged )
+  ddl_target_other_modifiers: |-
+    (?xi: recursive | default | trusted )
   # ACCESS METHOD, EVENT TRIGGER, FOREIGN DATA WRAPPER, PROCEDURAL LANGUAGE,
   # MATERIALIZED VIEW, TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
-  ddl_target_other_prefixes: (?i:access|data|event|foreign|materialized|procedural|search|text)
-  ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?|unlogged|foreign)
-  plural_object_types: (?i:tables|sequences|functions|procedures|routines)
-  role_object_types: (?i:group|role|user)
-  schema_object_types: (?i:database|schema)
+  ddl_target_other_prefixes: |-
+    (?xi: access | data | event | foreign | materialized | procedural | search
+    | text )
+  ddl_target_table_modifiers: |-
+    (?xi: global | local | temp(?:orary)? | unlogged | foreign )
+  plural_object_types: |-
+    (?xi: tables | sequences | functions | procedures | routines )
+  role_object_types: |-
+    (?xi: group | role | user )
+  schema_object_types: |-
+    (?xi: database | schema )
   # TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
-  text_search_object_types: (?i:configuration|dictionary|parser|template)
+  text_search_object_types: |-
+    (?xi: configuration | dictionary | parser | template )
 
 ###[ OTHER STATEMENTS ]########################################################
 
-  maintenance_commands: (?i:vacuum|analy[sz]e|cluster|reindex|repack)
-  maintenance_options: (?i:analy[sz]e|verbose|full|freeze)
-  maintenance_value_options: (?i:buffer_usage_limit|format|index_cleanup|mode|parallel|serialize)
+  maintenance_commands: |-
+    (?xi: vacuum | analy[sz]e | cluster | reindex | repack )
+  maintenance_options: |-
+    (?xi: analy[sz]e | verbose | full | freeze )
+  maintenance_value_options: |-
+    (?xi: buffer_usage_limit | format | index_cleanup | mode | parallel
+    | serialize )
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
   additional_select_statement_end: |-
-    (?xi: (?: {{additional_statement_begin}} ) (?!\s*\() | comment \s+ on | on \s+ conflict )
+    (?xi: (?: {{additional_statement_begin}} ) (?!\s*\() | comment \s+ on
+    | on \s+ conflict )
   additional_statement_begin: |-
-    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
-    | begin | declare | end )
+    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
+    | {{loop_condition_keywords}} | begin | declare | end )
   conditional_keywords: |-
-    (?xi: if | els(?:e|if|eif) | then )
+    (?xi: if | els(?: e | if | eif ) | then )
   loop_condition_keywords: (?i:while)
   loop_keywords: (?i:loop)
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
-  elseif_keywords: (?i:elseif|elsif)
+  elseif_keywords: |-
+    (?xi: elseif | elsif )
   # the terminator, or the end of the line: the last END of a PL/pgSQL block needs no
   # semicolon (the escape of the dollar-quoted body hides its closing tag)
-  ending_label_end: (?:;|$)
+  ending_label_end: |-
+    (?x: ; | $ )
   # <sql body> ::= RETURN <expression> | BEGIN ATOMIC <statement list> END
   # https://www.postgresql.org/docs/current/sql-createfunction.html
-  routine_body_begin: (?i:begin|return)
-  function_attribute_values: (?i:invoker|definer|unsafe|restricted|safe)
+  routine_body_begin: |-
+    (?xi: begin | return )
+  function_attribute_values: |-
+    (?xi: invoker | definer | unsafe | restricted | safe )
   function_attributes: |-
     (?xi: immutable | stable | volatile | leakproof | strict | window )
   function_clause_begin: |-
-    (?xi: as | begin | called | cost | external | language | not | parallel | reset | restrict
-    | return | returns | rows | security | set | support | transform )
+    (?xi: as | begin | called | cost | external | language | not | parallel
+    | reset | restrict | return | returns | rows | security | set | support
+    | transform )
   # see <commit statement>, <rollback statement>
   # (not END IF | LOOP | CASE of PL/pgSQL fragments)
-  commit_keywords: (?:(?i:abort|commit)|(?i:end)(?!\s+{{compound_statement_end_exclusions}}\b))
-  fetch_keywords: (?i:fetch|move)
+  commit_keywords: |-
+    (?xi: abort | commit
+    | end (?! \s+ {{compound_statement_end_exclusions}} \b ) )
+  fetch_keywords: |-
+    (?xi: fetch | move )
   # <fetch orientation> of <fetch statement> and <move statement>
   fetch_orientations: |-
-    (?xi: next | prior | first | last | absolute | relative | forward | backward | all )
-  transaction_work_keywords: (?i:work|transaction)
+    (?xi: next | prior | first | last | absolute | relative | forward
+    | backward | all )
+  transaction_work_keywords: |-
+    (?xi: work | transaction )
   # <argmode> ::= IN | OUT | INOUT | VARIADIC
   # https://www.postgresql.org/docs/current/sql-createfunction.html
-  parameter_modes: (?i:inout|in|out|variadic)
+  parameter_modes: |-
+    (?xi: inout | in | out | variadic )
   # all PL/pgSQL loops end with END LOOP
   psm_end_loop_keywords: (?i:loop)
-  raise_levels: (?i:debug|log|info|notice|warning|exception)
-  raise_options: (?i:message|detail|hint|errcode|column|constraint|datatype|table|schema)
+  raise_levels: |-
+    (?xi: debug | log | info | notice | warning | exception )
+  raise_options: |-
+    (?xi: message | detail | hint | errcode | column | constraint | datatype
+    | table | schema )
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 
@@ -7165,6 +7235,9 @@ variables:
   additional_condition_information_items: |-
     (?xi: pg_context | pg_routine_oid | pg_datatype_name | pg_exception_detail
     | pg_exception_hint | pg_exception_context )
-  discard_targets: (?i:all|plans|sequences|temp(?:orary)?)
-  lock_mode_keywords: (?i:access|row|share|update|exclusive)
-  notification_commands: (?i:listen|unlisten|notify)
+  discard_targets: |-
+    (?xi: all | plans | sequences | temp(?:orary)? )
+  lock_mode_keywords: |-
+    (?xi: access | row | share | update | exclusive )
+  notification_commands: |-
+    (?xi: listen | unlisten | notify )

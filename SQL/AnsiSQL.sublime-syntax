@@ -1329,7 +1329,8 @@ variables:
 ###[ QUERIES ]#################################################################
 
   # SQL/PGQ
-  graph_element_kinds: (?i:vertex|node|edge|relationship)
+  graph_element_kinds: |-
+    (?xi: vertex | node | edge | relationship )
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
@@ -1342,7 +1343,9 @@ variables:
   # SPECIFIC, [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
   # (<method specification designator>, <specific routine designator>)
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
-  routine_type_modifiers: (?i:constructor|instance|specific|static)
+  routine_type_modifiers: |-
+    (?xi: constructor | instance | specific | static )
   # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-type
-  routine_types: (?i:function|method|procedure|routine)
+  routine_types: |-
+    (?xi: function | method | procedure | routine )

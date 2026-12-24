@@ -11,4 +11,5 @@ extends:
 
 variables:
   # see Test Jinja: MySQL has a comment token of its own
-  comment_begin: (?:/\*|{{double_dash_comment_begin}}|\#|\{[%#])
+  comment_begin: |-
+    (?x: /\* | {{double_dash_comment_begin}} | \# | \{[%#] )

@@ -6226,29 +6226,33 @@ variables:
 
   # static privileges which are no statements
   additional_privilege_keywords: |-
-    (?xi: client | event | file | index | process | reload | replication | slave | super )
+    (?xi: client | event | file | index | process | reload | replication
+    | slave | super )
   # all *_ADMIN privileges and those without the suffix
   dynamic_privileges: |-
     (?xi: \w+_admin | allow_nonexistent_definer | audit_abort_exempt
-    | create_spatial_reference_system | firewall_(?:exempt|user)
-    | flush_(?:optimizer_costs|privileges|status|tables|user_resources)
-    | group_replication_stream | innodb_redo_log_(?:archive|enable)
-    | manage_data_masking_policy | ndb_stored_user | optimize_local_table
-    | option_tracker_(?:observer|updater) | replication_applier | resource_group_user
-    | sensitive_variables_observer | set_any_definer | show_routine | skip_query_rewrite
-    | system_user | transaction_gtid_tag )
+    | create_spatial_reference_system | firewall_(?: exempt | user )
+    | flush_(?: optimizer_costs | privileges | status | tables
+      | user_resources ) | group_replication_stream
+    | innodb_redo_log_(?: archive | enable ) | manage_data_masking_policy
+    | ndb_stored_user | optimize_local_table
+    | option_tracker_(?: observer | updater ) | replication_applier
+    | resource_group_user | sensitive_variables_observer | set_any_definer
+    | show_routine | skip_query_rewrite | system_user | transaction_gtid_tag )
   # <object type> of GRANT (TABLE and routine types: base)
-  grant_object_types: (?i:package|library)
+  grant_object_types: |-
+    (?xi: package | library )
   user_resource_options: |-
     (?xi: max_queries_per_hour | max_updates_per_hour
-    | max_connections_per_hour | max_user_connections
-    | max_statement_time )
-  user_tls_options: (?i:cipher|issuer|subject)
+    | max_connections_per_hour | max_user_connections | max_statement_time )
+  user_tls_options: |-
+    (?xi: cipher | issuer | subject )
 
 ###[ COMMENTS ]################################################################
 
   # start of any comment (also # comments)
-  comment_begin: (?:/\*|{{double_dash_comment_begin}}|\#)
+  comment_begin: |-
+    (?x: /\* | {{double_dash_comment_begin}} | \# )
   # -- comment (requires whitespace after --)
   double_dash_comment_begin: --(?=\s)
 
@@ -6257,142 +6261,168 @@ variables:
   # ALTER <object> starts a new statement; else it alters a part of a table
   # (`event`, `user`, ... may be column names, followed by SET | DROP)
   alter_statement_lookahead: |-
-    (?x)(?! \s+ (?i: algorithm | database | definer | event | function | instance | json
-    | library | logfile | procedure | resource | schema | server | sql | table
-    | tablespace | undo | user | view ) \b (?! \s+ (?i:set|drop) \b ) )
-  database_option_keywords: (?i:character|default|encryption|read)
+    (?xi: (?! \s+ (?: algorithm | database | definer | event | function
+      | instance | json | library | logfile | procedure | resource | schema
+      | server | sql | table | tablespace | undo | user | view ) \b
+      (?! \s+ (?: set | drop ) \b ) ) )
+  database_option_keywords: |-
+    (?xi: character | default | encryption | read )
   # (EXTERNAL: HeatWave Lakehouse tables)
-  ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?|external)
-  index_methods: (?i:btree|hash|rtree)
-  index_option_keywords: (?i:key_block_size|engine_attribute|secondary_engine_attribute)
-  insert_methods: (?i:no|first|last)
+  ddl_target_table_modifiers: |-
+    (?xi: global | local | temp(?:orary)? | external )
+  index_methods: |-
+    (?xi: btree | hash | rtree )
+  index_option_keywords: |-
+    (?xi: key_block_size | engine_attribute | secondary_engine_attribute )
+  insert_methods: |-
+    (?xi: no | first | last )
   partition_commands: |-
-    (?xi: analyze | check | discard | exchange | import | optimize | rebuild | remove
-    | reorganize | repair | truncate )
-  partition_parameters: (?i:max_rows|min_rows|nodegroup)
-  partition_types: (?i:hash|range|list)
-  sequence_no_options: (?i:nocache|nocycle|nomaxvalue|nominvalue)
-  server_options: (?i:host|database|user|password|socket|owner|port)
+    (?xi: analyze | check | discard | exchange | import | optimize | rebuild
+    | remove | reorganize | repair | truncate )
+  partition_parameters: |-
+    (?xi: max_rows | min_rows | nodegroup )
+  partition_types: |-
+    (?xi: hash | range | list )
+  sequence_no_options: |-
+    (?xi: nocache | nocycle | nomaxvalue | nominvalue )
+  server_options: |-
+    (?xi: host | database | user | password | socket | owner | port )
   table_parameters: |-
-    (?xi: allow_missing_files | auto_increment | auto_refresh_source | autoextend_size
-    | avg_row_length | checksum | compression | connection
-    | delay_key_write | encrypted | encryption | encryption_key_id | engine_attribute
-    | file_format | files | ietf_quotes | key_block_size | max_rows | min_rows | pack_keys
-    | page_checksum
-    | page_compressed | page_compression_level | password | row_format | secondary_engine_attribute
-    | sequence
-    | stats_auto_recalc | stats_persistent | stats_sample_pages | strict_load | transactional
+    (?xi: allow_missing_files | auto_increment | auto_refresh_source
+    | autoextend_size | avg_row_length | checksum | compression | connection
+    | delay_key_write | encrypted | encryption | encryption_key_id
+    | engine_attribute | file_format | files | ietf_quotes | key_block_size
+    | max_rows | min_rows | pack_keys | page_checksum | page_compressed
+    | page_compression_level | password | row_format
+    | secondary_engine_attribute | sequence | stats_auto_recalc
+    | stats_persistent | stats_sample_pages | strict_load | transactional
     | verify_key_constraints )
   table_row_formats: |-
     (?xi: dynamic | fixed | compressed | redundant | compact | page )
   tablespace_options: |-
     (?xi: autoextend_size | encryption | engine_attribute | extent_size
     | file_block_size | initial_size | max_size | nodegroup )
-  view_algorithms: (?i:merge|temptable|undefined)
+  view_algorithms: |-
+    (?xi: merge | temptable | undefined )
 
 ###[ DATA MANIPULATION ]#######################################################
 
-  delete_modifiers: (?i:low_priority|quick|ignore)
-  insert_modifiers: (?i:low_priority|delayed|high_priority|ignore)
-  load_data_format_keywords: (?i:fields|columns|lines)
-  load_data_modifiers: (?i:low_priority|concurrent|local)
-  load_data_separator_keywords: (?i:terminated|enclosed|escaped|starting)
+  delete_modifiers: |-
+    (?xi: low_priority | quick | ignore )
+  insert_modifiers: |-
+    (?xi: low_priority | delayed | high_priority | ignore )
+  load_data_format_keywords: |-
+    (?xi: fields | columns | lines )
+  load_data_modifiers: |-
+    (?xi: low_priority | concurrent | local )
+  load_data_separator_keywords: |-
+    (?xi: terminated | enclosed | escaped | starting )
   # the characters after the backslash of ICU regular expressions
   # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#regexp-syntax
   regexp_anchor_escapes: '[bBAzZG]'
-  regexp_backref_escapes: (?:[1-9]\d*|k<\w+>)
-  regexp_character_escapes: (?:x\h{2}|x\{\h+\}|u\h{4}|U\h{8}|0[0-7]*|[^'"\n])
-  regexp_class_escapes: (?:[pP]\{\w+\}|[dswDSWhvHVRX])
+  regexp_backref_escapes: |-
+    (?x: [1-9]\d* | k<\w+> )
+  regexp_character_escapes: |-
+    (?x: x\h{2} | x\{\h+\} | u\h{4} | U\h{8} | 0[0-7]* | [^'"\n] )
+  regexp_class_escapes: |-
+    (?x: [pP]\{\w+\} | [dswDSWhvHVRX] )
   regexp_flags: '[cimnu]'
   # https://unicode-org.github.io/icu/userguide/strings/regexp.html#find-and-replace
   # (the string literal reads \\ as the backslash of the replacement)
   regexp_replacement_backref: \$(?:\d+|{{brace_start}}\w+{{brace_end}})
   regexp_replacement_escape: (?:{{backslash}}){2}(?:\$|(?:{{backslash}}){2})
   regexp_fourth_flags_functions: (?!x)x
-  regexp_sixth_flags_functions: (?i:regexp_(?:instr|replace))
+  regexp_sixth_flags_functions: |-
+    (?xi: regexp_(?: instr | replace ) )
   select_modifiers: |-
-    (?xi: high_priority | sql_big_result | sql_buffer_result | sql_cache | sql_calc_found_rows
-    | sql_no_cache | sql_small_result | straight_join )
+    (?xi: high_priority | sql_big_result | sql_buffer_result | sql_cache
+    | sql_calc_found_rows | sql_no_cache | sql_small_result | straight_join )
 
 ###[ DATA TYPES ]##############################################################
 
   # ASCII, UNICODE: character set shorthands, BINARY: _bin collation
-  charset_shorthands: (?i:ascii|binary|unicode)
+  charset_shorthands: |-
+    (?xi: ascii | binary | unicode )
   # https://mariadb.com/docs/server/reference/data-types
   simple_types: |-
     (?xi: boolean | bool | uuid | year )
   # types which are prefixes of a string literal
-  string_prefix_types: (?i:binary|date|time(?:stamp)?)
+  string_prefix_types: |-
+    (?xi: binary | date | time(?:stamp)? )
   type_modifiers: |-
     (?xi: signed | unsigned | zerofill )
   types_with_optional_number: |-
     (?xi:
     # numeric data types
-      (?: big | medium | middle | small | tiny ) int
-    | bit(?: \s+ varying )?
-    | date(?: time )?
-    | dec(?: imal )?
-    | double(?: \s+ precision )?
-    | fixed
-    | float[48]?
-    | int(?: [12348] | eger )?
-    | number
-    | numeric
-    | real
+      (?: big | medium | middle | small | tiny ) int | bit(?: \s+ varying )?
+    | date(?: time )? | dec(?: imal )? | double(?: \s+ precision )? | fixed
+    | float[48]? | int(?: [12348] | eger )? | number | numeric | real
     | time(?: stamp )?
     # string data types
-    | (?: long | medium | tiny )? (?: blob | text )
-    | binary (?: \s+ varying )?
-    | char \s+ byte
-    | (?: national \s+ )? char(?: acter )? (?: \s+ varying )?
-    | inet[46]
-    | long(?: \s+ varchar )?
-    | var(?: binary | char (?: acter )? )
+    | (?: long | medium | tiny )? (?: blob | text ) | binary (?: \s+ varying )?
+    | char \s+ byte | (?: national \s+ )? char(?: acter )? (?: \s+ varying )?
+    | inet[46] | long(?: \s+ varchar )? | var(?: binary | char (?: acter )? )
     # VECTOR(N)
     # https://dev.mysql.com/doc/refman/26.10/en/vector.html
-    | vector
-    )
+    | vector )
 
 ###[ EXPRESSIONS ]#############################################################
 
   # // is a custom statement delimiter, see <delimiter command>
-  arithmetic_operators: '[-+*]|/(?!/)'
+  arithmetic_operators: |-
+    (?x: [-+*] | /(?!/) )
   builtin_constants: |-
     (?xi: all | maxvalue
     # index algorithm/lock values
     | inplace | copy | nocopy | instant | exclusive | shared )
   # reserved words in expressions (other keywords may be names)
-  expression_keywords: (?i:cursor|for|with)
-  format_names: (?i:tree|traditional|json)
-  fulltext_search_modes: (?i:natural|language|boolean)
+  expression_keywords: |-
+    (?xi: cursor | for | with )
+  format_names: |-
+    (?xi: tree | traditional | json )
+  fulltext_search_modes: |-
+    (?xi: natural | language | boolean )
   # (AND, OR, NOT: base)
-  logical_operator_keywords: (?i:and|or|xor|not)
+  logical_operator_keywords: |-
+    (?xi: and | or | xor | not )
   time_units: |-
-    (?xi: year(?: _month )? | day(?: _hour | _minute | _second | _microsecond )?
-    | hour(?: _minute | _second  | _microsecond )? | minute(?: _second | _microsecond )?
-    | second(?: _microsecond )? | quarter | month | week )
+    (?xi: year(?: _month )?
+    | day(?: _hour | _minute | _second | _microsecond )?
+    | hour(?: _minute | _second | _microsecond )?
+    | minute(?: _second | _microsecond )? | second(?: _microsecond )? | quarter
+    | month | week )
   # see <user variable>
-  user_variable_begin: '@(?={{single_quote}}|{{double_quote}}|{{backtick_quote}}|\w|{{interpolation_start}})'
+  user_variable_begin: |-
+    (?x: @ (?= {{single_quote}} | {{double_quote}} | {{backtick_quote}} | \w
+      | {{interpolation_start}} ) )
 
 ###[ FUNCTIONS ]###############################################################
 
   # https://dev.mysql.com/doc/refman/26.10/en/aggregate-functions.html
-  additional_aggregate_functions: (?i:bit_(?:and|or|xor)|std|stddev|variance)
+  additional_aggregate_functions: |-
+    (?xi: bit_(?: and | or | xor ) | std | stddev | variance )
   builtin_user_functions: |-
-    (?xi: (?: current | session | system )_(?: role | user ))
-  string_functions: (?i:concatenate|lower|translate|upper)
+    (?xi: (?: current | session | system )_(?: role | user ) )
+  string_functions: |-
+    (?xi: concatenate | lower | translate | upper )
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: (?={{backtick_quote}}|{{double_quote}}|{{simple_identifier_start}}|{{interpolation_start}})
+  identifier_begin: |-
+    (?x: (?= {{backtick_quote}} | {{double_quote}}
+      | {{simple_identifier_start}} | {{interpolation_start}} ) )
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
-    | {{backtick_quote}}(?:[^`]|(?:{{backtick_quote}}){2})*{{backtick_quote}}
-    | {{double_quote}}(?:[^"]|(?:{{double_quote}}){2})*{{double_quote}} )
+    | {{backtick_quote}}
+      (?: [^`] | (?:{{backtick_quote}}){2} )*
+      {{backtick_quote}}
+    | {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )* {{double_quote}} )
   # unquoted names may contain $ and start with digits, but do not consist of
   # digits only; $$ is no part of them (see <delimiter command>)
-  simple_identifier_start: (?:\d*[[:alpha:]_]|\$(?=[[:alnum:]_]))
-  simple_identifier_char: (?:[[:alnum:]_]|\$(?!\$))
+  simple_identifier_start: |-
+    (?x: \d*[[:alpha:]_] | \$(?=[[:alnum:]_]) )
+  simple_identifier_char: |-
+    (?x: [[:alnum:]_] | \$(?!\$) )
 
 ###[ LITERALS ]################################################################
 
@@ -6400,11 +6430,12 @@ variables:
   # https://dev.mysql.com/doc/refman/26.10/en/charset-introducer.html
   # (a list, as _<name> may be a column name before an alias)
   character_set_introducer: |-
-    \b(?xi: _(?: armscii8 | ascii | big5 | binary | cp1250 | cp1251 | cp1256 | cp1257 | cp850
-    | cp852 | cp866 | cp932 | dec8 | eucjpms | euckr | gb18030 | gb2312 | gbk | geostd8
-    | greek | hebrew | hp8 | keybcs2 | koi8r | koi8u | latin1 | latin2 | latin5 | latin7
-    | macce | macroman | sjis | swe7 | tis620 | ucs2 | ujis | utf16 | utf16le | utf32
-    | utf8 | utf8mb3 | utf8mb4 ))\b
+    (?xi: \b _(?: armscii8 | ascii | big5 | binary | cp1250 | cp1251 | cp1256
+      | cp1257 | cp850 | cp852 | cp866 | cp932 | dec8 | eucjpms | euckr
+      | gb18030 | gb2312 | gbk | geostd8 | greek | hebrew | hp8 | keybcs2
+      | koi8r | koi8u | latin1 | latin2 | latin5 | latin7 | macce | macroman
+      | sjis | swe7 | tis620 | ucs2 | ujis | utf16 | utf16le | utf32 | utf8
+      | utf8mb3 | utf8mb4 ) \b )
   # numeric literals: 0x/0b prefixes are case-sensitive, no 0o, no underscores
   # https://dev.mysql.com/doc/refman/26.10/en/hexadecimal-literals.html
   # https://dev.mysql.com/doc/refman/26.10/en/bit-value-literals.html
@@ -6414,14 +6445,20 @@ variables:
   hex_digits: \h+
   hex_integer_prefix: 0x
   # a literal after an introducer: '..', "..", X'..', B'..', 0x.., 0b..
-  introduced_literal_begin: (?:[xXbB]?{{single_quote}}|{{double_quote}}|0[xb])
+  introduced_literal_begin: |-
+    (?x: [xXbB]? {{single_quote}} | {{double_quote}} | 0[xb] )
   # ESCAPE '\\' (backslashes are escaped in MySQL strings)
   like_escape_backslash: (?:{{backslash}}){2}
   mysql_double_quoted_characters: (?>{{string_escape}}|(?:{{double_quote}}){2}|[^"])*
-  mysql_like_double_quoted_custom_escape: '{{mysql_double_quoted_characters}}({{like_escape_symbols}}){{like_escapable}}'
-  mysql_like_double_quoted_custom_escape_character: (?={{like_escape_symbols}})(?={{mysql_like_double_quoted_custom_escape}})\1
+  mysql_like_double_quoted_custom_escape: |-
+    (?x: {{mysql_double_quoted_characters}}
+      ({{like_escape_symbols}}) {{like_escapable}} )
+  mysql_like_double_quoted_custom_escape_character: |-
+    (?x: (?={{like_escape_symbols}})
+      (?={{mysql_like_double_quoted_custom_escape}}) \1 )
   octal_integer_prefix: (?!)
-  pattern_string_begin: (?:{{single_quote}}|{{double_quote}})
+  pattern_string_begin: |-
+    (?x: {{single_quote}} | {{double_quote}} )
   string_escape: (?:{{backslash}}{{escaped_character}})
 
 ###[ OBJECT TYPES ]############################################################
@@ -6433,98 +6470,122 @@ variables:
   # names of other objects:
   # <channel name>, <parser name>, <plugin name> ::= <other name>
   ddl_target_other: |-
-    (?xi: database | library | policy | resource\s+group | role | schema | sequence | server
-    | tablespace | trigger | user | view )
+    (?xi: database | library | policy | resource\s+group | role | schema
+    | sequence | server | tablespace | trigger | user | view )
   # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY, UNDO TABLESPACE
-  ddl_target_other_prefixes: (?i:json|relational|duality|masking|undo)
+  ddl_target_other_prefixes: |-
+    (?xi: json | relational | duality | masking | undo )
   # SQL SECURITY and [ JSON [ RELATIONAL ] DUALITY ] VIEW after a definer clause
-  definer_view_begin: (?i:sql|json|relational|duality|view)
-  schema_object_types: (?i:database|schema)
+  definer_view_begin: |-
+    (?xi: sql | json | relational | duality | view )
+  schema_object_types: |-
+    (?xi: database | schema )
 
 ###[ OTHER STATEMENTS ]########################################################
 
-  check_table_options: (?i:changed|extended|fast|for|medium|quick|upgrade)
-  checksum_table_options: (?i:extended|quick)
-  repair_table_options: (?i:extended|quick|use_frm)
+  check_table_options: |-
+    (?xi: changed | extended | fast | for | medium | quick | upgrade )
+  checksum_table_options: |-
+    (?xi: extended | quick )
+  repair_table_options: |-
+    (?xi: extended | quick | use_frm )
   clone_options: |-
     (?xi: by | identified | instance | local | no | require | ssl )
   desc_statement_lookahead: |-
-    (?x)(?=\s+(?:
-      {{explainable_statements}}\b | (?i:analyze|format)\b
-    | (?!(?:{{reserved}}|(?i:nulls))\b)(?:\w|{{backtick_quote}})
-    ))
-  explainable_statements: (?i:delete|insert|replace|select|table|update|with)
+    (?xi: (?= \s+ (?: {{explainable_statements}} \b
+      | (?: analyze | format ) \b
+      | (?! (?: {{reserved}} | nulls ) \b ) (?: \w | {{backtick_quote}} ) ) ) )
+  explainable_statements: |-
+    (?xi: delete | insert | replace | select | table | update | with )
   flush_options: |-
-    (?xi: binary | engine | error | general | relay | slow | logs
-    | privileges | optimizer_costs | status | user_resources | hosts )
-  replication_keywords: (?i:io_thread|sql_thread|all|to|before|until)
-  replication_option_constants: (?i:generate|local|off|on|stream)
+    (?xi: binary | engine | error | general | relay | slow | logs | privileges
+    | optimizer_costs | status | user_resources | hosts )
+  replication_keywords: |-
+    (?xi: io_thread | sql_thread | all | to | before | until )
+  replication_option_constants: |-
+    (?xi: generate | local | off | on | stream )
   replication_targets: |-
-    (?xi: binary | filter | group_replication | logs | replica | replication | slave | source
-    | to )
+    (?xi: binary | filter | group_replication | logs | replica | replication
+    | slave | source | to )
   profile_types: |-
-    (?xi: all | block | context | cpu | faults | io | ipc | memory | page | source | swaps
-    | switches )
-  show_modifiers: (?i:extended|full|global|session)
+    (?xi: all | block | context | cpu | faults | io | ipc | memory | page
+    | source | swaps | switches )
+  show_modifiers: |-
+    (?xi: extended | full | global | session )
   show_object_targets: |-
-    (?xi: character | charset | collation | databases | engines | event | events | function
-    | library | plugins | procedure | schemas | set | storage | tables | triggers )
+    (?xi: character | charset | collation | databases | engines | event
+    | events | function | library | plugins | procedure | schemas | set
+    | storage | tables | triggers )
   show_targets: |-
-    (?xi: binary | binlog | errors | log | logs | mutex | open | privileges | processlist
-    | profiles | relay | relaylog | replica | replicas | status | variables | warnings )
+    (?xi: binary | binlog | errors | log | logs | mutex | open | privileges
+    | processlist | profiles | relay | relaylog | replica | replicas | status
+    | variables | warnings )
 
 ###[ QUERIES ]#################################################################
 
   # clauses after a select list: words which are not reserved or may precede a bracket
   select_list_end: |-
-    (?xi: except | for | from | having | intersect | into | procedure | union | where | with )
+    (?xi: except | for | from | having | intersect | into | procedure | union
+    | where | with )
   # what expression-operator consumes
   select_operator_begin: |-
-    (?x: := | [-+*/%=<>!&|^~]
-    | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | mod(?!\() | regexp
-      | rlike | sounds \s+ like ) )\b | {{sounds_before_line_end}} )
+    (?xi: := | [-+*/%=<>!&|^~]
+    | \b (?: {{logical_operator_keywords}} | between | div | in | mod(?!\()
+      | regexp | rlike | sounds \s+ like ) \b
+    | {{sounds_before_line_end}} )
   # SOUNDS whose LIKE may follow on a later line
   sounds_before_line_end: \b(?i:sounds)\b(?=\s*(?:$|{{comment_begin}}))
   # (DO, MATCH_RECOGNIZE, NATURAL, OUTPUT, TABLESAMPLE, WITH: base)
   table_alias_end: |-
-    (?xi: do | force | ignore | into | match_recognize | natural | on | output | straight_join
-    | tablesample | use | using | with )
+    (?xi: do | force | ignore | into | match_recognize | natural | on | output
+    | straight_join | tablesample | use | using | with )
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
   # LOCK IN SHARE MODE is a locking clause of SELECT, not a LOCK statement
   additional_select_statement_end: |-
-    (?:(?!{{locking_read_begin}}){{additional_statement_begin}})(?!\s*\()
+    (?x: (?: (?!{{locking_read_begin}}) {{additional_statement_begin}} )
+      (?!\s*\() )
   additional_statement_begin: |-
-    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}} | {{loop_condition_keywords}}
-    | begin | declare | describe | end | lock | rename | show )
+    (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
+    | {{loop_condition_keywords}} | begin | declare | describe | end | lock
+    | rename | show )
   conditional_keywords: |-
     (?xi: if | else(?:if)? | then )
-  ending_label_end: (?:;|{{statement_delimiter}})
+  ending_label_end: |-
+    (?x: ; | {{statement_delimiter}} )
   loop_condition_keywords: (?i:while)
-  loop_keywords: (?i:loop|repeat|do)
+  loop_keywords: |-
+    (?xi: loop | repeat | do )
   # LOCK IN SHARE MODE, unlike a LOCK TABLES | INSTANCE statement
   locking_read_begin: (?i:lock)\b(?!\s+(?i:tables?|instance)\b)
   # INSERT ( <string>, ... ), TRUNCATE ( <number>, <decimals> ): functions, no statements
   # custom statement delimiters, see <delimiter command>
-  statement_delimiter: (?:(?:{{dollar_quote}}){2}|//)
-  statement_keyword_functions: (?i:insert|truncate)\s*\(
+  statement_delimiter: |-
+    (?x: (?:{{dollar_quote}}){2} | // )
+  statement_keyword_functions: |-
+    (?xi: (?: insert | truncate ) \s* \( )
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
   # no FOR loop
-  psm_end_loop_keywords: (?i:loop|repeat|while)
+  psm_end_loop_keywords: |-
+    (?xi: loop | repeat | while )
   # (MERGE: base)
   routine_body_begin: |-
-    (?xi: begin | call | case | close | declare | delete | fetch | if | insert | iterate | leave
-    | loop | merge | open | repeat | replace | resignal | return | select | set | signal
-    | update | while | with )
+    (?xi: begin | call | case | close | declare | delete | fetch | if | insert
+    | iterate | leave | loop | merge | open | repeat | replace | resignal
+    | return | select | set | signal | update | while | with )
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 
   # MYSQL_ERRNO (SIGNAL ... SET, GET DIAGNOSTICS)
   # https://dev.mysql.com/doc/refman/26.10/en/signal.html#signal-condition-information-items
   additional_condition_information_items: (?i:mysql_errno)
-  lock_types: (?i:read|write|low_priority)
-  variable_scope_modifiers: (?i:global|session|local|persist|persist_only)
-  xa_options: (?i:join|resume|suspend|for|migrate|one|phase|convert|xid)
+  lock_types: |-
+    (?xi: read | write | low_priority )
+  variable_scope_modifiers: |-
+    (?xi: global | session | local | persist | persist_only )
+  xa_options: |-
+    (?xi: join | resume | suspend | for | migrate | one | phase | convert
+    | xid )

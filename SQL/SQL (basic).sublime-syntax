@@ -11363,48 +11363,67 @@ variables:
   grant_object_types: |-
     (?xi: domain | collation | set | translation | type | sequence | graph )
   # WITH { GRANT | HIERARCHY | ADMIN } OPTION, REVOKE { GRANT | HIERARCHY | ADMIN } OPTION FOR
-  grant_option_kinds: (?i:grant|hierarchy|admin)
-  object_privilege_actions: (?i:select|insert|update|delete|truncate|references|usage|trigger|under|execute)
+  grant_option_kinds: |-
+    (?xi: grant | hierarchy | admin )
+  object_privilege_actions: |-
+    (?xi: select | insert | update | delete | truncate | references | usage
+    | trigger | under | execute )
   # privileges which are no statements (<action>, dialects extend additional_privilege_keywords)
-  privilege_keywords: (?i:references|usage|trigger|under)
+  privilege_keywords: |-
+    (?xi: references | usage | trigger | under )
 
 ###[ COMMENTS ]################################################################
 
   # start of any comment
-  comment_begin: (?:/\*|{{double_dash_comment_begin}})
+  comment_begin: |-
+    (?x: /\* | {{double_dash_comment_begin}} )
   # start of a -- comment
   double_dash_comment_begin: --
 
 ###[ DATA DEFINITION ]#########################################################
 
-  alter_column_action_targets: (?i:expression|identity|scope)
-  column_constraint_begin: (?i:check|constraint|references|unique|primary|collate|generated)
-  constraint_name_end: (?i:check|foreign|primary|unique|index|key|using|with)
-  create_query_option_modifiers: (?i:cascaded|local|no|check)
+  alter_column_action_targets: |-
+    (?xi: expression | identity | scope )
+  column_constraint_begin: |-
+    (?xi: check | constraint | references | unique | primary | collate
+    | generated )
+  constraint_name_end: |-
+    (?xi: check | foreign | primary | unique | index | key | using | with )
+  create_query_option_modifiers: |-
+    (?xi: cascaded | local | no | check )
   # the clauses following the query of CREATE VIEW and CREATE TABLE ... AS
   create_query_trailing_clauses: |-
-    (?xi: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option | with \s+ (?: no \s+ )? data )
-  drop_behaviors: (?i:cascade|restrict)
+    (?xi: with \s+ (?: (?: cascaded | local ) \s+ )? check \s+ option
+    | with \s+ (?: no \s+ )? data )
+  drop_behaviors: |-
+    (?xi: cascade | restrict )
   # USING <index method name> (index-methods)
   index_methods: (?!)
   # <like option> of a <like clause>
-  like_options: (?i:identity|defaults|generation)
-  sequence_option_keywords: (?i:minvalue|maxvalue|cache)
+  like_options: |-
+    (?xi: identity | defaults | generation )
+  sequence_option_keywords: |-
+    (?xi: minvalue | maxvalue | cache )
   # (the lookahead decides whether SYSTEM is a column name)
   system_versioning_begin: (?i:system\s+versioning)
-  table_constraint_begin: (?i:check|primary|foreign|unique)
+  table_constraint_begin: |-
+    (?xi: check | primary | foreign | unique )
   # words beginning a <table element> which is no column
-  table_element_keywords: (?:{{table_constraint_begin}}|{{table_period_begin}}|(?i:constraint|like))
+  table_element_keywords: |-
+    (?xi: {{table_constraint_begin}} | {{table_period_begin}}
+    | constraint | like )
   # (the lookahead decides whether PERIOD is a column name)
   table_period_begin: (?i:period\s+for)
 
 ###[ DATA MANIPULATION ]#######################################################
 
-  set_clause_list_end: (?i:returning|output|option|when)
+  set_clause_list_end: |-
+    (?xi: returning | output | option | when )
 
 ###[ DATA TYPES ]##############################################################
 
-  builtin_type_names: (?:{{simple_types}}|{{types_with_optional_number}})
+  builtin_type_names: |-
+    (?x: {{simple_types}} | {{types_with_optional_number}} )
   # <large object length> ::= <unsigned integer> [ <multiplier> ] [ <char length units> ]
   # <multiplier> ::= K | M | G | T | P
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#large-object-length
@@ -11412,11 +11431,10 @@ variables:
   # words of data types which are followed by further words
   multi_word_types: |-
     (?xi: double \s+ precision
-    | (?: binary | bit | char(?:acter)? | national\s+char(?:acter)? | nchar ) \s+ (?: varying | large )
-    | national \s+ char(?:acter)?
-    | time(?:stamp)? \s+ with(?:out)?
-    | interval \s+ (?: year | month | day | hour | minute | second )
-    | setof )
+    | (?: binary | bit | char(?:acter)? | national \s+ char(?:acter)? | nchar )
+      \s+ (?: varying | large )
+    | national \s+ char(?:acter)? | time(?:stamp)? \s+ with(?:out)?
+    | interval \s+ (?: year | month | day | hour | minute | second ) | setof )
   simple_types: |-
     (?xi: bigint | smallint | integer | int | real | double\s+precision
     | boolean | date | xml | json
@@ -11429,10 +11447,9 @@ variables:
   type_modifiers: (?!)
   types_with_optional_number: |-
     (?xi: national\s+char(?:acter)?(?:\s+varying)? | nchar(?:\s+varying)?
-    | char(?:acter)?(?:\s+varying)? | varchar
-    | binary(?:\s+varying)? | varbinary
-    | dec(?:imal)? | numeric | decfloat | float
-    | timestamp | time )
+    | char(?:acter)?(?:\s+varying)? | varchar | binary(?:\s+varying)?
+    | varbinary | dec(?:imal)? | numeric | decfloat | float | timestamp
+    | time )
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -11447,16 +11464,24 @@ variables:
   # (the fields end with `\b`, the precisions with a parenthesis)
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#interval-qualifier
   interval_qualifier: |-
-    (?xi: (?: year | month | day | hour | minute | second ) \b (?: \s* \( \s* \d+ (?: \s* , \s* \d+ )? \s* \) )?
-          (?: \s+ to \s+ (?: month | hour | minute | second ) \b (?: \s* \( \s* \d+ \s* \) )? )? )
-  json_predicate_types: (?i:value|array|object|scalar)
+    (?xi: (?: year | month | day | hour | minute | second ) \b
+      (?: \s* \( \s* \d+ (?: \s* , \s* \d+ )? \s* \) )?
+      (?: \s+ to \s+ (?: month | hour | minute | second ) \b
+        (?: \s* \( \s* \d+ \s* \) )? )? )
+  json_predicate_types: |-
+    (?xi: value | array | object | scalar )
   like_keywords: (?i:like)
-  logical_operator_keywords: (?i:and|or|not)
-  normal_forms: (?i:nfc|nfd|nfkc|nfkd)
+  logical_operator_keywords: |-
+    (?xi: and | or | not )
+  normal_forms: |-
+    (?xi: nfc | nfd | nfkc | nfkd )
   # words after an operand of a <pattern>
-  pattern_operand_end: (?i:and|asc|desc|else|end|escape|for|or|then|when)
-  quantifiers: (?i:any|some|all)
-  system_time_operators: (?i:of|between|and|from|to)
+  pattern_operand_end: |-
+    (?xi: and | asc | desc | else | end | escape | for | or | then | when )
+  quantifiers: |-
+    (?xi: any | some | all )
+  system_time_operators: |-
+    (?xi: of | between | and | from | to )
 
 ###[ FUNCTIONS ]###############################################################
 
@@ -11464,38 +11489,47 @@ variables:
   additional_aggregate_functions: (?!x)x
   # (ARRAY_AGG: <array aggregate function>, XMLAGG: ISO/IEC 9075-14)
   aggregate_functions: |-
-    (?xi: avg | count | min | max | sum | any_value | any | some | every | stddev_(?:pop|samp)
-    | array_agg | xmlagg
-    | var_(?:pop|samp) | collect | fusion | intersection | covar_(?:pop|samp) | corr
-    | regr_(?:slope|intercept|count|r2|avgx|avgy|sxx|syy|sxy) | percentile_(?:cont|disc)
-    | grouping )
+    (?xi: avg | count | min | max | sum | any_value | any | some | every
+    | stddev_(?: pop | samp ) | array_agg | xmlagg | var_(?: pop | samp )
+    | collect | fusion | intersection | covar_(?: pop | samp ) | corr
+    | regr_(?: slope | intercept | count | r2 | avgx | avgy | sxx | syy | sxy )
+    | percentile_(?: cont | disc ) | grouping )
   builtin_scalar_functions: |-
-    (?xi: current_(?: date | time(?:stamp)? | catalog | schema | path | default_transform_group )
-    | localtime(?:stamp)? )
+    (?xi: current_(?: date | time(?:stamp)? | catalog | schema | path
+      | default_transform_group ) | localtime(?:stamp)? )
   builtin_user_functions: |-
     (?xi: (?: current_ | session_ | system_ )? user | current_role )
   # IF ( ... ) without THEN: the IF() function of MySQL, no IF statement
   if_function_args: \s*\((?![^;]*\b(?i:then)\b)
-  json_behavior_events: (?i:null|empty|error)
-  json_clause_arguments: (?i:array|object|ordinality)
+  json_behavior_events: |-
+    (?xi: null | empty | error )
+  json_clause_arguments: |-
+    (?xi: array | object | ordinality )
   json_clause_keywords: |-
     (?xi: passing | path | (?: absent | error ) (?= \s+ on \b ) )
-  json_wrapper_modifiers: (?i:conditional|unconditional|array)
+  json_wrapper_modifiers: |-
+    (?xi: conditional | unconditional | array )
   # words behind the data type of an unnamed parameter
-  data_type_suffixes: (?i:array|as|collate|default|multiset|order|result)
+  data_type_suffixes: |-
+    (?xi: array | as | collate | default | multiset | order | result )
   named_argument_begin: (?={{identifier_part_for_lookahead}}\s*{{named_argument_operator}})
   # between the name and the value of a named argument
   named_argument_operator: '=>'
-  rank_function_types: (?i:rank|dense_rank|percent_rank|cume_dist)
-  regex_function_keywords: (?i:in|from|occurrence|group|all)
-  regex_functions: (?i:substring_regex|occurrences_regex|position_regex|translate_regex)
+  rank_function_types: |-
+    (?xi: rank | dense_rank | percent_rank | cume_dist )
+  regex_function_keywords: |-
+    (?xi: in | from | occurrence | group | all )
+  regex_functions: |-
+    (?xi: substring_regex | occurrences_regex | position_regex
+    | translate_regex )
   # the characters after the backslash of XQuery patterns: <single character escape>,
   # <multi-character escape>, <category escape> and <back reference>
   # https://www.w3.org/TR/xpath-functions-31/#regex-syntax
   regexp_anchor_escapes: (?!x)x
   regexp_backref_escapes: '[1-9]\d*'
   regexp_character_escapes: '[^''\n]'
-  regexp_class_escapes: (?:[pP]\{[\w-]+\}|[sSiIcCdDwW])
+  regexp_class_escapes: |-
+    (?x: [pP]\{[\w-]+\} | [sSiIcCdDwW] )
   regexp_flags: '[imqsx]'
   # <XQuery replacement string>
   # https://www.w3.org/TR/xpath-functions-31/#func-replace
@@ -11510,30 +11544,38 @@ variables:
   regexp_subtracted_class: '(?:{{backslash}}[^'']|[^]''\\])+\]\]'
   # REPEAT ( <expression> , <count> ): a bracket not starting a query
   repeat_function_args: \s*\((?!\s*{{subquery_begin}}\b)
-  special_argument_functions: (?i:position|substring|trim|overlay|char(?:acter)?_length)
-  special_function_argument_keywords: (?i:from|for|in|placing|leading|trailing|both)
+  special_argument_functions: |-
+    (?xi: position | substring | trim | overlay | char(?:acter)?_length )
+  special_function_argument_keywords: |-
+    (?xi: from | for | in | placing | leading | trailing | both )
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: (?={{double_quote}}|{{simple_identifier_start}}|{{interpolation_start}})
+  identifier_begin: |-
+    (?x: (?= {{double_quote}} | {{simple_identifier_start}}
+      | {{interpolation_start}} ) )
   # a possibly qualified name, ahead of a function call
   identifier_for_lookahead: |-
-    (?x: (?: {{identifier_part_for_lookahead}} \s* \. \s* )* {{identifier_part_for_lookahead}} )
+    (?x: (?: {{identifier_part_for_lookahead}} \s* \. \s* )*
+      {{identifier_part_for_lookahead}} )
   # one part of it: dialects add their delimiters
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
-    | {{double_quote}}(?:[^"]|(?:{{double_quote}}){2})*{{double_quote}} )
+    | {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )* {{double_quote}} )
   # the begin of a name: reserved words are never names
   name_begin: '{{non_reserved_begin}}{{identifier_begin}}'
   # the begin of a token which is no reserved word (a quote, punctuation or another word)
   # (\B_ is the rest of a name after a host's placeholder, e.g. %s_suffix)
-  non_reserved_begin: (?:(?=\W)|\b(?!{{reserved}}\b)|\B(?=_[[:alpha:]]))
+  non_reserved_begin: |-
+    (?x: (?=\W) | \b(?! {{reserved}}\b ) | \B(?=_[[:alpha:]]) )
 
   named_parameter: |-
     (?x: (?! \b{{multi_word_types}}\b )
-      {{identifier_part_for_lookahead}} \s+ (?! \b{{data_type_suffixes}}\b ) {{identifier_begin}} )
+      {{identifier_part_for_lookahead}} \s+
+      (?! \b{{data_type_suffixes}}\b ) {{identifier_begin}} )
   simple_identifier: (?:{{simple_identifier_start}}{{simple_identifier_char}}*)
-  simple_identifier_begin: (?={{simple_identifier_start}}|{{interpolation_start}})
+  simple_identifier_begin: |-
+    (?x: (?= {{simple_identifier_start}} | {{interpolation_start}} ) )
   simple_identifier_break: (?!{{simple_identifier_char}})
   simple_identifier_start: '[[:alpha:]_]'
   simple_identifier_char: '[[:alnum:]_]'
@@ -11553,14 +11595,15 @@ variables:
   # like_any_escape: no such symbol, or one before the last one, which is just text
   like_any_escape: |-
     (?x: {{single_quoted_characters}} (?= ( {{like_escape_punctuation}} ) )
-    (?: (?!{{like_escape_symbols}}) . {{like_escapable}}
-    | {{like_escape_symbols}} {{like_escapable}}
-      {{single_quoted_characters}} (?!\1) {{like_escape_symbols}} [%_] ) )
+      (?: (?!{{like_escape_symbols}}) . {{like_escapable}}
+      | {{like_escape_symbols}} {{like_escapable}}
+        {{single_quoted_characters}} (?!\1) {{like_escape_symbols}} [%_] ) )
   like_any_escape_character: (?={{like_escape_punctuation}})(?={{like_any_escape}})\1
   like_custom_escape: '{{single_quoted_characters}}({{like_escape_symbols}}){{like_escapable}}'
   like_custom_escape_character: (?={{like_escape_symbols}})(?={{like_custom_escape}})\1
   # what an <escape character> precedes: wildcards, itself, a quote or string escape
-  like_escapable: (?:[%_]|\1|{{string_escape}}|(?:{{single_quote}}){2})
+  like_escapable: |-
+    (?x: [%_] | \1 | {{string_escape}} | (?:{{single_quote}}){2} )
   # ESCAPE '\' (a backslash in a string literal)
   like_escape_backslash: '{{backslash}}'
   # what else may be an <escape character> (letters, dots, brackets, ... are text)
@@ -11572,9 +11615,13 @@ variables:
   # the begin of a string literal, which LIKE and SIMILAR TO take as <pattern>
   pattern_string_begin: '{{single_quote}}'
   # <similar predicate>: see like_custom_escape (without ^, which negates sets)
-  similar_custom_escape: '{{single_quoted_characters}}({{similar_escape_symbols}}){{similar_escapable}}'
+  similar_custom_escape: |-
+    (?x: {{single_quoted_characters}} ({{similar_escape_symbols}})
+      {{similar_escapable}} )
   similar_custom_escape_character: (?={{similar_escape_symbols}})(?={{similar_custom_escape}})\1
-  similar_escapable: (?:[\[\]"%()*+?^_{|}-]|\1|{{string_escape}}|(?:{{single_quote}}){2})
+  similar_escapable: |-
+    (?x: [\[\]"%()*+?^_{|}-] | \1 | {{string_escape}}
+    | (?:{{single_quote}}){2} )
   similar_escape_symbols: '[!#$~]'
   single_quoted_characters: (?>{{string_escape}}|(?:{{single_quote}}){2}|[^'])*
   # ANSI strings have no escape sequences, quotes are escaped by doubling them
@@ -11586,7 +11633,8 @@ variables:
   # One SQL backslash: may be overidden for embedding in strings escaping it
   backslash: \\
   # what a backslash escapes, incl. the backslash and quotes written by a host
-  escaped_character: (?:{{backslash}}|{{single_quote}}|{{double_quote}}|.)
+  escaped_character: |-
+    (?x: {{backslash}} | {{single_quote}} | {{double_quote}} | . )
 
   # Braces: may be overidden for embedding in format strings
   brace_end: \}
@@ -11601,8 +11649,7 @@ variables:
 ###[ OBJECT TYPES ]############################################################
 
   # ALTER and DROP clauses of ALTER statements (ALTER | DROP <object type> start a new statement)
-  alter_clause_lookahead: |-
-    (?x)(?! \s+ {{ddl_target}} \b )
+  alter_clause_lookahead: (?!\s+{{ddl_target}}\b)
   # CREATE [ OR REPLACE ] (the word after OR)
   create_or_command: (?i:replace)
   # <object type> ::= TABLE | INDEX | FUNCTION | PROCEDURE | VIEW | ... (ddl_target)
@@ -11617,10 +11664,10 @@ variables:
   # modifiers of CREATE | ALTER | DROP <routine type> (dialects add their own,
   # e.g. MySQL AGGREGATE FUNCTION)
   # modifiers of an object type which are flags
-  ddl_target_flags: (?i:global|local|temp(?:orary)?|unique)
+  ddl_target_flags: |-
+    (?xi: global | local | temp(?:orary)? | unique )
   ddl_target_function_modifiers: '{{routine_type_modifiers}}'
-  ddl_target_index_modifiers: |-
-    (?xi: unique )
+  ddl_target_index_modifiers: (?i:unique)
   # ANSI/ISO SQL schema objects: ALTER | DROP <object type> ends ALTER statements,
   # <object type> of privileges
   ddl_target_other: |-
@@ -11631,31 +11678,45 @@ variables:
   ddl_target_other_prefixes: (?!)
   # routine types of CREATE | ALTER | DROP (ISO SQL adds METHOD)
   ddl_target_routine: '{{ddl_target_function}}'
-  ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?)
+  ddl_target_table_modifiers: |-
+    (?xi: global | local | temp(?:orary)? )
   # object types of roles: users are roles (PostgreSQL adds GROUP)
-  role_object_types: (?i:role|user)
+  role_object_types: |-
+    (?xi: role | user )
   schema_object_types: (?i:schema)
 
 ###[ QUERIES ]#################################################################
 
-  cte_cycle_keywords: (?i:cycle|to|default|using)
+  cte_cycle_keywords: |-
+    (?xi: cycle | to | default | using )
   # SQL/PGQ
-  graph_path_prefixes: (?i:walk|trail|simple|acyclic|any|all|shortest|paths?|groups?)
-  graph_pattern_end: (?i:columns|one)
+  graph_path_prefixes: |-
+    (?xi: walk | trail | simple | acyclic | any | all | shortest | paths?
+    | groups? )
+  graph_pattern_end: |-
+    (?xi: columns | one )
   # <join type>, NATURAL and CROSS
-  join_type_keywords: (?i:cross|inner|natural|full|left|right|outer)
+  join_type_keywords: |-
+    (?xi: cross | inner | natural | full | left | right | outer )
   # <updatability clause>, <locking clause>
-  locking_clause_keywords: (?i:update|share|no|key|read|only)
-  match_recognize_keywords: (?i:measures|subset|define|initial|seek|running|final)
+  locking_clause_keywords: |-
+    (?xi: update | share | no | key | read | only )
+  match_recognize_keywords: |-
+    (?xi: measures | subset | define | initial | seek | running | final )
   match_recognize_option_arguments: |-
-    (?xi: row | rows | per | match | empty | matches | skip | past | to | next | first | last )
+    (?xi: row | rows | per | match | empty | matches | skip | past | to | next
+    | first | last )
   # <row pattern rows per match>, <row pattern skip to>, SHOW | OMIT EMPTY MATCHES
-  match_recognize_option_keywords: (?i:one|all|show|omit|after)
+  match_recognize_option_keywords: |-
+    (?xi: one | all | show | omit | after )
   # <window partition clause>, <window order clause>, <row pattern recognition clause>
-  partition_or_order_keywords: (?i:partition|order)
-  subquery_begin: (?i:select|with|values|table)
+  partition_or_order_keywords: |-
+    (?xi: partition | order )
+  subquery_begin: |-
+    (?xi: select | with | values | table )
   # words following WITH which are no <query name> (reserved words are none either)
-  with_clause_words: (?i:rollup|cube|ties)
+  with_clause_words: |-
+    (?xi: rollup | cube | ties )
   # keywords which can't be table aliases
   table_alias_end: |-
     (?xi: into | natural | using | tablesample | match_recognize
@@ -11665,7 +11726,8 @@ variables:
     | do
     # T-SQL DELETE | UPDATE <target table> OUTPUT ...
     | output )
-  window_frame_units: (?i:rows|range|groups)
+  window_frame_units: |-
+    (?xi: rows | range | groups )
   # see <with clause> (a query starting a statement)
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
@@ -11678,11 +11740,13 @@ variables:
   additional_statement_begin: (?!)
   # reserved words starting a clause, a join or a set operation
   clause_begin: |-
-    (?xi: cross | except | fetch | from | full | group | having | inner | intersect | join | left
-    | limit | natural | offset | on | order | outer | returning | right | union | where | window )
+    (?xi: cross | except | fetch | from | full | group | having | inner
+    | intersect | join | left | limit | natural | offset | on | order | outer
+    | returning | right | union | where | window )
   # keywords starting a new statement, which terminate INSERT, UPDATE and DELETE statements
   dml_statement_end: |-
-    (?xi: (?! select\b | set\b | update\s+{{simple_identifier}}\s*= | {{statement_keyword_functions}} )
+    (?xi: (?! select\b | set\b | update\s+{{simple_identifier}}\s*=
+        | {{statement_keyword_functions}} )
       {{statement_begin}}
     | explain | when \s+ (?: not \s+ )? matched )
   # flow control keywords ending statements (dialects with SQL/PSM-like bodies)
@@ -11691,14 +11755,17 @@ variables:
   # reserved words start statements or clauses, so they are never names
   # (dialects extend the additional_* variables)
   reserved: |-
-    (?:{{statement_begin}}|{{additional_statement_begin}}|{{clause_begin}}|{{additional_clause_begin}})
+    (?x: {{statement_begin}} | {{additional_statement_begin}}
+    | {{clause_begin}} | {{additional_clause_begin}} )
   # SQL-schema statements (ISO: schema definition and manipulation, GRANT and REVOKE)
-  schema_statement_begin: (?xi:alter|create|drop|grant|revoke)
+  schema_statement_begin: |-
+    (?xi: alter | create | drop | grant | revoke )
   # keywords starting a new statement, which terminate a SELECT statement
   # (SET ( ... ) is the multiset <set function> there: SQL/PSM multiple variable assignments
   # are terminated statements of their bodies)
   select_statement_end: |-
-    (?xi: (?! select\b | set\s*\( | update\s+{{simple_identifier}}\s*= | {{statement_keyword_functions}} )
+    (?xi: (?! select\b | set\s*\( | update\s+{{simple_identifier}}\s*=
+        | {{statement_keyword_functions}} )
       {{statement_begin}}
     # FOR <name> AS <query> DO ... (SQL/PSM), ON CONFLICT ... DO
     | do (?!\s*\() | explain )
@@ -11706,43 +11773,53 @@ variables:
   set_statement_lookahead: (?!\s*\()
   # reserved words starting a statement
   statement_begin: |-
-    (?xi: {{schema_statement_begin}} | delete | insert | merge | select | set | truncate
-    | update )
+    (?xi: {{schema_statement_begin}} | delete | insert | merge | select | set
+    | truncate | update )
   # statement keywords which name a function before a bracket (MySQL INSERT(), TRUNCATE())
   statement_keyword_functions: (?!x)x
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
   # END of a compound statement (not of a control flow statement)
-  compound_statement_end_exclusions: (?i:if|loop|while|repeat|case|for)
+  compound_statement_end_exclusions: |-
+    (?xi: if | loop | while | repeat | case | for )
   elseif_keywords: (?i:elseif)
   # what follows an <ending label> (the terminator)
   ending_label_end: ;
   commit_keywords: (?i:commit)
   fetch_keywords: (?i:fetch)
-  fetch_orientations: (?i:next|prior|first|last|absolute|relative)
-  handler_types: (?i:continue|exit|undo)
+  fetch_orientations: |-
+    (?xi: next | prior | first | last | absolute | relative )
+  handler_types: |-
+    (?xi: continue | exit | undo )
   parameter_modes: |-
     (?xi: inout | in | out )
   # END <loop keyword> of the loops a dialect has
-  psm_end_loop_keywords: (?i:loop|while|repeat|for)
-  psm_labeled_statements: (?i:begin|loop|while|repeat|for)
+  psm_end_loop_keywords: |-
+    (?xi: loop | while | repeat | for )
+  psm_labeled_statements: |-
+    (?xi: begin | loop | while | repeat | for )
   # BEGIN of a compound statement (not of a transaction)
-  routine_begin_exclusions: (?i:work|tran(?:saction)?)
+  routine_begin_exclusions: |-
+    (?xi: work | tran(?:saction)? )
   routine_body_begin: |-
-    (?xi: begin | return | select | insert | update | delete | merge | set | call
-    | if | case | loop | repeat | while | leave | iterate | signal | resignal )
+    (?xi: begin | return | select | insert | update | delete | merge | set
+    | call | if | case | loop | repeat | while | leave | iterate | signal
+    | resignal )
   # (JAVA: SQL/JRT parameter style)
-  routine_characteristic_arguments: (?i:dispatch|savepoint|level)
+  routine_characteristic_arguments: |-
+    (?xi: dispatch | savepoint | level )
   routine_characteristic_keywords: |-
     (?xi: no | contains | reads | modifies | new | old | static )
   # a single statement routine body ends with the statement or before the next DDL statement
-  routine_statement_end: ;|\b(?:{{schema_statement_begin}}|(?i:rename))\b
+  routine_statement_end: |-
+    (?xi: ; | \b (?: {{schema_statement_begin}} | rename ) \b )
   # SPECIFIC, [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD (see <specific routine designator>):
   # ISO SQL only, opt-in (AnsiSQL)
   routine_type_modifiers: (?!)
   # see <routine type> (ISO SQL adds METHOD)
-  routine_types: (?i:function|procedure|routine)
+  routine_types: |-
+    (?xi: function | procedure | routine )
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 
@@ -11751,38 +11828,45 @@ variables:
   #   (SIGNAL ... SET, GET DIAGNOSTICS)
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item-name
   condition_information_items: |-
-    (?xi: catalog_name | class_origin | column_name | condition_number | connection_name
-    | constraint_catalog
-    | constraint_name | constraint_schema | cursor_name | message_length
-    | message_octet_length | message_text | parameter_mode | parameter_name
-    | parameter_ordinal_position | returned_sqlstate | routine_catalog | routine_name
-    | routine_schema | schema_name | server_name | specific_name | subclass_origin
-    | table_name | trigger_catalog | trigger_name | trigger_schema )
+    (?xi: catalog_name | class_origin | column_name | condition_number
+    | connection_name | constraint_catalog | constraint_name
+    | constraint_schema | cursor_name | message_length | message_octet_length
+    | message_text | parameter_mode | parameter_name
+    | parameter_ordinal_position | returned_sqlstate | routine_catalog
+    | routine_name | routine_schema | schema_name | server_name | specific_name
+    | subclass_origin | table_name | trigger_catalog | trigger_name
+    | trigger_schema )
   # <header item name> ::= COUNT | KEY_TYPE | DYNAMIC_FUNCTION | DYNAMIC_FUNCTION_CODE
   #   | TOP_LEVEL_COUNT (GET | SET DESCRIPTOR)
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#header-item-name
   descriptor_header_items: |-
-    (?xi: count | key_type | dynamic_function | dynamic_function_code | top_level_count )
+    (?xi: count | key_type | dynamic_function | dynamic_function_code
+    | top_level_count )
   # <descriptor item name> ::= CARDINALITY | ... | USER_DEFINED_TYPE_CODE (GET | SET DESCRIPTOR)
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#descriptor-item-name
   descriptor_items: |-
-    (?xi: cardinality | character_set_catalog | character_set_name | character_set_schema
-    | collation_catalog | collation_name | collation_schema | data | datetime_interval_code
-    | datetime_interval_precision | degree | indicator | key_member | length | level | name
-    | nullable | null_ordering | octet_length | parameter_mode | parameter_ordinal_position
-    | parameter_specific_catalog | parameter_specific_name | parameter_specific_schema
-    | precision | returned_cardinality | returned_length | returned_octet_length | scale
-    | scope_catalog | scope_name | scope_schema | sort_direction | type | unnamed
-    | user_defined_type_catalog | user_defined_type_name | user_defined_type_schema
-    | user_defined_type_code )
-  set_statement_targets: (?i:schema|catalog|names|path)
+    (?xi: cardinality | character_set_catalog | character_set_name
+    | character_set_schema | collation_catalog | collation_name
+    | collation_schema | data | datetime_interval_code
+    | datetime_interval_precision | degree | indicator | key_member | length
+    | level | name | nullable | null_ordering | octet_length | parameter_mode
+    | parameter_ordinal_position | parameter_specific_catalog
+    | parameter_specific_name | parameter_specific_schema | precision
+    | returned_cardinality | returned_length | returned_octet_length | scale
+    | scope_catalog | scope_name | scope_schema | sort_direction | type
+    | unnamed | user_defined_type_catalog | user_defined_type_name
+    | user_defined_type_schema | user_defined_type_code )
+  set_statement_targets: |-
+    (?xi: schema | catalog | names | path )
   # <statement information item name> ::= NUMBER | MORE | ... | TRANSACTION_ACTIVE
   #   (GET DIAGNOSTICS)
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#statement-information-item-name
   statement_information_items: |-
-    (?xi: number | more | command_function | command_function_code | dynamic_function
-    | dynamic_function_code | row_count | transactions_committed | transactions_rolled_back
-    | transaction_active )
+    (?xi: number | more | command_function | command_function_code
+    | dynamic_function | dynamic_function_code | row_count
+    | transactions_committed | transactions_rolled_back | transaction_active )
   transaction_work_keywords: (?i:work)
-  transaction_mode_arguments: (?i:uncommitted|committed|only|write|read|size)
-  transaction_mode_constants: (?i:read|repeatable|diagnostics)
+  transaction_mode_arguments: |-
+    (?xi: uncommitted | committed | only | write | read | size )
+  transaction_mode_constants: |-
+    (?xi: read | repeatable | diagnostics )

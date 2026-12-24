@@ -13,9 +13,12 @@ variables:
   brace_start: \{(?![{%#])
   interpolation_start: \{\{
   # tags may precede what lookaheads allow behind comments
-  comment_begin: (?:/\*|{{double_dash_comment_begin}}|\{[%#])
+  comment_begin: |-
+    (?x: /\* | {{double_dash_comment_begin}} | \{[%#] )
   # lookaheads see whole names: names may consist of or contain outputs
-  simple_identifier: (?:(?:{{simple_identifier_start}}|{{output}})(?:{{simple_identifier_char}}|{{output}})*)
+  simple_identifier: |-
+    (?x: (?: {{simple_identifier_start}} | {{output}} )
+      (?: {{simple_identifier_char}} | {{output}} )* )
   output: \{\{(?:[^}]|\}(?!\}))*\}\}
 
 contexts:

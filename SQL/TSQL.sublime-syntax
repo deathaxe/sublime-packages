@@ -9546,14 +9546,18 @@ variables:
   # https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview
   regexp_anchor_escapes: '[AzbB]'
   regexp_backref_escapes: (?!x)x
-  regexp_character_escapes: (?:x\h{2}|x\{\h+\}|0[0-7]*|[^'\n])
-  regexp_class_escapes: (?:[pP](?:\{\^?\w+\}|[A-Z])|[dswDSW])
+  regexp_character_escapes: |-
+    (?x: x\h{2} | x\{\h+\} | 0[0-7]* | [^'\n] )
+  regexp_class_escapes: |-
+    (?x: [pP] (?: \{\^?\w+\} | [A-Z] ) | [dswDSW] )
   regexp_flags: '[cims]'
   # https://learn.microsoft.com/en-us/sql/t-sql/functions/regexp-replace-transact-sql
   regexp_replacement_backref: '{{backslash}}[1-9&]'
   regexp_replacement_escape: (?:{{backslash}}){2}
-  regexp_third_flags_functions: (?i:regexp_(?:like|matches|split_to_table))
-  regexp_sixth_flags_functions: (?i:regexp_(?:instr|replace))
+  regexp_third_flags_functions: |-
+    (?xi: regexp_(?: like | matches | split_to_table ) )
+  regexp_sixth_flags_functions: |-
+    (?xi: regexp_(?: instr | replace ) )
   # (no character class subtraction)
   regexp_subtracted_class: (?!x)x
 
@@ -9561,21 +9565,24 @@ variables:
 
   # permissions which are no statements
   additional_privilege_keywords: |-
-    (?xi: authenticate | connect | control | definition | impersonate | notifications
-    | ownership | query | server | showplan | state | subscribe | take | unmask | view )
+    (?xi: authenticate | connect | control | definition | impersonate
+    | notifications | ownership | query | server | showplan | state | subscribe
+    | take | unmask | view )
 
 ###[ DATA DEFINITION ]#########################################################
 
-  alter_index_actions: (?i:rebuild|reorganize|disable|resume|pause|abort)
-  column_modifiers: (?i:clustered|filestream|nonclustered|rowguidcol|sparse)
+  alter_index_actions: |-
+    (?xi: rebuild | reorganize | disable | resume | pause | abort )
+  column_modifiers: |-
+    (?xi: clustered | filestream | nonclustered | rowguidcol | sparse )
 
 ###[ DATA TYPES ]##############################################################
 
   simple_types: |-
-    (?xi: bigint | bit | float | int | real | smallint | tinyint
-    | date | datetime | datetime2 | datetimeoffset | smalldatetime | time
-    | geometry | hierarchyid | image | n?text | rowversion | sql_variant
-    | sysname | uniqueidentifier | xml )
+    (?xi: bigint | bit | float | int | real | smallint | tinyint | date
+    | datetime | datetime2 | datetimeoffset | smalldatetime | time | geometry
+    | hierarchyid | image | n?text | rowversion | sql_variant | sysname
+    | uniqueidentifier | xml )
   types_with_optional_number: |-
     (?xi: n?(?:var)?char | binary | varbinary | decimal | money | numeric )
 
@@ -9585,32 +9592,42 @@ variables:
     (?xi: cursor_rows | connections | cpu_busy | datefirst | dbts | error
     | fetch_status | identity | idle | io_busy | langid | language
     | lock_timeout | max_connections | max_precision | nestlevel | options
-    | packet_errors | pack_received | pack_sent | procid | remserver
-    | rowcount | servername | servicename | spid | textsize | timeticks
-    | total_errors | total_read | total_write | trancount | version )
+    | packet_errors | pack_received | pack_sent | procid | remserver | rowcount
+    | servername | servicename | spid | textsize | timeticks | total_errors
+    | total_read | total_write | trancount | version )
 
 ###[ FUNCTIONS ]###############################################################
 
   # https://learn.microsoft.com/en-us/sql/t-sql/functions/aggregate-functions-transact-sql
   additional_aggregate_functions: |-
-    (?xi: approx_(?: count_distinct | percentile_(?: cont | disc ) ) | checksum_agg | count_big
-    | grouping_id | product | stdevp? | string_agg | varp? )
+    (?xi: approx_(?: count_distinct | percentile_(?: cont | disc ) )
+    | checksum_agg | count_big | grouping_id | product | stdevp? | string_agg
+    | varp? )
   builtin_user_functions: |-
     (?xi: (?: current_ | session_ | system_ )? user )
-  datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)
-  datepart_names: (?i:DAY|MONTH|YEAR|QUARTER|DAYOFYEAR|WEEK|HOUR|MINUTE|SECOND|MILLISECOND|MICROSECOND|NANOSECOND)
-  table_function_keywords: (?i:changes|version)
+  datepart_abbreviations: |-
+    (?xi: D?D | YYYY | YY? | Q?Q | M?M | DY | WK | WW | HH | MI | N | SS? | MS
+    | MCS | NS )
+  datepart_names: |-
+    (?xi: DAY | MONTH | YEAR | QUARTER | DAYOFYEAR | WEEK | HOUR | MINUTE
+    | SECOND | MILLISECOND | MICROSECOND | NANOSECOND )
+  table_function_keywords: |-
+    (?xi: changes | version )
   table_valued_functions: |-
-    (?xi: openquery | string_split | generate_series | changetable | containstable
-    | freetexttable | ai_generate_chunks | vector_search )
+    (?xi: openquery | string_split | generate_series | changetable
+    | containstable | freetexttable | ai_generate_chunks | vector_search )
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: (?={{enclosed_identifier_start}}|{{double_quote}}|{{simple_identifier_start}}|{{interpolation_start}})
+  identifier_begin: |-
+    (?x: (?= {{enclosed_identifier_start}} | {{double_quote}}
+      | {{simple_identifier_start}} | {{interpolation_start}} ) )
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
-    | {{double_quote}}(?:[^"]|(?:{{double_quote}}){2})*{{double_quote}}
-    | {{enclosed_identifier_start}}(?:[^\]]|{{enclosed_identifier_end}}{2})*{{enclosed_identifier_end}} )
+    | {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )* {{double_quote}}
+    | {{enclosed_identifier_start}}
+      (?: [^\]] | {{enclosed_identifier_end}}{2} )*
+      {{enclosed_identifier_end}} )
   enclosed_identifier_start: \[
   enclosed_identifier_end: \]
   simple_identifier_break: (?![[:alnum:]_#@])
@@ -9622,14 +9639,14 @@ variables:
   binary_integer_prefix: (?!)
   decimal_digits: \d+
   # wildcards and the characters with a meaning in a set
-  like_escapable: (?:[\[\]%^_-]|\1|(?:{{single_quote}}){2})
+  like_escapable: |-
+    (?x: [\[\]%^_-] | \1 | (?:{{single_quote}}){2} )
   # the begin of a <like wildcard> set: a '[' without a closing ']' in the string is no set;
   # a ']' right after the '[' or '[^' is a member of the set
   like_set_begin: |-
-    (?x:
-    (\[) (\^)?
-    (?: \] (?= (?: (?:{{single_quote}}){2} | [^]'] )* \] )
-    | (?= (?: (?:{{single_quote}}){2} | [^]'] )+ \] ) ) )
+    (?x: (\[) (\^)?
+      (?: \] (?= (?: (?:{{single_quote}}){2} | [^]'] )* \] )
+      | (?= (?: (?:{{single_quote}}){2} | [^]'] )+ \] ) ) )
   octal_integer_prefix: (?!)
   string_escape: (?:(?:{{single_quote}}){2})
 
@@ -9638,7 +9655,8 @@ variables:
   create_or_command: (?i:alter)
   ddl_target_function: |-
     (?xi: proc(?:edure)? | func(?:tion)? )
-  ddl_target_flags: (?i:global|local|temp(?:orary)?|unique|clustered|nonclustered)
+  ddl_target_flags: |-
+    (?xi: global | local | temp(?:orary)? | unique | clustered | nonclustered )
   ddl_target_index_modifiers: |-
     (?xi: clustered | fulltext | spatial | unique )
   # (without CONFIGURATION: ALTER TABLE ... DROP configuration drops a constraint;
@@ -9660,9 +9678,9 @@ variables:
   # <workload group name> ::= <other name>
   # <asymmetric key name>, <symmetric key name>, <synonym name> ::= <other name>
   ddl_target_other: |-
-    (?xi: aggregate | assembly | catalog | certificate | credential
-    | database | key | login | role | rule | schema | sequence | statistics | synonym | trigger
-    | type | user | view )
+    (?xi: aggregate | assembly | catalog | certificate | credential | database
+    | key | login | role | rule | schema | sequence | statistics | synonym
+    | trigger | type | user | view )
   # ASYMMETRIC KEY, SYMMETRIC KEY, DATABASE SCOPED CREDENTIAL, BROKER PRIORITY (DATABASE alone
   # is a schema; FULLTEXT CATALOG: FULLTEXT is an index modifier); APPLICATION ROLE and SERVER
   # ROLE are roles; SERVER AUDIT [ SPECIFICATION ], DATABASE AUDIT SPECIFICATION, SERVER
@@ -9673,47 +9691,57 @@ variables:
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-audit-transact-sql
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-audit-specification-transact-sql
   ddl_target_other_prefixes: |-
-    (?xi: application | asymmetric | symmetric | database(?=\s+(?:scoped|audit\s+specification)\b)
-    | scoped | broker | server(?=\s+(?:role|audit|configuration)\b) )
+    (?xi: application | asymmetric | symmetric
+    | database(?= \s+ (?: scoped | audit\s+specification )\b ) | scoped
+    | broker | server(?= \s+ (?: role | audit | configuration )\b ) )
   index_modifiers: |-
-    (?xi: unique | clustered | nonclustered | columnstore | primary | selective | json | vector )
+    (?xi: unique | clustered | nonclustered | columnstore | primary | selective
+    | json | vector )
   # logins and users are roles (base create-role, drop-role, alter-role)
-  role_object_types: (?i:login|role|user)
-  schema_object_types: (?i:database|schema)
+  role_object_types: |-
+    (?xi: login | role | user )
+  schema_object_types: |-
+    (?xi: database | schema )
 
 ###[ OTHER STATEMENTS ]########################################################
 
-  backup_devices: (?i:disk|tape|url)
+  backup_devices: |-
+    (?xi: disk | tape | url )
 
 ###[ QUERIES ]#################################################################
 
   for_xml_json_directives: |-
-    (?xi: absent | auto | base64 | binary | elements | explicit | include_null_values | path
-    | raw | root | type | without_array_wrapper | xmldata | xmlschema | xsinil )
+    (?xi: absent | auto | base64 | binary | elements | explicit
+    | include_null_values | path | raw | root | type | without_array_wrapper
+    | xmldata | xmlschema | xsinil )
   legacy_table_hints: |-
     (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
     | readcommitted | tablock | tablockx | paglock | rowlock | nowait
     | readpast | xlock | snapshot | noexpand )
   # words of multi-word option names followed by further name words
   option_name_heads: |-
-    (?xi: active | affinity | buffer | cluster | diagnostics | failover | for | hadr
-    | log | memory_optimized | pool | process | property | search )
+    (?xi: active | affinity | buffer | cluster | diagnostics | failover | for
+    | hadr | log | memory_optimized | pool | process | property | search )
   # fixed values of options (<option> = <value>)
   option_values: |-
-    (?xi: above_normal | aes_(?:128|192|256) | allow_(?:single|multiple)_event_loss | auto
-    | automatic | blockers | bulk_logged | certificate | columnstore(?:_archive)? | copy_only
-    | days | delimitedtext | deterministic | disabled | dynamic | embeddings | enabled
-    | full | [kmgt]b | hadoop | high | java | linux | local | low | manual | medium | minutes
-    | page | parquet | per_(?:cpu|node) | randomized | read_only | read_write | replicated
-    | row | safe | seconds | self | simple | snapshot | supported | system | triple_des_3key
-    | unlimited | value | when_supported | windows )
+    (?xi: above_normal | aes_(?: 128 | 192 | 256 )
+    | allow_(?: single | multiple )_event_loss | auto | automatic | blockers
+    | bulk_logged | certificate | columnstore(?:_archive)? | copy_only | days
+    | delimitedtext | deterministic | disabled | dynamic | embeddings | enabled
+    | full | [kmgt]b | hadoop | high | java | linux | local | low | manual
+    | medium | minutes | page | parquet | per_(?: cpu | node ) | randomized
+    | read_only | read_write | replicated | row | safe | seconds | self
+    | simple | snapshot | supported | system | triple_des_3key | unlimited
+    | value | when_supported | windows )
   # options without a value (table hints, BACKUP | RESTORE, routine options)
   option_flags: |-
-    (?xi: {{legacy_table_hints}} | copy_only | dependents | encryption | forcescan | forceseek
-    | heap | holdlock | native_compilation | no | noformat | noinit | norecovery | noskip
-    | population | recompile | schemabinding | view_metadata )
+    (?xi: {{legacy_table_hints}} | copy_only | dependents | encryption
+    | forcescan | forceseek | heap | holdlock | native_compilation | no
+    | noformat | noinit | norecovery | noskip | population | recompile
+    | schemabinding | view_metadata )
   # <updatability clause> words of cursor declarations
-  locking_clause_keywords: (?i:update|read_only|browse|xml|json)
+  locking_clause_keywords: |-
+    (?xi: update | read_only | browse | xml | json )
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
@@ -9725,43 +9753,55 @@ variables:
     (?xi: {{additional_statement_begin}}
     # ENABLE | DISABLE TRIGGER (not columns named enable or disable)
     | (?: enable | disable ) \s+ trigger \b
-    # cursor statements (`FETCH NEXT n ROWS ONLY` follows OFFSET, see `maybe-offset-row-count`;
-    # not columns named open/close)
-    | fetch
-    | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+ \s* (?: ; | $ ) )
+    # cursor statements (`FETCH NEXT n ROWS ONLY` follows OFFSET, see
+    # `maybe-offset-row-count`; not columns named open/close)
+    | fetch | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+
+      \s* (?: ; | $ ) )
   additional_statement_begin: |-
-    (?xi: add(?=\s+sensitivity\s+classification\b) | backup | begin | break | bulk | checkpoint | commit | continue | dbcc | declare | deny
-    | else | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | readtext
-    | reconfigure
-    | restore | return | revert | rollback | save | setuser | shutdown | throw | updatetext | use
-    | waitfor | while | writetext )
+    (?xi: add(?=\s+sensitivity\s+classification\b) | backup | begin | break
+    | bulk | checkpoint | commit | continue | dbcc | declare | deny | else
+    | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | readtext
+    | reconfigure | restore | return | revert | rollback | save | setuser
+    | shutdown | throw | updatetext | use | waitfor | while | writetext )
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
-  compound_statement_end_exclusions: (?i:try|catch|conversation)
+  compound_statement_end_exclusions: |-
+    (?xi: try | catch | conversation )
   cursor_options: |-
-    (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | GLOBAL | KEYSET | LOCAL | OPTIMISTIC
-    | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
-  parameter_modifiers: (?i:out(?:put)?|readonly|varying)
-  raiserror_options: (?i:nowait|log|seterror)
-  routine_begin_exclusions: (?i:tran(?:saction)?|try|catch|distributed|dialog|conversation)
+    (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | GLOBAL | KEYSET | LOCAL
+    | OPTIMISTIC | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
+  parameter_modifiers: |-
+    (?xi: out(?:put)? | readonly | varying )
+  raiserror_options: |-
+    (?xi: nowait | log | seterror )
+  routine_begin_exclusions: |-
+    (?xi: tran(?:saction)? | try | catch | distributed | dialog
+    | conversation )
   # (APPEND: <create trigger statement> WITH APPEND)
   routine_options: |-
-    (?xi: append | encryption | native_compilation | recompile | schemabinding | view_metadata )
+    (?xi: append | encryption | native_compilation | recompile | schemabinding
+    | view_metadata )
   routine_statement_end: |-
-    (?x) ^\s*(?i:go)\b
-    | \b(?i:(?:create|alter)(?:\s+or\s+alter)?\s+(?:proc(?:edure)?|function|trigger|view))\b
+    (?xi: ^ \s* go \b
+    | \b (?: create | alter ) (?: \s+ or \s+ alter )?
+      \s+ (?: proc(?:edure)? | function | trigger | view ) \b )
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 
-  deadlock_priorities: (?i:low|normal|high)
+  deadlock_priorities: |-
+    (?xi: low | normal | high )
   set_switches: |-
-    (?xi: ansi_defaults | ansi_null_dflt_(?:off|on) | ansi_nulls | ansi_padding | ansi_warnings
-    | arithabort | arithignore | concat_null_yields_null | context_info | cursor_close_on_commit
-    | datefirst | dateformat | fips_flagger | fmtonly | forceplan | implicit_transactions
-    | language | lock_timeout | nocount | noexec | numeric_roundabort | parseonly
-    | query_governor_cost_limit | quoted_identifier | remote_proc_transactions
-    | result_set_caching | rowcount | showplan_(?:all|text|xml) | textsize | xact_abort )
+    (?xi: ansi_defaults | ansi_null_dflt_(?: off | on ) | ansi_nulls
+    | ansi_padding | ansi_warnings | arithabort | arithignore
+    | concat_null_yields_null | context_info | cursor_close_on_commit
+    | datefirst | dateformat | fips_flagger | fmtonly | forceplan
+    | implicit_transactions | language | lock_timeout | nocount | noexec
+    | numeric_roundabort | parseonly | query_governor_cost_limit
+    | quoted_identifier | remote_proc_transactions | result_set_caching
+    | rowcount | showplan_(?: all | text | xml ) | textsize | xact_abort )
   set_offset_keywords: |-
-    (?xi: select | from | order | table | procedure | statement | param | execute )
-  set_statistics_options: (?i:io|time|xml|profile)
+    (?xi: select | from | order | table | procedure | statement | param
+    | execute )
+  set_statistics_options: |-
+    (?xi: io | time | xml | profile )
