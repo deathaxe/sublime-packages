@@ -893,7 +893,7 @@ ALTER EXTENSION hstore DROP FUNCTION populate_record(anyelement, hstore);
 --                                                                      ^ punctuation.terminator.statement.sql - meta.statement - meta.extension - meta.group - meta.function.parameters
 --                     ^^^^ keyword.other.verb.sql
 --                          ^^^^^^^^ keyword.other.noun.sql
---                                                   ^^^^^^^^^^ support.type.sql
+--                                                   ^^^^^^^^^^ storage.type.sql
 --                                                               ^^^^^^ support.type.sql
 
 -- ALTER EXTENSION <extension name> ADD OPERATOR <operator name> ( <left type> , <right type> )
@@ -6204,7 +6204,7 @@ CREATE AGGREGATE a (
 --  ^ keyword.operator.assignment.sql
 --    ^ meta.other-name.sql
 --       ^^^^^ variable.parameter.sql
---               ^^^^^^^^ support.type.sql
+--               ^^^^^^^^ storage.type.sql
 --                       ^ punctuation.section.group.end.sql
 
 -- CREATE AGGREGATE <aggregate name> ( <data type> , <incomplete signature>
@@ -6260,7 +6260,7 @@ CREATE CAST (bigint AS int4) WITH FUNCTION int4(bigint) AS ASSIGNMENT;
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^ storage.type.sql
 --                  ^^ keyword.operator.assignment.as.sql
---                     ^^^^ support.type.sql
+--                     ^^^^ storage.type.sql
 --                         ^ punctuation.section.group.end.sql
 --                           ^^^^ keyword.other.sql
 --                                ^^^^^^^^ keyword.other.noun.sql
@@ -8108,7 +8108,7 @@ CREATE OR REPLACE FUNCTION g() RETURNS trigger AS $body$
 --                          ^ punctuation.section.group.begin.sql
 --                           ^ punctuation.section.group.end.sql
 --                             ^^^^^^^ keyword.other.sql
---                                     ^^^^^^^ support.type.sql
+--                                     ^^^^^^^ storage.type.sql
 --                                             ^^ keyword.operator.assignment.as.sql
 --                                                ^^^^^^ punctuation.section.block.begin.psql
 BEGIN
@@ -8528,7 +8528,7 @@ CREATE OR REPLACE FUNCTION f() RETURNS trigger AS $$
 --                          ^ punctuation.section.group.begin.sql
 --                           ^ punctuation.section.group.end.sql
 --                             ^^^^^^^ keyword.other.sql
---                                     ^^^^^^^ support.type.sql
+--                                     ^^^^^^^ storage.type.sql
 --                                             ^^ keyword.operator.assignment.as.sql
 --                                                ^^ punctuation.section.block.begin.psql
 BEGIN
@@ -9943,6 +9943,57 @@ SELECT 1;
 --      ^ punctuation.terminator.statement.sql - meta.statement
 --^^^^ keyword.other.verb.sql
 
+-- CREATE FUNCTION <function name> ( <parameter name> <data type> , ... ) RETURNS <data type> (pseudo-types)
+CREATE FUNCTION f(name name, a anyelement, internal) RETURNS event_trigger LANGUAGE c;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                                                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                                   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                                                         ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
+--                                                                                   ^ - meta.statement - meta.function
+--                ^^^^ variable.parameter.sql - storage
+--                     ^^^^ storage.type.sql
+--                             ^^^^^^^^^^ storage.type.sql
+--                                         ^^^^^^^^ storage.type.sql
+--                                                           ^^^^^^^^^^^^^ storage.type.sql
+--                                                                                  ^ constant.other.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS SETOF <data type>
+CREATE FUNCTION f() RETURNS SETOF record;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                 ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                      ^ - meta.statement - meta.function.return-value
+--                          ^^^^^ storage.modifier.psql
+--                                ^^^^^^ storage.type.sql
+
+-- CREATE FUNCTION <function name> ( <data type> , ... ) RETURNS <data type> (arrays and polymorphic types)
+CREATE FUNCTION f(name[], anycompatiblearray) RETURNS macaddr8 LANGUAGE c;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.brackets - meta.function.identifier
+--                    ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.brackets.psql
+--                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.brackets
+--                                           ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                            ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                                             ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
+--                                                                       ^ - meta.statement - meta.function
+--                ^^^^ storage.type.sql
+--                    ^ punctuation.section.brackets.begin.sql
+--                     ^ punctuation.section.brackets.end.sql
+--                        ^^^^^^^^^^^^^^^^^^ storage.type.sql
+--                                                    ^^^^^^^^ storage.type.sql
+--                                                             ^^^^^^^^ variable.parameter.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
@@ -10569,7 +10620,7 @@ CREATE OPERATOR CLASS gist__int_ops DEFAULT FOR TYPE integer[] USING gist FAMILY
 --                                                                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                              ^^^^^^^^^^^^^^^^ meta.procedure-name.sql
 --                                                                                                                               ^ punctuation.section.group.begin.sql
---                                                                                                                                ^^^^^^^^ support.type.sql
+--                                                                                                                                ^^^^^^^^ storage.type.sql
 --                                                                                                                                        ^ punctuation.separator.sequence.sql
 --                                                                                                                                          ^^^^^^^ storage.type.sql
 --                                                                                                                                                 ^ punctuation.section.brackets.begin.sql
@@ -13775,7 +13826,7 @@ CREATE TRANSFORM FOR hstore LANGUAGE plpython3u (FROM SQL WITH FUNCTION f(intern
 --                                                             ^^^^^^^^ keyword.other.noun.sql
 --                                                                      ^ meta.procedure-name.sql
 --                                                                       ^ punctuation.section.group.begin.sql
---                                                                        ^^^^^^^^ support.type.sql
+--                                                                        ^^^^^^^^ storage.type.sql
 --                                                                                ^ punctuation.section.group.end.sql
 --                                                                                 ^ punctuation.separator.sequence.sql
 --                                                                                   ^^ keyword.other.sql
@@ -13784,7 +13835,7 @@ CREATE TRANSFORM FOR hstore LANGUAGE plpython3u (FROM SQL WITH FUNCTION f(intern
 --                                                                                               ^^^^^^^^ keyword.other.noun.sql
 --                                                                                                        ^ meta.procedure-name.sql
 --                                                                                                         ^ punctuation.section.group.begin.sql
---                                                                                                          ^^^^^^^^ support.type.sql
+--                                                                                                          ^^^^^^^^ storage.type.sql
 --                                                                                                                  ^ punctuation.section.group.end.sql
 --                                                                                                                   ^ punctuation.section.group.end.sql - meta.group meta.group
 --                                                                                                                    ^ punctuation.terminator.statement.sql
@@ -14533,7 +14584,7 @@ CREATE TYPE r AS RANGE (SUBTYPE = float8, SUBTYPE_DIFF = float8mi);
 --                     ^ punctuation.section.group.begin.sql
 --                      ^^^^^^^ variable.parameter.sql
 --                              ^ keyword.operator.assignment.sql
---                                ^^^^^^ support.type.sql
+--                                ^^^^^^ storage.type.sql
 --                                      ^ punctuation.separator.sequence.sql
 --                                        ^^^^^^^^^^^^ variable.parameter.sql
 --                                                     ^ keyword.operator.assignment.sql
@@ -25990,6 +26041,58 @@ SELECT * FROM a JOIN b ON b.x = a.x FOR UPDATE OF a SKIP LOCKED;
 --                                                ^ meta.table-name.sql
 --                                                  ^^^^ storage.modifier.sql
 --                                                       ^^^^^^ storage.modifier.sql
+
+-- SELECT <expression> :: <data type> , ... (built-in types, also with the internal names)
+SELECT a::int4, b::float8[], bool 't', c::regclass, d::int4multirange, e::pg_lsn, f::name, g::oid;
+-- <- meta.statement.select.sql - meta.brackets
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.brackets
+--                       ^^ meta.statement.select.sql meta.brackets.psql
+--                         ^^^^^^^ meta.statement.select.sql - meta.brackets - meta.string
+--                                ^^^ meta.statement.select.sql meta.string.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                               ^ - meta.statement
+--        ^^^^ storage.type.sql
+--                 ^^^^^^ storage.type.sql
+--                           ^^^^ storage.type.sql
+--                                        ^^^^^^^^ storage.type.sql
+--                                                     ^^^^^^^^^^^^^^ storage.type.sql
+--                                                                        ^^^^^^ storage.type.sql
+--                                                                                   ^^^^ storage.type.sql
+--                                                                                            ^^^ storage.type.sql
+
+-- SELECT <column name> , ... (named like built-in types)
+SELECT name, oid, record, t.name, name(a), internal FROM t WHERE name = 'x';
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                ^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group - storage
+--                                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                                                      ^^^ meta.statement.select.sql meta.string.sql
+--                                                                         ^ - meta.statement - meta.string
+--     ^^^^ meta.column-name.sql - storage
+--           ^^^ meta.column-name.sql - storage
+--                ^^^^^^ meta.column-name.sql - storage
+--                        ^^^^^^ meta.column-name.sql - storage
+--                                         ^^^^^^^^ meta.column-name.sql - storage
+--                                                               ^^^^ meta.column-name.sql - storage
+
+-- SELECT <expression> :: <data type> , ... (standard types and their short names)
+SELECT a::float, b::dec(4, 2), c::nchar(3), d::national character varying(5), e::varbit(6);
+-- <- meta.statement.select.sql - meta.parens
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.parens
+--                     ^^^^^^ meta.statement.select.sql meta.parens.sql
+--                           ^^^^^^^^^^ meta.statement.select.sql - meta.parens
+--                                     ^^^ meta.statement.select.sql meta.parens.sql
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.parens
+--                                                                       ^^^ meta.statement.select.sql meta.parens.sql
+--                                                                          ^^^^^^^^^^^ meta.statement.select.sql - meta.parens
+--                                                                                     ^^^ meta.statement.select.sql meta.parens.sql
+--                                                                                        ^ - meta.statement - meta.parens
+--        ^^^^^ storage.type.sql
+--                  ^^^ storage.type.sql
+--                                ^^^^^ storage.type.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^ storage.type.sql
+--                                                                               ^^^^^^ storage.type.sql
 
 -- SELECT <column name> , ... (no types)
 SELECT times, timestamps FROM t;

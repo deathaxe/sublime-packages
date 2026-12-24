@@ -6278,6 +6278,14 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:setof)\b
       scope: storage.modifier.psql
+    # <internal type> ::= NAME | OID | ...
+    # <pseudo-type> ::= RECORD | TRIGGER | VOID | ANYELEMENT | ...
+    # https://www.postgresql.org/docs/current/datatype-character.html#DATATYPE-CHARACTER-SPECIAL
+    # https://www.postgresql.org/docs/current/datatype-pseudo.html
+    # (no reserved words: column names in expressions, qualifiers before a dot)
+    - match: \b{{type_position_types}}\b(?!\s*[.(])
+      scope: storage.type.sql
+      set: maybe-after-type
 
   maybe-after-type:
     # <array type> ::= <data type> { '[' [ <size> ] ']' }...
@@ -6976,20 +6984,31 @@ variables:
 ###[ DATA TYPES ]##############################################################
 
   simple_types: |-
-    (?xi: smallint | int(?:eger)? | bigint | real | double\s+precision
-    | smallserial | serial | bigserial
+    (?xi: smallint | int(?:eger | [248])? | bigint | real | double\s+precision | float[48]
+    | smallserial | serial[248]? | bigserial
     | money
     | bytea
-    | boolean
-    | time | timestamp(?:tz)? | date | interval
-    | int4range | int8range | numrange | tsrange | tstzrange | daterange
+    | bool(?:ean)?
+    | time(?:tz)? | timestamp(?:tz)? | date | interval
+    | (?: int4 | int8 | num | ts | tstz | date )(?:multi)?range
     | point | line | lseg | box | path | polygon | circle
-    | cidr | inet | macaddr | macaddr8
+    | cidr | inet | macaddr8?
     | tsvector | tsquery
+    | reg(?: class | collation | config | database | dictionary | namespace | oper(?:ator)?
+      | proc(?:edure)? | role | type )
+    | pg_lsn | pg_snapshot | txid_snapshot
     | uuid
-    | text | xml | jsonb? )
+    | text | xml | jsonb? | jsonpath )
+  # types whose names are no reserved words and common names of columns
+  type_position_types: |-
+    (?xi: name | oid(?: 8 | vector )? | int2vector | [ctx]id | xid8 | aclitem | refcursor
+    | any(?: array | element | enum | multirange | nonarray | range )?
+    | anycompatible(?: array | multirange | nonarray | range )?
+    | cstring | internal | record | trigger | event_trigger | unknown | void
+    | (?: fdw | index_am | language | table_am | tsm )_handler | pg_ddl_command )
   types_with_optional_number: |-
-    (?xi: (?: bit | character ) (?:\s+varying)? | char | decimal | numeric | varchar )
+    (?xi: (?: bit | (?:national\s+)? char(?:acter)? | nchar ) (?:\s+varying)? | varchar | bpchar
+    | varbit | dec(?:imal)? | numeric | float )
 
 ###[ EXPRESSIONS ]#############################################################
 

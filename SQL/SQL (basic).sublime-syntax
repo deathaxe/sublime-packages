@@ -9292,17 +9292,6 @@ contexts:
         - single-identifier
     - include: else-pop
 
-  maybe-after-type:
-    # <predefined type> ::= <character string type>
-    #   [ CHARACTER SET <character set name> ] [ <collate clause> ] | ...
-    # <character string type> ::= { CHARACTER | CHAR | VARCHAR | CHARACTER VARYING | ... }
-    #   [ ( <length> ) ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
-    # hook: dialects prepend type suffixes (PostgreSQL array bounds)
-    - include: character-set-clauses
-    - include: collate-clauses
-    - include: else-pop
-
   maybe-type-modifier:
     - include: type-modifier-keywords
     # <array type> ::= <data type> ARRAY
@@ -9335,6 +9324,17 @@ contexts:
         - maybe-time-zone-keyword
     - match: \b{{type_modifiers}}\b
       scope: storage.modifier.sql
+
+  maybe-after-type:
+    # <predefined type> ::= <character string type>
+    #   [ CHARACTER SET <character set name> ] [ <collate clause> ] | ...
+    # <character string type> ::= { CHARACTER | CHAR | VARCHAR | CHARACTER VARYING | ... }
+    #   [ ( <length> ) ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
+    # hook: dialects prepend type suffixes (PostgreSQL array bounds)
+    - include: character-set-clauses
+    - include: collate-clauses
+    - include: else-pop
 
   expect-user-defined-type-name:
     # <user-defined type name> ::= <identifier chain>
