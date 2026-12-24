@@ -2210,9 +2210,9 @@ PRIMARY KEY (entityid, datecreated, somefield)
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --^^^^^ keyword.other.sql
 --      ^^^ keyword.other.sql
---          ^ punctuation.section.group.begin.sql
+--          ^ punctuation.section.group.begin.cql
 --           ^^^^^^^^ meta.column-name.sql
---                   ^ punctuation.separator.sequence.sql
+--                   ^ punctuation.separator.sequence.cql
 --                     ^^^^^^^^^^^ meta.column-name.sql
 --                                ^ punctuation.separator.sequence.sql
 --                                  ^^^^^^^^^ meta.column-name.sql

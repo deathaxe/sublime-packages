@@ -5164,8 +5164,29 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
+    - include: without-overlap-specifications
+    # <referencing period specification> ::= PERIOD <application time period name>
+    # (PERIOD without a name is a column)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referencing-period-specification
+    - match: \b(?i:period)\b(?=\s*{{identifier_begin}})
+      scope: storage.modifier.sql
     - include: expressions-or-column-names
     - include: reserved-words
+
+  without-overlap-specifications:
+    # used by MySQL
+    # <without overlap specification> ::= <application time period name> WITHOUT OVERLAPS
+    # <application time period name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#without-overlap-specification
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push: maybe-overlaps-keyword
+
+  maybe-overlaps-keyword:
+    - match: \b(?i:overlaps)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   expect-column-declaration:
     # used by MySQL
@@ -5275,7 +5296,12 @@ contexts:
     # <unique specification> ::= UNIQUE | PRIMARY KEY
     # (KEY alone is MySQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-specification
-    - match: \b(?i:primary|key)\b
+    - match: \b(?i:primary)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-primary-key-column-list
+        - maybe-primary-key-keyword
+    - match: \b(?i:key)\b
       scope: keyword.other.sql
     # <referential triggered action> ::= ON UPDATE <referential action>
     #   | ON DELETE <referential action>
@@ -5430,6 +5456,16 @@ contexts:
   maybe-row-start-end-keyword:
     - match: \b(?i:start|end)\b
       scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-primary-key-column-list:
+    # hook for the partition key of Cassandra
+    - include: maybe-column-name-list
+
+  maybe-primary-key-keyword:
+    - match: \b(?i:key)\b
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 

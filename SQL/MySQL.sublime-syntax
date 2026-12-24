@@ -1345,7 +1345,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - mysql-inside-alter-table-add-index-action
-        - mysql-maybe-primary-key-keyword
+        - maybe-primary-key-keyword
 
   mysql-maybe-alter-table-add-foreign-key-keyword:
     - match: \b(?i:key)\b
@@ -1396,6 +1396,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: sort-order-keywords
+    - include: without-overlap-specifications
     # (before functions: a function call is only valid as ( <expression> ))
     - include: column-names
     - include: expressions
@@ -1492,7 +1493,7 @@ contexts:
   mysql-alter-table-drop-index:
     - match: \b(?i:primary)\b
       scope: keyword.other.sql
-      set: mysql-maybe-primary-key-keyword
+      set: maybe-primary-key-keyword
     - match: \b(?i:foreign)\b
       scope: keyword.other.sql
     - match: \b(?i:index|key)\b
@@ -1500,13 +1501,6 @@ contexts:
       set:
         - expect-index-name
         - maybe-if-exists-clause
-
-  mysql-maybe-primary-key-keyword:
-    # KEY of PRIMARY KEY
-    - match: \b(?i:key)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
 
   mysql-alter-table-drop-partition:
     - match: \b(?i:partition)\b

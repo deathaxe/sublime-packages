@@ -14351,6 +14351,35 @@ CREATE TABLE t (enforced int, no int, nested int, storage int, comment int);
 --                                                ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                             ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 
+-- CREATE TABLE <table name> ( PRIMARY KEY ( <column name> , <application time period name> WITHOUT OVERLAPS ) ,
+--   FOREIGN KEY ( <column name> , PERIOD <application time period name> )
+--     REFERENCES <table name> ( <column name> , PERIOD <application time period name> ) )
+CREATE TABLE t (PRIMARY KEY (a, p WITHOUT OVERLAPS), FOREIGN KEY (a, PERIOD p) REFERENCES u (a, PERIOD p));
+--             ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                          ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                 ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                               ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                            ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                          ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--              ^^^^^^^ keyword.other.sql
+--                           ^ meta.column-name.sql
+--                              ^ meta.column-name.sql
+--                                ^^^^^^^ keyword.other.sql
+--                                        ^^^^^^^^ storage.modifier.sql
+--                                                                   ^^^^^^ storage.modifier.sql
+--                                                                          ^ meta.column-name.sql
+--                                                                             ^^^^^^^^^^ keyword.other.sql
+--                                                                                              ^^^^^^ storage.modifier.sql
+--                                                                                                     ^ meta.column-name.sql
+
+-- CREATE TABLE <table name> ( UNIQUE ( <column name> , <column name> WITHOUT (incomplete) ) )
+CREATE TABLE t (UNIQUE (period, b WITHOUT));
+--                      ^^^^^^ meta.column-name.sql
+--                              ^ meta.column-name.sql
+--                                ^^^^^^^ keyword.other.sql
+--                                       ^ punctuation.section.group.end.sql
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

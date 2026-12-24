@@ -151,7 +151,9 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:primary)\b
       scope: keyword.other.sql
-      push: cql-inside-primary-key-clause
+      push:
+        - maybe-primary-key-column-list
+        - maybe-primary-key-keyword
 
   inside-create-query-with-clause:
     # see <create materialized view statement>: WITH <table options>
@@ -169,12 +171,6 @@ contexts:
     - include: cql-with-option-list
 
 ###[ DDL CREATE TRIGGER STATEMENTS ]###########################################
-
-  cql-inside-primary-key-clause:
-    - match: \b(?i:key)\b
-      scope: keyword.other.sql
-      set: cql-maybe-partition-key
-    - include: else-pop
 
   inside-create-trigger-statement:
     # <create trigger statement> ::= CREATE TRIGGER [ IF NOT EXISTS ] <trigger name>
@@ -775,16 +771,6 @@ contexts:
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
-  inside-column-declaration-list:
-    - meta_prepend: true
-    # see <create table statement>
-    # <primary key> ::= <partition key> [ , <clustering columns> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#primary-key
-    # (PRIMARY is a column modifier)
-    - match: \b(?i:key)\b
-      scope: keyword.other.sql
-      push: cql-maybe-partition-key
-
   column-modifiers:
     - meta_prepend: true
     # <column definition> ::= <column name> <data type> [ STATIC ] [ <column mask> ]
@@ -817,11 +803,13 @@ contexts:
     - include: function-calls
     - include: else-pop
 
-  cql-maybe-partition-key:
+  maybe-primary-key-column-list:
+    # <primary key> ::= <partition key> [ , <clustering columns> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#primary-key
+    - meta_prepend: true
     - match: \(
       scope: meta.group.partition-key.cql punctuation.section.group.begin.cql
       set: cql-inside-partition-key
-    - include: else-pop
 
   cql-inside-partition-key:
     # <partition key> ::= <column name> | ( <column name> [ , <column name> ... ] )
