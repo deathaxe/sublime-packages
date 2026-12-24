@@ -4149,9 +4149,9 @@ contexts:
 
   pgsql-do-statement:
     # <do statement> ::= DO [ LANGUAGE <language name> ] <code>
-    # <code> ::= <dollar-quoted string constant>
+    # <code> ::= <dollar-quoted string constant> | <string literal>
     # https://www.postgresql.org/docs/current/sql-do.html
-    - match: \b(?i:do)\b(?=\s*(?:{{dollar_quote}}|\b(?i:language)\b|$))
+    - match: \b(?i:do)\b(?=\s*(?:{{dollar_quote}}|(?i:e)?{{single_quote}}|\b(?i:language)\b|$))
       scope: keyword.other.verb.sql
       set:
         - pgsql-do-meta
@@ -5222,6 +5222,7 @@ contexts:
     # <dollar-quoted string constant> [ LANGUAGE <language name> ] [ <function attribute> ... ]
     # https://www.postgresql.org/docs/current/sql-do.html
     - include: pgsql-dollar-quoted-blocks
+    - include: strings
     - include: language-clauses
     - include: pgsql-function-attributes
     - include: else-pop

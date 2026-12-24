@@ -15183,6 +15183,19 @@ DO $$ BEGIN EXECUTE 'x' INTO STRICT v, w USING 1; END; $$;
 --                                       ^^^^^ keyword.other.sql
 --                                             ^ constant.numeric.value.sql
 
+-- DO <escape string constant> LANGUAGE <language name>
+DO E'BEGIN\nEND' LANGUAGE plpgsql;
+--  ^^^^^^^^^^^^ string.quoted.single.sql
+--               ^^^^^^^^ meta.statement.do.sql variable.parameter.sql
+--                        ^^^^^^^ constant.other.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+
+-- DO <string literal>
+DO 'BEGIN NULL; END';
+--^^^^^^^^^^^^^^^^^^ meta.statement.do.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+-- ^^^^^^^^^^^^^^^^^ string.quoted.single.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
 -- ----------------------------------------------------------------------------
