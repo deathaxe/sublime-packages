@@ -6234,7 +6234,7 @@ contexts:
     - match: '{{other_operators}}'
       scope: keyword.operator.psql
       pop: 1
-    - match: (?=->|@>|<@|::|<<|>>|[?~]|!~)
+    - match: (?=->|@>|<@|::|[?~]|!~)
       pop: 1
 
 ###[ VARIABLES ]###############################################################

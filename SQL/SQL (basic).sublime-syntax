@@ -10859,6 +10859,9 @@ contexts:
     - match: '=>'
       scope: keyword.operator.assignment.sql
       pop: 1
+    # see <bit operator>
+    - match: (?=<<|>>)
+      pop: 1
     - match: '[!<>]?=|<>|<|>'
       scope: keyword.operator.comparison.sql
       set: maybe-quantifier

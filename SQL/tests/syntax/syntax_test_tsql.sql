@@ -31699,6 +31699,18 @@ SELECT REGEXP_INSTR(a, b, 1, 1, 0, 'i'), REGEXP_LIKE(a, 'y') FROM t;
 --                                                      ^ punctuation.definition.string.begin.sql
 --                                                        ^ punctuation.definition.string.end.sql
 
+-- SELECT <expression> <bitwise operator> <expression> , ...
+SELECT a & b | c ^ ~d, e << 1 >> 2;
+--^ meta.statement.select.sql
+--       ^ keyword.operator.bitwise.sql
+--           ^ keyword.operator.bitwise.sql
+--               ^ keyword.operator.bitwise.sql
+--                 ^ keyword.operator.bitwise.sql
+--                  ^ meta.column-name.sql
+--                       ^^ keyword.operator.bitwise.sql
+--                            ^^ keyword.operator.bitwise.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
