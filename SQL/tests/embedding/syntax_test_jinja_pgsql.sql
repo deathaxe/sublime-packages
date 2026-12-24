@@ -1422,3 +1422,11 @@ CREATE TABLE {{ t }} () INHERITS ({{ p }}, u{{ q }});
 CREATE TABLE {{ t }} PARTITION OF {{ p }} ({{ c }} WITH OPTIONS NOT NULL) DEFAULT;
 --                                ^^^^^^^ meta.table-name.sql meta.interpolation.test
 --                                         ^^^^^^^ meta.column-name.sql meta.interpolation.test
+
+-- CREATE AGGREGATE <aggregate name> ( <data type> , <user-defined type name> ) (interpolated type names)
+CREATE AGGREGATE a ({{ t }}, u{{ e }}/* c */) (sfunc = f);
+--                  ^^ meta.function.parameters.sql support.type.sql
+--                           ^ meta.function.parameters.sql support.type.sql
+--                            ^^ support.type.sql
+--                                   ^^ comment.block.sql - support
+--                                             ^^^^^ variable.parameter.sql

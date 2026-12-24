@@ -197,11 +197,13 @@ contexts:
 
   pgsql-definition-lists:
     # <definition> ::= ( <option name> [ = <definition value> ] [ , ... ] )
-    #   (CREATE AGGREGATE | COLLATION | OPERATOR | TEXT SEARCH ...)
+    #   (CREATE AGGREGATE | COLLATION | OPERATOR | TEXT SEARCH | TYPE ...)
     # https://www.postgresql.org/docs/current/sql-createaggregate.html
     - match: \(
       scope: punctuation.section.group.begin.sql
-      push: pgsql-inside-definition-list
+      push:
+        - pgsql-inside-definition-list
+        - pgsql-maybe-definition-element
 
   pgsql-definition-list:
     - match: \(
@@ -214,12 +216,32 @@ contexts:
     - include: comments
     - include: group-end
     - include: pop-before-statement-end
-    - include: comma-separators
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: pgsql-maybe-definition-element
+    # (behind stray characters)
     - match: '{{identifier_begin}}'
-      push:
+      push: pgsql-maybe-definition-element
+
+  pgsql-maybe-definition-element:
+    # (option names may be reserved words: DEFAULT, END, JOIN, LIKE)
+    - meta_include_prototype: false
+    - include: comments
+    - match: \b{{definition_type_options}}\b
+      scope: variable.parameter.sql
+      set: pgsql-maybe-definition-type
+    - match: '{{identifier_begin}}'
+      set:
         - pgsql-maybe-definition-value
         - pgsql-parameter-name-meta
         - identifier-part
+    - include: else-pop
+
+  pgsql-maybe-definition-type:
+    - match: '='
+      scope: keyword.operator.assignment.sql
+      set: expect-type
+    - include: else-pop
 
   pgsql-maybe-definition-value:
     - match: '='
@@ -254,6 +276,10 @@ contexts:
       set:
         - maybe-group-end
         - pgsql-maybe-operator-name
+    - include: else-pop
+
+  pgsql-maybe-definition-list:
+    - include: pgsql-definition-list
     - include: else-pop
 
   pgsql-with-parameter-group-clauses:
@@ -360,8 +386,38 @@ contexts:
       set:
         - pgsql-inside-create-definition-statement
         - function-meta
-        - maybe-function-signature
+        - pgsql-maybe-aggregate-signature
         - expect-function-creation-name
+
+  pgsql-maybe-aggregate-signature:
+    # <old aggregate definition> ::= ( BASETYPE = <data type> , SFUNC = <function name> , ... )
+    # (deprecated: the definition follows the name, outside of the function scope)
+    # https://www.postgresql.org/docs/current/sql-createaggregate.html
+    - match: (?=\()
+      branch_point: pgsql-aggregate-signature
+      branch:
+        - pgsql-aggregate-signature
+        - immediately-pop
+      pop: 2
+    - include: maybe-function-signature
+
+  pgsql-aggregate-signature:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - function-meta
+        - pgsql-inside-aggregate-signature
+    - match: (?=\S)
+      fail: pgsql-aggregate-signature
+
+  pgsql-inside-aggregate-signature:
+    # (an assignment belongs to a definition)
+    - meta_include_prototype: false
+    - clear_scopes: 1
+    - meta_scope: meta.function.parameters.sql meta.group.sql
+    - match: (?==)
+      fail: pgsql-aggregate-signature
+    - include: inside-function-signature
 
 ###[ DDL CREATE COLLATION STATEMENTS ]#########################################
 
@@ -1539,40 +1595,22 @@ contexts:
     - match: \b(?i:enum)\b
       scope: storage.type.psql
       set: inside-create-type-statement
-    - match: \b(?i:range)\b
-      scope: storage.type.psql
-      set: pgsql-maybe-create-type-range-group
-
-  pgsql-maybe-create-type-range-group:
     # <range type definition> ::= CREATE TYPE <user-defined type name> AS RANGE ( SUBTYPE =
     #   <subtype>
     #   [ , SUBTYPE_OPCLASS = <operator class name> ] [ , COLLATION = <collation name> ]
     #   [ , CANONICAL = <function name> ] [ , SUBTYPE_DIFF = <function name> ]
     #   [ , MULTIRANGE_TYPE_NAME = <user-defined type name> ] )
     # https://www.postgresql.org/docs/current/sql-createtype.html
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: pgsql-inside-create-type-range-group
-    - include: else-pop
+    - match: \b(?i:range)\b
+      scope: storage.type.psql
+      set: pgsql-maybe-definition-list
 
-  pgsql-inside-create-type-range-group:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: pop-before-terminator
-    - match: \b(?i:subtype)\b
-      scope: variable.parameter.sql
-      push: pgsql-maybe-type-option-value
-    - match: \b{{range_type_options}}\b
-      scope: variable.parameter.sql
-    - include: equals-assignment-operators
-    - include: expressions-or-column-names
-    - include: reserved-words
-
-  pgsql-maybe-type-option-value:
-    - match: '='
-      scope: keyword.operator.assignment.sql
-      set: expect-type
-    - include: else-pop
+  maybe-after-type-name:
+    # <base type definition> ::= CREATE TYPE <user-defined type name> ( INPUT = <function name> ,
+    #   OUTPUT = <function name> [ , <option name> [ = <definition value> ] ] ... )
+    # https://www.postgresql.org/docs/current/sql-createtype.html
+    - meta_prepend: true
+    - include: pgsql-definition-list
 
 ###[ DDL CREATE USER MAPPING STATEMENTS ]######################################
 
@@ -6292,6 +6330,8 @@ variables:
     (?xi: encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype | builtin_locale
     | icu_locale | icu_rules | collation_version | allow_connections | connection_limit
     | is_template | oid )
+  # <option name>s of a <definition> with a data type as value
+  definition_type_options: (?i:basetype|stype|mstype|leftarg|rightarg|subtype|like|element)
   enable_disable_actions: (?i:enable|disable|force)
   extension_options: (?i:cascade|restrict)
   fdw_function_kinds: (?i:handler|validator|connection)
@@ -6310,8 +6350,6 @@ variables:
   partition_bound_keywords: (?i:in|from|to)
   partition_strategies: (?i:range|list|hash)
   publication_list_actions: (?i:add|drop|set)
-  range_type_options: |-
-    (?xi: subtype_opclass | collation | canonical | subtype_diff | multirange_type_name )
 
 ###[ DATA MANIPULATION ]#######################################################
 
