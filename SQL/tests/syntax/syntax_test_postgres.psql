@@ -18155,6 +18155,27 @@ UNLISTEN *;
 --        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- LOAD statements
+-- ----------------------------------------------------------------------------
+
+-- LOAD <file name>
+LOAD '$libdir/x';
+--^^^^^^^^^^^^^^ meta.statement.load.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^^^^^^^^ string.quoted.single.sql
+
+-- LOAD (incomplete)
+LOAD;
+-- <- meta.statement.load.sql keyword.other.verb.sql
+--  ^ punctuation.terminator.statement.sql - meta.statement
+
+-- LOAD <file name> (followed by a comment)
+LOAD 'x'/* c */;
+--   ^^^ meta.statement.load.sql meta.string.sql string.quoted.single.sql
+--      ^^ comment.block.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- LOCK statements
 -- ----------------------------------------------------------------------------
 
