@@ -28840,6 +28840,20 @@ SELECT * FROM OPENROWSET(BULK 'f.txt', SINGLE_CLOB) AS r;
 --                                                     ^ meta.alias.table.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
+-- <openrowset function> ::= OPENROWSET ( BULK <data file> , <bulk option> [ , ... ] )
+-- <bulk option> ::= <option name> = <literal> | ...
+SELECT * FROM OPENROWSET(BULK 'f.csv', DATA_SOURCE = 's', FORMAT='CSV', FIRSTROW = 2) AS r;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--                       ^^^^ keyword.other.sql
+--                                     ^^^^^^^^^^^ variable.parameter.sql - meta.column-name
+--                                                 ^ keyword.operator.assignment.sql
+--                                                   ^^^ string.quoted.single.sql
+--                                                        ^^^^^^ variable.parameter.sql - meta.column-name
+--                                                              ^ keyword.operator.assignment.sql
+--                                                                      ^^^^^^^^ variable.parameter.sql - meta.column-name
+--                                                                               ^ keyword.operator.assignment.sql
+--                                                                                       ^ meta.alias.table.sql
+
 -- SELECT * FROM <table name> WHERE <search condition> OPTION ( OPTIMIZE FOR UNKNOWN ) ;
 SELECT * FROM Person.Address
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -30512,6 +30526,69 @@ SELECT a FROM PREDICT(MODEL = @m, DATA = t AS d) WITH (s FLOAT) AS p;
 --                                                              ^^ keyword.operator.assignment.as.sql
 --                                                                 ^ meta.alias.table.sql
 --                                                                  ^ punctuation.terminator.statement.sql
+
+-- <ai generate chunks function> ::= AI_GENERATE_CHUNKS ( SOURCE = <expression> , CHUNK_TYPE = FIXED
+--   [ , CHUNK_SIZE = <expression> ] [ , OVERLAP = <expression> ]
+--   [ , ENABLE_CHUNK_SET_ID = <expression> ] )
+SELECT * FROM t CROSS APPLY AI_GENERATE_CHUNKS(SOURCE = a, CHUNK_TYPE = FIXED, CHUNK_SIZE=5, overlap = @o) AS c;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                          ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.tsql - meta.group
+--                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                        ^ meta.statement.select.sql - meta.function-call
+--                                                                                                             ^ - meta.statement
+--                                             ^^^^^^ variable.parameter.sql - meta.column-name
+--                                                    ^ keyword.operator.assignment.sql
+--                                                      ^ meta.column-name.sql - variable.parameter
+--                                                         ^^^^^^^^^^ variable.parameter.sql - meta.column-name
+--                                                                    ^ keyword.operator.assignment.sql
+--                                                                             ^^^^^^^^^^ variable.parameter.sql - meta.column-name
+--                                                                                       ^ keyword.operator.assignment.sql
+--                                                                                           ^^^^^^^ variable.parameter.sql - meta.column-name
+--                                                                                                   ^ keyword.operator.assignment.sql
+--                                                                                                            ^ meta.alias.table.sql
+
+-- <vector search function> ::= VECTOR_SEARCH ( TABLE = <table name> [ AS <table alias> ]
+--   , COLUMN = <column name> , SIMILAR_TO = <local variable>
+--   , METRIC = <string literal> [ , TOP_N = <unsigned integer> ] )
+SELECT * FROM VECTOR_SEARCH(TABLE = t AS u, COLUMN = c, SIMILAR_TO = @q, METRIC = 'dot', TOP_N = 9) AS r;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.tsql - meta.group
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                 ^ meta.statement.select.sql - meta.function-call
+--                                                                                                      ^ - meta.statement
+--                          ^^^^^ variable.parameter.sql - meta.column-name
+--                                ^ keyword.operator.assignment.sql
+--                                          ^^^^^^ variable.parameter.sql - meta.column-name
+--                                                 ^ keyword.operator.assignment.sql
+--                                                   ^ meta.column-name.sql - variable.parameter
+--                                                      ^^^^^^^^^^ variable.parameter.sql - meta.column-name
+--                                                                 ^ keyword.operator.assignment.sql
+--                                                                       ^^^^^^ variable.parameter.sql - meta.column-name
+--                                                                              ^ keyword.operator.assignment.sql
+--                                                                                       ^^^^^ variable.parameter.sql - meta.column-name
+--                                                                                             ^ keyword.operator.assignment.sql
+--                                                                                                     ^ meta.alias.table.sql
+
+-- <predict function> ::= PREDICT ( ... [ , RUNTIME = ONNX ] )
+SELECT a FROM PREDICT(MODEL = @m, DATA = t AS d, RUNTIME = ONNX) WITH (s FLOAT) AS p;
+--                    ^^^^^ variable.parameter.sql - meta.column-name
+--                                ^^^^ variable.parameter.sql - meta.column-name
+--                                               ^^^^^^^ variable.parameter.sql - meta.column-name
+--                                                       ^ keyword.operator.assignment.sql
+
+-- (arguments without names, a condition)
+SELECT * FROM CONTAINSTABLE(t, data, 'x', LANGUAGE 5) AS k, GENERATE_SERIES(1, CASE WHEN a = 1 THEN 2 END) AS s;
+--                             ^^^^ meta.column-name.sql - variable.parameter
+--                                        ^^^^^^^^ variable.parameter.sql
+--                                                                                       ^ meta.column-name.sql - variable.parameter
+--                                                                                         ^ keyword.operator.comparison.sql
+SELECT * FROM t WHERE IIF(a = 1, b, c) = 2;
+--                        ^ meta.column-name.sql - variable.parameter
+--                          ^ keyword.operator.comparison.sql
 
 -- SELECT <select list> FROM OPENJSON ( <json expression> ) WITH ( <column name> <type>
 --   <column path> , <column name> <type> <column path> AS JSON ) ;

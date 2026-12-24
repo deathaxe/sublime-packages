@@ -8525,8 +8525,15 @@ contexts:
     #   , { <column name> | ( <column name list> ) | * }
     #   , <freetext string> [ , LANGUAGE <language term> ] [ , <top n by rank> ] )
     # <predict function> ::= PREDICT ( MODEL = { <local variable> | <binary constant> }
-    #   , DATA = <table name> AS <table alias> ) WITH ( <result set definition> )
+    #   , DATA = <table name> AS <table alias> [ , RUNTIME = ONNX ] )
+    #   WITH ( <result set definition> )
     # <result set definition> ::= { <column name> <data type> } [ , ... ]
+    # <ai generate chunks function> ::= AI_GENERATE_CHUNKS ( SOURCE = <expression>
+    #   , CHUNK_TYPE = FIXED [ , CHUNK_SIZE = <expression> ] [ , OVERLAP = <expression> ]
+    #   [ , ENABLE_CHUNK_SET_ID = <expression> ] )
+    # <vector search function> ::= VECTOR_SEARCH ( TABLE = <table name> [ AS <table alias> ]
+    #   , COLUMN = <column name> , SIMILAR_TO = <local variable> , METRIC = <string literal>
+    #   [ , TOP_N = <unsigned integer> ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openquery-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/string-split-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/generate-series-transact-sql
@@ -8534,6 +8541,8 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/containstable-transact-sql
     # https://learn.microsoft.com/en-us/sql/relational-databases/system-functions/freetexttable-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/predict-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/ai-generate-chunks-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql
     # see <regexp function>
     - match: \b(?i:regexp_(?:matches|split_to_table))\b(?=\s*\()
       scope: support.function.tsql
@@ -8557,16 +8566,14 @@ contexts:
   tsql-inside-table-function-argument-list:
     # see <changetable function>: CHANGES | VERSION ... FORCESEEK
     # see <containstable function>: LANGUAGE <language term>
-    # see <predict function>: MODEL = ... , DATA = <table name> AS <table alias>
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - match: \b{{table_function_keywords}}\b
       scope: keyword.other.sql
     - match: \b(?i:forceseek)\b
       scope: storage.modifier.tsql
-    # see <containstable function>: LANGUAGE; <predict function>: named arguments
-    - match: \b(?i:data|language|model)\b
+    - match: \b(?i:language)\b
       scope: variable.parameter.sql
-    - include: equals-assignment-operators
+    - include: tsql-named-arguments
     - include: inside-function-call-argument-list
 
   tsql-maybe-with-column-definition:
@@ -8700,14 +8707,29 @@ contexts:
     # <openrowset function> ::= OPENROWSET ( <provider name>
     #   , { <datasource> ; <user id> ; <password> | <provider string> }
     #   , { <table name> | <query> } )
+    #   | OPENROWSET ( BULK <data file> , <bulk option> [ , ... ] )
+    # <bulk option> ::= <option name> = <literal> | SINGLE_BLOB | SINGLE_CLOB | SINGLE_NCLOB
+    #   | ORDER ( ... )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-bulk-transact-sql
     - meta_content_scope: meta.group.sql
     - match: \)
       scope: meta.function-call.tsql meta.group.tsql punctuation.section.arguments.end.sql
       set: maybe-table-alias
     - match: ';'
       scope: punctuation.separator.sequence.tsql
+    - include: tsql-named-arguments
     - include: inside-function-call-argument-list
+
+  tsql-named-arguments:
+    # see <ai generate chunks function>, <bulk option>, <predict function>, <vector search
+    # function>: SOURCE = <expression>
+    # (for functions without conditions among their arguments, where = compares nothing)
+    - match: (?={{identifier_part_for_lookahead}}\s*=)
+      push:
+        - maybe-equals-assignment-operator
+        - variable-parameter
+        - identifier-part
 
   tsql-temporary-table-creation-name:
     - match: \#{1,2}
@@ -9538,7 +9560,7 @@ variables:
   table_function_keywords: (?i:changes|version)
   table_valued_functions: |-
     (?xi: openquery | string_split | generate_series | changetable | containstable
-    | freetexttable )
+    | freetexttable | ai_generate_chunks | vector_search )
 
 ###[ IDENTIFIERS ]#############################################################
 
