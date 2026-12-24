@@ -4534,6 +4534,30 @@ ANALYZE (VERBOSE, SKIP_LOCKED true) t (a, b), u;
 --                                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ASSERT statements
+-- ----------------------------------------------------------------------------
+
+-- ASSERT <expression> , <expression>
+ASSERT a > 1, 'x' || b;
+-- <- meta.statement.assert.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.assert.sql - meta.string
+--            ^^^ meta.statement.assert.sql meta.string.sql string.quoted.single.sql
+--               ^^^^^ meta.statement.assert.sql - meta.string
+--                    ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^ keyword.operator.comparison.sql
+--         ^ constant.numeric.value.sql
+--          ^ punctuation.separator.sequence.sql
+--                   ^ meta.column-name.sql
+
+-- ASSERT (incomplete)
+ASSERT;
+-- <- meta.statement.assert.sql keyword.other.verb.sql
+--^^^^ meta.statement.assert.sql keyword.other.verb.sql
+--    ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- BEGIN statements
 -- ----------------------------------------------------------------------------
 

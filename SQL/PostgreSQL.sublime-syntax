@@ -3839,6 +3839,7 @@ contexts:
     - include: case-statement
     - include: if-statement
     - include: loop-statement
+    - include: pgsql-assert-statement
     - include: pgsql-exit-statement
     - include: pgsql-for-statement
     - include: pgsql-foreach-statement
@@ -3925,6 +3926,18 @@ contexts:
     - match: (?:{{double_quote}}){2}
     - match: '{{double_quote}}'
       pop: 1
+
+  pgsql-assert-statement:
+    # <assert statement> ::= ASSERT <expression> [ , <expression> ]
+    # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-ASSERT
+    - match: \b(?i:assert)\b
+      scope: keyword.other.verb.sql
+      set: pgsql-inside-assert-statement
+
+  pgsql-inside-assert-statement:
+    - meta_scope: meta.statement.assert.sql
+    - include: pop-before-statement-end
+    - include: sql-fragments
 
   pgsql-exit-statement:
     # <exit statement> ::= EXIT [ <label name> ] [ WHEN <expression> ]
