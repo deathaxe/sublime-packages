@@ -8,3 +8,7 @@ hidden: true
 extends:
   - Packages/SQL/MySQL.sublime-syntax
   - Test Jinja.sublime-syntax
+
+variables:
+  # see Test Jinja: MySQL has a comment token of its own
+  comment_begin: (?:/\*|{{double_dash_comment_begin}}|\#|\{[%#])
