@@ -16312,6 +16312,25 @@ DECLARE EXIT HANDLER FOR dup;
 --                          ^ punctuation.terminator.statement.sql - meta.statement
 --                       ^^^ variable.other.sql
 
+-- DECLARE <cursor name> CURSOR ( [ IN ] <parameter name> <data type> , ... ) FOR <query expression>
+DECLARE c CURSOR (IN a INT, b CHAR(3)) FOR SELECT a;
+--^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--               ^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql
+--                                                 ^ punctuation.terminator.statement.sql - meta.statement
+--      ^ variable.other.sql
+--        ^^^^^^ keyword.other.noun.sql
+--               ^ punctuation.section.group.begin.sql
+--                ^^ storage.modifier.sql
+--                   ^ variable.parameter.sql
+--                     ^^^ storage.type.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^ variable.parameter.sql
+--                            ^^^^ storage.type.sql
+--                                   ^ punctuation.section.group.end.sql
+--                                     ^^^ keyword.other.sql
+--                                         ^^^^^^ keyword.other.verb.sql
+--                                                ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------

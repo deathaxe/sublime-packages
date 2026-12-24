@@ -4468,12 +4468,33 @@ contexts:
         - inside-cursor-with-clause
     - match: (?i:hold)\b
       scope: storage.modifier.sql
+    # <cursor parameter list> ::= ( <cursor parameter> [ , ... ] ) (MariaDB, PL/pgSQL)
+    # <cursor parameter> ::= [ IN ] <parameter name> <data type>
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/programmatic-compound-statements-cursors/declare-cursor
+    # https://www.postgresql.org/docs/current/plpgsql-cursors.html#PLPGSQL-CURSOR-DECLARATIONS
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-cursor-parameter-list
     # <cursor specification> ::= <query expression> [ <updatability clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-specification
-    - match: (?i:for)\b
+    # (IS: MariaDB, PL/pgSQL)
+    - match: (?i:for|is)\b
       scope: keyword.other.sql
       set: maybe-query-statement
     - include: else-pop
+
+  inside-cursor-parameter-list:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    - match: (?=\S)
+      push:
+        - maybe-type-modifier
+        - expect-type
+        - expect-parameter-name
+        - maybe-parameter-modifier
 
   inside-cursor-with-clause:
     - match: \b(?i:hold|return)\b

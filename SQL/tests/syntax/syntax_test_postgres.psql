@@ -15261,6 +15261,43 @@ DO 'BEGIN NULL; END';
 --                  ^ punctuation.terminator.statement.sql - meta.statement
 -- ^^^^^^^^^^^^^^^^^ string.quoted.single.sql
 
+-- DECLARE <cursor name> CURSOR ( <parameter name> <data type> , ... ) FOR <query expression>
+DO $$ DECLARE c NO SCROLL CURSOR (k integer, v varchar(9) ARRAY) FOR SELECT 1; r t%ROWTYPE; BEGIN NULL; END $$;
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
+--            ^ variable.other.sql
+--                        ^^^^^^ keyword.other.noun.sql
+--                               ^ punctuation.section.group.begin.sql
+--                                ^ variable.parameter.sql
+--                                  ^^^^^^^ storage.type.sql
+--                                         ^ punctuation.separator.sequence.sql
+--                                           ^ variable.parameter.sql
+--                                             ^^^^^^^ storage.type.sql
+--                                                     ^ constant.numeric.value.sql
+--                                                        ^^^^^ meta.group.sql storage.type.sql
+--                                                             ^ punctuation.section.group.end.sql
+--                                                               ^^^ keyword.other.sql - meta.group
+--                                                                   ^^^^^^ keyword.other.verb.sql
+--                                                                             ^ variable.other.sql
+--                                                                                 ^^^^^^^ storage.modifier.psql
+--                                                                                          ^^^^^ keyword.control.flow.begin.sql
+
+-- DECLARE <cursor name> CURSOR ( <parameter name> <data type> ) IS <query expression>
+DO $$ DECLARE c CURSOR (k t.a%TYPE, v date) IS SELECT 1; r integer; BEGIN NULL; END $$;
+--                      ^ variable.parameter.sql
+--                            ^^^^ meta.group.sql storage.modifier.psql
+--                                  ^ variable.parameter.sql
+--                                    ^^^^ storage.type.sql
+--                                          ^^ keyword.other.sql
+--                                             ^^^^^^ keyword.other.verb.sql
+--                                                       ^ variable.other.sql
+--                                                         ^^^^^^^ storage.type.sql
+
+-- DECLARE <cursor name> CURSOR ( <parameter name> (missing parenthesis)
+DO $$ DECLARE c CURSOR (k integer; r integer; BEGIN NULL; END $$;
+--                      ^ meta.group.sql variable.parameter.sql
+--                               ^ punctuation.terminator.statement.sql - meta.group
+--                                 ^ variable.other.sql - meta.group
+
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
 -- ----------------------------------------------------------------------------

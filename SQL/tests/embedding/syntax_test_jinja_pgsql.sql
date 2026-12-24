@@ -1516,3 +1516,11 @@ COPY {{ t }} TO STDOUT CSV FORCE QUOTE {{ a }}, {{ b }};
 --   ^^ meta.statement.copy.sql meta.table-name.sql
 --                                     ^^ meta.column-name.sql
 --                                              ^^ meta.column-name.sql
+
+-- DECLARE <cursor name> CURSOR ( <parameter name> <data type> , ... ) FOR <query expression> (interpolated names)
+DO $$ DECLARE {{ c }} CURSOR ({{ k }} integer, {{ v }} {{ t }}) FOR SELECT 1; BEGIN NULL; END $$;
+--            ^^ variable.other.sql
+--                            ^^ meta.group.sql variable.parameter.sql
+--                                             ^^ meta.group.sql variable.parameter.sql
+--                                                     ^^ meta.group.sql support.type.sql
+--                                                              ^^^ keyword.other.sql - meta.group
