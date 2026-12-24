@@ -9591,6 +9591,10 @@ variables:
 
 ###[ FUNCTIONS ]###############################################################
 
+  # https://learn.microsoft.com/en-us/sql/t-sql/functions/aggregate-functions-transact-sql
+  additional_aggregate_functions: |-
+    (?xi: approx_(?: count_distinct | percentile_(?: cont | disc ) ) | checksum_agg | count_big
+    | grouping_id | product | stdevp? | string_agg | varp? )
   builtin_user_functions: |-
     (?xi: (?: current_ | session_ | system_ )? user )
   datepart_abbreviations: (?i:D?D|YYYY|YY?|Q?Q|M?M|DY|WK|WW|HH|MI|N|SS?|MS|MCS|NS)

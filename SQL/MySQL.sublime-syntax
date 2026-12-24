@@ -6383,6 +6383,8 @@ variables:
 
 ###[ FUNCTIONS ]###############################################################
 
+  # https://dev.mysql.com/doc/refman/26.10/en/aggregate-functions.html
+  additional_aggregate_functions: (?i:bit_(?:and|or|xor)|std|stddev|variance)
   builtin_user_functions: |-
     (?xi: (?: current | session | system )_(?: role | user ))
   string_functions: (?i:concatenate|lower|translate|upper)

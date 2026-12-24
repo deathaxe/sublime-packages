@@ -29283,7 +29283,7 @@ SELECT STRING_AGG (CONVERT(NVARCHAR(max),FirstName), CHAR(13)) AS csv
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ support.function.sql
+--     ^^^^^^^^^^ support.function.aggregate.sql
 --                ^ punctuation.section.arguments.begin.sql
 --                 ^^^^^^^ support.function.scalar.sql
 --                        ^ punctuation.section.arguments.begin.sql
@@ -29321,7 +29321,7 @@ SELECT STRING_AGG(CONVERT(NVARCHAR(max), ISNULL(FirstName,'N/A')), ',') AS csv
 --                                                                 ^^^ meta.statement.select.sql meta.string.sql
 --                                                                    ^^^^^^^^ meta.statement.select.sql - meta.string
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ support.function.sql
+--     ^^^^^^^^^^ support.function.aggregate.sql
 --               ^ punctuation.section.arguments.begin.sql
 --                ^^^^^^^ support.function.scalar.sql
 --                       ^ punctuation.section.arguments.begin.sql
@@ -29370,7 +29370,7 @@ SELECT TOP 10 City, STRING_AGG(CONVERT(NVARCHAR(max), EmailAddress), ';') WITHIN
 --         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^^^^ meta.column-name.sql
 --                ^ punctuation.separator.sequence.sql
---                  ^^^^^^^^^^ support.function.sql
+--                  ^^^^^^^^^^ support.function.aggregate.sql
 --                            ^ punctuation.section.arguments.begin.sql
 --                             ^^^^^^^ support.function.scalar.sql
 --                                    ^ punctuation.section.arguments.begin.sql
@@ -30949,7 +30949,7 @@ SELECT STRING_AGG(a, ',')
 --                   ^^^ meta.statement.select.sql meta.string.sql
 --                      ^ meta.statement.select.sql - meta.string
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ support.function.sql
+--     ^^^^^^^^^^ support.function.aggregate.sql
 --               ^ punctuation.section.arguments.begin.sql
 --                ^ meta.column-name.sql
 --                 ^ punctuation.separator.arguments.sql
@@ -31763,6 +31763,31 @@ SELECT (move), (send), f(start) FROM t;
 --                       ^^^^^ meta.column-name.sql - keyword
 --                              ^^^^ keyword.other.sql
 --                                   ^ meta.table-name.sql
+
+-- SELECT <aggregate function> ( ... ) , ... , <column name>
+SELECT STDEV(a), STDEVP(b), VAR(c), CHECKSUM_AGG(d), COUNT_BIG(*), APPROX_COUNT_DISTINCT(e), var FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--             ^^ meta.statement.select.sql - meta.function-call - meta.group
+--               ^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                        ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                          ^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                  ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                 ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                   ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                               ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                 ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                         ^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                     ^ - meta.statement
+--                                                                                           ^^^ meta.column-name.sql - support
 
 -- ----------------------------------------------------------------------------
 -- SEND statements
