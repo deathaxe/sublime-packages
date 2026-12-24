@@ -4198,16 +4198,6 @@ contexts:
         - maybe-other-name
         - maybe-if-exists-clause
 
-###[ DDL DROP SCHEMA STATEMENTS ]##############################################
-
-  inside-drop-schema-statement:
-    # <drop database statement> ::= DROP DATABASE [ IF EXISTS ] <database name> [ , ... ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-transact-sql
-    - meta_prepend: true
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-database-name
-
 ###[ DDL DROP SEARCH PROPERTY LIST STATEMENTS ]################################
 
   tsql-drop-search-property-list:

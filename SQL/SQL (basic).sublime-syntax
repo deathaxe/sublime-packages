@@ -1554,7 +1554,8 @@ contexts:
 ###[ DDL DROP SCHEMA STATEMENTS ]##############################################
 
   drop-schema:
-    # <drop schema statement> ::= DROP SCHEMA <schema name> <drop behavior>
+    # <drop schema statement> ::= DROP SCHEMA <schema name> [ , ... ] <drop behavior>
+    # (lists are extensions of PostgreSQL and T-SQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-schema-statement
     # (DROP DATABASE | KEYSPACE see create-schema)
     - match: \b{{schema_object_types}}\b
@@ -1562,6 +1563,7 @@ contexts:
       set:
         - schema-meta
         - inside-drop-schema-statement
+        - maybe-database-name-list
         - expect-database-name
         - maybe-if-exists-clause
 

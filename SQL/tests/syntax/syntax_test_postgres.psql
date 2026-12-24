@@ -15983,6 +15983,29 @@ DROP RULE r ON s.t;
 --                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP SCHEMA statements
+-- ----------------------------------------------------------------------------
+
+-- DROP SCHEMA <schema name> RESTRICT
+DROP SCHEMA a RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.schema
+--^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^ meta.statement.drop.sql meta.schema.sql
+--   ^^^^^^ keyword.other.noun.sql
+--          ^ meta.database-name.sql
+--            ^^^^^^^^ meta.statement.drop.sql keyword.other.sql
+--                    ^ punctuation.terminator.statement.sql - meta.statement
+
+-- DROP SCHEMA <schema name> , ... CASCADE
+DROP SCHEMA a, b CASCADE;
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
+--          ^ meta.database-name.sql
+--           ^ punctuation.separator.sequence.sql
+--             ^ meta.database-name.sql
+--               ^^^^^^^ meta.statement.drop.sql keyword.other.sql
+--                      ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- DROP SEQUENCE statements
 -- ----------------------------------------------------------------------------
 
