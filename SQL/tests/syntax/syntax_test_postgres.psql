@@ -15971,6 +15971,70 @@ DO $$ BEGIN exception := 1; x := 2; END; $$;
 --                          ^ variable.other.sql
 --                                  ^^^ keyword.control.flow.end.sql
 
+-- DECLARE <variable name> ALIAS FOR { $ <unsigned integer> | <variable name> }
+DO $$ DECLARE a ALIAS FOR $1; b ALIAS FOR c; r integer; BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql - meta.statement.declare
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql
+--                                                      ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
+--                                                                     ^^^^ meta.statement.do.sql meta.block.psql
+--                                                                         ^ - meta.statement - meta.block
+--            ^ variable.other.sql
+--              ^^^^^ keyword.other.noun.sql
+--                    ^^^ keyword.other.sql
+--                        ^^ variable.parameter.sql
+--                            ^ variable.other.sql
+--                              ^^^^^ keyword.other.noun.sql
+--                                    ^^^ keyword.other.sql
+--                                        ^ variable.other.sql
+--                                           ^ variable.other.sql
+--                                             ^^^^^^^ storage.type.sql
+
+-- DECLARE <variable name> ALIAS (incomplete)
+DO $$ DECLARE a ALIAS; b ALIAS FOR; r integer; BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql - meta.statement.declare
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql
+--                                             ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
+--                                                            ^^^^ meta.statement.do.sql meta.block.psql
+--                                                                ^ - meta.statement - meta.block
+--              ^^^^^ keyword.other.noun.sql
+--                   ^ punctuation.terminator.statement.sql
+--                     ^ variable.other.sql
+--                             ^^^ keyword.other.sql
+--                                ^ punctuation.terminator.statement.sql
+--                                  ^ variable.other.sql
+
+-- DECLARE <variable name> ALIAS FOR <variable name> (missing terminator)
+DO $$ DECLARE a ALIAS FOR c r integer; BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql - meta.statement.declare
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql
+--                                     ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
+--                                                    ^^^^ meta.statement.do.sql meta.block.psql
+--                                                        ^ - meta.statement - meta.block
+--                        ^ variable.other.sql
+--                          ^ variable.other.sql
+--                            ^^^^^^^ storage.type.sql
+--                                     ^^^^^ keyword.control.flow.begin.sql
+
+-- DECLARE <variable name> ALIAS FOR <positional parameter> (with a comment)
+DO $$ DECLARE a ALIAS FOR /* c */ $1; BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql - meta.statement.declare
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql
+--                                    ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
+--                                                   ^^^^ meta.statement.do.sql meta.block.psql
+--                                                       ^ - meta.statement - meta.block
+--                    ^^^ keyword.other.sql
+--                        ^^ comment.block.sql
+--                                ^^ variable.parameter.sql
+--                                    ^^^^^ keyword.control.flow.begin.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
 -- ----------------------------------------------------------------------------

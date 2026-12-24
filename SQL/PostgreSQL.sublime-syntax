@@ -4276,6 +4276,25 @@ contexts:
     # see <variable declaration>: [ CONSTANT ]
     - match: (?i:constant)\b
       scope: storage.modifier.psql
+    # <alias declaration> ::= <variable name> ALIAS FOR { <variable name> | <positional parameter> } ;
+    # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-ALIAS
+    - match: (?i:alias)\b
+      scope: keyword.other.noun.sql
+      set: pgsql-maybe-alias-target
+
+  pgsql-maybe-alias-target:
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-alias-target-name
+    - include: else-pop
+
+  pgsql-maybe-alias-target-name:
+    - meta_include_prototype: false
+    - include: comments
+    - include: pgsql-positional-parameters
+    - match: '{{identifier_begin}}'
+      set: [variable-name-meta, single-identifier]
+    - include: else-pop
 
 ###[ DO STATEMENTS ]###########################################################
 

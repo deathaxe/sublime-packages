@@ -1728,3 +1728,19 @@ DO $$ DECLARE {{ c }} CURSOR ({{ k }} integer, {{ v }} {{ t }}) FOR SELECT 1; BE
 --                                             ^^ variable.parameter.sql
 --                                                     ^^ support.type.sql
 --                                                              ^^^ keyword.other.sql
+
+-- DECLARE <variable name> ALIAS FOR <variable name> (interpolated names)
+DO $$ DECLARE {{ a }} ALIAS FOR {{ b }}; BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql - meta.statement.declare
+--    ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.interpolation
+--            ^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.interpolation.test
+--                   ^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.interpolation
+--                              ^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.interpolation.test
+--                                     ^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.interpolation
+--                                       ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
+--                                                      ^^^^ meta.statement.do.sql meta.block.psql
+--                                                          ^ - meta.statement - meta.block
+--            ^^ variable.other.sql
+--                              ^^ variable.other.sql
