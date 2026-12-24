@@ -19405,6 +19405,19 @@ WITH q AS MATERIALIZED (INSERT INTO t VALUES (1) RETURNING *)
 --                  ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.clause.with
 --                   ^ - meta.statement - meta.group
 
+-- <like predicate> ESCAPE E'\\' (the backslash in an <escape string constant>)
+SELECT a LIKE 'x\%y' ESCAPE E'\\' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                      ^ - meta.statement
+--              ^^ constant.character.escape.sql
+--                          ^^^^^ meta.string.escape.sql
+--                          ^ storage.type.string.sql
+--                           ^ punctuation.definition.string.begin.sql
+--                            ^^ constant.character.escape.sql
+--                              ^ punctuation.definition.string.end.sql
+--                                ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

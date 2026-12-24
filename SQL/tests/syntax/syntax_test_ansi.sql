@@ -18787,6 +18787,17 @@ SELECT 1;
 --^^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
 
+-- <like predicate> ESCAPE '''' (the quote as <escape character>)
+SELECT a LIKE 'x' ESCAPE '''' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                  ^ - meta.statement
+--                       ^^^^ meta.string.escape.sql string.quoted.single.sql
+--                       ^ punctuation.definition.string.begin.sql
+--                        ^^ constant.character.escape.sql
+--                          ^ punctuation.definition.string.end.sql
+--                            ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

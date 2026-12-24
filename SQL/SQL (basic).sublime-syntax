@@ -7590,6 +7590,14 @@ contexts:
     # (a lone backslash is handled by the slash branch, or escapes the quote;
     # ESCAPE '' is no escape character)
     - include: like-escape-prefixes
+    # ESCAPE '''' (the quote as <escape character>)
+    - match: ({{single_quote}})((?:{{single_quote}}){2})({{single_quote}})
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
     - match: ({{single_quote}})(?!{{backslash}})([^'])?({{single_quote}})(?!{{single_quote}})
       scope: meta.string.escape.sql string.quoted.single.sql
       captures:

@@ -4583,6 +4583,19 @@ contexts:
     - meta_prepend: true
     - include: pgsql-like-escape-strings
 
+  like-backslash-escape-character:
+    # ESCAPE E'\\'
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
+    - meta_prepend: true
+    - match: ((?i:E))({{single_quote}})((?:{{backslash}}){2})({{single_quote}})
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+        3: constant.character.escape.sql
+        4: punctuation.definition.string.end.sql
+      pop: 2
+
   maybe-like-pattern:
     # string ~~ E'pattern' (see <like operator>)
     - meta_prepend: true
