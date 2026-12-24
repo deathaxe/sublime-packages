@@ -9972,6 +9972,18 @@ DROP SPECIFIC;
 --   ^^^^^^^^ meta.statement.drop.sql meta.function.sql
 --           ^ punctuation.terminator.statement.sql - meta.statement - meta.function
 
+-- DROP FUNCTION <member name> - <column name> (an operator ends the member name)
+DROP FUNCTION f - a;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql meta.procedure-name.sql
+--             ^^^^^ - meta.function
+--   ^^^^^^^^ keyword.other.noun.sql
+--              ^ keyword.operator.arithmetic.sql
+--                ^ meta.column-name.sql
+--                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP METHOD statements
 -- ----------------------------------------------------------------------------

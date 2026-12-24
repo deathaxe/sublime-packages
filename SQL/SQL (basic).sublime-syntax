@@ -1481,7 +1481,7 @@ contexts:
       set: inside-function-signature
     # (inline: the function scope of a routine designator ends with the name, not with the
     # whitespace after it; comments may precede the data type list)
-    - match: (?=\s*[^\s(/#-])
+    - match: (?=\s*(?!\(|{{comment_begin}})\S)
       pop: 1
 
   inside-function-signature:
@@ -6424,9 +6424,7 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: inside-function-parameter-list
-    # (inline: comments may precede the parameters)
-    - match: (?=[^\s/#-])
-      pop: 1
+    - include: else-pop
 
   inside-function-parameter-list:
     - clear_scopes: 1

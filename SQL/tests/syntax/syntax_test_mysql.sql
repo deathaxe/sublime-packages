@@ -10485,6 +10485,18 @@ CREATE PROCEDURE p /* c */ (a int) SELECT 1;
 --                                         ^ - meta.statement - meta.function.body
 --                 ^^^^^^^ comment.block.sql
 
+-- CREATE PROCEDURE <procedure name> (incomplete) // SELECT <expression> // (custom delimiter)
+CREATE PROCEDURE p // SELECT 1 //
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+-- ^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql entity.name.function.sql
+--                 ^^ punctuation.terminator.mysql - meta
+--                    ^^^^^^^^ meta.statement.select.sql
+--                             ^^ punctuation.terminator.mysql - meta
+--     ^^^^^^^^^ keyword.other.noun.sql
+--                    ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -16564,6 +16576,18 @@ DROP FUNCTION IF EXISTS f;
 --               ^^^^^^ support.function.sql
 --                      ^ meta.procedure-name.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- DROP FUNCTION <function name> // SELECT <expression> // (custom delimiter)
+DROP FUNCTION f // SELECT 1 //
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+-- ^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql meta.procedure-name.sql
+--              ^^ punctuation.terminator.mysql - meta
+--                 ^^^^^^^^ meta.statement.select.sql
+--                          ^^ punctuation.terminator.mysql - meta
+--   ^^^^^^^^ keyword.other.noun.sql
+--                 ^^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP INDEX statements
