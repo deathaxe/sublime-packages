@@ -719,33 +719,32 @@ contexts:
     - include: mysql-drop-masking-policy
     - include: mysql-drop-resource-group
     - include: drop-server
-    - include: mysql-drop-tablespace
+    - include: mysql-alter-or-drop-tablespace
     - include: drop-sequence
 
   mysql-drop-target-prefixes:
     - match: \b(?i:masking)\b
       scope: meta.policy.sql keyword.other.noun.sql
       set: mysql-maybe-drop-masking-policy
+    # <drop spatial reference system statement> ::= DROP SPATIAL REFERENCE SYSTEM
+    #   [ IF EXISTS ] <srid>
+    # <srid> ::= <unsigned integer>
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-spatial-reference-system.html
     - match: \b(?i:spatial)\b
       scope: keyword.other.noun.sql
       set:
         - mysql-spatial-reference-system-meta
         - inside-drop-common-statement
-        - mysql-maybe-drop-srid
+        - mysql-maybe-number
         - maybe-if-exists-clause
         - mysql-maybe-reference-system-keyword
     - match: \b(?i:undo)\b
       scope: meta.tablespace.sql keyword.other.noun.sql
-      set: mysql-maybe-drop-undo-tablespace
+      set: mysql-maybe-undo-tablespace
 
   mysql-maybe-drop-masking-policy:
     - meta_content_scope: meta.policy.sql
     - include: mysql-drop-masking-policy
-    - include: else-pop
-
-  mysql-maybe-drop-undo-tablespace:
-    - meta_content_scope: meta.tablespace.sql
-    - include: mysql-drop-tablespace
     - include: else-pop
 
   inside-drop-common-statement:
@@ -834,16 +833,6 @@ contexts:
       pop: 1
     - include: else-pop
 
-###[ DDL DROP SPATIAL REFERENCE SYSTEM STATEMENTS ]############################
-
-  mysql-maybe-drop-srid:
-    # <drop spatial reference system statement> ::= DROP SPATIAL REFERENCE SYSTEM
-    #   [ IF EXISTS ] <srid>
-    # <srid> ::= <unsigned integer>
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-spatial-reference-system.html
-    - include: numbers
-    - include: else-pop
-
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
   inside-drop-table-statement:
@@ -852,19 +841,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/drop-table.html
     - meta_prepend: true
     - include: table-name-separators
-
-###[ DDL DROP TABLESPACE STATEMENTS ]##########################################
-
-  mysql-drop-tablespace:
-    # <drop tablespace statement> ::= DROP [ UNDO ] TABLESPACE <tablespace name>
-    #   [ ENGINE [ = ] <engine name> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-tablespace.html
-    - match: \b(?i:tablespace)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tablespace-meta
-        - mysql-inside-tablespace-statement
-        - maybe-other-name
 
 ###[ DDL ALTER STATEMENTS ]####################################################
 
@@ -877,7 +853,7 @@ contexts:
     - include: mysql-alter-library
     - include: mysql-alter-resource-group
     - include: mysql-alter-server
-    - include: mysql-alter-tablespace
+    - include: mysql-alter-or-drop-tablespace
     - include: mysql-alter-user
     - include: mysql-alter-view
     - include: alter-function
@@ -889,7 +865,7 @@ contexts:
       set: mysql-maybe-alter-duality-view
     - match: \b(?i:undo)\b
       scope: meta.tablespace.sql keyword.other.noun.sql
-      set: mysql-maybe-alter-undo-tablespace
+      set: mysql-maybe-undo-tablespace
 
   mysql-maybe-alter-duality-view:
     - meta_content_scope: meta.view.sql
@@ -898,9 +874,9 @@ contexts:
     - include: mysql-alter-view
     - include: else-pop
 
-  mysql-maybe-alter-undo-tablespace:
+  mysql-maybe-undo-tablespace:
     - meta_content_scope: meta.tablespace.sql
-    - include: mysql-alter-tablespace
+    - include: mysql-alter-or-drop-tablespace
     - include: else-pop
 
 ###[ DDL ALTER EVENT OR VIEW STATEMENTS ]######################################
@@ -1625,7 +1601,10 @@ contexts:
 
 ###[ DDL ALTER TABLESPACE STATEMENTS ]#########################################
 
-  mysql-alter-tablespace:
+  mysql-alter-or-drop-tablespace:
+    # <drop tablespace statement> ::= DROP [ UNDO ] TABLESPACE <tablespace name>
+    #   [ ENGINE [ = ] <engine name> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/drop-tablespace.html
     # <alter tablespace statement> ::= ALTER [ UNDO ] TABLESPACE <tablespace name>
     #   [ { ADD | DROP } DATAFILE <file name> ] [ INITIAL_SIZE [ = ] <expression> ] [ WAIT ]
     #   [ RENAME TO <tablespace name> ] [ SET { ACTIVE | INACTIVE } ]
@@ -1836,10 +1815,10 @@ contexts:
       set: expect-database-name
     - match: \b(?i:connection)\b
       scope: keyword.other.sql
-      set: mysql-maybe-explain-connection-id
+      set: mysql-maybe-number
     - include: else-pop
 
-  mysql-maybe-explain-connection-id:
+  mysql-maybe-number:
     - include: numbers
     - include: else-pop
 
@@ -2708,7 +2687,7 @@ contexts:
     - include: mysql-inside-administration-statement
 
   mysql-inside-install-set-clause:
-    # the variable assignments of a SET statement
+    # the variable assignments of a SET statement, without its meta scope
     - include: inside-set-statement
 
   mysql-inside-kill-statement:

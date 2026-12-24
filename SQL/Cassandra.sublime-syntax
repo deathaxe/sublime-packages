@@ -83,15 +83,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#index-types
     - include: cql-using-class-clauses
     # see <create index statement>: WITH OPTIONS = <map literal>
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - cql-inside-create-index-with-clause
-
-  cql-inside-create-index-with-clause:
-    - include: cql-with-option-list
-    - include: else-pop
+    - include: cql-option-list-with-clauses
 
   cql-inside-index-identifier:
     - meta_scope: meta.group.sql
@@ -120,15 +112,7 @@ contexts:
     #   WITH <options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#create-keyspace-statement
     - meta_prepend: true
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - cql-inside-keyspace-with-clause
-
-  cql-inside-keyspace-with-clause:
-    - include: cql-with-option-list
-    - include: else-pop
+    - include: cql-option-list-with-clauses
 
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
@@ -299,19 +283,11 @@ contexts:
 
   cql-inside-copy-statement:
     - meta_scope: meta.statement.copy.sql
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - cql-inside-copy-with-clause
-    - include: pop-before-statement-end
-    - include: sql-fragments
-
-  cql-inside-copy-with-clause:
     # <copy with clause> ::= WITH <option name> = <expression> [ AND ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
-    - include: cql-with-option-list
-    - include: else-pop
+    - include: cql-option-list-with-clauses
+    - include: pop-before-statement-end
+    - include: sql-fragments
 
   cql-maybe-copy-direction:
     # see <copy statement>: { FROM | TO } <file name>
@@ -353,25 +329,8 @@ contexts:
         - maybe-if-exists-clause
 
   cql-inside-alter-with-options-statement:
-    - include: cql-alter-with-clauses
+    - include: cql-option-list-with-clauses
     - include: inside-alter-common-statement
-
-  cql-alter-with-clauses:
-    # <alter with clause> ::= WITH { <options> | <role options> | <table options> }
-    # (ALTER KEYSPACE | ROLE | MATERIALIZED VIEW)
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - cql-inside-alter-with-clause
-
-  cql-inside-alter-with-clause:
-    # see <alter with clause>
-    - include: cql-with-option-list
-    - include: else-pop
 
 ###[ DDL ALTER ROLE STATEMENTS ]###############################################
 
@@ -379,7 +338,7 @@ contexts:
     # <alter role statement> ::= ALTER ROLE [ IF EXISTS ] <role name> WITH <role options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
     - meta_prepend: true
-    - include: cql-alter-with-clauses
+    - include: cql-option-list-with-clauses
 
 ###[ DDL ALTER SCHEMA STATEMENTS ]#############################################
 
@@ -387,7 +346,7 @@ contexts:
     # <alter keyspace statement> ::= ALTER KEYSPACE [ IF EXISTS ] <keyspace name> WITH <options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
     - meta_prepend: true
-    - include: cql-alter-with-clauses
+    - include: cql-option-list-with-clauses
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
 
@@ -401,11 +360,7 @@ contexts:
     #   | WITH <options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
     - meta_prepend: true
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - cql-inside-alter-table-with-clause
+    - include: cql-option-list-with-clauses
     - include: alter-rename-clause
 
   alter-column-action:
@@ -413,10 +368,6 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
     - meta_prepend: true
     - include: cql-column-masks
-
-  cql-inside-alter-table-with-clause:
-    - include: cql-with-option-list
-    - include: else-pop
 
 ###[ DDL ALTER TYPE STATEMENTS ]###############################################
 
@@ -879,6 +830,22 @@ contexts:
         - expect-column-name
 
 ###[ WITH EXPRESSIONS ]########################################################
+
+  cql-option-list-with-clauses:
+    # <option list with clause> ::= WITH { <options> | <role options> | <table options> }
+    # (CREATE INDEX | KEYSPACE, ALTER KEYSPACE | MATERIALIZED VIEW | ROLE | TABLE, COPY)
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - cql-inside-with-clause
+
+  cql-inside-with-clause:
+    - include: cql-with-option-list
+    - include: else-pop
 
   cql-with-option-list:
     - include: cql-with-option-items

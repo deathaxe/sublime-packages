@@ -1643,12 +1643,9 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - role-meta
-        - inside-drop-role-statement
+        - maybe-role-name-list
         - expect-role-name
         - maybe-if-exists-clause
-
-  inside-drop-role-statement:
-    - include: maybe-role-name-list
 
 ###[ DDL DROP SCHEMA STATEMENTS ]##############################################
 
@@ -7462,13 +7459,8 @@ contexts:
       set:
         - maybe-table-alias
         - maybe-function-call-argument-list
-        - table-valued-function-name-meta
+        - routine-name-meta
         - single-identifier
-
-  table-valued-function-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: support.function.sql
-    - include: immediately-pop
 
   table-subquery:
     # <derived table> ::= <query expression group>

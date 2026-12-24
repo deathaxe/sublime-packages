@@ -968,17 +968,13 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push:
-        - tsql-maybe-endpoint-option-group
+        - tsql-maybe-with-group
         - tsql-maybe-endpoint-protocol-value
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push:
-        - tsql-maybe-endpoint-option-group
+        - tsql-maybe-with-group
         - tsql-maybe-endpoint-payload-value
-
-  tsql-maybe-endpoint-option-group:
-    - include: tsql-with-group
-    - include: else-pop
 
   tsql-maybe-endpoint-payload-value:
     # see <create endpoint statement>: FOR { TSQL | SERVICE_BROKER | DATABASE_MIRRORING }
@@ -1186,7 +1182,7 @@ contexts:
     # (a value ends at the next word: ACTION, WHERE)
     - match: =
       scope: keyword.operator.assignment.sql
-      push: tsql-maybe-event-session-attribute-value
+      push: tsql-maybe-literal-value
     - include: tsql-with-simple-option-list
 
   tsql-maybe-event-session-action-group:
@@ -1205,12 +1201,6 @@ contexts:
     - include: comma-separators
     - include: reserved-words
     - include: other-names
-
-  tsql-maybe-event-session-attribute-value:
-    # <event session attribute value> ::= <numeric literal> | <string literal>
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
-    - include: literals-and-variables
-    - include: else-pop
 
   tsql-maybe-event-keyword:
     - match: \b(?i:event)\b
@@ -3220,12 +3210,9 @@ contexts:
     - match: \b(?i:collection)\b
       scope: keyword.other.noun.sql
       set:
-        - tsql-inside-create-xml-schema-collection-statement
+        - inside-create-common-statement
         - expect-other-creation-name
     - include: else-pop
-
-  tsql-inside-create-xml-schema-collection-statement:
-    - include: inside-create-common-statement
 
   tsql-xml-schema-collection-meta:
     - meta_include_prototype: false
@@ -6120,17 +6107,16 @@ contexts:
     - meta_scope: meta.group.sql
     - match: '='
       scope: keyword.operator.assignment.sql
-      push: tsql-maybe-bulk-insert-option-value
     - include: tsql-inside-with-group
-
-  tsql-maybe-bulk-insert-option-value:
-    - include: literals-and-variables
-    - include: else-pop
 
   tsql-maybe-bulk-insert-keyword:
     - match: \b(?i:insert)\b
       scope: keyword.other.verb.sql
       pop: 1
+    - include: else-pop
+
+  tsql-maybe-literal-value:
+    - include: literals-and-variables
     - include: else-pop
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
