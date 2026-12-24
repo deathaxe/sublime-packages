@@ -26471,6 +26471,25 @@ SELECT a LIKE ANY (b[1:2]), a ~ ANY (c[3:4]), d LIKE e[5:6] FROM t;
 --                                                      ^ keyword.operator.range.psql
 --                                                          ^^^^ keyword.other.sql
 
+-- SELECT JSON_OBJECT ( <expression> :: <data type> : <host parameter name> , <expression> : <host parameter name> :: <data type> )
+SELECT JSON_OBJECT('a'::text : :x, 'b' : :y::int);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                    ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                    ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                               ^ - meta.statement - meta.function-call - meta.group
+--                    ^^ keyword.operator.cast.psql
+--                      ^^^^ storage.type.sql
+--                           ^^^^ - storage.type
+--                             ^^ variable.parameter.sql
+--                                       ^^ variable.parameter.sql
+--                                         ^^^^^ - variable.parameter
+--                                           ^^^ storage.type.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

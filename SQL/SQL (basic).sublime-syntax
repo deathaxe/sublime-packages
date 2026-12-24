@@ -5805,7 +5805,10 @@ contexts:
     # <JSON aggregate function> ::= <JSON object aggregate constructor>
     #   | <JSON array aggregate constructor>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-aggregate-function
-    - match: \b(?i:json_(?:object|array)agg)(?=\s*\()
+    - match: \b(?i:json_objectagg)(?=\s*\()
+      scope: support.function.aggregate.sql
+      push: maybe-json-object-argument-list
+    - match: \b(?i:json_arrayagg)(?=\s*\()
       scope: support.function.aggregate.sql
       push: maybe-json-function-argument-list
     # <listagg set function> ::= LISTAGG ( [ <set quantifier> ] <expression> ,
@@ -5954,7 +5957,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-exists-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-API-common-syntax
     # https://www.postgresql.org/docs/current/functions-json.html
-    - match: \b(?i:json(?:_(?:object|array|value|query|exists|table|serialize|scalar))?)(?=\s*\()
+    - match: \b(?i:json_object)(?=\s*\()
+      scope: support.function.sql
+      push: maybe-json-object-argument-list
+    - match: \b(?i:json(?:_(?:array|value|query|exists|table|serialize|scalar))?)(?=\s*\()
       scope: support.function.sql
       push: maybe-json-function-argument-list
     # <character position expression> ::= POSITION ( <expression> IN
@@ -6089,6 +6095,56 @@ contexts:
         1: keyword.other.sql
         2: keyword.other.sql
       pop: 1
+    - include: else-pop
+
+  maybe-json-object-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-json-object-argument-list
+        - maybe-json-name
+    - include: else-pop
+
+  inside-json-object-argument-list:
+    # <JSON object aggregate constructor> ::= JSON_OBJECTAGG ( <JSON name and value>
+    #   [ <JSON constructor null clause> ] [ <JSON key uniqueness constraint> ]
+    #   [ <JSON output clause> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-object-aggregate-constructor
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - match: ','
+      scope: punctuation.separator.arguments.sql
+      push: maybe-json-name
+    # <JSON name and value> ::= [ KEY ] <JSON name> VALUE <expression>
+    #   | <JSON name> : <expression>
+    # <JSON name> ::= <expression>
+    # (a colon before a name begins a <host parameter name>, unless it follows a <JSON name>)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-name-and-value
+    - match: \b(?i:key)\b(?!:|\s*:(?!{{simple_identifier_begin}}))
+      scope: keyword.other.sql
+      push: maybe-host-parameter
+    - match: \b(?i:value)\b
+      scope: keyword.other.sql
+      push: inside-json-object-value
+    # (no cast operator, e.g. JSON_OBJECT('a'::text : 1))
+    - match: ':(?!:)'
+      scope: punctuation.separator.key-value.sql
+      push: inside-json-object-value
+    - include: json-function-arguments
+    - include: reserved-words
+
+  inside-json-object-value:
+    - include: pop-before-next-item
+    - include: pop-before-terminator
+    - include: json-function-arguments
+    - include: reserved-words
+
+  maybe-json-name:
+    # (at the beginning of an argument VALUE is no keyword)
+    - include: host-parameter
+    - match: (?=\b(?i:value)\b)
+      set: [maybe-operator, column-name-meta, single-identifier]
     - include: else-pop
 
   maybe-normalize-argument-list:
@@ -6391,23 +6447,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
-    - include: named-arguments
-    # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
-    #   [ <JSON input clause> ] [ <JSON output clause> ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
-    - include: select-statements
-    # <JSON object aggregate constructor> ::= JSON_OBJECTAGG ( <JSON name and value>
-    #   [ <JSON constructor null clause> ] [ <JSON key uniqueness constraint> ]
-    #   [ <JSON output clause> ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-object-aggregate-constructor
-    # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <expression>
-    #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
-    #   [ <JSON output clause> ] )
-    # <JSON array aggregate order by clause> ::= ORDER BY <sort specification list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
-    - include: sort-order-keywords
-    - include: json-clauses
-    - include: expressions-or-column-names
+    - include: json-function-arguments
     - include: reserved-words
 
   function-call-argument-list-end:
@@ -6419,6 +6459,21 @@ contexts:
   function-call-argument-separators:
     - match: ','
       scope: punctuation.separator.arguments.sql
+
+  json-function-arguments:
+    - include: named-arguments
+    # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
+    #   [ <JSON input clause> ] [ <JSON output clause> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
+    - include: select-statements
+    # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <expression>
+    #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
+    #   [ <JSON output clause> ] )
+    # <JSON array aggregate order by clause> ::= ORDER BY <sort specification list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
+    - include: sort-order-keywords
+    - include: json-clauses
+    - include: expressions-or-column-names
 
   named-arguments:
     # <named argument specification> ::= <parameter name> => <named argument SQL argument>
@@ -8760,7 +8815,6 @@ contexts:
     # <JSON table nested columns> ::= NESTED [ PATH ] <JSON path specification>
     #   [ AS <path name> ] <JSON table columns clause>
     # <JSON table plan clause> ::= <JSON table specific plan> | <JSON table default plan>
-    # (KEY ... VALUE: see <JSON name and value>)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-passing-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-input-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-representation
@@ -8808,11 +8862,6 @@ contexts:
       push:
         - without-clause-meta
         - inside-json-with-clause
-    # <JSON name and value> ::= [ KEY ] <JSON name> VALUE <expression>
-    #   | <JSON name> : <expression>
-    # <JSON name> ::= <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-name-and-value
-    - include: key-value-separators
 
   inside-json-with-clause:
     # <json with clause> ::= <JSON query wrapper behavior> WRAPPER
@@ -8862,11 +8911,6 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
-
-  key-value-separators:
-    # (no cast operator, e.g. JSON_OBJECT('a': b::int))
-    - match: ':(?!:)'
-      scope: punctuation.separator.key-value.sql
 
   maybe-json-clause-keyword:
     - match: \b{{json_clause_arguments}}\b
@@ -9000,6 +9044,10 @@ contexts:
       scope: keyword.other.sql
     - include: reserved-words
     - include: other-names
+
+  key-value-separators:
+    - match: ':'
+      scope: punctuation.separator.key-value.sql
 
 ###[ ON TABLE NAME CLAUSES ]###################################################
 
@@ -11083,6 +11131,10 @@ contexts:
     - meta_scope: variable.parameter.sql
     - include: inside-unquoted-identifier-part
 
+  maybe-host-parameter:
+    - include: host-parameter
+    - include: else-pop
+
   maybe-parameter:
     - meta_include_prototype: false
     - include: host-parameter
@@ -11345,7 +11397,7 @@ variables:
   json_behavior_events: (?i:null|empty|error)
   json_clause_arguments: (?i:array|object|ordinality)
   json_clause_keywords: |-
-    (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
+    (?xi: passing | path | (?: absent | error ) (?= \s+ on \b ) )
   json_wrapper_modifiers: (?i:conditional|unconditional|array)
   # words behind the data type of an unnamed parameter
   data_type_suffixes: (?i:array|as|collate|default|multiset|order|result)

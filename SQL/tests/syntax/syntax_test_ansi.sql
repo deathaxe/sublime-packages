@@ -20986,6 +20986,175 @@ SELECT ARRAY_AGG(a ORDER BY b), JSON_ARRAYAGG(c ABSENT ON NULL), JSON_OBJECTAGG(
 --                                              ^^^^^^ keyword.other.sql
 --                                                                                ^^^^^ keyword.other.sql
 
+-- SELECT JSON_OBJECT ( KEY <host parameter name> VALUE <host parameter name> , <host parameter name> : <host parameter name> , ... )
+SELECT JSON_OBJECT(KEY :k VALUE :v, :a : :b, 'c' : 1 + :d, e:f), JSON_OBJECTAGG(:g : :h);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                              ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                             ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                      ^ - meta.statement - meta.function-call - meta.group
+--                 ^^^ keyword.other.sql
+--                     ^^ variable.parameter.sql
+--                        ^^^^^ keyword.other.sql
+--                              ^^ variable.parameter.sql
+--                                  ^^ variable.parameter.sql
+--                                       ^^ variable.parameter.sql
+--                                                     ^^ variable.parameter.sql
+--                                                          ^^ - variable.parameter
+--                                                                              ^^ variable.parameter.sql
+--                                                                                   ^^ variable.parameter.sql
+
+-- SELECT JSON_OBJECT ( <column name> : <column name> , ... ) , JSON_VALUE ( <column name> , ... ) (named like the keywords)
+SELECT JSON_OBJECT(key : value, 'a' : key), JSON_VALUE(value, '$.a'), JSON_ARRAY(key);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                 ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                        ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                          ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                    ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                            ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                  ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                              ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                   ^ - meta.statement - meta.function-call - meta.group
+--                 ^^^ meta.column-name.sql - keyword
+--                     ^ punctuation.separator.key-value.sql
+--                       ^^^^^ meta.column-name.sql - keyword
+--                                  ^ punctuation.separator.key-value.sql
+--                                    ^^^ meta.column-name.sql - keyword
+--                                                     ^^^^^ meta.column-name.sql - keyword
+--                                                                               ^^^ meta.column-name.sql - keyword
+
+-- SELECT JSON_VALUE ( <host parameter name> , <host parameter name> DEFAULT <host parameter name> ON EMPTY ) , JSON_ARRAY ( <host parameter name> )
+SELECT JSON_VALUE(:doc, :path DEFAULT :x ON EMPTY), JSON_ARRAY(:a, :b);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                  ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                    ^ - meta.statement - meta.function-call - meta.group
+--                ^^^^ variable.parameter.sql
+--                      ^^^^^ variable.parameter.sql
+--                            ^^^^^^^ keyword.other.sql
+--                                    ^^ variable.parameter.sql
+--                                       ^^ keyword.other.sql
+--                                                             ^^ variable.parameter.sql
+--                                                                 ^^ variable.parameter.sql
+
+-- ... JSON_TABLE ( <host parameter name> , ... COLUMNS ( ... DEFAULT <host parameter name> ON EMPTY ) )
+SELECT * FROM JSON_TABLE(:doc, '$' COLUMNS (a int PATH '$.a' DEFAULT :x ON EMPTY));
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                      ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
+--                                         ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                                ^ - meta.statement - meta.function-call - meta.group
+--                       ^^^^ variable.parameter.sql
+--                                                                   ^^ variable.parameter.sql
+--                                                                      ^^ keyword.other.sql
+
+-- SELECT JSON_OBJECT ( <JSON name> : <newline> <host parameter name> , <newline> <host parameter name> : ... )
+SELECT JSON_OBJECT('a' :
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                    ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+  :b,
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+--^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--^^ variable.parameter.sql
+--  ^ punctuation.separator.arguments.sql
+  :c : 1);
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+--^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--       ^ - meta.statement - meta.function-call - meta.group
+--^^ variable.parameter.sql
+--   ^ punctuation.separator.key-value.sql
+
+-- SELECT JSON_OBJECT ( <JSON name> : (incomplete)
+SELECT JSON_OBJECT('a' : ;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                       ^ - meta.statement - meta.function-call - meta.group
+--                     ^ punctuation.separator.key-value.sql
+
+-- SELECT JSON_OBJECT ( <JSON name> : ) (incomplete)
+SELECT JSON_OBJECT('a' : , 'b' : ), JSON_OBJECT(KEY), a;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                    ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                  ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                             ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                  ^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                     ^ - meta.statement
+--                       ^ punctuation.separator.arguments.sql
+--                             ^ punctuation.separator.key-value.sql
+--                               ^ punctuation.section.arguments.end.sql
+--                                              ^^^ keyword.other.sql
+--                                                 ^ punctuation.section.arguments.end.sql
+--                                                    ^ meta.column-name.sql
+
+-- SELECT JSON_OBJECTAGG ( <column name> : <column name> ) (without whitespace, named like the keywords)
+SELECT JSON_OBJECTAGG(key:value), JSON_OBJECT(key VALUE key FORMAT JSON NULL ON NULL);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                   ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                              ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                   ^ - meta.statement - meta.function-call - meta.group
+--                    ^^^ meta.column-name.sql - keyword
+--                       ^ punctuation.separator.key-value.sql
+--                        ^^^^^ meta.column-name.sql - keyword - variable
+--                                                ^^^^^ keyword.other.sql
+--                                                      ^^^ meta.column-name.sql - keyword
+--                                                          ^^^^^^ keyword.other.sql
+--                                                                 ^^^^ keyword.other.sql
+--                                                                           ^^ keyword.other.sql
+
+-- SELECT JSON_OBJECT ( <JSON name> : <reserved word> ) (incomplete)
+SELECT JSON_OBJECT('a' : JOIN), b;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                    ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                            ^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                               ^ - meta.statement
+--                       ^^^^ keyword.other.sql
+--                           ^ punctuation.section.arguments.end.sql
+--                              ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

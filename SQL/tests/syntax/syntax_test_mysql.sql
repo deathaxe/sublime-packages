@@ -25812,6 +25812,25 @@ SELECT BIT_AND(a), STD(b), STDDEV(DISTINCT c), VARIANCE(d), variance FROM t;
 --                                ^^^^^^^^ keyword.other.sql
 --                                                          ^^^^^^^^ meta.column-name.sql - support
 
+-- SELECT JSON_OBJECT ( <expression> , <column name> , ... ) (named like the keyword)
+SELECT JSON_OBJECT('a', value, 'b', value + 1), JSON_OBJECT(value);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                    ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                            ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                         ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                ^ - meta.statement - meta.function-call - meta.group
+--                      ^^^^^ meta.column-name.sql - keyword
+--                                  ^^^^^ meta.column-name.sql - keyword
+--                                        ^ keyword.operator.arithmetic.sql
+--                                                          ^^^^^ meta.column-name.sql - keyword
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

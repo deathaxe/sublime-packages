@@ -31789,6 +31789,20 @@ SELECT STDEV(a), STDEVP(b), VAR(c), CHECKSUM_AGG(d), COUNT_BIG(*), APPROX_COUNT_
 --                                                                                                     ^ - meta.statement
 --                                                                                           ^^^ meta.column-name.sql - support
 
+-- SELECT JSON_VALUE ( <column name> , <JSON path specification> ) (column of OPENJSON)
+SELECT JSON_VALUE(value, '$.a') FROM OPENJSON(@doc);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--               ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                       ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                             ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                   ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                           ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                 ^ - meta.statement - meta.function-call - meta.group
+--                ^^^^^ meta.column-name.sql - keyword
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
