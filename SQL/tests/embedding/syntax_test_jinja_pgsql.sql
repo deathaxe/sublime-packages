@@ -1385,3 +1385,13 @@ ALTER TYPE t ALTER ATTRIBUTE {{ a }} TYPE {{ b }};
 --                           ^^^^^^^ meta.column-name.sql meta.interpolation.test
 --                                   ^^^^ keyword.other.sql
 --                                        ^^^^^^^ support.type.sql meta.interpolation.test
+
+-- (outputs as values of database options)
+CREATE DATABASE {{ d }} ENCODING /* c */ u{{ e }}/* c */ LOCALE_PROVIDER {{ p }} TEMPLATE = {{ t }};
+--              ^^^^^^^ entity.name.struct.database.sql meta.interpolation.test
+--                               ^^^^^^^ comment.block.sql
+--                                       ^ constant.other.sql
+--                                        ^^^^^^^ constant.other.sql meta.interpolation.test
+--                                               ^^^^^^^ comment.block.sql - constant
+--                                                                       ^^^^^^^ constant.other.sql meta.interpolation.test
+--                                                                                          ^^^^^^^ meta.database-name.sql meta.interpolation.test

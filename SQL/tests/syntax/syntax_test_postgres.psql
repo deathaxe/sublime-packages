@@ -361,6 +361,31 @@ ALTER DATABASE d SET work_mem FROM;
 --                            ^^^^ keyword.other.sql
 --                                ^ punctuation.terminator.statement.sql
 
+-- ALTER DATABASE <database name> ALLOW_CONNECTIONS = <boolean literal> CONNECTION LIMIT = <connection limit>
+--   IS_TEMPLATE <boolean literal>
+ALTER DATABASE d ALLOW_CONNECTIONS = off CONNECTION LIMIT = -1 IS_TEMPLATE on;
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.schema
+--             ^ meta.database-name.sql
+--               ^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                 ^ keyword.operator.assignment.sql
+--                                   ^^^ constant.language.boolean.false.sql
+--                                       ^^^^^^^^^^ variable.parameter.sql
+--                                                  ^^^^^ variable.parameter.sql
+--                                                        ^ keyword.operator.assignment.sql
+--                                                          ^ keyword.operator.arithmetic.sql
+--                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                             ^^^^^^^^^^^ variable.parameter.sql
+--                                                                         ^^ constant.language.boolean.true.sql
+
+-- ALTER DATABASE <database name> IS_TEMPLATE (incomplete) CONNECTION LIMIT <connection limit>
+ALTER DATABASE d IS_TEMPLATE CONNECTION LIMIT 5;
+--               ^^^^^^^^^^^ variable.parameter.sql
+--                           ^^^^^^^^^^ variable.parameter.sql
+--                                      ^^^^^ variable.parameter.sql
+--                                             ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER DEFAULT PRIVILEGES statements
 -- ----------------------------------------------------------------------------
@@ -5892,6 +5917,33 @@ CREATE DATABASE d CONNECTION LIMIT 5;
 --                           ^^^^^ variable.parameter.sql
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <database name> ENCODING <encoding> TEMPLATE = <database name> LOCALE_PROVIDER = <locale provider>
+--   BUILTIN_LOCALE <locale> STRATEGY = <strategy> ALLOW_CONNECTIONS = <boolean literal>
+CREATE DATABASE d ENCODING utf8 TEMPLATE = t LOCALE_PROVIDER = builtin
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.clause
+--              ^ entity.name.struct.database.sql
+--                ^^^^^^^^ variable.parameter.sql
+--                         ^^^^ constant.other.sql
+--                              ^^^^^^^^ variable.parameter.sql
+--                                       ^ keyword.operator.assignment.sql
+--                                         ^ meta.database-name.sql
+--                                           ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                           ^ keyword.operator.assignment.sql
+--                                                             ^^^^^^^ constant.other.sql
+  BUILTIN_LOCALE 'C' STRATEGY = "file_copy" ALLOW_CONNECTIONS = off IS_TEMPLATE DEFAULT;
+--^^^^^^^^^^^^^^ variable.parameter.sql
+--               ^^^ meta.string.sql string.quoted.single.sql
+--                   ^^^^^^^^ variable.parameter.sql
+--                            ^ keyword.operator.assignment.sql
+--                               ^^^^^^^^^ constant.other.sql
+--                                          ^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                            ^ keyword.operator.assignment.sql
+--                                                              ^^^ constant.language.boolean.false.sql
+--                                                                  ^^^^^^^^^^^ variable.parameter.sql
+--                                                                              ^^^^^^^ constant.language.default.sql
+--                                                                                     ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements

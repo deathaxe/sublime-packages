@@ -989,7 +989,7 @@ contexts:
     #   [ TABLESPACE [ = ] <tablespace name> ] [ ALLOW_CONNECTIONS [ = ] <boolean literal> ]
     #   [ CONNECTION LIMIT [ = ] <connection limit> ] [ IS_TEMPLATE [ = ] <boolean literal> ]
     #   [ OID [ = ] <unsigned integer> ]
-    # <encoding> ::= <string literal>
+    # <encoding> ::= <string literal> | <identifier>
     # <strategy> ::= <identifier>
     # https://www.postgresql.org/docs/current/sql-createdatabase.html
     - meta_prepend: true
@@ -1019,8 +1019,13 @@ contexts:
 
   pgsql-alter-database-options:
     - include: pgsql-connection-limit-clauses
+    - match: \b(?i:template)\b
+      scope: variable.parameter.sql
+      push: pgsql-option-database-name
     - match: \b{{database_options}}\b
       scope: variable.parameter.sql
+      push: pgsql-maybe-database-option-value
+    - include: onoff-constants
 
   pgsql-connection-limit-clauses:
     # <connection limit clause> ::= CONNECTION LIMIT [ = ] <connection limit>
@@ -1034,8 +1039,34 @@ contexts:
   pgsql-maybe-connection-limit-keyword:
     - match: \b(?i:limit)\b
       scope: variable.parameter.sql
-      pop: 1
+      set: pgsql-maybe-connection-limit-sign
     - include: else-pop
+
+  pgsql-maybe-connection-limit-sign:
+    - include: equals-assignment-operators
+    - include: sign-operators
+    - include: else-pop
+
+  pgsql-maybe-database-option-value:
+    # [ = ] { <identifier> | <expression> } (constants, numbers and strings: the enclosing context)
+    - meta_include_prototype: false
+    - include: comments
+    - include: equals-assignment-operators
+    - match: (?!\b(?:{{database_options}}|{{database_option_constants}}|(?i:connection))\b){{identifier_begin}}
+      set:
+        - pgsql-database-option-value-meta
+        - identifier-part
+    - include: else-pop
+
+  pgsql-database-option-value-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.other.sql
+    - include: immediately-pop
+
+  pgsql-option-database-name:
+    - meta_include_prototype: false
+    - include: equals-assignment-operators
+    - include: expect-database-name
 
   pgsql-option-user-name:
     - meta_include_prototype: false
@@ -6057,9 +6088,11 @@ variables:
 ###[ DATA DEFINITION ]#########################################################
 
   column_storage_modes: (?i:plain|external|extended|main)
+  database_option_constants: (?i:true|false|on|off|default)
   database_options: |-
-    (?xi: template | encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
-    | icu_locale | icu_rules | collation_version | allow_connections | is_template | oid )
+    (?xi: encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype | builtin_locale
+    | icu_locale | icu_rules | collation_version | allow_connections | connection_limit
+    | is_template | oid )
   enable_disable_actions: (?i:enable|disable|force)
   extension_options: (?i:cascade|restrict)
   fdw_function_kinds: (?i:handler|validator|connection)
