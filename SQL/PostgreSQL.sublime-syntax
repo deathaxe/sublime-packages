@@ -492,7 +492,7 @@ contexts:
 
   pgsql-options-clauses:
     # <options clause> ::= OPTIONS ( [ ADD | SET | DROP ] <option name> [ <expression> ] [ , ... ] )
-    # (CREATE | ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
+    # (CREATE | ALTER FOREIGN DATA WRAPPER | FOREIGN TABLE | SERVER | USER MAPPING)
     # https://www.postgresql.org/docs/current/sql-alterserver.html
     - match: \b(?i:options)\b
       scope: keyword.other.sql
@@ -672,7 +672,7 @@ contexts:
 
   pgsql-server-clauses:
     # <server clause> ::= SERVER <server name>
-    # (CREATE | ALTER SUBSCRIPTION, CREATE | ALTER | DROP USER MAPPING)
+    # (CREATE | ALTER SUBSCRIPTION, CREATE | ALTER | DROP USER MAPPING, CREATE FOREIGN TABLE)
     # https://www.postgresql.org/docs/current/sql-createusermapping.html
     - match: \b(?i:server)\b
       scope: keyword.other.noun.sql
@@ -1314,6 +1314,11 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-TABLESPACE
     - include: pgsql-tablespace-noun-clauses
     - include: pgsql-access-method-clauses
+    # <create foreign table statement> ::= CREATE FOREIGN TABLE [ IF NOT EXISTS ] <table name> ...
+    #   <server clause> [ <options clause> ]
+    # https://www.postgresql.org/docs/current/sql-createforeigntable.html
+    - include: pgsql-server-clauses
+    - include: pgsql-options-clauses
 
   create-query-expression:
     # <create table as execute statement> ::= CREATE [ <persistence mode> ] TABLE <table name> ...
@@ -4578,7 +4583,7 @@ contexts:
   column-modifiers:
     # <column definition> ::= <column name> <data type>
     #   [ STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT } ]
-    #   [ COMPRESSION <compression method> ] [ COLLATE <collation name> ]
+    #   [ COMPRESSION <compression method> ] [ <options clause> ] [ COLLATE <collation name> ]
     #   [ <column constraint> ... ]
     # https://www.postgresql.org/docs/current/sql-createtable.html
     - meta_prepend: true
@@ -4588,6 +4593,7 @@ contexts:
     - match: \b(?i:compression)\b
       scope: variable.parameter.sql
       push: pgsql-maybe-column-compression-method
+    - include: pgsql-options-clauses
     # <exclusion constraint definition> ::= EXCLUDE [ USING <index method name> ]
     #   ( <exclusion element> WITH <operator> [ , ... ] ) <index parameters>
     #   [ WHERE ( <predicate> ) ]

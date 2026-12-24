@@ -12700,6 +12700,38 @@ CREATE TABLE t () INHERITS;
 --                ^^^^^^^^ keyword.other.psql
 --                        ^ punctuation.terminator.statement.sql - meta.statement
 
+-- CREATE FOREIGN TABLE <table name> ( <column name> <data type> OPTIONS ( <option name> <string literal> ) NOT NULL ,
+--   <column name> <data type> ) SERVER <server name> OPTIONS ( <option name> <string literal> , ... )
+CREATE FOREIGN TABLE t (a int OPTIONS (b 'c') NOT NULL, options int) SERVER s OPTIONS (d 'e', f 'g');
+--^^^^^ - meta.table
+--     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                    ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call
+--                                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                   ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group - meta.function-call
+--                                                                                    ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                            ^^^^^^^ keyword.other.sql
+--                                     ^ variable.parameter.sql
+--                                       ^^^ meta.string.sql string.quoted.single.sql
+--                                            ^^^ keyword.operator.logical.sql
+--                                                ^^^^ constant.language.null.sql
+--                                                      ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                              ^^^ storage.type.sql
+--                                                                   ^^^^^^ keyword.other.noun.sql
+--                                                                          ^ meta.other-name.sql
+--                                                                            ^^^^^^^ keyword.other.sql
+--                                                                                     ^ variable.parameter.sql
+--                                                                                            ^ variable.parameter.sql
+--                                                                                                  ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE FOREIGN TABLE <table name> PARTITION OF <table name> DEFAULT SERVER <server name>
+CREATE FOREIGN TABLE t PARTITION OF p DEFAULT SERVER s;
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
+--                                  ^ meta.table-name.sql
+--                                    ^^^^^^^ constant.language.default.sql
+--                                            ^^^^^^ keyword.other.noun.sql
+--                                                   ^ meta.other-name.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
