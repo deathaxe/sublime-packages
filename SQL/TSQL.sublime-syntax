@@ -2825,18 +2825,6 @@ contexts:
     - meta_scope: meta.security-policy.sql
     - include: immediately-pop
 
-###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
-
-  sequence-options:
-    # <create sequence statement> ::= CREATE SEQUENCE [ <schema name> . ] <sequence name>
-    #   [ AS <data type> ] [ START WITH <constant> ] [ INCREMENT BY <constant> ]
-    #   [ MINVALUE [ <constant> ] | NO MINVALUE ] [ MAXVALUE [ <constant> ] | NO MAXVALUE ]
-    #   [ CYCLE | NO CYCLE ] [ CACHE [ <constant> ] | NO CACHE ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:cache)\b
-      scope: variable.parameter.sql
-
 ###[ DDL CREATE SERVICE STATEMENTS ]###########################################
 
   tsql-create-service:

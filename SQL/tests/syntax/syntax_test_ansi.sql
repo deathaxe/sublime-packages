@@ -1277,6 +1277,18 @@ ALTER SEQUENCE s MINVALUE 0 NO MAXVALUE CYCLE;
 --                                      ^^^^^ storage.modifier.sql
 --                                           ^ punctuation.terminator.statement.sql
 
+-- ALTER SEQUENCE <sequence generator name> MINVALUE <signed numeric literal> MAXVALUE <signed numeric literal> CYCLE
+ALTER SEQUENCE s MINVALUE -5 MAXVALUE +5 CYCLE;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                                            ^ - meta.statement - meta.sequence
+--               ^^^^^^^^ variable.parameter.sql
+--                        ^ keyword.operator.arithmetic.sql
+--                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^^^^^^^^ variable.parameter.sql
+--                                    ^ keyword.operator.arithmetic.sql
+--                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                       ^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLE statements
 -- ----------------------------------------------------------------------------

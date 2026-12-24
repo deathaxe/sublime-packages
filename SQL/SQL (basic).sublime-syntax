@@ -609,6 +609,10 @@ contexts:
     #   | NO MINVALUE
     # <sequence generator min value> ::= <numeric literal>
     # <sequence generator cycle option> ::= CYCLE | NO CYCLE
+    # <sequence cache option> ::= CACHE [ <cache> ] | NO CACHE
+    # <cache> ::= <unsigned integer>
+    # (not ISO: MySQL, PostgreSQL, T-SQL)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-sequence-transact-sql
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#common-sequence-generator-options
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#common-sequence-generator-option
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sequence-generator-start-with-option
@@ -1882,7 +1886,9 @@ contexts:
         - maybe-if-exists-clause
 
   inside-alter-sequence-statement:
+    - include: as-data-type-clauses
     - include: sequence-options
+    - include: sign-operators
     - include: inside-alter-common-statement
 
 ###[ DDL ALTER TABLE STATEMENTS ]##############################################
@@ -11010,7 +11016,7 @@ variables:
   index_methods: (?!)
   # <like option> of a <like clause>
   like_options: (?i:identity|defaults|generation)
-  sequence_option_keywords: (?i:minvalue|maxvalue)
+  sequence_option_keywords: (?i:minvalue|maxvalue|cache)
   # (the lookahead decides whether SYSTEM is a column name)
   system_versioning_begin: (?i:system\s+versioning)
   table_constraint_begin: (?i:check|primary|foreign|unique)

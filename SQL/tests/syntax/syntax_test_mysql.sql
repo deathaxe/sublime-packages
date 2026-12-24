@@ -2372,6 +2372,22 @@ ALTER SEQUENCE s RESTART WITH 10;
 --                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- ALTER SEQUENCE <sequence name> MINVALUE = <integer> NOMAXVALUE CACHE = <integer> NOCYCLE RESTART <integer>
+ALTER SEQUENCE s MINVALUE = -5 NOMAXVALUE CACHE = 10 NOCYCLE RESTART 5;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                                                                    ^ - meta.statement - meta.sequence
+--               ^^^^^^^^ variable.parameter.sql
+--                        ^ keyword.operator.assignment.sql
+--                          ^ keyword.operator.arithmetic.sql
+--                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^^^^^^^^^^ storage.modifier.mysql
+--                                        ^^^^^ variable.parameter.sql
+--                                              ^ keyword.operator.assignment.sql
+--                                                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                   ^^^^^^^ storage.modifier.mysql
+--                                                           ^^^^^^^ variable.parameter.sql
+--                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER SERVER statements
 -- ----------------------------------------------------------------------------
@@ -11058,6 +11074,14 @@ CREATE SEQUENCE s START WITH 1 INCREMENT BY 1;
 --                                       ^^ variable.parameter.sql
 --                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                           ^ punctuation.terminator.statement.sql
+
+-- CREATE SEQUENCE <sequence name> NOMINVALUE NOCACHE CYCLE
+CREATE SEQUENCE s NOMINVALUE NOCACHE CYCLE;
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
+--                                        ^ - meta.statement - meta.sequence
+--                ^^^^^^^^^^ storage.modifier.mysql
+--                           ^^^^^^^ storage.modifier.mysql
+--                                   ^^^^^ storage.modifier.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE SERVER statements

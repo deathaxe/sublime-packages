@@ -400,6 +400,20 @@ contexts:
     - include: numbers
     - include: maybe-default-constant
 
+###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
+
+  sequence-options:
+    # <create sequence statement> ::= CREATE [ OR REPLACE ] [ TEMPORARY ] SEQUENCE
+    #   [ IF NOT EXISTS ] <sequence name> [ <sequence option> ... ] [ <table option> ... ]
+    # <sequence option> ::= INCREMENT [ BY | = ] <increment> | MINVALUE [ = ] <minvalue>
+    #   | NO MINVALUE | NOMINVALUE | MAXVALUE [ = ] <maxvalue> | NO MAXVALUE | NOMAXVALUE
+    #   | START [ WITH | = ] <start> | CACHE [ = ] <cache> | NOCACHE | CYCLE | NOCYCLE
+    # https://mariadb.com/docs/server/reference/sql-structure/sequences/create-sequence
+    - meta_prepend: true
+    - include: equals-assignment-operators
+    - match: \b{{sequence_no_options}}\b
+      scope: storage.modifier.mysql
+
 ###[ DDL CREATE SERVER STATEMENTS ]############################################
 
   mysql-create-server:
@@ -6299,6 +6313,7 @@ variables:
     | reorganize | repair | truncate )
   partition_parameters: (?i:max_rows|min_rows|nodegroup)
   partition_types: (?i:hash|range|list)
+  sequence_no_options: (?i:nocache|nocycle|nomaxvalue|nominvalue)
   server_options: (?i:host|database|user|password|socket|owner|port)
   table_parameters: |-
     (?xi: allow_missing_files | auto_increment | auto_refresh_source | autoextend_size

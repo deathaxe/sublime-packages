@@ -4754,6 +4754,19 @@ ALTER SEQUENCE dbo.s RESTART WITH 1;
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
 
+-- ALTER SEQUENCE <sequence name> RESTART MINVALUE <constant> CACHE <constant> NO CYCLE
+ALTER SEQUENCE s RESTART MINVALUE -5 CACHE 10 NO CYCLE;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                                                    ^ - meta.statement - meta.sequence
+--               ^^^^^^^ variable.parameter.sql
+--                       ^^^^^^^^ variable.parameter.sql
+--                                ^ keyword.operator.arithmetic.sql
+--                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                   ^^^^^ variable.parameter.sql
+--                                         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                            ^^ storage.modifier.sql
+--                                               ^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER SERVER AUDIT statements
 -- ----------------------------------------------------------------------------

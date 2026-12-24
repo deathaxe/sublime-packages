@@ -2129,6 +2129,56 @@ ALTER SEQUENCE s OWNER TO bob;
 --                        ^^^ meta.role-name.sql
 --                           ^ punctuation.terminator.statement.sql
 
+-- ALTER SEQUENCE IF EXISTS <sequence name> AS <data type> INCREMENT BY <increment> MINVALUE <minvalue>
+--   NO MAXVALUE NO CYCLE START WITH <start> RESTART <restart> CACHE <cache>
+--   OWNED BY <table name> . <column name>
+ALTER SEQUENCE IF EXISTS s AS bigint INCREMENT BY -2 MINVALUE -10
+--^^^^ meta.statement.alter.sql - meta.sequence
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                       ^ meta.other-name.sql
+--                         ^^ keyword.operator.assignment.as.sql
+--                            ^^^^^^ storage.type.sql
+--                                   ^^^^^^^^^ variable.parameter.sql
+--                                             ^^ variable.parameter.sql
+--                                                ^ keyword.operator.arithmetic.sql
+--                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                   ^^^^^^^^ variable.parameter.sql
+--                                                            ^ keyword.operator.arithmetic.sql
+--                                                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+  NO MAXVALUE NO CYCLE START WITH 5 RESTART 7 CACHE 5 OWNED BY t.c;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                                                                ^ punctuation.terminator.statement.sql - meta.statement - meta.sequence
+--^^ storage.modifier.sql
+--   ^^^^^^^^ storage.modifier.sql
+--            ^^ storage.modifier.sql
+--               ^^^^^ storage.modifier.sql
+--                     ^^^^^ variable.parameter.sql
+--                           ^^^^ variable.parameter.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                  ^^^^^^^ variable.parameter.sql
+--                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                            ^^^^^ variable.parameter.sql
+--                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                    ^^^^^ variable.parameter.sql
+--                                                          ^^ variable.parameter.sql
+--                                                             ^^^ meta.column-name.sql
+
+-- ALTER SEQUENCE <sequence name> RESTART OWNED BY NONE
+ALTER SEQUENCE s RESTART OWNED BY NONE;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                                    ^ - meta.statement - meta.sequence
+--               ^^^^^^^ variable.parameter.sql
+--                       ^^^^^ variable.parameter.sql
+--                             ^^ variable.parameter.sql
+--                                ^^^^ constant.language.null.sql
+
+-- ALTER SEQUENCE <sequence name> SET UNLOGGED
+ALTER SEQUENCE s SET UNLOGGED;
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                           ^ - meta.statement - meta.sequence
+--               ^^^ keyword.other.verb.sql
+--                   ^^^^^^^^ storage.modifier.psql
+
 -- ----------------------------------------------------------------------------
 -- ALTER SERVER statements
 -- ----------------------------------------------------------------------------
@@ -12027,6 +12077,33 @@ TABLE
 --^^^ meta.statement.create.sql meta.table.sql
 x;
 -- <- meta.statement.create.sql meta.table.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> GENERATED ALWAYS AS IDENTITY
+--   ( SEQUENCE NAME <sequence name> LOGGED CACHE <cache> OWNED BY NONE ) )
+CREATE TABLE t (a int GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME s.t LOGGED CACHE 5 OWNED BY NONE));
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                        ^^^^^^^^ storage.modifier.sql
+--                                                 ^ punctuation.section.group.begin.sql
+--                                                  ^^^^^^^^ keyword.other.noun.sql
+--                                                           ^^^^ keyword.other.noun.sql
+--                                                                ^^^ meta.other-name.sql
+--                                                                    ^^^^^^ storage.modifier.psql
+--                                                                           ^^^^^ variable.parameter.sql
+--                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                   ^^^^^ variable.parameter.sql
+--                                                                                         ^^ variable.parameter.sql
+--                                                                                            ^^^^ constant.language.null.sql
+--                                                                                                ^ punctuation.section.group.end.sql
+--                                                                                                 ^ punctuation.section.group.end.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> GENERATED ALWAYS AS IDENTITY ( SEQUENCE (incomplete) ) )
+CREATE TABLE t (a int GENERATED ALWAYS AS IDENTITY (SEQUENCE));
+--                                                  ^^^^^^^^ keyword.other.noun.sql
+--                                                          ^ punctuation.section.group.end.sql
+--                                                           ^ punctuation.section.group.end.sql
+--                                                            ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements

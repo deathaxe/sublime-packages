@@ -1057,21 +1057,25 @@ contexts:
 
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
-  inside-create-sequence-statement:
+  sequence-options:
     # <create sequence statement> ::= CREATE [ { TEMPORARY | TEMP } | UNLOGGED ] SEQUENCE
     #   [ IF NOT EXISTS ] <sequence name> [ AS <data type> ] [ INCREMENT [ BY ] <increment> ]
     #   [ MINVALUE <minvalue> | NO MINVALUE ] [ MAXVALUE <maxvalue> | NO MAXVALUE ]
     #   [ [ NO ] CYCLE ] [ START [ WITH ] <start> ] [ CACHE <cache> ]
     #   [ OWNED BY { <table name> . <column name> | NONE } ]
-    # <cache> ::= <unsigned integer>
     # https://www.postgresql.org/docs/current/sql-createsequence.html
     - meta_prepend: true
     # OWNED BY { <table name> . <column name> | NONE }
     - match: \b(?i:owned)\b
       scope: variable.parameter.sql
       push: pgsql-inside-sequence-owned-clause
-    - match: \b(?i:cache)\b
-      scope: variable.parameter.sql
+    # SEQUENCE NAME <sequence name> | LOGGED | UNLOGGED (<identity column specification>)
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-GENERATED-IDENTITY
+    - match: \b(?i:sequence)\b
+      scope: keyword.other.noun.sql
+      push: pgsql-maybe-sequence-name-clause
+    - match: \b(?i:logged|unlogged)\b
+      scope: storage.modifier.psql
 
   pgsql-inside-sequence-owned-clause:
     - match: \b(?i:by)\b
@@ -1083,6 +1087,12 @@ contexts:
     - meta_include_prototype: false
     - include: none-constant
     - include: expect-column-name
+
+  pgsql-maybe-sequence-name-clause:
+    - match: \b(?i:name)\b
+      scope: keyword.other.noun.sql
+      set: maybe-other-name
+    - include: else-pop
 
 ###[ DDL CREATE SERVER STATEMENTS ]############################################
 
