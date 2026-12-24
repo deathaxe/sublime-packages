@@ -20197,6 +20197,21 @@ SELECT a LIKE $$y_\_$$ ESCAPE '\', b LIKE $t$z%$t$ FROM t;
 --                                            ^ constant.other.wildcard.percent.sql
 --                                                 ^^^^ keyword.other.sql
 
+-- <like predicate> with a <subscript> in the <pattern>
+SELECT a LIKE b[1] ESCAPE '!', c LIKE d[f(2):g][3] || 'e' ESCAPE '#' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                         ^ - meta.statement
+--             ^ punctuation.section.brackets.begin.psql
+--               ^ punctuation.section.brackets.end.psql
+--                 ^^^^^^ keyword.operator.comparison.sql
+--                         ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                           ^ meta.column-name.sql
+--                                                 ^^ keyword.operator.concatenation.sql
+--                                                        ^^^^^^ keyword.operator.comparison.sql
+--                                                                ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+
 -- <similar predicate> with a <dollar-quoted string constant> as <pattern>
 SELECT a SIMILAR TO $$w%$$ ESCAPE '!' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

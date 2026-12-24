@@ -4684,6 +4684,17 @@ contexts:
     - match: (?=->|#>)
       push: [maybe-pattern-operand, expression-operator]
 
+  maybe-pattern-operator:
+    # LIKE a[1] ESCAPE '!' (see <subscript>)
+    - meta_prepend: true
+    - match: \[
+      scope: punctuation.section.brackets.begin.psql
+      push: pgsql-inside-pattern-subscript
+
+  pgsql-inside-pattern-subscript:
+    - include: pgsql-pattern-array-end
+    - include: expressions-or-column-names
+
   pgsql-like-dollar-strings:
     # <like predicate> with a <dollar-quoted string constant> as <pattern>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
