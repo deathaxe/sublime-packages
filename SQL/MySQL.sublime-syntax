@@ -2083,7 +2083,7 @@ contexts:
     - match: (?={{select_operator_begin}})
       push:
         - mysql-maybe-select-operand-list
-        - mysql-select-operator
+        - expression-operator
     # <date and time literal> ::= { DATE | TIME | TIMESTAMP } <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-literals.html
     # (BINARY <expression>: cast operator; date.x is a column name)
@@ -2102,10 +2102,6 @@ contexts:
     # adjacent strings are one literal
     - include: mysql-select-operands
     - include: else-pop
-
-  mysql-select-operator:
-    - include: operators
-    - include: immediately-pop
 
   maybe-select-modifier-list:
     # <select modifier> ::= ALL | DISTINCT | DISTINCTROW | HIGH_PRIORITY | STRAIGHT_JOIN
@@ -6491,7 +6487,7 @@ variables:
   # clauses after a select list: words which are not reserved or may precede a bracket
   select_list_end: |-
     (?xi: except | for | from | having | intersect | into | procedure | union | where | with )
-  # what mysql-select-operator consumes
+  # what expression-operator consumes
   select_operator_begin: |-
     (?x: := | [-+*/%=<>!&|^~]
     | \b(?: {{logical_operator_keywords}} | (?i: between | div | in | mod(?!\() | regexp

@@ -21058,6 +21058,41 @@ SELECT a LIKE BINARY 'x%', b LIKE BINARY "y_" FROM t;
 --                                          ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.end.sql
 --                                            ^^^^ keyword.other.sql
 
+-- <like predicate> with a <pattern> other than a string literal, before a <column alias>
+SELECT a LIKE p ESCAPE '!' 'x', b LIKE c 'y', d LIKE CONCAT('%', e) ESCAPE '|' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                                   ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                                                  ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                                                                   ^ - meta.statement
+--       ^^^^ keyword.operator.comparison.sql
+--            ^ meta.column-name.sql
+--              ^^^^^^ keyword.operator.comparison.sql
+--                      ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                          ^ meta.alias.column.sql
+--                            ^ punctuation.separator.sequence.sql
+--                                ^^^^ keyword.operator.comparison.sql
+--                                     ^ meta.column-name.sql
+--                                        ^ meta.alias.column.sql
+--                                                                  ^^^^^^ keyword.operator.comparison.sql
+--                                                                          ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                             ^^^^ keyword.other.sql
+
+-- <like predicate> with a <json column path> as <pattern>, and without a <pattern> before a <string literal>
+SELECT a LIKE b->'$.x' ESCAPE '|', c LIKE, 'y' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                   ^ - meta.statement
+--       ^^^^ keyword.operator.comparison.sql
+--            ^ meta.column-name.sql
+--             ^^ punctuation.accessor.arrow.mysql
+--                     ^^^^^^ keyword.operator.comparison.sql
+--                             ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                   ^^^^ keyword.operator.comparison.sql
+--                                       ^ punctuation.separator.sequence.sql
+--                                          ^ meta.string.sql string.quoted.single.sql
+--                                             ^^^^ keyword.other.sql
+
 -- <like predicate> with the BINARY operator and <escape character>, or before a column
 SELECT * FROM t WHERE a LIKE BINARY 'z\_%' ESCAPE '\\' AND b LIKE BINARY c;
 -- <- meta.statement.select.sql keyword.other.verb.sql

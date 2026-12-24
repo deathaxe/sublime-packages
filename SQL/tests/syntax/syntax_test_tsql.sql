@@ -22651,6 +22651,19 @@ IF @a IS NOT NULL (SELECT 1);
 --                ^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
 --           ^^^^ constant.language.null.sql
 
+-- IF <expression> <statement>: the <pattern> of LIKE belongs to the condition
+IF @a LIKE @p AND @b LIKE @q ESCAPE '!' SELECT 1;
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--                                      ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                                              ^ - meta.statement
+--    ^^^^ keyword.operator.comparison.sql
+--            ^^^ keyword.operator.logical.sql
+--                   ^^^^ keyword.operator.comparison.sql
+--                           ^^^^^^ keyword.operator.comparison.sql
+--                                   ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                      ^^^^^^ keyword.other.verb.sql
+
 -- IF <function> ( <argument> ) = <value> AND <variable> BETWEEN <value> AND <value>
 --   AND <variable> LIKE <pattern> ( <query expression> )
 IF OBJECT_ID('t') = 1 AND @b BETWEEN 1 AND 2 AND @c LIKE 'x%' (SELECT 1);
@@ -26327,6 +26340,33 @@ SELECT * FROM t WHERE a LIKE 'x\''y\%' ESCAPE '\' AND b = 1;
 --                                              ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                ^^^ keyword.operator.logical.sql - meta.string
 --                                                    ^ meta.column-name.sql - meta.string
+
+-- SELECT ... WHERE <column name> LIKE <expression> ESCAPE '<escape character>'
+SELECT * FROM t WHERE a LIKE @p + '%' ESCAPE '!' AND b LIKE '%' + @q COLLATE Latin1_General_CI_AS ESCAPE '#';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                          ^ - meta.statement
+--                      ^^^^ keyword.operator.comparison.sql
+--                              ^ keyword.operator.arithmetic.sql
+--                                    ^^^^^^ keyword.operator.comparison.sql
+--                                            ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                               ^^^ keyword.operator.logical.sql
+--                                                     ^^^^ keyword.operator.comparison.sql
+--                                                              ^ keyword.operator.arithmetic.sql
+--                                                                   ^^^^^^^ keyword.other.sql
+--                                                                                                ^^^^^^ keyword.operator.comparison.sql
+--                                                                                                        ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+
+-- SELECT ... WHERE <column name> LIKE <column name> + <string literal> ESCAPE '<escape character>'
+SELECT * FROM t WHERE a LIKE b.[c] + '%' ESCAPE '!';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                 ^ - meta.statement
+--                      ^^^^ keyword.operator.comparison.sql
+--                           ^^^^^ meta.column-name.sql
+--                                 ^ keyword.operator.arithmetic.sql
+--                                       ^^^^^^ keyword.operator.comparison.sql
+--                                               ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<pattern>' ESCAPE
 --   '<escape character>'

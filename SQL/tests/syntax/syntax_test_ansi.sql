@@ -15051,6 +15051,24 @@ SELECT a SIMILAR 'x(y)', b LIKE TO 'x(y)' FROM t;
 --                                        ^^^^ keyword.other.sql
 
 -- <similar predicate> with a <pattern> other than a string literal
+SELECT * FROM t WHERE a SIMILAR TO p ESCAPE '!' AND b SIMILAR TO '(x)%' || c ESCAPE '#';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                ^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                                     ^ - meta.statement
+--                      ^^^^^^^ keyword.operator.comparison.sql
+--                              ^^ keyword.operator.comparison.sql
+--                                 ^ meta.column-name.sql
+--                                   ^^^^^^ keyword.operator.comparison.sql
+--                                           ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                              ^^^ keyword.operator.logical.sql
+--                                                                      ^^ keyword.operator.concatenation.sql
+--                                                                         ^ meta.column-name.sql
+--                                                                           ^^^^^^ keyword.operator.comparison.sql
+--                                                                                   ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+
+-- <similar predicate> with a <pattern> other than a string literal
 SELECT * FROM t WHERE a SIMILAR TO b AND c = '(d)%' OR e SIMILAR TO '(f)';
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.set
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
@@ -16116,7 +16134,7 @@ SELECT SUBSTRING(s SIMILAR /**/ '#"a' ESCAPE /**/ '#'), SUBSTRING(s SIMILAR p ES
 --                                                               ^ punctuation.section.arguments.begin.sql
 --                                                                  ^^^^^^^ keyword.operator.comparison.sql
 --                                                                            ^^^^^^ keyword.operator.comparison.sql
---                                                                                   ^^^ meta.string.sql string.quoted.single.sql
+--                                                                                   ^^^ meta.string.escape.sql string.quoted.single.sql
 --                                                                                      ^ punctuation.section.arguments.end.sql
 --                                                                                        ^^^^ keyword.other.sql
 
@@ -18918,6 +18936,85 @@ SELECT a LIKE U&'x' FROM t;
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                        ^ - meta.statement
 --            ^^ storage.type.string.sql - meta.string.like.sql meta.string.like.sql
+
+-- <like predicate> with a <pattern> other than a string literal
+SELECT * FROM t WHERE a LIKE p ESCAPE '!' AND b LIKE 'x%' || c ESCAPE '#' OR d LIKE f('%') COLLATE e ESCAPE '^';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                             ^ - meta.statement
+--                      ^^^^ keyword.operator.comparison.sql
+--                           ^ meta.column-name.sql
+--                             ^^^^^^ keyword.operator.comparison.sql
+--                                     ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                        ^^^ keyword.operator.logical.sql
+--                                              ^^^^ keyword.operator.comparison.sql
+--                                                     ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                        ^^ keyword.operator.concatenation.sql
+--                                                           ^ meta.column-name.sql
+--                                                             ^^^^^^ keyword.operator.comparison.sql
+--                                                                     ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                        ^^ keyword.operator.logical.sql
+--                                                                             ^^^^ keyword.operator.comparison.sql
+--                                                                                         ^^^^^^^ keyword.other.sql
+--                                                                                                   ^^^^^^ keyword.operator.comparison.sql
+--                                                                                                           ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+
+-- ESCAPE is a column name elsewhere
+SELECT escape, a LIKE b FROM t WHERE c LIKE d AND escape = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                          ^ - meta.statement
+--     ^^^^^^ meta.column-name.sql
+--           ^ punctuation.separator.sequence.sql
+--                    ^ meta.column-name.sql
+--                      ^^^^ keyword.other.sql
+--                                          ^ meta.column-name.sql
+--                                            ^^^ keyword.operator.logical.sql
+--                                                ^^^^^^ meta.column-name.sql
+
+-- <like predicate> without a <pattern> or with an incomplete one
+SELECT a LIKE, b LIKE c ||, d LIKE FROM t WHERE e LIKE;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                    ^ - meta.statement
+--       ^^^^ keyword.operator.comparison.sql
+--           ^ punctuation.separator.sequence.sql
+--             ^ meta.column-name.sql
+--                      ^^ keyword.operator.concatenation.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^ meta.column-name.sql
+--                                 ^^^^ keyword.other.sql
+--                                      ^ meta.table-name.sql
+
+-- <like predicate> with a <concatenation> in parentheses as <pattern>
+SELECT * FROM t WHERE a LIKE (b || '%') ESCAPE '!' AND c;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                           ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                      ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                      ^ - meta.statement
+--                      ^^^^ keyword.operator.comparison.sql
+--                           ^ punctuation.section.group.begin.sql
+--                              ^^ keyword.operator.concatenation.sql
+--                                    ^ punctuation.section.group.end.sql
+--                                      ^^^^^^ keyword.operator.comparison.sql
+--                                              ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                 ^^^ keyword.operator.logical.sql
+
+-- <like predicate> without a <pattern> before THEN, ELSE, WHEN, END, ASC and DESC
+SELECT CASE WHEN a LIKE THEN 1 WHEN b THEN c LIKE WHEN d THEN e LIKE ELSE f LIKE END FROM t ORDER BY g LIKE ASC, h SIMILAR TO DESC;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                                ^ - meta.statement
+--                      ^^^^ keyword.control.conditional.then.sql
+--                             ^^^^ keyword.control.conditional.when.sql
+--                                                ^^^^ keyword.control.conditional.when.sql
+--                                                                   ^^^^ keyword.control.conditional.else.sql
+--                                                                               ^^^ keyword.control.conditional.end.sql
+--                                                                                   ^^^^ keyword.other.sql
+--                                                                                                          ^^^ keyword.other.sql
+--                                                                                                                         ^^ keyword.operator.comparison.sql
+--                                                                                                                            ^^^^ keyword.other.sql
 
 -- SELECT * FROM <table name> JOIN <table name> USING (incomplete) ; SELECT <column name> FROM <table name>
 SELECT * FROM a JOIN b USING; SELECT c FROM d;

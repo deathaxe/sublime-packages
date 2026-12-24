@@ -4633,6 +4633,12 @@ contexts:
     - meta_prepend: true
     - include: pgsql-like-double-backslash-escapes
 
+  maybe-like-escape-clause:
+    # LIKE a::text ESCAPE '!' (see <type cast>)
+    - meta_prepend: true
+    - match: (?=::)
+      push: expression-operator
+
   like-backslash-escape-character:
     # ESCAPE E'\\'
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
@@ -4713,6 +4719,7 @@ contexts:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
+        - maybe-like-escape-clause
         - maybe-similar-escape-fail
         - inside-similar-single-quoted-string-backslash-escape
 

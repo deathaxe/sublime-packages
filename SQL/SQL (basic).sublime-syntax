@@ -5952,7 +5952,6 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
-    - include: like-escape-keywords
     - match: \b{{special_function_argument_keywords}}\b
       scope: keyword.other.sql
     - include: char-length-units-clauses
@@ -7541,14 +7540,23 @@ contexts:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
+        - maybe-like-escape-clause
         - maybe-like-escape-fail
         - inside-like-single-quoted-string-without-escape
-    - include: else-pop
+    - include: maybe-pattern-expression
 
   maybe-like-escape-fail:
     - match: (?=\b(?i:escape)\b)
       fail: like-predicates
     - include: else-pop
+
+  maybe-pattern-expression:
+    # a <pattern> other than a string literal
+    # (consumed here to know its end: ESCAPE is no reserved word of all dialects)
+    - match: (?=\S)
+      set:
+        - maybe-like-escape-clause
+        - maybe-pattern-operand
 
   maybe-xquery-option-flag-clause:
     # see <regex like predicate part 2>: FLAG <XQuery option flag>
@@ -7562,11 +7570,6 @@ contexts:
     # (other kinds of string literals are no patterns to look into)
     - include: regexp-strings
     - include: maybe-single-string
-
-  like-escape-keywords:
-    # see <regular expression substring function>: after a <pattern> other than a string literal
-    - match: \b(?i:escape)\b
-      scope: keyword.operator.comparison.sql
 
   maybe-like-pattern:
     # a string literal holding a <like predicate> pattern, without ESCAPE clause
@@ -7634,6 +7637,12 @@ contexts:
   maybe-like-escape-clause:
     # see <like predicate>: [ ESCAPE <escape character> ], after patterns whose
     # escapes do not depend on it (no branches)
+    # (the <pattern> may go on with an operator: 'a%' || b, 'a%' + b, 'a%' COLLATE c)
+    - match: (?=\|\||\+)
+      push:
+        - maybe-pattern-operand
+        - expression-operator
+    - include: collate-clauses
     - match: \b(?i:escape)\b
       scope: keyword.operator.comparison.sql
       # (nothing to retry below the pop: 2 of the backslash check)
@@ -7680,6 +7689,33 @@ contexts:
     # ESCAPE N'!' (see <national character string literal>)
     - match: \b(?i:n)(?={{single_quote}})
       scope: meta.string.escape.sql storage.type.string.sql
+
+  maybe-pattern-operand:
+    - include: pop-before-next-item
+    # (without a <pattern>)
+    - match: (?=\b{{pattern_operand_end}}\b)
+      pop: 1
+    - match: (?=\S)
+      set: pattern-operand
+
+  pattern-operand:
+    # one operand of a <pattern>
+    # (groups and names are set, as their pushed contexts pop before the next token, which
+    # would be taken as another operand)
+    - include: group
+    - include: expressions
+    - match: '{{name_begin}}'
+      set:
+        - maybe-pattern-operator
+        - column-name-meta
+        - single-identifier
+    - include: immediately-pop
+
+  maybe-pattern-operator:
+    # (see maybe-like-escape-clause)
+    - match: (?=\+)
+      pop: 1
+    - include: maybe-operator
 
 ###[ SIMILAR PREDICATES ]######################################################
 
@@ -7864,9 +7900,10 @@ contexts:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
+        - maybe-like-escape-clause
         - maybe-similar-escape-fail
         - inside-similar-single-quoted-string
-    - include: else-pop
+    - include: maybe-pattern-expression
 
   inside-similar-single-quoted-string-backslash-escape:
     - meta_include_prototype: false
@@ -10200,6 +10237,20 @@ contexts:
 
 ###[ OPERATORS ]###############################################################
 
+  assignment-as-operators:
+    # AS introducing a definition, type, query or body
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+
+  comma-separators:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+
+  expression-operator:
+    # one operator
+    - include: operators
+    - include: immediately-pop
+
   operators:
     # <comp op> ::= = | '<>' | '<' | '>' | '<=' | '>='
     # <concatenation> ::= <expression> || <expression>
@@ -10288,15 +10339,6 @@ contexts:
     # % (MySQL, T-SQL)
     - match: '%'
       scope: keyword.operator.arithmetic.sql
-
-  assignment-as-operators:
-    # AS introducing a definition, type, query or body
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-
-  comma-separators:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
 
   maybe-assignment-as:
     - match: \b(?i:as)\b
@@ -10629,6 +10671,8 @@ variables:
   like_keywords: (?i:like)
   logical_operator_keywords: (?i:and|or|not)
   normal_forms: (?i:nfc|nfd|nfkc|nfkd)
+  # reserved words after an expression, which `reserved` leaves to their contexts
+  pattern_operand_end: (?i:asc|desc|else|end|then|when)
   quantifiers: (?i:any|some|all)
   system_time_operators: (?i:of|between|and|from|to)
 

@@ -7148,13 +7148,9 @@ contexts:
     - match: (?=[<>=%*/+-]|!=|\b(?i:and|or|not|in|is|between)\b)
       push:
         - tsql-expect-condition-operand
-        - tsql-condition-operator
+        - expression-operator
     - include: like-predicates
     - include: else-pop
-
-  tsql-condition-operator:
-    - include: operators
-    - include: immediately-pop
 
   tsql-expect-condition-operand:
     # an operand of the <expression> of IF | WHILE
