@@ -4594,10 +4594,7 @@ contexts:
     # the <escape character> followed by a letter: escapes of POSIX regular expressions
     # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-CLASS-SHORTHAND-ESCAPES-TABLE
     - meta_prepend: true
-    - match: '{{backslash}}[AmMyYZ]'
-      scope: keyword.control.anchor.regexp.sql
-    - match: '{{backslash}}[dswDSW]'
-      scope: keyword.control.character-class.regexp.sql
+    - include: pgsql-regexp-shorthand-escapes
 
   pgsql-similar-escape-strings:
     # <similar predicate> with an <escape string constant> as <pattern>
@@ -4634,7 +4631,7 @@ contexts:
   pgsql-inside-similar-escape-string-group:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
-    - include: similar-regexp-group-end
+    - include: regexp-group-end
     - include: pgsql-inside-similar-escape-string
 
   pgsql-similar-escape-string-escapes:
@@ -4850,6 +4847,77 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ LITERAL REGULAR EXPRESSIONS ]#############################################
+
+  regexp-content:
+    - meta_prepend: true
+    - include: pgsql-regexp-escapes
+
+  inside-regexp-set:
+    - meta_prepend: true
+    - include: pgsql-regexp-escapes
+
+  pgsql-regexp-escapes:
+    # advanced regular expressions: <director>, word boundaries, <constraint escape>,
+    # <class-shorthand escape>, <back reference> and <character-entry escape>
+    # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-SYNTAX-DETAILS
+    - match: \*\*\*[:=]
+      scope: storage.modifier.mode.regexp.sql
+    - match: \[\[:[<>]:\]\]
+      scope: keyword.control.anchor.regexp.sql
+    - include: pgsql-regexp-shorthand-escapes
+    - match: '{{backslash}}[1-9]\d*'
+      scope: keyword.other.backref-and-recursion.regexp.sql
+    - match: '{{backslash}}(?:c[^'']|x\h+|u\h{4}|U\h{8}|0[0-7]*|[^''\n])'
+      scope: constant.character.escape.sql
+
+  pgsql-regexp-shorthand-escapes:
+    # (also in SIMILAR TO patterns)
+    - match: '{{backslash}}[AmMyYZ]'
+      scope: keyword.control.anchor.regexp.sql
+    - match: '{{backslash}}[dswDSW]'
+      scope: keyword.control.character-class.regexp.sql
+
+  pgsql-regexp-escape-strings:
+    # <regular expression> given as <escape string constant>
+    - match: \b((?i:E))({{single_quote}})
+      captures:
+        1: storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+      set: pgsql-inside-regexp-escape-string
+
+  pgsql-inside-regexp-escape-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.regexp.psql string.quoted.single.psql
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: pgsql-regexp-escape-string-content
+
+  pgsql-regexp-escape-string-content:
+    # E'\\d+': string escapes apply first, then those of the regular expression
+    - match: (?:{{backslash}}){2}[1-9]\d*
+      scope: keyword.other.backref-and-recursion.regexp.sql
+    - include: pgsql-similar-escape-string-escapes
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - pgsql-inside-regexp-escape-string-group
+        - maybe-regexp-group-kind
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: pgsql-inside-regexp-set-escape-string
+    - include: regexp-content
+
+  pgsql-inside-regexp-escape-string-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: string-prototype
+    - include: pgsql-regexp-escape-string-content
+
 ###[ LITERAL STRINGS ]#########################################################
 
   strings:
@@ -5038,6 +5106,11 @@ contexts:
     - include: else-pop
 
   pgsql-regex-operators:
+    # <pattern comparison operator> ::= '~<~' | '~<=~' | '~>=~' | '~>~'
+    # (and ~= of geometric types: no regular expressions)
+    # https://www.postgresql.org/docs/current/indexes-opclass.html
+    - match: ~(?:[<>]=?~|=)
+      scope: keyword.operator.comparison.sql
     # <posix regex match> ::= <string literal> { ~ | ~* | !~ | !~* } <pattern>
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - match: '!?~\*?'
@@ -5046,7 +5119,7 @@ contexts:
 
   pgsql-maybe-regexp:
     # string ~ 'pattern' (see <posix regex match>)
-    - meta_include_prototype: false
+    - include: pgsql-regexp-escape-strings
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: pgsql-inside-regexp-string
@@ -5055,9 +5128,7 @@ contexts:
   pgsql-inside-regexp-string:
     - meta_include_prototype: false
     - meta_scope: meta.string.regexp.psql string.quoted.single.psql
-    - include: single-quoted-string-escapes
-    - include: single-quoted-pattern-end
-    - include: string-prototype
+    - include: inside-regexp-string
 
   maybe-operator:
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE

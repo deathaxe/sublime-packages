@@ -672,3 +672,25 @@ CALL
 --^ meta.statement.call.sql meta.function-call.sql - meta.group
 -- ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
 --    ^ - meta.statement - meta.function-call - meta.group
+
+-- <posix regex match> with placeholders in the pattern and its groups and sets
+SELECT a ~ '{x}({y}|[{z}])', b ~ E'{v}({w}[{u}])' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--             ^^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                  ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
+--                       ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                        ^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                    ^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                        ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                             ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                              ^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                                      ^ - meta.statement
+--         ^^^^^^^^^^^^^^^^ meta.string.regexp.psql
+--          ^^^ constant.other.placeholder.test
+--              ^^^ constant.other.placeholder.test
+--                   ^^^ constant.other.placeholder.test
+--                               ^^^^^^^^^^^^^^^^ meta.string.regexp.psql
+--                                 ^^^ constant.other.placeholder.test
+--                                     ^^^ constant.other.placeholder.test
+--                                         ^^^ constant.other.placeholder.test

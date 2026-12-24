@@ -7569,7 +7569,7 @@ contexts:
   inside-similar-group-caret-escape:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
-    - include: similar-regexp-group-end
+    - include: regexp-group-end
     - include: inside-similar-single-quoted-string-caret-escape
 
   maybe-similar-string-followed-by-escape-exclamation:
@@ -7608,7 +7608,7 @@ contexts:
   inside-similar-group-exclamation-escape:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
-    - include: similar-regexp-group-end
+    - include: regexp-group-end
     - include: inside-similar-single-quoted-string-exclamation-escape
 
   maybe-similar-string-followed-by-escape-hash:
@@ -7647,7 +7647,7 @@ contexts:
   inside-similar-group-hash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
-    - include: similar-regexp-group-end
+    - include: regexp-group-end
     - include: inside-similar-single-quoted-string-hash-escape
 
   maybe-similar-string-followed-by-escape-slash:
@@ -7705,7 +7705,7 @@ contexts:
   inside-similar-group-backslash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
-    - include: similar-regexp-group-end
+    - include: regexp-group-end
     - include: inside-similar-single-quoted-string-backslash-escape
 
   inside-similar-single-quoted-string:
@@ -7743,11 +7743,11 @@ contexts:
   inside-similar-regexp-group:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
-    - include: similar-regexp-group-end
+    - include: regexp-group-end
     - include: string-prototype
     - include: similar-regexp-content
 
-  similar-regexp-group-end:
+  regexp-group-end:
     - match: \)
       scope: punctuation.section.group.end.regexp.sql
       pop: 1
@@ -9605,10 +9605,58 @@ contexts:
 
 ###[ LITERAL REGULAR EXPRESSIONS ]#############################################
 
+  inside-regexp-string:
+    # the content of a string literal holding a regular expression, in which a
+    # backslash has no meaning for the string literal
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: regexp-content
+
+  regexp-content:
+    # what the regular expressions of dialects and functions have in common
+    # (SIMILAR TO patterns: similar-regexp-content)
+    - match: '[\^$]'
+      scope: keyword.control.anchor.regexp.sql
+    - match: \.
+      scope: keyword.other.any.regexp.sql
+    - include: regexp-quantifiers
+    - include: regexp-alternations
+    - include: regexp-groups
+    - include: regexp-sets
+
   regexp-alternations:
     # see <regular expression>
     - match: \|
       scope: keyword.operator.alternation.regexp.sql
+
+  regexp-groups:
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - inside-regexp-group
+        - maybe-regexp-group-kind
+
+  inside-regexp-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: string-prototype
+    - include: regexp-content
+
+  maybe-regexp-group-kind:
+    # ( ?# <comment> ) | (?: non-capturing | (?= (?! (?<= (?<! lookarounds | (?i) options
+    - meta_include_prototype: false
+    - match: \?#[^)']*
+      scope: comment.block.regexp.sql
+      pop: 1
+    - match: \?(?::|<?[=!])
+      scope: constant.other.assertion.regexp.sql
+      pop: 1
+    - match: \?[a-zA-Z-]+
+      scope: storage.modifier.mode.regexp.sql
+      pop: 1
+    - include: else-pop
 
   regexp-quantifiers:
     # <repeat factor> ::= '{' <low value> [ <upper limit> ] '}'
@@ -9616,7 +9664,8 @@ contexts:
     # <low value> ::= <unsigned integer>
     # <high value> ::= <unsigned integer>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#repeat-factor
-    - match: '[*+?]|{{brace_start}}\d+(?:,\d*)?{{brace_end}}'
+    # (lazy quantifiers of other regular expressions)
+    - match: '(?:[*+?]|{{brace_start}}\d+(?:,\d*)?{{brace_end}})\??'
       scope: keyword.operator.quantifier.regexp.sql
 
   regexp-sets:
@@ -9644,6 +9693,9 @@ contexts:
     - match: |-
         (?x) \[: (?i:alnum|alpha|ascii|blank|cntrl|digit|graph|lower|print
         |punct|space|upper|whitespace|word|xdigit) :\]
+      scope: constant.other.posix-class.regexp.sql
+    # equivalence class and collating element
+    - match: \[([=.])[^'\]]+\1\]
       scope: constant.other.posix-class.regexp.sql
     - match: '[^]''\\](-)[^]''\\]'
       scope: constant.other.range.regexp.sql
