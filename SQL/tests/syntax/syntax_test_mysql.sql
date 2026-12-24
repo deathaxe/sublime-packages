@@ -17753,6 +17753,98 @@ GRANT 'r1'@'%', r2 TO u;
 --              ^^ meta.role-name.sql
 
 -- ----------------------------------------------------------------------------
+-- HANDLER statements
+-- ----------------------------------------------------------------------------
+
+-- HANDLER <table name> OPEN [ [ AS ] <table alias> ]
+HANDLER db.t OPEN AS h;
+-- <- meta.statement.handler.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.handler.sql
+--                    ^ - meta.statement
+--      ^^^^ meta.table-name.sql
+--        ^ punctuation.accessor.dot.sql
+--           ^^^^ keyword.other.verb.sql
+--                ^^ keyword.operator.assignment.as.sql
+--                   ^ meta.alias.table.sql
+HANDLER t OPEN
+-- <- meta.statement.handler.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^ meta.statement.handler.sql
+    h;
+-- <- meta.statement.handler.sql
+-- ^^ meta.statement.handler.sql
+--   ^ - meta.statement
+--  ^ meta.alias.table.sql
+
+-- HANDLER <table name> READ <index name> { = | <= | >= | < | > } ( <expression> [ , ... ] ) [ WHERE <expression> ] [ LIMIT ... ]
+HANDLER h READ idx >= (1, 'a') WHERE x > 0 LIMIT 1;
+-- <- meta.statement.handler.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.handler.sql - meta.group
+--                    ^^^^^^^^ meta.statement.handler.sql meta.group.sql
+--                            ^^^^^^^^^^^^^^^^^^^^ meta.statement.handler.sql - meta.group
+--                                                ^ - meta.statement
+--      ^ meta.table-name.sql
+--        ^^^^ keyword.other.verb.sql
+--             ^^^ meta.index-name.sql
+--                 ^^ keyword.operator.comparison.sql
+--                             ^^^^^ keyword.other.sql
+--                                   ^ meta.column-name.sql
+--                                         ^^^^^ keyword.other.sql
+
+-- HANDLER <table name> READ <index name> { FIRST | NEXT | PREV | LAST }
+HANDLER h READ `PRIMARY` NEXT;
+-- <- meta.statement.handler.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.handler.sql
+--                           ^ - meta.statement
+--              ^^^^^^^ meta.index-name.sql
+--                       ^^^^ keyword.other.sql
+HANDLER h READ
+-- <- meta.statement.handler.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^ meta.statement.handler.sql
+    idx
+-- <- meta.statement.handler.sql
+-- ^^^^ meta.statement.handler.sql
+--  ^^^ meta.index-name.sql
+    PREV;
+-- <- meta.statement.handler.sql
+-- ^^^^^ meta.statement.handler.sql
+--      ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^ keyword.other.sql
+
+-- HANDLER <table name> READ { FIRST | NEXT }
+HANDLER h READ FIRST LIMIT 10;
+-- <- meta.statement.handler.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.handler.sql
+--                           ^ - meta.statement
+--             ^^^^^ keyword.other.sql
+--                   ^^^^^ keyword.other.sql
+
+-- HANDLER <table name> CLOSE
+HANDLER h CLOSE;
+-- <- meta.statement.handler.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^ meta.statement.handler.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement
+--      ^ meta.table-name.sql
+--        ^^^^^ keyword.other.verb.sql
+
+-- HANDLER (incomplete)
+HANDLER h;
+-- <- meta.statement.handler.sql keyword.other.verb.sql
+-- ^^^^^^ meta.statement.handler.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement
+HANDLER h READ;
+-- <- meta.statement.handler.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^ meta.statement.handler.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
+HANDLER h READ idx;
+-- <- meta.statement.handler.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.handler.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- IMPORT statements
 -- ----------------------------------------------------------------------------
 

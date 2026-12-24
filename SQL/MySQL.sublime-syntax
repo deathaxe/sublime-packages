@@ -22,6 +22,7 @@ contexts:
     - include: mysql-delimiter-statement
     - include: mysql-do-statement
     - include: mysql-explain-statement
+    - include: mysql-handler-statement
     - include: mysql-flush-statement
     - include: mysql-lock-statement
     - include: mysql-rename-statement
@@ -2937,6 +2938,59 @@ contexts:
       scope: storage.modifier.mysql
     - match: \b(?i:lock)\b
       scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
+
+###[ HANDLER STATEMENTS ]######################################################
+
+  mysql-handler-statement:
+    # <handler statement> ::= HANDLER <table name> OPEN [ [ AS ] <table alias> ]
+    #   | HANDLER <table name> READ { <index name> <comparison operator> ( <expression>
+    #     [ , ... ] ) | <index name> { FIRST | NEXT | PREV | LAST } | FIRST | NEXT }
+    #     [ WHERE <expression> ] [ LIMIT <row count> ]
+    #   | HANDLER <table name> CLOSE
+    # <comparison operator> ::= '=' | '<=' | '>=' | '<' | '>'
+    # https://dev.mysql.com/doc/refman/26.10/en/handler.html
+    - match: \b(?i:handler)\b
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-handler-statement
+        - mysql-maybe-handler-operation
+        - expect-table-name
+
+  mysql-inside-handler-statement:
+    # see <handler statement>
+    - meta_scope: meta.statement.handler.sql
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  mysql-maybe-handler-operation:
+    - match: \b(?i:open)\b
+      scope: keyword.other.verb.sql
+      set: maybe-table-alias
+    - match: \b(?i:read)\b
+      scope: keyword.other.verb.sql
+      set: mysql-maybe-handler-read-target
+    - match: \b(?i:close)\b
+      scope: keyword.other.verb.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-handler-read-target:
+    - match: \b(?i:first|next)\b
+      scope: keyword.other.sql
+      pop: 1
+    # an index name (PRIMARY only quoted)
+    - match: '{{name_begin}}'
+      set:
+        - mysql-maybe-handler-read-direction
+        - index-name-meta
+        - single-identifier
+    - include: else-pop
+
+  mysql-maybe-handler-read-direction:
+    - match: \b(?i:first|next|prev|last)\b
+      scope: keyword.other.sql
       pop: 1
     - include: else-pop
 
