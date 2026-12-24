@@ -1299,6 +1299,15 @@ ALTER INDEX ALL IN TABLESPACE a SET TABLESPACE d NOWAIT;
 --                                             ^ meta.other-name.sql
 --                                               ^^^^^^ storage.modifier.psql
 
+-- ALTER INDEX <index name> DEPENDS ON EXTENSION <extension name>
+ALTER INDEX i DEPENDS ON EXTENSION e;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                  ^ - meta.statement - meta.index
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^ keyword.other.sql
+--                       ^^^^^^^^^ keyword.other.noun.sql
+--                                 ^ meta.extension-name.psql
+
 -- ----------------------------------------------------------------------------
 -- ALTER LANGUAGE statements
 -- ----------------------------------------------------------------------------
@@ -1442,6 +1451,56 @@ ALTER MATERIALIZED VIEW ALL IN TABLESPACE a OWNED BY b SET TABLESPACE d NOWAIT;
 --                                                         ^^^^^^^^^^ keyword.other.noun.sql
 --                                                                    ^ meta.other-name.sql
 --                                                                      ^^^^^^ storage.modifier.psql
+
+-- ALTER MATERIALIZED VIEW <view name> CLUSTER ON <index name> , SET WITHOUT CLUSTER ,
+--   ALTER [ COLUMN ] <column name> SET STORAGE EXTERNAL , ...
+ALTER MATERIALIZED VIEW v CLUSTER ON i, SET WITHOUT CLUSTER,
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.clause
+--                                          ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.without.sql
+--                      ^ meta.other-name.sql
+--                        ^^^^^^^ keyword.other.verb.sql
+--                                ^^ keyword.other.sql
+--                                   ^ meta.index-name.sql
+--                                    ^ punctuation.separator.sequence.sql
+--                                      ^^^ keyword.other.verb.sql
+--                                          ^^^^^^^ keyword.other.sql
+--                                                  ^^^^^^^ storage.modifier.psql
+--                                                         ^ punctuation.separator.sequence.sql
+  ALTER c SET STORAGE EXTERNAL, ALTER COLUMN d SET STATISTICS 5,
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--^^^^^ keyword.other.verb.sql
+--      ^ meta.column-name.sql
+--        ^^^ keyword.other.verb.sql
+--            ^^^^^^^ keyword.other.psql
+--                    ^^^^^^^^ constant.language.psql
+--                              ^^^^^ keyword.other.verb.sql
+--                                    ^^^^^^ keyword.other.noun.sql
+--                                           ^ meta.column-name.sql
+--                                             ^^^ keyword.other.verb.sql
+--                                                 ^^^^^^^^^^ keyword.other.sql
+--                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+  SET ACCESS METHOD heap, RESET (fillfactor), OWNER TO joe;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.group
+--                              ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.group.sql
+--                                          ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.group
+--                                                        ^ - meta.statement - meta.view
+--^^^ keyword.other.verb.sql
+--    ^^^^^^ keyword.other.noun.sql
+--           ^^^^^^ keyword.other.noun.sql
+--                        ^^^^^ keyword.other.verb.sql
+--                               ^^^^^^^^^^ variable.parameter.sql
+--                                            ^^^^^ keyword.other.psql
+--                                                     ^^^ meta.role-name.sql
+
+-- ALTER MATERIALIZED VIEW <view name> NO DEPENDS ON EXTENSION <extension name>
+ALTER MATERIALIZED VIEW v NO DEPENDS ON EXTENSION e;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                                                 ^ - meta.statement - meta.view
+--                        ^^ storage.modifier.sql
+--                           ^^^^^^^ keyword.other.verb.sql
+--                                   ^^ keyword.other.sql
+--                                      ^^^^^^^^^ keyword.other.noun.sql
+--                                                ^ meta.extension-name.psql
 
 -- ----------------------------------------------------------------------------
 -- ALTER OPERATOR statements
@@ -3882,6 +3941,30 @@ ALTER VIEW v SET (security_barrier, check_option = 'local');
 ALTER VIEW v SET;
 --           ^^^ keyword.other.verb.sql
 --              ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER VIEW <view name> ALTER [ COLUMN ] <column name> SET DEFAULT <expression>
+ALTER VIEW v ALTER COLUMN c SET DEFAULT 2 + 1;
+--^^^^ meta.statement.alter.sql - meta.view
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement - meta.view
+--         ^ meta.other-name.sql
+--           ^^^^^ keyword.other.verb.sql
+--                 ^^^^^^ keyword.other.noun.sql
+--                        ^ meta.column-name.sql
+--                          ^^^ keyword.other.verb.sql
+--                              ^^^^^^^ keyword.other.sql
+--                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                        ^ keyword.operator.arithmetic.sql
+--                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- ALTER VIEW <view name> ALTER [ COLUMN ] <column name> DROP DEFAULT
+ALTER VIEW v ALTER c DROP DEFAULT;
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement - meta.view
+--           ^^^^^ keyword.other.verb.sql
+--                 ^ meta.column-name.sql
+--                   ^^^^ keyword.other.verb.sql
+--                        ^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ANALYZE statements

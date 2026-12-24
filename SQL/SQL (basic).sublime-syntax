@@ -1913,18 +1913,12 @@ contexts:
 
   alter-columns:
     # see <add column definition>
-    # <alter column definition> ::= ALTER [ COLUMN ] <column name> <alter column action>
+    # see <alter column definition>
     # see <drop column definition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-column-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-column-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-definition
-    # <alter table constraint definition> ::=
-    #   ALTER CONSTRAINT <constraint name> <constraint enforcement>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-table-constraint-definition
-    # (ALTER TABLE and DROP <object type> start new statements)
-    - match: \b(?i:alter)\b(?!\s+(?i:table)\b)
-      scope: keyword.other.verb.sql
-      push: inside-alter-table-alter-action
+    # (DROP <object type> starts a new statement)
+    - include: alter-column-definitions
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
       push: inside-alter-table-add-action
@@ -1932,53 +1926,17 @@ contexts:
       scope: keyword.other.verb.sql
       push: inside-alter-table-drop-action
 
-  inside-alter-table-add-action:
-    # <alter table add action> ::= <add column definition> | <add table constraint definition>
-    #   | <add table period definition> | <add system versioning clause>
-    # <add table constraint definition> ::= ADD <table constraint definition>
-    # <add table period definition> ::= ADD <table period definition>
-    #   [ ADD [ COLUMN ] <column definition> ADD [ COLUMN ] <column definition> ]
-    # <add system versioning clause> ::= ADD <system versioning clause>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-constraint-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-period-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-system-versioning-clause
-    - meta_include_prototype: false
-    - include: comments
-    - include: column-keywords
-    - include: add-constraint-clause
-    - match: (?=\b{{table_constraint_begin}}\b)
-      set: maybe-column-modifier
-    - match: (?=\b{{table_period_begin}}\b)
-      set: table-period-definition
-    - include: add-system-versioning-clause
-    # <add column definition> ::= ADD [ COLUMN ] [ IF NOT EXISTS ] <column definition>
-    # (IF NOT EXISTS: vendor extension, not ISO)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-column-definition
-    - match: (?=\S)
-      set:
-        - maybe-column-modifier
-        - expect-type
-        - expect-column-declaration-name
-        - maybe-if-exists-clause
-
-  add-constraint-clause:
-    # see <add table constraint definition>
-    # <add domain constraint definition> ::= ADD <domain constraint>
-    # <table constraint definition> ::= [ <constraint name definition> ] <table constraint>
-    #   [ <constraint characteristics> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-constraint-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-domain-constraint-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-constraint-definition
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.noun.sql
-      set:
-        - maybe-column-modifier
-        - expect-constraint-name
-
-  add-system-versioning-clause:
-    # see <add system versioning clause> (SYSTEM can be a column name)
-    - match: (?=\b{{system_versioning_begin}}\b)
-      set: maybe-system-versioning-clause
+  alter-column-definitions:
+    # used by PostgreSQL
+    # <alter column definition> ::= ALTER [ COLUMN ] <column name> <alter column action>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-column-definition
+    # <alter table constraint definition> ::=
+    #   ALTER CONSTRAINT <constraint name> <constraint enforcement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-table-constraint-definition
+    # (ALTER TABLE starts a new statement)
+    - match: \b(?i:alter)\b(?!\s+(?i:table)\b)
+      scope: keyword.other.verb.sql
+      push: inside-alter-table-alter-action
 
   inside-alter-table-alter-action:
     - meta_include_prototype: false
@@ -2082,6 +2040,54 @@ contexts:
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
       set: expect-constraint-name
+
+  inside-alter-table-add-action:
+    # <alter table add action> ::= <add column definition> | <add table constraint definition>
+    #   | <add table period definition> | <add system versioning clause>
+    # <add table constraint definition> ::= ADD <table constraint definition>
+    # <add table period definition> ::= ADD <table period definition>
+    #   [ ADD [ COLUMN ] <column definition> ADD [ COLUMN ] <column definition> ]
+    # <add system versioning clause> ::= ADD <system versioning clause>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-constraint-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-period-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-system-versioning-clause
+    - meta_include_prototype: false
+    - include: comments
+    - include: column-keywords
+    - include: add-constraint-clause
+    - match: (?=\b{{table_constraint_begin}}\b)
+      set: maybe-column-modifier
+    - match: (?=\b{{table_period_begin}}\b)
+      set: table-period-definition
+    - include: add-system-versioning-clause
+    # <add column definition> ::= ADD [ COLUMN ] [ IF NOT EXISTS ] <column definition>
+    # (IF NOT EXISTS: vendor extension, not ISO)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-column-definition
+    - match: (?=\S)
+      set:
+        - maybe-column-modifier
+        - expect-type
+        - expect-column-declaration-name
+        - maybe-if-exists-clause
+
+  add-constraint-clause:
+    # see <add table constraint definition>
+    # <add domain constraint definition> ::= ADD <domain constraint>
+    # <table constraint definition> ::= [ <constraint name definition> ] <table constraint>
+    #   [ <constraint characteristics> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-constraint-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-domain-constraint-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-constraint-definition
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.noun.sql
+      set:
+        - maybe-column-modifier
+        - expect-constraint-name
+
+  add-system-versioning-clause:
+    # see <add system versioning clause> (SYSTEM can be a column name)
+    - match: (?=\b{{system_versioning_begin}}\b)
+      set: maybe-system-versioning-clause
 
   inside-alter-table-drop-action:
     # <alter table drop action> ::= <drop column definition> | <drop table constraint definition>

@@ -2596,6 +2596,7 @@ contexts:
     # <column number> ::= <unsigned integer>
     # https://www.postgresql.org/docs/current/sql-alterindex.html
     - meta_prepend: true
+    - include: pgsql-depends-on-extension-clauses
     - match: \b(?i:attach)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-index-attach-action
@@ -2949,9 +2950,7 @@ contexts:
       push: expect-table-name
     - match: \b(?i:no)\b
       scope: keyword.other.sql
-    - match: \b(?i:cluster)\b
-      scope: keyword.other.verb.sql
-      push: pgsql-inside-alter-table-cluster-action
+    - include: pgsql-cluster-on-clauses
     - match: \b(?i:replica)\b
       scope: keyword.other.sql
       push: pgsql-inside-alter-table-replica-action
@@ -2999,18 +2998,26 @@ contexts:
         - maybe-identity-generation-keyword
     - include: else-pop
 
+  pgsql-cluster-on-clauses:
+    # <cluster on clause> ::= CLUSTER ON <index name>
+    # (ALTER TABLE | MATERIALIZED VIEW)
+    # https://www.postgresql.org/docs/current/sql-altertable.html
+    - match: \b(?i:cluster)\b
+      scope: keyword.other.verb.sql
+      push: pgsql-inside-alter-table-cluster-action
+
+  pgsql-inside-alter-table-cluster-action:
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      set: expect-index-name
+    - include: else-pop
+
   pgsql-inside-alter-table-attach-action:
     - match: \b(?i:partition)\b
       scope: keyword.other.noun.sql
       set:
         - pgsql-maybe-partition-bound-spec
         - expect-table-name
-    - include: else-pop
-
-  pgsql-inside-alter-table-cluster-action:
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      set: expect-index-name
     - include: else-pop
 
   pgsql-inside-alter-table-detach-action:
@@ -3176,7 +3183,7 @@ contexts:
 
   pgsql-depends-on-extension-clauses:
     # <depends on extension clause> ::= [ NO ] DEPENDS ON EXTENSION <extension name>
-    # (ALTER FUNCTION | PROCEDURE | ROUTINE, ALTER TRIGGER)
+    # (ALTER FUNCTION | PROCEDURE | ROUTINE | INDEX | MATERIALIZED VIEW | TRIGGER)
     # https://www.postgresql.org/docs/current/sql-altertrigger.html
     - match: \b(?i:no)\b
       scope: storage.modifier.sql
@@ -3243,9 +3250,20 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - view-meta
-        - inside-alter-other-statement
+        - pgsql-inside-alter-view-statement
         - maybe-other-name
         - pgsql-maybe-alter-view-if-exists-clause
+
+  pgsql-inside-alter-view-statement:
+    # <alter materialized view action> ::= <alter column definition> | <cluster on clause>
+    #   | <alter set action> | <reset clause> | <owner to clause>
+    # (a comma separated list; also <depends on extension clause>)
+    # https://www.postgresql.org/docs/current/sql-altermaterializedview.html
+    - include: alter-column-definitions
+    - include: pgsql-cluster-on-clauses
+    - include: pgsql-depends-on-extension-clauses
+    - include: comma-separators
+    - include: inside-alter-common-statement
 
   pgsql-maybe-alter-view-if-exists-clause:
     - meta_include_prototype: false
