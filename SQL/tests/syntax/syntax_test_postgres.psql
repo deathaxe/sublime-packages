@@ -11962,7 +11962,7 @@ CREATE TABLE t2 (a int) INHERITS (t) WITH (fillfactor = 70) TABLESPACE fast;
 --                    ^ punctuation.section.group.end.sql
 --                      ^^^^^^^^ keyword.other.psql
 --                               ^ punctuation.section.group.begin.sql
---                                ^ meta.column-name.sql
+--                                ^ meta.table-name.sql
 --                                 ^ punctuation.section.group.end.sql
 --                                   ^^^^ keyword.other.sql
 --                                        ^ punctuation.section.group.begin.sql
@@ -12624,6 +12624,81 @@ CREATE TABLE t (EXCLUDE (a WITH), EXCLUDE USING);
 CREATE TABLE t (EXCLUDE (a WITH =, JOIN;
 --                                 ^^^^ keyword.other.sql
 --                                     ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE TABLE <table name> PARTITION OF <table name> ( <column name> WITH OPTIONS <column constraint> ,
+--   <column name> <column constraint> , <table constraint> ) FOR VALUES IN ( <expression> ) PARTITION BY RANGE ( <column name> )
+CREATE TABLE t PARTITION OF p (a WITH OPTIONS NOT NULL, b DEFAULT 1, CHECK (a > 0)) FOR VALUES IN (1) PARTITION BY RANGE (a);
+--^^^^^ - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                            ^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause
+--                               ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause
+--                                                                         ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                  ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^ keyword.other.sql
+--                       ^^ keyword.other.sql
+--                          ^ meta.table-name.sql
+--                             ^ meta.column-name.sql
+--                               ^^^^ keyword.other.sql
+--                                    ^^^^^^^ keyword.other.sql
+--                                            ^^^ keyword.operator.logical.sql
+--                                                ^^^^ constant.language.null.sql
+--                                                      ^ meta.column-name.sql
+--                                                        ^^^^^^^ keyword.other.sql
+--                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                   ^^^^^ keyword.other.verb.sql
+--                                                                                  ^^^ keyword.other.sql
+--                                                                                      ^^^^^^ keyword.other.sql
+--                                                                                             ^^ keyword.other.sql
+--                                                                                                    ^^^^^^^^^ keyword.other.sql
+--                                                                                                                 ^^^^^ constant.language.psql
+
+-- CREATE TABLE <table name> AS EXECUTE <statement name> ( <expression> , ... ) WITH NO DATA
+CREATE TABLE t AS EXECUTE q(1, 'a') WITH NO DATA;
+--^^^^^ - meta.table
+--     ^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.execute
+--                ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.execute.sql - meta.group
+--                         ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.execute.sql meta.group.sql
+--                                  ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql - meta.statement.execute
+--             ^^ keyword.operator.assignment.as.sql
+--                ^^^^^^^ keyword.other.verb.sql
+--                        ^ meta.other-name.sql - meta.function-call
+--                         ^ punctuation.section.group.begin.sql
+--                             ^^^ meta.string.sql string.quoted.single.sql
+--                                ^ punctuation.section.group.end.sql
+--                                  ^^^^ keyword.other.sql
+--                                       ^^ storage.modifier.sql
+--                                          ^^^^ storage.modifier.sql
+
+-- CREATE TABLE <table name> AS EXECUTE <statement name> WITH DATA
+CREATE TABLE t AS EXECUTE q WITH DATA;
+--                        ^ meta.other-name.sql
+--                          ^^^^ meta.clause.with.sql keyword.other.sql
+--                               ^^^^ storage.modifier.sql
+
+-- CREATE TABLE <table name> AS EXECUTE (incomplete)
+CREATE TABLE t AS EXECUTE;
+--                ^^^^^^^ keyword.other.verb.sql
+--                       ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE TABLE <table name> ( ) INHERITS ( <schema name> . <table name> , <table name> )
+CREATE TABLE t () INHERITS (s.a, b);
+--^^^^^ - meta.table
+--     ^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                ^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                         ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                ^^^^^^^^ keyword.other.psql
+--                          ^^^ meta.table-name.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^ meta.table-name.sql
+--                                 ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE TABLE <table name> ( ) INHERITS (incomplete)
+CREATE TABLE t () INHERITS;
+--                ^^^^^^^^ keyword.other.psql
+--                        ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements

@@ -1407,3 +1407,18 @@ ALTER TABLE {{ t }} ADD PRIMARY KEY USING INDEX /* c */ u{{ e }}/* c */, ADD CON
 --                                                                                                       ^^^^^^^ meta.column-name.sql meta.interpolation.test
 ALTER TABLE {{ t }} ADD PRIMARY KEY USING INDEX {{ i }};
 --                                              ^^^^^^^ meta.index-name.sql meta.interpolation.test
+
+-- (outputs as names of prepared statements, parent and partitioned tables)
+CREATE TABLE {{ t }} AS EXECUTE u{{ q }}/* c */(1)/* c */ WITH DATA;
+--           ^^^^^^^ entity.name.struct.table.sql meta.interpolation.test
+--                              ^ meta.other-name.sql
+--                               ^^^^^^^ meta.other-name.sql meta.interpolation.test
+--                                      ^^^^^^^ comment.block.sql - meta.other-name
+--                                                ^^^^^^^ comment.block.sql - meta.statement.execute
+CREATE TABLE {{ t }} () INHERITS ({{ p }}, u{{ q }});
+--                                ^^^^^^^ meta.table-name.sql meta.interpolation.test
+--                                         ^ meta.table-name.sql
+--                                          ^^^^^^^ meta.table-name.sql meta.interpolation.test
+CREATE TABLE {{ t }} PARTITION OF {{ p }} ({{ c }} WITH OPTIONS NOT NULL) DEFAULT;
+--                                ^^^^^^^ meta.table-name.sql meta.interpolation.test
+--                                         ^^^^^^^ meta.column-name.sql meta.interpolation.test

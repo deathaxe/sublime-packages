@@ -1289,7 +1289,7 @@ contexts:
     #   ( { <column name> | ( <expression> ) } [ COLLATE <collation name> ]
     #   [ <operator class name> ]
     #   [ , ... ] )
-    # <partition of clause> ::= PARTITION OF <table name>
+    # <partition of clause> ::= PARTITION OF <table name> [ <typed table element list> ]
     #   { FOR VALUES <partition bound specification> | DEFAULT }
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-PARTITION-BY
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARTITION
@@ -1301,6 +1301,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-INHERITS
     - match: \b(?i:inherits)\b
       scope: keyword.other.psql
+      push: pgsql-maybe-parent-table-list
     # <without oids clause> ::= WITHOUT OIDS
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-WITHOUT-OIDS
     - match: \b(?i:without)\b
@@ -1313,6 +1314,24 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-TABLESPACE
     - include: pgsql-tablespace-noun-clauses
     - include: pgsql-access-method-clauses
+
+  create-query-expression:
+    # <create table as execute statement> ::= CREATE [ <persistence mode> ] TABLE <table name> ...
+    #   AS EXECUTE <statement name> [ ( <expression> [ , ... ] ) ] [ WITH [ NO ] DATA ]
+    # https://www.postgresql.org/docs/current/sql-createtableas.html
+    - meta_prepend: true
+    - match: \b(?i:execute)\b
+      scope: keyword.other.verb.sql
+      set:
+        - maybe-create-query-option-list
+        - pgsql-execute-meta
+        - maybe-group
+        - maybe-other-name
+
+  pgsql-execute-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.execute.sql
+    - include: immediately-pop
 
   maybe-on-commit-action:
     # <on commit clause> ::= ON COMMIT { PRESERVE ROWS | DELETE ROWS | DROP }
@@ -1340,7 +1359,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - pgsql-maybe-partition-bound-spec
-        - maybe-column-declaration-list
+        - maybe-typed-table-element-list
         - expect-table-name
     - include: else-pop
 
@@ -1392,6 +1411,15 @@ contexts:
     - match: \b{{partition_strategies}}\b
       scope: constant.language.psql
       pop: 1
+    - include: else-pop
+
+  pgsql-maybe-parent-table-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-group-end
+        - maybe-table-name-sequence
+        - expect-table-name
     - include: else-pop
 
 ###[ DDL CREATE TABLESPACE STATEMENTS ]########################################
