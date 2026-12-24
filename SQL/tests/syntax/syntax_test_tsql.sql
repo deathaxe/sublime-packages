@@ -31826,6 +31826,29 @@ SELECT JSON_VALUE(value, '$.a') FROM OPENJSON(@doc);
 --                                                 ^ - meta.statement - meta.function-call - meta.group
 --                ^^^^^ meta.column-name.sql - keyword
 
+-- <optimize for> ::= OPTIMIZE FOR ( @variable_name = <literal constant> [ , ... ] )  (missing bracket)
+SELECT a FROM t OPTION (OPTIMIZE FOR (@a = 1; SELECT 1;
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
+--                                   ^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                          ^^ - meta.statement - meta.group
+--                                            ^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                    ^ - meta.statement
+--                                          ^ punctuation.terminator.statement.sql
+--                                            ^^^^^^ keyword.other.verb.sql
+
+-- <tablesample clause> ::= TABLESAMPLE [ SYSTEM ] ( <sample number> [ PERCENT | ROWS ] )  (missing bracket)
+SELECT a FROM t TABLESAMPLE (10 PERCENT; SELECT 1;
+-- <- meta.statement.select.sql - meta.group.tablesample
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.tablesample
+--                          ^^^^^^^^^^^ meta.statement.select.sql meta.group.tablesample.sql
+--                                     ^^ - meta.statement - meta.group.tablesample - meta.group
+--                                       ^^^^^^^^ meta.statement.select.sql - meta.group
+--                                               ^ - meta.statement
+--                                     ^ punctuation.terminator.statement.sql
+--                                       ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
@@ -32695,6 +32718,19 @@ TRUNCATE TABLE t WITH
 --                ^ punctuation.section.group.end.sql
 --                 ^ punctuation.section.group.end.sql
 --                  ^ punctuation.terminator.statement.sql - meta.group
+
+-- WITH ( PARTITIONS ( <partition number> | <range> [ , ... ] ) )  (missing brackets)
+TRUNCATE TABLE t WITH (PARTITIONS (2, 4 TO 6; SELECT 1;
+-- <- meta.statement.truncate.sql - meta.clause.with
+--^^^^^^^^^^^^^^^ meta.statement.truncate.sql - meta.clause.with
+--               ^^^^^ meta.statement.truncate.sql meta.clause.with.sql - meta.group
+--                    ^^^^^^^^^^^^ meta.statement.truncate.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--                                ^^^^^^^^^^ meta.statement.truncate.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                          ^^ - meta.statement - meta.group - meta.clause.with
+--                                            ^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                    ^ - meta.statement
+--                                          ^ punctuation.terminator.statement.sql
+--                                            ^^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- UPDATE statements
@@ -34996,3 +35032,16 @@ SELECT * FROM t WITH (FORCESEEK);
 SELECT * FROM CHANGETABLE(CHANGES t, 1, FORCESEEK) AS c;
 --                        ^^^^^^^ keyword.other.sql
 --                                      ^^^^^^^^^ storage.modifier.tsql
+
+-- WITH XMLNAMESPACES ( <xml namespace declaration item> [ , ... ] )  (missing bracket)
+WITH XMLNAMESPACES ('uri' AS ns; SELECT 1;
+-- <- meta.clause.with.sql - meta.statement - meta.group
+--^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                 ^ meta.clause.with.sql meta.group.sql - meta.statement - meta.string
+--                  ^^^^^ meta.clause.with.sql meta.group.sql meta.string.sql - meta.statement
+--                       ^^^^^^ meta.clause.with.sql meta.group.sql - meta.statement - meta.string
+--                             ^^ - meta.statement - meta.group - meta.clause.with
+--                               ^^^^^^^^ meta.statement.select.sql - meta.group
+--                                       ^ - meta.statement
+--                             ^ punctuation.terminator.statement.sql
+--                               ^^^^^^ keyword.other.verb.sql

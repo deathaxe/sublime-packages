@@ -317,7 +317,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     # OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] )
     #   (ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
     # https://www.postgresql.org/docs/current/sql-alterserver.html
@@ -1036,7 +1035,10 @@ contexts:
 
   pgsql-inside-rule-action-group:
     - meta_scope: meta.group.sql
-    - include: group-end
+    # (no group-end: terminators separate the actions)
+    - match: \)
+      scope: punctuation.section.group.end.sql
+      pop: 1
     - include: statement-terminators
     - match: (?=\S)
       push: pgsql-rule-action-group-statement
@@ -1474,7 +1476,6 @@ contexts:
   pgsql-inside-partition-bound-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - match: \b(?i:modulus|remainder)\b
       scope: variable.parameter.sql
     - match: \b(?i:minvalue|maxvalue)\b
@@ -3745,7 +3746,6 @@ contexts:
   pgsql-inside-returning-alias-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:old|new)\b
       scope: variable.language.transition.sql
@@ -4616,7 +4616,6 @@ contexts:
     # (options may be named like a statement: TRUNCATE)
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - include: onoff-constants
     - include: literals-and-variables
@@ -5115,7 +5114,6 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push: pgsql-maybe-exclusion-operator
@@ -5432,7 +5430,6 @@ contexts:
 
   pgsql-assignment-subscript:
     - include: brackets-end
-    - include: pop-before-terminator
     - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
@@ -5654,7 +5651,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - match: '{{name_begin}}'
       push: maybe-table-or-subquery
@@ -5664,7 +5660,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - match: '{{identifier_begin}}'
       push:
@@ -5886,7 +5881,7 @@ contexts:
 
   pgsql-inside-like-array:
     - meta_scope: meta.brackets.sql
-    - include: pgsql-pattern-array-end
+    - include: brackets-end
     - include: pgsql-range-operators
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -5925,14 +5920,9 @@ contexts:
 
   pgsql-inside-pattern-subscript:
     - meta_scope: meta.brackets.sql
-    - include: pgsql-pattern-array-end
+    - include: brackets-end
     - include: pgsql-range-operators
     - include: expressions-or-column-names
-
-  pgsql-pattern-array-end:
-    - include: brackets-end
-    - include: pop-before-group-end
-    - include: pop-before-terminator
 
 ###[ SIMILAR PREDICATES ]######################################################
 
@@ -6469,7 +6459,7 @@ contexts:
 
   pgsql-inside-regexp-array:
     - meta_scope: meta.brackets.sql
-    - include: pgsql-pattern-array-end
+    - include: brackets-end
     - include: pgsql-range-operators
     - match: ','
       scope: punctuation.separator.sequence.sql

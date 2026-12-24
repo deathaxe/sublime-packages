@@ -333,7 +333,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: reserved-words
     - match: (?=\S)
       push: expect-parameter-name
@@ -456,7 +455,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-server.html
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - match: \b{{server_options}}\b
       scope: variable.parameter.sql
@@ -1380,7 +1378,6 @@ contexts:
     # see <key part>
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: sort-order-keywords
     - include: without-overlap-specifications
     # (before functions: a function call is only valid as ( <expression> ))
@@ -3480,7 +3477,6 @@ contexts:
   mysql-inside-replication-wild-table-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: maybe-like-string
@@ -4561,7 +4557,6 @@ contexts:
   mysql-inside-odbc-escape:
     - meta_scope: meta.braces.mysql
     - include: braces-end
-    - include: pop-before-terminator
     - include: expressions-or-column-names
 
   mysql-maybe-odbc-escape-identifier:
@@ -4742,7 +4737,6 @@ contexts:
   mysql-inside-json-duality-annotation-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:no|check)\b
       scope: storage.modifier.mysql
@@ -4902,7 +4896,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - include: reserved-words
     - match: (?=\S)
@@ -5026,7 +5019,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - meta_scope: meta.group.partitions.sql
     - include: group-end
-    - include: pop-before-terminator
     # partition and subpartition declarations
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -5085,7 +5077,6 @@ contexts:
     - meta_scope: meta.group.partitions.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     # PARTITION ( ALL ) (<cache index statement>, <load index statement>)
     - match: \b(?i:all)\b
@@ -5343,7 +5334,6 @@ contexts:
   mysql-table-braced-subquery-body:
     - meta_scope: meta.braces.mysql
     - include: braces-end
-    - include: pop-before-terminator
     - include: join-clauses
 
   mysql-table-subquery-begin:
@@ -5430,7 +5420,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - include: reserved-words
     - include: index-names

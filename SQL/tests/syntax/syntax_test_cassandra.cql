@@ -4976,3 +4976,25 @@ UPDATE t SET a = {:"K" : :"V", "c":"d"};
 --                             ^^^ meta.mapping.key.cql
 --                                ^ punctuation.separator.key-value.sql
 --                                 ^^^ - variable.parameter
+
+-- <list literal> ::= [ [ <term> [ , ... ] ] ]  (missing bracket)
+UPDATE t SET a = [1, 2; SELECT b FROM t;
+-- <- meta.statement.update.sql - meta.brackets
+--^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.brackets
+--               ^^^^^ meta.statement.update.sql meta.brackets.cql
+--                    ^^ - meta.statement - meta.brackets
+--                      ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.brackets
+--                                     ^ - meta.statement
+--                    ^ punctuation.terminator.statement.sql
+--                      ^^^^^^ keyword.other.verb.sql
+
+-- <set literal> ::= { [ <term> [ , ... ] ] }  (missing brace)
+UPDATE t SET a = {1, 2; SELECT b FROM t;
+-- <- meta.statement.update.sql - meta.braces
+--^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.braces
+--               ^^^^^ meta.statement.update.sql meta.braces.cql
+--                    ^^ - meta.statement - meta.braces
+--                      ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.braces
+--                                     ^ - meta.statement
+--                    ^ punctuation.terminator.statement.sql
+--                      ^^^^^^ keyword.other.verb.sql

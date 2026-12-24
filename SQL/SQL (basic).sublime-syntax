@@ -941,7 +941,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - include: column-modifiers
     - match: \b(?i:ref)\b
@@ -1310,7 +1309,6 @@ contexts:
     - include: assignment-as-operators
     - match: \b(?i:source|ref|distinct)\b
       scope: keyword.other.sql
-    - include: pop-before-terminator
 
   maybe-reference-type-specification:
     # <user-defined representation> ::= REF USING <predefined type>
@@ -4401,7 +4399,6 @@ contexts:
   inside-cursor-argument-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: named-arguments
     - include: expressions-or-column-names
 
@@ -5091,8 +5088,6 @@ contexts:
   inside-collection-element-list:
     - meta_scope: meta.brackets.sql
     - include: brackets-end
-    - include: pop-before-group-end
-    - include: pop-before-terminator
     - include: expressions-or-column-names
     - include: reserved-words
 
@@ -5374,7 +5369,6 @@ contexts:
   inside-column-name-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: without-overlap-specifications
     # <referencing period specification> ::= PERIOD <application time period name>
     # (PERIOD without a name is a column)
@@ -5432,7 +5426,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: maybe-table-element
@@ -5665,7 +5658,6 @@ contexts:
   inside-identity-option-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: sequence-options
     - include: expressions
 
@@ -5842,7 +5834,6 @@ contexts:
   inside-aggregate-filter:
     - meta_scope: meta.aggregate-filter.sql meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: expressions-or-column-names
     - include: reserved-words
 
@@ -6830,7 +6821,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - include: reserved-words
     - match: (?=\S)
@@ -7225,22 +7215,25 @@ contexts:
   inside-graph-table-column-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: expressions-or-column-names
     - include: reserved-words
 
 ###[ GROUPS EXPRESSIONS ]######################################################
 
   braces-end:
-    # used by MySQL
+    # used by Cassandra, MySQL
     - match: '{{brace_end}}'
       scope: punctuation.section.braces.end.sql
       pop: 1
+    - include: pop-before-terminator
 
   brackets-end:
     - match: \]
       scope: punctuation.section.brackets.end.sql
       pop: 1
+    # (a missing bracket ends with the enclosing group, at the latest)
+    - include: pop-before-group-end
+    - include: pop-before-terminator
 
   groups:
     - match: \(
@@ -7283,6 +7276,7 @@ contexts:
     - match: \)
       scope: punctuation.section.group.end.sql
       pop: 1
+    - include: pop-before-terminator
 
 ###[ QUERY EXPRESSION GROUPS ]#################################################
 
@@ -7470,7 +7464,6 @@ contexts:
   inside-match-recognize:
     - meta_scope: meta.group.match-recognize.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: partition-or-order-keywords
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -9041,7 +9034,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     # see <JSON table nested columns>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-nested-columns
@@ -9115,7 +9107,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - match: \(
       scope: punctuation.section.group.begin.sql

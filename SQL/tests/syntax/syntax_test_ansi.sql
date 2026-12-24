@@ -6979,6 +6979,19 @@ CREATE PROPERTY GRAPH g EDGE TABLES (e SOURCE KEY REFERENCES a DESTINATION b);
 --                                                                         ^ meta.table-name.sql
 --                                                                          ^ punctuation.section.group.end.sql
 
+-- <properties> ::= PROPERTIES ( <derived property> [ , ... ] )  (missing brackets)
+CREATE PROPERTY GRAPH g VERTEX TABLES (t PROPERTIES (a AS b; SELECT 1;
+-- <- meta.statement.create.sql - meta.graph
+--^^^^^ meta.statement.create.sql - meta.graph
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.group
+--                                    ^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql - meta.group meta.group
+--                                                  ^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql meta.group.sql
+--                                                         ^^ - meta.statement - meta.graph - meta.group
+--                                                           ^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                   ^ - meta.statement
+--                                                         ^ punctuation.terminator.statement.sql
+--                                                           ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
 -- ----------------------------------------------------------------------------
@@ -21448,6 +21461,20 @@ SELECT USER, f(USER), user AS u, t.user FROM t WHERE a = USER;
 --                                                           ^ - meta.statement - meta.function-call
 --                            ^ meta.alias.column.sql
 --                               ^^^^^^ meta.column-name.sql - support.function
+
+-- <within group specification> ::= WITHIN GROUP ( <order by clause> )  (missing bracket)
+SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY a; SELECT 1;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                    ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                       ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                  ^^ - meta.statement - meta.group
+--                                                    ^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                            ^ - meta.statement
+--                                                  ^ punctuation.terminator.statement.sql
+--                                                    ^^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

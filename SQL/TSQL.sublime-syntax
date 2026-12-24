@@ -394,7 +394,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: tsql-securable-on-clauses
     - match: \b(?i:by)\b
       scope: keyword.other.sql
@@ -775,7 +774,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - match: \b(?i:file|binary)\b
       scope: storage.type.tsql
       push: tsql-maybe-string-assignment-value
@@ -813,7 +811,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:sent|by)\b
       scope: keyword.other.sql
@@ -1186,7 +1183,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:action)\b
@@ -1212,7 +1208,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - include: reserved-words
     - include: other-names
@@ -1572,7 +1567,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-index-selective-xml-indexes
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
@@ -1634,7 +1628,6 @@ contexts:
   tsql-inside-xml-index-path-names-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: reserved-words
     - include: column-names
 
@@ -1662,7 +1655,6 @@ contexts:
   tsql-inside-fulltext-index-column-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - match: ','
       scope: punctuation.separator.sequence.sql
       push:
@@ -1719,7 +1711,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - include: tsql-filegroup-clauses
     - include: reserved-words
@@ -2265,7 +2256,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - include: literals-and-variables
     - include: tsql-filegroup-names
@@ -2860,7 +2850,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     - match: \b(?i:add|drop)\b
       scope: keyword.other.verb.sql
@@ -7469,7 +7458,6 @@ contexts:
   tsql-inside-result-sets-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: comma-separators
     # (column-declaration-list sets its own contexts)
     - match: (?=\()

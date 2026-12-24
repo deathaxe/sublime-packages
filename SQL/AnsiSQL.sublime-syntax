@@ -1153,7 +1153,6 @@ contexts:
   inside-table-argument-group:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-terminator
     - include: reserved-words
     - include: table-names
 
