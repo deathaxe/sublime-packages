@@ -16788,6 +16788,24 @@ EXECUTE q ( 1 , 'a' ) ;
 --              ^^^ string.quoted.single.sql
 --                  ^ punctuation.section.group.end.sql
 
+-- EXECUTE <expression> USING <expression> , ... INTO <variable name> (PL/pgSQL)
+DO $$ BEGIN EXECUTE 'x' USING t.a, left(b, 1), c + 1 INTO r; END; $$;
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                      ^^^^^ keyword.other.sql
+--                            ^^^ meta.column-name.sql
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^^^^ meta.function-call.sql support.function.sql
+--                                             ^ meta.column-name.sql
+--                                               ^ keyword.operator.arithmetic.sql
+--                                                   ^^^^ keyword.other.sql
+--                                                        ^ variable.other.sql
+--                                                         ^ punctuation.terminator.statement.sql - meta.statement.execute
+
+-- EXECUTE <expression> USING (incomplete)
+DO $$ BEGIN EXECUTE 'x' USING; END; $$;
+--                      ^^^^^ meta.statement.execute.sql keyword.other.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement.execute
+
 -- ----------------------------------------------------------------------------
 -- EXPLAIN statements
 -- ----------------------------------------------------------------------------
@@ -19156,7 +19174,7 @@ RETURN QUERY EXECUTE 'command-string' USING a + 10;
 --                   ^ punctuation.definition.string.begin.sql
 --                                  ^ punctuation.definition.string.end.sql
 --                                    ^^^^^ keyword.other.sql
---                                          ^ meta.other-name.sql
+--                                          ^ meta.column-name.sql
 --                                            ^ keyword.operator.arithmetic.sql
 --                                              ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^ punctuation.terminator.statement.sql
@@ -19177,7 +19195,7 @@ RETURN
 --          ^ punctuation.definition.string.begin.sql
 --                         ^ punctuation.definition.string.end.sql
 --                           ^^^^^ keyword.other.sql
---                                 ^ meta.other-name.sql
+--                                 ^ meta.column-name.sql
 --                                   ^ keyword.operator.arithmetic.sql
 --                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                       ^ punctuation.terminator.statement.sql
