@@ -1395,3 +1395,15 @@ CREATE DATABASE {{ d }} ENCODING /* c */ u{{ e }}/* c */ LOCALE_PROVIDER {{ p }}
 --                                               ^^^^^^^ comment.block.sql - constant
 --                                                                       ^^^^^^^ constant.other.sql meta.interpolation.test
 --                                                                                          ^^^^^^^ meta.database-name.sql meta.interpolation.test
+
+-- (outputs as index, tablespace, column and constraint names of table constraints)
+ALTER TABLE {{ t }} ADD PRIMARY KEY USING INDEX /* c */ u{{ e }}/* c */, ADD CONSTRAINT {{ c }} NOT NULL {{ d }};
+--          ^^^^^^^ meta.table-name.sql meta.interpolation.test
+--                                              ^^^^^^^ comment.block.sql
+--                                                      ^ meta.index-name.sql
+--                                                       ^^^^^^^ meta.index-name.sql meta.interpolation.test
+--                                                              ^^^^^^^ comment.block.sql - meta.index-name
+--                                                                                      ^^^^^^^ meta.constraint-name.sql meta.interpolation.test
+--                                                                                                       ^^^^^^^ meta.column-name.sql meta.interpolation.test
+ALTER TABLE {{ t }} ADD PRIMARY KEY USING INDEX {{ i }};
+--                                              ^^^^^^^ meta.index-name.sql meta.interpolation.test

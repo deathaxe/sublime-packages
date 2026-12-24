@@ -2089,8 +2089,13 @@ contexts:
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
       set:
-        - maybe-column-modifier
+        - maybe-constraint-definition
         - expect-constraint-name
+
+  maybe-constraint-definition:
+    # hook for the NOT NULL constraints of PostgreSQL
+    - match: (?=\S)
+      set: maybe-column-modifier
 
   add-system-versioning-clause:
     # see <add system versioning clause> (SYSTEM can be a column name)

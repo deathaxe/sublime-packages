@@ -3643,6 +3643,56 @@ ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES u ON DELETE SET;
 --                                                       ^^^ keyword.other.verb.sql
 --                                                          ^ punctuation.terminator.statement.sql - meta.statement
 
+-- ALTER TABLE <table name> ADD NOT NULL <column name> , ADD CONSTRAINT <constraint name> NOT NULL <column name> NO INHERIT ,
+--   ADD EXCLUDE USING <index method name> ( <column name> WITH <operator> ) , ADD PRIMARY KEY USING INDEX <index name> ,
+--   ADD CONSTRAINT <constraint name> UNIQUE USING INDEX <index name> DEFERRABLE
+ALTER TABLE t ADD NOT NULL c, ADD CONSTRAINT x NOT NULL d NO INHERIT,
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                ^^^ keyword.operator.logical.sql
+--                    ^^^^ constant.language.null.sql
+--                         ^ meta.column-name.sql - variable
+--                                ^^^^^^^^^^ keyword.other.noun.sql
+--                                           ^ meta.constraint-name.sql
+--                                             ^^^ keyword.operator.logical.sql
+--                                                 ^^^^ constant.language.null.sql
+--                                                      ^ meta.column-name.sql - variable
+--                                                        ^^ storage.modifier.sql
+--                                                           ^^^^^^^ storage.modifier.psql
+  ADD EXCLUDE USING gist (a WITH =), ADD PRIMARY KEY USING INDEX i,
+--^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                       ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.function-call
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--    ^^^^^^^ keyword.other.psql
+--            ^^^^^ keyword.other.sql
+--                  ^^^^ constant.language.sql
+--                          ^^^^ keyword.other.sql
+--                               ^ keyword.operator.sql
+--                                   ^^^ keyword.other.verb.sql
+--                                       ^^^^^^^ keyword.other.sql
+--                                               ^^^ keyword.other.sql
+--                                                   ^^^^^ keyword.other.sql
+--                                                         ^^^^^ keyword.other.noun.sql
+--                                                               ^ meta.index-name.sql
+  ADD CONSTRAINT u UNIQUE USING INDEX j DEFERRABLE;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--               ^ meta.constraint-name.sql
+--                 ^^^^^^ keyword.other.sql
+--                        ^^^^^ keyword.other.sql
+--                              ^^^^^ keyword.other.noun.sql
+--                                    ^ meta.index-name.sql
+--                                      ^^^^^^^^^^ storage.modifier.sql
+--                                                ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE <table name> ADD PRIMARY KEY USING (incomplete)
+ALTER TABLE t ADD PRIMARY KEY USING;
+--                            ^^^^^ keyword.other.sql
+--                                 ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ALTER TABLE <table name> ADD NOT (incomplete)
+ALTER TABLE t ADD NOT;
+--                ^^^ keyword.operator.logical.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -12393,6 +12443,90 @@ CREATE TABLE t (a int NOT NULL NO INHERIT, b int CHECK (b > 1) NO INHERIT,
 CREATE TABLE t (a int CHECK (a > 1) NO);
 --                                  ^^ storage.modifier.sql
 --                                    ^ punctuation.section.group.end.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE TABLE <table name> ( NOT NULL <column name> NO INHERIT , CONSTRAINT <constraint name> NOT NULL <column name> ,
+--   CONSTRAINT <constraint name> EXCLUDE USING <index method name>
+--     ( <column name> WITH <operator> , ( <expression> ) DESC WITH <operator> ) WHERE ( <predicate> ) ,
+CREATE TABLE t (NOT NULL a NO INHERIT, CONSTRAINT n NOT NULL b,
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--              ^^^ keyword.operator.logical.sql
+--                  ^^^^ constant.language.null.sql
+--                       ^ meta.column-name.sql - variable
+--                         ^^ storage.modifier.sql
+--                            ^^^^^^^ storage.modifier.psql
+--                                     ^^^^^^^^^^ keyword.other.sql
+--                                                ^ meta.constraint-name.sql
+--                                                  ^^^ keyword.operator.logical.sql
+--                                                      ^^^^ constant.language.null.sql
+--                                                           ^ meta.column-name.sql - variable
+  CONSTRAINT x EXCLUDE USING gist (c WITH =, (d + 1) DESC WITH &&) WHERE (a > 1),
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group - meta.function-call
+--                                ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                   ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                 ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql keyword.other.sql - meta.group meta.group
+--                                                                       ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--           ^ meta.constraint-name.sql
+--             ^^^^^^^ keyword.other.psql
+--                     ^^^^^ keyword.other.sql
+--                           ^^^^ constant.language.sql
+--                                ^ punctuation.section.group.begin.sql
+--                                 ^ meta.column-name.sql
+--                                   ^^^^ keyword.other.sql
+--                                        ^ keyword.operator.sql
+--                                         ^ punctuation.separator.sequence.sql
+--                                                   ^^^^ keyword.other.sql
+--                                                        ^^^^ keyword.other.sql
+--                                                             ^^ keyword.operator.sql
+--                                                               ^ punctuation.section.group.end.sql
+--                                                                              ^ punctuation.separator.sequence.sql
+  EXCLUDE (a WITH OPERATOR(s.=)) DEFERRABLE, exclude int);
+--^^^^^^^ keyword.other.psql
+--           ^^^^ keyword.other.sql
+--                ^^^^^^^^ keyword.other.sql
+--                         ^^^ meta.other-name.sql
+--                               ^^^^^^^^^^ storage.modifier.sql
+--                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                   ^^^ storage.type.sql
+
+-- CREATE TABLE <table name> ( UNIQUE ( <column name> ) INCLUDE ( <column name> )
+--   WITH ( <storage parameter> = <value> ) USING INDEX TABLESPACE <tablespace name> DEFERRABLE ,
+--   <column name> <data type> )
+CREATE TABLE t (UNIQUE (a) INCLUDE (b) WITH (fillfactor = 70) USING INDEX TABLESPACE ts DEFERRABLE, c int);
+--             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                     ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                        ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                 ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                     ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql - meta.group meta.group
+--                                          ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group - meta.clause
+--              ^^^^^^ keyword.other.sql
+--                         ^^^^^^^ keyword.other.sql
+--                                  ^ meta.column-name.sql
+--                                     ^^^^ keyword.other.sql
+--                                           ^^^^^^^^^^ variable.parameter.sql
+--                                                            ^^^^^ keyword.other.sql
+--                                                                  ^^^^^ keyword.other.noun.sql
+--                                                                        ^^^^^^^^^^ keyword.other.noun.sql
+--                                                                                   ^^ meta.other-name.sql
+--                                                                                      ^^^^^^^^^^ storage.modifier.sql
+--                                                                                                  ^ meta.column-name.sql variable.other.member.declaration.sql
+
+-- CREATE TABLE <table name> ( EXCLUDE ( <column name> WITH (incomplete) ) , EXCLUDE USING (incomplete) )
+CREATE TABLE t (EXCLUDE (a WITH), EXCLUDE USING);
+--              ^^^^^^^ keyword.other.psql
+--                         ^^^^ keyword.other.sql
+--                             ^ punctuation.section.group.end.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^^^^^^^ keyword.other.psql
+--                                        ^^^^^ keyword.other.sql
+--                                             ^ punctuation.section.group.end.sql
+--                                              ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE TABLE <table name> ( EXCLUDE ( <column name> WITH <operator> , <reserved word> (incomplete)
+CREATE TABLE t (EXCLUDE (a WITH =, JOIN;
+--                                 ^^^^ keyword.other.sql
 --                                     ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------

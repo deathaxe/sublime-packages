@@ -512,10 +512,16 @@ contexts:
     - meta_prepend: true
     - include: index-methods
     - include: pgsql-with-parameter-group-clauses
-    - match: \b(?i:include)\b
-      scope: keyword.other.sql
+    - include: pgsql-include-keywords
     - include: unique-null-treatments
     - include: pgsql-tablespace-noun-clauses
+
+  pgsql-include-keywords:
+    # <include clause> ::= INCLUDE ( <column name> [ , ... ] )
+    # (CREATE INDEX, <index parameters>)
+    # https://www.postgresql.org/docs/current/sql-createindex.html
+    - match: \b(?i:include)\b
+      scope: keyword.other.sql
 
   pgsql-tablespace-noun-clauses:
     # <tablespace noun clause> ::= TABLESPACE <tablespace name>
@@ -3040,6 +3046,14 @@ contexts:
         - maybe-identity-generation-keyword
     - include: else-pop
 
+  inside-alter-table-add-action:
+    - meta_prepend: true
+    - include: pgsql-table-not-null-constraint
+
+  maybe-constraint-definition:
+    - meta_prepend: true
+    - include: pgsql-table-not-null-constraint
+
   pgsql-cluster-on-clauses:
     # <cluster on clause> ::= CLUSTER ON <index name>
     # (ALTER TABLE | MATERIALIZED VIEW)
@@ -4525,6 +4539,18 @@ contexts:
     - match: \b(?i:compression)\b
       scope: variable.parameter.sql
       push: pgsql-maybe-column-compression-method
+    # <exclusion constraint definition> ::= EXCLUDE [ USING <index method name> ]
+    #   ( <exclusion element> WITH <operator> [ , ... ] ) <index parameters>
+    #   [ WHERE ( <predicate> ) ]
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-EXCLUDE
+    - match: \b(?i:exclude)\b
+      scope: keyword.other.psql
+      push:
+        - pgsql-maybe-exclusion-element-list
+        - pgsql-maybe-index-method-clause
+    - match: \b(?i:where)\b
+      scope: keyword.other.sql
+    - include: pgsql-index-parameters
 
   constraint-characteristics:
     # <not valid clause> ::= NOT VALID (ADD <table constraint> NOT VALID)
@@ -4546,6 +4572,34 @@ contexts:
       pop: 1
     - include: else-pop
 
+  pgsql-index-parameters:
+    # <index parameters> ::= [ INCLUDE ( <column name> [ , ... ] ) ]
+    #   [ WITH ( <storage parameter> [ = <expression> ] [ , ... ] ) ]
+    #   [ USING INDEX TABLESPACE <tablespace name> ]
+    # <table constraint using index> ::= { UNIQUE | PRIMARY KEY } USING INDEX <index name>
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    # https://www.postgresql.org/docs/current/sql-altertable.html
+    - include: pgsql-include-keywords
+    - include: pgsql-with-parameter-group-clauses
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-using-index-keyword
+
+  pgsql-maybe-using-index-keyword:
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      set: pgsql-inside-using-index-clause
+    - include: else-pop
+
+  pgsql-inside-using-index-clause:
+    # <using index clause> ::= USING INDEX { TABLESPACE <tablespace name> | <index name> }
+    # https://www.postgresql.org/docs/current/sql-altertable.html
+    - meta_include_prototype: false
+    - match: \b(?i:tablespace)\b
+      scope: keyword.other.noun.sql
+      set: maybe-other-name
+    - include: expect-index-name
+
   pgsql-maybe-column-compression-method:
     - meta_include_prototype: false
     - include: comments
@@ -4563,6 +4617,59 @@ contexts:
       scope: constant.language.psql
       pop: 1
     - include: maybe-default-constant
+
+  pgsql-maybe-exclusion-element-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-exclusion-element-list
+    - include: else-pop
+
+  pgsql-inside-exclusion-element-list:
+    # <exclusion element> ::= { <column name> | ( <expression> ) } [ COLLATE <collation name> ]
+    #   [ <operator class name> ] [ ASC | DESC ] [ NULLS { FIRST | LAST } ]
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-exclusion-operator
+    - include: sort-order-keywords
+    - include: expressions-or-column-names
+    - include: reserved-words
+
+  pgsql-maybe-exclusion-operator:
+    # <exclusion operator> ::= <operator name> | OPERATOR ( <operator name> )
+    # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-EXCLUDE
+    - match: \b(?i:operator)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-operator-name-group
+    - include: pgsql-maybe-operator-name
+
+  pgsql-maybe-index-method-clause:
+    - include: index-methods
+    - include: else-pop
+
+  maybe-table-element:
+    - meta_prepend: true
+    - include: constraint-clauses
+    - include: pgsql-table-not-null-constraint
+
+  pgsql-table-not-null-constraint:
+    # <table not null constraint> ::= NOT NULL <column name> [ NO INHERIT ]
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    - match: \b(?i:not)\b
+      scope: keyword.operator.logical.sql
+      set:
+        - maybe-column-modifier
+        - expect-column-name
+        - pgsql-maybe-null-keyword
+
+  pgsql-maybe-null-keyword:
+    - match: \b(?i:null)\b
+      scope: constant.language.null.sql
+      pop: 1
+    - include: else-pop
 
 ###[ EXTENSION EXPRESSIONS ]###################################################
 
@@ -6113,6 +6220,9 @@ variables:
   like_options: |-
     (?xi: all | comments | compression | constraints | defaults | generated | identity | indexes
     | statistics | storage )
+  # (the lookahead decides whether EXCLUDE is a column name)
+  table_constraint_begin: |-
+    (?xi: check | primary | foreign | unique | exclude (?= \s* (?: \( | using\b | $ ) ) )
   parameter_values: |-
     (?xi: auto | binary | cascaded | csv | ignore | local | match | silent | stop | stored
     | text | verbose | virtual )
