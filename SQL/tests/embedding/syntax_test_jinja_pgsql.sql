@@ -381,6 +381,22 @@ ALTER TABLE t DROP COLUMN {{ a }};
 --                        ^^^^^^^ meta.column-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- output as <type name> of a cast
+SELECT a::{{ type }}, b::VARCHAR({{ n }}) FROM t LIMIT {{ m }};
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--        ^^^^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                  ^^^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                               ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                                      ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                                                     ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                                                            ^ - meta.statement - meta.interpolation
+--        ^^^^^^^^^^ support.type.sql
+--                  ^ punctuation.separator.sequence.sql
+--                               ^^^^^^^ storage.type.sql meta.parens.sql
+--                                      ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
 -- outputs as <configuration parameter>s
 SET {{ a }} TO b;
 -- <- meta.statement.set.sql keyword.other.verb.sql - meta.interpolation

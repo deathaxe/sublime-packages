@@ -381,6 +381,30 @@ ALTER TABLE t DROP COLUMN {{ a }};
 --                        ^^^^^^^ meta.column-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- outputs as <local variable>s, <data type> and value
+DECLARE @{{ a }} {{ type }} = {{ x }}, @b_{{ i }} VARCHAR({{ n }});
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.interpolation
+--^^^^^^^ meta.statement.declare.sql - meta.interpolation
+--       ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
+--              ^ meta.statement.declare.sql - meta.interpolation
+--               ^^^^^^^^^^ meta.statement.declare.sql meta.interpolation.test
+--                         ^^^ meta.statement.declare.sql - meta.interpolation
+--                            ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
+--                                   ^^^^^ meta.statement.declare.sql - meta.interpolation
+--                                        ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
+--                                               ^^^^^^^^^ meta.statement.declare.sql - meta.interpolation
+--                                                        ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
+--                                                               ^ meta.statement.declare.sql - meta.interpolation
+--                                                                ^ - meta.statement
+--       ^^^^^^^ variable.other.declaration.sql
+--               ^^^^^^^^^^ support.type.sql
+--                          ^ keyword.operator.assignment.sql
+--                                   ^ punctuation.separator.sequence.tsql
+--                                        ^^^^^^^ variable.other.declaration.sql
+--                                                ^^^^^^^ storage.type.sql
+--                                                        ^^^^^^^ storage.type.sql
+--                                                               ^ storage.type.sql punctuation.section.group.end.tsql
+
 -- SELECT TOP (<placeholder>) a FROM t WHERE a = @<placeholder>;
 SELECT TOP ({{ n }}) a FROM t WHERE a = @{{ b }};
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group

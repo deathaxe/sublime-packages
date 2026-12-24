@@ -9036,7 +9036,8 @@ contexts:
       set:
         - maybe-after-type
         - maybe-interval-type-qualifier
-    - match: \b{{builtin_type_names}}\b(?={{type_length_args}}|(?!\s*\())
+    # (an interpolated <length> is only expected here, date({{ x }}) may be a function call)
+    - match: \b{{builtin_type_names}}\b(?={{type_length_args}}|\s*\(\s*{{interpolation_start}}|(?!\s*\())
       scope: storage.type.sql
       set:
         - maybe-after-type

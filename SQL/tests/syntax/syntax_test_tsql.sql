@@ -17887,6 +17887,25 @@ DECLARE @a INT, @b VARCHAR(10) = 'x';
 --                                 ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- DECLARE <local variable> <data type> ( <length> /* comment */ );
+DECLARE @a VARCHAR(10 /* c */ );
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                             ^ punctuation.terminator.statement.sql - meta.statement
+--         ^^^^^^^ storage.type.sql - comment
+--                ^ storage.type.sql punctuation.section.group.begin.tsql
+--                 ^^ storage.type.sql constant.numeric.sql
+--                    ^^^^^^^ comment.block.sql
+--                            ^ storage.type.sql punctuation.section.group.end.tsql
+
+-- DECLARE <local variable> <data type> ( <length> (incomplete)
+DECLARE @a VARCHAR(10;
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                   ^ punctuation.terminator.statement.sql - meta.statement
+--                ^ storage.type.sql punctuation.section.group.begin.tsql
+--                 ^^ storage.type.sql constant.numeric.sql
+
 -- DECLARE <cursor variable name> CURSOR ;
 DECLARE @c CURSOR;
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql

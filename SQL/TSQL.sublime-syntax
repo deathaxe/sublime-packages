@@ -9258,23 +9258,24 @@ contexts:
       set: maybe-column-declaration-list
 
   tsql-maybe-number-after-type:
-    - match: |-
-        (?x)
-        \s*
-        (\()\s*
-        (?i:(\d+)|(max))
-        \s*(?:(,)\s*(\d+))?
-        (\))
-      scope: storage.type.sql
+    # see <data type>: ( <precision> [ , <scale> ] | MAX )
+    - match: \s*(\()(?=\s*(?:\d|(?i:max)\b|{{interpolation_start}}))
       captures:
         1: punctuation.section.group.begin.tsql
-        2: constant.numeric.sql
-        3: constant.language.max.sql
-        4: punctuation.separator.sequence.sql
-        5: constant.numeric.sql
-        6: punctuation.section.group.end.tsql
-      pop: 1
+      set: tsql-inside-number-after-type
     - include: else-pop
+
+  tsql-inside-number-after-type:
+    - meta_scope: storage.type.sql
+    - match: \)
+      scope: punctuation.section.group.end.tsql
+      pop: 1
+    - include: pop-before-terminator
+    - match: \d+
+      scope: constant.numeric.sql
+    - match: \b(?i:max)\b
+      scope: constant.language.max.sql
+    - include: comma-separators
 
   expect-type:
     # <computed column definition> ::= <column name> AS <expression>
