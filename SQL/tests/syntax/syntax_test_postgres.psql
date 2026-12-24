@@ -19479,6 +19479,14 @@ SELECT a SIMILAR TO 'x[^-a]y' ESCAPE '^' FROM t;
 --                      ^ constant.character.escape.sql
 --                        ^ punctuation.definition.set.end.regexp.sql
 
+-- the prefix of a <pattern> carries its meta scope once
+SELECT a LIKE E'y', b SIMILAR TO E'z' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                          ^ - meta.statement
+--            ^ storage.type.string.sql - meta.string.like.sql meta.string.like.sql
+--                               ^ storage.type.string.sql - meta.string.like.sql meta.string.like.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

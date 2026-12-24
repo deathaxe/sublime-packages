@@ -18822,6 +18822,13 @@ SELECT a SIMILAR TO U&'z' ESCAPE '!' FROM t;
 --                        ^^^^^^ keyword.operator.comparison.sql
 --                                ^ constant.character.escape.sql
 
+-- the prefix of a <pattern> carries its meta scope once
+SELECT a LIKE U&'x' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                        ^ - meta.statement
+--            ^^ storage.type.string.sql - meta.string.like.sql meta.string.like.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

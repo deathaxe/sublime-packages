@@ -4644,7 +4644,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
     - match: \b((?i:E))({{single_quote}})
       captures:
-        1: meta.string.like.sql storage.type.string.sql
+        1: storage.type.string.sql
         2: punctuation.definition.string.begin.sql
       set: [maybe-like-escape-clause, pgsql-inside-like-escape-string]
 
@@ -4707,7 +4707,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
     - match: \b((?i:E))({{single_quote}})
       captures:
-        1: meta.string.like.sql storage.type.string.sql
+        1: storage.type.string.sql
         2: punctuation.definition.string.begin.sql
       set: [maybe-like-escape-clause, pgsql-inside-similar-escape-string]
 

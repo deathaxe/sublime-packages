@@ -7613,7 +7613,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
     - match: \b((?i:U&))({{single_quote}})
       captures:
-        1: meta.string.like.sql storage.type.string.sql
+        1: storage.type.string.sql
         2: punctuation.definition.string.begin.sql
       set:
         - maybe-like-escape-clause
