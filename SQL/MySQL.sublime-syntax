@@ -1861,7 +1861,8 @@ contexts:
 ###[ DML LOAD STATEMENTS ]#####################################################
 
   mysql-load-statement:
-    # see <load data statement>
+    # <load statement> ::= <load data statement> | <load xml statement>
+    # https://dev.mysql.com/doc/refman/26.10/en/load-data.html
     - match: \b(?i:load)\b
       scope: keyword.other.verb.sql
       set:
@@ -1875,18 +1876,24 @@ contexts:
     - include: sql-fragments
 
   mysql-maybe-load-target:
-    - match: \b(?i:data)\b
+    - match: \b(?i:data|xml)\b
       scope: keyword.other.sql
-      set: mysql-dml-load-data
+      set: mysql-maybe-load-infile-clause
     - include: else-pop
 
-  mysql-dml-load-data:
+  mysql-maybe-load-infile-clause:
     # <load data statement> ::= LOAD DATA [ LOW_PRIORITY | CONCURRENT ] [ LOCAL ]
     #   INFILE <file name> [ REPLACE | IGNORE ] INTO TABLE <table name>
     #   [ PARTITION ( <partition name> [ , ... ] ) ] [ CHARACTER SET <character set name> ]
     #   [ <export options> ] [ IGNORE <unsigned integer> { LINES | ROWS } ]
     #   [ ( { <column name> | <user variable> } [ , ... ] ) ] [ SET <assignment list> ]
     # https://dev.mysql.com/doc/refman/26.10/en/load-data.html
+    # <load xml statement> ::= LOAD XML [ LOW_PRIORITY | CONCURRENT ] [ LOCAL ]
+    #   INFILE <file name> [ REPLACE | IGNORE ] INTO TABLE <table name>
+    #   [ CHARACTER SET <character set name> ] [ ROWS IDENTIFIED BY <string literal> ]
+    #   [ IGNORE <unsigned integer> { LINES | ROWS } ]
+    #   [ ( { <column name> | <user variable> } [ , ... ] ) ] [ SET <assignment list> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/load-xml.html
     - match: \b{{load_data_modifiers}}\b
       scope: storage.modifier.mysql
     - match: \b(?i:infile)\b
@@ -1895,14 +1902,19 @@ contexts:
         - mysql-dml-load-data-after-infile
         - mysql-meta-filepath
         - maybe-single-string
+    - include: else-pop
 
   mysql-dml-load-data-after-infile:
     - match: \b(?i:ignore)\b
       scope: storage.modifier.mysql
+      push: mysql-maybe-ignored-row-count
     - match: \b(?i:replace)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:rows)\b
-      scope: storage.modifier.mysql
+      scope: keyword.other.mysql
+    - match: \b(?i:identified)\b
+      scope: variable.parameter.sql
+      push: mysql-inside-import-export-by-clause
     - match: \b(?i:into)\b
       scope: keyword.other.sql
       push: maybe-table-name-clause
@@ -1934,6 +1946,14 @@ contexts:
     - match: \b(?i:by)\b
       scope: variable.parameter.sql
       set: maybe-single-string
+    - include: else-pop
+
+  mysql-maybe-ignored-row-count:
+    # [ IGNORE <unsigned integer> ROWS ] (LINES is scoped like the export option)
+    - match: \b(?i:rows)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: numbers
     - include: else-pop
 
   mysql-meta-filepath:

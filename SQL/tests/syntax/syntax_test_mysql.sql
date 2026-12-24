@@ -18964,6 +18964,71 @@ LOAD XML INFILE 'f.xml' INTO TABLE t;
 --                      ^^^^ keyword.other.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- LOAD XML [ LOW_PRIORITY | CONCURRENT ] [ LOCAL ] INFILE <file name> [ REPLACE | IGNORE ] INTO TABLE <table name> [ CHARACTER SET <character set name> ] [ ROWS IDENTIFIED BY <string literal> ] [ IGNORE <unsigned integer> { LINES | ROWS } ] [ ( <column name> | <user variable> , ... ) ] [ SET <assignment list> ]
+LOAD XML LOCAL INFILE 'f.xml' REPLACE INTO TABLE db.t CHARACTER SET utf8mb4 ROWS IDENTIFIED BY '<r>' IGNORE 1 ROWS (a, @b) SET c = @b;
+-- <- meta.statement.load.sql keyword.other.verb.sql - meta.filepath - meta.group
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.filepath - meta.group
+--                   ^^^^^^^^ meta.statement.load.sql meta.filepath.mysql - meta.group
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.filepath - meta.group
+--                                                                                                                 ^^^^^^^ meta.statement.load.sql meta.group.sql
+--                                                                                                                        ^^^^^^^^^^^ meta.statement.load.sql - meta.statement.set - meta.group
+--                                                                                                                                   ^ - meta.statement
+--   ^^^ keyword.other.sql
+--       ^^^^^ storage.modifier.mysql
+--             ^^^^^^ keyword.other.mysql
+--                            ^^^^^^^ keyword.other.verb.sql
+--                                    ^^^^ keyword.other.sql
+--                                               ^^^^ meta.table-name.sql
+--                                                    ^^^^^^^^^ keyword.other.sql
+--                                                              ^^^ keyword.other.sql
+--                                                                  ^^^^^^^ constant.other.sql
+--                                                                          ^^^^ keyword.other.mysql
+--                                                                               ^^^^^^^^^^ variable.parameter.sql
+--                                                                                          ^^ variable.parameter.sql
+--                                                                                                   ^^^^^^ storage.modifier.mysql
+--                                                                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                            ^^^^ storage.modifier.mysql
+--                                                                                                                         ^^^ keyword.other.verb.sql
+LOAD XML CONCURRENT INFILE 'f.xml' IGNORE INTO TABLE t ROWS
+-- <- meta.statement.load.sql keyword.other.verb.sql - meta.filepath
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.filepath
+--                        ^^^^^^^^ meta.statement.load.sql meta.filepath.mysql
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.filepath
+--   ^^^ keyword.other.sql
+--                                 ^^^^^^ storage.modifier.mysql
+--                                                     ^^^^ keyword.other.mysql
+    IDENTIFIED BY '<r>' IGNORE
+-- <- meta.statement.load.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql
+--  ^^^^^^^^^^ variable.parameter.sql
+--                      ^^^^^^ storage.modifier.mysql
+    2
+-- <- meta.statement.load.sql
+-- ^^ meta.statement.load.sql
+    ROWS;
+-- <- meta.statement.load.sql
+-- ^^^^^ meta.statement.load.sql
+--      ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^ storage.modifier.mysql
+
+-- LOAD XML (incomplete)
+LOAD XML;
+-- <- meta.statement.load.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.load.sql
+--      ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^ keyword.other.sql
+LOAD XML INFILE 'f.xml' INTO TABLE t IGNORE;
+-- <- meta.statement.load.sql keyword.other.verb.sql - meta.filepath
+-- ^^^^^^^^^^^^ meta.statement.load.sql - meta.filepath
+--             ^^^^^^^^ meta.statement.load.sql meta.filepath.mysql
+--                     ^^^^^^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.filepath
+--                                         ^ punctuation.terminator.statement.sql - meta.statement
+--                                   ^^^^^^ storage.modifier.mysql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- LOCK statements
 -- ----------------------------------------------------------------------------
