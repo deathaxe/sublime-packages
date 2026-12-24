@@ -1485,3 +1485,10 @@ TABLE {{ t }} ORDER BY a;
 -- <- meta.statement.table.sql keyword.other.verb.sql
 --    ^^ meta.statement.table.sql meta.table-name.sql
 --            ^^^^^ keyword.other.sql
+
+-- SELECT XMLELEMENT ( NAME <element name> ) (interpolated names)
+SELECT XMLELEMENT(NAME {{ n }}, a), XMLPI(NAME p{{ e }}/* c */);
+--                     ^^ meta.function-call.sql meta.group.sql meta.other-name.sql
+--                                             ^ meta.function-call.sql meta.group.sql meta.other-name.sql
+--                                              ^^ meta.other-name.sql
+--                                                     ^^ comment.block.sql - meta.other-name

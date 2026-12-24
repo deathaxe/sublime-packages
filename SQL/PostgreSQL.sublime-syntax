@@ -4878,6 +4878,7 @@ contexts:
 
   built-in-scalar-function-calls:
     - meta_prepend: true
+    - include: pgsql-xml-function-calls
     # <substring function> ::=
     #     SUBSTRING ( <expression> { FROM | , } <pattern> [ { FOR | , } <escape character> ] )
     #   | SUBSTRING ( <expression> SIMILAR <pattern> ESCAPE <escape character> ) | ...
@@ -4943,6 +4944,112 @@ contexts:
       pop: 1
     - include: inside-function-call-argument
 
+  pgsql-xml-function-calls:
+    # <xml function> ::= XMLELEMENT ( NAME <element name>
+    #     [ , XMLATTRIBUTES ( <expression> [ AS <attribute name> ] [ , ... ] ) ]
+    #     [ , <expression> ] ... )
+    #   | XMLPI ( NAME <element name> [ , <expression> ] )
+    #   | XMLPARSE ( { DOCUMENT | CONTENT } <expression> [ { PRESERVE | STRIP } WHITESPACE ] )
+    #   | XMLSERIALIZE ( { DOCUMENT | CONTENT } <expression> AS <data type> [ [ NO ] INDENT ] )
+    #   | XMLEXISTS ( <expression> PASSING [ <passing mechanism> ] <expression>
+    #     [ <passing mechanism> ] )
+    #   | XMLROOT ( <expression> , VERSION { <expression> | NO VALUE }
+    #     [ , STANDALONE { YES | NO | NO VALUE } ] )
+    # <element name>, <attribute name> ::= <identifier>
+    # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-PRODUCING-XML
+    # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
+    - match: \b(?i:xmlelement|xmlpi)(?=\s*\()
+      scope: support.function.sql
+      push: pgsql-maybe-xml-element-argument-list
+    - match: \b(?i:xmlparse|xmlserialize)(?=\s*\()
+      scope: support.function.sql
+      push: pgsql-maybe-xml-content-argument-list
+    - match: \b(?i:xmlexists|xmlroot)(?=\s*\()
+      scope: support.function.sql
+      push: pgsql-maybe-xml-argument-list
+
+  pgsql-maybe-xml-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: pgsql-inside-xml-argument-list
+    - include: else-pop
+
+  pgsql-maybe-xml-content-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - pgsql-inside-xml-argument-list
+        - pgsql-maybe-xml-content-keyword
+    - include: else-pop
+
+  pgsql-inside-xml-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - match: ','
+      scope: punctuation.separator.arguments.sql
+      push: pgsql-maybe-xmlroot-option
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: expect-type
+    - match: \b(?i:no|indent|passing)\b
+      scope: keyword.other.sql
+    - match: \b(?i:preserve|strip)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-whitespace-keyword
+    - include: pgsql-xml-passing-mechanisms
+    - include: expressions-or-column-names
+    - include: reserved-words
+
+  pgsql-maybe-whitespace-keyword:
+    - match: \b(?i:whitespace)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-xmlroot-option:
+    - match: \b(?i:version|standalone)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-xmlroot-option-value
+    - include: else-pop
+
+  pgsql-maybe-xmlroot-option-value:
+    - match: \b(?i:yes)\b
+      scope: constant.language.sql
+      pop: 1
+    - match: \b(?i:no)\b
+      scope: constant.language.sql
+      set: pgsql-maybe-no-value
+    - include: else-pop
+
+  pgsql-maybe-no-value:
+    - match: \b(?i:value)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-xml-content-keyword:
+    - match: \b(?i:document|content)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-xml-element-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - pgsql-maybe-xml-element-name
+    - include: else-pop
+
+  pgsql-maybe-xml-element-name:
+    - match: \b(?i:name)\b
+      scope: keyword.other.sql
+      set: maybe-other-name
+    - include: else-pop
+
   inside-function-call-argument-list:
     # <function call> ::= <function name> ( [ <argument> , ... ] [ VARIADIC <argument> ] ... )
     # <argument> ::= [ <parameter name> { => | := } ] <expression>
@@ -4951,6 +5058,24 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:variadic)\b
       scope: storage.modifier.sql
+
+  inside-json-function-argument-list:
+    # (also the arguments of XMLTABLE)
+    - meta_prepend: true
+    - include: pgsql-xml-passing-mechanisms
+
+  pgsql-xml-passing-mechanisms:
+    # <passing mechanism> ::= BY { REF | VALUE }
+    # https://www.postgresql.org/docs/current/functions-xml.html#XML-EXISTS
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-xml-passing-mechanism
+
+  pgsql-maybe-xml-passing-mechanism:
+    - match: \b(?i:ref|value)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   pgsql-assignment:
     - meta_scope: meta.statement.assignment.sql
@@ -5239,6 +5364,16 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:only)\b
       scope: storage.modifier.psql
+      pop: 1
+
+###[ IS PREDICATES ]###########################################################
+
+  inside-is-predicate:
+    # <is document predicate> ::= <expression> IS [ NOT ] DOCUMENT
+    # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-PRODUCING-XML-IS-DOCUMENT
+    - meta_prepend: true
+    - match: \b(?i:document)\b
+      scope: constant.language.document.sql
       pop: 1
 
 ###[ LIKE PREDICATES ]#########################################################

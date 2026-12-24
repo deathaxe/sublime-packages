@@ -24057,6 +24057,134 @@ SELECT f(VARIADIC);
 --               ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
 --                ^ punctuation.terminator.statement.sql - meta.statement
 
+-- SELECT XMLELEMENT ( NAME <element name> [ , XMLATTRIBUTES ( <expression> [ AS <attribute name> ] , ... ) ] [ , <expression> , ... ] )
+SELECT XMLELEMENT(NAME foo, XMLATTRIBUTES(a AS b, c), 'x', name), XMLPI(NAME "php", d), XMLELEMENT(NAME e);
+--     ^^^^^^^^^^ meta.function-call.sql support.function.sql
+--               ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                     ^^^ meta.function-call.sql meta.group.sql meta.other-name.sql
+--                          ^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql meta.function-call.sql support.function.sql
+--                                        ^ meta.column-name.sql
+--                                             ^ meta.alias.column.sql
+--                                                         ^^^^ meta.column-name.sql
+--                                                                ^^^^^ support.function.sql
+--                                                                      ^^^^ keyword.other.sql
+--                                                                                  ^ meta.column-name.sql
+--                                                                                                 ^^^^ keyword.other.sql
+--                                                                                                      ^ meta.other-name.sql
+--                                                                                                        ^ punctuation.terminator.statement.sql - meta.statement
+
+-- SELECT XMLSERIALIZE ( { DOCUMENT | CONTENT } <expression> AS <data type> [ [ NO ] INDENT ] )
+SELECT XMLSERIALIZE(CONTENT a AS text INDENT), XMLSERIALIZE(DOCUMENT content AS s.ty NO INDENT), b;
+--     ^^^^^^^^^^^^ meta.function-call.sql support.function.sql
+--                  ^^^^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                          ^ meta.column-name.sql
+--                            ^^ keyword.operator.assignment.as.sql
+--                               ^^^^ storage.type.sql
+--                                    ^^^^^^ keyword.other.sql
+--                                                          ^^^^^^^^ keyword.other.sql
+--                                                                   ^^^^^^^ meta.column-name.sql
+--                                                                              ^^^^ support.type.sql
+--                                                                                   ^^ keyword.other.sql
+--                                                                                      ^^^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                                                                                               ^ meta.column-name.sql - meta.function-call
+
+-- SELECT XMLPARSE ( { DOCUMENT | CONTENT } <expression> [ { PRESERVE | STRIP } WHITESPACE ] )
+SELECT XMLPARSE(DOCUMENT '<a/>' PRESERVE WHITESPACE), XMLPARSE(CONTENT a STRIP WHITESPACE), XMLCONCAT(b, content);
+--     ^^^^^^^^ meta.function-call.sql support.function.sql
+--              ^^^^^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                              ^^^^^^^^ keyword.other.sql
+--                                       ^^^^^^^^^^ keyword.other.sql
+--                                                             ^^^^^^^ keyword.other.sql
+--                                                                     ^ meta.column-name.sql
+--                                                                       ^^^^^ keyword.other.sql
+--                                                                             ^^^^^^^^^^ keyword.other.sql
+--                                                                                          ^^^^^^^^^ support.function.sql
+--                                                                                                       ^^^^^^^ meta.column-name.sql
+
+-- SELECT XMLEXISTS ( <expression> PASSING [ BY { REF | VALUE } ] <expression> [ BY { REF | VALUE } ] )
+SELECT XMLEXISTS('//a' PASSING BY REF b BY VALUE), XMLEXISTS('//b' PASSING c);
+--     ^^^^^^^^^ meta.function-call.sql support.function.sql
+--                     ^^^^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                             ^^ keyword.other.sql
+--                                ^^^ keyword.other.sql
+--                                    ^ meta.column-name.sql
+--                                      ^^ keyword.other.sql
+--                                         ^^^^^ keyword.other.sql
+--                                                                 ^^^^^^^ keyword.other.sql
+--                                                                         ^ meta.column-name.sql
+
+-- SELECT XMLROOT ( <expression> , VERSION { <expression> | NO VALUE } [ , STANDALONE { YES | NO [ VALUE ] } ] )
+SELECT XMLROOT(version, VERSION '1.0', STANDALONE YES), XMLROOT(a, VERSION NO VALUE, STANDALONE NO), XMLROOT(b, VERSION c, STANDALONE NO VALUE);
+--     ^^^^^^^ meta.function-call.sql support.function.sql
+--             ^^^^^^^ meta.column-name.sql
+--                    ^ punctuation.separator.arguments.sql
+--                      ^^^^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                                     ^^^^^^^^^^ keyword.other.sql
+--                                                ^^^ constant.language.sql
+--                                                                         ^^ constant.language.sql
+--                                                                            ^^^^^ constant.language.sql
+--                                                                                   ^^^^^^^^^^ keyword.other.sql
+--                                                                                              ^^ constant.language.sql
+--                                                                                                                      ^ meta.column-name.sql
+--                                                                                                                                    ^^ constant.language.sql
+--                                                                                                                                       ^^^^^ constant.language.sql
+
+-- SELECT <expression> IS [ NOT ] DOCUMENT
+SELECT a IS DOCUMENT, b IS NOT DOCUMENT AND document;
+--       ^^ keyword.operator.comparison.sql
+--          ^^^^^^^^ constant.language.document.sql
+--                         ^^^ keyword.operator.logical.sql
+--                             ^^^^^^^^ constant.language.document.sql
+--                                      ^^^ keyword.operator.logical.sql
+--                                          ^^^^^^^^ meta.column-name.sql
+
+-- SELECT * FROM XMLTABLE ( <expression> PASSING BY REF <expression> BY VALUE COLUMNS <column name> <data type> )
+SELECT * FROM XMLTABLE('/a' PASSING BY REF b BY VALUE COLUMNS c int) AS x;
+--                          ^^^^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                                  ^^ keyword.other.sql
+--                                     ^^^ keyword.other.sql
+--                                         ^ meta.column-name.sql
+--                                           ^^ keyword.other.sql
+--                                              ^^^^^ keyword.other.sql
+--                                                    ^^^^^^^ keyword.other.sql
+--                                                            ^ meta.column-name.sql
+--                                                              ^^^ storage.type.sql
+
+-- SELECT XMLELEMENT ( NAME (incomplete)
+SELECT XMLELEMENT(NAME), XMLSERIALIZE(CONTENT a AS), XMLPARSE(CONTENT b STRIP), XMLROOT(c, VERSION), XMLEXISTS(d PASSING BY);
+--                ^^^^ keyword.other.sql
+--                    ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                       ^^^^^^^^^^^^ support.function.sql - meta.group
+--                                              ^^ keyword.operator.assignment.as.sql
+--                                                ^ meta.group.sql punctuation.section.arguments.end.sql
+--                                                   ^^^^^^^^ support.function.sql - meta.group
+--                                                                      ^^^^^ keyword.other.sql
+--                                                                              ^^^^^^^ support.function.sql - meta.group
+--                                                                                         ^^^^^^^ keyword.other.sql
+--                                                                                                   ^^^^^^^^^ support.function.sql - meta.group
+--                                                                                                                       ^^ keyword.other.sql
+--                                                                                                                          ^ punctuation.terminator.statement.sql - meta.statement
+
+-- SELECT <xml function> ( <expression> ) (required keywords missing)
+SELECT XMLELEMENT(a), XMLPARSE(b), XMLROOT(c, ), XMLROOT(d, e), XMLEXISTS(f PASSING FROM), g;
+--               ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                            ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                             ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                        ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+--                                         ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                                            ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                                                          ^ meta.column-name.sql
+--                                                                                  ^^^^ meta.function-call.sql meta.group.sql keyword.other.sql
+--                                                                                         ^ meta.column-name.sql - meta.function-call
+
+-- SELECT <expression> IS DOCUMENT <column alias>
+SELECT x IS DOCUMENT a FROM t;
+--          ^^^^^^^^ constant.language.document.sql
+--                   ^ meta.column-name.sql
+--                     ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
