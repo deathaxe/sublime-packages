@@ -2199,14 +2199,10 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push: tsql-inside-partition-object-group
     - include: assignment-as-operators
-    - match: \b(?i:range)\b
+    - match: \b(?i:for|range|to|values)\b
       scope: keyword.other.sql
     - match: \b(?i:left|right|all)\b
       scope: storage.modifier.tsql
-    - match: \b(?i:for|to)\b
-      scope: keyword.other.sql
-    - match: \b(?i:values)\b
-      scope: keyword.other.sql
     - match: \b(?i:partition)\b
       scope: keyword.other.noun.sql
       push: maybe-other-name
@@ -4776,9 +4772,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-availability-group-statement:
-    - match: \b(?i:add|modify|remove|set)\b
-      scope: keyword.other.verb.sql
-    - match: \b(?i:join|failover|force_failover_allow_data_loss|restart|offline)\b
+    - match: \b{{availability_group_actions}}\b
       scope: keyword.other.verb.sql
     # (GRANT | DENY CREATE ANY DATABASE is an action, no statement)
     - match: \b(?i:grant|deny)\b
@@ -6637,40 +6631,26 @@ contexts:
     # <class type> of Service Broker securables: CONTRACT | MESSAGE TYPE
     #   | REMOTE SERVICE BINDING | ROUTE | SERVICE (single words take the rule below)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-service-broker-permissions-transact-sql
-    - match: \b(?i:message(?=\s+type\s*::)|remote(?=\s+service\s+binding\s*::)|service(?=\s+binding\s*::))\b
-      scope: keyword.other.noun.sql
     # <class type> of EXTERNAL LANGUAGE | EXTERNAL MODEL securables
     #   (GRANT EXECUTE EXTERNAL SCRIPT ON EXTERNAL LANGUAGE::<language name>, GRANT EXECUTE ON
     #   EXTERNAL MODEL::<external model name>)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-language-transact-sql#permissions
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-external-model-transact-sql#permissions
-    - match: \b(?i:external(?=\s+(?:language|model)\s*::))\b
-      scope: keyword.other.noun.sql
     # <class type> of application and server roles (APPLICATION ROLE | SERVER ROLE)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-principal-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-server-principal-permissions-transact-sql
-    - match: \b(?i:(?:application|server)(?=\s+role\s*::))\b
-      scope: keyword.other.noun.sql
     # <class type> of full-text and XML securables (FULLTEXT CATALOG | FULLTEXT STOPLIST
     #   | SEARCH PROPERTY LIST | XML SCHEMA COLLECTION)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-full-text-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-search-property-list-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-xml-schema-collection-permissions-transact-sql
-    - match: |-
-        \b(?xi: fulltext(?=\s+(?:catalog|stoplist)\s*::) | search(?=\s+property\s+list\s*::)
-        | property(?=\s+list\s*::) | xml(?=\s+schema\s+collection\s*::) | schema(?=\s+collection\s*::) )\b
-      scope: keyword.other.noun.sql
     # <class type> of availability groups (AVAILABILITY GROUP)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
-    - match: \b(?i:availability(?=\s+group\s*::))\b
-      scope: keyword.other.noun.sql
     # <class type> of keys and credentials (ASYMMETRIC KEY | SYMMETRIC KEY
     #   | DATABASE SCOPED CREDENTIAL)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-asymmetric-key-permissions-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-database-scoped-credential-transact-sql
-    - match: |-
-        \b(?xi: a?symmetric(?=\s+key\s*::) | database(?=\s+scoped\s+credential\s*::)
-        | scoped(?=\s+credential\s*::) )\b
+    - match: \b{{securable_class_prefixes}}\b
       scope: keyword.other.noun.sql
     - match: \b(?i:(\w+))\s*(::)
       captures:
@@ -6902,15 +6882,12 @@ contexts:
     # <backup device> ::= <backup device name> | <local variable>
     #   | { DISK | TAPE | URL } = { <file name> | <local variable> | 'NUL' }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
-    - match: \b{{backup_devices}}\b
-      scope: variable.parameter.sql
-      push: maybe-equals-assignment-operator
     # <file or filegroup> ::= FILE = { <string literal> | <local variable> }
     #   | FILEGROUP = { <string literal> | <local variable> } | READ_WRITE_FILEGROUPS
     #   | PAGE = <string literal> (RESTORE only)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
-    - match: \b(?i:file|filegroup|page)\b
+    - match: \b(?i:disk|file|filegroup|page|tape|url)\b
       scope: variable.parameter.sql
       push: maybe-equals-assignment-operator
     - match: \b(?i:read_write_filegroups)\b
@@ -7198,12 +7175,10 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/close-symmetric-key-transact-sql
     - match: \b(?i:all)\b
       scope: storage.modifier.tsql
-    - match: \b(?i:master)\b
-      scope: keyword.other.noun.sql
     - match: \b(?i:symmetric)\b
       scope: keyword.other.noun.sql
       push: tsql-inside-asymmetric-key-clause
-    - match: \b(?i:keys?)\b
+    - match: \b(?i:keys?|master)\b
       scope: keyword.other.noun.sql
     - include: tsql-encryption-clauses
     - include: pop-before-query
@@ -7584,9 +7559,7 @@ contexts:
 
   tsql-inside-send-statement:
     # see <send statement>
-    - match: \b(?i:conversation)\b
-      scope: keyword.other.noun.sql
-    - match: \b(?i:message)\b
+    - match: \b(?i:conversation|message)\b
       scope: keyword.other.noun.sql
     - match: \b(?i:type)\b
       scope: keyword.other.noun.sql
@@ -7967,10 +7940,6 @@ contexts:
     - match: \b(?i:kill|checkpoint|backup)\b
       scope: keyword.other.verb.sql
       push: maybe-privilege-target-keyword
-    # ADMINISTER [ DATABASE ] BULK OPERATIONS
-    - match: \b(?i:administer)\b
-      scope: keyword.other.sql
-      push: maybe-privilege-target-keyword
     # UNSAFE ASSEMBLY, EXTERNAL ACCESS ASSEMBLY
     - match: \b(?i:external|unsafe)\b
       scope: keyword.other.noun.sql
@@ -7978,8 +7947,9 @@ contexts:
     # SELECT ALL USER SECURABLES, VIEW SECURITY DEFINITION
     - match: \b(?i:securables|security|user)\b
       scope: keyword.other.noun.sql
-    # ANY of privileges which are no statements (VIEW ANY DEFINITION, CONNECT ANY DATABASE)
-    - match: \b(?i:any)\b
+    # ADMINISTER [ DATABASE ] BULK OPERATIONS, ANY of privileges which are no statements (VIEW ANY
+    # DEFINITION, CONNECT ANY DATABASE)
+    - match: \b(?i:administer|any)\b
       scope: keyword.other.sql
       push: maybe-privilege-target-keyword
 
@@ -9469,6 +9439,19 @@ variables:
     (?xi: authenticate | connect | control | definition | impersonate
     | notifications | ownership | query | server | showplan | state | subscribe
     | take | unmask | view )
+  # words of multi-word class types (<class type> :: <securable>)
+  securable_class_prefixes: |-
+    (?xi: a?symmetric (?= \s+ key \s* :: ) | application (?= \s+ role \s* :: )
+    | availability (?= \s+ group \s* :: )
+    | database (?= \s+ scoped \s+ credential \s* :: )
+    | external (?= \s+ (?: language | model ) \s* :: )
+    | fulltext (?= \s+ (?: catalog | stoplist ) \s* :: )
+    | message (?= \s+ type \s* :: ) | property (?= \s+ list \s* :: )
+    | remote (?= \s+ service \s+ binding \s* :: )
+    | schema (?= \s+ collection \s* :: ) | scoped (?= \s+ credential \s* :: )
+    | search (?= \s+ property \s+ list \s* :: ) | server (?= \s+ role \s* :: )
+    | service (?= \s+ binding \s* :: )
+    | xml (?= \s+ schema \s+ collection \s* :: ) )
 
 ###[ DATA DEFINITION ]#########################################################
 
@@ -9606,8 +9589,9 @@ variables:
 
 ###[ OTHER STATEMENTS ]########################################################
 
-  backup_devices: |-
-    (?xi: disk | tape | url )
+  availability_group_actions: |-
+    (?xi: add | failover | force_failover_allow_data_loss | join | modify
+    | offline | remove | restart | set )
 
 ###[ QUERIES ]#################################################################
 

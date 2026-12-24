@@ -3055,9 +3055,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#group-by-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#having-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#order-by-clause
-    - match: \b(?i:having|where)\b
-      scope: keyword.other.sql
-    - include: order-by-keywords
     # <grouping sets specification> ::= GROUPING SETS ( <grouping set list> )
     # <grouping set list> ::= <grouping element list>
     # <rollup list> ::= ROLLUP ( <ordinary grouping set list> )
@@ -3066,12 +3063,13 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grouping-sets-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rollup-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cube-list
-    # (GROUPING ( ... ) is a function, ROLLUP and CUBE are column names without parentheses)
+    - match: \b(?i:cube|having|rollup|where)\b
+      scope: keyword.other.sql
+    - include: order-by-keywords
+    # (GROUPING ( ... ) is a function)
     - match: \b(?i:grouping)\b(?!\s*\()
       scope: keyword.other.sql
       push: maybe-grouping-sets-keyword
-    - match: \b(?i:rollup|cube)\b
-      scope: keyword.other.sql
     # <from clause> ::= FROM <table reference list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-clause
     - match: \b(?i:from)\b
@@ -3890,9 +3888,7 @@ contexts:
     - include: else-pop
 
   maybe-revoke-option-for-keyword:
-    - match: \b(?i:option)\b
-      scope: keyword.other.sql
-    - match: \b(?i:for)\b
+    - match: \b(?i:option|for)\b
       scope: keyword.other.sql
     - include: else-pop
 
@@ -5283,9 +5279,6 @@ contexts:
         - function-meta
         - maybe-function-signature
         - expect-function-signature-name
-    # (lists of objects: PostgreSQL)
-    - match: \b(?i:character|property)\b
-      scope: keyword.other.noun.sql
     # <object name> ::= [ TABLE ] <table name> | DOMAIN <domain name> | SEQUENCE <sequence name>
     #   | ...
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#object-name
@@ -5295,8 +5288,8 @@ contexts:
       set:
         - maybe-other-name-list
         - maybe-other-name
-    # target tables
-    - match: \b(?i:table)\b
+    # CHARACTER SET, PROPERTY GRAPH (PostgreSQL), target tables
+    - match: \b(?i:character|property|table)\b
       scope: keyword.other.noun.sql
     - match: (?=\S)
       set:
@@ -5372,14 +5365,11 @@ contexts:
       push: maybe-all-privileges-keyword
     # privileges named after the statement they allow take its scopes: the verb, then the
     # object type as in DDL statements
-    - match: \b(?i:alter|create|drop)\b
+    - match: \b(?i:alter|create|drop|execute)\b
       scope: keyword.other.verb.sql
       push: maybe-privilege-target-keyword
     - match: \b(?i:select|insert|update|delete|truncate)\b
       scope: keyword.other.verb.sql
-    - match: \b(?i:execute)\b
-      scope: keyword.other.verb.sql
-      push: maybe-privilege-target-keyword
     # privileges which are no statements
     - match: \b(?:{{privilege_keywords}}|{{additional_privilege_keywords}})\b
       scope: keyword.other.sql
@@ -5795,9 +5785,7 @@ contexts:
     # <like option> ::= { INCLUDING | EXCLUDING } { IDENTITY | DEFAULTS | GENERATION }
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-options
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-option
-    - match: \b(?i:including|excluding)\b
-      scope: keyword.other.sql
-    - match: \b{{like_options}}\b
+    - match: \b(?:{{like_options}}|(?i:including|excluding))\b
       scope: keyword.other.sql
     - include: else-pop
 
@@ -8959,9 +8947,6 @@ contexts:
     # <JSON value empty behavior> ::= ERROR | NULL | DEFAULT <expression> ON EMPTY
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-constructor-null-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-empty-behavior
-    # (DEFAULT introduces the expression, it is no value of its own)
-    - match: \b(?i:default)\b
-      scope: keyword.other.sql
     - include: json-behavior-clauses
     # <JSON query wrapper behavior> ::= WITHOUT [ ARRAY ]
     #   | WITH [ CONDITIONAL | UNCONDITIONAL ] [ ARRAY ]
@@ -11556,8 +11541,9 @@ variables:
     (?xi: null | empty | error )
   json_clause_arguments: |-
     (?xi: array | object | ordinality )
+  # (DEFAULT introduces the expression of an <JSON value empty behavior>)
   json_clause_keywords: |-
-    (?xi: passing | path | (?: absent | error ) (?= \s+ on \b ) )
+    (?xi: default | passing | path | (?: absent | error ) (?= \s+ on \b ) )
   json_wrapper_modifiers: |-
     (?xi: conditional | unconditional | array )
   # words behind the data type of an unnamed parameter

@@ -680,12 +680,10 @@ contexts:
       scope: keyword.other.psql
       push: expect-type
     # FOR SEARCH | FOR ORDER BY <operator family name>
-    - match: \b(?i:for)\b
+    - match: \b(?i:for|order)\b
       scope: keyword.other.sql
     - match: \b(?i:search)\b
       scope: storage.modifier.psql
-    - match: \b(?i:order)\b
-      scope: keyword.other.sql
     - match: \b(?i:by)\b
       scope: keyword.other.sql
       push: maybe-other-name
@@ -1955,13 +1953,7 @@ contexts:
         - pgsql-expect-drop-operator-target
 
   pgsql-expect-drop-operator-target:
-    - match: \b(?i:class)\b
-      scope: keyword.other.noun.sql
-      set:
-        - pgsql-inside-drop-operator-class-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
-    - match: \b(?i:family)\b
+    - match: \b(?i:class|family)\b
       scope: keyword.other.noun.sql
       set:
         - pgsql-inside-drop-operator-class-statement
@@ -2769,12 +2761,7 @@ contexts:
     #   | DROP { OPERATOR | FUNCTION } <numeric literal> ( <op type> [ , <op type> ] ) [ , ... ]
     #   | RENAME TO <operator family name> | OWNER TO <role name> | SET SCHEMA <schema name> }
     # https://www.postgresql.org/docs/current/sql-alteropfamily.html
-    - match: \b(?i:class)\b
-      scope: keyword.other.noun.sql
-      set:
-        - pgsql-inside-alter-operator-class-statement
-        - maybe-other-name
-    - match: \b(?i:family)\b
+    - match: \b(?i:class|family)\b
       scope: keyword.other.noun.sql
       set:
         - pgsql-inside-alter-operator-class-statement
@@ -6249,10 +6236,7 @@ contexts:
     - meta_prepend: true
     - include: not-operators
     - include: null-constants
-    - match: ':='
-      scope: keyword.operator.assignment.sql
-      set: maybe-inside-default-value
-    - match: '='
+    - match: ':?='
       scope: keyword.operator.assignment.sql
       set: maybe-inside-default-value
 
@@ -6739,11 +6723,7 @@ contexts:
   pgsql-escape-sequences:
     # see <backslash escape sequence>
     - include: pgsql-octal-escapes
-    - match: '{{backslash}}x\h{1,2}'
-      scope: constant.character.escape.sql
-    - match: '{{backslash}}u\h{4}'
-      scope: constant.character.escape.sql
-    - match: '{{backslash}}U\h{8}'
+    - match: '{{backslash}}(?:x\h{1,2}|u\h{4}|U\h{8})'
       scope: constant.character.escape.sql
     # \b \f \n \r \t and any other escaped character
     - match: '{{backslash}}(?:{{backslash}}|{{single_quote}}|{{double_quote}}|[^0-7xuU])'
