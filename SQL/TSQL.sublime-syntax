@@ -8264,7 +8264,7 @@ contexts:
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
         - inside-function-call-argument-list
-        - maybe-like-pattern
+        - inside-like-pattern
     - include: else-pop
 
   inside-function-call-argument-list:

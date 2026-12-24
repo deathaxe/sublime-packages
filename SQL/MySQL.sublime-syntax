@@ -3467,7 +3467,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       set:
         - mysql-inside-replication-wild-table-list
-        - maybe-like-pattern
+        - maybe-like-string
     - include: else-pop
 
   mysql-inside-replication-wild-table-list:
@@ -3476,7 +3476,7 @@ contexts:
     - include: pop-before-terminator
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push: maybe-like-pattern
+      push: maybe-like-string
     - include: expressions
 
   mysql-replication-option-name-meta:
@@ -5416,26 +5416,22 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
-  maybe-like-string-followed-by-custom-escape:
-    # see maybe-like-pattern
+  like-custom-escape-strings:
+    # see maybe-like-string
     - meta_prepend: true
     - match: '{{double_quote}}(?={{mysql_like_double_quoted_custom_escape}})'
       scope: punctuation.definition.string.begin.sql
-      set:
+      pop: 2
+      push:
         - like-else-fail
         - like-escape-character-guessed
-        - maybe-like-escape-keyword
+        - inside-like-pattern-custom-escape-rest
         - mysql-inside-like-double-quoted-string-custom-escape
 
   like-escape-character-guessed:
     # ESCAPE "!" (see <like predicate>)
     - meta_prepend: true
-    - match: ({{double_quote}})(\1)({{double_quote}})
-      scope: meta.string.escape.sql string.quoted.double.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
+    - match: (?={{double_quote}}\1{{double_quote}})
       pop: 2
 
   mysql-inside-like-double-quoted-string-custom-escape:
@@ -5449,6 +5445,19 @@ contexts:
     # see <like predicate>
     - meta_prepend: true
     - include: like-double-backslash-escapes
+
+  like-backslash-escape-character:
+    # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
+    # ESCAPE "\\"
+    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
+    - meta_prepend: true
+    - match: ({{double_quote}})({{like_escape_backslash}})({{double_quote}})
+      scope: meta.string.escape.sql string.quoted.double.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 2
 
   maybe-like-string-unknown-escape:
     - meta_prepend: true
@@ -5464,7 +5473,22 @@ contexts:
     - include: mysql-inside-double-quoted-string
     - include: like-wildcards
 
-  maybe-like-pattern:
+  maybe-like-escape-character-any:
+    # see <like predicate>
+    - meta_prepend: true
+    - include: mysql-like-double-quoted-escape-character
+
+  mysql-like-double-quoted-escape-character:
+    # ESCAPE "!", ESCAPE ""
+    - match: ({{double_quote}})(?!{{backslash}})([^"])?({{double_quote}})(?!{{double_quote}})
+      scope: meta.string.escape.sql string.quoted.double.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
+
+  maybe-like-string:
     # see <like predicate>: LIKE "x%" (a string literal unless ANSI_QUOTES is set;
     # taken here, else a select list reads it as column alias)
     # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
@@ -5472,23 +5496,6 @@ contexts:
     - match: '{{double_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: mysql-inside-like-double-quoted-string-without-escape
-
-  inside-like-single-quoted-string-without-escape:
-    # see <like predicate>
-    # LIKE 'a\_b' (backslash is the default escape character)
-    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
-    - meta_prepend: true
-    - include: like-double-backslash-escapes
-    - include: string-escapes
-
-  inside-like-single-quoted-string:
-    # see <like predicate>
-    # string escape sequences apply to every pattern; \% and \_ keep their backslash,
-    # which has a meaning only as the escape character
-    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html#character-escape-sequences
-    - meta_prepend: true
-    - match: '{{backslash}}(?![%_]){{escaped_character}}'
-      scope: constant.character.escape.sql
 
   like-pattern-prefixes:
     # LIKE BINARY 'A%' (cast operator, see <like predicate>)
@@ -5509,33 +5516,22 @@ contexts:
     - include: mysql-inside-double-quoted-string
     - include: like-wildcards
 
-  like-backslash-escape-character:
-    # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
-    # ESCAPE "\\"
+  inside-like-single-quoted-string-without-escape:
+    # see <like predicate>
+    # LIKE 'a\_b' (backslash is the default escape character)
     # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
     - meta_prepend: true
-    - match: ({{double_quote}})({{like_escape_backslash}})({{double_quote}})
-      scope: meta.string.escape.sql string.quoted.double.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 2
+    - include: like-double-backslash-escapes
+    - include: string-escapes
 
-  maybe-like-escape-character-any:
+  inside-like-single-quoted-string:
     # see <like predicate>
+    # string escape sequences apply to every pattern; \% and \_ keep their backslash,
+    # which has a meaning only as the escape character
+    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html#character-escape-sequences
     - meta_prepend: true
-    - include: mysql-like-double-quoted-escape-character
-
-  mysql-like-double-quoted-escape-character:
-    # ESCAPE "!", ESCAPE ""
-    - match: ({{double_quote}})(?!{{backslash}})([^"])?({{double_quote}})(?!{{double_quote}})
-      scope: meta.string.escape.sql string.quoted.double.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
+    - match: '{{backslash}}(?![%_]){{escaped_character}}'
+      scope: constant.character.escape.sql
 
 ###[ CHARACTER SET CLAUSES ]###################################################
 

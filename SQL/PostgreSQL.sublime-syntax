@@ -4619,20 +4619,21 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
-  maybe-like-string-followed-by-custom-escape:
+  like-custom-escape-strings:
     - meta_prepend: true
     - include: like-custom-escape-unicode-strings
     - include: pgsql-like-custom-escape-dollar-strings
     - include: pgsql-like-custom-escape-escape-strings
 
   pgsql-like-custom-escape-dollar-strings:
-    # see maybe-like-string-followed-by-custom-escape
+    # see like-custom-escape-strings
     - match: (?={{pgsql_dollar_string_begin}}{{pgsql_like_dollar_string_custom_escape}}){{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}
       scope: punctuation.definition.string.begin.sql
-      set:
+      pop: 2
+      push:
         - like-else-fail
         - like-escape-character-guessed
-        - maybe-like-escape-keyword
+        - inside-like-pattern-custom-escape-rest
         - pgsql-inside-like-dollar-string-custom-escape
 
   pgsql-inside-like-dollar-string-custom-escape:
@@ -4647,13 +4648,14 @@ contexts:
     - include: like-wildcards
 
   pgsql-like-custom-escape-escape-strings:
-    # see maybe-like-string-followed-by-custom-escape
+    # see like-custom-escape-strings
     - match: \b(?i:E)(?={{single_quote}}{{pgsql_like_escape_string_custom_escape}})
       scope: storage.type.string.sql
-      set:
+      pop: 2
+      push:
         - like-else-fail
         - like-escape-character-guessed
-        - maybe-like-escape-keyword
+        - inside-like-pattern-custom-escape-rest
         - pgsql-inside-like-escape-string-custom-escape
         - single-quoted-pattern-begin
 
@@ -4663,6 +4665,32 @@ contexts:
     - match: '{{pgsql_like_escape_string_custom_escape_character}}(?:(?={{backslash}}|(?:{{single_quote}}){2})|(?!{{single_quote}}).)'
       scope: constant.character.escape.sql
     - include: pgsql-inside-like-escape-string
+
+  like-backslash-escape-character:
+    # ESCAPE E'\\'
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
+    - meta_prepend: true
+    - match: ((?i:E))({{single_quote}})((?:{{backslash}}){2})({{single_quote}})
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+        3: constant.character.escape.sql
+        4: punctuation.definition.string.end.sql
+      pop: 2
+
+  maybe-like-string-unknown-escape:
+    # (see maybe-like-string)
+    - meta_prepend: true
+    - include: like-unknown-escape-unicode-strings
+    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: pgsql-inside-like-dollar-string
+    - match: \b((?i:E))({{single_quote}})
+      captures:
+        1: storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+      set: pgsql-inside-like-escape-string
 
   maybe-like-escape-keyword:
     # see <from pattern clause> (after other patterns only ESCAPE leads here, so that the FOR
@@ -4675,43 +4703,19 @@ contexts:
       scope: punctuation.separator.arguments.sql
       pop: 1
 
-  maybe-like-string-unknown-escape:
-    # (see maybe-like-pattern)
-    - meta_prepend: true
-    - include: like-unknown-escape-unicode-strings
-    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
-      scope: punctuation.definition.string.begin.sql
-      set: pgsql-inside-like-dollar-string
-    - match: \b((?i:E))({{single_quote}})
-      captures:
-        1: storage.type.string.sql
-        2: punctuation.definition.string.begin.sql
-      set: pgsql-inside-like-escape-string
-
-  maybe-like-string-not-followed-by-escape:
+  maybe-like-pattern-not-followed-by-escape:
     # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
     - meta_prepend: true
     - include: pgsql-like-quantifiers
 
-  maybe-like-pattern:
+  maybe-like-string:
     # string ~~ E'pattern' (see <like operator>)
     - meta_prepend: true
     - include: pgsql-like-quantifiers
     - include: like-unicode-strings
     - include: pgsql-like-dollar-strings
     - include: pgsql-like-escape-strings
-
-  inside-like-single-quoted-string-without-escape:
-    # see <like predicate>
-    # LIKE 'a\_b' (backslash is the default escape character, unlike in the standard;
-    # of ILIKE and SIMILAR TO as well)
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
-    - meta_prepend: true
-    # (the backslash never escapes the quote which ends the string)
-    - match: '{{backslash}}(?!{{single_quote}}){{escaped_character}}'
-      scope: constant.character.escape.sql
 
   inside-like-unicode-string-without-escape:
     # see inside-like-single-quoted-string-without-escape
@@ -4769,37 +4773,16 @@ contexts:
     - include: pgsql-escape-sequences
     - include: like-wildcards
 
-  like-backslash-escape-character:
-    # ESCAPE E'\\'
-    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-STRINGS-ESCAPE
+  inside-like-single-quoted-string-without-escape:
+    # see <like predicate>
+    # LIKE 'a\_b' (backslash is the default escape character, unlike in the standard;
+    # of ILIKE and SIMILAR TO as well)
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
     - meta_prepend: true
-    - match: ((?i:E))({{single_quote}})((?:{{backslash}}){2})({{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: storage.type.string.sql
-        2: punctuation.definition.string.begin.sql
-        3: constant.character.escape.sql
-        4: punctuation.definition.string.end.sql
-      pop: 2
-
-  pattern-operators:
-    # LIKE a::text ESCAPE '!' (see <type cast>), LIKE a->>'b' ESCAPE '!' (see <json operator>)
-    - meta_prepend: true
-    - match: (?=::)
-      push: expression-operator
-    - match: (?=->|#>)
-      push: [maybe-pattern-operand, expression-operator]
-
-  maybe-pattern-operator:
-    # LIKE a[1] ESCAPE '!' (see <subscript>)
-    - meta_prepend: true
-    - match: \[
-      scope: punctuation.section.brackets.begin.psql
-      push: pgsql-inside-pattern-subscript
-
-  pgsql-inside-pattern-subscript:
-    - include: pgsql-pattern-array-end
-    - include: expressions-or-column-names
+    # (the backslash never escapes the quote which ends the string)
+    - match: '{{backslash}}(?!{{single_quote}}){{escaped_character}}'
+      scope: constant.character.escape.sql
 
   pgsql-like-quantifiers:
     # <array comparison> ::= <expression> <operator> { ANY | SOME | ALL } ( <expression> )
@@ -4823,14 +4806,39 @@ contexts:
   pgsql-like-arrays:
     - match: \[
       scope: punctuation.section.brackets.begin.psql
-      push: [pgsql-inside-like-array, maybe-like-pattern]
+      push: [pgsql-inside-like-array, pgsql-maybe-like-array-element]
 
   pgsql-inside-like-array:
     - include: pgsql-pattern-array-end
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push: maybe-like-pattern
+      push: pgsql-maybe-like-array-element
     - include: pgsql-like-arrays
+    - include: expressions-or-column-names
+
+  pgsql-maybe-like-array-element:
+    # (nested arrays are left to pgsql-like-arrays)
+    - match: (?=\[)
+      pop: 1
+    - match: (?=\S)
+      set: inside-like-pattern
+
+  pattern-operand-suffixes:
+    # LIKE a::text ESCAPE '!' (see <type cast>), LIKE a->>'b' ESCAPE '!' (see <json operator>)
+    - meta_prepend: true
+    - include: pgsql-cast-operators
+    - match: (?=->|#>)
+      push: [maybe-pattern-operand, expression-operator]
+
+  maybe-pattern-operator:
+    # LIKE a[1] ESCAPE '!' (see <subscript>)
+    - meta_prepend: true
+    - match: \[
+      scope: punctuation.section.brackets.begin.psql
+      push: pgsql-inside-pattern-subscript
+
+  pgsql-inside-pattern-subscript:
+    - include: pgsql-pattern-array-end
     - include: expressions-or-column-names
 
   pgsql-pattern-array-end:
@@ -4843,7 +4851,7 @@ contexts:
 
 ###[ SIMILAR PREDICATES ]######################################################
 
-  maybe-similar-string-followed-by-custom-escape:
+  similar-custom-escape-strings:
     - meta_prepend: true
     - include: pgsql-similar-custom-escape-dollar-strings
     - include: pgsql-similar-custom-escape-escape-strings
@@ -4859,13 +4867,14 @@ contexts:
       scope: constant.character.escape.sql
 
   pgsql-similar-custom-escape-dollar-strings:
-    # see maybe-like-string-followed-by-custom-escape
+    # see similar-custom-escape-strings
     - match: (?={{pgsql_dollar_string_begin}}{{pgsql_similar_dollar_string_custom_escape}}){{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}
       scope: punctuation.definition.string.begin.sql
-      set:
+      pop: 2
+      push:
         - similar-else-fail
         - like-escape-character-guessed
-        - maybe-like-escape-keyword
+        - inside-similar-pattern-custom-escape-rest
         - pgsql-inside-similar-dollar-string-custom-escape
 
   pgsql-inside-similar-dollar-string-custom-escape:
@@ -4914,13 +4923,14 @@ contexts:
       scope: constant.character.escape.sql
 
   pgsql-similar-custom-escape-escape-strings:
-    # see maybe-like-string-followed-by-custom-escape
+    # see similar-custom-escape-strings
     - match: \b(?i:E)(?={{single_quote}}{{pgsql_similar_escape_string_custom_escape}})
       scope: storage.type.string.sql
-      set:
+      pop: 2
+      push:
         - similar-else-fail
         - like-escape-character-guessed
-        - maybe-like-escape-keyword
+        - inside-similar-pattern-custom-escape-rest
         - pgsql-inside-similar-escape-string-custom-escape
         - single-quoted-pattern-begin
 
@@ -5157,20 +5167,9 @@ contexts:
       branch_point: pgsql-from-patterns
       branch:
         - pgsql-maybe-from-pattern-not-followed-by-for
-        - pgsql-maybe-from-pattern-followed-by-for
+        - maybe-similar-pattern-followed-by-escape
       pop: 1
     - include: else-pop
-
-  pgsql-maybe-from-pattern-followed-by-for:
-    - match: (?=(?:\b(?i:n))?{{pattern_string_begin}})
-      set: maybe-similar-string-followed-by-escape
-    - match: (?=\S)
-      set:
-        # (see maybe-like-escape-clause)
-        - immediately-pop
-        - maybe-like-escape-clause-character
-        - maybe-like-escape-keyword
-        - maybe-similar-pattern
 
   pgsql-maybe-from-pattern-not-followed-by-for:
     # a <start position> or a POSIX regular expression
@@ -5720,11 +5719,7 @@ contexts:
 
   operators:
     - meta_prepend: true
-    # <type cast> ::= <expression> :: <data type>
-    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-TYPE-CASTS
-    - match: '::'
-      scope: keyword.operator.cast.psql
-      push: expect-type
+    - include: pgsql-cast-operators
     # see <assignment>
     - include: colon-equals-assignment-operators
     # array slice: <expression> '[' <lower subscript> : <upper subscript> ']' (see <subscript>)
@@ -5758,13 +5753,20 @@ contexts:
     - match: '->>|->|@>|<@|\?\||\?&|\?'
       scope: keyword.operator.sql
 
+  pgsql-cast-operators:
+    # <type cast> ::= <expression> :: <data type>
+    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-SYNTAX-TYPE-CASTS
+    - match: '::'
+      scope: keyword.operator.cast.psql
+      push: expect-type
+
   pgsql-like-operators:
     # <like operator> ::= <expression> { ~~ | ~~* | !~~ | !~~* } <pattern>
     # (LIKE, ILIKE, NOT LIKE and NOT ILIKE, without ESCAPE clause)
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
     - match: '!?~~\*?'
       scope: keyword.operator.comparison.sql
-      push: maybe-like-pattern
+      push: maybe-like-string
 
   pgsql-regex-operators:
     # <pattern comparison operator> ::= '~<~' | '~<=~' | '~>=~' | '~>~'

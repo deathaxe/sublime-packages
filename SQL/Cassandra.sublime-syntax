@@ -878,7 +878,7 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
-  maybe-like-string-not-followed-by-escape:
+  maybe-like-pattern-not-followed-by-escape:
     # (a leading '%' is a wildcard; CQL has no ESCAPE clause)
     - meta_prepend: true
     - match: ({{single_quote}})(%)

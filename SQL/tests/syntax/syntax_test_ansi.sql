@@ -15601,6 +15601,273 @@ SELECT * FROM t WHERE a SIMILAR TO p ESCAPE '!' AND b SIMILAR TO '(x)%' || c ESC
 --                                                                           ^^^^^^ keyword.operator.comparison.sql
 --                                                                                   ^ string.quoted.single.sql constant.character.escape.sql
 
+-- <similar predicate> with a <concatenation> as <pattern>
+SELECT * FROM t WHERE a SIMILAR TO '(b|c)' || d || '_+%' AND e SIMILAR TO ('[f]*' || g) AND h;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.set - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set - meta.string
+--                                 ^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                  ^^^^^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql - meta.set
+--                                       ^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                        ^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set - meta.string
+--                                                 ^^^^^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                                      ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set - meta.string
+--                                                                        ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.set - meta.string
+--                                                                         ^ meta.statement.select.sql meta.group.sql meta.string.like.sql - meta.set
+--                                                                          ^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql meta.set.regexp.sql
+--                                                                             ^^ meta.statement.select.sql meta.group.sql meta.string.like.sql - meta.set
+--                                                                               ^^^^^^ meta.statement.select.sql meta.group.sql - meta.set - meta.string
+--                                                                                     ^^^^^^ meta.statement.select.sql - meta.group - meta.set - meta.string
+--                                                                                           ^ - meta.statement
+--                                    ^ keyword.operator.alternation.regexp.sql
+--                                         ^^ keyword.operator.concatenation.sql
+--                                            ^ meta.column-name.sql
+--                                              ^^ keyword.operator.concatenation.sql
+--                                                  ^ constant.other.wildcard.underscore.sql
+--                                                   ^ keyword.operator.quantifier.regexp.sql
+--                                                    ^ constant.other.wildcard.percent.sql
+--                                                       ^^^ keyword.operator.logical.sql
+--                                                                             ^ keyword.operator.quantifier.regexp.sql
+--                                                                                ^^ keyword.operator.concatenation.sql
+--                                                                                   ^ meta.column-name.sql
+--                                                                                    ^ punctuation.section.group.end.sql
+--                                                                                      ^^^ keyword.operator.logical.sql
+--                                                                                          ^ meta.column-name.sql
+
+-- (the ESCAPE clause applies to all string literals)
+SELECT * FROM t WHERE a SIMILAR TO '!%%' || b || '!+_' ESCAPE '!' AND c SIMILAR TO '%' || '#_' ESCAPE '#' AND d;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                 ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                      ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                               ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                    ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                            ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                               ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                 ^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                    ^^^^ meta.statement.select.sql - meta.string
+--                                                                                        ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                            ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                    ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                                       ^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                             ^ - meta.statement
+--                                  ^^ constant.character.escape.sql
+--                                    ^ constant.other.wildcard.percent.sql
+--                                       ^^ keyword.operator.concatenation.sql
+--                                                ^^ constant.character.escape.sql
+--                                                  ^ constant.other.wildcard.underscore.sql
+--                                                             ^ constant.character.escape.sql
+--                                                                ^^^ keyword.operator.logical.sql
+--                                                                                  ^ constant.other.wildcard.percent.sql
+--                                                                                         ^^ constant.character.escape.sql
+--                                                                                                     ^ constant.character.escape.sql
+--                                                                                                        ^^^ keyword.operator.logical.sql
+--                                                                                                            ^ meta.column-name.sql
+
+SELECT * FROM t WHERE a SIMILAR TO '\%%' || ('\_' || b) ESCAPE '\' AND c SIMILAR TO '^%' || ('%^+' || d) ESCAPE '^';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                 ^^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                      ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                          ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                           ^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                               ^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                     ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                             ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                  ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                                                                      ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                          ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                                           ^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                                                                                ^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                                                      ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                              ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                                                                 ^ - meta.statement
+--                                  ^^ constant.character.escape.sql
+--                                    ^ constant.other.wildcard.percent.sql
+--                                       ^^ keyword.operator.concatenation.sql
+--                                            ^^ constant.character.escape.sql
+--                                                              ^ constant.character.escape.sql
+--                                                                                   ^^ constant.character.escape.sql
+--                                                                                            ^ constant.other.wildcard.percent.sql
+--                                                                                             ^^ constant.character.escape.sql
+--                                                                                                 ^^ keyword.operator.concatenation.sql
+--                                                                                                               ^ constant.character.escape.sql
+
+-- (an unknown one, or a symbol it does not name)
+SELECT * FROM t WHERE a SIMILAR TO 'x%' || '\_' ESCAPE 'x' AND b SIMILAR TO '!%' || '#_' ESCAPE '!' AND c SIMILAR TO ('%' || '_') ESCAPE '!';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                 ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                     ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                         ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                             ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                     ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                        ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                          ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                                                              ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                  ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                                                                      ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                              ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                                                 ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                                   ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                                                                                                    ^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                                                                                                       ^^^^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                                                                           ^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                                                                                                              ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                                                                                                               ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                                                       ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                                                                                          ^ - meta.statement
+--                                   ^ constant.other.wildcard.percent.sql - constant.character
+--                                           ^ constant.other.wildcard.underscore.sql - constant.character
+--                                                      ^ constant.character.escape.sql
+--                                                                                   ^ string.quoted.single.sql - constant
+--                                                                                    ^ constant.other.wildcard.underscore.sql - constant.character
+--                                                                                               ^ constant.character.escape.sql
+--                                                                                                                     ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                                                                            ^ constant.other.wildcard.underscore.sql - constant.character
+--                                                                                                                                        ^ constant.character.escape.sql
+
+-- (the ESCAPE clause applies to the string literals in parentheses, too)
+SELECT * FROM t WHERE a SIMILAR TO ('x^%' || b) ESCAPE '^' AND c SIMILAR TO ('x\%' || d) ESCAPE '\' AND e;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                 ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                  ^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                       ^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
+--                                             ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                     ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                        ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                          ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                                                           ^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                                                                ^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                                      ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                              ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                                                 ^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                       ^ - meta.statement
+--                                   ^ string.quoted.single.sql - constant
+--                                    ^^ constant.character.escape.sql
+--                                        ^^ keyword.operator.concatenation.sql
+--                                           ^ meta.column-name.sql
+--                                            ^ punctuation.section.group.end.sql
+--                                              ^^^^^^ keyword.operator.comparison.sql
+--                                                      ^ constant.character.escape.sql
+--                                                         ^^^ keyword.operator.logical.sql
+--                                                                            ^ string.quoted.single.sql - constant
+--                                                                             ^^ constant.character.escape.sql
+--                                                                                 ^^ keyword.operator.concatenation.sql
+--                                                                                    ^ meta.column-name.sql
+--                                                                                     ^ punctuation.section.group.end.sql
+--                                                                                       ^^^^^^ keyword.operator.comparison.sql
+--                                                                                               ^ constant.character.escape.sql
+--                                                                                                  ^^^ keyword.operator.logical.sql
+--                                                                                                      ^ meta.column-name.sql
+
+-- (the string literals of a <subquery> hold no <pattern>)
+SELECT * FROM t WHERE a SIMILAR TO (SELECT '%' FROM u) AND b SIMILAR TO '^%' || (SELECT '^%' FROM u) ESCAPE '^' AND c;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                 ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                  ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                         ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                            ^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                  ^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.table-name.sql - meta.string
+--                                                   ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                                    ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                      ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                                                          ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                              ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                                                               ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                                                      ^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                                                                          ^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                                                                ^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.table-name.sql - meta.string
+--                                                                                                 ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                                                                                  ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                          ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                                                             ^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                                   ^ - meta.statement
+--                                  ^^^^^^ keyword.other.verb.sql
+--                                          ^ string.quoted.single.sql - constant
+--                                                     ^^^ keyword.operator.logical.sql
+--                                                                       ^^ constant.character.escape.sql
+--                                                                           ^^ keyword.operator.concatenation.sql
+--                                                                               ^^^^^^ keyword.other.verb.sql
+--                                                                                       ^^ string.quoted.single.sql - constant
+--                                                                                                   ^^^^^^ keyword.operator.comparison.sql
+--                                                                                                           ^ constant.character.escape.sql
+--                                                                                                              ^^^ keyword.operator.logical.sql
+--                                                                                                                  ^ meta.column-name.sql
+
+-- (neither with other escape characters)
+SELECT * FROM t WHERE a SIMILAR TO '\%' || (SELECT '\%' FROM u) ESCAPE '\' AND b SIMILAR TO '!%' || (SELECT '!%' FROM u) ESCAPE '!' AND c;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                 ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                     ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                         ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                          ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                 ^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                                     ^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                           ^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.table-name.sql - meta.string
+--                                                            ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                                             ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                     ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                        ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                          ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                                                                              ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                  ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                                                                                   ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                                                                          ^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                                                                                              ^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                                                                                    ^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.table-name.sql - meta.string
+--                                                                                                                     ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                                                                                                      ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                                              ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                                                                                 ^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                                                       ^ - meta.statement
+--                                  ^^ constant.character.escape.sql
+--                                      ^^ keyword.operator.concatenation.sql
+--                                          ^^^^^^ keyword.other.verb.sql
+--                                                  ^^ string.quoted.single.sql - constant
+--                                                              ^^^^^^ keyword.operator.comparison.sql
+--                                                                      ^ constant.character.escape.sql
+--                                                                         ^^^ keyword.operator.logical.sql
+--                                                                                           ^^ constant.character.escape.sql
+--                                                                                               ^^ keyword.operator.concatenation.sql
+--                                                                                                   ^^^^^^ keyword.other.verb.sql
+--                                                                                                           ^^ string.quoted.single.sql - constant
+--                                                                                                                       ^^^^^^ keyword.operator.comparison.sql
+--                                                                                                                               ^ constant.character.escape.sql
+--                                                                                                                                  ^^^ keyword.operator.logical.sql
+--                                                                                                                                      ^ meta.column-name.sql
+
+-- (other operators end the <pattern>)
+SELECT a SIMILAR TO 'x%' = b || '%', a SIMILAR TO ('x%') = b || '%', c FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                  ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                      ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                              ^^^ meta.statement.select.sql meta.string.sql - meta.group
+--                                 ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                 ^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                                     ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                      ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                              ^^^ meta.statement.select.sql meta.string.sql - meta.group
+--                                                                 ^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                           ^ - meta.statement
+--                   ^ string.quoted.single.sql - constant
+--                    ^ constant.other.wildcard.percent.sql
+--                       ^ keyword.operator.comparison.sql
+--                         ^ meta.column-name.sql
+--                           ^^ keyword.operator.concatenation.sql
+--                               ^ string.quoted.single.sql - constant
+--                                                   ^ constant.other.wildcard.percent.sql
+--                                                       ^ keyword.operator.comparison.sql
+--                                                         ^ meta.column-name.sql
+--                                                           ^^ keyword.operator.concatenation.sql
+--                                                               ^ string.quoted.single.sql - constant
+--                                                                   ^ meta.column-name.sql
+
 -- <similar predicate> with a <pattern> other than a string literal
 SELECT * FROM t WHERE a SIMILAR TO b AND c = '(d)%' OR e SIMILAR TO '(f)';
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.set
@@ -19731,6 +19998,42 @@ SELECT a LIKE U&'x\005F%' ESCAPE '!', b LIKE U&'y_' UESCAPE '!' FROM t;
 --                                                  ^^^^^^^ keyword.other.sql
 --                                                              ^^^^ keyword.other.sql
 
+-- (<Unicode character string literal>s in a <concatenation>)
+SELECT * FROM t WHERE a LIKE U&'\0061%' || U&'_' AND b LIKE U&'!%' || '%' || U&'!_' ESCAPE '!' AND c LIKE U&'x%' || U&'_' ESCAPE 'x';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                     ^^^^ meta.statement.select.sql - meta.string
+--                                         ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                              ^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                          ^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                ^^^^ meta.statement.select.sql - meta.string
+--                                                                    ^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                       ^^^^ meta.statement.select.sql - meta.string
+--                                                                           ^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                 ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                         ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                            ^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                        ^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                                              ^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                  ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                                                       ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                               ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                                                                  ^ - meta.statement
+--                              ^^^^^ constant.character.escape.sql
+--                                   ^ constant.other.wildcard.percent.sql
+--                                      ^^ keyword.operator.concatenation.sql
+--                                            ^ constant.other.wildcard.underscore.sql
+--                                               ^^^ keyword.operator.logical.sql
+--                                                             ^^ constant.character.escape.sql
+--                                                                     ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                              ^^ constant.character.escape.sql
+--                                                                                          ^ constant.character.escape.sql
+--                                                                                             ^^^ keyword.operator.logical.sql
+--                                                                                                            ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                                                                     ^ constant.other.wildcard.underscore.sql - constant.character
+--                                                                                                                                ^ constant.character.escape.sql
+
 -- <similar predicate> with a <Unicode character string literal> as <pattern>
 SELECT a SIMILAR TO U&'z' ESCAPE '!' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -19835,7 +20138,7 @@ SELECT * FROM t WHERE a LIKE (b || '%') ESCAPE '!' AND c;
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
 --                           ^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
---                                 ^^^ meta.statement.select.sql meta.group.sql meta.string.sql
+--                                 ^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
 --                                    ^ meta.statement.select.sql meta.group.sql - meta.string
 --                                     ^ meta.statement.select.sql - meta.string
 --                                      ^^^^^^^ meta.statement.select.sql - meta.group - meta.string
@@ -19849,6 +20152,405 @@ SELECT * FROM t WHERE a LIKE (b || '%') ESCAPE '!' AND c;
 --                                      ^^^^^^ keyword.operator.comparison.sql
 --                                              ^ string.quoted.single.sql constant.character.escape.sql
 --                                                 ^^^ keyword.operator.logical.sql
+
+-- <like predicate> with a <concatenation> as <pattern>: every string literal holds a part of it
+SELECT * FROM t WHERE a LIKE '%' || b || '_c%' AND d NOT LIKE e || N'%' COLLATE f AND g = '%';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^ meta.statement.select.sql meta.string.like.sql
+--                              ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                       ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                 ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                     ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                        ^^^ meta.statement.select.sql meta.string.sql
+--                                                                                           ^ - meta.statement
+--                            ^ constant.other.wildcard.percent.sql - constant.character
+--                               ^^ keyword.operator.concatenation.sql
+--                                  ^ meta.column-name.sql
+--                                    ^^ keyword.operator.concatenation.sql
+--                                        ^ constant.other.wildcard.underscore.sql
+--                                          ^ constant.other.wildcard.percent.sql
+--                                             ^^^ keyword.operator.logical.sql
+--                                                            ^ meta.column-name.sql
+--                                                              ^^ keyword.operator.concatenation.sql
+--                                                                   ^ constant.other.wildcard.percent.sql
+--                                                                      ^^^^^^^ keyword.other.sql
+--                                                                                ^^^ keyword.operator.logical.sql
+--                                                                                         ^ string.quoted.single.sql - constant
+
+-- (the ESCAPE clause applies to all of them)
+SELECT * FROM t WHERE a LIKE '!%%' || b || 'c!__' ESCAPE '!' AND d LIKE '%' || '#_' || '%' ESCAPE '#' AND e;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                         ^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                               ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                       ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                          ^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                      ^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                         ^^^^ meta.statement.select.sql - meta.string
+--                                                                             ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                 ^^^^ meta.statement.select.sql - meta.string
+--                                                                                     ^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                        ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                                   ^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                         ^ - meta.statement
+--                            ^^ constant.character.escape.sql
+--                              ^ constant.other.wildcard.percent.sql
+--                                 ^^ keyword.operator.concatenation.sql
+--                                           ^^ constant.character.escape.sql
+--                                             ^ constant.other.wildcard.underscore.sql
+--                                                ^^^^^^ keyword.operator.comparison.sql
+--                                                        ^ constant.character.escape.sql
+--                                                           ^^^ keyword.operator.logical.sql
+--                                                                 ^^^^ keyword.operator.comparison.sql
+--                                                                       ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                              ^^ constant.character.escape.sql
+--                                                                                      ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                                         ^^^^^^ keyword.operator.comparison.sql
+--                                                                                                 ^ constant.character.escape.sql
+--                                                                                                    ^^^ keyword.operator.logical.sql
+--                                                                                                        ^ meta.column-name.sql
+
+SELECT * FROM t WHERE a LIKE '\%%' || b || '\__' ESCAPE '\' AND c LIKE '/%' || d || '%/_' || '%' ESCAPE '/';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                         ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                              ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                      ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                         ^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                     ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                         ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                  ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                       ^^^^ meta.statement.select.sql - meta.string
+--                                                                                           ^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                              ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                      ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                                         ^ - meta.statement
+--                            ^^ constant.character.escape.sql
+--                              ^ constant.other.wildcard.percent.sql
+--                                          ^^ constant.character.escape.sql
+--                                            ^ constant.other.wildcard.underscore.sql
+--                                                       ^ constant.character.escape.sql
+--                                                          ^^^ keyword.operator.logical.sql
+--                                                                      ^^ constant.character.escape.sql
+--                                                                                   ^ constant.other.wildcard.percent.sql
+--                                                                                    ^^ constant.character.escape.sql
+--                                                                                            ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                                                       ^ constant.character.escape.sql
+
+-- (an unknown one, or symbols it does not name)
+SELECT * FROM t WHERE a LIKE 'x%' || b || '\_' ESCAPE 'x' AND c LIKE '!%d' || '#_' ESCAPE '!' AND e LIKE '#%' || f || '/%' ESCAPE '#';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^ meta.statement.select.sql meta.string.like.sql
+--                               ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                        ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                            ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                    ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                       ^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                   ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                        ^^^^ meta.statement.select.sql - meta.string
+--                                                                            ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                        ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                           ^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                       ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                                           ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                    ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                                                        ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                                ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                                                                   ^ - meta.statement
+--                             ^ constant.other.wildcard.percent.sql - constant.character
+--                                          ^ constant.other.wildcard.underscore.sql - constant.character
+--                                                     ^ constant.character.escape.sql
+--                                                        ^^^ keyword.operator.logical.sql
+--                                                                             ^ string.quoted.single.sql - constant
+--                                                                              ^ constant.other.wildcard.underscore.sql - constant.character
+--                                                                                         ^ constant.character.escape.sql
+--                                                                                            ^^^ keyword.operator.logical.sql
+--                                                                                                        ^^ constant.character.escape.sql
+--                                                                                                                     ^ string.quoted.single.sql - constant
+--                                                                                                                      ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                                                                                 ^ constant.character.escape.sql
+
+-- (parenthesized)
+SELECT * FROM t WHERE a LIKE ('%' || (b || '_')) AND c LIKE ('\%' || d) || '%' ESCAPE '\' AND e LIKE ('%') ESCAPE '!' AND f;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                           ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                            ^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                               ^^^^ meta.statement.select.sql meta.group.sql - meta.string
+--                                   ^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.string
+--                                         ^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                                            ^ meta.statement.select.sql meta.group.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                             ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                              ^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                          ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                                           ^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                                               ^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                     ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                         ^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                                                            ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                    ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                                       ^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                   ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                                                                                    ^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                                                                                       ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                                                                                        ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                                ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                                                                   ^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                                         ^ - meta.statement
+--                             ^ constant.other.wildcard.percent.sql - constant.character
+--                                ^^ keyword.operator.concatenation.sql
+--                                   ^ punctuation.section.group.begin.sql
+--                                    ^ meta.column-name.sql
+--                                      ^^ keyword.operator.concatenation.sql
+--                                          ^ constant.other.wildcard.underscore.sql
+--                                               ^^^ keyword.operator.logical.sql
+--                                                            ^^ constant.character.escape.sql
+--                                                                ^^ keyword.operator.concatenation.sql
+--                                                                   ^ meta.column-name.sql
+--                                                                    ^ punctuation.section.group.end.sql
+--                                                                      ^^ keyword.operator.concatenation.sql
+--                                                                          ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                             ^^^^^^ keyword.operator.comparison.sql
+--                                                                                     ^ constant.character.escape.sql
+--                                                                                        ^^^ keyword.operator.logical.sql
+--                                                                                                     ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                                                         ^^^^^^ keyword.operator.comparison.sql
+--                                                                                                                 ^ constant.character.escape.sql
+--                                                                                                                    ^^^ keyword.operator.logical.sql
+--                                                                                                                        ^ meta.column-name.sql
+
+-- (a <subquery> or the arguments of a function hold no <pattern>)
+SELECT * FROM t WHERE a LIKE (SELECT '%' FROM u) || '%' AND c LIKE f('%') || '%';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.group - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                           ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.function-call - meta.string
+--                            ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.function-call - meta.string
+--                                   ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.string.sql - meta.function-call
+--                                      ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.function-call - meta.string
+--                                             ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.function-call - meta.string
+--                                              ^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                                  ^^^ meta.statement.select.sql meta.string.like.sql - meta.function-call - meta.group
+--                                                     ^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                                                 ^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
+--                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                       ^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                                                           ^^^ meta.statement.select.sql meta.string.like.sql - meta.function-call - meta.group
+--                                                                              ^ - meta.statement
+--                            ^^^^^^ keyword.other.verb.sql
+--                                    ^ string.quoted.single.sql - constant
+--                                       ^^^^ keyword.other.sql
+--                                               ^^ keyword.operator.concatenation.sql
+--                                                   ^ constant.other.wildcard.percent.sql
+--                                                      ^^^ keyword.operator.logical.sql
+--                                                                    ^ string.quoted.single.sql - constant
+--                                                                        ^^ keyword.operator.concatenation.sql
+--                                                                            ^ constant.other.wildcard.percent.sql
+
+-- (the string literals of a <subquery> hold no <pattern>, with ESCAPE clause neither)
+SELECT * FROM t WHERE a LIKE '\%' || (SELECT '\%' FROM u) ESCAPE '\' AND b LIKE '!%' || (SELECT '!%' FROM u) ESCAPE '!' AND c;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                           ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                               ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                   ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                    ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                           ^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                               ^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                     ^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.table-name.sql - meta.string
+--                                                      ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                                       ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                               ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                  ^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                              ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                                                                  ^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                      ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                                                                                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                                                              ^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                                                                                  ^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                                                                        ^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.table-name.sql - meta.string
+--                                                                                                         ^ meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql - meta.string
+--                                                                                                          ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                                  ^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                                                                                     ^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                                                                           ^ - meta.statement
+--                            ^^ constant.character.escape.sql
+--                                ^^ keyword.operator.concatenation.sql
+--                                    ^^^^^^ keyword.other.verb.sql
+--                                            ^^ string.quoted.single.sql - constant
+--                                                        ^^^^^^ keyword.operator.comparison.sql
+--                                                                ^ constant.character.escape.sql
+--                                                                   ^^^ keyword.operator.logical.sql
+--                                                                               ^^ constant.character.escape.sql
+--                                                                                   ^^ keyword.operator.concatenation.sql
+--                                                                                       ^^^^^^ keyword.other.verb.sql
+--                                                                                               ^^ string.quoted.single.sql - constant
+--                                                                                                           ^^^^^^ keyword.operator.comparison.sql
+--                                                                                                                   ^ constant.character.escape.sql
+--                                                                                                                      ^^^ keyword.operator.logical.sql
+--                                                                                                                          ^ meta.column-name.sql
+
+-- (a symbol before a wildcard, which is no <escape character>)
+SELECT * FROM t WHERE a LIKE 'x@%' ESCAPE '=' AND b LIKE 'x=_' || c || '#%' ESCAPE '~' AND d;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                        ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                           ^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                       ^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                            ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                     ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                         ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                 ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                    ^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                          ^ - meta.statement
+--                            ^^ string.quoted.single.sql - constant
+--                              ^ constant.other.wildcard.percent.sql - constant.character
+--                                 ^^^^^^ keyword.operator.comparison.sql
+--                                         ^ constant.character.escape.sql
+--                                            ^^^ keyword.operator.logical.sql
+--                                                        ^^ string.quoted.single.sql - constant
+--                                                          ^ constant.other.wildcard.underscore.sql - constant.character
+--                                                             ^^ keyword.operator.concatenation.sql
+--                                                                ^ meta.column-name.sql
+--                                                                  ^^ keyword.operator.concatenation.sql
+--                                                                      ^ string.quoted.single.sql - constant
+--                                                                       ^ constant.other.wildcard.percent.sql - constant.character
+--                                                                          ^^^^^^ keyword.operator.comparison.sql
+--                                                                                  ^ constant.character.escape.sql
+--                                                                                     ^^^ keyword.operator.logical.sql
+--                                                                                         ^ meta.column-name.sql
+
+-- (other operators end the <pattern>)
+SELECT a LIKE 'x%' = b || '%', a LIKE ('x%') = b || '%', c FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--            ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                        ^^^ meta.statement.select.sql meta.string.sql - meta.group
+--                           ^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                    ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                     ^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                         ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                          ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                  ^^^ meta.statement.select.sql meta.string.sql - meta.group
+--                                                     ^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                               ^ - meta.statement
+--             ^ string.quoted.single.sql - constant
+--              ^ constant.other.wildcard.percent.sql
+--                 ^ keyword.operator.comparison.sql
+--                   ^ meta.column-name.sql
+--                     ^^ keyword.operator.concatenation.sql
+--                         ^ string.quoted.single.sql - constant
+--                                       ^ constant.other.wildcard.percent.sql
+--                                           ^ keyword.operator.comparison.sql
+--                                             ^ meta.column-name.sql
+--                                               ^^ keyword.operator.concatenation.sql
+--                                                   ^ string.quoted.single.sql - constant
+--                                                       ^ meta.column-name.sql
+
+-- (literals, parameters and other expressions between them)
+SELECT * FROM t WHERE a LIKE ? AND b = c || '%' OR d LIKE ? ESCAPE '!' AND e LIKE :p || '%' OR f || '%' = g;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                          ^^^ meta.statement.select.sql meta.string.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                 ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                    ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                      ^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                         ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                  ^^^ meta.statement.select.sql meta.string.sql
+--                                                                                                     ^^^^ meta.statement.select.sql - meta.string
+--                                                                                                         ^ - meta.statement
+--                             ^^^ keyword.operator.logical.sql
+--                                 ^ meta.column-name.sql
+--                                       ^^ keyword.operator.concatenation.sql
+--                                           ^ string.quoted.single.sql - constant
+--                                              ^^ keyword.operator.logical.sql
+--                                                 ^ meta.column-name.sql
+--                                                          ^^^^^^ keyword.operator.comparison.sql
+--                                                                  ^ constant.character.escape.sql
+--                                                                     ^^^ keyword.operator.logical.sql
+--                                                                                   ^^ keyword.operator.concatenation.sql
+--                                                                                       ^ constant.other.wildcard.percent.sql
+--                                                                                          ^^ keyword.operator.logical.sql
+--                                                                                               ^^ keyword.operator.concatenation.sql
+--                                                                                                   ^ string.quoted.single.sql - constant
+--                                                                                                        ^ meta.column-name.sql
+
+-- (a <case expression> holds none)
+SELECT * FROM t WHERE a LIKE 1 || '%' || CASE WHEN b THEN '%' END || '_' ESCAPE '!' AND CASE WHEN c LIKE d || '%' THEN '%' END = e;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                ^^^ meta.statement.select.sql meta.string.like.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                        ^^^ meta.statement.select.sql meta.string.sql
+--                                                           ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                   ^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                      ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                              ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                            ^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                                               ^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                     ^^^ meta.statement.select.sql meta.string.sql
+--                                                                                                                        ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                                ^ - meta.statement
+--                             ^^ keyword.operator.concatenation.sql
+--                                 ^ constant.other.wildcard.percent.sql - constant.character
+--                                    ^^ keyword.operator.concatenation.sql
+--                                                         ^ string.quoted.single.sql - constant
+--                                                                ^^ keyword.operator.concatenation.sql
+--                                                                    ^ constant.other.wildcard.underscore.sql - constant.character
+--                                                                       ^^^^^^ keyword.operator.comparison.sql
+--                                                                               ^ constant.character.escape.sql
+--                                                                                  ^^^ keyword.operator.logical.sql
+--                                                                                                             ^ constant.other.wildcard.percent.sql
+--                                                                                                                      ^ string.quoted.single.sql - constant
+--                                                                                                                               ^ meta.column-name.sql
+
+-- (incomplete)
+SELECT a LIKE '%' ||, b LIKE ('_' ||), c LIKE (), d LIKE '%' || FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--            ^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--               ^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                           ^ meta.statement.select.sql meta.group.sql punctuation.section.group.begin.sql - meta.string
+--                            ^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                               ^^^^ meta.statement.select.sql meta.group.sql - meta.string
+--                                   ^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                            ^^ meta.statement.select.sql meta.group.sql - meta.string
+--                                              ^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                       ^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                                          ^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                    ^ - meta.statement
+--             ^ constant.other.wildcard.percent.sql
+--                ^^ keyword.operator.concatenation.sql
+--                  ^ punctuation.separator.sequence.sql
+--                    ^ meta.column-name.sql
+--                             ^ constant.other.wildcard.underscore.sql
+--                                ^^ keyword.operator.concatenation.sql
+--                                  ^ punctuation.section.group.end.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^ meta.column-name.sql
+--                                            ^ punctuation.section.group.begin.sql
+--                                             ^ punctuation.section.group.end.sql
+--                                              ^ punctuation.separator.sequence.sql
+--                                                ^ meta.column-name.sql
+--                                                        ^ constant.other.wildcard.percent.sql
+--                                                           ^^ keyword.operator.concatenation.sql
+--                                                              ^^^^ keyword.other.sql
+--                                                                   ^ meta.table-name.sql
 
 -- <like predicate> without a <pattern> before THEN, ELSE, WHEN, END, ASC and DESC
 SELECT CASE WHEN a LIKE THEN 1 WHEN b THEN c LIKE WHEN d THEN e LIKE ELSE f LIKE END FROM t ORDER BY g LIKE ASC, h SIMILAR TO DESC;

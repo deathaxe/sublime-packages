@@ -7416,23 +7416,38 @@ contexts:
       scope: keyword.operator.comparison.sql
       branch_point: like-predicates
       branch:
-        - maybe-like-string-not-followed-by-escape
-        - maybe-like-string-followed-by-escape-slash
-        - maybe-like-string-followed-by-custom-escape
-        - maybe-like-string-followed-by-any-escape
-        - maybe-like-string-followed-by-unknown-escape
+        - maybe-like-pattern-not-followed-by-escape
+        - maybe-like-pattern-followed-by-escape-slash
+        - maybe-like-pattern-followed-by-custom-escape
+        - maybe-like-pattern-followed-by-any-escape
+        - maybe-like-pattern-followed-by-unknown-escape
 
-  maybe-like-string-followed-by-any-escape:
+  maybe-like-pattern-followed-by-any-escape:
     # second guess: other punctuation, or a symbol followed by another one
-    - include: like-pattern-prefixes
+    - match: (?=\S)
+      set:
+        - maybe-like-escape-character-any
+        - maybe-like-escape-keyword
+        - inside-like-pattern-any-escape
+
+  inside-like-pattern-any-escape:
+    # see inside-like-pattern-custom-escape
     - match: '{{single_quote}}(?={{like_any_escape}})'
       scope: punctuation.definition.string.begin.sql
-      set:
+      pop: 2
+      push:
         - like-else-fail
         - like-escape-character-guessed
-        - maybe-like-escape-keyword
+        - inside-like-pattern-any-escape-rest
         - inside-like-single-quoted-string-any-escape
-    - include: like-else-fail
+    - include: inside-like-pattern-unknown-escape
+
+  inside-like-pattern-any-escape-rest:
+    # (behind a string literal which holds an <escape character>)
+    - match: ''
+      set:
+        - maybe-like-escape-keyword
+        - inside-like-pattern-any-escape
 
   inside-like-single-quoted-string-any-escape:
     - meta_include_prototype: false
@@ -7441,18 +7456,38 @@ contexts:
       scope: constant.character.escape.sql
     - include: inside-like-single-quoted-string
 
-  maybe-like-string-followed-by-custom-escape:
+  maybe-like-pattern-followed-by-custom-escape:
     # the <escape character> is guessed: the last symbol before a wildcard, which
-    # the ESCAPE clause has to confirm (\1), else the next branch is tried
-    - include: like-pattern-prefixes
+    # the ESCAPE clause has to confirm, else the next branch is tried (as without a guess)
+    - match: (?=\S)
+      set:
+        - maybe-like-escape-character-any
+        - like-else-fail
+        - inside-like-pattern-custom-escape
+
+  inside-like-pattern-custom-escape:
+    # each string literal with a guess adds a check of it (pop: 2 drops this context and the
+    # one below, which ends the <pattern>; the -rest context puts both on the stack again)
+    - include: like-custom-escape-strings
+    - include: inside-like-pattern-unknown-escape
+
+  like-custom-escape-strings:
+    # (dialects add other string literals)
     - match: '{{single_quote}}(?={{like_custom_escape}})'
       scope: punctuation.definition.string.begin.sql
-      set:
+      pop: 2
+      push:
         - like-else-fail
         - like-escape-character-guessed
-        - maybe-like-escape-keyword
+        - inside-like-pattern-custom-escape-rest
         - inside-like-single-quoted-string-custom-escape
-    - include: like-else-fail
+
+  inside-like-pattern-custom-escape-rest:
+    # (behind a string literal which holds an <escape character>)
+    - match: ''
+      set:
+        - maybe-like-escape-keyword
+        - inside-like-pattern-custom-escape
 
   inside-like-single-quoted-string-custom-escape:
     - meta_include_prototype: false
@@ -7461,13 +7496,14 @@ contexts:
     - include: inside-like-single-quoted-string
 
   like-custom-escape-unicode-strings:
-    # see like-unicode-strings and maybe-like-string-followed-by-custom-escape
+    # see like-unicode-strings and like-custom-escape-strings
     - match: \b(?i:U&)(?={{single_quote}}{{like_custom_escape}})
       scope: storage.type.string.sql
-      set:
+      pop: 2
+      push:
         - like-else-fail
         - like-escape-character-guessed
-        - maybe-like-escape-keyword
+        - inside-like-pattern-custom-escape-rest
         - maybe-unicode-escape-specifier
         - inside-like-unicode-string-custom-escape
         - single-quoted-pattern-begin
@@ -7493,33 +7529,37 @@ contexts:
   like-escape-character-guessed:
     # \1 is the guessed character; if it is confirmed, pop: 2 also drops the context
     # below, which would try the next branch
-    - include: like-escape-prefixes
-    - match: ({{single_quote}})(\1)({{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
+    # (a lookahead, as the guesses of other string literals of the <pattern> follow)
+    - match: (?=(?:\b(?i:n))?{{single_quote}}\1{{single_quote}})
       pop: 2
     - include: else-pop
 
-  maybe-like-string-followed-by-escape-slash:
+  maybe-like-pattern-followed-by-escape-slash:
+    - match: (?=\S)
+      set:
+        - like-else-fail
+        - like-escape-character-slash
+        - maybe-like-escape-keyword
+        - inside-like-pattern-slash-escape
+
+  inside-like-pattern-slash-escape:
     - include: like-pattern-prefixes
+    - match: (?={{pattern_string_begin}})
+      push: maybe-like-string-slash-escape
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - inside-group
+        - maybe-statement
+        - inside-like-pattern-slash-escape
+    - include: pattern-operands
+
+  maybe-like-string-slash-escape:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set:
-        - like-else-fail
-        - like-escape-character-slash
-        - maybe-like-escape-keyword
-        - inside-like-single-quoted-string-slash-escape
+      set: inside-like-single-quoted-string-slash-escape
     # (the default escapes of other string literals)
-    - match: (?={{pattern_string_begin}})
-      set:
-        - like-else-fail
-        - like-escape-character-slash
-        - maybe-like-escape-keyword
-        - maybe-like-pattern
-    - include: like-else-fail
+    - include: maybe-like-string
 
   inside-like-single-quoted-string-slash-escape:
     - meta_include_prototype: false
@@ -7548,22 +7588,35 @@ contexts:
     - include: like-backslash-escape-character
     - include: else-pop
 
-  maybe-like-string-followed-by-unknown-escape:
+  like-backslash-escape-character:
+    # ESCAPE '\' (a backslash in a string literal)
+    - match: ({{single_quote}})({{like_escape_backslash}})({{single_quote}})
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 2
+
+  maybe-like-pattern-followed-by-unknown-escape:
     # (no escapes of the <pattern>, not even the default ones, which ESCAPE replaces)
-    - include: like-pattern-prefixes
-    - match: (?={{pattern_string_begin}})
+    - match: (?=\S)
       set:
         - maybe-like-escape-character-any
         - maybe-like-escape-keyword
-        - maybe-like-string-unknown-escape
-    - include: else-pop
+        - inside-like-pattern-unknown-escape
 
-  maybe-like-escape-keyword:
-    - include: pattern-operators
-    - match: \b(?i:escape)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
-    - include: else-pop
+  inside-like-pattern-unknown-escape:
+    - include: like-pattern-prefixes
+    - match: (?={{pattern_string_begin}})
+      push: maybe-like-string-unknown-escape
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - inside-group
+        - maybe-statement
+        - inside-like-pattern-unknown-escape
+    - include: pattern-operands
 
   maybe-like-string-unknown-escape:
     # the <pattern> without its escapes (dialects add other string literals)
@@ -7582,42 +7635,68 @@ contexts:
         - maybe-unicode-escape-specifier
         - inside-like-unicode-string
 
-  maybe-like-string-not-followed-by-escape:
-    # (includes the prototype: comments before the <pattern>, in every branch)
-    - include: like-pattern-prefixes
-    - match: (?={{pattern_string_begin}})
-      set:
-        - maybe-like-escape-fail
-        - maybe-like-pattern
-    - include: maybe-pattern-expression
-
-  maybe-like-escape-fail:
-    - include: pattern-operators
-    - match: (?=\b(?i:escape)\b)
-      fail: like-predicates
+  maybe-like-escape-character-any:
+    # (a lone backslash is handled by the slash branch, or escapes the quote;
+    # ESCAPE '' is no escape character)
+    - include: like-escape-prefixes
+    # ESCAPE '''' (the quote as <escape character>)
+    - match: ({{single_quote}})((?:{{single_quote}}){2})({{single_quote}})
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
+    - match: ({{single_quote}})(?!{{backslash}})([^'])?({{single_quote}})(?!{{single_quote}})
+      scope: meta.string.escape.sql string.quoted.single.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
     - include: else-pop
 
-  maybe-like-pattern:
+  like-escape-prefixes:
+    # ESCAPE N'!' (see <national character string literal>)
+    - match: \b(?i:n)(?={{single_quote}})
+      scope: meta.string.escape.sql storage.type.string.sql
+
+  maybe-like-escape-keyword:
+    - match: \b(?i:escape)\b
+      scope: keyword.operator.comparison.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-like-pattern-not-followed-by-escape:
+    - match: (?=\S)
+      set:
+        - maybe-like-escape-fail
+        - inside-like-pattern
+
+  inside-like-pattern:
+    # a <pattern> without ESCAPE clause: a string literal or an expression, whose string
+    # literals hold a part of the pattern: 'a%' || b || '%', ('a%' + b)
+    - include: like-pattern-prefixes
+    - match: (?={{pattern_string_begin}})
+      push:
+        - maybe-pattern-concatenation
+        - maybe-like-string
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - maybe-pattern-concatenation
+        - inside-group
+        - maybe-statement
+        - inside-like-pattern
+    - include: pattern-operands
+
+  maybe-like-string:
     # a string literal holding a <like predicate> pattern, without ESCAPE clause
     - include: like-pattern-prefixes
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: inside-like-single-quoted-string-without-escape
     - include: else-pop
-
-  inside-like-single-quoted-string-without-escape:
-    # hook for escapes of LIKE patterns without ESCAPE clause (default escape characters)
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - include: inside-like-single-quoted-string
-
-  inside-like-single-quoted-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - include: single-quoted-string-escapes
-    - include: single-quoted-pattern-end
-    - include: string-prototype
-    - include: like-wildcards
 
   like-pattern-prefixes:
     # LIKE N'a%' (see <national character string literal>)
@@ -7652,6 +7731,36 @@ contexts:
     - include: string-prototype
     - include: like-wildcards
 
+  pattern-operands:
+    # operands of a <pattern> other than string literals and groups
+    - match: (?=\S)
+      push:
+        - maybe-pattern-concatenation
+        - maybe-pattern-operand
+
+  maybe-pattern-concatenation:
+    # the <pattern> goes on with an operator: 'a%' || b, 'a%' + b
+    - match: (?=\|\||\+)
+      set: expression-operator
+    - include: pattern-operand-suffixes
+    # (or ends: pop: 2 drops the context which takes the operands, too)
+    - match: (?=\S)
+      pop: 2
+
+  inside-like-single-quoted-string-without-escape:
+    # hook for escapes of LIKE patterns without ESCAPE clause (default escape characters)
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: inside-like-single-quoted-string
+
+  inside-like-single-quoted-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: like-wildcards
+
   like-wildcards:
     # <like predicate> wildcards
     - include: percent-wildcards
@@ -7672,100 +7781,10 @@ contexts:
     - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[%_]
       scope: constant.character.escape.sql
 
-  maybe-pattern-expression:
-    # a <pattern> other than a string literal
-    # (consumed here to know its end: ESCAPE is no reserved word of all dialects)
-    - match: (?=\S)
-      set:
-        - maybe-like-escape-clause
-        - maybe-pattern-operand
-
-  maybe-like-escape-clause:
-    # see <like predicate>: [ ESCAPE <escape character> ], after patterns whose
-    # escapes do not depend on it (no branches)
-    - include: pattern-operators
-    - match: \b(?i:escape)\b
-      scope: keyword.operator.comparison.sql
-      # (nothing to retry below the pop: 2 of the backslash check)
-      set: [immediately-pop, maybe-like-escape-clause-character]
+  maybe-like-escape-fail:
+    - match: (?=\b(?i:escape)\b)
+      fail: like-predicates
     - include: else-pop
-
-  maybe-like-escape-clause-character:
-    # see <like predicate>
-    - include: like-backslash-escape-character
-    - include: maybe-like-escape-character-any
-
-  like-backslash-escape-character:
-    # ESCAPE '\' (a backslash in a string literal)
-    - match: ({{single_quote}})({{like_escape_backslash}})({{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 2
-
-  maybe-like-escape-character-any:
-    # (a lone backslash is handled by the slash branch, or escapes the quote;
-    # ESCAPE '' is no escape character)
-    - include: like-escape-prefixes
-    # ESCAPE '''' (the quote as <escape character>)
-    - match: ({{single_quote}})((?:{{single_quote}}){2})({{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
-    - match: ({{single_quote}})(?!{{backslash}})([^'])?({{single_quote}})(?!{{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
-    - include: else-pop
-
-  like-escape-prefixes:
-    # ESCAPE N'!' (see <national character string literal>)
-    - match: \b(?i:n)(?={{single_quote}})
-      scope: meta.string.escape.sql storage.type.string.sql
-
-  pattern-operators:
-    # (the <pattern> may go on with an operator: 'a%' || b, 'a%' + b, 'a%' COLLATE c)
-    - match: (?=\|\||\+)
-      push:
-        - maybe-pattern-operand
-        - expression-operator
-    - include: collate-clauses
-
-  maybe-pattern-operand:
-    - include: pop-before-next-item
-    # (without a <pattern>)
-    - match: (?=\b{{pattern_operand_end}}\b)
-      pop: 1
-    - match: (?=\S)
-      set: pattern-operand
-
-  pattern-operand:
-    # one operand of a <pattern>
-    # (groups and names are set, as their pushed contexts pop before the next token, which
-    # would be taken as another operand)
-    - include: pop-before-next-item
-    - include: group
-    - include: expressions
-    - match: '{{name_begin}}'
-      set:
-        - maybe-pattern-operator
-        - column-name-meta
-        - single-identifier
-    - include: immediately-pop
-
-  maybe-pattern-operator:
-    # (see pattern-operators)
-    - match: (?=\+)
-      pop: 1
-    - include: maybe-operator
 
   maybe-xquery-option-flag-clause:
     # see <regex like predicate part 2>: FLAG <XQuery option flag>
@@ -7780,52 +7799,98 @@ contexts:
     - include: regexp-strings
     - include: maybe-single-string
 
+  pattern-operators:
+    # (the <pattern> of other predicates may go on with an operator, too)
+    - match: (?=\|\||\+)
+      push:
+        - maybe-pattern-operand
+        - expression-operator
+    - include: pattern-operand-suffixes
+
+  pattern-operand-suffixes:
+    # 'a%' COLLATE c
+    - include: collate-clauses
+
+  maybe-pattern-operand:
+    # one operand of a <pattern>
+    # (names are set, as their pushed contexts pop before the next token, which would be
+    # taken as another operand)
+    - include: pop-before-next-item
+    # (literals stay here)
+    - match: (?=\|\||[]+]|\b{{pattern_operand_end}}\b)
+      pop: 1
+    - include: expressions
+    - match: '{{name_begin}}'
+      set:
+        - maybe-pattern-operator
+        - column-name-meta
+        - single-identifier
+    - include: else-pop
+
+  maybe-pattern-operator:
+    # (see pattern-operators)
+    - match: (?=\+)
+      pop: 1
+    - include: maybe-operator
+
 ###[ SIMILAR PREDICATES ]######################################################
 
   similar-predicates:
     # <similar predicate> ::= <expression> [ NOT ] SIMILAR TO <pattern>
     #   [ ESCAPE <escape character> ]
-    # (without TO in a <regular expression substring function>)
+    # (the <pattern> being a <regular expression>, unlike that of a <like predicate>;
+    # without TO in a <regular expression substring function>)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#similar-predicate
     - match: \b(?i:similar)\b
       scope: keyword.operator.comparison.sql
-      push:
-        - maybe-similar-pattern
-        - maybe-similar-to-keyword
-
-  maybe-similar-pattern:
-    # see <similar predicate>: <pattern> [ ESCAPE <escape character> ], the <pattern>
-    # being a <regular expression> (unlike that of a <like predicate>)
-    - match: (?=\S)
       branch_point: similar-patterns
       branch:
-        - maybe-similar-string-not-followed-by-escape
-        - maybe-similar-string-followed-by-escape
-      pop: 1
+        - maybe-similar-pattern-not-followed-by-escape
+        - maybe-similar-pattern-followed-by-escape
 
-  maybe-similar-string-followed-by-escape:
+  maybe-similar-pattern-followed-by-escape:
     # (one branch per <escape character>, which the escapes of the <pattern> depend on)
     # (a branch point of its own: PostgreSQL's <from pattern clause> starts here)
-    - match: (?=\S)
+    - match: \b(?i:to)\b|(?=\S)
+      scope: keyword.operator.comparison.sql
       branch_point: similar-string-escapes
       branch:
-        - maybe-similar-string-followed-by-escape-slash
-        - maybe-similar-string-followed-by-escape-caret
-        - maybe-similar-string-followed-by-custom-escape
-        - maybe-similar-string-followed-by-unknown-escape
+        - maybe-similar-pattern-followed-by-escape-slash
+        - maybe-similar-pattern-followed-by-escape-caret
+        - maybe-similar-pattern-followed-by-custom-escape
+        - maybe-similar-pattern-followed-by-unknown-escape
       pop: 1
 
-  maybe-similar-string-followed-by-custom-escape:
-    # see maybe-like-string-followed-by-custom-escape
-    - include: like-pattern-prefixes
+  maybe-similar-pattern-followed-by-custom-escape:
+    # see maybe-like-pattern-followed-by-custom-escape
+    - match: (?=\S)
+      set:
+        - maybe-like-escape-character-any
+        - maybe-like-escape-keyword
+        - inside-similar-pattern-custom-escape
+
+  inside-similar-pattern-custom-escape:
+    # see inside-like-pattern-custom-escape
+    - include: similar-custom-escape-strings
+    - include: inside-similar-pattern-unknown-escape
+
+  similar-custom-escape-strings:
+    # (dialects add other string literals)
     - match: '{{single_quote}}(?={{similar_custom_escape}})'
       scope: punctuation.definition.string.begin.sql
-      set:
+      pop: 2
+      push:
         - similar-else-fail
         - like-escape-character-guessed
-        - maybe-like-escape-keyword
+        - inside-similar-pattern-custom-escape-rest
         - inside-similar-single-quoted-string-custom-escape
-    - include: similar-else-fail
+
+  inside-similar-pattern-custom-escape-rest:
+    # (behind a string literal which holds an <escape character>)
+    - match: ''
+      set:
+        - maybe-like-escape-keyword
+        - inside-similar-pattern-custom-escape
 
   inside-similar-single-quoted-string-custom-escape:
     - meta_include_prototype: false
@@ -7860,16 +7925,32 @@ contexts:
     - match: '{{similar_custom_escape_character}}(?:(?={{string_escape}}|(?:{{single_quote}}){2})|(?!{{single_quote}}).)'
       scope: constant.character.escape.sql
 
-  maybe-similar-string-followed-by-escape-caret:
-    - include: like-pattern-prefixes
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.begin.sql
+  maybe-similar-pattern-followed-by-escape-caret:
+    - match: (?=\S)
       set:
         - similar-else-fail
         - similar-escape-character-caret
         - maybe-like-escape-keyword
-        - inside-similar-single-quoted-string-caret-escape
-    - include: similar-else-fail
+        - inside-similar-pattern-caret-escape
+
+  inside-similar-pattern-caret-escape:
+    - include: like-pattern-prefixes
+    - match: (?={{pattern_string_begin}})
+      push: maybe-similar-string-caret-escape
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - inside-group
+        - maybe-statement
+        - inside-similar-pattern-caret-escape
+    - include: pattern-operands
+
+  maybe-similar-string-caret-escape:
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-similar-single-quoted-string-caret-escape
+    # (not recognised in other string literals)
+    - include: maybe-similar-string-unknown-escape
 
   inside-similar-single-quoted-string-caret-escape:
     - meta_include_prototype: false
@@ -7915,37 +7996,56 @@ contexts:
       pop: 2
     - include: else-pop
 
-  maybe-similar-string-followed-by-escape-slash:
+  maybe-similar-pattern-followed-by-escape-slash:
+    - match: (?=\S)
+      set:
+        - similar-else-fail
+        - like-escape-character-slash
+        - maybe-like-escape-keyword
+        - inside-similar-pattern-slash-escape
+
+  inside-similar-pattern-slash-escape:
     - include: like-pattern-prefixes
+    - match: (?={{pattern_string_begin}})
+      push: maybe-similar-string-slash-escape
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - inside-group
+        - maybe-statement
+        - inside-similar-pattern-slash-escape
+    - include: pattern-operands
+
+  maybe-similar-string-slash-escape:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set:
-        - similar-else-fail
-        - like-escape-character-slash
-        - maybe-like-escape-keyword
-        - inside-similar-single-quoted-string-backslash-escape
+      set: inside-similar-single-quoted-string-backslash-escape
     # (the default escapes of other string literals)
-    - match: (?={{pattern_string_begin}})
-      set:
-        - similar-else-fail
-        - like-escape-character-slash
-        - maybe-like-escape-keyword
-        - maybe-similar-string
-    - include: similar-else-fail
+    - include: maybe-similar-string
 
   similar-else-fail:
     - match: (?=\S)
       fail: similar-string-escapes
 
-  maybe-similar-string-followed-by-unknown-escape:
-    # see maybe-like-string-followed-by-unknown-escape
-    - include: like-pattern-prefixes
-    - match: (?={{pattern_string_begin}})
+  maybe-similar-pattern-followed-by-unknown-escape:
+    # see maybe-like-pattern-followed-by-unknown-escape
+    - match: (?=\S)
       set:
         - maybe-like-escape-character-any
         - maybe-like-escape-keyword
-        - maybe-similar-string-unknown-escape
-    - include: else-pop
+        - inside-similar-pattern-unknown-escape
+
+  inside-similar-pattern-unknown-escape:
+    - include: like-pattern-prefixes
+    - match: (?={{pattern_string_begin}})
+      push: maybe-similar-string-unknown-escape
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - inside-group
+        - maybe-statement
+        - inside-similar-pattern-unknown-escape
+    - include: pattern-operands
 
   maybe-similar-string-unknown-escape:
     # the <pattern> without its escapes (dialects add other string literals)
@@ -7954,19 +8054,28 @@ contexts:
       set: inside-similar-single-quoted-string
     - include: else-pop
 
-  maybe-similar-string-not-followed-by-escape:
-    - include: like-pattern-prefixes
-    - match: (?={{pattern_string_begin}})
+  maybe-similar-pattern-not-followed-by-escape:
+    - match: \b(?i:to)\b|(?=\S)
+      scope: keyword.operator.comparison.sql
       set:
         - maybe-similar-escape-fail
-        - maybe-similar-string
-    - include: maybe-pattern-expression
+        - inside-similar-pattern
 
-  maybe-similar-escape-fail:
-    - include: pattern-operators
-    - match: (?=\b(?i:escape)\b)
-      fail: similar-patterns
-    - include: else-pop
+  inside-similar-pattern:
+    # see inside-like-pattern
+    - include: like-pattern-prefixes
+    - match: (?={{pattern_string_begin}})
+      push:
+        - maybe-pattern-concatenation
+        - maybe-similar-string
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - maybe-pattern-concatenation
+        - inside-group
+        - maybe-statement
+        - inside-similar-pattern
+    - include: pattern-operands
 
   maybe-similar-string:
     # the <pattern> with its default escapes (dialects add other string literals)
@@ -8077,10 +8186,9 @@ contexts:
     - match: (?=\b(?i:U&){{single_quote}})
       set: maybe-single-string
 
-  maybe-similar-to-keyword:
-    - match: \b(?i:to)\b
-      scope: keyword.operator.comparison.sql
-      pop: 1
+  maybe-similar-escape-fail:
+    - match: (?=\b(?i:escape)\b)
+      fail: similar-patterns
     - include: else-pop
 
 ###[ AS CLAUSES ]##############################################################
@@ -10844,8 +10952,8 @@ variables:
   like_keywords: (?i:like)
   logical_operator_keywords: (?i:and|or|not)
   normal_forms: (?i:nfc|nfd|nfkc|nfkd)
-  # reserved words after an expression, which `reserved` leaves to their contexts
-  pattern_operand_end: (?i:asc|desc|else|end|then|when)
+  # words after an operand of a <pattern>
+  pattern_operand_end: (?i:and|asc|desc|else|end|escape|for|or|then|when)
   quantifiers: (?i:any|some|all)
   system_time_operators: (?i:of|between|and|from|to)
 
@@ -10930,7 +11038,7 @@ variables:
   hex_digits: (?:_?\h)+
   hex_integer_prefix: 0[xX]
   # <like predicate>: string content up to the last escape, whose <escape character> is \1
-  # (see maybe-like-string-followed-by-custom-escape); ..._character matches this one, if the
+  # (see maybe-like-pattern-followed-by-custom-escape); ..._character matches this one, if the
   # pattern goes on with an escape (long strings: its first lookahead spares most scans)
   # like_any_escape: no such symbol, or one before the last one, which is just text
   like_any_escape: |-

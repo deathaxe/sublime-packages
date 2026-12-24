@@ -1176,7 +1176,7 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
-  maybe-like-string-followed-by-custom-escape:
+  like-custom-escape-strings:
     - meta_prepend: true
     - include: like-custom-escape-unicode-strings
 
@@ -1184,7 +1184,7 @@ contexts:
     - meta_prepend: true
     - include: like-unknown-escape-unicode-strings
 
-  maybe-like-pattern:
+  maybe-like-string:
     - meta_prepend: true
     - include: like-unicode-strings
 
