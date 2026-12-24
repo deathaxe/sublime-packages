@@ -2391,6 +2391,9 @@ contexts:
   inside-merge-statement:
     - meta_scope: meta.statement.merge.sql
     - include: pop-before-terminator
+    # (a data change statement of a <with list element>)
+    - match: (?=\))
+      pop: 1
     - match: (?=\b{{schema_statement_begin}}\b)
       pop: 1
     - match: \b(?i:using)\b
