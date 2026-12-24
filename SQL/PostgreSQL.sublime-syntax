@@ -6837,7 +6837,6 @@ variables:
   # the letters after the backslash of advanced regular expressions
   # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-ESCAPE-SEQUENCES
   regexp_anchor_escapes: '[AmMyYZ]'
-  regexp_backref_escapes: '[1-9]\d*'
   regexp_character_escapes: |-
     (?x: [0-7]{1,3} | c[^'\n] | u\h{4} | U\h{8} | x\h+ | [^'\n] )
   regexp_class_escapes: '[dswDSW]'
