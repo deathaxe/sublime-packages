@@ -3560,6 +3560,12 @@ contexts:
     - include: with-clause
     - include: maybe-query-expression-group
 
+###[ DML DELETE STATEMENTS ]###################################################
+
+  inside-delete-statement:
+    - meta_prepend: true
+    - include: delete-using-clauses
+
 ###[ DML INSERT STATEMENTS ]###################################################
 
   insert-statement-end:
@@ -3683,13 +3689,6 @@ contexts:
     - match: \b(?i:returning)\b
       scope: keyword.other.sql
       push: pgsql-maybe-returning-with-clause
-    # <delete using clause> ::= USING <from item> [ , ... ]
-    # https://www.postgresql.org/docs/current/sql-delete.html
-    - match: \b(?i:using)\b(?!\s*\()
-      scope: keyword.other.sql
-      push:
-        - maybe-table-reference-list
-        - maybe-table-or-subquery
 
   distinct-quantifiers:
     # <distinct clause> ::= DISTINCT [ ON ( <expression> [ , ... ] ) ]
@@ -3729,6 +3728,13 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: expect-table-alias-name
+
+  sort-order-keywords:
+    # <ordering specification> ::= ASC | DESC | USING <operator>
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-ORDERBY
+    - meta_prepend: true
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
 
   pgsql-inside-on-conflict-clause:
     - match: \b(?i:conflict)\b

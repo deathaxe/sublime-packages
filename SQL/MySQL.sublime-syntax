@@ -1772,11 +1772,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/delete.html
     - meta_prepend: true
     - include: mysql-multiple-table-targets
-    - match: \b(?i:from|using)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-table-reference-list
-        - maybe-table-or-subquery
+    - include: delete-using-clauses
     # (after the table alias, unlike in a <table factor>)
     - include: mysql-insert-partition-clauses
 

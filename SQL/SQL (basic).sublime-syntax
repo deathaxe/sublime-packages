@@ -2265,6 +2265,16 @@ contexts:
     - include: dml-clauses
     - include: sql-fragments
 
+  delete-using-clauses:
+    # <delete using clause> ::= USING <table or subquery> [ , ... ]
+    # (vendor extension, opt-in: MySQL and PostgreSQL)
+    # https://www.postgresql.org/docs/current/sql-delete.html
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-table-reference-list
+        - maybe-table-or-subquery
+
   maybe-delete-from-keyword:
     # see <delete statement>: FROM (dialects prepend their modifiers)
     - meta_include_prototype: false
