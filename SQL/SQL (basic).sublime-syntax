@@ -717,7 +717,7 @@ contexts:
     - match: \b(?i:no)\b
       scope: storage.modifier.sql
       push: maybe-no-sequence-option-keyword
-    - match: \b{{sequence_option_keywords}}\b
+    - match: \b(?i:minvalue|maxvalue|cache)\b
       scope: variable.parameter.sql
     - match: \b(?i:cycle)\b
       scope: storage.modifier.sql
@@ -2130,7 +2130,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-generation-expression-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-scope-clause
     - include: default-clause
-    - match: \b{{alter_column_action_targets}}\b
+    - match: \b(?i:expression|identity|scope)\b
       scope: keyword.other.sql
       set: maybe-if-exists-clause
     # see <alter column data type clause>
@@ -2753,7 +2753,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-path-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-path-characteristic
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-session-user-identifier-statement
-    - match: \b{{set_statement_targets}}\b
+    - match: \b(?i:schema|catalog|names|path)\b
       scope: variable.parameter.sql
       pop: 1
     # <set transform group statement> ::= SET <transform group characteristic>
@@ -3318,7 +3318,7 @@ contexts:
 
   set-clause-list-end:
     - include: pop-before-reserved-word
-    - match: (?=\b(?:{{set_clause_list_end}}|(?i:with))\b)
+    - match: (?=\b(?i:option|output|returning|when|with)\b)
       pop: 1
 
 ###[ DML JOIN CLAUSES ]########################################################
@@ -3338,7 +3338,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#join-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#outer-join-type
     # (LEFT ( ... ) and RIGHT ( ... ) are functions)
-    - match: \b{{join_type_keywords}}\b(?!\s*\()
+    - match: \b(?i:cross|inner|natural|full|left|right|outer)\b(?!\s*\()
       scope: keyword.other.sql
     - match: \b(?i:join)\b
       scope: keyword.other.sql
@@ -3711,7 +3711,8 @@ contexts:
       pop: 1
     - match: (?=\b(?:{{create_query_option_modifiers}}|(?i:data)(?!\s*(?:\(|(?i:as)\b)))\b)
       set: inside-create-query-with-clause
-    - match: (?=\b(?:{{with_clause_words}}|{{reserved}})\b)
+    # (no <query name>; add no option words of single statements)
+    - match: (?=\b(?:(?i:rollup|cube|ties)|{{reserved}})\b)
       pop: 1
     - match: (?={{identifier_begin}})
       set:
@@ -3750,7 +3751,7 @@ contexts:
       push: inside-cte-search-clause
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
-    - match: \b{{cte_cycle_keywords}}\b
+    - match: \b(?i:cycle|to|default|using)\b
       scope: keyword.other.sql
       push: maybe-group
     # any other bracket starts the query following the <with clause>
@@ -4965,7 +4966,7 @@ contexts:
     # (no further word belongs to SERIALIZABLE, e.g. READ ONLY is the next mode)
     - match: \b(?i:serializable)\b
       scope: constant.language.transaction.sql
-    - match: \b{{transaction_mode_constants}}\b
+    - match: \b(?i:read|repeatable|diagnostics)\b
       scope: constant.language.transaction.sql
       push: maybe-transaction-mode-keyword
     - include: comma-separators
@@ -4979,7 +4980,7 @@ contexts:
     - include: else-pop
 
   maybe-transaction-mode-keyword:
-    - match: \b{{transaction_mode_arguments}}\b
+    - match: \b(?i:uncommitted|committed|only|write|read|size)\b
       scope: constant.language.transaction.sql
       pop: 1
     - include: else-pop
@@ -5925,7 +5926,7 @@ contexts:
     # (with empty parentheses they are window functions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#hypothetical-set-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rank-function-type
-    - match: \b{{rank_function_types}}(?=\s*\(\s*[^\s)])
+    - match: \b(?i:rank|dense_rank|percent_rank|cume_dist)(?=\s*\(\s*[^\s)])
       scope: support.function.aggregate.sql
       push: maybe-function-call-argument-list
 
@@ -6061,7 +6062,7 @@ contexts:
     - match: \b(?i:json_object)(?=\s*\()
       scope: support.function.sql
       push: maybe-json-object-argument-list
-    - match: \b(?i:json(?:_(?:array|value|query|exists|table|serialize|scalar))?)(?=\s*\()
+    - match: \b{{json_functions}}(?=\s*\()
       scope: support.function.sql
       push: maybe-json-function-argument-list
     # <character position expression> ::= POSITION ( <expression> IN
@@ -6290,7 +6291,7 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push: maybe-regexp-replacement-string
-    - match: \b{{regex_function_keywords}}\b
+    - match: \b(?i:in|from|occurrence|group|all)\b
       scope: keyword.other.sql
     - include: char-length-units-clauses
     - include: expressions-or-column-names
@@ -6671,7 +6672,7 @@ contexts:
     - include: sql-security-clauses
     - match: \b(?i:deterministic|called)\b
       scope: storage.modifier.sql
-    - match: \b{{routine_characteristic_keywords}}\b
+    - match: \b(?i:no|contains|reads|modifies|new|old|static)\b
       scope: storage.modifier.sql
       push: maybe-routine-characteristic-keyword
     - match: \b(?i:on)\b
@@ -6763,7 +6764,7 @@ contexts:
     - match: \b(?i:sql)\b
       scope: storage.modifier.sql
       set: maybe-routine-data-keyword
-    - match: \b{{routine_characteristic_arguments}}\b
+    - match: \b(?i:dispatch|savepoint|level)\b
       scope: storage.modifier.sql
     - include: else-pop
 
@@ -7525,9 +7526,9 @@ contexts:
     #   DEFINE <row pattern definition list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-measures
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-common-syntax
-    - match: \b{{match_recognize_keywords}}\b
+    - match: \b(?i:measures|subset|define|initial|seek|running|final)\b
       scope: keyword.other.sql
-    - match: \b{{match_recognize_option_keywords}}\b
+    - match: \b(?i:one|all|show|omit|after)\b
       scope: keyword.other.sql
       push: maybe-match-recognize-option-keyword
     - match: \b(?i:pattern)\b
@@ -7671,7 +7672,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql#table_or_view_name-for-system_time-system_time
     - include: assignment-as-operators
-    - match: \b{{system_time_operators}}\b
+    - match: \b(?i:of|between|and|from|to)\b
       scope: keyword.operator.comparison.sql
       push:
         - table-timespec-expression
@@ -7836,7 +7837,7 @@ contexts:
     - include: else-pop
 
   maybe-json-predicate-type:
-    - match: \b{{json_predicate_types}}\b
+    - match: \b(?i:value|array|object|scalar)\b
       scope: support.type.json.sql
       pop: 1
     - include: else-pop
@@ -8927,7 +8928,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-ordinality-column-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-nested-columns
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-plan-clause
-    - match: \b{{json_clause_keywords}}\b
+    # (DEFAULT introduces the expression of a <JSON value empty behavior>)
+    - match: \b(?i:default|passing|path|(?:absent|error)(?=\s+on\b))\b
       scope: keyword.other.sql
     - include: json-input-clauses
     - match: \b(?i:empty|for)\b
@@ -8969,7 +8971,7 @@ contexts:
     # <json with clause> ::= <JSON query wrapper behavior> WRAPPER
     #   | <JSON key uniqueness constraint>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-query
-    - match: \b{{json_wrapper_modifiers}}\b
+    - match: \b(?i:conditional|unconditional|array)\b
       scope: storage.modifier.sql
     - match: \b(?i:unique)\b
       scope: storage.modifier.sql
@@ -8990,7 +8992,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-empty-behavior
     - match: \b(?i:error)\b(?=\s+(?i:on)\b)
       scope: keyword.other.sql
-    - match: \b(?i:on)\b(?=\s+{{json_behavior_events}}\b)
+    - match: \b(?i:on)\b(?=\s+(?i:null|empty|error)\b)
       scope: keyword.other.sql
       push: maybe-json-on-keyword
 
@@ -9015,7 +9017,7 @@ contexts:
     - include: else-pop
 
   maybe-json-clause-keyword:
-    - match: \b{{json_clause_arguments}}\b
+    - match: \b(?i:array|object|ordinality)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
@@ -9637,7 +9639,7 @@ contexts:
   expect-constraint-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
-    - match: (?={{constraint_name_end}}\b)
+    - match: (?=(?i:check|foreign|primary|unique|index|key|using|with)\b)
       pop: 1
     - include: comments
     - match: (?=\S)
@@ -10658,9 +10660,7 @@ contexts:
 
   regexp-set-content:
     # see <character enumeration>
-    - match: |-
-        (?x) \[: (?i:alnum|alpha|ascii|blank|cntrl|digit|graph|lower|print
-        |punct|space|upper|whitespace|word|xdigit) :\]
+    - match: \[:{{posix_classes}}:\]
       scope: constant.other.posix-class.regexp.sql
     # equivalence class and collating element
     - match: \[([=.])[^'\]]+\1\]
@@ -11401,9 +11401,6 @@ variables:
   # WITH { GRANT | HIERARCHY | ADMIN } OPTION, REVOKE { GRANT | HIERARCHY | ADMIN } OPTION FOR
   grant_option_kinds: |-
     (?xi: grant | hierarchy | admin )
-  object_privilege_actions: |-
-    (?xi: select | insert | update | delete | truncate | references | usage
-    | trigger | under | execute )
   # privileges which are no statements (<action>, dialects extend additional_privilege_keywords)
   privilege_keywords: |-
     (?xi: references | usage | trigger | under )
@@ -11418,13 +11415,9 @@ variables:
 
 ###[ DATA DEFINITION ]#########################################################
 
-  alter_column_action_targets: |-
-    (?xi: expression | identity | scope )
   column_constraint_begin: |-
     (?xi: check | constraint | references | unique | primary | collate
     | generated )
-  constraint_name_end: |-
-    (?xi: check | foreign | primary | unique | index | key | using | with )
   create_query_option_modifiers: |-
     (?xi: cascaded | local | no | check )
   # the clauses following the query of CREATE VIEW and CREATE TABLE ... AS
@@ -11438,23 +11431,18 @@ variables:
   # <like option> of a <like clause>
   like_options: |-
     (?xi: identity | defaults | generation )
-  sequence_option_keywords: |-
-    (?xi: minvalue | maxvalue | cache )
   # (the lookahead decides whether SYSTEM is a column name)
   system_versioning_begin: (?i:system\s+versioning)
   table_constraint_begin: |-
     (?xi: check | primary | foreign | unique )
   # words beginning a <table element> which is no column
   table_element_keywords: |-
-    (?xi: {{table_constraint_begin}} | {{table_period_begin}}
-    | constraint | like )
+    (?xi: {{table_constraint_begin}} | {{table_period_begin}} | constraint
+    | like )
   # (the lookahead decides whether PERIOD is a column name)
   table_period_begin: (?i:period\s+for)
 
 ###[ DATA MANIPULATION ]#######################################################
-
-  set_clause_list_end: |-
-    (?xi: returning | output | option | when )
 
 ###[ DATA TYPES ]##############################################################
 
@@ -11504,8 +11492,6 @@ variables:
       (?: \s* \( \s* \d+ (?: \s* , \s* \d+ )? \s* \) )?
       (?: \s+ to \s+ (?: month | hour | minute | second ) \b
         (?: \s* \( \s* \d+ \s* \) )? )? )
-  json_predicate_types: |-
-    (?xi: value | array | object | scalar )
   like_keywords: (?i:like)
   logical_operator_keywords: |-
     (?xi: and | or | not )
@@ -11516,8 +11502,6 @@ variables:
     (?xi: and | asc | desc | else | end | escape | for | or | then | when )
   quantifiers: |-
     (?xi: any | some | all )
-  system_time_operators: |-
-    (?xi: of | between | and | from | to )
 
 ###[ FUNCTIONS ]###############################################################
 
@@ -11537,25 +11521,18 @@ variables:
     (?xi: (?: current_ | session_ | system_ )? user | current_role )
   # IF ( ... ) without THEN: the IF() function of MySQL, no IF statement
   if_function_args: \s*\((?![^;]*\b(?i:then)\b)
-  json_behavior_events: |-
-    (?xi: null | empty | error )
-  json_clause_arguments: |-
-    (?xi: array | object | ordinality )
-  # (DEFAULT introduces the expression of an <JSON value empty behavior>)
-  json_clause_keywords: |-
-    (?xi: default | passing | path | (?: absent | error ) (?= \s+ on \b ) )
-  json_wrapper_modifiers: |-
-    (?xi: conditional | unconditional | array )
   # words behind the data type of an unnamed parameter
   data_type_suffixes: |-
     (?xi: array | as | collate | default | multiset | order | result )
+  json_functions: |-
+    (?xi: json(?:_(?: array | exists | query | scalar | serialize | table
+    | value ))? )
   named_argument_begin: (?={{identifier_part_for_lookahead}}\s*{{named_argument_operator}})
   # between the name and the value of a named argument
   named_argument_operator: '=>'
-  rank_function_types: |-
-    (?xi: rank | dense_rank | percent_rank | cume_dist )
-  regex_function_keywords: |-
-    (?xi: in | from | occurrence | group | all )
+  posix_classes: |-
+    (?xi: alnum | alpha | ascii | blank | cntrl | digit | graph | lower | print
+    | punct | space | upper | whitespace | word | xdigit )
   regex_functions: |-
     (?xi: substring_regex | occurrences_regex | position_regex
     | translate_regex )
@@ -11724,36 +11701,23 @@ variables:
 
 ###[ QUERIES ]#################################################################
 
-  cte_cycle_keywords: |-
-    (?xi: cycle | to | default | using )
   # SQL/PGQ
   graph_path_prefixes: |-
     (?xi: walk | trail | simple | acyclic | any | all | shortest | paths?
     | groups? )
   graph_pattern_end: |-
     (?xi: columns | one )
-  # <join type>, NATURAL and CROSS
-  join_type_keywords: |-
-    (?xi: cross | inner | natural | full | left | right | outer )
   # <updatability clause>, <locking clause>
   locking_clause_keywords: |-
     (?xi: update | share | no | key | read | only )
-  match_recognize_keywords: |-
-    (?xi: measures | subset | define | initial | seek | running | final )
   match_recognize_option_arguments: |-
     (?xi: row | rows | per | match | empty | matches | skip | past | to | next
     | first | last )
-  # <row pattern rows per match>, <row pattern skip to>, SHOW | OMIT EMPTY MATCHES
-  match_recognize_option_keywords: |-
-    (?xi: one | all | show | omit | after )
   # <window partition clause>, <window order clause>, <row pattern recognition clause>
   partition_or_order_keywords: |-
     (?xi: partition | order )
   subquery_begin: |-
     (?xi: select | with | values | table )
-  # words following WITH which are no <query name> (reserved words are none either)
-  with_clause_words: |-
-    (?xi: rollup | cube | ties )
   # keywords which can't be table aliases
   table_alias_end: |-
     (?xi: into | natural | using | tablesample | match_recognize
@@ -11843,11 +11807,6 @@ variables:
     (?xi: begin | return | select | insert | update | delete | merge | set
     | call | if | case | loop | repeat | while | leave | iterate | signal
     | resignal )
-  # (JAVA: SQL/JRT parameter style)
-  routine_characteristic_arguments: |-
-    (?xi: dispatch | savepoint | level )
-  routine_characteristic_keywords: |-
-    (?xi: no | contains | reads | modifies | new | old | static )
   # a single statement routine body ends with the statement or before the next DDL statement
   routine_statement_end: |-
     (?xi: ; | \b (?: {{schema_statement_begin}} | rename ) \b )
@@ -11893,8 +11852,6 @@ variables:
     | scope_catalog | scope_name | scope_schema | sort_direction | type
     | unnamed | user_defined_type_catalog | user_defined_type_name
     | user_defined_type_schema | user_defined_type_code )
-  set_statement_targets: |-
-    (?xi: schema | catalog | names | path )
   # <statement information item name> ::= NUMBER | MORE | ... | TRANSACTION_ACTIVE
   #   (GET DIAGNOSTICS)
   # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#statement-information-item-name
@@ -11903,7 +11860,3 @@ variables:
     | dynamic_function | dynamic_function_code | row_count
     | transactions_committed | transactions_rolled_back | transaction_active )
   transaction_work_keywords: (?i:work)
-  transaction_mode_arguments: |-
-    (?xi: uncommitted | committed | only | write | read | size )
-  transaction_mode_constants: |-
-    (?xi: read | repeatable | diagnostics )

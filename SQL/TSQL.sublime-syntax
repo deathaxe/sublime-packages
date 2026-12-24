@@ -5269,7 +5269,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-index-transact-sql
     - meta_prepend: true
     - include: on-table-name-clauses
-    - match: \b{{alter_index_actions}}\b
+    - match: \b(?i:rebuild|reorganize|disable|resume|pause|abort)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:partition)\b
       scope: variable.parameter.sql
@@ -6269,21 +6269,21 @@ contexts:
     #   { LOW | NORMAL | HIGH | <numeric priority> | <local variable> }
     # <numeric priority> ::= -10 | -9 | ... | 0 | ... | 9 | 10
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-deadlock-priority-transact-sql
-    - match: \b{{deadlock_priorities}}\b
+    - match: \b(?i:low|normal|high)\b
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
 
   tsql-maybe-offset-keyword-list:
     # see <set offsets statement>
-    - match: \b{{set_offset_keywords}}\b
+    - match: \b(?i:select|from|order|table|procedure|statement|param|execute)\b
       scope: constant.language.tsql
     - include: comma-separators
     - include: else-pop
 
   tsql-maybe-statistics-option-list:
     # see <set statistics statement>
-    - match: \b{{set_statistics_options}}\b
+    - match: \b(?i:io|time|xml|profile)\b
       scope: variable.parameter.sql
     - include: comma-separators
     - include: else-pop
@@ -7441,7 +7441,7 @@ contexts:
   tsql-maybe-raiserror-option-list:
     # <raiserror option> ::= LOG | NOWAIT | SETERROR
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
-    - match: \b{{raiserror_options}}\b
+    - match: \b(?i:nowait|log|seterror)\b
       scope: storage.modifier.tsql
     - include: comma-separators
     - include: else-pop
@@ -7610,9 +7610,7 @@ contexts:
     # (options follow each other without a comma)
     - match: \b(?i:cleanup)\b
       scope: storage.modifier.tsql
-    - match: |-
-        \b(?xi: related_conversation | related_conversation_group | lifetime | encryption
-        | error | description )\b
+    - match: \b{{conversation_options}}\b
       scope: variable.parameter.sql
       push: maybe-equals-assignment-operator
     - include: onoff-constants
@@ -7975,16 +7973,8 @@ contexts:
     # ALTER RESOURCES, ALTER SETTINGS
     - match: \b(?i:resources|settings)\b
       scope: constant.language.sql
-    - match: |-
-        (?xi)\b(?: access | audit | binding | bulk | classification | column | configuration
-          | connection | contract | data | ddl | default | encryption | endpoint | event | external
-          | file | format | job | language | library | log | mask | master | message | model
-          | notification | operations | policy | queue | remote | route | script | security | sensitivity
-          | service | session | source | stream | trace | xml | collection )\b
-      scope: keyword.other.noun.sql
-    # (DATABASE AUDIT | DDL | EVENT, XML SCHEMA COLLECTION: DATABASE and SCHEMA alone are
-    # schemas and end the object type)
-    - match: \b(?i:database(?=\s+(?:audit|bulk|connection|ddl|event)\b)|schema(?=\s+collection\b))\b
+    # (DATABASE and SCHEMA alone are schemas and end the object type)
+    - match: \b{{privilege_target_words}}\b
       scope: keyword.other.noun.sql
     # CREATE AVAILABILITY GROUP, ALTER ANY AVAILABILITY GROUP
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/grant-availability-group-permissions-transact-sql
@@ -8001,7 +7991,7 @@ contexts:
     # <column constraint> ::= [ CONSTRAINT <constraint name> ] { PRIMARY KEY | UNIQUE }
     #   [ CLUSTERED | NONCLUSTERED ] ... | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b{{column_modifiers}}\b
+    - match: \b(?i:clustered|filestream|nonclustered|rowguidcol|sparse)\b
       scope: storage.modifier.tsql
     # <table index> ::= INDEX <index name> [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ]
     #   { ( <column name> [ ASC | DESC ] [ , ... ] ) | COLUMNSTORE [ ( <column name> [ , ... ] ) ] }
@@ -8480,7 +8470,7 @@ contexts:
     # see <changetable function>: CHANGES | VERSION ... FORCESEEK
     # see <containstable function>: LANGUAGE <language term>
     - meta_content_scope: meta.function-call.sql meta.group.sql
-    - match: \b{{table_function_keywords}}\b
+    - match: \b(?i:changes|version)\b
       scope: keyword.other.sql
     - match: \b(?i:forceseek)\b
       scope: storage.modifier.tsql
@@ -9439,6 +9429,16 @@ variables:
     (?xi: authenticate | connect | control | definition | impersonate
     | notifications | ownership | query | server | showplan | state | subscribe
     | take | unmask | view )
+  # words of <securable class>, see `maybe-privilege-target-keyword`
+  privilege_target_words: |-
+    (?xi: access | audit | binding | bulk | classification | collection
+    | column | configuration | connection | contract | data
+    | database (?= \s+ (?: audit | bulk | connection | ddl | event )\b ) | ddl
+    | default | encryption | endpoint | event | external | file | format | job
+    | language | library | log | mask | master | message | model | notification
+    | operations | policy | queue | remote | route
+    | schema (?= \s+ collection \b ) | script | security | sensitivity
+    | service | session | source | stream | trace | xml )
   # words of multi-word class types (<class type> :: <securable>)
   securable_class_prefixes: |-
     (?xi: a?symmetric (?= \s+ key \s* :: ) | application (?= \s+ role \s* :: )
@@ -9454,11 +9454,6 @@ variables:
     | xml (?= \s+ schema \s+ collection \s* :: ) )
 
 ###[ DATA DEFINITION ]#########################################################
-
-  alter_index_actions: |-
-    (?xi: rebuild | reorganize | disable | resume | pause | abort )
-  column_modifiers: |-
-    (?xi: clustered | filestream | nonclustered | rowguidcol | sparse )
 
 ###[ DATA TYPES ]##############################################################
 
@@ -9495,8 +9490,6 @@ variables:
   datepart_names: |-
     (?xi: DAY | MONTH | YEAR | QUARTER | DAYOFYEAR | WEEK | HOUR | MINUTE
     | SECOND | MILLISECOND | MICROSECOND | NANOSECOND )
-  table_function_keywords: |-
-    (?xi: changes | version )
   table_valued_functions: |-
     (?xi: openquery | string_split | generate_series | changetable
     | containstable | freetexttable | ai_generate_chunks | vector_search )
@@ -9592,6 +9585,9 @@ variables:
   availability_group_actions: |-
     (?xi: add | failover | force_failover_allow_data_loss | join | modify
     | offline | remove | restart | set )
+  conversation_options: |-
+    (?xi: description | encryption | error | lifetime
+    | related_conversation(?:_group)? )
 
 ###[ QUERIES ]#################################################################
 
@@ -9658,8 +9654,6 @@ variables:
     | OPTIMISTIC | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
   parameter_modifiers: |-
     (?xi: out(?:put)? | readonly | varying )
-  raiserror_options: |-
-    (?xi: nowait | log | seterror )
   routine_begin_exclusions: |-
     (?xi: tran(?:saction)? | try | catch | distributed | dialog
     | conversation )
@@ -9674,8 +9668,6 @@ variables:
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 
-  deadlock_priorities: |-
-    (?xi: low | normal | high )
   set_switches: |-
     (?xi: ansi_defaults | ansi_null_dflt_(?: off | on ) | ansi_nulls
     | ansi_padding | ansi_warnings | arithabort | arithignore
@@ -9685,8 +9677,3 @@ variables:
     | numeric_roundabort | parseonly | query_governor_cost_limit
     | quoted_identifier | remote_proc_transactions | result_set_caching
     | rowcount | showplan_(?: all | text | xml ) | textsize | xact_abort )
-  set_offset_keywords: |-
-    (?xi: select | from | order | table | procedure | statement | param
-    | execute )
-  set_statistics_options: |-
-    (?xi: io | time | xml | profile )

@@ -22530,6 +22530,31 @@ SELECT a ~ '(--)[\w[.x.][=a=]][[:<:]]' AS b;
 --                      ^^^^^ constant.other.posix-class.regexp.sql
 --                            ^^^^^^^ keyword.control.anchor.regexp.sql
 
+-- <posix regex match> with sets: [:<class name>:]
+SELECT a ~ '[[:alnum:][:ascii:][:word:][:digit:]]', b ~ '[[:punct:][:space:][:upper:][:xdigit:]]' FROM t;
+-- <- meta.statement.select.sql - meta.string
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--                                               ^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--                                                ^^^^^^ meta.statement.select.sql - meta.string
+--                                                      ^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--                                                                                              ^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--                                                                                               ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                      ^ - meta.statement
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.other.posix-class.regexp.sql
+--                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.other.posix-class.regexp.sql
+SELECT a ~ '[[:blank:][:cntrl:][:graph:][:lower:][:print:][:whitespace:]]' FROM t;
+-- <- meta.statement.select.sql - meta.string
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
+--                                                                       ^ meta.statement.select.sql meta.string.regexp.sql - meta.set.regexp
+--                                                                        ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                               ^ - meta.statement
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.other.posix-class.regexp.sql
+
 -- <posix regex match> with comment markers in the <pattern>
 SELECT a ~ 'x--y/*', b ~ E'x--y/*' AS c;
 -- <- meta.statement.select.sql keyword.other.verb.sql

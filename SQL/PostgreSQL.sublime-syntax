@@ -933,7 +933,8 @@ contexts:
       scope: variable.parameter.sql
       push: pgsql-maybe-valid-until-keyword
     - include: pgsql-connection-limit-clauses
-    - match: \b{{role_settings}}\b
+    # options followed by a value
+    - match: \b(?i:encrypted|password|sysid)\b
       scope: variable.parameter.sql
     - match: \b{{role_options}}\b
       scope: storage.modifier.psql
@@ -1295,7 +1296,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-single-string
     # (the lookahead keeps DROP PUBLICATION from starting a new statement)
-    - match: \b{{publication_list_actions}}\b(?=\s+(?i:publication)\b)
+    - match: \b(?i:add|drop|set)\b(?=\s+(?i:publication)\b)
       scope: keyword.other.verb.sql
     - match: \b(?i:publication)\b
       scope: keyword.other.noun.sql
@@ -1437,7 +1438,7 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-partition-bound-value-list:
-    - match: \b{{partition_bound_keywords}}\b
+    - match: \b(?i:in|from|to)\b
       scope: keyword.other.sql
       push: pgsql-maybe-partition-bound-group
     - match: \b(?i:with)\b
@@ -1463,7 +1464,7 @@ contexts:
     - include: sql-fragments
 
   pgsql-maybe-partition-strategy:
-    - match: \b{{partition_strategies}}\b
+    - match: \b(?i:range|list|hash)\b
       scope: constant.language.psql
       pop: 1
     - include: else-pop
@@ -2306,7 +2307,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-altertable.html
     # https://www.postgresql.org/docs/current/sql-altersubscription.html
     # https://www.postgresql.org/docs/current/sql-altereventtrigger.html
-    - match: \b{{enable_disable_actions}}\b
+    - match: \b(?i:enable|disable|force)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-enable-action
     - include: pgsql-reset-clauses
@@ -4012,7 +4013,7 @@ contexts:
     # see <raise statement>
     # <level> ::= DEBUG | LOG | INFO | NOTICE | WARNING | EXCEPTION
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
-    - match: \b{{raise_levels}}\b
+    - match: \b(?i:debug|log|info|notice|warning|exception)\b
       scope: constant.language.psql
       set: pgsql-maybe-raise-condition
     - include: pgsql-maybe-raise-condition
@@ -4131,7 +4132,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:program)\b
       scope: constant.language.psql
-    - match: \b{{copy_sources}}\b
+    - match: \b(?i:stdin|stdout)\b
       scope: constant.language.psql
       pop: 1
     - include: literals-and-variables
@@ -4385,7 +4386,7 @@ contexts:
     - include: table-names
 
   pgsql-maybe-lock-mode:
-    - match: \b{{lock_mode_keywords}}\b
+    - match: \b(?i:access|row|share|update|exclusive)\b
       scope: keyword.other.sql
     - match: \b(?i:mode)\b
       scope: keyword.other.sql
@@ -4415,7 +4416,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-cluster.html
     # https://www.postgresql.org/docs/current/sql-reindex.html
     # https://www.postgresql.org/docs/current/sql-repack.html
-    - match: \b{{maintenance_commands}}\b
+    - match: \b(?i:vacuum|analy[sz]e|cluster|reindex|repack)\b
       scope: keyword.other.verb.sql
       set:
         - pgsql-inside-maintenance-statement
@@ -4431,7 +4432,7 @@ contexts:
         - pgsql-maybe-maintenance-option-list
     # <discard statement> ::= DISCARD { ALL | PLANS | SEQUENCES | TEMPORARY | TEMP }
     # https://www.postgresql.org/docs/current/sql-discard.html
-    - match: \b(?i:(discard)\s+({{discard_targets}}))\b
+    - match: \b(?i:(discard)\s+(all|plans|sequences|temp(?:orary)?))\b
       captures:
         1: keyword.other.verb.sql
         2: keyword.other.sql
@@ -4526,7 +4527,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: pgsql-maintenance-option-list
-    - match: \b{{maintenance_options}}\b
+    - match: \b(?i:analy[sz]e|verbose|full|freeze)\b
       scope: storage.modifier.psql
     - include: else-pop
 
@@ -4577,7 +4578,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-notify.html
     # https://www.postgresql.org/docs/current/sql-listen.html
     # https://www.postgresql.org/docs/current/sql-unlisten.html
-    - match: \b{{notification_commands}}\b
+    - match: \b(?i:listen|unlisten|notify)\b
       scope: keyword.other.verb.sql
       set:
         - pgsql-inside-notify-statement
@@ -5014,7 +5015,7 @@ contexts:
     - include: immediately-pop
 
   pgsql-maybe-column-storage-mode:
-    - match: \b{{column_storage_modes}}\b
+    - match: \b(?i:plain|external|extended|main)\b
       scope: constant.language.psql
       pop: 1
     - include: maybe-default-constant
@@ -5078,7 +5079,7 @@ contexts:
     # (see <create extension statement>, <drop extension statement>)
     - match: \b(?i:version)\b
       scope: variable.parameter.sql
-    - match: \b{{extension_options}}\b
+    - match: \b(?i:cascade|restrict)\b
       scope: storage.modifier.psql
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
@@ -5444,7 +5445,7 @@ contexts:
       push: expect-function-name
 
   pgsql-maybe-function-attribute-keyword:
-    - match: \b{{function_attribute_values}}\b
+    - match: \b(?i:invoker|definer|unsafe|restricted|safe)\b
       scope: constant.language.psql
       pop: 1
     - include: else-pop
@@ -6866,14 +6867,9 @@ variables:
   role_options: |-
     (?xi: (?:no)?(?: superuser | createdb | createrole | inherit | login
       | replication | bypassrls ) )
-  # options followed by a value
-  role_settings: |-
-    (?xi: encrypted | password | sysid )
 
 ###[ DATA DEFINITION ]#########################################################
 
-  column_storage_modes: |-
-    (?xi: plain | external | extended | main )
   database_option_constants: |-
     (?xi: true | false | on | off | default )
   database_options: |-
@@ -6884,10 +6880,6 @@ variables:
   definition_type_options: |-
     (?xi: basetype | stype | mstype | leftarg | rightarg | subtype | like
     | element )
-  enable_disable_actions: |-
-    (?xi: enable | disable | force )
-  extension_options: |-
-    (?xi: cascade | restrict )
   fdw_function_kinds: |-
     (?xi: handler | validator | connection )
   index_methods: |-
@@ -6904,20 +6896,12 @@ variables:
   parameter_values: |-
     (?xi: auto | binary | cascaded | csv | ignore | local | match | silent
     | stop | stored | text | verbose | virtual )
-  partition_bound_keywords: |-
-    (?xi: in | from | to )
-  partition_strategies: |-
-    (?xi: range | list | hash )
-  publication_list_actions: |-
-    (?xi: add | drop | set )
 
 ###[ DATA MANIPULATION ]#######################################################
 
   configuration_parameter_begin: |-
     (?xi: (?= {{simple_identifier}} (?:\.{{simple_identifier}})?
       \s* (?: = | \b (?: to | from ) \b ) ) )
-  copy_sources: |-
-    (?xi: stdin | stdout )
 
 ###[ DATA TYPES ]##############################################################
 
@@ -7061,10 +7045,6 @@ variables:
 
 ###[ OTHER STATEMENTS ]########################################################
 
-  maintenance_commands: |-
-    (?xi: vacuum | analy[sz]e | cluster | reindex | repack )
-  maintenance_options: |-
-    (?xi: analy[sz]e | verbose | full | freeze )
   maintenance_value_options: |-
     (?xi: buffer_usage_limit | format | index_cleanup | mode | parallel
     | serialize )
@@ -7094,8 +7074,6 @@ variables:
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   routine_body_begin: |-
     (?xi: begin | return )
-  function_attribute_values: |-
-    (?xi: invoker | definer | unsafe | restricted | safe )
   function_attributes: |-
     (?xi: immutable | stable | volatile | leakproof | strict | window )
   function_clause_begin: |-
@@ -7121,8 +7099,6 @@ variables:
     (?xi: inout | in | out | variadic )
   # all PL/pgSQL loops end with END LOOP
   psm_end_loop_keywords: (?i:loop)
-  raise_levels: |-
-    (?xi: debug | log | info | notice | warning | exception )
   raise_options: |-
     (?xi: message | detail | hint | errcode | column | constraint | datatype
     | table | schema )
@@ -7135,9 +7111,3 @@ variables:
   additional_condition_information_items: |-
     (?xi: pg_context | pg_routine_oid | pg_datatype_name | pg_exception_detail
     | pg_exception_hint | pg_exception_context )
-  discard_targets: |-
-    (?xi: all | plans | sequences | temp(?:orary)? )
-  lock_mode_keywords: |-
-    (?xi: access | row | share | update | exclusive )
-  notification_commands: |-
-    (?xi: listen | unlisten | notify )
