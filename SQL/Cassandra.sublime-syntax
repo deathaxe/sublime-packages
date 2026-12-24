@@ -878,12 +878,22 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
+  maybe-like-string-not-followed-by-escape:
+    # (a leading '%' is a wildcard; CQL has no ESCAPE clause)
+    - meta_prepend: true
+    - match: ({{single_quote}})(%)
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.other.wildcard.percent.sql
+      set: inside-like-single-quoted-string-without-escape
+
   like-wildcards:
     # see <like predicate>: '%' is the only wildcard of CQL (at the start or end of
     # the pattern); '_' is a plain character
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/SASI.html
     - meta_prepend: true
     - match: _
+    - match: '%(?!{{single_quote}}(?!{{single_quote}}))'
 
 ###[ RENAME CLAUSES ]##########################################################
 

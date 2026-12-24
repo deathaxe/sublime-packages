@@ -4529,6 +4529,17 @@ SELECT "a""b" FROM "t""""u";
 --                        ^ punctuation.definition.identifier.end.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- <like predicate>: '%' is a wildcard at the start or end of the <pattern> only
+SELECT * FROM t WHERE a LIKE '%x%y_%' AND b LIKE 'a%';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                   ^ - meta.statement
+--                            ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
+--                             ^^^^^^ meta.string.like.sql string.quoted.single.sql - constant.other.wildcard.underscore
+--                              ^ - constant.other.wildcard
+--                                 ^ constant.other.wildcard.percent.sql
+--                                                 ^ constant.other.wildcard.percent.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------
