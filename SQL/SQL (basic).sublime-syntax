@@ -2392,8 +2392,7 @@ contexts:
     - meta_scope: meta.statement.merge.sql
     - include: pop-before-terminator
     # (a data change statement of a <with list element>)
-    - match: (?=\))
-      pop: 1
+    - include: pop-before-group-end
     - match: (?=\b{{schema_statement_begin}}\b)
       pop: 1
     - match: \b(?i:using)\b
@@ -5016,6 +5015,8 @@ contexts:
   inside-collection-element-list:
     - meta_scope: meta.brackets.sql
     - include: brackets-end
+    - include: pop-before-group-end
+    - include: pop-before-terminator
     - include: expressions-or-column-names
     - include: reserved-words
 
@@ -11135,6 +11136,10 @@ contexts:
 
   pop-before-for:
     - match: (?=\b(?i:for)\b)
+      pop: 1
+
+  pop-before-group-end:
+    - match: (?=\))
       pop: 1
 
   pop-before-next-item:
