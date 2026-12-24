@@ -8693,11 +8693,11 @@ contexts:
     # deprecated: <table name> ( <table hint> ) without WITH
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table#arguments
     - match: (\()\s*({{legacy_table_hints}})\s*(\))
-      scope: meta.group.tsql invalid.deprecated.table-hint-without-with.tsql
+      scope: meta.group.sql invalid.deprecated.table-hint-without-with.tsql
       captures:
-        1: punctuation.section.group.begin.tsql
+        1: punctuation.section.group.begin.sql
         2: storage.modifier.tsql
-        3: punctuation.section.group.end.tsql
+        3: punctuation.section.group.end.sql
 
   tsql-maybe-after-tablesample-group:
     - match: \b(?i:repeatable)\b
@@ -8726,7 +8726,7 @@ contexts:
 
   tsql-maybe-openrowset-argument-list:
     - meta_include_prototype: false
-    - meta_scope: meta.function-call.tsql
+    - meta_scope: meta.function-call.sql
     - match: \(
       scope: punctuation.section.arguments.begin.sql
       set: tsql-inside-openrowset-call
@@ -8743,7 +8743,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-bulk-transact-sql
     - meta_content_scope: meta.group.sql
     - match: \)
-      scope: meta.function-call.tsql meta.group.tsql punctuation.section.arguments.end.sql
+      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
       set: maybe-table-alias
     - match: ';'
       scope: punctuation.separator.sequence.tsql
@@ -8937,13 +8937,13 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - match: \(
-      scope: meta.group.tsql punctuation.section.group.begin.tsql
+      scope: punctuation.section.group.begin.sql
       set: tsql-inside-optimize-for-group
     - include: else-pop
 
   tsql-inside-optimize-for-group:
-    - meta_content_scope: meta.group.tsql
-    - include: tsql-group-end
+    - meta_scope: meta.group.sql
+    - include: group-end
     - match: \b(?i:unknown)\b
       scope: keyword.other.sql
     - include: expressions
@@ -8986,25 +8986,20 @@ contexts:
 
   tsql-index-names-group:
     - match: \(
-      scope: meta.group.tsql punctuation.section.group.begin.tsql
+      scope: punctuation.section.group.begin.sql
       set: tsql-inside-index-names-group
 
   tsql-inside-index-names-group:
     - meta_include_prototype: false
-    - meta_content_scope: meta.group.tsql
+    - meta_scope: meta.group.sql
     - include: comments
-    - include: tsql-group-end
+    - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
     - include: column-name-list
     - include: literals-and-variables
     - include: reserved-words
     - include: index-names
-
-  tsql-group-end:
-    - match: \)
-      scope: meta.group.tsql punctuation.section.group.end.tsql
-      pop: 1
 
   tsql-maybe-on-failure-value:
     - match: \b(?i:continue|shutdown|fail_operation)\b
@@ -9246,14 +9241,14 @@ contexts:
     # see <data type>: ( <precision> [ , <scale> ] | MAX )
     - match: \s*(\()(?=\s*(?:\d|(?i:max)\b|{{interpolation_start}}))
       captures:
-        1: punctuation.section.group.begin.tsql
+        1: punctuation.section.group.begin.sql
       set: tsql-inside-number-after-type
     - include: else-pop
 
   tsql-inside-number-after-type:
     - meta_scope: storage.type.sql
     - match: \)
-      scope: punctuation.section.group.end.tsql
+      scope: punctuation.section.group.end.sql
       pop: 1
     - include: pop-before-terminator
     - match: \d+

@@ -206,7 +206,7 @@ CREATE TABLE {{ t }} ({{ a }} INT DEFAULT 1, {{ b }} CHAR(1) NOT NULL, c VARCHAR
 --                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                   ^^^^ storage.type.sql
 --                                                                               ^^^^^^^ storage.type.sql
---                                                                                      ^ storage.type.sql punctuation.section.group.end.tsql
+--                                                                                      ^ storage.type.sql punctuation.section.group.end.sql
 --                                                                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                                   ^^^^^^^^^^ support.type.sql
 --                                                                                                              ^^^ keyword.operator.logical.sql
@@ -434,7 +434,7 @@ DECLARE @{{ a }} {{ type }} = {{ x }}, @b_{{ i }} VARCHAR({{ n }});
 --                                        ^^^^^^^ variable.other.declaration.sql
 --                                                ^^^^^^^ storage.type.sql
 --                                                        ^^^^^^^ storage.type.sql
---                                                               ^ storage.type.sql punctuation.section.group.end.tsql
+--                                                               ^ storage.type.sql punctuation.section.group.end.sql
 
 -- SELECT TOP (<placeholder>) a FROM t WHERE a = @<placeholder>;
 SELECT TOP ({{ n }}) a FROM t WHERE a = @{{ b }};
@@ -491,13 +491,13 @@ SELECT a FROM t WITH (INDEX = /* c */ ({{ i }}));
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
 --              ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
 --                   ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                                    ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.tsql - meta.interpolation
---                                     ^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.tsql meta.interpolation.test
---                                            ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.tsql - meta.interpolation
+--                                    ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.interpolation
+--                                     ^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql meta.interpolation.test
+--                                            ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.interpolation
 --                                             ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
 --                                              ^ - meta.statement - meta.clause.with - meta.group
 --                                     ^^^^^^^ meta.index-name.sql
---                                            ^ punctuation.section.group.end.tsql
+--                                            ^ punctuation.section.group.end.sql
 
 -- output as <event action name>
 ALTER EVENT SESSION s ON SERVER ADD EVENT a.b (ACTION (/* c */ {{ a }}.c));
@@ -1166,13 +1166,13 @@ SELECT a FROM t WITH (NOLOCK, INDEX = (/* c */ {{ i }}));
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
 --              ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
 --                   ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                                    ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.tsql - meta.interpolation
---                                             ^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.tsql meta.interpolation.test
---                                                    ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.tsql - meta.interpolation
+--                                    ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.interpolation
+--                                             ^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql meta.interpolation.test
+--                                                    ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.interpolation
 --                                                     ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
 --                                                      ^ - meta.statement - meta.clause.with - meta.group
 --                                             ^^^^^^^ meta.index-name.sql
---                                                    ^ punctuation.section.group.end.tsql
+--                                                    ^ punctuation.section.group.end.sql
 
 -- UPDATE STATISTICS dbo.t <placeholder> WITH FULLSCAN, NORECOMPUTE; (comments before names)
 UPDATE STATISTICS dbo.t /* c */ {{ ix }} WITH FULLSCAN, NORECOMPUTE;
@@ -1301,7 +1301,7 @@ SELECT a FROM t WITH (INDEX = ({# c #} i));
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
 --              ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
 --                   ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                            ^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.tsql
+--                            ^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql
 --                                       ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
 --                                        ^ - meta.statement - meta.clause.with - meta.group
 --                             ^^^^^^^ comment.block.test
