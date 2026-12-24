@@ -18829,6 +18829,27 @@ SELECT a LIKE U&'x' FROM t;
 --                        ^ - meta.statement
 --            ^^ storage.type.string.sql - meta.string.like.sql meta.string.like.sql
 
+-- SELECT * FROM <table name> JOIN <table name> USING (incomplete) ; SELECT <column name> FROM <table name>
+SELECT * FROM a JOIN b USING; SELECT c FROM d;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement
+--                            ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^^^ keyword.other.sql
+--                            ^^^^^^ keyword.other.verb.sql
+--                                   ^ meta.column-name.sql
+--                                     ^^^^ keyword.other.sql
+--                                          ^ meta.table-name.sql
+
+-- SELECT * FROM <table name> JOIN <table name> USING (incomplete) WHERE <search condition>
+SELECT * FROM a JOIN b USING WHERE c = 1;
+--                                      ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^^^ keyword.other.sql
+--                           ^^^^^ keyword.other.sql
+--                                 ^ meta.column-name.sql
+--                                   ^ keyword.operator.comparison.sql
+--                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

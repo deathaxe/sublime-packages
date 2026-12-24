@@ -24442,6 +24442,17 @@ FROM t WHERE sounds
 --  ^ keyword.operator.comparison.sql
 --    ^^^ keyword.operator.comparison.sql
 
+-- SELECT * FROM <table name> JOIN <table name> USING (incomplete) ; SELECT <column name> FROM <table name>
+SELECT * FROM a JOIN b USING; SELECT c FROM d;
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                          ^ punctuation.terminator.statement.sql - meta.statement
+--                            ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                           ^ punctuation.terminator.statement.sql - meta.statement
+--                     ^^^^^ keyword.other.sql
+--                            ^^^^^^ keyword.other.verb.sql
+--                                   ^ meta.column-name.sql
+--                                          ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
