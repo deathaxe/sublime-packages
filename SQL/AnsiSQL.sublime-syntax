@@ -44,7 +44,7 @@ contexts:
     - meta_prepend: true
     - match: \b{{routine_type_modifiers}}\b
       scope: meta.function.sql keyword.other.noun.sql
-      set: ansi-maybe-create-method
+      set: maybe-create-function
     - include: create-assertion
     - include: create-cast
     - include: create-character-set
@@ -56,11 +56,6 @@ contexts:
     - include: create-transform
     - include: create-translation
     - include: create-type
-
-  ansi-maybe-create-method:
-    - meta_content_scope: meta.function.sql
-    - include: create-function
-    - include: else-pop
 
 ###[ DDL CREATE ASSERTION STATEMENTS ]#########################################
 

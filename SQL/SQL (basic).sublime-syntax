@@ -408,6 +408,12 @@ contexts:
 
 ###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
 
+  maybe-create-function:
+    # used by ANSI SQL and MySQL
+    - meta_content_scope: meta.function.sql
+    - include: create-function
+    - include: else-pop
+
   create-function:
     # <schema routine> ::= <schema procedure> | <schema function>
     # <schema procedure> ::= CREATE <SQL-invoked procedure>
@@ -434,6 +440,12 @@ contexts:
         - maybe-if-exists-clause
 
 ###[ DDL CREATE INDEX STATEMENTS ]#############################################
+
+  maybe-create-index:
+    # used by Cassandra and MySQL
+    - meta_content_scope: meta.index.sql
+    - include: create-index
+    - include: else-pop
 
   create-index:
     # <create index statement> ::= CREATE [ UNIQUE ] INDEX [ <index name> ] ON <table name>
@@ -1376,6 +1388,17 @@ contexts:
 
 ###[ DDL CREATE VIEW STATEMENTS ]##############################################
 
+  create-materialized-view:
+    # used by Cassandra and PostgreSQL
+    - match: \b(?i:materialized)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: maybe-create-materialized-view
+
+  maybe-create-materialized-view:
+    - meta_content_scope: meta.view.sql
+    - include: create-view
+    - include: else-pop
+
   create-view:
     # see <create view statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-definition
@@ -1662,6 +1685,21 @@ contexts:
         - maybe-other-name
         - maybe-if-exists-clause
 
+###[ DDL DROP SERVER STATEMENTS ]##############################################
+
+  drop-server:
+    # used by MySQL and PostgreSQL
+    # <drop server statement> ::= DROP SERVER [ IF EXISTS ] <server name> [ , ... ]
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropserver.html
+    - match: \b(?i:server)\b
+      scope: keyword.other.noun.sql
+      set:
+        - server-meta
+        - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
+
 ###[ DDL DROP STATISTICS STATEMENTS ]##########################################
 
   drop-statistics:
@@ -1756,6 +1794,17 @@ contexts:
         - maybe-if-exists-clause
 
 ###[ DDL DROP VIEW STATEMENTS ]################################################
+
+  drop-materialized-view:
+    # used by Cassandra and PostgreSQL
+    - match: \b(?i:materialized)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: maybe-drop-materialized-view
+
+  maybe-drop-materialized-view:
+    - meta_content_scope: meta.view.sql
+    - include: drop-view
+    - include: else-pop
 
   drop-view:
     # <drop view statement> ::= DROP VIEW <table name> <drop behavior>
@@ -6925,6 +6974,12 @@ contexts:
         - variable-parameter
         - single-identifier
 
+  parameter-name-meta:
+    # used by Cassandra, PostgreSQL and T-SQL
+    - meta_include_prototype: false
+    - meta_scope: variable.parameter.sql
+    - include: immediately-pop
+
   unnamed-parameters:
     # used by ANSI SQL and PostgreSQL
     # (the <parameter name> is optional: a name is followed by its data type on the same line,
@@ -9935,14 +9990,6 @@ contexts:
       push: expect-role-name
     - include: else-pop
 
-  expect-role-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - include: built-in-user-function-call
-    - match: (?=\S)
-      set: [role-name-meta, user-identifier]
-
   maybe-table-name-sequence:
     - include: table-name-separators
     - include: else-pop
@@ -9959,6 +10006,21 @@ contexts:
     - include: comments
     - match: (?=\S)
       set: [table-name-meta, single-identifier]
+
+  maybe-to-role-name:
+    # used by MySQL and PostgreSQL
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: expect-role-name
+    - include: else-pop
+
+  expect-role-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - include: built-in-user-function-call
+    - match: (?=\S)
+      set: [role-name-meta, user-identifier]
 
   other-names:
     # <other name> ::= <identifier chain>

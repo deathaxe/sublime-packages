@@ -128,7 +128,7 @@ contexts:
       set: mysql-maybe-create-duality-view
     - match: \b(?i:fulltext)\b
       scope: meta.index.sql keyword.other.noun.sql
-      set: mysql-maybe-create-special-index
+      set: maybe-create-index
     # SPATIAL INDEX | SPATIAL REFERENCE SYSTEM
     - match: (?=\b(?i:spatial)\b)
       pop: 1
@@ -138,7 +138,7 @@ contexts:
         - mysql-create-spatial-reference-system
     - match: \b(?i:aggregate)\b
       scope: meta.function.sql keyword.other.noun.sql
-      set: mysql-maybe-create-aggregate-function
+      set: maybe-create-function
     - match: \b(?i:masking)\b
       scope: meta.policy.sql keyword.other.noun.sql
       set: mysql-maybe-create-masking-policy
@@ -170,11 +170,6 @@ contexts:
         - mysql-maybe-reference-system-keyword
     - include: else-pop
 
-  mysql-maybe-create-aggregate-function:
-    - meta_content_scope: meta.function.sql
-    - include: create-function
-    - include: else-pop
-
   mysql-maybe-create-duality-view:
     - meta_content_scope: meta.view.sql
     - match: \b(?i:relational|duality)\b
@@ -185,11 +180,6 @@ contexts:
   mysql-maybe-create-masking-policy:
     - meta_content_scope: meta.policy.sql
     - include: mysql-create-masking-policy
-    - include: else-pop
-
-  mysql-maybe-create-special-index:
-    - meta_content_scope: meta.index.sql
-    - include: create-index
     - include: else-pop
 
   mysql-maybe-create-undo-tablespace:
@@ -728,7 +718,7 @@ contexts:
     - include: mysql-drop-library
     - include: mysql-drop-masking-policy
     - include: mysql-drop-resource-group
-    - include: mysql-drop-server
+    - include: drop-server
     - include: mysql-drop-tablespace
     - include: drop-sequence
 
@@ -843,19 +833,6 @@ contexts:
       scope: storage.modifier.mysql
       pop: 1
     - include: else-pop
-
-###[ DDL DROP SERVER STATEMENTS ]##############################################
-
-  mysql-drop-server:
-    # <drop server statement> ::= DROP SERVER [ IF EXISTS ] <server name>
-    # https://dev.mysql.com/doc/refman/26.10/en/drop-server.html
-    - match: \b(?i:server)\b
-      scope: keyword.other.noun.sql
-      set:
-        - server-meta
-        - inside-drop-common-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
 
 ###[ DDL DROP SPATIAL REFERENCE SYSTEM STATEMENTS ]############################
 
@@ -3278,7 +3255,7 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - mysql-maybe-rename-user-list
-        - mysql-maybe-rename-user-to
+        - maybe-to-role-name
         - expect-role-name
     - include: else-pop
 
@@ -3300,14 +3277,8 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push:
-        - mysql-maybe-rename-user-to
+        - maybe-to-role-name
         - expect-role-name
-    - include: else-pop
-
-  mysql-maybe-rename-user-to:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: expect-role-name
     - include: else-pop
 
   mysql-rename-meta:
@@ -3453,7 +3424,7 @@ contexts:
       push:
         - mysql-maybe-replication-option-constant
         - maybe-equals-assignment-operator
-        - mysql-replication-option-name-meta
+        - variable-parameter
         - inside-unquoted-identifier-part
 
   mysql-maybe-replication-option-constant:
@@ -3480,11 +3451,6 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: maybe-like-string
     - include: expressions
-
-  mysql-replication-option-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: variable.parameter.sql
-    - include: immediately-pop
 
   mysql-maybe-reset-target:
     # RESET PERSIST [ [ IF EXISTS ] <variable name> ] | RESET BINARY LOGS AND GTIDS
@@ -4389,13 +4355,7 @@ contexts:
     # SERIAL DEFAULT VALUE (see <column attribute>)
     - match: \b(?i:default)\b
       scope: storage.modifier.sql
-      set: mysql-maybe-serial-value
-    - include: else-pop
-
-  mysql-maybe-serial-value:
-    - match: \b(?i:value)\b
-      scope: storage.modifier.sql
-      pop: 1
+      set: maybe-value
     - include: else-pop
 
   mysql-maybe-storage-media-value:

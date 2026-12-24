@@ -48,22 +48,10 @@ contexts:
     - include: create-type
 
   cql-create-target-prefixes:
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: cql-maybe-create-materialized-view
+    - include: create-materialized-view
     - match: \b(?i:custom)\b
       scope: meta.index.sql keyword.other.noun.sql
-      set: cql-maybe-create-custom-index
-
-  cql-maybe-create-custom-index:
-    - meta_content_scope: meta.index.sql
-    - include: create-index
-    - include: else-pop
-
-  cql-maybe-create-materialized-view:
-    - meta_content_scope: meta.view.sql
-    - include: create-view
-    - include: else-pop
+      set: maybe-create-index
 
 ###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
 
@@ -237,18 +225,8 @@ contexts:
 
   maybe-drop-target:
     - meta_prepend: true
-    - include: cql-drop-target-prefixes
+    - include: drop-materialized-view
     - include: drop-type
-
-  cql-drop-target-prefixes:
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: cql-maybe-drop-materialized-view
-
-  cql-maybe-drop-materialized-view:
-    - meta_content_scope: meta.view.sql
-    - include: drop-view
-    - include: else-pop
 
 ###[ DML BATCH STATEMENTS ]####################################################
 
@@ -1010,11 +988,6 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  cql-bind-marker-meta:
-    - meta_include_prototype: false
-    - meta_scope: variable.parameter.sql
-    - include: immediately-pop
-
   cql-inside-unquoted-option-name:
     - meta_include_prototype: false
     - meta_scope: variable.parameter.sql
@@ -1074,7 +1047,7 @@ contexts:
     - match: (:){{identifier_begin}}
       captures:
         1: punctuation.definition.variable.cql
-      push: [cql-bind-marker-meta, identifier-part]
+      push: [parameter-name-meta, identifier-part]
     - include: dynamic-parameters
 
   maybe-host-parameter:
@@ -1083,7 +1056,7 @@ contexts:
     - match: (:){{identifier_begin}}
       captures:
         1: punctuation.definition.variable.cql
-      set: [cql-bind-marker-meta, identifier-part]
+      set: [parameter-name-meta, identifier-part]
 
 ###############################################################################
 

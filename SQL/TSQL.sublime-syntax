@@ -8346,13 +8346,8 @@ contexts:
         1: punctuation.definition.variable.tsql
       set:
         - maybe-assignment-as
-        - tsql-parameter-name-meta
+        - parameter-name-meta
         - inside-unquoted-identifier-part
-
-  tsql-parameter-name-meta:
-    - meta_include_prototype: false
-    - meta_scope: variable.parameter.sql
-    - include: immediately-pop
 
   tsql-maybe-unparenthesized-function-parameter-list:
     - clear_scopes: 1
@@ -8746,7 +8741,7 @@ contexts:
     - match: '{{simple_identifier_begin}}'
       push:
         - tsql-maybe-option-value
-        - tsql-with-option-name-meta
+        - parameter-name-meta
         - inside-unquoted-identifier-part
     - match: =
       scope: keyword.operator.assignment.sql
@@ -9445,11 +9440,6 @@ contexts:
     # <udt variable> . <property> (SET @g.STSrid = 4326)
     - match: (?=\s*\.)
       set: [column-name-meta, maybe-identifier-accessor]
-    - include: immediately-pop
-
-  tsql-with-option-name-meta:
-    - meta_include_prototype: false
-    - meta_scope: variable.parameter.sql
     - include: immediately-pop
 
 ###[ PROTOTYPES ]##############################################################

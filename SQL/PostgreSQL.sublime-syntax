@@ -120,9 +120,7 @@ contexts:
         - pgsql-maybe-create-foreign-data-wrapper-type
         - pgsql-maybe-create-foreign-table
         - pgsql-maybe-foreign-keyword
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: pgsql-maybe-create-materialized-view
+    - include: create-materialized-view
     - match: \b(?i:text)\b
       scope: meta.text-search.sql keyword.other.noun.sql
       set: pgsql-maybe-create-text-search
@@ -165,11 +163,6 @@ contexts:
     - include: create-table
     - match: (?=\S)
       fail: pgsql-create-foreign
-
-  pgsql-maybe-create-materialized-view:
-    - meta_content_scope: meta.view.sql
-    - include: create-view
-    - include: else-pop
 
   pgsql-maybe-create-procedural-language:
     - meta_content_scope: meta.language.sql
@@ -240,7 +233,7 @@ contexts:
     - match: '{{identifier_begin}}'
       set:
         - pgsql-maybe-definition-value
-        - pgsql-parameter-name-meta
+        - parameter-name-meta
         - identifier-part
     - include: else-pop
 
@@ -325,7 +318,7 @@ contexts:
     - match: '{{identifier_begin}}'
       push:
         - pgsql-inside-parameter-value
-        - pgsql-parameter-name-meta
+        - parameter-name-meta
         - maybe-identifier-accessor
         - identifier-part
     - include: expressions-or-column-names
@@ -341,11 +334,6 @@ contexts:
     - include: expressions-or-column-names
     # <reserved keyword> (def_arg of the PostgreSQL grammar)
     - include: reserved-words
-
-  pgsql-parameter-name-meta:
-    - meta_include_prototype: false
-    - meta_scope: variable.parameter.sql
-    - include: immediately-pop
 
 ###[ DDL CREATE ACCESS METHOD STATEMENTS ]#####################################
 
@@ -1725,7 +1713,7 @@ contexts:
     - include: pgsql-drop-policy
     - include: pgsql-drop-publication
     - include: pgsql-drop-rule
-    - include: pgsql-drop-server
+    - include: drop-server
     - include: pgsql-drop-subscription
     - include: pgsql-drop-tablespace
     - include: pgsql-drop-text-search
@@ -1746,9 +1734,7 @@ contexts:
         - pgsql-maybe-drop-foreign-data-wrapper-type
         - pgsql-maybe-drop-foreign-table
         - pgsql-maybe-foreign-keyword
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: pgsql-maybe-drop-materialized-view
+    - include: drop-materialized-view
     - match: \b(?i:text)\b
       scope: meta.text-search.sql keyword.other.noun.sql
       set: pgsql-maybe-drop-text-search
@@ -1780,11 +1766,6 @@ contexts:
     - include: drop-table
     - match: (?=\S)
       fail: pgsql-drop-foreign
-
-  pgsql-maybe-drop-materialized-view:
-    - meta_content_scope: meta.view.sql
-    - include: drop-view
-    - include: else-pop
 
   pgsql-maybe-drop-text-search:
     - meta_content_scope: meta.text-search.sql
@@ -2107,20 +2088,6 @@ contexts:
     - include: pgsql-maintenance-option-list
     - include: else-pop
 
-###[ DDL DROP SERVER STATEMENTS ]##############################################
-
-  pgsql-drop-server:
-    # <drop server statement> ::= DROP SERVER [ IF EXISTS ] <server name> [ , ... ]
-    #   [ CASCADE | RESTRICT ]
-    # https://www.postgresql.org/docs/current/sql-dropserver.html
-    - match: \b(?i:server)\b
-      scope: keyword.other.noun.sql
-      set:
-        - server-meta
-        - inside-drop-common-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
-
 ###[ DDL DROP SUBSCRIPTION STATEMENTS ]########################################
 
   pgsql-drop-subscription:
@@ -2338,7 +2305,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-OWNER-TO
     - match: \b(?i:owner)\b
       scope: keyword.other.psql
-      push: pgsql-inside-alter-owner-clause
+      push: maybe-to-role-name
     - match: \b(?i:set)\b(?!\s*=)
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-set-action
@@ -2388,12 +2355,6 @@ contexts:
     - match: \b(?i:security)\b
       scope: keyword.other.sql
       pop: 1
-    - include: else-pop
-
-  pgsql-inside-alter-owner-clause:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: expect-role-name
     - include: else-pop
 
   pgsql-inside-alter-set-action:
@@ -4674,14 +4635,8 @@ contexts:
       scope: keyword.other.verb.sql
       set:
         - pgsql-reassign-meta
-        - pgsql-maybe-reassign-target
+        - maybe-to-role-name
         - pgsql-maybe-owned-by-keyword
-
-  pgsql-maybe-reassign-target:
-    - match: \b(?i:to)\b
-      scope: keyword.other.sql
-      set: expect-role-name
-    - include: else-pop
 
   pgsql-reassign-meta:
     - meta_include_prototype: false
