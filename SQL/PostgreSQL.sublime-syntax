@@ -5342,6 +5342,9 @@ contexts:
 
   pgsql-regexp-literal:
     # ***= or option q: no character is special
+    # option b: a basic regular expression, whose ( ) { } | + ? are ordinary, whose \( \) \{ \}
+    # are special characters; not told apart here
+    # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-BASIC-REGEXES
     - meta_include_prototype: false
     - include: pop-before-pattern-end
     - include: string-prototype
@@ -5721,7 +5724,7 @@ variables:
   regexp_replacement_escape: (?:{{backslash}}){2}
   regexp_third_flags_functions: (?i:regexp_(?:like|match(?:es)?|split_to_(?:array|table)))
   regexp_expanded_prefix: \(\?[a-z]*x[a-z]*\)
-  regexp_literal_prefix: \*\*\*=|\(\?[a-z]*q[a-z]*\)
+  regexp_literal_prefix: \*\*\*=|\(\?[a-z]*[bq][a-z]*\)
   # (no character class subtraction)
   regexp_subtracted_class: (?!x)x
 

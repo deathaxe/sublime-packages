@@ -18731,6 +18731,45 @@ SELECT a ~ 'b***=c.' FROM t;
 --              ^^ string.quoted.single.sql - storage
 --                ^ keyword.other.any.regexp.sql
 
+-- <embedded option> ::= b | ... : a basic regular expression, in which ( ) { } | + ? are ordinary
+--   and \( \) \{ \} \< \> special characters (not highlighted)
+SELECT a ~ '(?b)b(\(c+|d''', e ~ '(?ib)f{2}', g ~ E'(?b)h(\\(\'i', j ~ $$(?b)k[(\{l$$ FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--          ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                         ^^^^^^ meta.statement.select.sql - meta.string
+--                               ^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                                ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                     ^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                                          ^^^^^^ meta.statement.select.sql - meta.string
+--                                                ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                                                  ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                      ^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                                                               ^^^^^^ meta.statement.select.sql - meta.string
+--                                                                     ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group
+--                                                                       ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                                           ^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group - meta.set
+--                                                                                   ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                          ^ - meta.statement
+--           ^^ storage.modifier.mode.regexp.sql
+--              ^^^^^^^^ string.quoted.single.sql - constant - keyword - punctuation
+--                      ^^ string.quoted.single.sql constant.character.escape.sql
+--                                 ^^^ storage.modifier.mode.regexp.sql
+--                                     ^^^^ string.quoted.single.sql - keyword
+--                                                   ^^ storage.modifier.mode.regexp.sql
+--                                                      ^^ string.quoted.single.sql - punctuation
+--                                                           ^^ string.quoted.single.sql constant.character.escape.sql
+--                                                                        ^^ storage.modifier.mode.regexp.sql
+--                                                                           ^^^^^^ string.quoted.dollar.sql - constant - keyword - punctuation
+--                                                                                 ^^ string.quoted.dollar.sql punctuation.definition.string.end.sql
+
+-- (an ordinary b, and an option which is not at the start)
+SELECT a ~ '(?i)b+' OR a ~ 'c(?b)d+' FROM t;
+--               ^ keyword.operator.quantifier.regexp.sql
+--                                ^ keyword.operator.quantifier.regexp.sql
+
 -- <regular expression>s with -- which starts no comment, with <director>s, and an unclosed group with a comment
 SELECT a ~ '--(b)', c ~ '***=d--e', f ~ '(?x)g--(?:h--#i--j' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
