@@ -2077,8 +2077,7 @@ contexts:
     # of INSERT ... SELECT, which it ends
     - meta_prepend: true
     # (no join condition: joins consume their ON)
-    - match: (?=\b(?i:on)\b)
-      pop: 1
+    - include: pop-before-on
     - include: pop-before-delimiter
 
   maybe-select-list:

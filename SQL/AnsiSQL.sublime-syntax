@@ -1124,7 +1124,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-partitioning
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-pruning
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-ordering
-    - include: pop-before-terminator
     - include: pop-before-next-item
     - match: \b(?i:prune|keep)\b
       scope: keyword.other.sql

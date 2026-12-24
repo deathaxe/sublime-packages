@@ -1045,8 +1045,8 @@ contexts:
 
   pgsql-rule-action-group-statement:
     # a statement of a list of rule actions
-    - match: (?=[;)])
-      pop: 1
+    - include: pop-before-group-end
+    - include: pop-before-terminator
     - include: dml-statement
     - include: pgsql-notify-statement
     - include: sql-fragments
@@ -3780,7 +3780,6 @@ contexts:
       push: pgsql-inside-conflict-on-clause
     - match: \b(?i:where)\b
       scope: keyword.other.sql
-    - include: pop-before-terminator
     - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
@@ -4010,7 +4009,6 @@ contexts:
       scope: storage.modifier.psql
     - match: \b(?i:by)\b
       scope: keyword.other.sql
-    - include: pop-before-terminator
     - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
 
@@ -4098,8 +4096,7 @@ contexts:
     - match: \b(?i:sqlstate)\b
       scope: keyword.other.sql
       pop: 1
-    - match: (?=\b(?i:using)\b)
-      pop: 1
+    - include: pop-before-using
     - match: '{{simple_identifier_begin}}'
       set: [pgsql-condition-name-meta, inside-unquoted-identifier-part]
     - include: else-pop

@@ -2299,8 +2299,7 @@ contexts:
   tsql-queue-option-list:
     # see <queue option>
     # (ON <filegroup> follows the options)
-    - match: (?=\b(?i:on)\b)
-      pop: 1
+    - include: pop-before-on
     - match: \b(?i:activation)\b
       scope: variable.parameter.sql
       push: tsql-maybe-queue-activation-group
@@ -8790,14 +8789,8 @@ contexts:
         - tsql-with-simple-option-list
 
   tsql-with-simple-option-list:
-    # (inline: pop-before-reserved-word would end the options at words like GRANT)
     - include: pop-before-terminator
-    - match: (?=\b(?i:go|end)\b)
-      pop: 1
-    # (inline: another WITH is no option; WITH <termination> of ALTER DATABASE ... SET
-    # follows the options)
-    - match: (?=\b(?i:with)\b)
-      pop: 1
+    - include: tsql-pop-before-options-end
     # the first word of an option is its name (or a flag), a following one its value;
     # leading words of multi-word names take none
     - match: \b{{option_name_heads}}\b
@@ -8821,8 +8814,7 @@ contexts:
     - include: onoff-constants
     - include: pop-before-statement-end
     - include: pop-before-as
-    - match: (?=\b(?i:go|end|with)\b)
-      pop: 1
+    - include: tsql-pop-before-options-end
     - match: (?={{simple_identifier_begin}})
       set: [tsql-option-value-meta, inside-unquoted-identifier-part]
     - include: else-pop
@@ -9164,10 +9156,8 @@ contexts:
     - match: '[^]''](-)(?=[^]''])'
       captures:
         1: constant.other.range.sql
-    - include: single-quoted-string-escapes
     # (the string ends the set if a placeholder holds the only ']')
-    - match: (?={{single_quote}})
-      pop: 1
+    - include: pop-before-pattern-end
     - include: string-prototype
 
 ###[ KEYWORDS ]################################################################
@@ -9520,6 +9510,12 @@ contexts:
 
   tsql-pop-before-go:
     - match: (?=^\s*(?i:go)\b)
+      pop: 1
+
+  tsql-pop-before-options-end:
+    # (pop-before-reserved-word would end the options at words like GRANT; another WITH
+    # is no option: WITH <termination> of ALTER DATABASE ... SET follows them)
+    - match: (?=\b(?i:end|go|with)\b)
       pop: 1
 
 ###############################################################################
