@@ -3466,6 +3466,15 @@ contexts:
         - mysql-inside-check-statement
         - mysql-maybe-maintenance-target
 
+    # <checksum table statement> ::= CHECKSUM TABLE <table name> [ , ... ] [ <checksum option> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/checksum-table.html
+    # (CHECKSUM = <value> is a table option)
+    - match: \b(?i:checksum)\b(?=\s+(?i:tables?)\b|\s*$)
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-checksum-statement
+        - mysql-maybe-maintenance-target
+
   mysql-inside-analyze-statement:
     # <analyze statement> ::= <analyze table statement>
     # <histogram option> ::=
@@ -3504,6 +3513,15 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/check-table.html
     - meta_scope: meta.statement.check.sql
     - match: \b{{check_table_options}}\b
+      scope: storage.modifier.mysql
+    - include: pop-before-statement-end
+
+  mysql-inside-checksum-statement:
+    # <checksum statement> ::= <checksum table statement>
+    # <checksum option> ::= QUICK | EXTENDED
+    # https://dev.mysql.com/doc/refman/26.10/en/checksum-table.html
+    - meta_scope: meta.statement.checksum.sql
+    - match: \b{{checksum_table_options}}\b
       scope: storage.modifier.mysql
     - include: pop-before-statement-end
 
@@ -5763,6 +5781,7 @@ variables:
 ###[ OTHER STATEMENTS ]########################################################
 
   check_table_options: (?i:changed|extended|fast|for|medium|quick|upgrade)
+  checksum_table_options: (?i:extended|quick)
   clone_options: |-
     (?xi: by | identified | instance | local | no | require | ssl )
   desc_statement_lookahead: |-

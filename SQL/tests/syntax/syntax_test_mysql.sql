@@ -5876,6 +5876,28 @@ CHECK TABLE;
 --         ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- CHECKSUM statements
+-- ----------------------------------------------------------------------------
+
+-- CHECKSUM TABLE <table name> [ , <table name> ] [ QUICK | EXTENDED ]
+CHECKSUM TABLE t1, db.t2 QUICK;
+-- <- meta.statement.checksum.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.checksum.sql
+--                            ^ - meta.statement
+--       ^^^^^ keyword.other.noun.sql
+--             ^^ meta.table-name.sql
+--                 ^^^^^ meta.table-name.sql
+--                       ^^^^^ storage.modifier.mysql
+CHECKSUM TABLE t
+-- <- meta.statement.checksum.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^ meta.statement.checksum.sql
+    EXTENDED;
+-- <- meta.statement.checksum.sql
+-- ^^^^^^^^^ meta.statement.checksum.sql
+--          ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^^^ storage.modifier.mysql
+
+-- ----------------------------------------------------------------------------
 -- CLONE statements
 -- ----------------------------------------------------------------------------
 
