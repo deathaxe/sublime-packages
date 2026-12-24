@@ -4534,6 +4534,17 @@ contexts:
       captures:
         1: keyword.operator.logical.sql
         2: storage.modifier.psql
+    # NO INHERIT (<not null constraint>, <check constraint definition>)
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    - match: \b(?i:no)\b
+      scope: storage.modifier.sql
+      push: pgsql-maybe-no-inherit-keyword
+
+  pgsql-maybe-no-inherit-keyword:
+    - match: \b(?i:inherit)\b
+      scope: storage.modifier.psql
+      pop: 1
+    - include: else-pop
 
   pgsql-maybe-column-compression-method:
     - meta_include_prototype: false

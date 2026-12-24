@@ -4454,7 +4454,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:fulltext)\b
       scope: keyword.other.sql
-    - match: \b(?i:invisible|stored|virtual|visible)\b
+    - match: \b(?i:invisible|visible)\b
       scope: storage.modifier.sql
     - include: mysql-comment-keywords
 

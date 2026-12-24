@@ -3610,6 +3610,39 @@ ALTER TABLE ALL;
 --          ^^^ keyword.other.sql
 --             ^ punctuation.terminator.statement.sql - meta.statement
 
+-- ALTER TABLE <table name> ADD FOREIGN KEY ( <column name> ) REFERENCES <table name>
+--   ON DELETE SET NULL ( <column name> ) ON UPDATE SET DEFAULT ( <column name> ) NOT ENFORCED
+ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES u
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                            ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                               ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                           ^ meta.table-name.sql
+  ON DELETE SET NULL (a) ON UPDATE SET DEFAULT (b) NOT ENFORCED;
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                   ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                      ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                             ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                             ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--^^ keyword.other.sql
+--   ^^^^^^ keyword.other.verb.sql
+--          ^^^ keyword.other.verb.sql
+--              ^^^^ constant.language.null.sql
+--                    ^ meta.column-name.sql
+--                       ^^ keyword.other.sql
+--                          ^^^^^^ keyword.other.verb.sql
+--                                 ^^^ keyword.other.verb.sql
+--                                     ^^^^^^^ constant.language.default.sql
+--                                              ^ meta.column-name.sql
+--                                                 ^^^ keyword.operator.logical.sql
+--                                                     ^^^^^^^^ storage.modifier.sql
+
+-- ALTER TABLE <table name> ADD FOREIGN KEY ( <column name> ) REFERENCES <table name> ON DELETE SET (incomplete)
+ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES u ON DELETE SET;
+--                                                       ^^^ keyword.other.verb.sql
+--                                                          ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -12331,6 +12364,36 @@ CREATE TABLE t (UNIQUE (period, b WITHOUT));
 --                                ^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.end.sql
 --                                         ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE TABLE <table name> ( <column name> <data type> NOT NULL NO INHERIT ,
+--   <column name> <data type> CHECK ( <expression> ) NO INHERIT ,
+--   <column name> <data type> GENERATED ALWAYS AS ( <expression> ) { STORED | VIRTUAL } )
+CREATE TABLE t (a int NOT NULL NO INHERIT, b int CHECK (b > 1) NO INHERIT,
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                     ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                            ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                    ^^^ keyword.operator.logical.sql
+--                        ^^^^ constant.language.null.sql
+--                             ^^ storage.modifier.sql
+--                                ^^^^^^^ storage.modifier.psql
+--                                       ^ punctuation.separator.sequence.sql
+--                                         ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                               ^^^^^ keyword.other.verb.sql
+--                                                             ^^ storage.modifier.sql
+--                                                                ^^^^^^^ storage.modifier.psql
+  c int GENERATED ALWAYS AS (a + 1) VIRTUAL, d int GENERATED ALWAYS AS (a) STORED);
+--                ^^^^^^ storage.modifier.sql
+--                                  ^^^^^^^ storage.modifier.sql
+--                                         ^ punctuation.separator.sequence.sql
+--                                           ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                         ^^^^^^ storage.modifier.sql
+--                                                                               ^ punctuation.section.group.end.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> CHECK ( <expression> ) NO (incomplete) )
+CREATE TABLE t (a int CHECK (a > 1) NO);
+--                                  ^^ storage.modifier.sql
+--                                    ^ punctuation.section.group.end.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements

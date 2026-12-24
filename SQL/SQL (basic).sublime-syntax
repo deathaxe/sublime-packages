@@ -5288,6 +5288,11 @@ contexts:
       push:
         - maybe-generated-as
         - maybe-generated-always-keyword
+    # <generated column kind> ::= STORED | VIRTUAL
+    # (not ISO: MySQL, PostgreSQL)
+    # https://www.postgresql.org/docs/current/ddl-generated-columns.html
+    - match: \b(?i:stored|virtual)\b
+      scope: storage.modifier.sql
     # <check constraint definition> ::= CHECK ( <search condition> )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#check-constraint-definition
     - match: \b(?i:check)\b
@@ -5488,21 +5493,24 @@ contexts:
       set: maybe-no-action-keyword
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
-      set: maybe-default-constant
-    - include: else-pop
-
-  maybe-default-constant:
-    # DEFAULT as a value (SET DEFAULT); the NULL of SET NULL, ON NULL and
-    # SET | DROP NOT NULL is left to the enclosing context (a constant everywhere)
-    - meta_include_prototype: false
-    - include: comments
-    - include: default-constant
+      set: maybe-referential-set-action
     - include: else-pop
 
   maybe-no-action-keyword:
     - match: \b(?i:action)\b
       scope: keyword.other.sql
       pop: 1
+    - include: else-pop
+
+  maybe-referential-set-action:
+    # { NULL | DEFAULT } [ ( <column name list> ) ]
+    # (the columns are a vendor extension, not ISO)
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    - match: \b(?i:(null)|(default))\b
+      captures:
+        1: constant.language.null.sql
+        2: constant.language.default.sql
+      set: maybe-column-name-list
     - include: else-pop
 
   maybe-unique-null-treatment:
@@ -5593,6 +5601,14 @@ contexts:
     - match: (?=\b{{table_element_keywords}}\b)
       pop: 1
     - include: column-declaration
+    - include: else-pop
+
+  maybe-default-constant:
+    # DEFAULT as a value; the NULL of ON NULL and SET | DROP NOT NULL
+    # is left to the enclosing context (a constant everywhere)
+    - meta_include_prototype: false
+    - include: comments
+    - include: default-constant
     - include: else-pop
 
 ###[ FILTER EXPRESSIONS ]######################################################
