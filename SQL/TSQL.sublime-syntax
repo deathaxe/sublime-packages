@@ -7098,20 +7098,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
     - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}:)
       push:
-        - tsql-maybe-label-separator
-        - tsql-label-definition-name-meta
+        - maybe-label-separator
+        - label-definition-name-meta
         - inside-unquoted-identifier-part
-
-  tsql-label-definition-name-meta:
-    - meta_include_prototype: false
-    - meta_scope: entity.name.label.tsql
-    - include: immediately-pop
-
-  tsql-maybe-label-separator:
-    - match: ':'
-      scope: punctuation.definition.label.tsql
-      pop: 1
-    - include: else-pop
 
 ###[ CURSOR STATEMENTS ]#######################################################
 

@@ -21447,16 +21447,18 @@ GOTO lbl;
 --   ^^^ meta.label-name.sql
 --      ^ punctuation.terminator.statement.sql
 lbl:
--- <- entity.name.label.tsql - meta.statement
+-- <- entity.name.label.sql - meta.statement
 --^^ - meta.statement
---^ entity.name.label.tsql
--- ^ punctuation.definition.label.tsql
+--^ entity.name.label.sql
+-- ^ punctuation.separator.label.sql
 
 -- BEGIN <label definition> GOTO <label> ; END
 BEGIN
   lbl:
---^^^ entity.name.label.tsql - meta.statement
---   ^ punctuation.definition.label.tsql
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--^^^ entity.name.label.sql
+--   ^ punctuation.separator.label.sql
   GOTO lbl;
 --^^^^ keyword.control.flow.goto.tsql
 END
@@ -27552,10 +27554,10 @@ GOTO EndSave
 
 -- <label definition> ::= <label> :
 QuitWithRollback:
--- <- entity.name.label.tsql - meta.statement
+-- <- entity.name.label.sql - meta.statement
 --^^^^^^^^^^^^^^^ - meta.statement
---^^^^^^^^^^^^^^ entity.name.label.tsql
---              ^ punctuation.definition.label.tsql
+--^^^^^^^^^^^^^^ entity.name.label.sql
+--              ^ punctuation.separator.label.sql
 
 -- IF ( <boolean expression> ) ROLLBACK TRANSACTION
     IF (@@TRANCOUNT > 0) ROLLBACK TRANSACTION
@@ -27577,10 +27579,10 @@ QuitWithRollback:
 
 -- <label definition> ::= <label> :
 EndSave:
--- <- entity.name.label.tsql - meta.statement
+-- <- entity.name.label.sql - meta.statement
 --^^^^^^ - meta.statement
---^^^^^ entity.name.label.tsql
---     ^ punctuation.definition.label.tsql
+--^^^^^ entity.name.label.sql
+--     ^ punctuation.separator.label.sql
 
 -- SELECT <column name> AS <column alias> , COUNT ( * ) AS <column alias> FROM <table name>
 --   WHERE <search condition> GROUP BY <column name>
