@@ -16114,6 +16114,15 @@ DROP PUBLICATION p, q;
 --                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- DROP ROLE statements
+-- ----------------------------------------------------------------------------
+
+-- DROP ROLE <role name> (followed by a comment)
+DROP ROLE a/* c */;
+--        ^ meta.role-name.sql
+--         ^^ comment.block.sql - meta.role-name
+
+-- ----------------------------------------------------------------------------
 -- DROP RULE statements
 -- ----------------------------------------------------------------------------
 

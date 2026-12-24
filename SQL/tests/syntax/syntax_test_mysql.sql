@@ -17293,6 +17293,11 @@ DROP ROLE IF EXISTS role1, role2, role3;
 --                                ^^^^^ meta.role-name.sql
 --                                     ^ punctuation.terminator.statement.sql
 
+-- DROP ROLE <role name> (followed by a comment)
+DROP ROLE a/* c */;
+--        ^ meta.role-name.sql
+--         ^^ comment.block.sql - meta.role-name
+
 -- ----------------------------------------------------------------------------
 -- DROP SCHEMA statements
 -- ----------------------------------------------------------------------------

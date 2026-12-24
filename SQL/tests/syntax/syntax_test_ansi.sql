@@ -10327,6 +10327,11 @@ DROP ROLE r;
 --        ^ meta.role-name.sql
 --         ^ punctuation.terminator.statement.sql
 
+-- DROP ROLE <role name> (followed by a comment)
+DROP ROLE a/* c */;
+--        ^ meta.role-name.sql
+--         ^^ comment.block.sql - meta.role-name
+
 -- ----------------------------------------------------------------------------
 -- DROP ROUTINE statements
 -- ----------------------------------------------------------------------------

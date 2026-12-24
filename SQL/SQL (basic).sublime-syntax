@@ -9823,6 +9823,7 @@ contexts:
 
   user-identifier-accessor:
     # hook for parts of account names (e.g. MySQL user@host)
+    - meta_include_prototype: false
     - include: maybe-identifier-accessor
 
   table-names:
