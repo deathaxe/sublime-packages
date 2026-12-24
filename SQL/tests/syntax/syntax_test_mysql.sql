@@ -21078,6 +21078,25 @@ SELECT a LIKE p ESCAPE '!' 'x', b LIKE c 'y', d LIKE CONCAT('%', e) ESCAPE '|' F
 --                                                                          ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 --                                                                             ^^^^ keyword.other.sql
 
+-- <like predicate> with a double-quoted <pattern> and an <escape character> other than the backslash
+SELECT a LIKE "#x!_\\_\n" ESCAPE '!', b LIKE "it\"s ""5|%" ESCAPE "|", c LIKE 'it\'s 5$%' ESCAPE "$", d LIKE "e!_" ESCAPE '#' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                                  ^ - meta.statement
+--            ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--             ^^ meta.string.like.sql string.quoted.double.sql - comment
+--               ^^^^ meta.string.like.sql string.quoted.double.sql constant.character.escape.sql
+--                   ^ constant.other.wildcard.underscore.sql
+--                    ^^ constant.character.escape.sql
+--                                              ^^ constant.character.escape.sql
+--                                                  ^^ constant.character.escape.sql
+--                                                     ^^ meta.string.like.sql string.quoted.double.sql constant.character.escape.sql
+--                                                                 ^ meta.string.escape.sql string.quoted.double.sql constant.character.escape.sql
+--                                                                               ^^ constant.character.escape.sql
+--                                                                                    ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                                              ^ constant.other.wildcard.underscore.sql
+--                                                                                                                         ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+
 -- <like predicate> with a <json column path> as <pattern>, and without a <pattern> before a <string literal>
 SELECT a LIKE b->'$.x' ESCAPE '|', c LIKE, 'y' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

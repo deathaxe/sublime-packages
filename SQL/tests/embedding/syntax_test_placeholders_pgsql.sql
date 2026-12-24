@@ -733,6 +733,18 @@ SELECT a LIKE U&'--/*''{x}%', b LIKE $$--/*{y}%$$ FROM t;
 --                                         ^^^ constant.other.placeholder.test
 --                                            ^ constant.other.wildcard.percent.sql
 
+-- <like predicate> with an <escape character> and placeholders in <escape string constant>s and <dollar-quoted string constant>s
+SELECT a LIKE E'{x}!_' ESCAPE '!', b LIKE $${y}~_$$ ESCAPE '~', c LIKE '{z}#_' ESCAPE '#' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                              ^ - meta.statement
+--              ^^^ meta.string.like.sql constant.other.placeholder.test
+--                 ^^ constant.character.escape.sql
+--                                          ^^^ meta.string.like.sql constant.other.placeholder.test
+--                                             ^^ constant.character.escape.sql
+--                                                                      ^^^ meta.string.like.sql constant.other.placeholder.test
+--                                                                         ^^ constant.character.escape.sql
+
 -- <block> with placeholders in << <label name> >>, unquoted and delimited
 DO $$ BEGIN <<l_{x}>> LOOP EXIT; END LOOP; <<"a {y}">> LOOP EXIT; END LOOP; END $$;
 --          ^^^^^^^^^ entity.name.label.sql

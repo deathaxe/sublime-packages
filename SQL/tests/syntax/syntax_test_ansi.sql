@@ -14526,6 +14526,83 @@ SELECT * FROM t WHERE a LIKE 'x!%!_!!%--' ESCAPE '!' AND b = 1;
 --                                                 ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                   ^^^ keyword.operator.logical.sql - meta.string
 
+-- <like predicate> with text before wildcards which looks like another <escape character>
+SELECT a LIKE '%foo/_bar.%' ESCAPE '/', b LIKE '!_$%' ESCAPE '!', c LIKE '%x!%y#_!_|%' ESCAPE '!', d LIKE '@_$%#%' ESCAPE '$' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                                  ^ - meta.statement
+--             ^ constant.other.wildcard.percent.sql
+--                 ^^ constant.character.escape.sql
+--                       ^ constant.other.wildcard.percent.sql
+--                                  ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                              ^^ constant.character.escape.sql
+--                                                ^ - constant
+--                                                 ^ constant.other.wildcard.percent.sql
+--                                                            ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                          ^^ constant.character.escape.sql
+--                                                                             ^ - constant
+--                                                                              ^ constant.other.wildcard.underscore.sql
+--                                                                               ^^ constant.character.escape.sql
+--                                                                                 ^ - constant
+--                                                                                  ^ constant.other.wildcard.percent.sql
+--                                                                                             ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                                         ^ - constant
+--                                                                                                          ^ constant.other.wildcard.underscore.sql
+--                                                                                                           ^^ constant.character.escape.sql
+--                                                                                                             ^^ - constant.character
+--                                                                                                              ^ constant.other.wildcard.percent.sql
+--                                                                                                                         ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+
+-- <like predicate> with any <escape character>, and other characters before wildcards
+SELECT a LIKE 'x$_%' ESCAPE '$', b LIKE '~%|_' ESCAPE '|', c LIKE '%/my!_b-%' ESCAPE '!', d LIKE '/_@%' ESCAPE '@', e LIKE '%y+_' ESCAPE '+' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                                                 ^ - meta.statement
+--              ^^ constant.character.escape.sql
+--                ^ constant.other.wildcard.percent.sql
+--                                       ^ - constant
+--                                        ^ constant.other.wildcard.percent.sql
+--                                         ^^ constant.character.escape.sql
+--                                                                 ^ constant.other.wildcard.percent.sql
+--                                                                  ^ - constant
+--                                                                     ^^ constant.character.escape.sql
+--                                                                        ^ - constant
+--                                                                         ^ constant.other.wildcard.percent.sql
+--                                                                                                ^ - constant
+--                                                                                                  ^^ constant.character.escape.sql
+--                                                                                                                          ^ constant.other.wildcard.percent.sql
+--                                                                                                                           ^ - constant
+--                                                                                                                            ^^ constant.character.escape.sql
+
+-- <like predicate> with an <escape character> of its own on another line, and a doubled one
+SELECT a LIKE 'x~~~_%' /* c */
+  ESCAPE '~', b LIKE 'x~_' ESCAPE '#', c LIKE 'd~_', e LIKE 'it''s 5~%' ESCAPE '~' FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^ keyword.operator.comparison.sql
+--                      ^ constant.other.wildcard.underscore.sql
+--                                 ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                               ^ constant.other.wildcard.underscore.sql
+--                                                             ^^ constant.character.escape.sql
+--                                                                  ^^ constant.character.escape.sql
+
+-- <like predicate> with a <Unicode character string literal> and an <escape character>
+SELECT a LIKE U&'--\0061!_b_' ESCAPE '!', c LIKE U&'?0064~%' UESCAPE '?' ESCAPE '~', e LIKE U&'f!_' ESCAPE '#' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                   ^ - meta.statement
+--            ^^ meta.string.like.sql string.quoted.single.sql storage.type.string.sql
+--              ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--               ^^ - comment
+--                 ^^^^^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                         ^ constant.other.wildcard.underscore.sql
+--                            ^^^^^^ keyword.operator.comparison.sql
+--                                    ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                       ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                                           ^^^^^^^ keyword
+--                                                                               ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                               ^ constant.other.wildcard.underscore.sql
+--                                                                                                          ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+
 -- <like predicate> with the <escape character> '!', '^' or '#' before a <quote symbol>
 SELECT * FROM t WHERE a LIKE 'x!''y' ESCAPE '!' OR b LIKE 'x^''y' ESCAPE '^' OR c LIKE 'x#''y' ESCAPE '#';
 -- <- meta.statement.select.sql keyword.other.verb.sql

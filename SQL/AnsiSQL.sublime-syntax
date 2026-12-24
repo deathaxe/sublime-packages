@@ -1176,7 +1176,11 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
-  maybe-like-string-not-followed-by-escape:
+  maybe-like-string-followed-by-custom-escape:
+    - meta_prepend: true
+    - include: like-custom-escape-unicode-strings
+
+  maybe-like-pattern:
     - meta_prepend: true
     - include: like-unicode-strings
 
@@ -1293,6 +1297,10 @@ variables:
 
   # routine types of CREATE | ALTER | DROP with METHOD
   ddl_target_routine: '{{routine_types}}'
+
+###[ LITERALS ]################################################################
+
+  pattern_string_begin: (?:\b(?i:U&))?{{single_quote}}
 
 ###[ QUERIES ]#################################################################
 

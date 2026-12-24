@@ -9084,19 +9084,28 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
+  inside-like-single-quoted-string-custom-escape:
+    # ESCAPE applies to the characters of a set, too: '[!]]' ESCAPE '!'
+    - meta_prepend: true
+    - match: '{{like_set_begin}}'
+      captures:
+        1: keyword.control.set.begin.sql
+        2: keyword.control.set.negation.sql
+      push: tsql-inside-like-set-custom-escape
+
+  tsql-inside-like-set-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.like.sql
+    - include: like-custom-escapes
+    - include: tsql-inside-like-set
+
   inside-like-single-quoted-string:
     # <like wildcard> ::= % | _ | '[' <character set> ']'
     #   | '[' ^ <character set> ']'
     # <character set> ::= { <character> | <character> - <character> } ...
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/like-transact-sql
     - meta_append: true
-    # (a '[' without a closing ']' in the string is no set; a ']' right after the
-    # '[' or '[^' is a member of the set)
-    - match: |-
-        (?x)
-        (\[) (\^)?
-        (?: \] (?= (?: (?:{{single_quote}}){2} | [^]'] )* \] )
-        | (?= (?: (?:{{single_quote}}){2} | [^]'] )+ \] ) )
+    - match: '{{like_set_begin}}'
       captures:
         1: keyword.control.set.begin.sql
         2: keyword.control.set.negation.sql
@@ -9548,6 +9557,15 @@ variables:
   # have their own rule)
   binary_integer_prefix: (?!)
   decimal_digits: \d+
+  # wildcards and the characters with a meaning in a set
+  like_escapable: (?:[\[\]%^_-]|\1|(?:{{single_quote}}){2})
+  # the begin of a <like wildcard> set: a '[' without a closing ']' in the string is no set;
+  # a ']' right after the '[' or '[^' is a member of the set
+  like_set_begin: |-
+    (?x:
+    (\[) (\^)?
+    (?: \] (?= (?: (?:{{single_quote}}){2} | [^]'] )* \] )
+    | (?= (?: (?:{{single_quote}}){2} | [^]'] )+ \] ) ) )
   octal_integer_prefix: (?!)
   string_escape: (?:(?:{{single_quote}}){2})
 
