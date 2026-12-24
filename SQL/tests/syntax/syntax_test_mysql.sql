@@ -19062,6 +19062,28 @@ UNLOCK INSTANCE INSTANCE;
 --              ^^^^^^^^ - keyword - storage - constant - variable.parameter
 
 -- ----------------------------------------------------------------------------
+-- OPTIMIZE statements
+-- ----------------------------------------------------------------------------
+
+-- OPTIMIZE [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE <table name> [ , <table name> ]
+OPTIMIZE LOCAL TABLE t1, db.t2;
+-- <- meta.statement.optimize.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.optimize.sql
+--                            ^ - meta.statement
+--       ^^^^^ storage.modifier.mysql
+--             ^^^^^ keyword.other.noun.sql
+--                   ^^ meta.table-name.sql
+--                       ^^^^^ meta.table-name.sql
+OPTIMIZE NO_WRITE_TO_BINLOG
+-- <- meta.statement.optimize.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.optimize.sql
+    TABLE t;
+-- <- meta.statement.optimize.sql
+-- ^^^^^^^^ meta.statement.optimize.sql
+--         ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^ keyword.other.noun.sql
+
+-- ----------------------------------------------------------------------------
 -- PIPE statements
 -- ----------------------------------------------------------------------------
 

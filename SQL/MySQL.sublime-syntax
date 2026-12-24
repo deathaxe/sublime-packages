@@ -3475,6 +3475,15 @@ contexts:
         - mysql-inside-checksum-statement
         - mysql-maybe-maintenance-target
 
+    # <optimize table statement> ::= OPTIMIZE [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE
+    #   <table name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/optimize-table.html
+    - match: \b(?i:optimize)\b
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-optimize-statement
+        - mysql-maybe-maintenance-target
+
   mysql-inside-analyze-statement:
     # <analyze statement> ::= <analyze table statement>
     # <histogram option> ::=
@@ -3523,6 +3532,12 @@ contexts:
     - meta_scope: meta.statement.checksum.sql
     - match: \b{{checksum_table_options}}\b
       scope: storage.modifier.mysql
+    - include: pop-before-statement-end
+
+  mysql-inside-optimize-statement:
+    # <optimize statement> ::= <optimize table statement>
+    # https://dev.mysql.com/doc/refman/26.10/en/optimize-table.html
+    - meta_scope: meta.statement.optimize.sql
     - include: pop-before-statement-end
 
   mysql-maybe-maintenance-target:
