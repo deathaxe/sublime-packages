@@ -20795,6 +20795,22 @@ SELECT * FROM t MATCH_RECOGNIZE (PATTERN (a) SUBSET where = (a) DEFINE where AS 
 --                                                              ^^^^^^ keyword.other.sql
 --                                                                     ^^^^^ keyword.other.sql - variable
 
+-- SELECT <select list> INTO <target specification> , ... FROM <table name>
+SELECT a, b INTO x, y.z FROM t;
+--        ^ meta.column-name.sql
+--          ^^^^ meta.statement.select.sql keyword.other.sql
+--               ^ variable.other.sql - meta.column-name
+--                ^ punctuation.separator.sequence.sql
+--                  ^^^ variable.other.sql - meta.column-name
+--                      ^^^^ keyword.other.sql
+--                           ^ meta.table-name.sql
+
+-- SELECT <select list> INTO FROM <table name> (incomplete)
+SELECT a INTO FROM t;
+--       ^^^^ keyword.other.sql
+--            ^^^^ keyword.other.sql - variable
+--                 ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

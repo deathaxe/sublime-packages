@@ -7295,26 +7295,26 @@ BEGIN
     INTO "@@lBatchNum", "@@MySPID", "@@bLog", "@@bCPU", "@@dtEff"
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.select.sql
---  ^^^^ meta.column-name.sql
---       ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
---        ^^^^^^^^^^^ meta.column-name.sql
---                   ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--  ^^^^ keyword.other.sql
+--       ^ variable.other.sql punctuation.definition.identifier.begin.sql
+--        ^^^^^^^^^^^ variable.other.sql
+--                   ^ variable.other.sql punctuation.definition.identifier.end.sql
 --                    ^ punctuation.separator.sequence.sql
---                      ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
---                       ^^^^^^^^ meta.column-name.sql
---                               ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                      ^ variable.other.sql punctuation.definition.identifier.begin.sql
+--                       ^^^^^^^^ variable.other.sql
+--                               ^ variable.other.sql punctuation.definition.identifier.end.sql
 --                                ^ punctuation.separator.sequence.sql
---                                  ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
---                                   ^^^^^^ meta.column-name.sql
---                                         ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                                  ^ variable.other.sql punctuation.definition.identifier.begin.sql
+--                                   ^^^^^^ variable.other.sql
+--                                         ^ variable.other.sql punctuation.definition.identifier.end.sql
 --                                          ^ punctuation.separator.sequence.sql
---                                            ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
---                                             ^^^^^^ meta.column-name.sql
---                                                   ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                                            ^ variable.other.sql punctuation.definition.identifier.begin.sql
+--                                             ^^^^^^ variable.other.sql
+--                                                   ^ variable.other.sql punctuation.definition.identifier.end.sql
 --                                                    ^ punctuation.separator.sequence.sql
---                                                      ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
---                                                       ^^^^^^^ meta.column-name.sql
---                                                              ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                                                      ^ variable.other.sql punctuation.definition.identifier.begin.sql
+--                                                       ^^^^^^^ variable.other.sql
+--                                                              ^ variable.other.sql punctuation.definition.identifier.end.sql
     FROM "RunControl" AS D
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql meta.statement.select.sql
@@ -15053,6 +15053,40 @@ DO $$ DECLARE a s.t.c%TYPE; b t%ROWTYPE; c CONSTANT a%TYPE[] := x; BEGIN b := 5 
 --                                                                                 ^^^ storage.type.sql
 --                                                                                     ^ meta.statement.assignment.sql - punctuation
 --                                                                                       ^^^^ meta.column-name.sql
+
+-- SELECT <select list> INTO [ STRICT ] <variable name> , ... FROM <table name> (PL/pgSQL)
+DO $$ BEGIN SELECT a INTO STRICT x, y.z FROM t; SELECT INTO v b FROM t; END; $$;
+--                 ^ meta.column-name.sql
+--                   ^^^^ keyword.other.sql
+--                        ^^^^^^ storage.modifier.psql
+--                               ^ variable.other.sql - meta.column-name
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^^^ variable.other.sql - meta.column-name
+--                                      ^^^^ keyword.other.sql
+--                                                     ^^^^ keyword.other.sql
+--                                                          ^ variable.other.sql - meta.column-name
+--                                                            ^ meta.column-name.sql - variable
+
+-- <insert statement> RETURNING <expression> INTO <variable name> (PL/pgSQL)
+DO $$ BEGIN INSERT INTO t VALUES (1) RETURNING a, b INTO x, y; END; $$;
+--                 ^^^^ keyword.other.sql
+--                      ^ meta.table-name.sql
+--                                   ^^^^^^^^^ keyword.other.sql
+--                                                ^ meta.column-name.sql
+--                                                  ^^^^ meta.statement.insert.sql keyword.other.sql
+--                                                       ^ variable.other.sql - meta.column-name
+--                                                          ^ variable.other.sql - meta.column-name
+--                                                           ^ punctuation.terminator.statement.sql - meta.statement.insert
+
+-- EXECUTE <expression> INTO [ STRICT ] <variable name> , ... USING <expression> (PL/pgSQL)
+DO $$ BEGIN EXECUTE 'x' INTO STRICT v, w USING 1; END; $$;
+--          ^^^^^^^ keyword.other.verb.sql
+--                      ^^^^ meta.statement.execute.sql keyword.other.sql
+--                           ^^^^^^ storage.modifier.psql
+--                                  ^ variable.other.sql
+--                                     ^ variable.other.sql
+--                                       ^^^^^ keyword.other.sql
+--                                             ^ constant.numeric.value.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
@@ -23759,6 +23793,34 @@ SELECT a::s.t ARRAY[3], b;
 --                  ^ meta.brackets.sql meta.number.integer.decimal.sql constant.numeric.value.sql
 --                   ^ meta.brackets.sql punctuation.section.brackets.end.sql
 --                      ^ meta.column-name.sql
+
+-- SELECT <select list> INTO { TEMPORARY | TEMP | UNLOGGED } [ TABLE ] <table name> FROM <table name>
+SELECT a, b INTO TEMP TABLE s.x FROM t;
+--        ^ meta.column-name.sql
+--          ^^^^ meta.statement.select.sql keyword.other.sql
+--               ^^^^ storage.modifier.sql
+--                    ^^^^^ keyword.other.noun.sql
+--                          ^^^ meta.table-name.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.table-name.sql
+--                                    ^ punctuation.terminator.statement.sql - meta.statement
+SELECT a INTO UNLOGGED x FROM t;
+--       ^^^^ keyword.other.sql
+--            ^^^^^^^^ storage.modifier.sql
+--                     ^ meta.table-name.sql
+--                       ^^^^ keyword.other.sql
+
+-- SELECT <select list> INTO TABLE <table name> FROM <table name>
+SELECT * INTO TABLE x FROM t;
+--       ^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.noun.sql
+--                  ^ meta.table-name.sql
+--                    ^^^^ keyword.other.sql
+
+-- SELECT <select list> INTO TEMP (incomplete)
+SELECT a INTO TEMP;
+--            ^^^^ storage.modifier.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- SET statements

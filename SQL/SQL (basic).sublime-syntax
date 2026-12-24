@@ -2461,6 +2461,19 @@ contexts:
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
+  select-into-clauses:
+    # used by ANSI SQL, MySQL and PostgreSQL
+    # <select into clause> ::= INTO <fetch target list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#select-statement-single-row
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      push: select-into-target
+
+  select-into-target:
+    # hook: dialects prepend other kinds of targets (tables, files)
+    - meta_include_prototype: false
+    - include: fetch-target-list
+
   select-statements:
     # a SELECT nested in a construct continuing after it (INSERT ... SELECT ... ON CONFLICT,
     # JSON_ARRAY ( SELECT ... RETURNING ... ))

@@ -1436,3 +1436,17 @@ CREATE USER MAPPING FOR {{ u }} SERVER s;
 --                      ^^ meta.user-mapping.sql meta.role-name.sql
 --                              ^^^^^^ keyword.other.noun.sql - meta.role-name
 --                                     ^ meta.other-name.sql
+
+-- SELECT <select list> INTO TEMP <table name> (interpolated table name)
+SELECT a INTO TEMP {{ t }} FROM u;
+--            ^^^^ storage.modifier.sql
+--                 ^^ meta.table-name.sql
+--                         ^^^^ keyword.other.sql
+
+-- SELECT <select list> INTO <variable name> , ... (interpolated variable names)
+SELECT a INTO {{ x }}, u{{ e }}/* c */ FROM t;
+--            ^^ variable.other.sql
+--                     ^ variable.other.sql
+--                      ^^ variable.other.sql
+--                             ^^ comment.block.sql - variable
+--                                     ^^^^ keyword.other.sql

@@ -3566,6 +3566,23 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-inside-on-conflict-clause
 
+###[ DML SELECT STATEMENTS ]###################################################
+
+  select-into-target:
+    # <select into target> ::= [ TEMPORARY | TEMP | UNLOGGED ] [ TABLE ] <table name>
+    #   | [ STRICT ] <variable name> [ , ... ]
+    # (SQL creates a table, PL/pgSQL assigns variables; a single name without any further
+    #   keyword is taken as variable)
+    # https://www.postgresql.org/docs/current/sql-selectinto.html
+    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-SQL-ONEROW
+    - meta_prepend: true
+    - match: \b(?i:temp|temporary|unlogged)\b
+      scope: storage.modifier.sql
+      set: pgsql-maybe-into-table
+    - include: table-name-clause
+    - match: \b(?i:strict)\b
+      scope: storage.modifier.psql
+
 ###[ DML SET STATEMENTS ]######################################################
 
   maybe-set-target:
@@ -3633,6 +3650,7 @@ contexts:
   dml-clauses:
     - meta_prepend: true
     - include: join-clauses
+    - include: select-into-clauses
     # <delete using clause> ::= USING <from item> [ , ... ]
     # https://www.postgresql.org/docs/current/sql-delete.html
     - match: \b(?i:using)\b(?!\s*\()
@@ -3696,6 +3714,11 @@ contexts:
       scope: keyword.other.verb.sql
       set: maybe-set-clause-list
     - include: else-pop
+
+  pgsql-maybe-into-table:
+    - meta_include_prototype: false
+    - include: table-name-clause
+    - include: expect-table-name
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
@@ -4076,6 +4099,13 @@ contexts:
     - match: \b(?i:all)\b
       scope: keyword.other.sql
       pop: 1
+
+  inside-execute-statement:
+    # <execute statement> ::= EXECUTE <expression> [ INTO <select into target> ]
+    #   [ USING <expression> [ , ... ] ] (PL/pgSQL)
+    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-EXECUTING-DYN
+    - meta_prepend: true
+    - include: select-into-clauses
 
   inside-prepare-statement:
     - meta_prepend: true

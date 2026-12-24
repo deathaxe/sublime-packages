@@ -688,6 +688,7 @@ contexts:
   dml-clauses:
     - meta_prepend: true
     - include: join-clauses
+    - include: select-into-clauses
 
   maybe-table-reference-list:
     - meta_prepend: true

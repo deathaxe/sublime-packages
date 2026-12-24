@@ -2077,6 +2077,22 @@ contexts:
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
+  select-into-target:
+    - meta_prepend: true
+    - match: \b(?i:outfile)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-import-export-file-param-list
+        - mysql-meta-filepath
+        - maybe-single-string
+    - match: \b(?i:dumpfile)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-meta-filepath
+        - maybe-single-string
+    # LOAD XML ... INTO TABLE
+    - include: table-name-clause
+
   inside-query-expression:
     # see <insert statement>: [ ON DUPLICATE KEY UPDATE <assignment list> ] follows the query
     # of INSERT ... SELECT, which it ends
@@ -2455,27 +2471,8 @@ contexts:
     #     INTO OUTFILE <file name> [ CHARACTER SET <character set name> ] <export options>
     #   | INTO DUMPFILE <file name> | INTO <variable name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-      push: mysql-into-target
+    - include: select-into-clauses
     - include: mysql-values
-
-  mysql-into-target:
-    - meta_include_prototype: false
-    - match: \b(?i:outfile)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-import-export-file-param-list
-        - mysql-meta-filepath
-        - maybe-single-string
-    - match: \b(?i:dumpfile)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-meta-filepath
-        - maybe-single-string
-    # LOAD XML ... INTO TABLE
-    - include: table-name-clause
-    - include: fetch-target-list
 
   mysql-insert-partition-clauses:
     # <insert partition clause> ::= PARTITION ( <partition name> [ , ... ] )
