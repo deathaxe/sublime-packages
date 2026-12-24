@@ -4919,3 +4919,50 @@ USE ks;
 --^ keyword.other.verb.sql
 --  ^^ meta.database-name.sql
 --    ^ punctuation.terminator.statement.sql
+
+-- UPDATE ... SET <column name> = { <bind marker> : <bind marker> , ... } , <column name> = { <bind marker> , ... }
+UPDATE t SET a = {:k : :v, 'x': :y, z: :w, b:c}, d = {:e, :f};
+-- <- meta.statement.update.sql - meta.braces
+--^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.braces
+--               ^^^^^^^^^^ meta.statement.update.sql meta.braces.cql - meta.string
+--                         ^^^ meta.statement.update.sql meta.braces.cql meta.string.sql
+--                            ^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.braces.cql - meta.string
+--                                             ^^^^^^ meta.statement.update.sql - meta.braces
+--                                                   ^^^^^^^^ meta.statement.update.sql meta.braces.cql
+--                                                           ^ - meta.statement - meta.braces
+--                ^^ variable.parameter.sql
+--                   ^ punctuation.separator.key-value.sql
+--                     ^^ variable.parameter.sql
+--                              ^^ variable.parameter.sql
+--                                     ^^ variable.parameter.sql
+--                                         ^ meta.mapping.key.cql
+--                                          ^^ - variable.parameter
+--                                                    ^^ variable.parameter.sql
+--                                                        ^^ variable.parameter.sql
+
+-- UPDATE ... SET <column name> = { , : } (incomplete)
+UPDATE t SET a = {'x': , 'y': };
+-- <- meta.statement.update.sql - meta.braces
+--^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.braces
+--               ^ meta.statement.update.sql meta.braces.cql - meta.string
+--                ^^^ meta.statement.update.sql meta.braces.cql meta.string.sql
+--                   ^^^^ meta.statement.update.sql meta.braces.cql - meta.string
+--                       ^^^ meta.statement.update.sql meta.braces.cql meta.string.sql
+--                          ^^^ meta.statement.update.sql meta.braces.cql - meta.string
+--                             ^ - meta.statement - meta.braces
+--                     ^ punctuation.separator.sequence.sql
+--                          ^ punctuation.separator.key-value.sql
+--                            ^ punctuation.section.braces.end.sql
+
+-- UPDATE ... SET <column name> = { <quoted bind marker> : <quoted bind marker> }
+UPDATE t SET a = {:"K" : :"V", "c":"d"};
+-- <- meta.statement.update.sql - meta.braces
+--^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.braces
+--               ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.braces.cql
+--                                     ^ - meta.statement - meta.braces
+--                ^^^^ variable.parameter.sql
+--                ^ punctuation.definition.variable.cql
+--                       ^^^^ variable.parameter.sql
+--                             ^^^ meta.mapping.key.cql
+--                                ^ punctuation.separator.key-value.sql
+--                                 ^^^ - variable.parameter

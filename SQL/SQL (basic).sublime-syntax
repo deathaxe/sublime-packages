@@ -9046,8 +9046,10 @@ contexts:
     - include: other-names
 
   key-value-separators:
+    # (a value may be a <host parameter name>)
     - match: ':'
       scope: punctuation.separator.key-value.sql
+      push: maybe-host-parameter
 
 ###[ ON TABLE NAME CLAUSES ]###################################################
 

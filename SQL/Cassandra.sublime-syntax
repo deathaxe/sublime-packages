@@ -688,11 +688,17 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#udt-literals
     - match: '{{brace_start}}'
       scope: punctuation.section.braces.begin.sql
-      push: cql-inside-dict-or-set
+      push:
+        - cql-inside-dict-or-set
+        - maybe-host-parameter
 
   cql-inside-dict-or-set:
     - meta_scope: meta.braces.cql
     - include: braces-end
+    # (a colon before a name begins a <bind marker>, unless it follows a key)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-host-parameter
     - include: key-value-separators
     - include: expressions
     # <udt literal> field names are identifiers
@@ -1070,6 +1076,14 @@ contexts:
         1: punctuation.definition.variable.cql
       push: [cql-bind-marker-meta, identifier-part]
     - include: dynamic-parameters
+
+  maybe-host-parameter:
+    - meta_prepend: true
+    # see <bind marker>
+    - match: (:){{identifier_begin}}
+      captures:
+        1: punctuation.definition.variable.cql
+      set: [cql-bind-marker-meta, identifier-part]
 
 ###############################################################################
 
