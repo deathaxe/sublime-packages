@@ -3484,6 +3484,15 @@ contexts:
         - mysql-inside-optimize-statement
         - mysql-maybe-maintenance-target
 
+    # <repair table statement> ::= REPAIR [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE
+    #   <table name> [ , ... ] [ <repair option> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/repair-table.html
+    - match: \b(?i:repair)\b
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-repair-statement
+        - mysql-maybe-maintenance-target
+
   mysql-inside-analyze-statement:
     # <analyze statement> ::= <analyze table statement>
     # <histogram option> ::=
@@ -3538,6 +3547,15 @@ contexts:
     # <optimize statement> ::= <optimize table statement>
     # https://dev.mysql.com/doc/refman/26.10/en/optimize-table.html
     - meta_scope: meta.statement.optimize.sql
+    - include: pop-before-statement-end
+
+  mysql-inside-repair-statement:
+    # <repair statement> ::= <repair table statement>
+    # <repair option> ::= QUICK | EXTENDED | USE_FRM
+    # https://dev.mysql.com/doc/refman/26.10/en/repair-table.html
+    - meta_scope: meta.statement.repair.sql
+    - match: \b{{repair_table_options}}\b
+      scope: storage.modifier.mysql
     - include: pop-before-statement-end
 
   mysql-maybe-maintenance-target:
@@ -5797,6 +5815,7 @@ variables:
 
   check_table_options: (?i:changed|extended|fast|for|medium|quick|upgrade)
   checksum_table_options: (?i:extended|quick)
+  repair_table_options: (?i:extended|quick|use_frm)
   clone_options: |-
     (?xi: by | identified | instance | local | no | require | ssl )
   desc_statement_lookahead: |-

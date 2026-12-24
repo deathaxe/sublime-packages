@@ -19237,6 +19237,31 @@ RENAME TABLE a TO b, db.c TO db.d;
 --                              ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
+-- REPAIR statements
+-- ----------------------------------------------------------------------------
+
+-- REPAIR [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE <table name> [ , ... ] [ QUICK ] [ EXTENDED ] [ USE_FRM ]
+REPAIR LOCAL TABLE t1, db.t2 QUICK EXTENDED USE_FRM;
+-- <- meta.statement.repair.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.repair.sql
+--                                                 ^ - meta.statement
+--     ^^^^^ storage.modifier.mysql
+--           ^^^^^ keyword.other.noun.sql
+--                 ^^ meta.table-name.sql
+--                     ^^^^^ meta.table-name.sql
+--                           ^^^^^ storage.modifier.mysql
+--                                 ^^^^^^^^ storage.modifier.mysql
+--                                          ^^^^^^^ storage.modifier.mysql
+REPAIR TABLE t
+-- <- meta.statement.repair.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^ meta.statement.repair.sql
+    USE_FRM;
+-- <- meta.statement.repair.sql
+-- ^^^^^^^^ meta.statement.repair.sql
+--         ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^^ storage.modifier.mysql
+
+-- ----------------------------------------------------------------------------
 -- REPLACE statements
 -- ----------------------------------------------------------------------------
 
