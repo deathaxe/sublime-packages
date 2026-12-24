@@ -39,9 +39,14 @@ SELECT a FROM t WHERE b LIKE \'x%\' AND c;
 -- <like predicate> ESCAPE with escaped quotes
 SELECT a FROM t WHERE b LIKE \'x!%\' ESCAPE \'!\' AND c;
 -- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                  ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                          ^^^^^ meta.statement.select.sql meta.string.escape.sql
+--                                               ^^^^^^ meta.statement.select.sql - meta.string
+--                                                     ^ - meta.statement
 --                                                     ^ punctuation.terminator.statement.sql - meta.statement
---                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                              ^^ string.quoted.single.sql constant.character.escape.sql
 --                                ^^ punctuation.definition.string.end.sql - constant.character.escape
 --                                   ^^^^^^ keyword.operator.comparison.sql
 --                                            ^ constant.character.escape.sql
@@ -50,24 +55,31 @@ SELECT a FROM t WHERE b LIKE \'x!%\' ESCAPE \'!\' AND c;
 -- <like predicate> with a <quote symbol> in the pattern
 SELECT a FROM t WHERE b LIKE \'it\'\'s\' AND c;
 -- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                      ^^^^^^ meta.statement.select.sql - meta.string
+--                                            ^ - meta.statement
 --                                            ^ punctuation.terminator.statement.sql - meta.statement
---                               ^^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                               ^^^^ string.quoted.single.sql constant.character.escape.sql
 --                                    ^^ punctuation.definition.string.end.sql
---                                       ^^^ keyword.operator.logical.sql - meta.string
+--                                       ^^^ keyword.operator.logical.sql
 
 -- <similar predicate> with an unterminated group and ESCAPE
 SELECT a FROM t WHERE b SIMILAR TO \'(a!\' ESCAPE \'!\' AND c;
 -- <- meta.statement.select.sql - meta.group.regexp
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
---                                   ^^^ meta.statement.select.sql meta.group.regexp.sql
---                                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
+--                                 ^^ meta.statement.select.sql meta.string.like.sql - meta.group.regexp
+--                                   ^^^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql
+--                                      ^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                                        ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                ^^^^^ meta.statement.select.sql meta.string.escape.sql - meta.group
+--                                                     ^^^^^^ meta.statement.select.sql - meta.group - meta.string
 --                                                           ^ - meta.statement
 --                                   ^ punctuation.section.group.begin.regexp.sql
---                                     ^ meta.string.like.sql string.quoted.single.sql - constant.character.escape
---                                      ^^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                     ^ string.quoted.single.sql - constant.character.escape
+--                                      ^^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                         ^^^^^^ keyword.operator.comparison.sql
---                                                      ^^^ keyword.operator.logical.sql - meta.string
+--                                                      ^^^ keyword.operator.logical.sql
 
 -- <delimited identifier> with escaped quotes
 SELECT \"a b\" FROM \"s\".\"t\";
@@ -104,25 +116,35 @@ SELECT \"a\"\"b\"(1) FROM t;
 -- <like predicate> ESCAPE backslash with escaped backslashes
 SELECT a FROM t WHERE b LIKE \'x\\%\' ESCAPE \'\\\' AND c;
 -- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                   ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                           ^^^^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                 ^^^^^^ meta.statement.select.sql - meta.string
+--                                                       ^ - meta.statement
 --                                                       ^ punctuation.terminator.statement.sql - meta.statement
 --                              ^^^ constant.character.escape.sql
 --                                             ^^ constant.character.escape.sql
---                                                  ^^^ keyword.operator.logical.sql - meta.string
+--                                                  ^^^ keyword.operator.logical.sql
 
 -- <like predicate> with the escape character '\' before a <quote symbol>, with escaped quotes
 SELECT a FROM t WHERE b LIKE \'x\\\'\'y\' ESCAPE \'\\\' AND c;
 -- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                       ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                               ^^^^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                     ^^^^^^ meta.statement.select.sql - meta.string
+--                                                           ^ - meta.statement
 --                                                           ^ punctuation.terminator.statement.sql - meta.statement
---                              ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
---                                ^^^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
---                                    ^ meta.string.like.sql string.quoted.single.sql
---                                     ^^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                              ^^ string.quoted.single.sql constant.character.escape.sql
+--                                ^^^^ string.quoted.single.sql constant.character.escape.sql
+--                                    ^ string.quoted.single.sql
+--                                     ^^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                        ^^^^^^ keyword.operator.comparison.sql
---                                                 ^^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
---                                                   ^^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                                      ^^^ keyword.operator.logical.sql - meta.string
+--                                                 ^^ string.quoted.single.sql constant.character.escape.sql
+--                                                   ^^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                      ^^^ keyword.operator.logical.sql
 
 -- <Unicode character string literal> with escaped backslashes
 SELECT U&\'a\\0041\\\\\' FROM t;
@@ -137,9 +159,14 @@ SELECT U&\'a\\0041\\\\\' FROM t;
 -- <Unicode escape specifier> UESCAPE backslash with escaped backslashes
 SELECT U&\'a\\0041\' UESCAPE \'\\\' FROM t;
 -- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql
+--                  ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^^ meta.statement.select.sql meta.string.sql
+--                                 ^^^^^^^ meta.statement.select.sql - meta.string
+--                                        ^ - meta.statement
 --                                        ^ punctuation.terminator.statement.sql - meta.statement
 --          ^^^^^^ constant.character.escape.sql
 --                   ^^^^^^^ keyword.other.sql
---                               ^^ meta.string.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                               ^^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                  ^^^^ keyword.other.sql

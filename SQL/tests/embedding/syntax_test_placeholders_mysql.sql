@@ -105,12 +105,14 @@ SELECT a FROM t WHERE b = {v};
 -- <like predicate> with placeholders in a double quoted <pattern>
 SELECT a FROM t WHERE b LIKE "%s{v}%";
 -- <- meta.statement.select.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                   ^ - meta.statement
 --                                   ^ punctuation.terminator.statement.sql - meta.statement
---                           ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                           ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                            ^^^^^ constant.other.placeholder.test - constant.other.wildcard
---                                 ^ meta.string.like.sql string.quoted.double.sql constant.other.wildcard.percent.sql
---                                  ^ meta.string.like.sql string.quoted.double.sql punctuation.definition.string.end.sql
+--                                 ^ string.quoted.double.sql constant.other.wildcard.percent.sql
+--                                  ^ string.quoted.double.sql punctuation.definition.string.end.sql
 
 -- DELETE <placeholder> (without FROM)
 DELETE {t};
@@ -684,23 +686,27 @@ TABLES
 -- <regexp predicate> with placeholders in the pattern and its groups and sets
 SELECT a REGEXP '{x}({y}|[{z}](--))', b RLIKE "{v}({w}[{u}](--))" FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
--- ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
---                  ^^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
---                       ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql - meta.group.regexp meta.group.regexp
---                            ^^^^ meta.statement.select.sql meta.group.regexp.sql meta.group.regexp.sql - meta.set.regexp
---                                ^ meta.statement.select.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
---                                 ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
---                                                ^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
---                                                    ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql - meta.group.regexp meta.group.regexp
---                                                         ^^^^ meta.statement.select.sql meta.group.regexp.sql meta.group.regexp.sql - meta.set.regexp
---                                                             ^ meta.statement.select.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
---                                                              ^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
+--              ^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                  ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                       ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql meta.set.regexp.sql - meta.group.regexp meta.group.regexp
+--                            ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                                ^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                                 ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                  ^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
+--                                            ^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                                                    ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql meta.set.regexp.sql - meta.group.regexp meta.group.regexp
+--                                                         ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                                                             ^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                                                              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                               ^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
 --                                                                      ^ - meta.statement
---              ^^^^^^^^^^^^^^^^^^^^ meta.string.regexp.sql - comment
+--              ^^^^^^^^^^^^^^^^^^^^ - comment
 --               ^^^ constant.other.placeholder.test
 --                   ^^^ constant.other.placeholder.test
 --                        ^^^ constant.other.placeholder.test
---                                            ^^^^^^^^^^^^^^^^^^^ meta.string.regexp.sql - comment
+--                                            ^^^^^^^^^^^^^^^^^^^ - comment
 --                                             ^^^ constant.other.placeholder.test
 --                                                 ^^^ constant.other.placeholder.test
 --                                                     ^^^ constant.other.placeholder.test

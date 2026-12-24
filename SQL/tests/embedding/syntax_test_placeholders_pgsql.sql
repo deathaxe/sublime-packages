@@ -105,16 +105,19 @@ SELECT a FROM t WHERE b = {v};
 -- <like predicate> with placeholders in an <escape string constant> <pattern>
 SELECT a FROM t WHERE b LIKE E'{x}%s--%' AND c;
 -- <- meta.statement.select.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                      ^^^^^^ meta.statement.select.sql - meta.string
+--                                            ^ - meta.statement
 --                                            ^ punctuation.terminator.statement.sql - meta.statement
---                           ^ meta.string.like.sql storage.type.string.sql
---                            ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                           ^ storage.type.string.sql
+--                            ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                             ^^^ constant.other.placeholder.test
 --                                ^^ constant.other.placeholder.test - constant.other.wildcard
---                                  ^^ meta.string.like.sql string.quoted.single.sql - comment
---                                    ^ meta.string.like.sql string.quoted.single.sql constant.other.wildcard.percent.sql
---                                     ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
---                                       ^^^ keyword.operator.logical.sql - meta.string - comment
+--                                  ^^ string.quoted.single.sql - comment
+--                                    ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                     ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                       ^^^ keyword.operator.logical.sql - comment
 
 -- DELETE <placeholder> (without FROM)
 DELETE {t};
@@ -676,21 +679,23 @@ CALL
 -- <posix regex match> with placeholders in the pattern and its groups and sets
 SELECT a ~ '{x}({y}|[{z}])', b ~ E'{v}({w}[{u}])' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
---^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
---             ^^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
---                  ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
---                       ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
---                        ^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
---                                    ^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
---                                        ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
---                                             ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
---                                              ^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--^^^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
+--         ^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--             ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                  ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql meta.set.regexp.sql
+--                       ^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                        ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                         ^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
+--                               ^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                    ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                                        ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                             ^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                                              ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                               ^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
 --                                                      ^ - meta.statement
---         ^^^^^^^^^^^^^^^^ meta.string.regexp.sql
 --          ^^^ constant.other.placeholder.test
 --              ^^^ constant.other.placeholder.test
 --                   ^^^ constant.other.placeholder.test
---                               ^^^^^^^^^^^^^^^^ meta.string.regexp.sql
 --                                 ^^^ constant.other.placeholder.test
 --                                     ^^^ constant.other.placeholder.test
 --                                         ^^^ constant.other.placeholder.test
@@ -707,7 +712,15 @@ SELECT a ~ '(?x){x}(?:{y}#{z}', b ~ '***={v}', c ~ E'***={w}' FROM t;
 --                                                       ^^^ constant.other.placeholder.test
 SELECT a ~ $$(?x){x}(?:{y}#{z}$$, b ~ $$***={v}$$, c ~ $$[{w}](b{u}){p}$$, d SIMILAR TO $${s}(e{t})$$ FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                              ^^^^^^ meta.statement.select.sql - meta.string
+--                                    ^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                               ^^^^^^ meta.statement.select.sql - meta.string
+--                                                     ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                                                       ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                                   ^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                                                          ^ - meta.statement
 --               ^^^ constant.other.placeholder.test
 --                     ^^^ constant.other.placeholder.test
@@ -715,46 +728,71 @@ SELECT a ~ $$(?x){x}(?:{y}#{z}$$, b ~ $$***={v}$$, c ~ $$[{w}](b{u}){p}$$, d SIM
 --                                          ^^^ constant.other.placeholder.test
 --                                                        ^^^ meta.set.regexp.sql constant.other.placeholder.test
 --                                                              ^^^ meta.group.regexp.sql constant.other.placeholder.test
---                                                                  ^^^ meta.string.regexp.sql string.quoted.dollar.sql constant.other.placeholder.test - meta.group.regexp
+--                                                                  ^^^ string.quoted.dollar.sql constant.other.placeholder.test - meta.group.regexp
 --                                                                                        ^^^ constant.other.placeholder.test
 --                                                                                             ^^^ meta.group.regexp.sql constant.other.placeholder.test
 
 -- <similar predicate> with an <escape character> and placeholders in other string constants
 SELECT a SIMILAR TO $$x!%{x}[{y}]({z})$$ ESCAPE '!', b SIMILAR TO E'x!%{u}[{v}]' ESCAPE '!' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---                     ^^ constant.character.escape.sql
---                       ^^^ meta.string.like.sql constant.other.placeholder.test
---                           ^^^ meta.string.like.sql meta.set.regexp.sql constant.other.placeholder.test
---                                ^^^ meta.string.like.sql meta.group.regexp.sql constant.other.placeholder.test
---                                                                   ^^ constant.character.escape.sql
---                                                                     ^^^ meta.string.like.sql constant.other.placeholder.test
---                                                                         ^^^ meta.string.like.sql meta.set.regexp.sql constant.other.placeholder.test
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                      ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                              ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                 ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                ^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                              ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                      ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                         ^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                                                ^ - meta.statement
+--                     ^^ constant.character.escape.sql
+--                       ^^^ constant.other.placeholder.test
+--                           ^^^ meta.set.regexp.sql constant.other.placeholder.test
+--                                ^^^ meta.group.regexp.sql constant.other.placeholder.test
+--                                                                   ^^ constant.character.escape.sql
+--                                                                     ^^^ constant.other.placeholder.test
+--                                                                         ^^^ meta.set.regexp.sql constant.other.placeholder.test
 
 -- <like predicate> with placeholders in Unicode and dollar-quoted <pattern>s
 SELECT a LIKE U&'--/*''{x}%', b LIKE $$--/*{y}%$$ FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                          ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                   ^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                               ^^^^^^^ meta.statement.select.sql - meta.string
 --                                                      ^ - meta.statement
---            ^^^^^^^^^^^^^^ meta.string.like.sql string.quoted.single.sql - comment
+--            ^^^^^^^^^^^^^^ string.quoted.single.sql - comment
 --              ^ punctuation.definition.string.begin.sql
 --                   ^^ constant.character.escape.sql
 --                     ^^^ constant.other.placeholder.test
 --                        ^ constant.other.wildcard.percent.sql
---                                   ^^^^^^^^^^^^ meta.string.like.sql string.quoted.dollar.sql - comment
+--                                   ^^^^^^^^^^^^ string.quoted.dollar.sql - comment
 --                                         ^^^ constant.other.placeholder.test
 --                                            ^ constant.other.wildcard.percent.sql
 
 -- <like predicate> with an <escape character> and placeholders in <escape string constant>s and <dollar-quoted string constant>s
 SELECT a LIKE E'{x}!_' ESCAPE '!', b LIKE $${y}~_$$ ESCAPE '~', c LIKE '{z}#_' ESCAPE '#' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                    ^^^^^^^^ meta.statement.select.sql - meta.string
+--                            ^^^ meta.statement.select.sql meta.string.escape.sql
+--                               ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                        ^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                 ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                         ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                            ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                     ^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                            ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                    ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                       ^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                                              ^ - meta.statement
---              ^^^ meta.string.like.sql constant.other.placeholder.test
+--              ^^^ constant.other.placeholder.test
 --                 ^^ constant.character.escape.sql
---                                          ^^^ meta.string.like.sql constant.other.placeholder.test
+--                                          ^^^ constant.other.placeholder.test
 --                                             ^^ constant.character.escape.sql
---                                                                      ^^^ meta.string.like.sql constant.other.placeholder.test
+--                                                                      ^^^ constant.other.placeholder.test
 --                                                                         ^^ constant.character.escape.sql
 
 -- <block> with placeholders in << <label name> >>, unquoted and delimited

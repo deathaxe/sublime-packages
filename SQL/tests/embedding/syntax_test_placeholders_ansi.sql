@@ -105,12 +105,14 @@ SELECT a FROM t WHERE b = {v};
 -- <similar predicate> with placeholders in groups and sets
 SELECT a FROM t WHERE b SIMILAR TO '{x}%s({y}|%s)[{z}%s]' AND c;
 -- <- meta.statement.select.sql - meta.group.regexp
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
---                                       ^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
---                                               ^^^^^^^ meta.statement.select.sql meta.set.regexp.sql - meta.group.regexp
---                                                      ^^^^^^^ meta.statement.select.sql - meta.set.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
+--                                 ^^^^^^ meta.statement.select.sql meta.string.like.sql - meta.group.regexp
+--                                       ^^^^^^^^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql - meta.set.regexp
+--                                               ^^^^^^^ meta.statement.select.sql meta.string.like.sql meta.set.regexp.sql - meta.group.regexp
+--                                                      ^ meta.statement.select.sql meta.string.like.sql - meta.set.regexp
+--                                                       ^^^^^^ meta.statement.select.sql - meta.set.regexp - meta.string
 --                                                             ^ - meta.statement
---                                 ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                  ^^^ constant.other.placeholder.test - constant.other.wildcard
 --                                     ^^ constant.other.placeholder.test - constant.other.wildcard
 --                                       ^ punctuation.section.group.begin.regexp.sql
@@ -558,13 +560,19 @@ CALL
 -- <XQuery pattern> with placeholders and comment markers
 SELECT a LIKE_REGEX '--/*({x}[{y}])', a LIKE_REGEX 'b' FLAG '{f}' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
---                       ^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
---                           ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
---                                ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
---                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
+--                  ^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                       ^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                           ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                ^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                                 ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                  ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
+--                                                 ^^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--                                                    ^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
+--                                                          ^^^^^ meta.statement.select.sql meta.string.sql - meta.group.regexp
+--                                                               ^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.string
 --                                                                      ^ - meta.statement
---                  ^^^^^^^^^^^^^^^^ meta.string.regexp.sql - comment
+--                  ^^^^^^^^^^^^^^^^ - comment
 --                        ^^^ constant.other.placeholder.test
 --                            ^^^ constant.other.placeholder.test
 --                                                           ^^^ constant.other.placeholder.test
