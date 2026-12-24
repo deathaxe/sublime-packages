@@ -1994,6 +1994,7 @@ contexts:
     # <drop identity property clause> ::= DROP IDENTITY
     # <drop column generation expression clause> ::= DROP EXPRESSION
     # <drop column scope clause> ::= DROP SCOPE <drop behavior>
+    # (IF EXISTS: vendor extension, not ISO)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-column-default-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-default-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-column-not-null-clause
@@ -2004,7 +2005,7 @@ contexts:
     - include: default-clause
     - match: \b{{alter_column_action_targets}}\b
       scope: keyword.other.sql
-      pop: 1
+      set: maybe-if-exists-clause
     # see <alter column data type clause>
     - match: \b(?i:data)\b
       scope: keyword.other.sql

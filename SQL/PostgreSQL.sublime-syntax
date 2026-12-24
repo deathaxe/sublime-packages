@@ -2984,7 +2984,8 @@ contexts:
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-table-rename-action
     # <alter table action> ::= [ NO ] INHERIT <table name> | CLUSTER ON <index name>
-    #   | NO FORCE ROW LEVEL SECURITY | <replica identity clause> | ...
+    #   | NO FORCE ROW LEVEL SECURITY | <replica identity clause>
+    #   | OF <user-defined type name> | NOT OF | <options clause> | ...
     # (ATTACH and DETACH PARTITION: see <alter table statement>)
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:attach)\b
@@ -3002,6 +3003,10 @@ contexts:
     - match: \b(?i:replica)\b
       scope: keyword.other.sql
       push: pgsql-inside-alter-table-replica-action
+    - match: \b(?i:of)\b
+      scope: keyword.other.sql
+      push: expect-user-defined-type-name
+    - include: pgsql-options-clauses
 
   alter-column-action:
     # <alter column action> ::= [ SET DATA ] TYPE <data type> [ COLLATE <collation name> ]
@@ -3010,7 +3015,8 @@ contexts:
     #   | SET STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT }
     #   | SET COMPRESSION <compression method>
     #   | SET ( <attribute option> = <expression> [ , ... ] ) | <reset clause>
-    #   | ADD <identity column specification> | ...
+    #   | ADD <identity column specification> | SET EXPRESSION AS ( <expression> )
+    #   | <options clause> | ...
     # <compression method>, <attribute option> ::= <identifier>
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
@@ -3019,9 +3025,11 @@ contexts:
       push: expect-type
     - match: \b(?i:using)\b
       scope: keyword.other.sql
+      push: conditional-expression
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-column-add-action
+    - include: pgsql-options-clauses
     - include: pgsql-reset-clauses
 
   inside-alter-column-action:
