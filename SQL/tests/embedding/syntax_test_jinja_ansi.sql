@@ -558,6 +558,17 @@ CREATE PROCEDURE p () BEGIN DECLARE /* c */ EXIT HANDLER FOR /* c */ {{ c }} SET
 --                                                                                                                    ^^^^^^^ meta.label-name.sql
 --                                                                                                                           ^ punctuation.terminator.statement.sql
 
+-- output as <sample method>
+SELECT * FROM t TABLESAMPLE /* c */ {{ method }} (5);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                                  ^^^^^^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                                              ^ meta.statement.select.sql - meta.group - meta.interpolation
+--                                               ^^^ meta.statement.select.sql meta.group.sql
+--                                                  ^ - meta.statement - meta.group
+--                                  ^^^^^^^^^^^^ constant.other.sql
+--                                               ^ punctuation.section.group.begin.sql
+
 -- output as graph <element variable>
 SELECT * FROM GRAPH_TABLE (g MATCH (a) ONE ROW PER VERTEX (/* c */ {{ v }}) COLUMNS (a.id)) AS h;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

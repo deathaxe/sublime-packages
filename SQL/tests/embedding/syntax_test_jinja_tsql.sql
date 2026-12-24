@@ -381,6 +381,20 @@ ALTER TABLE t DROP COLUMN {{ a }};
 --                        ^^^^^^^ meta.column-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- SELECT TOP (<placeholder>) a FROM t WHERE a = @<placeholder>;
+SELECT TOP ({{ n }}) a FROM t WHERE a = @{{ b }};
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^ meta.statement.select.sql - meta.group
+--         ^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--          ^^^^^^^ meta.statement.select.sql meta.group.sql meta.interpolation.test
+--                 ^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.interpolation
+--                                       ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                                              ^ - meta.statement - meta.interpolation
+--                 ^ punctuation.section.group.end.sql
+--                                       ^^^^^^^ variable.other.sql
+--                                              ^ punctuation.terminator.statement.sql
+
 -- output as <cursor name>
 DECLARE {{ c }} CURSOR FOR SELECT a FROM t;
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.interpolation
@@ -1000,6 +1014,16 @@ CREATE WORKLOAD GROUP g USING /* c */ {{ p }}, EXTERNAL ep;
 --                                                        ^ - meta.statement
 --                                    ^^^^^^^ meta.workload-group.sql meta.other-name.sql
 --                                           ^ meta.workload-group.sql punctuation.separator.sequence.sql
+
+-- DECLARE @<placeholder> AS INT;
+DECLARE @{{ a }} AS INT;
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.interpolation
+--^^^^^^^ meta.statement.declare.sql - meta.interpolation
+--       ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
+--              ^^^^^^^ meta.statement.declare.sql - meta.interpolation
+--                     ^ - meta.statement
+--       ^^^^^^^ variable.other.declaration.sql
+--               ^^ keyword.operator.assignment.as.sql
 
 -- DROP SERVER AUDIT SPECIFICATION <placeholder>; (comments before names)
 DROP /* c */ SERVER /* c */ AUDIT /* c */ SPECIFICATION /* c */ {{ HIPAA_Audit_Specification }};

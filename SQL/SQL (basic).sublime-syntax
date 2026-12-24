@@ -11134,7 +11134,7 @@ variables:
   non_reserved_begin: (?:(?=\W)|\b(?!{{reserved}}\b)|\B(?=_[[:alpha:]]))
 
   simple_identifier: (?:{{simple_identifier_start}}{{simple_identifier_char}}*)
-  simple_identifier_begin: (?={{simple_identifier_start}})
+  simple_identifier_begin: (?={{simple_identifier_start}}|{{interpolation_start}})
   simple_identifier_break: (?!{{simple_identifier_char}})
   simple_identifier_start: '[[:alpha:]_]'
   simple_identifier_char: '[[:alnum:]_]'

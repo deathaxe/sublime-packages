@@ -6398,7 +6398,7 @@ variables:
     | hour(?: _minute | _second  | _microsecond )? | minute(?: _second | _microsecond )?
     | second(?: _microsecond )? | quarter | month | week )
   # see <user variable>
-  user_variable_begin: '@(?={{single_quote}}|{{double_quote}}|{{backtick_quote}}|\w)'
+  user_variable_begin: '@(?={{single_quote}}|{{double_quote}}|{{backtick_quote}}|\w|{{interpolation_start}})'
 
 ###[ FUNCTIONS ]###############################################################
 

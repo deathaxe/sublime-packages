@@ -379,6 +379,26 @@ SELECT a FROM t WHERE a LIKE '%{{ x }}\_%' AND b LIKE '%{{ y }}!%' ESCAPE '!';
 --                                                      ^^^^^^^ string.quoted.single.sql
 --                                                             ^^ string.quoted.single.sql constant.character.escape.sql
 
+-- outputs as <user variable>s
+SET @{{ a }} = {{ x }}, @b_{{ i }} := @{{ c }};
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.interpolation
+-- ^^ meta.statement.set.sql - meta.interpolation
+--   ^^^^^^^ meta.statement.set.sql meta.interpolation.test
+--          ^^^ meta.statement.set.sql - meta.interpolation
+--             ^^^^^^^ meta.statement.set.sql meta.interpolation.test
+--                    ^^^^^ meta.statement.set.sql - meta.interpolation
+--                         ^^^^^^^ meta.statement.set.sql meta.interpolation.test
+--                                ^^^^^ meta.statement.set.sql - meta.interpolation
+--                                     ^^^^^^^ meta.statement.set.sql meta.interpolation.test
+--                                            ^ - meta.statement - meta.interpolation
+--   ^^^^^^^ variable.other.sql
+--           ^ keyword.operator.assignment.sql
+--                    ^ punctuation.separator.sequence.sql
+--                         ^^^^^^^ variable.other.sql
+--                                 ^^ keyword.operator.assignment.sql
+--                                     ^^^^^^^ variable.other.sql
+--                                            ^ punctuation.terminator.statement.sql
+
 -- outputs in names of <system variable>s
 SET SESSION v_{{ x }} = {{ y }};
 -- <- meta.statement.set.sql keyword.other.verb.sql - meta.interpolation
