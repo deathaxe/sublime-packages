@@ -2117,6 +2117,7 @@ contexts:
     - include: mysql-set-password
     - include: mysql-set-role
     - include: mysql-set-names-target
+    - include: mysql-set-resource-group
     - match: \b{{variable_scope_modifiers}}\b
       scope: storage.modifier.mysql
       set: mysql-maybe-set-scope-target
@@ -2242,6 +2243,22 @@ contexts:
     - match: \b(?i:random)\b
       scope: storage.modifier.mysql
       pop: 1
+    - include: else-pop
+
+  mysql-set-resource-group:
+    # <set resource group statement> ::= SET RESOURCE GROUP <group name>
+    #   [ FOR <thread id> [ , ... ] ]
+    # <thread id> ::= <unsigned integer>
+    # (the thread list is left to the enclosing statement)
+    # https://dev.mysql.com/doc/refman/26.10/en/set-resource-group.html
+    - match: \b(?i:resource)\b(?=\s+(?i:group)\b|\s*$)
+      scope: variable.parameter.sql
+      set: mysql-maybe-set-resource-group-keyword
+
+  mysql-maybe-set-resource-group-keyword:
+    - match: \b(?i:group)\b
+      scope: variable.parameter.sql
+      set: maybe-other-name
     - include: else-pop
 
   mysql-set-role:

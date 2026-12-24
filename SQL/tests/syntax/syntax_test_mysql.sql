@@ -24388,6 +24388,54 @@ SET GLOBAL general_log = OFF;
 --                          ^ - meta.statement
 --                       ^^^ constant.language.sql
 
+-- SET RESOURCE GROUP <group name> [ FOR <thread id> [ , ... ] ]
+SET RESOURCE GROUP rg1;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                    ^ - meta.statement
+--  ^^^^^^^^ variable.parameter.sql
+--           ^^^^^ variable.parameter.sql
+--                 ^^^ meta.other-name.sql
+SET RESOURCE
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^ meta.statement.set.sql
+--  ^^^^^^^^ variable.parameter.sql
+    GROUP
+-- <- meta.statement.set.sql
+-- ^^^^^^ meta.statement.set.sql
+--  ^^^^^ variable.parameter.sql
+    rg2 FOR 14, 78;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^ meta.other-name.sql
+--      ^^^ keyword.other.sql
+--          ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--            ^ punctuation.separator.sequence.sql
+SET resource = 1;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^ meta.statement.set.sql
+--              ^ - meta.statement
+--  ^^^^^^^^ - variable.parameter
+
+-- SET RESOURCE GROUP (incomplete)
+SET RESOURCE GROUP;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+SET RESOURCE
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^ meta.statement.set.sql
+--  ^^^^^^^^ variable.parameter.sql
+    ;
+-- <- meta.statement.set.sql
+-- ^ meta.statement.set.sql
+--  ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SHOW statements
 -- ----------------------------------------------------------------------------
