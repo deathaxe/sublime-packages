@@ -11403,7 +11403,7 @@ variables:
   with_clause_words: (?i:rollup|cube|ties)
   # keywords which can't be table aliases
   table_alias_end: |-
-    (?xi: natural | using | tablesample | match_recognize
+    (?xi: into | natural | using | tablesample | match_recognize
     # WITH is reserved and starts a clause, e.g. WITH CHECK OPTION
     | with
     # FOR <name> AS <query> DO ... (SQL/PSM)
@@ -11423,8 +11423,8 @@ variables:
   additional_statement_begin: (?!)
   # reserved words starting a clause, a join or a set operation
   clause_begin: |-
-    (?xi: cross | except | fetch | from | full | group | inner | intersect | join | left | limit
-    | natural | offset | on | order | outer | returning | right | union | where | window )
+    (?xi: cross | except | fetch | from | full | group | having | inner | intersect | join | left
+    | limit | natural | offset | on | order | outer | returning | right | union | where | window )
   # keywords starting a new statement, which terminate INSERT, UPDATE and DELETE statements
   dml_statement_end: |-
     (?xi: (?! select\b | set\b | update\s+{{simple_identifier}}\s*= | {{statement_keyword_functions}} )

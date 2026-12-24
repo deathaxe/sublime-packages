@@ -20811,6 +20811,19 @@ SELECT a INTO FROM t;
 --            ^^^^ keyword.other.sql - variable
 --                 ^ meta.table-name.sql
 
+-- SELECT * FROM <table name> HAVING <search condition>
+SELECT * FROM t HAVING count(*) > 1;
+--            ^ meta.table-name.sql
+--              ^^^^^^ meta.statement.select.sql keyword.other.sql - meta.alias
+--                     ^^^^^ meta.function-call.sql support.function.aggregate.sql
+
+-- SELECT * FROM <table name> INTO <target specification>
+SELECT * FROM t INTO x;
+--            ^ meta.table-name.sql
+--              ^^^^ meta.statement.select.sql keyword.other.sql - meta.alias
+--                   ^ variable.other.sql
+--                    ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
