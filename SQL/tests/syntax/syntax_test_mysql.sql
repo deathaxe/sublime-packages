@@ -936,7 +936,7 @@ SELECT a & '1' 'x', b | 2 'x', ~'3' y, a << c 'z', a && '5', 6 ^ c 'w';
 --                                                                 ^^^ meta.alias.column.sql
 
 -- <function call> ::= INSERT ( ... ) | TRUNCATE ( ... ) | MOD ( ... ) | DEFAULT ( <column name> )
---   (functions named like keywords); INTERVAL ( ... ) is scoped like <temporal interval>
+--   (functions named like keywords); INTERVAL ( <n>, ... ) is the <interval function>
 SELECT INSERT('abc', 1, 1, 'x'), TRUNCATE(1.5, 1), MOD(YEAR(a), 4), INTERVAL(3, 1, 2), DEFAULT(a);
 -- <- meta.statement.select.sql - meta.function-call
 -- ^^^^ meta.statement.select.sql - meta.function-call
@@ -951,14 +951,14 @@ SELECT INSERT('abc', 1, 1, 'x'), TRUNCATE(1.5, 1), MOD(YEAR(a), 4), INTERVAL(3, 
 --                                                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql - meta.group meta.group
 --                                                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
 --                                                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.function-call - meta.group meta.group
---                                                                ^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                                          ^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
---                                                                                   ^^ meta.statement.select.sql - meta.group - meta.function-call
+--                                                                ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                  ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--                                                                          ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                   ^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                     ^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
 --                                                                                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                                                                                               ^ - meta.statement - meta.function-call - meta.group
---                                                                  ^^^^^^^^ storage.type.interval.sql - support
---                                                                          ^ punctuation.section.group.begin.sql
+--                                                                          ^ punctuation.section.arguments.begin.sql
 --                                                                                            ^ punctuation.section.arguments.begin.sql
 
 -- <function call> in a <search condition> (no statement starts at INSERT ( or TRUNCATE ()
@@ -24251,6 +24251,97 @@ SELECT REGEXP_LIKE(a, 'x', 'i#'), REGEXP_LIKE(a, 'y', "m#/*") FROM t;
 --                                                    ^ punctuation.definition.string.begin.sql
 --                                                         ^ punctuation.definition.string.end.sql
 --                                                            ^^^^ keyword.other.sql
+
+-- <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
+SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a DAY FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--             ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                        ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                   ^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                          ^^^^^^ meta.statement.select.sql - meta.group - meta.function-call
+--                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
+--                                                             ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                 ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                        ^ - meta.statement
+--             ^ punctuation.section.arguments.begin.sql
+--                ^ punctuation.separator.arguments.sql
+--                          ^^^^^^^^ storage.type.interval.sql
+--                                      ^ keyword.operator.arithmetic.sql
+--                                           ^^^ keyword.other.unit.sql
+--                                                ^^^^^^^^ support.function.sql
+--                                                                   ^^^^^^^^ storage.type.interval.sql
+--                                                                              ^^^ keyword.other.unit.sql
+--                                                                                  ^^^^ keyword.other.sql
+SELECT INTERVAL
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql
+    (23,
+    1) FROM t;
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--    ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--           ^ - meta.statement
+--     ^^^^ keyword.other.sql
+SELECT INTERVAL -- unit
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--     ^^^^^^^^ storage.type.interval.sql
+    1 DAY;
+-- <- meta.statement.select.sql
+-- ^^^^^^ meta.statement.select.sql
+--       ^ - meta.statement
+--    ^^^ keyword.other.unit.sql
+SELECT INTERVAL (INTERVAL(1, 2) + 1) DAY, INTERVAL (SELECT 1, 2) DAY FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--              ^ meta.statement.select.sql meta.group.sql - meta.function-call
+--               ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql support.function.sql - meta.group meta.group
+--                       ^^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                             ^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.group meta.group
+--                                  ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                 ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--                                                  ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                                                             ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--                                                              ^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                         ^ - meta.statement
+--     ^^^^^^^^ storage.type.interval.sql
+--                                   ^^^ keyword.other.unit.sql
+--                                        ^^^^^^^^ storage.type.interval.sql
+--                                                               ^^^ keyword.other.unit.sql
+
+-- <interval function> (incomplete)
+SELECT INTERVAL (1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--              ^^ meta.statement.select.sql meta.group.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+--     ^^^^^^^^ storage.type.interval.sql
+SELECT INTERVAL (1,;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement - meta.function-call - meta.group
+--     ^^^^^^^^ support.function.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- <temporal interval> with a bracketed <expression>
+SELECT a FROM t GROUP BY INTERVAL (1) YEAR;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                ^^^ meta.statement.select.sql meta.group.sql
+--                                   ^^^^^ meta.statement.select.sql - meta.group
+--                                        ^ - meta.statement
+--                                ^ punctuation.section.group.begin.sql
+--                                    ^^^^ keyword.other.unit.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

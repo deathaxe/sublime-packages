@@ -5584,11 +5584,43 @@ contexts:
 
   mysql-intervals:
     # <temporal interval> ::= INTERVAL <expression> <unit>
+    # <interval function> ::= INTERVAL ( <expression> , <expression> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
-    # (the INTERVAL() function is scoped alike: a comma, maybe lines later, tells them apart)
+    # https://dev.mysql.com/doc/refman/26.10/en/comparison-operators.html#function_interval
+    # (a comma in the bracket, maybe lines later, makes it the function)
+    - match: (?=\b(?i:interval)\b)
+      branch_point: mysql-interval
+      branch:
+        - mysql-temporal-interval
+        - mysql-interval-function
+
+  mysql-interval-function:
+    # see <interval function>
+    - match: \b(?i:interval)\b
+      scope: support.function.sql
+      set: maybe-function-call-argument-list
+
+  mysql-temporal-interval:
+    # see <temporal interval>
     - match: \b(?i:interval)\b
       scope: storage.type.interval.sql
-      push: mysql-maybe-interval-value
+      set: mysql-maybe-temporal-interval-group
+
+  mysql-maybe-temporal-interval-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - mysql-maybe-interval-value
+        - mysql-inside-temporal-interval-group
+        - maybe-statement
+    - match: (?=\S)
+      set: mysql-maybe-interval-value
+
+  mysql-inside-temporal-interval-group:
+    - meta_scope: meta.group.sql
+    - match: ','
+      fail: mysql-interval
+    - include: inside-group
 
   mysql-maybe-interval-value:
     # see <temporal interval>: an <expression> up to its <unit> (also of EVERY)
