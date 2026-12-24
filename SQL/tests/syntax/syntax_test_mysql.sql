@@ -5671,6 +5671,35 @@ BEGIN
 --    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- BINLOG statements
+-- ----------------------------------------------------------------------------
+
+-- BINLOG <string literal>
+BINLOG 'fDnq/Q==';
+-- <- meta.statement.binlog.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^ meta.statement.binlog.sql
+--               ^ - meta.statement
+--     ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+BINLOG
+-- <- meta.statement.binlog.sql keyword.other.verb.sql
+-- ^^^ meta.statement.binlog.sql
+    "abc";
+-- <- meta.statement.binlog.sql
+-- ^^^^^^ meta.statement.binlog.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^ meta.string.sql string.quoted.double.sql
+
+-- BINLOG (incomplete)
+BINLOG;
+-- <- meta.statement.binlog.sql keyword.other.verb.sql
+-- ^^^ meta.statement.binlog.sql
+--    ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- CALL statements
 -- ----------------------------------------------------------------------------
 

@@ -2584,6 +2584,18 @@ contexts:
       set:
         - mysql-inside-help-statement
         - maybe-single-string
+    # <binlog statement> ::= BINLOG <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/binlog.html
+    - match: \b(?i:binlog)\b
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-binlog-statement
+        - maybe-single-string
+
+  mysql-inside-binlog-statement:
+    # see <binlog statement>
+    - meta_scope: meta.statement.binlog.sql
+    - include: pop-before-statement-end
 
   mysql-inside-clone-statement:
     - meta_scope: meta.statement.clone.sql
