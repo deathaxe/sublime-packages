@@ -119,7 +119,7 @@ contexts:
       branch:
         - pgsql-maybe-create-foreign-data-wrapper-type
         - pgsql-maybe-create-foreign-table
-        - pgsql-maybe-create-foreign-other
+        - pgsql-maybe-foreign-keyword
     - match: \b(?i:materialized)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: pgsql-maybe-create-materialized-view
@@ -153,12 +153,6 @@ contexts:
     - match: (?=\S)
       fail: pgsql-create-foreign
 
-  pgsql-maybe-create-foreign-other:
-    - match: \b(?i:foreign)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
   pgsql-maybe-create-foreign-table:
     - match: \b(?i:foreign)\b
       scope: meta.table.sql keyword.other.noun.sql
@@ -187,6 +181,12 @@ contexts:
     - match: \b(?i:search)\b
       scope: keyword.other.noun.sql
     - include: pgsql-create-text-search
+    - include: else-pop
+
+  pgsql-maybe-foreign-keyword:
+    - match: \b(?i:foreign)\b
+      scope: keyword.other.noun.sql
+      pop: 1
     - include: else-pop
 
   inside-create-with-clause:
@@ -1745,7 +1745,7 @@ contexts:
       branch:
         - pgsql-maybe-drop-foreign-data-wrapper-type
         - pgsql-maybe-drop-foreign-table
-        - pgsql-maybe-drop-foreign-other
+        - pgsql-maybe-foreign-keyword
     - match: \b(?i:materialized)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: pgsql-maybe-drop-materialized-view
@@ -1767,12 +1767,6 @@ contexts:
     - include: pgsql-drop-foreign-data-wrapper
     - match: (?=\S)
       fail: pgsql-drop-foreign
-
-  pgsql-maybe-drop-foreign-other:
-    - match: \b(?i:foreign)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   pgsql-maybe-drop-foreign-table:
     - match: \b(?i:foreign)\b
@@ -2271,7 +2265,7 @@ contexts:
       branch:
         - pgsql-maybe-alter-foreign-data-wrapper-type
         - pgsql-maybe-alter-foreign-table
-        - pgsql-maybe-alter-foreign-other
+        - pgsql-maybe-foreign-keyword
     - match: \b(?i:materialized)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: pgsql-maybe-alter-materialized-view
@@ -2296,12 +2290,6 @@ contexts:
     - include: pgsql-alter-foreign-data-wrapper
     - match: (?=\S)
       fail: pgsql-alter-foreign
-
-  pgsql-maybe-alter-foreign-other:
-    - match: \b(?i:foreign)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   pgsql-maybe-alter-foreign-table:
     - match: \b(?i:foreign)\b

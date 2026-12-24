@@ -101,7 +101,7 @@ contexts:
       branch:
         - tsql-maybe-create-server-audit
         - tsql-maybe-create-server-role
-        - tsql-maybe-create-server-other
+        - tsql-maybe-server-keyword
     - match: \b(?i:application)\b
       scope: meta.role.sql keyword.other.noun.sql
       set: tsql-maybe-create-application-role
@@ -216,12 +216,6 @@ contexts:
     - match: (?=\S)
       fail: tsql-create-server
 
-  tsql-maybe-create-server-other:
-    - match: \b(?i:server)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
   tsql-maybe-create-server-role:
     - match: \b(?i:server)\b
       scope: meta.role.sql keyword.other.noun.sql
@@ -241,6 +235,12 @@ contexts:
       scope: keyword.other.noun.sql
     - include: create-index
     - include: tsql-create-xml
+    - include: else-pop
+
+  tsql-maybe-server-keyword:
+    - match: \b(?i:server)\b
+      scope: keyword.other.noun.sql
+      pop: 1
     - include: else-pop
 
   inside-create-with-clause:
@@ -1030,7 +1030,7 @@ contexts:
       branch:
         - tsql-maybe-create-event-notification
         - tsql-maybe-create-event-session
-        - tsql-maybe-create-event-other
+        - tsql-maybe-event-keyword
 
   tsql-maybe-create-event-notification:
     - match: \b(?i:event)\b
@@ -1089,12 +1089,6 @@ contexts:
       scope: storage.modifier.tsql
       pop: 1
     - include: inside-with-clause
-
-  tsql-maybe-create-event-other:
-    - match: \b(?i:event)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   tsql-maybe-create-event-session:
     - match: \b(?i:event)\b
@@ -1218,6 +1212,12 @@ contexts:
     - include: literals-and-variables
     - include: else-pop
 
+  tsql-maybe-event-keyword:
+    - match: \b(?i:event)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
 ###[ DDL CREATE EXTERNAL STATEMENTS ]##########################################
 
   tsql-create-external:
@@ -1234,7 +1234,7 @@ contexts:
         - tsql-maybe-create-external-library
         - tsql-maybe-create-external-model
         - tsql-maybe-create-external-resource-pool
-        - tsql-maybe-create-external-other
+        - tsql-maybe-external-keyword
 
   tsql-maybe-create-external-data-source:
     - match: \b(?i:external)\b
@@ -1332,12 +1332,6 @@ contexts:
     - match: (?=\S)
       fail: tsql-create-external
 
-  tsql-maybe-create-external-other:
-    - match: \b(?i:external)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
   tsql-maybe-create-external-resource-pool:
     - match: \b(?i:external)\b
       scope: meta.resource-pool.sql keyword.other.noun.sql
@@ -1363,6 +1357,12 @@ contexts:
     - include: create-table
     - match: (?=\S)
       fail: tsql-create-external
+
+  tsql-maybe-external-keyword:
+    - match: \b(?i:external)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL CREATE FILE FORMAT STATEMENTS ]#######################################
 
@@ -1406,7 +1406,7 @@ contexts:
         - tsql-maybe-create-fulltext-catalog
         - tsql-maybe-create-fulltext-index
         - tsql-maybe-create-fulltext-stoplist
-        - tsql-maybe-create-fulltext-other
+        - tsql-maybe-fulltext-keyword
 
   tsql-maybe-create-fulltext-catalog:
     - match: \b(?i:fulltext)\b
@@ -1445,12 +1445,6 @@ contexts:
     - match: (?=\S)
       fail: tsql-create-fulltext
 
-  tsql-maybe-create-fulltext-other:
-    - match: \b(?i:fulltext)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
   tsql-maybe-create-fulltext-stoplist:
     - match: \b(?i:fulltext)\b
       scope: meta.fulltext-stoplist.sql keyword.other.noun.sql
@@ -1472,6 +1466,12 @@ contexts:
         - expect-other-creation-name
     - match: (?=\S)
       fail: tsql-create-fulltext
+
+  tsql-maybe-fulltext-keyword:
+    - match: \b(?i:fulltext)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL CREATE FULLTEXT STOPLIST STATEMENTS ]#################################
 
@@ -2152,7 +2152,7 @@ contexts:
       branch:
         - tsql-maybe-create-partition-object-function
         - tsql-maybe-create-partition-object-scheme
-        - tsql-maybe-create-partition-object-other
+        - tsql-maybe-partition-keyword
 
   tsql-maybe-create-partition-object-function:
     - match: \b(?i:partition)\b
@@ -2176,12 +2176,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.partition-function.sql
     - include: immediately-pop
-
-  tsql-maybe-create-partition-object-other:
-    - match: \b(?i:partition)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   tsql-maybe-create-partition-object-scheme:
     - match: \b(?i:partition)\b
@@ -2264,6 +2258,12 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.partition-scheme.sql
     - include: immediately-pop
+
+  tsql-maybe-partition-keyword:
+    - match: \b(?i:partition)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
 
 ###[ DDL CREATE QUEUE STATEMENTS ]#############################################
 
@@ -3104,7 +3104,7 @@ contexts:
       branch:
         - tsql-maybe-create-workload-classifier
         - tsql-maybe-create-workload-group
-        - tsql-maybe-create-workload-other
+        - tsql-maybe-workload-keyword
 
   tsql-maybe-create-workload-classifier:
     - match: \b(?i:workload)\b
@@ -3208,7 +3208,7 @@ contexts:
     - meta_scope: meta.workload-group.sql
     - include: immediately-pop
 
-  tsql-maybe-create-workload-other:
+  tsql-maybe-workload-keyword:
     - match: \b(?i:workload)\b
       scope: keyword.other.noun.sql
       pop: 1
@@ -3360,7 +3360,7 @@ contexts:
         - tsql-maybe-drop-fulltext-catalog
         - tsql-maybe-drop-fulltext-index
         - tsql-maybe-drop-fulltext-stoplist
-        - tsql-maybe-drop-fulltext-other
+        - tsql-maybe-fulltext-keyword
     - match: (?=\b(?i:database)\b)
       pop: 1
       branch_point: tsql-drop-database
@@ -3375,7 +3375,7 @@ contexts:
       branch:
         - tsql-maybe-drop-server-audit
         - tsql-maybe-drop-server-role
-        - tsql-maybe-drop-server-other
+        - tsql-maybe-server-keyword
     - match: \b(?i:application)\b
       scope: meta.role.sql keyword.other.noun.sql
       set: tsql-maybe-drop-application-role
@@ -3483,12 +3483,6 @@ contexts:
     - match: (?=\S)
       fail: tsql-drop-fulltext
 
-  tsql-maybe-drop-fulltext-other:
-    - match: \b(?i:fulltext)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
   tsql-maybe-drop-fulltext-stoplist:
     - match: \b(?i:fulltext)\b
       scope: meta.fulltext-stoplist.sql keyword.other.noun.sql
@@ -3518,12 +3512,6 @@ contexts:
     - include: tsql-drop-audit
     - match: (?=\S)
       fail: tsql-drop-server
-
-  tsql-maybe-drop-server-other:
-    - match: \b(?i:server)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   tsql-maybe-drop-server-role:
     - match: \b(?i:server)\b
@@ -3767,7 +3755,7 @@ contexts:
       branch:
         - tsql-maybe-drop-event-notification
         - tsql-maybe-drop-event-session
-        - tsql-maybe-drop-event-other
+        - tsql-maybe-event-keyword
 
   tsql-maybe-drop-event-notification:
     - match: \b(?i:event)\b
@@ -3786,12 +3774,6 @@ contexts:
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-drop-event
-
-  tsql-maybe-drop-event-other:
-    - match: \b(?i:event)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   tsql-maybe-drop-event-session:
     - match: \b(?i:event)\b
@@ -3835,7 +3817,7 @@ contexts:
         - tsql-maybe-drop-external-library
         - tsql-maybe-drop-external-model
         - tsql-maybe-drop-external-resource-pool
-        - tsql-maybe-drop-external-other
+        - tsql-maybe-external-keyword
 
   tsql-maybe-drop-external-data-source:
     - match: \b(?i:external)\b
@@ -3931,12 +3913,6 @@ contexts:
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-drop-external
-
-  tsql-maybe-drop-external-other:
-    - match: \b(?i:external)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   tsql-maybe-drop-external-resource-pool:
     - match: \b(?i:external)\b
@@ -4310,7 +4286,7 @@ contexts:
       branch:
         - tsql-maybe-drop-workload-classifier
         - tsql-maybe-drop-workload-group
-        - tsql-maybe-drop-workload-other
+        - tsql-maybe-workload-keyword
 
   tsql-maybe-drop-workload-classifier:
     - match: \b(?i:workload)\b
@@ -4347,12 +4323,6 @@ contexts:
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-drop-workload
-
-  tsql-maybe-drop-workload-other:
-    - match: \b(?i:workload)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
 ###[ DDL DROP XML SCHEMA COLLECTION STATEMENTS ]###############################
 
@@ -4441,7 +4411,7 @@ contexts:
         - tsql-maybe-alter-server-audit
         - tsql-maybe-alter-server-role
         - tsql-maybe-alter-server-configuration
-        - tsql-maybe-alter-server-other
+        - tsql-maybe-server-keyword
     - match: \b(?i:application)\b
       scope: meta.role.sql keyword.other.noun.sql
       set: tsql-maybe-alter-application-role
@@ -4574,12 +4544,6 @@ contexts:
     - match: (?=\S)
       fail: tsql-alter-server
 
-  tsql-maybe-alter-server-other:
-    - match: \b(?i:server)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
   tsql-maybe-alter-server-role:
     - match: \b(?i:server)\b
       scope: meta.role.sql keyword.other.noun.sql
@@ -4624,7 +4588,7 @@ contexts:
       branch:
         - tsql-maybe-partition-object-function
         - tsql-maybe-partition-object-scheme
-        - tsql-maybe-partition-object-other
+        - tsql-maybe-partition-keyword
 
   tsql-maybe-partition-object-function:
     - match: \b(?i:partition)\b
@@ -4643,12 +4607,6 @@ contexts:
         - maybe-other-name
     - match: (?=\S)
       fail: tsql-partition-object
-
-  tsql-maybe-partition-object-other:
-    - match: \b(?i:partition)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   tsql-maybe-partition-object-scheme:
     - match: \b(?i:partition)\b
@@ -5117,7 +5075,7 @@ contexts:
         - tsql-maybe-alter-external-library
         - tsql-maybe-alter-external-model
         - tsql-maybe-alter-external-resource-pool
-        - tsql-maybe-alter-external-other
+        - tsql-maybe-external-keyword
 
   tsql-maybe-alter-external-data-source:
     - match: \b(?i:external)\b
@@ -5205,12 +5163,6 @@ contexts:
     - match: (?=\S)
       fail: tsql-alter-external
 
-  tsql-maybe-alter-external-other:
-    - match: \b(?i:external)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
   tsql-maybe-alter-external-resource-pool:
     - match: \b(?i:external)\b
       scope: meta.resource-pool.sql keyword.other.noun.sql
@@ -5239,7 +5191,7 @@ contexts:
         - tsql-maybe-alter-fulltext-catalog
         - tsql-maybe-alter-fulltext-index
         - tsql-maybe-alter-fulltext-stoplist
-        - tsql-maybe-alter-fulltext-other
+        - tsql-maybe-fulltext-keyword
 
   tsql-maybe-alter-fulltext-catalog:
     - match: \b(?i:fulltext)\b
@@ -5280,12 +5232,6 @@ contexts:
         - tsql-inside-alter-fulltext-index-statement
     - match: (?=\S)
       fail: tsql-alter-fulltext
-
-  tsql-maybe-alter-fulltext-other:
-    - match: \b(?i:fulltext)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   tsql-maybe-alter-fulltext-stoplist:
     - match: \b(?i:fulltext)\b
