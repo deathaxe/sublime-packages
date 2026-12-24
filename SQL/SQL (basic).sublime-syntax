@@ -39,6 +39,12 @@ contexts:
     - include: expressions-or-column-names
     - include: reserved-words
 
+  maybe-group-statement:
+    # the statement of a bracket, if it begins with one: a query or a data change statement
+    # (the verbs of other statements are names there: `(comment)`, `(start)`)
+    - include: dml-statement
+    - include: maybe-query-expression-group
+
   maybe-query-statement:
     - include: table-statement
     - include: values-clause
@@ -758,7 +764,7 @@ contexts:
         - maybe-create-query-option-list
         - maybe-query-tail
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
     - match: (?=\S)
       set: inside-create-common-statement
 
@@ -2364,7 +2370,7 @@ contexts:
     - match: (?=\b{{subquery_begin}}\b|\()
       set:
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
     - match: (?=\S)
       set: inside-column-name-list
 
@@ -7088,12 +7094,12 @@ contexts:
       push:
         - maybe-after-group
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
 
   group:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: [inside-group, maybe-statement]
+      set: [inside-group, maybe-group-statement]
 
   inside-group:
     - meta_scope: meta.group.sql
@@ -7155,7 +7161,7 @@ contexts:
     - match: ''
       set:
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
 
   inside-query-expression-group-start:
     # a query or a bracket holding one (the query continues after the bracket)
@@ -7164,7 +7170,7 @@ contexts:
       set:
         - maybe-query-expression-tail
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
@@ -7270,7 +7276,7 @@ contexts:
       set:
         - maybe-table-alias
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
 
   maybe-table-alias:
     # <correlation or recognition> ::= [ AS ] <table alias>
@@ -7846,7 +7852,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
         - inside-like-pattern-slash-escape
     - include: pattern-operands
 
@@ -7910,7 +7916,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
         - inside-like-pattern-unknown-escape
     - include: pattern-operands
 
@@ -7982,7 +7988,7 @@ contexts:
       push:
         - maybe-pattern-concatenation
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
         - inside-like-pattern
     - include: pattern-operands
 
@@ -8237,7 +8243,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
         - inside-similar-pattern-caret-escape
     - include: pattern-operands
 
@@ -8308,7 +8314,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
         - inside-similar-pattern-slash-escape
     - include: pattern-operands
 
@@ -8339,7 +8345,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
         - inside-similar-pattern-unknown-escape
     - include: pattern-operands
 
@@ -8369,7 +8375,7 @@ contexts:
       push:
         - maybe-pattern-concatenation
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
         - inside-similar-pattern
     - include: pattern-operands
 

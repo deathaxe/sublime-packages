@@ -573,7 +573,7 @@ contexts:
       set:
         - maybe-query-tail
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
     - match: (?=\S)
       fail: mysql-create-table-group
 
@@ -5362,7 +5362,7 @@ contexts:
       set:
         - maybe-table-alias
         - inside-group
-        - maybe-statement
+        - maybe-group-statement
     # table reference list
     - match: (?=\S)
       set: mysql-inside-table-reference-list
@@ -5691,7 +5691,7 @@ contexts:
       set:
         - mysql-maybe-interval-value
         - mysql-inside-temporal-interval-group
-        - maybe-statement
+        - maybe-group-statement
     - match: (?=\S)
       set: mysql-maybe-interval-value
 

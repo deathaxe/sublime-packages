@@ -5865,7 +5865,7 @@ contexts:
   pgsql-maybe-like-array-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: [pgsql-inside-like-array-group, maybe-statement]
+      set: [pgsql-inside-like-array-group, maybe-group-statement]
     - include: else-pop
 
   pgsql-inside-like-array-group:
@@ -6432,7 +6432,7 @@ contexts:
   pgsql-maybe-regexp-array-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: [pgsql-inside-regexp-array-group, maybe-statement]
+      set: [pgsql-inside-regexp-array-group, maybe-group-statement]
     - include: else-pop
 
   pgsql-inside-regexp-array-group:

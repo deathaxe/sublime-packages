@@ -31746,6 +31746,24 @@ SELECT a & b | c ^ ~d, e << 1 >> 2;
 --                       ^^ keyword.operator.bitwise.sql
 --                            ^^ keyword.operator.bitwise.sql
 
+-- SELECT ( <column name> ) , ... (columns named like the verb of a statement)
+SELECT (move), (send), f(start) FROM t;
+-- <- meta.statement.select.sql - meta.group
+--^^^^^ meta.statement.select.sql - meta.group
+--     ^^^^^^ meta.statement.select.sql meta.group.sql
+--           ^^ meta.statement.select.sql - meta.group
+--             ^^^^^^ meta.statement.select.sql meta.group.sql
+--                   ^^ meta.statement.select.sql - meta.group - meta.function-call
+--                     ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                      ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                             ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                    ^ - meta.statement
+--      ^^^^ meta.column-name.sql - keyword
+--              ^^^^ meta.column-name.sql - keyword
+--                       ^^^^^ meta.column-name.sql - keyword
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------

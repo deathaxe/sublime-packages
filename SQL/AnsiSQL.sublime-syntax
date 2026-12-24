@@ -1147,7 +1147,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       set:
         - inside-table-argument-group
-        - maybe-statement
+        - maybe-group-statement
     - include: else-pop
 
   inside-table-argument-group:

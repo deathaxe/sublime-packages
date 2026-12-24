@@ -25774,6 +25774,24 @@ SELECT * FROM (TABLE t) AS x WHERE a IN (TABLE u);
 --                                       ^^^^^ keyword.other.verb.sql
 --                                             ^ meta.table-name.sql
 
+-- SELECT ( <column name> ) , ... (columns named like the verb of a statement)
+SELECT (comment), (help), f(flush) FROM t;
+-- <- meta.statement.select.sql - meta.group
+-- ^^^^ meta.statement.select.sql - meta.group
+--     ^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--              ^^ meta.statement.select.sql - meta.group
+--                ^^^^^^ meta.statement.select.sql meta.group.sql
+--                      ^^ meta.statement.select.sql - meta.group - meta.function-call
+--                        ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                         ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                       ^ - meta.statement
+--      ^^^^^^^ meta.column-name.sql - keyword
+--                 ^^^^ meta.column-name.sql - keyword
+--                          ^^^^^ meta.column-name.sql - keyword
+--                                 ^^^^ keyword.other.sql
+--                                      ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
