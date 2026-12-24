@@ -15033,6 +15033,23 @@ SELECT a SIMILAR TO '(x)', b SIMILAR TO;
 --                      ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                   ^^ keyword.operator.comparison.sql
 
+-- <similar predicate> without TO (incomplete), <like predicate> with TO (none)
+SELECT a SIMILAR 'x(y)', b LIKE TO 'x(y)' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                 ^^^ meta.statement.select.sql meta.group.regexp.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                              ^ - meta.statement
+--       ^^^^^^^ keyword.operator.comparison.sql
+--               ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                 ^ punctuation.section.group.begin.regexp.sql
+--                   ^ punctuation.section.group.end.regexp.sql
+--                    ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                         ^^^^ keyword.operator.comparison.sql
+--                              ^^ - keyword.operator
+--                                 ^^^^^^ meta.string.sql string.quoted.single.sql
+--                                        ^^^^ keyword.other.sql
+
 -- <similar predicate> with a <pattern> other than a string literal
 SELECT * FROM t WHERE a SIMILAR TO b AND c = '(d)%' OR e SIMILAR TO '(f)';
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.set
@@ -18880,6 +18897,20 @@ SELECT a SIMILAR TO U&'z' ESCAPE '!' FROM t;
 --                  ^^ meta.string.sql storage.type.string.sql
 --                        ^^^^^^ keyword.operator.comparison.sql
 --                                ^ constant.character.escape.sql
+
+-- <regular expression substring function> with a <Unicode character string literal> as <pattern>
+SELECT SUBSTRING(s SIMILAR U&'z' ESCAPE '!') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                          ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                 ^ - meta.statement
+--                 ^^^^^^^ keyword.operator.comparison.sql
+--                         ^^ meta.string.sql storage.type.string.sql
+--                               ^^^^^^ keyword.operator.comparison.sql
+--                                       ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                           ^^^^ keyword.other.sql
 
 -- the prefix of a <pattern> carries its meta scope once
 SELECT a LIKE U&'x' FROM t;
