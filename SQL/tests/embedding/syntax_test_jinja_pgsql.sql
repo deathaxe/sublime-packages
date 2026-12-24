@@ -1510,3 +1510,9 @@ IMPORT FOREIGN SCHEMA {{ s }} LIMIT TO ({{ t }}) FROM SERVER {{ v }} INTO {{ x }
 REASSIGN OWNED BY {{ a }} TO {{ b }};
 --                ^^ meta.role-name.sql
 --                           ^^ meta.role-name.sql
+
+-- COPY <table name> TO STDOUT FORCE QUOTE <column name> , ... (interpolated names)
+COPY {{ t }} TO STDOUT CSV FORCE QUOTE {{ a }}, {{ b }};
+--   ^^ meta.statement.copy.sql meta.table-name.sql
+--                                     ^^ meta.column-name.sql
+--                                              ^^ meta.column-name.sql

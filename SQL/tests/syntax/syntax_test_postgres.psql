@@ -5722,6 +5722,71 @@ COPY (TABLE t) TO STDOUT;
 --          ^ meta.table-name.sql
 --             ^^ keyword.other.sql
 
+-- COPY <table name> FROM STDIN [ WITH ] <legacy copy option> ...
+COPY t FROM STDIN WITH DELIMITER ',' NULL AS '' CSV HEADER QUOTE AS '"' ESCAPE '\' ENCODING 'utf8';
+--^^^^^^^^^^^^^^^ meta.statement.copy.sql - meta.clause
+--                ^^^^ meta.statement.copy.sql meta.clause.with.sql keyword.other.sql
+--                     ^^^^^^^^^ variable.parameter.sql - meta.clause
+--                               ^^^ string.quoted.single.sql
+--                                   ^^^^ variable.parameter.sql
+--                                        ^^ keyword.operator.assignment.as.sql
+--                                              ^^^ constant.language.psql
+--                                                  ^^^^^^ variable.parameter.sql
+--                                                         ^^^^^ variable.parameter.sql
+--                                                               ^^ keyword.operator.assignment.as.sql
+--                                                                      ^^^^^^ variable.parameter.sql
+--                                                                                 ^^^^^^^^ variable.parameter.sql
+--                                                                                                ^ punctuation.terminator.statement.sql - meta.statement
+
+-- COPY <table name> TO <file name> CSV FORCE QUOTE { <column name> , ... | * }
+COPY t TO 'f' CSV FORCE QUOTE a, b FORCE NOT NULL c FORCE NULL * FREEZE;
+--     ^^ keyword.other.sql
+--        ^^^ string.quoted.single.sql
+--            ^^^ constant.language.psql
+--                ^^^^^ variable.parameter.sql
+--                      ^^^^^ variable.parameter.sql
+--                            ^ meta.column-name.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^ meta.column-name.sql
+--                                 ^^^^^ variable.parameter.sql
+--                                       ^^^ variable.parameter.sql
+--                                           ^^^^ variable.parameter.sql
+--                                                ^ meta.column-name.sql
+--                                                  ^^^^^ variable.parameter.sql
+--                                                        ^^^^ variable.parameter.sql
+--                                                             ^ constant.other.wildcard.asterisk.sql
+--                                                               ^^^^^^ variable.parameter.sql
+--                                                                     ^ punctuation.terminator.statement.sql - meta.statement
+
+-- COPY BINARY <table name> FROM <file name> WHERE <expression>
+COPY BINARY t FROM 'f' BINARY WHERE header = quote;
+--   ^^^^^^ constant.language.psql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.sql
+--                     ^^^^^^ constant.language.psql
+--                            ^^^^^ keyword.other.sql
+--                                  ^^^^^^ meta.column-name.sql
+--                                           ^^^^^ meta.column-name.sql
+
+-- COPY <table name> FROM STDIN FORCE (incomplete)
+COPY t FROM STDIN FORCE;
+--                ^^^^^ variable.parameter.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement
+
+-- COPY <table name> FROM STDIN DELIMITER (incomplete)
+COPY t FROM STDIN DELIMITER AS;
+--                ^^^^^^^^^ variable.parameter.sql
+--                          ^^ keyword.operator.assignment.as.sql
+--                            ^ punctuation.terminator.statement.sql - meta.statement
+
+-- COPY <table name> TO STDOUT FORCE QUOTE <column name> CSV (with comments)
+COPY /* c */ t TO STDOUT FORCE QUOTE /* d */ a CSV;
+--   ^^ comment.block.sql - meta.table-name
+--           ^ meta.table-name.sql
+--                                   ^^ comment.block.sql - meta.column-name
+--                                           ^ meta.column-name.sql
+--                                             ^^^ constant.language.psql
+
 -- ----------------------------------------------------------------------------
 -- CREATE ACCESS METHOD statements
 -- ----------------------------------------------------------------------------

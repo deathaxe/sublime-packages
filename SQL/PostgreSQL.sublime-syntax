@@ -4087,31 +4087,71 @@ contexts:
   pgsql-copy-statement:
     # <copy statement> ::= COPY <table name> [ ( <column name> [ , ... ] ) ]
     #   FROM { <file name> | PROGRAM <command> | STDIN }
-    #   [ [ WITH ] ( <copy option> [ , ... ] ) ] [ WHERE <expression> ]
+    #   [ <copy options> ] [ WHERE <expression> ]
     #   | COPY { <table name> [ ( <column name> [ , ... ] ) ] | ( <query expression> ) }
-    #   TO { <file name> | PROGRAM <command> | STDOUT }
-    #   [ [ WITH ] ( <copy option> [ , ... ] ) ]
-    # <copy option> ::= <parameter name> [ <expression> ]
+    #   TO { <file name> | PROGRAM <command> | STDOUT } [ <copy options> ]
     # https://www.postgresql.org/docs/current/sql-copy.html
     - match: \b(?i:copy)\b
       scope: keyword.other.verb.sql
       set:
         - pgsql-inside-copy-statement
-        - expect-table-name
+        - pgsql-maybe-copy-target
 
   pgsql-inside-copy-statement:
     - meta_scope: meta.statement.copy.sql
-    # see <copy statement>: [ [ WITH ] ( <copy option> [ , ... ] ) ]
-    - include: pgsql-with-parameter-group-clauses
-    # see <copy statement>: { FROM | TO } <copy source> [ [ WITH ] ( ... ) ]
+    # see <copy statement>: { FROM | TO } <copy source> [ <copy options> ]
     - match: \b(?i:from|to)\b
       scope: keyword.other.sql
       push:
-        - pgsql-maybe-parameter-group
+        - pgsql-maybe-copy-option-list
         - pgsql-maybe-copy-source
     - include: pop-before-statement-end
     - include: dml-clauses
     - include: sql-fragments
+
+  pgsql-maybe-copy-option-list:
+    # <copy options> ::= [ WITH ] ( <copy option> [ , ... ] ) | [ WITH ] <legacy copy option> ...
+    # <copy option> ::= <parameter name> [ <expression> ]
+    # <legacy copy option> ::= BINARY | CSV | FREEZE | HEADER | ENCODING <string literal>
+    #   | { DELIMITER | NULL | QUOTE | ESCAPE } [ AS ] <string literal>
+    #   | FORCE { QUOTE | NOT NULL | NULL } { <column name> [ , ... ] | * }
+    # https://www.postgresql.org/docs/current/sql-copy.html
+    - include: pgsql-parameter-group
+    - include: pgsql-with-parameter-group-clauses
+    - match: \b(?i:binary|csv)\b
+      scope: constant.language.psql
+    - match: \b(?i:freeze|header)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:delimiter|encoding|escape|null|quote)\b
+      scope: variable.parameter.sql
+      push:
+        - maybe-single-string
+        - maybe-assignment-as
+    - match: \b(?i:force)\b
+      scope: variable.parameter.sql
+      push:
+        - pgsql-maybe-copy-force-column-list
+        - pgsql-maybe-copy-force-option
+    - include: else-pop
+
+  pgsql-maybe-copy-force-column-list:
+    - meta_include_prototype: false
+    - match: \*
+      scope: constant.other.wildcard.asterisk.sql
+      pop: 1
+    - match: '{{identifier_begin}}'
+      set:
+        - maybe-column-name-sequence
+        - column-name-meta
+        - single-identifier
+    - include: else-pop
+
+  pgsql-maybe-copy-force-option:
+    - meta_include_prototype: false
+    - include: comments
+    - match: \b(?i:quote|not|null)\b
+      scope: variable.parameter.sql
+    - include: else-pop
 
   pgsql-maybe-copy-source:
     # <copy source> ::= <file name> | PROGRAM <command> | STDIN | STDOUT
@@ -4123,6 +4163,13 @@ contexts:
       pop: 1
     - include: literals-and-variables
     - include: else-pop
+
+  pgsql-maybe-copy-target:
+    # (COPY BINARY <table name>: before version 7.3)
+    - meta_include_prototype: false
+    - match: \b(?i:binary)\b
+      scope: constant.language.psql
+    - include: expect-table-name
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
