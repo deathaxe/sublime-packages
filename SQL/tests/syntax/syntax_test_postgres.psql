@@ -25991,6 +25991,14 @@ SELECT * FROM a JOIN b ON b.x = a.x FOR UPDATE OF a SKIP LOCKED;
 --                                                  ^^^^ storage.modifier.sql
 --                                                       ^^^^^^ storage.modifier.sql
 
+-- SELECT <column name> , ... (no types)
+SELECT times, timestamps FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                             ^ - meta.statement
+--     ^^^^^ meta.column-name.sql - storage
+--            ^^^^^^^^^^ meta.column-name.sql - storage
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

@@ -6981,7 +6981,7 @@ variables:
     | money
     | bytea
     | boolean
-    | times? | timestamp(?:s | tz)? | date | interval
+    | time | timestamp(?:tz)? | date | interval
     | int4range | int8range | numrange | tsrange | tstzrange | daterange
     | point | line | lseg | box | path | polygon | circle
     | cidr | inet | macaddr | macaddr8
