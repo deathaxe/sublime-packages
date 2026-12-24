@@ -107,7 +107,7 @@ contexts:
   mysql-maybe-create-definer-target:
     - include: mysql-create-target-prefixes
     # (SQL SECURITY and [ JSON [ RELATIONAL ] DUALITY ] VIEW after a definer clause)
-    - match: (?=\b(?i:sql|json|relational|duality|view)\b)
+    - match: (?=\b(?i:duality|json|relational|sql|view)\b)
       set: mysql-maybe-create-view-security
     # AGGREGATE FUNCTION
     - include: ddl-target-modifiers
@@ -124,7 +124,7 @@ contexts:
     - include: else-pop
 
   mysql-create-target-prefixes:
-    - match: \b(?i:json|relational|duality)\b
+    - match: \b(?i:duality|json|relational)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: mysql-maybe-create-duality-view
     - match: \b(?i:fulltext)\b
@@ -173,7 +173,7 @@ contexts:
 
   mysql-maybe-create-duality-view:
     - meta_content_scope: meta.view.sql
-    - match: \b(?i:relational|duality)\b
+    - match: \b(?i:duality|relational)\b
       scope: keyword.other.noun.sql
     - include: create-view
     - include: else-pop
@@ -447,7 +447,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: comma-separators
-    - match: \b(?i:host|database|user|password|socket|owner|port)\b
+    - match: \b(?i:database|host|owner|password|port|socket|user)\b
       scope: variable.parameter.sql
     - include: reserved-words
     - include: literals-and-variables
@@ -461,7 +461,7 @@ contexts:
     #   | ORGANIZATION <string literal> IDENTIFIED BY <unsigned integer>
     #   | DESCRIPTION <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/create-spatial-reference-system.html
-    - match: \b(?i:name|definition|organization|description)\b
+    - match: \b(?i:definition|description|name|organization)\b
       scope: variable.parameter.sql
     - match: \b(?i:identified)\b
       scope: keyword.other.sql
@@ -617,7 +617,7 @@ contexts:
     # <logfile group name> ::= <other name>
     # https://dev.mysql.com/doc/refman/26.10/en/create-tablespace.html
     - meta_include_prototype: false
-    - match: \b(?i:logfile|group)\b
+    - match: \b(?i:group|logfile)\b
       scope: keyword.other.noun.sql
     - include: maybe-other-name
 
@@ -861,7 +861,7 @@ contexts:
     - include: alter-sequence
 
   mysql-alter-target-prefixes:
-    - match: \b(?i:json|relational|duality)\b
+    - match: \b(?i:duality|json|relational)\b
       scope: meta.view.sql keyword.other.noun.sql
       set: mysql-maybe-alter-duality-view
     - match: \b(?i:undo)\b
@@ -870,7 +870,7 @@ contexts:
 
   mysql-maybe-alter-duality-view:
     - meta_content_scope: meta.view.sql
-    - match: \b(?i:relational|duality)\b
+    - match: \b(?i:duality|relational)\b
       scope: keyword.other.noun.sql
     - include: mysql-alter-view
     - include: else-pop
@@ -973,7 +973,7 @@ contexts:
         - mysql-inside-alter-instance-statement
 
   mysql-inside-alter-instance-statement:
-    - match: \b(?i:enable|disable|rotate|reload)\b
+    - match: \b(?i:disable|enable|reload|rotate)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:channel)\b
       scope: keyword.other.noun.sql
@@ -1064,12 +1064,12 @@ contexts:
 
   mysql-resource-group-options:
     # options of CREATE | ALTER RESOURCE GROUP
-    - match: \b(?i:enable|disable)\b
+    - match: \b(?i:disable|enable)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:type)\b
       scope: variable.parameter.sql
       push: mysql-maybe-resource-group-type
-    - match: \b(?i:vcpu|thread_priority)\b
+    - match: \b(?i:thread_priority|vcpu)\b
       scope: variable.parameter.sql
     - include: equals-assignment-operators
     - include: comma-separators
@@ -1111,7 +1111,7 @@ contexts:
     #   [ <alter option> [ , ... ] ] [ <partition options> ]
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     - meta_prepend: true
-    - match: \b(?i:online|ignore)\b
+    - match: \b(?i:ignore|online)\b
       scope: storage.modifier.mysql
 
   inside-alter-table-statement:
@@ -1157,7 +1157,7 @@ contexts:
       scope: keyword.other.verb.sql
       push: mysql-alter-table-rename-target
     # see <alter option>: { DISABLE | ENABLE } KEYS, FORCE, UPGRADE, CONVERT, ORDER BY
-    - match: \b(?i:enable|disable)\b
+    - match: \b(?i:disable|enable)\b
       scope: keyword.other.verb.sql
       push: mysql-maybe-keys-keyword
     - match: \b(?i:force)\b
@@ -1231,7 +1231,7 @@ contexts:
     - match: \b(?i:masking)\b
       scope: keyword.other.noun.sql
       set: mysql-maybe-policy-keyword
-    - match: \b(?i:visible|invisible)\b
+    - match: \b(?i:invisible|visible)\b
       scope: storage.modifier.sql
       pop: 1
 
@@ -1379,7 +1379,7 @@ contexts:
       set: [mysql-maybe-index-visibility, expect-index-name]
 
   mysql-maybe-index-visibility:
-    - match: \b(?i:visible|invisible)\b
+    - match: \b(?i:invisible|visible)\b
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
@@ -1728,7 +1728,7 @@ contexts:
     #   [ ORDER BY ... ] [ LIMIT <row count> ]
     # https://dev.mysql.com/doc/refman/26.10/en/delete.html
     - meta_prepend: true
-    - match: \b(?i:low_priority|quick|ignore)\b
+    - match: \b(?i:ignore|low_priority|quick)\b
       scope: storage.modifier.mysql
 
 ###[ DML EXPLAIN STATEMENTS ]##################################################
@@ -1744,7 +1744,7 @@ contexts:
     #     [ <schema specification> ] <query expression>
     # <connection id> ::= <unsigned integer>
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
-    - match: \b(?i:explain|describe)\b
+    - match: \b(?i:describe|explain)\b
       scope: keyword.other.verb.sql
       set:
         - explain-meta
@@ -1811,7 +1811,7 @@ contexts:
     - include: else-pop
 
   mysql-inside-explain-for-clause:
-    - match: \b(?i:schema|database)\b
+    - match: \b(?i:database|schema)\b
       scope: keyword.other.noun.sql
       set: expect-database-name
     - match: \b(?i:connection)\b
@@ -1831,7 +1831,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/insert.html
     # https://dev.mysql.com/doc/refman/26.10/en/replace.html
     - meta_prepend: true
-    - match: \b(?i:low_priority|delayed|high_priority|ignore)\b
+    - match: \b(?i:delayed|high_priority|ignore|low_priority)\b
       scope: storage.modifier.mysql
 
   inside-insert-statement:
@@ -1912,7 +1912,7 @@ contexts:
     #   [ IGNORE <unsigned integer> { LINES | ROWS } ]
     #   [ ( { <column name> | <user variable> } [ , ... ] ) ] [ SET <assignment list> ]
     # https://dev.mysql.com/doc/refman/26.10/en/load-xml.html
-    - match: \b(?i:low_priority|concurrent|local)\b
+    - match: \b(?i:concurrent|local|low_priority)\b
       scope: storage.modifier.mysql
     - match: \b(?i:infile)\b
       scope: keyword.other.mysql
@@ -1948,11 +1948,11 @@ contexts:
     #     [ LINES [ STARTING BY <string literal> ] [ TERMINATED BY <string literal> ] ]
     # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
     - include: character-set-clauses
-    - match: \b(?i:fields|columns|lines)\b
+    - match: \b(?i:columns|fields|lines)\b
       scope: keyword.other.mysql
     - match: \b(?i:optionally)\b
       scope: storage.modifier.mysql
-    - match: \b(?i:terminated|enclosed|escaped|starting)\b
+    - match: \b(?i:enclosed|escaped|starting|terminated)\b
       scope: variable.parameter.sql
       push: mysql-inside-import-export-by-clause
     - include: numbers
@@ -2177,7 +2177,7 @@ contexts:
 
   mysql-on-off-constants:
     # see <set variable value> (no variable if assigned to)
-    - match: \b(?i:on|off)\b(?!\s*:?=)
+    - match: \b(?i:off|on)\b(?!\s*:?=)
       scope: constant.language.sql
 
   mysql-variable-member:
@@ -2192,7 +2192,7 @@ contexts:
     #   { <character set name> | DEFAULT }
     # https://dev.mysql.com/doc/refman/26.10/en/set-names.html
     # https://dev.mysql.com/doc/refman/26.10/en/set-character-set.html
-    - match: \b(?i:names|charset)\b
+    - match: \b(?i:charset|names)\b
       scope: variable.parameter.sql
       set: mysql-inside-set-names-clause
     - match: \b(?i:character)\b
@@ -2337,7 +2337,7 @@ contexts:
     #   SET <assignment list> [ WHERE <expression> ] [ ORDER BY ... ] [ LIMIT <row count> ]
     # https://dev.mysql.com/doc/refman/26.10/en/update.html
     - meta_prepend: true
-    - match: \b(?i:low_priority|ignore)\b
+    - match: \b(?i:ignore|low_priority)\b
       scope: storage.modifier.mysql
 
   inside-update-statement:
@@ -2355,7 +2355,7 @@ contexts:
     # <row constructor list> ::= ROW ( <expression> [ , ... ] )
     #   [ , ROW ( <expression> [ , ... ] ) ] ...
     # https://dev.mysql.com/doc/refman/26.10/en/values.html
-    - match: \b(?i:values|row)\b
+    - match: \b(?i:row|values)\b
       scope: keyword.other.sql
       push: maybe-group
 
@@ -2452,7 +2452,7 @@ contexts:
     - include: locking-of-table-clause
 
   mysql-maybe-in-share-mode-keyword:
-    - match: \b(?i:in|share|mode)\b
+    - match: \b(?i:in|mode|share)\b
       scope: keyword.other.sql
     - include: else-pop
 
@@ -3027,7 +3027,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/flush.html
     - meta_scope: meta.statement.flush.sql
     - include: pop-before-statement-end
-    - match: \b(?i:no_write_to_binlog|local)\b
+    - match: \b(?i:local|no_write_to_binlog)\b
       scope: storage.modifier.mysql
     - match: \b{{flush_options}}\b
       scope: keyword.other.sql
@@ -3122,7 +3122,7 @@ contexts:
     - include: else-pop
 
   mysql-maybe-handler-read-direction:
-    - match: \b(?i:first|next|prev|last)\b
+    - match: \b(?i:first|last|next|prev)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
@@ -3174,7 +3174,7 @@ contexts:
         - expect-table-name
 
   mysql-lock-table-alias:
-    - match: (?=\b(?i:read|write|low_priority)\b)
+    - match: (?=\b(?i:low_priority|read|write)\b)
       pop: 1
     - include: assignment-as-operators
     - match: (?=\S)
@@ -3361,7 +3361,7 @@ contexts:
     #   | <reset replica statement> | <reset persist statement> | <purge binary logs statement>
     # https://dev.mysql.com/doc/refman/26.10/en/sql-replication-statements.html
     - include: mysql-channel-options
-    - match: \b(?i:io_thread|sql_thread|all|to|before|until)\b
+    - match: \b(?i:all|before|io_thread|sql_thread|to|until)\b
       scope: keyword.other.sql
     # see <until option>
     - match: \b(?i:sql_after_mts_gaps)\b
@@ -3699,13 +3699,13 @@ contexts:
     #   | DROP HISTOGRAM ON <column name> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/analyze-table.html
     - meta_scope: meta.statement.analyze.sql
-    - match: \b(?i:update|drop)\b(?=\s+(?i:histogram)\b|\s*$)
+    - match: \b(?i:drop|update)\b(?=\s+(?i:histogram)\b|\s*$)
       scope: keyword.other.verb.sql
       push: mysql-maybe-histogram-keyword
-    - match: \b(?i:manual|auto)\b
+    - match: \b(?i:auto|manual)\b
       scope: storage.modifier.mysql
       push: mysql-maybe-auto-update-keyword
-    - match: \b(?i:on|with|buckets|using|data)\b
+    - match: \b(?i:buckets|data|on|using|with)\b
       scope: keyword.other.sql
     - include: pop-before-statement-end
     - include: sql-fragments
@@ -3757,7 +3757,7 @@ contexts:
 
   mysql-maybe-maintenance-target:
     # [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE <table name> [ , ... ]
-    - match: \b(?i:no_write_to_binlog|local)\b
+    - match: \b(?i:local|no_write_to_binlog)\b
       scope: storage.modifier.mysql
     - match: \b(?i:tables?)\b
       scope: keyword.other.noun.sql
@@ -3833,14 +3833,14 @@ contexts:
   mysql-inside-xa-statement:
     # see <xa statement>
     - meta_scope: meta.statement.transaction.sql
-    - match: \b(?i:join|resume|suspend|for|migrate|one|phase|convert|xid)\b
+    - match: \b(?i:convert|for|join|migrate|one|phase|resume|suspend|xid)\b
       scope: storage.modifier.mysql
     - include: comma-separators
     - include: pop-before-statement-end
     - include: literals-and-variables
 
   mysql-maybe-xa-action:
-    - match: \b(?i:start|begin|end|prepare|commit|rollback|recover)\b
+    - match: \b(?i:begin|commit|end|prepare|recover|rollback|start)\b
       scope: keyword.other.verb.sql
       pop: 1
     - include: else-pop
@@ -3943,7 +3943,7 @@ contexts:
     #   | <factor> FACTOR { INITIATE REGISTRATION | UNREGISTER
     #   | FINISH REGISTRATION SET CHALLENGE_RESPONSE AS <string literal> }
     # https://dev.mysql.com/doc/refman/26.10/en/alter-user.html
-    - match: \b(?i:add|modify|initiate|unregister)\b
+    - match: \b(?i:add|initiate|modify|unregister)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:discard)\b
       scope: keyword.other.verb.sql
@@ -3954,7 +3954,7 @@ contexts:
     - match: \b(?i:finish)\b
       scope: keyword.other.verb.sql
       push: mysql-maybe-registration-keyword
-    - match: \b(?i:factor|registration|challenge_response|replace)\b
+    - match: \b(?i:challenge_response|factor|registration|replace)\b
       scope: keyword.other.sql
     - include: mysql-retain-password-clauses
     - include: assignment-as-operators
@@ -3969,7 +3969,7 @@ contexts:
     - include: mysql-authentication-options
     - match: \b(?i:and)\b
       scope: keyword.operator.logical.sql
-    - match: \b(?i:initial|authentication)\b
+    - match: \b(?i:authentication|initial)\b
       scope: keyword.other.sql
     - include: else-pop
 
@@ -4002,7 +4002,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:account)\b
       scope: keyword.other.sql
-    - match: \b(?i:unlock|lock)\b
+    - match: \b(?i:lock|unlock)\b
       scope: storage.modifier.mysql
     # [ COMMENT <string literal> | ATTRIBUTE <string literal> ]
     - match: \b(?i:attribute)\b
@@ -4049,7 +4049,7 @@ contexts:
       scope: constant.language.sql
 
   mysql-inside-user-password-clause:
-    - match: \b(?i:expire|history|reuse|require)\b
+    - match: \b(?i:expire|history|require|reuse)\b
       scope: variable.parameter.sql
       set: mysql-maybe-user-password-option-value
     - include: else-pop
@@ -4230,7 +4230,7 @@ contexts:
 
   mysql-user-grant-privileges:
     # GRANT OPTION, ADMIN OPTION (GRANT and ADMIN are role names otherwise)
-    - match: \b(?i:grant|admin)\b(?=\s+(?i:option)\b)
+    - match: \b(?i:admin|grant)\b(?=\s+(?i:option)\b)
       scope: keyword.other.sql
       push: inside-grant-with-option-clause
 
@@ -4308,7 +4308,7 @@ contexts:
 
   mysql-maybe-column-format-value:
     # { FIXED | DYNAMIC | DEFAULT }
-    - match: \b(?i:fixed|dynamic)\b
+    - match: \b(?i:dynamic|fixed)\b
       scope: constant.language.sql
       pop: 1
     - include: maybe-default-constant
@@ -4462,7 +4462,7 @@ contexts:
     # <interval> ::= <quantity> <unit>
     # <quantity> ::= <expression>
     # https://dev.mysql.com/doc/refman/26.10/en/create-event.html
-    - match: \b(?i:at|starts|ends)\b
+    - match: \b(?i:at|ends|starts)\b
       scope: keyword.other.sql
     - match: \b(?i:every)\b
       scope: keyword.other.sql
@@ -4486,7 +4486,7 @@ contexts:
     - include: expressions-or-column-names
 
   mysql-maybe-odbc-escape-identifier:
-    - match: \b(?i:ts|t|d)\b
+    - match: \b(?i:d|t|ts)\b
       scope: storage.type.sql
       pop: 1
     - match: '{{simple_identifier}}'
@@ -4606,7 +4606,7 @@ contexts:
     - include: else-pop
 
   mysql-maybe-search-modifier-keyword:
-    - match: \b(?i:natural|language|boolean)\b
+    - match: \b(?i:boolean|language|natural)\b
       scope: storage.modifier.mysql
     - match: \b(?i:mode)\b
       scope: storage.modifier.mysql
@@ -4664,9 +4664,9 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: comma-separators
-    - match: \b(?i:no|check)\b
+    - match: \b(?i:check|no)\b
       scope: storage.modifier.mysql
-    - match: \b(?i:insert|update|delete)\b
+    - match: \b(?i:delete|insert|update)\b
       scope: keyword.other.verb.sql
 
   mysql-maybe-timestamp-argument-list:
@@ -4895,7 +4895,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-index.html
     - match: \b(?i:key_block_size|(?:secondary_)?engine_attribute)\b
       scope: variable.parameter.sql
-    - match: \b(?i:ignored|visible|invisible)\b
+    - match: \b(?i:ignored|invisible|visible)\b
       scope: storage.modifier.sql
     - include: equals-assignment-operators
 
@@ -5026,7 +5026,7 @@ contexts:
     - match: \b(?i:(?:sub)?partition)\b
       scope: keyword.other.noun.sql
       push: maybe-by-keyword
-    - match: \b(?i:(?:sub)?partitions|limit|system_time)\b
+    - match: \b(?i:limit|(?:sub)?partitions|system_time)\b
       scope: keyword.other.sql
     - match: \b(?i:columns)\b
       scope: keyword.other.sql
@@ -5034,7 +5034,7 @@ contexts:
     # partition arguments
     - match: \b(?i:linear)\b
       scope: storage.modifier.sql
-    - match: \b(?i:hash|range|list)\b
+    - match: \b(?i:hash|list|range)\b
       scope: support.function.sql
       push: maybe-group
     - match: \b(?i:key)\b
@@ -5102,7 +5102,7 @@ contexts:
     - match: \b(?i:char(?:acter)?)\b
       scope: variable.parameter.sql
       push: mysql-maybe-table-option-keyword
-    - match: \b(?i:dynamic|fixed|compressed|redundant|compact|page)\b
+    - match: \b(?i:compact|compressed|dynamic|fixed|page|redundant)\b
       scope: constant.language.sql
 
   mysql-engine-options:
@@ -5113,7 +5113,7 @@ contexts:
 
   mysql-maybe-insert-method-value:
     - include: equals-assignment-operators
-    - match: \b(?i:no|first|last)\b
+    - match: \b(?i:first|last|no)\b
       scope: constant.language.sql
       pop: 1
     - include: else-pop
@@ -5151,7 +5151,7 @@ contexts:
 
   mysql-table-option-prefixes:
     # STORAGE ENGINE, DATA DIRECTORY, INDEX DIRECTORY
-    - match: \b(?i:storage|data|index)\b
+    - match: \b(?i:data|index|storage)\b
       scope: variable.parameter.sql
       push: mysql-maybe-table-option-keyword
 
@@ -6071,7 +6071,7 @@ contexts:
 
   mysql-assignment-operators-constants:
     - include: assignment-operators
-    - match: \b(?i:tree|traditional|json)\b
+    - match: \b(?i:json|traditional|tree)\b
       scope: constant.language.sql
 
   pop-before-delimiter:
@@ -6152,10 +6152,10 @@ variables:
     | show_routine | skip_query_rewrite | system_user | transaction_gtid_tag )
   # <object type> of GRANT (TABLE and routine types: base)
   grant_object_types: |-
-    (?xi: package | library )
+    (?xi: library | package )
   user_resource_options: |-
-    (?xi: max_queries_per_hour | max_updates_per_hour
-    | max_connections_per_hour | max_user_connections | max_statement_time )
+    (?xi: max_connections_per_hour | max_queries_per_hour | max_statement_time
+    | max_updates_per_hour | max_user_connections )
 
 ###[ COMMENTS ]################################################################
 
@@ -6176,12 +6176,12 @@ variables:
     (?xi: (?! \s+ (?: algorithm | database | definer | event | function
       | instance | json | library | logfile | procedure | resource | schema
       | server | sql | table | tablespace | undo | user | view ) \b
-      (?! \s+ (?: set | drop ) \b ) ) )
+      (?! \s+ (?: drop | set ) \b ) ) )
   database_option_keywords: |-
     (?xi: character | default | encryption | read )
   # (EXTERNAL: HeatWave Lakehouse tables)
   ddl_target_table_modifiers: |-
-    (?xi: global | local | temp(?:orary)? | external )
+    (?xi: external | global | local | temp(?:orary)? )
   index_methods: |-
     (?xi: btree | hash | rtree )
   partition_commands: |-
@@ -6209,9 +6209,9 @@ variables:
   regexp_backref_escapes: |-
     (?x: [1-9]\d* | k<\w+> )
   regexp_character_escapes: |-
-    (?x: x\h{2} | x\{\h+\} | u\h{4} | U\h{8} | 0[0-7]* | [^'"\n] )
+    (?x: 0[0-7]* | u\h{4} | U\h{8} | x\h{2} | x\{\h+\} | [^'"\n] )
   regexp_class_escapes: |-
-    (?x: [pP]\{\w+\} | [dswDSWhvHVRX] )
+    (?x: [dswDSWhvHVRX] | [pP]\{\w+\} )
   regexp_flags: '[cimnu]'
   # https://unicode-org.github.io/icu/userguide/strings/regexp.html#find-and-replace
   # (the string literal reads \\ as the backslash of the replacement)
@@ -6231,7 +6231,7 @@ variables:
     (?xi: ascii | binary | unicode )
   # https://mariadb.com/docs/server/reference/data-types
   simple_types: |-
-    (?xi: boolean | bool | uuid | year )
+    (?xi: bool | boolean | uuid | year )
   type_modifiers: |-
     (?xi: signed | unsigned | zerofill )
   types_with_optional_number: |-
@@ -6242,9 +6242,10 @@ variables:
     | float[48]? | int(?: [12348] | eger )? | number | numeric | real
     | time(?: stamp )?
     # string data types
-    | (?: long | medium | tiny )? (?: blob | text ) | binary (?: \s+ varying )?
-    | char \s+ byte | (?: national \s+ )? char(?: acter )? (?: \s+ varying )?
-    | inet[46] | long(?: \s+ varchar )? | var(?: binary | char (?: acter )? )
+    | binary (?: \s+ varying )? | char \s+ byte | inet[46]
+    | long(?: \s+ varchar )? | (?: long | medium | tiny )? (?: blob | text )
+    | (?: national \s+ )? char(?: acter )? (?: \s+ varying )?
+    | var(?: binary | char (?: acter )? )
     # VECTOR(N)
     # https://dev.mysql.com/doc/refman/26.10/en/vector.html
     | vector )
@@ -6257,19 +6258,18 @@ variables:
   builtin_constants: |-
     (?xi: all | maxvalue
     # index algorithm/lock values
-    | inplace | copy | nocopy | instant | exclusive | shared )
+    | copy | exclusive | inplace | instant | nocopy | shared )
   # reserved words in expressions (other keywords may be names)
   expression_keywords: |-
     (?xi: cursor | for | with )
   # (AND, OR, NOT: base)
   logical_operator_keywords: |-
-    (?xi: and | or | xor | not )
+    (?xi: and | not | or | xor )
   time_units: |-
-    (?xi: year(?: _month )?
-    | day(?: _hour | _minute | _second | _microsecond )?
-    | hour(?: _minute | _second | _microsecond )?
-    | minute(?: _second | _microsecond )? | second(?: _microsecond )? | quarter
-    | month | week )
+    (?xi: day(?: _hour | _microsecond | _minute | _second )?
+    | hour(?: _microsecond | _minute | _second )?
+    | minute(?: _microsecond | _second )? | month | quarter
+    | second(?: _microsecond )? | week | year(?: _month )? )
   # see <user variable>
   user_variable_begin: |-
     (?x: @ (?= {{single_quote}} | {{double_quote}} | {{backtick_quote}} | \w
@@ -6323,7 +6323,7 @@ variables:
   hex_integer_prefix: 0x
   # a literal after an introducer: '..', "..", X'..', B'..', 0x.., 0b..
   introduced_literal_begin: |-
-    (?x: [xXbB]? {{single_quote}} | {{double_quote}} | 0[xb] )
+    (?x: 0[xb] | {{double_quote}} | [xXbB]? {{single_quote}} )
   # ESCAPE '\\' (backslashes are escaped in MySQL strings)
   like_escape_backslash: (?:{{backslash}}){2}
   mysql_double_quoted_characters: (?>{{string_escape}}|(?:{{double_quote}}){2}|[^"])*
@@ -6351,7 +6351,7 @@ variables:
     | sequence | server | tablespace | trigger | user | view )
   # JSON [ RELATIONAL ] DUALITY VIEW, MASKING POLICY, UNDO TABLESPACE
   ddl_target_other_prefixes: |-
-    (?xi: json | relational | duality | masking | undo )
+    (?xi: duality | json | masking | relational | undo )
   schema_object_types: |-
     (?xi: database | schema )
 
@@ -6364,8 +6364,8 @@ variables:
   explainable_statements: |-
     (?xi: delete | insert | replace | select | table | update | with )
   flush_options: |-
-    (?xi: binary | engine | error | general | relay | slow | logs | privileges
-    | optimizer_costs | status | user_resources | hosts )
+    (?xi: binary | engine | error | general | hosts | logs | optimizer_costs
+    | privileges | relay | slow | status | user_resources )
   replication_targets: |-
     (?xi: binary | filter | group_replication | logs | replica | replication
     | slave | source | to )
@@ -6411,14 +6411,14 @@ variables:
     | {{loop_condition_keywords}} | begin | declare | describe | end | lock
     | rename | show )
   conditional_keywords: |-
-    (?xi: if | else(?:if)? | then )
+    (?xi: else(?:if)? | if | then )
   ending_label_end: |-
     (?x: ; | {{statement_delimiter}} )
   loop_condition_keywords: (?i:while)
   loop_keywords: |-
-    (?xi: loop | repeat | do )
+    (?xi: do | loop | repeat )
   # LOCK IN SHARE MODE, unlike a LOCK TABLES | INSTANCE statement
-  locking_read_begin: (?i:lock)\b(?!\s+(?i:tables?|instance)\b)
+  locking_read_begin: (?i:lock)\b(?!\s+(?i:instance|tables?)\b)
   # INSERT ( <string>, ... ), TRUNCATE ( <number>, <decimals> ): functions, no statements
   # custom statement delimiters, see <delimiter command>
   statement_delimiter: |-
@@ -6443,4 +6443,4 @@ variables:
   # https://dev.mysql.com/doc/refman/26.10/en/signal.html#signal-condition-information-items
   additional_condition_information_items: (?i:mysql_errno)
   variable_scope_modifiers: |-
-    (?xi: global | session | local | persist | persist_only )
+    (?xi: global | local | persist | persist_only | session )

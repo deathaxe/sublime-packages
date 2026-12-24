@@ -105,7 +105,7 @@ contexts:
     - match: \b(?i:application)\b
       scope: meta.role.sql keyword.other.noun.sql
       set: tsql-maybe-create-application-role
-    - match: \b(?i:columnstore|primary|selective|json|vector)\b
+    - match: \b(?i:columnstore|json|primary|selective|vector)\b
       scope: meta.index.sql keyword.other.noun.sql
       set: tsql-maybe-create-special-index
 
@@ -231,7 +231,7 @@ contexts:
 
   tsql-maybe-create-special-index:
     - meta_content_scope: meta.index.sql
-    - match: \b(?i:columnstore|primary|selective|json|vector)\b
+    - match: \b(?i:columnstore|json|primary|selective|vector)\b
       scope: keyword.other.noun.sql
     - include: create-index
     - include: tsql-create-xml
@@ -449,7 +449,7 @@ contexts:
     - match: \b(?i:file)\b
       scope: constant.language.tsql
       set: tsql-maybe-with-group
-    - match: \b(?i:application_log|security_log|url|external_monitor)\b
+    - match: \b(?i:application_log|external_monitor|security_log|url)\b
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
@@ -494,7 +494,7 @@ contexts:
   tsql-inside-availability-group-statement:
     # FOR, DATABASE, REPLICA ON, AVAILABILITY GROUP ON, LISTENER and WITH of CREATE | ALTER
     # AVAILABILITY GROUP
-    - match: \b(?i:for|replica|on)\b
+    - match: \b(?i:for|on|replica)\b
       scope: keyword.other.sql
     - match: \b(?i:database)\b
       scope: keyword.other.noun.sql
@@ -739,7 +739,7 @@ contexts:
     # ASSEMBLY <assembly name> | [ EXECUTABLE ] FILE = <path> | BINARY = <bits>
     - match: \b(?i:executable)\b
       scope: storage.modifier.tsql
-    - match: \b(?i:file|binary)\b
+    - match: \b(?i:binary|file)\b
       scope: storage.type.tsql
       set: tsql-maybe-string-assignment-value
     - match: \b(?i:assembly)\b
@@ -774,7 +774,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-certificate-transact-sql
     - meta_scope: meta.group.sql
     - include: group-end
-    - match: \b(?i:file|binary)\b
+    - match: \b(?i:binary|file)\b
       scope: storage.type.tsql
       push: tsql-maybe-string-assignment-value
     - include: tsql-encryption-clauses
@@ -812,9 +812,9 @@ contexts:
     - include: comments
     - include: group-end
     - include: comma-separators
-    - match: \b(?i:sent|by)\b
+    - match: \b(?i:by|sent)\b
       scope: keyword.other.sql
-    - match: \b(?i:initiator|target|any)\b
+    - match: \b(?i:any|initiator|target)\b
       scope: constant.language.tsql
     - include: reserved-words
     - include: other-names
@@ -979,19 +979,19 @@ contexts:
   tsql-maybe-endpoint-payload-value:
     # see <create endpoint statement>: FOR { TSQL | SERVICE_BROKER | DATABASE_MIRRORING }
     #   (DATA_MIRRORING: availability groups on Linux)
-    - match: \b(?i:tsql|service_broker|database_mirroring|data_mirroring)\b
+    - match: \b(?i:data_mirroring|database_mirroring|service_broker|tsql)\b
       scope: constant.language.tsql
     - include: else-pop
 
   tsql-maybe-endpoint-protocol-value:
     # see <create endpoint statement>: AS { TCP | HTTP } (HTTP: before SQL Server 2012)
-    - match: \b(?i:tcp|http)\b
+    - match: \b(?i:http|tcp)\b
       scope: constant.language.tsql
     - include: else-pop
 
   tsql-maybe-endpoint-state-value:
     # see <create endpoint statement>: STATE = { STARTED | STOPPED | DISABLED }
-    - match: \b(?i:started|stopped|disabled)\b
+    - match: \b(?i:disabled|started|stopped)\b
       scope: constant.language.tsql
     - include: else-pop
 
@@ -1120,7 +1120,7 @@ contexts:
     # the next statement)
     - include: tsql-event-on-clauses
     - match: |-
-        \b(?xi: add (?! \s+ sensitivity \b ) | drop (?= \s+ (?: target | event ) \b (?! \s+ (?: session | notification ) \b ) ) )\b
+        \b(?xi: add (?! \s+ sensitivity \b ) | drop (?= \s+ (?: event | target ) \b (?! \s+ (?: notification | session ) \b ) ) )\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-event-session-object-keyword
     - include: comma-separators
@@ -1608,7 +1608,7 @@ contexts:
     - include: else-pop
 
   tsql-maybe-xml-index-for-value:
-    - match: \b(?i:value|path|property)\b
+    - match: \b(?i:path|property|value)\b
       scope: constant.language.tsql
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -1754,7 +1754,7 @@ contexts:
 
   tsql-maybe-create-column-key-noun:
     - meta_content_scope: meta.key.sql
-    - match: \b(?i:master|encryption)\b
+    - match: \b(?i:encryption|master)\b
       scope: meta.key.sql keyword.other.noun.sql
       set: tsql-maybe-create-column-key-keyword
     - match: (?=\S)
@@ -1879,7 +1879,7 @@ contexts:
 
   tsql-inside-master-key-statement:
     - include: tsql-encryption-clauses
-    - match: \b(?i:force|regenerate|add|drop)\b
+    - match: \b(?i:add|drop|force|regenerate)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
@@ -1899,7 +1899,7 @@ contexts:
     - include: tsql-encryption-clauses
     # see <alter service master key statement>: WITH { OLD | NEW }_ACCOUNT = <role name> ,
     #   { OLD | NEW }_PASSWORD = <password>
-    - match: \b(?i:(?:old|new)_(?:account|password))\b
+    - match: \b(?i:(?:new|old)_(?:account|password))\b
       scope: variable.parameter.sql
       push: tsql-maybe-string-assignment-value
     - include: comma-separators
@@ -1914,7 +1914,7 @@ contexts:
     #   | SERVER ASYMMETRIC KEY <asymmetric key name>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-symmetric-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-symmetric-key-transact-sql
-    - match: \b(?i:encryption|decryption)\b
+    - match: \b(?i:decryption|encryption)\b
       scope: keyword.other.tsql
       push: tsql-maybe-by-encryption-mechanism-clause
 
@@ -1929,7 +1929,7 @@ contexts:
     - match: \b(?i:password)\b
       scope: storage.type.tsql
       set: tsql-maybe-string-assignment-value
-    - match: \b(?i:server|service|master)\b
+    - match: \b(?i:master|server|service)\b
       scope: keyword.other.noun.sql
     - match: \b(?i:key)\b
       scope: keyword.other.noun.sql
@@ -2201,12 +2201,12 @@ contexts:
     - include: assignment-as-operators
     - match: \b(?i:for|range|to|values)\b
       scope: keyword.other.sql
-    - match: \b(?i:left|right|all)\b
+    - match: \b(?i:all|left|right)\b
       scope: storage.modifier.tsql
     - match: \b(?i:partition)\b
       scope: keyword.other.noun.sql
       push: maybe-other-name
-    - match: \b(?i:split|merge)\b
+    - match: \b(?i:merge|split)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:next)\b
       scope: keyword.other.sql
@@ -2452,7 +2452,7 @@ contexts:
       push: tsql-maybe-affinity-target
 
   tsql-maybe-affinity-target:
-    - match: \b(?i:cpu|scheduler|numanode)\b
+    - match: \b(?i:cpu|numanode|scheduler)\b
       scope: variable.parameter.sql
       set:
         - tsql-maybe-affinity-value
@@ -2574,7 +2574,7 @@ contexts:
     #   | AS COPY OF [ <server name> . ] <database name>
     # see <create database statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql
-    - match: \b(?i:snapshot|copy)\b
+    - match: \b(?i:copy|snapshot)\b
       scope: keyword.other.sql
     - match: \b(?i:of)\b
       scope: keyword.other.sql
@@ -2603,7 +2603,7 @@ contexts:
     # <filegroup> ::= FILEGROUP <filegroup name> [ [ CONTAINS FILESTREAM ] [ DEFAULT ]
     #   | CONTAINS MEMORY_OPTIMIZED_DATA ] <filespec> [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql
-    - match: \b(?i:primary|default)\b
+    - match: \b(?i:default|primary)\b
       scope: storage.modifier.tsql
     - include: tsql-filegroup-clauses
     - include: tsql-filegroup-contains-clauses
@@ -2670,7 +2670,7 @@ contexts:
     # <textimage or filestream clause> ::= TEXTIMAGE_ON { <filegroup> | "default" }
     #   | FILESTREAM_ON { <partition scheme name> | <filegroup> | "default" }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b(?i:textimage_on|filestream_on)\b
+    - match: \b(?i:filestream_on|textimage_on)\b
       scope: keyword.other.tsql
       push: tsql-expect-filegroup-name
 
@@ -2748,7 +2748,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-security-policy-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-security-policy-transact-sql
     # (only before FILTER, BLOCK or PREDICATE: ALTER and DROP also start the next statement)
-    - match: \b(?i:(?:add|alter|drop)(?=\s+(?:filter|block|predicate)\b))\b
+    - match: \b(?i:(?:add|alter|drop)(?=\s+(?:block|filter|predicate)\b))\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-security-predicate-keyword
     # (other ALTER | DROP start the next statement)
@@ -2760,7 +2760,7 @@ contexts:
     - include: tsql-for-replication-clauses
 
   tsql-maybe-security-predicate-keyword:
-    - match: \b(?i:filter|block)\b
+    - match: \b(?i:block|filter)\b
       scope: keyword.other.sql
     - match: \b(?i:predicate)\b
       scope: keyword.other.noun.sql
@@ -2778,7 +2778,7 @@ contexts:
     - include: else-pop
 
   tsql-maybe-block-dml-operation-keyword:
-    - match: \b(?i:insert|update|delete)\b
+    - match: \b(?i:delete|insert|update)\b
       scope: keyword.other.verb.sql
       pop: 1
     - include: else-pop
@@ -2923,7 +2923,7 @@ contexts:
     #   [ ( { <column definition> | <table constraint> | <table index> } [ , ... ] ) ]
     #   AS { NODE | EDGE } [ <on filegroup clause> ] [ WITH ( <option> [ , ... ] ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-sql-graph
-    - match: \b(?i:node|edge)\b
+    - match: \b(?i:edge|node)\b
       scope: keyword.other.noun.sql
       set:
         - inside-create-table-statement
@@ -2956,7 +2956,7 @@ contexts:
       scope: keyword.other.sql
       push: tsql-trigger-target
     - include: tsql-routine-with-clauses
-    - match: \b(?i:for|after)\b
+    - match: \b(?i:after|for)\b
       scope: keyword.other.sql
       push: maybe-trigger-event-list
     # see <create trigger statement>: NOT FOR REPLICATION
@@ -2975,7 +2975,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/relational-databases/triggers/ddl-events
     # https://learn.microsoft.com/en-us/sql/relational-databases/triggers/ddl-event-groups
     - meta_prepend: true
-    - match: \b(?i:logon|[a-z]+(?:_[a-z]+)+)\b
+    - match: \b(?i:[a-z]+(?:_[a-z]+)+|logon)\b
       scope: constant.language.tsql
     - include: comma-separators
     - include: tsql-replication-modifier
@@ -2995,7 +2995,7 @@ contexts:
 
   tsql-server-database-scope:
     # SERVER | DATABASE of DDL trigger, event notification and event session ON clauses
-    - match: \b(?i:server|database)\b
+    - match: \b(?i:database|server)\b
       scope: keyword.other.noun.sql
       pop: 1
 
@@ -4004,7 +4004,7 @@ contexts:
 
   tsql-maybe-drop-column-key-noun:
     - meta_content_scope: meta.key.sql
-    - match: \b(?i:master|encryption)\b
+    - match: \b(?i:encryption|master)\b
       scope: meta.key.sql keyword.other.noun.sql
       set: tsql-maybe-drop-column-key-keyword
     - match: (?=\S)
@@ -4648,7 +4648,7 @@ contexts:
     # (of ALTER LOGIN, ALTER CRYPTOGRAPHIC PROVIDER)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-login-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-cryptographic-provider-transact-sql
-    - match: \b(?i:enable|disable)\b
+    - match: \b(?i:disable|enable)\b
       scope: keyword.other.verb.sql
 
 ###[ DDL ALTER ASSEMBLY STATEMENTS ]###########################################
@@ -4775,7 +4775,7 @@ contexts:
     - match: \b{{availability_group_actions}}\b
       scope: keyword.other.verb.sql
     # (GRANT | DENY CREATE ANY DATABASE is an action, no statement)
-    - match: \b(?i:grant|deny)\b
+    - match: \b(?i:deny|grant)\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-create-any-database-privilege
     - include: tsql-inside-availability-group-statement
@@ -4852,7 +4852,7 @@ contexts:
   tsql-inside-alter-certificate-statement:
     - match: \b(?i:remove)\b
       scope: keyword.other.verb.sql
-    - match: \b(?i:private|key)\b
+    - match: \b(?i:key|private)\b
       scope: keyword.other.sql
     - include: inside-alter-other-statement
 
@@ -5269,7 +5269,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-index-transact-sql
     - meta_prepend: true
     - include: on-table-name-clauses
-    - match: \b(?i:rebuild|reorganize|disable|resume|pause|abort)\b
+    - match: \b(?i:abort|disable|pause|rebuild|reorganize|resume)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:partition)\b
       scope: variable.parameter.sql
@@ -5303,7 +5303,7 @@ contexts:
     - match: \b(?i:start)\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-start-population-value
-    - match: \b(?i:stop|pause|resume)\b
+    - match: \b(?i:pause|resume|stop)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:population|statistical_semantics)\b
       scope: keyword.other.sql
@@ -5419,7 +5419,7 @@ contexts:
     - match: \b(?i:platform)\b
       scope: keyword.other.tsql
     # (the platform as in <file specification>: PLATFORM = WINDOWS, a generic option value)
-    - match: \b(?i:windows|linux)\b
+    - match: \b(?i:linux|windows)\b
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
@@ -5750,7 +5750,7 @@ contexts:
     #   { <filegroup updatability option> | DEFAULT | NAME = <filegroup name>
     #   | { AUTOGROW_SINGLE_FILE | AUTOGROW_ALL_FILES } }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
-    - match: \b(?i:log|file)\b
+    - match: \b(?i:file|log)\b
       scope: keyword.other.noun.sql
     - include: tsql-filegroup-clauses
     - include: tsql-filegroup-contains-clauses
@@ -5817,7 +5817,7 @@ contexts:
     # <alter database with clause> ::= WITH <termination>
     # <termination> ::= ROLLBACK AFTER <numeric literal> [ SECONDS ] | ROLLBACK IMMEDIATE | NO_WAIT
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
-    - match: \b(?i:rollback|after|seconds|immediate|no_wait)\b
+    - match: \b(?i:after|immediate|no_wait|rollback|seconds)\b
       scope: storage.modifier.tsql
     - include: numbers
     - include: else-pop
@@ -5965,7 +5965,7 @@ contexts:
       push: tsql-inside-alter-table-switch-clause
     # <check action> ::= { CHECK | NOCHECK } CONSTRAINT { ALL | <constraint name> [ , ... ] }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
-    - match: \b(?i:nocheck|check)\b
+    - match: \b(?i:check|nocheck)\b
       scope: keyword.other.verb.sql
     # (CHECK after a comma is a table constraint of the ADD list)
     - match: ','
@@ -5974,7 +5974,7 @@ contexts:
     # <enable action> ::= { ENABLE | DISABLE } { TRIGGER { ALL | <trigger name> [ , ... ] }
     #   | CHANGE_TRACKING | FILETABLE_NAMESPACE }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
-    - match: \b(?i:enable|disable)\b
+    - match: \b(?i:disable|enable)\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-alter-table-feature
     # <rebuild action> ::= REBUILD [ PARTITION = { ALL | <partition number> } ] [ WITH ( ... ) ]
@@ -6269,21 +6269,21 @@ contexts:
     #   { LOW | NORMAL | HIGH | <numeric priority> | <local variable> }
     # <numeric priority> ::= -10 | -9 | ... | 0 | ... | 9 | 10
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-deadlock-priority-transact-sql
-    - match: \b(?i:low|normal|high)\b
+    - match: \b(?i:high|low|normal)\b
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
 
   tsql-maybe-offset-keyword-list:
     # see <set offsets statement>
-    - match: \b(?i:select|from|order|table|procedure|statement|param|execute)\b
+    - match: \b(?i:execute|from|order|param|procedure|select|statement|table)\b
       scope: constant.language.tsql
     - include: comma-separators
     - include: else-pop
 
   tsql-maybe-statistics-option-list:
     # see <set statistics statement>
-    - match: \b(?i:io|time|xml|profile)\b
+    - match: \b(?i:io|profile|time|xml)\b
       scope: variable.parameter.sql
     - include: comma-separators
     - include: else-pop
@@ -6465,7 +6465,7 @@ contexts:
     - match: \b(?i:browse)\b
       scope: keyword.other.tsql
       pop: 1
-    - match: \b(?i:xml|json)\b
+    - match: \b(?i:json|xml)\b
       scope: keyword.other.sql
       set: tsql-inside-for-xml-json-clause
 
@@ -6930,7 +6930,7 @@ contexts:
       set: expect-database-name
     # see <backup certificate statement>, <backup key statement>, <restore key statement>
     - include: tsql-certificate-or-key
-    - match: \b(?i:service|master)\b
+    - match: \b(?i:master|service)\b
       scope: keyword.other.noun.sql
     - match: \b(?i:key)\b
       scope: keyword.other.noun.sql
@@ -6945,13 +6945,13 @@ contexts:
     #   BEGIN CATCH [ { <statement> | <statement list> } ] END CATCH
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
     # (the keyword pair tells BEGIN TRY from BEGIN ... END blocks)
-    - match: \b(?i:(begin)\s+(try|catch))\b
+    - match: \b(?i:(begin)\s+(catch|try))\b
       captures:
         1: keyword.control.exception.sql
         2: keyword.control.exception.tsql
       set: tsql-inside-try-catch-block
     # END TRY | END CATCH without matching BEGIN
-    - match: \b(?i:(end)\s+(try|catch))\b
+    - match: \b(?i:(end)\s+(catch|try))\b
       captures:
         1: keyword.control.exception.sql
         2: keyword.control.exception.tsql
@@ -7038,7 +7038,7 @@ contexts:
 
   tsql-try-catch-statement-list-item:
     # a statement of a TRY or CATCH block
-    - match: \b(?i:(end)\s+(try|catch))\b
+    - match: \b(?i:(end)\s+(catch|try))\b
       captures:
         1: keyword.control.exception.sql
         2: keyword.control.exception.tsql
@@ -7049,7 +7049,7 @@ contexts:
   tsql-maybe-condition-operator:
     # after an operand: an operator continues the condition, a bracket starts the statement,
     # anything else ends the condition (the lookahead lists only what operators consumes)
-    - match: (?=[<>=%*/+-]|!=|\b(?i:and|or|not|in|is|between)\b)
+    - match: (?=[<>=%*/+-]|!=|\b(?i:and|between|in|is|not|or)\b)
       push:
         - tsql-expect-condition-operand
         - expression-operator
@@ -7147,12 +7147,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/open-master-key-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/close-master-key-transact-sql
     # (the lookahead tells them from cursor statements)
-    - match: \b(?i:open)\b(?=\s+(?i:symmetric|master)\b)
+    - match: \b(?i:open)\b(?=\s+(?i:master|symmetric)\b)
       scope: keyword.other.verb.sql
       set:
         - tsql-open-meta
         - tsql-inside-open-key-statement
-    - match: \b(?i:close)\b(?=\s+(?i:symmetric|master|all)\b)
+    - match: \b(?i:close)\b(?=\s+(?i:all|master|symmetric)\b)
       scope: keyword.other.verb.sql
       set:
         - tsql-close-meta
@@ -7441,7 +7441,7 @@ contexts:
   tsql-maybe-raiserror-option-list:
     # <raiserror option> ::= LOG | NOWAIT | SETERROR
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
-    - match: \b(?i:nowait|log|seterror)\b
+    - match: \b(?i:log|nowait|seterror)\b
       scope: storage.modifier.tsql
     - include: comma-separators
     - include: else-pop
@@ -7495,7 +7495,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-dialog-conversation-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-conversation-timer-transact-sql
     # (the lookahead tells them from BEGIN ... END blocks)
-    - match: \b(?i:begin)\b(?=\s+(?i:dialog|conversation)\b)
+    - match: \b(?i:begin)\b(?=\s+(?i:conversation|dialog)\b)
       scope: keyword.other.verb.sql
       set:
         - tsql-conversation-meta
@@ -7587,7 +7587,7 @@ contexts:
     - match: \b(?i:from|on)\b
       scope: keyword.other.sql
     - include: tsql-to-keywords
-    - match: \b(?i:service|contract)\b
+    - match: \b(?i:contract|service)\b
       scope: keyword.other.noun.sql
       push: tsql-maybe-broker-service-name
     - include: tsql-conversation-with-clauses
@@ -7935,7 +7935,7 @@ contexts:
       scope: keyword.other.verb.sql
     # permissions named after statements (they must not start one):
     # KILL DATABASE CONNECTION, CHECKPOINT, BACKUP { DATABASE | LOG }
-    - match: \b(?i:kill|checkpoint|backup)\b
+    - match: \b(?i:backup|checkpoint|kill)\b
       scope: keyword.other.verb.sql
       push: maybe-privilege-target-keyword
     # UNSAFE ASSEMBLY, EXTERNAL ACCESS ASSEMBLY
@@ -8037,7 +8037,7 @@ contexts:
   inside-generated-as-clause:
     # see <generated always clause>: AS { ROW | TRANSACTION_ID | SEQUENCE_NUMBER } { START | END }
     - meta_prepend: true
-    - match: \b(?i:transaction_id|sequence_number)\b
+    - match: \b(?i:sequence_number|transaction_id)\b
       scope: storage.modifier.tsql
       set: maybe-row-start-end-keyword
 
@@ -8084,7 +8084,7 @@ contexts:
 
   tsql-maybe-table-index-modifier:
     # see <table index>: [ CLUSTERED | NONCLUSTERED ] COLUMNSTORE
-    - match: \b(?i:clustered|nonclustered|columnstore)\b
+    - match: \b(?i:clustered|columnstore|nonclustered)\b
       scope: storage.modifier.tsql
     - include: else-pop
 
@@ -8098,7 +8098,7 @@ contexts:
     # see <table index>, <edge constraint>
     # (CONNECTION without a list is a column name)
     - meta_prepend: true
-    - match: (?=\b(?i:index\b|connection\s*(?:\(|$)))
+    - match: (?=\b(?i:connection\s*(?:\(|$)|index\b))
       pop: 1
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
@@ -8257,7 +8257,7 @@ contexts:
     - include: else-pop
 
   tsql-maybe-execute-as-principal:
-    - match: \b(?i:caller|self|owner)\b
+    - match: \b(?i:caller|owner|self)\b
       scope: constant.language.tsql
       pop: 1
     - include: maybe-single-string
@@ -8344,7 +8344,7 @@ contexts:
     # <al pattern quantifier> ::= + | '{' 1 , <n> '}'
     # <node alias> ::= <table name> | LAST_NODE ( <node alias> )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph
-    - match: \b(?i:shortest_path|last_node)\b
+    - match: \b(?i:last_node|shortest_path)\b
       scope: support.function.sql
       push: tsql-maybe-graph-argument-list
     - include: logical-operators
@@ -8404,7 +8404,7 @@ contexts:
     #   ( { <column name> <data type> [ <column path> ] [ AS JSON ] } [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openxml-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openjson-transact-sql
-    - match: \b(?i:openxml|openjson|predict)(?=\s*\()
+    - match: \b(?i:openjson|openxml|predict)(?=\s*\()
       scope: support.function.tsql
       set:
         - maybe-table-alias
@@ -8524,7 +8524,7 @@ contexts:
       captures:
         1: keyword.other.sql
         2: keyword.other.tsql
-    - match: (?=\b(?i:unpivot|pivot)\b)
+    - match: (?=\b(?i:pivot|unpivot)\b)
       pop: 1
 
   inside-table-timespec-clause:
@@ -8588,7 +8588,7 @@ contexts:
   tsql-inside-tablesample-group:
     - meta_scope: meta.group.tablesample.sql
     - include: group-end
-    - match: \b(?i:rows|percent)\b
+    - match: \b(?i:percent|rows)\b
       scope: constant.language.sql
     - include: expressions
 
@@ -8737,7 +8737,7 @@ contexts:
       push: tsql-maybe-partition-column-group
     # see <table hint>: INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
     #   | FORCESEEK [ ( <expression> ( <column name> [ , ... ] ) ) ]
-    - match: \b(?i:index\b|forceseek\b(?=\s*\())
+    - match: \b(?i:forceseek\b(?=\s*\()|index\b)
       scope: variable.parameter.sql
       push: tsql-maybe-index-hint-value
     # see <governor action>
@@ -8869,7 +8869,7 @@ contexts:
     - include: index-names
 
   tsql-maybe-on-failure-value:
-    - match: \b(?i:continue|shutdown|fail_operation)\b
+    - match: \b(?i:continue|fail_operation|shutdown)\b
       scope: constant.language.tsql
       pop: 1
     - include: else-pop
@@ -8888,7 +8888,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-statement-end
-    - match: \b(?i:range|for|values)\b
+    - match: \b(?i:for|range|values)\b
       scope: keyword.other.sql
     - match: \b(?i:left|right)\b
       scope: storage.modifier.tsql
@@ -9257,7 +9257,7 @@ contexts:
     - meta_prepend: true
     # <column name> ::= { DELETED | INSERTED | <table name> } . { * | <column name> } | $action
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
-    - match: \b(?i:inserted|deleted)(\.)
+    - match: \b(?i:deleted|inserted)(\.)
       scope: constant.language.tsql
       captures:
         1: punctuation.accessor.dot.tsql
@@ -9366,7 +9366,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql
     # <graph pseudo column> ::= $NODE_ID | $EDGE_ID | $FROM_ID | $TO_ID
     # https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-architecture
-    - match: (\$)(?i:identity|rowguid|node_id|edge_id|from_id|to_id)\b
+    - match: (\$)(?i:edge_id|from_id|identity|node_id|rowguid|to_id)\b
       scope: variable.language.tsql
       captures:
         1: punctuation.definition.variable.sql
@@ -9408,9 +9408,9 @@ variables:
   regexp_anchor_escapes: '[AzbB]'
   regexp_backref_escapes: (?!x)x
   regexp_character_escapes: |-
-    (?x: x\h{2} | x\{\h+\} | 0[0-7]* | [^'\n] )
+    (?x: 0[0-7]* | x\h{2} | x\{\h+\} | [^'\n] )
   regexp_class_escapes: |-
-    (?x: [pP] (?: \{\^?\w+\} | [A-Z] ) | [dswDSW] )
+    (?x: [dswDSW] | [pP] (?: \{\^?\w+\} | [A-Z] ) )
   regexp_flags: '[cims]'
   # https://learn.microsoft.com/en-us/sql/t-sql/functions/regexp-replace-transact-sql
   regexp_replacement_backref: '{{backslash}}[1-9&]'
@@ -9441,7 +9441,7 @@ variables:
     | service | session | source | stream | trace | xml )
   # words of multi-word class types (<class type> :: <securable>)
   securable_class_prefixes: |-
-    (?xi: a?symmetric (?= \s+ key \s* :: ) | application (?= \s+ role \s* :: )
+    (?xi: application (?= \s+ role \s* :: ) | a?symmetric (?= \s+ key \s* :: )
     | availability (?= \s+ group \s* :: )
     | database (?= \s+ scoped \s+ credential \s* :: )
     | external (?= \s+ (?: language | model ) \s* :: )
@@ -9458,20 +9458,20 @@ variables:
 ###[ DATA TYPES ]##############################################################
 
   simple_types: |-
-    (?xi: bigint | bit | float | int | real | smallint | tinyint | date
-    | datetime | datetime2 | datetimeoffset | smalldatetime | time | geometry
-    | hierarchyid | image | n?text | rowversion | sql_variant | sysname
+    (?xi: bigint | bit | date | datetime | datetime2 | datetimeoffset | float
+    | geometry | hierarchyid | image | int | n?text | real | rowversion
+    | smalldatetime | smallint | sql_variant | sysname | time | tinyint
     | uniqueidentifier | xml )
   types_with_optional_number: |-
-    (?xi: n?(?:var)?char | binary | varbinary | decimal | money | numeric )
+    (?xi: binary | decimal | money | numeric | n?(?:var)?char | varbinary )
 
 ###[ EXPRESSIONS ]#############################################################
 
   builtin_variables: |-
-    (?xi: cursor_rows | connections | cpu_busy | datefirst | dbts | error
+    (?xi: connections | cpu_busy | cursor_rows | datefirst | dbts | error
     | fetch_status | identity | idle | io_busy | langid | language
     | lock_timeout | max_connections | max_precision | nestlevel | options
-    | packet_errors | pack_received | pack_sent | procid | remserver | rowcount
+    | pack_received | pack_sent | packet_errors | procid | remserver | rowcount
     | servername | servicename | spid | textsize | timeticks | total_errors
     | total_read | total_write | trancount | version )
 
@@ -9485,14 +9485,14 @@ variables:
   builtin_user_functions: |-
     (?xi: (?: current_ | session_ | system_ )? user )
   datepart_abbreviations: |-
-    (?xi: D?D | YYYY | YY? | Q?Q | M?M | DY | WK | WW | HH | MI | N | SS? | MS
-    | MCS | NS )
+    (?xi: D?D | DY | HH | MCS | MI | M?M | MS | N | NS | Q?Q | SS? | WK | WW
+    | YY? | YYYY )
   datepart_names: |-
-    (?xi: DAY | MONTH | YEAR | QUARTER | DAYOFYEAR | WEEK | HOUR | MINUTE
-    | SECOND | MILLISECOND | MICROSECOND | NANOSECOND )
+    (?xi: DAY | DAYOFYEAR | HOUR | MICROSECOND | MILLISECOND | MINUTE | MONTH
+    | NANOSECOND | QUARTER | SECOND | WEEK | YEAR )
   table_valued_functions: |-
-    (?xi: openquery | string_split | generate_series | changetable
-    | containstable | freetexttable | ai_generate_chunks | vector_search )
+    (?xi: ai_generate_chunks | changetable | containstable | freetexttable
+    | generate_series | openquery | string_split | vector_search )
 
 ###[ IDENTIFIERS ]#############################################################
 
@@ -9531,9 +9531,9 @@ variables:
 
   create_or_command: (?i:alter)
   ddl_target_function: |-
-    (?xi: proc(?:edure)? | func(?:tion)? )
+    (?xi: func(?:tion)? | proc(?:edure)? )
   ddl_target_flags: |-
-    (?xi: global | local | temp(?:orary)? | unique | clustered | nonclustered )
+    (?xi: clustered | global | local | nonclustered | temp(?:orary)? | unique )
   ddl_target_index_modifiers: |-
     (?xi: clustered | fulltext | spatial | unique )
   # (without CONFIGURATION: ALTER TABLE ... DROP configuration drops a constraint;
@@ -9568,12 +9568,12 @@ variables:
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-server-audit-transact-sql
   # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-database-audit-specification-transact-sql
   ddl_target_other_prefixes: |-
-    (?xi: application | asymmetric | symmetric
-    | database(?= \s+ (?: scoped | audit\s+specification )\b ) | scoped
-    | broker | server(?= \s+ (?: role | audit | configuration )\b ) )
+    (?xi: application | asymmetric | broker
+    | database(?= \s+ (?: audit\s+specification | scoped )\b ) | scoped
+    | server(?= \s+ (?: audit | configuration | role )\b ) | symmetric )
   index_modifiers: |-
-    (?xi: unique | clustered | nonclustered | columnstore | primary | selective
-    | json | vector )
+    (?xi: clustered | columnstore | json | nonclustered | primary | selective
+    | unique | vector )
   # logins and users are roles (base create-role, drop-role, alter-role)
   role_object_types: |-
     (?xi: login | role | user )
@@ -9596,9 +9596,9 @@ variables:
     | include_null_values | path | raw | root | type | without_array_wrapper
     | xmldata | xmlschema | xsinil )
   legacy_table_hints: |-
-    (?xi: nolock | readuncommitted | updlock | repeatableread | serializable
-    | readcommitted | tablock | tablockx | paglock | rowlock | nowait
-    | readpast | xlock | snapshot | noexpand )
+    (?xi: noexpand | nolock | nowait | paglock | readcommitted | readpast
+    | readuncommitted | repeatableread | rowlock | serializable | snapshot
+    | tablock | tablockx | updlock | xlock )
   # words of multi-word option names followed by further name words
   option_name_heads: |-
     (?xi: active | affinity | buffer | cluster | diagnostics | failover | for
@@ -9606,10 +9606,10 @@ variables:
   # fixed values of options (<option> = <value>)
   option_values: |-
     (?xi: above_normal | aes_(?: 128 | 192 | 256 )
-    | allow_(?: single | multiple )_event_loss | auto | automatic | blockers
+    | allow_(?: multiple | single )_event_loss | auto | automatic | blockers
     | bulk_logged | certificate | columnstore(?:_archive)? | copy_only | days
     | delimitedtext | deterministic | disabled | dynamic | embeddings | enabled
-    | full | [kmgt]b | hadoop | high | java | linux | local | low | manual
+    | full | hadoop | high | java | [kmgt]b | linux | local | low | manual
     | medium | minutes | page | parquet | per_(?: cpu | node ) | randomized
     | read_only | read_write | replicated | row | safe | seconds | self
     | simple | snapshot | supported | system | triple_des_3key | unlimited
@@ -9622,7 +9622,7 @@ variables:
     | schemabinding | view_metadata )
   # <updatability clause> words of cursor declarations
   locking_clause_keywords: |-
-    (?xi: update | read_only | browse | xml | json )
+    (?xi: browse | json | read_only | update | xml )
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
@@ -9633,11 +9633,12 @@ variables:
   additional_select_statement_end: |-
     (?xi: {{additional_statement_begin}}
     # ENABLE | DISABLE TRIGGER (not columns named enable or disable)
-    | (?: enable | disable ) \s+ trigger \b
+    | (?: disable | enable ) \s+ trigger \b
     # cursor statements (`FETCH NEXT n ROWS ONLY` follows OFFSET, see
     # `maybe-offset-row-count`; not columns named open/close)
-    | fetch | (?: open | close | deallocate ) \s+ (?: global \s+ )? [@\w]+
-      \s* (?: ; | $ ) )
+    | (?: close | deallocate | open ) \s+ (?: global \s+ )? [@\w]+ \s*
+      (?: ; | $ )
+    | fetch )
   additional_statement_begin: |-
     (?xi: add(?=\s+sensitivity\s+classification\b) | backup | begin | break
     | bulk | checkpoint | commit | continue | dbcc | declare | deny | else
@@ -9648,23 +9649,23 @@ variables:
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
   compound_statement_end_exclusions: |-
-    (?xi: try | catch | conversation )
+    (?xi: catch | conversation | try )
   cursor_options: |-
     (?xi: DYNAMIC | FAST_FORWARD | FORWARD_ONLY | GLOBAL | KEYSET | LOCAL
     | OPTIMISTIC | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
   parameter_modifiers: |-
     (?xi: out(?:put)? | readonly | varying )
   routine_begin_exclusions: |-
-    (?xi: tran(?:saction)? | try | catch | distributed | dialog
-    | conversation )
+    (?xi: catch | conversation | dialog | distributed | tran(?:saction)?
+    | try )
   # (APPEND: <create trigger statement> WITH APPEND)
   routine_options: |-
     (?xi: append | encryption | native_compilation | recompile | schemabinding
     | view_metadata )
   routine_statement_end: |-
     (?xi: ^ \s* go \b
-    | \b (?: create | alter ) (?: \s+ or \s+ alter )?
-      \s+ (?: proc(?:edure)? | function | trigger | view ) \b )
+    | \b (?: alter | create ) (?: \s+ or \s+ alter )? \s+
+      (?: function | proc(?:edure)? | trigger | view ) \b )
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 

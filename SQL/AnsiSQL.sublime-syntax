@@ -244,7 +244,7 @@ contexts:
     #   <table alias> [ ( <column name list> ) ]
     # <destination vertex table> ::= DESTINATION ... (likewise)
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
-    - match: \b(?i:source|destination)\b
+    - match: \b(?i:destination|source)\b
       scope: keyword.other.sql
       push: graph-vertex-table-reference
     - include: graph-element-labels-and-properties
@@ -842,7 +842,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
     - meta_prepend: true
     - include: get-diagnostics-branch
-    - match: (?=\b(?i:sql|descriptor)\b)
+    - match: (?=\b(?i:descriptor|sql)\b)
       set:
         - inside-descriptor-information
         - maybe-descriptor-clause
@@ -1120,7 +1120,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-pruning
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-argument-ordering
     - include: pop-before-next-item
-    - match: \b(?i:prune|keep)\b
+    - match: \b(?i:keep|prune)\b
       scope: keyword.other.sql
       push: maybe-when-empty-keyword
     - include: sort-order-keywords
@@ -1260,7 +1260,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-value-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiset-term
     # (the keyword pair tells the operator from multiset value constructors)
-    - match: \b(?i:(multiset)\s+(union|except|intersect))\b
+    - match: \b(?i:(multiset)\s+(except|intersect|union))\b
       captures:
         1: keyword.operator.set.sql
         2: keyword.operator.set.sql
@@ -1288,7 +1288,7 @@ contexts:
     # <period start value>, <period end value> ::= <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#period-predicand
-    - match: \b(?i:overlaps|equals|contains|immediately|precedes|succeeds)\b
+    - match: \b(?i:contains|equals|immediately|overlaps|precedes|succeeds)\b
       scope: keyword.operator.comparison.sql
 
   maybe-operator:
@@ -1323,7 +1323,7 @@ variables:
 
   # SQL/PGQ
   graph_element_kinds: |-
-    (?xi: vertex | node | edge | relationship )
+    (?xi: edge | node | relationship | vertex )
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 

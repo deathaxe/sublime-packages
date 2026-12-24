@@ -310,7 +310,7 @@ contexts:
     # OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] )
     #   (ALTER FOREIGN DATA WRAPPER | SERVER | USER MAPPING)
     # https://www.postgresql.org/docs/current/sql-alterserver.html
-    - match: \b(?i:add|set|drop)\b
+    - match: \b(?i:add|drop|set)\b
       scope: keyword.other.verb.sql
     - match: '{{identifier_begin}}'
       push:
@@ -365,7 +365,7 @@ contexts:
     - include: inside-create-common-statement
 
   pgsql-maybe-access-method-type:
-    - match: \b(?i:table|index)\b
+    - match: \b(?i:index|table)\b
       scope: constant.language.psql
       pop: 1
     - include: else-pop
@@ -757,7 +757,7 @@ contexts:
 
   pgsql-maybe-policy-command:
     - include: all-constant
-    - match: \b(?i:select|insert|update|delete)\b
+    - match: \b(?i:delete|insert|select|update)\b
       scope: keyword.other.verb.sql
       pop: 1
     - include: else-pop
@@ -818,7 +818,7 @@ contexts:
     - include: else-pop
 
   pgsql-inside-publication-all-clause:
-    - match: \b(?i:tables|sequences)\b
+    - match: \b(?i:sequences|tables)\b
       scope: keyword.other.noun.sql
       set: pgsql-maybe-publication-object-list
     - include: else-pop
@@ -923,7 +923,7 @@ contexts:
     - match: \b(?i:in)\b
       scope: variable.parameter.sql
       push: pgsql-inside-role-in-clause
-    - match: \b(?i:role|user|admin)\b
+    - match: \b(?i:admin|role|user)\b
       scope: variable.parameter.sql
       push:
         - maybe-grantee-list
@@ -947,7 +947,7 @@ contexts:
       set: inside-create-role-statement
 
   pgsql-inside-role-in-clause:
-    - match: \b(?i:role|group)\b
+    - match: \b(?i:group|role)\b
       scope: variable.parameter.sql
       set:
         - maybe-grantee-list
@@ -1033,7 +1033,7 @@ contexts:
     - include: sql-fragments
 
   pgsql-maybe-rule-event:
-    - match: \b(?i:select|insert|update|delete)\b
+    - match: \b(?i:delete|insert|select|update)\b
       scope: keyword.other.verb.sql
       pop: 1
     - include: else-pop
@@ -1438,7 +1438,7 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-partition-bound-value-list:
-    - match: \b(?i:in|from|to)\b
+    - match: \b(?i:from|in|to)\b
       scope: keyword.other.sql
       push: pgsql-maybe-partition-bound-group
     - match: \b(?i:with)\b
@@ -1459,12 +1459,12 @@ contexts:
     - include: group-end
     - match: \b(?i:modulus|remainder)\b
       scope: variable.parameter.sql
-    - match: \b(?i:minvalue|maxvalue)\b
+    - match: \b(?i:maxvalue|minvalue)\b
       scope: constant.language.psql
     - include: sql-fragments
 
   pgsql-maybe-partition-strategy:
-    - match: \b(?i:range|list|hash)\b
+    - match: \b(?i:hash|list|range)\b
       scope: constant.language.psql
       pop: 1
     - include: else-pop
@@ -1904,7 +1904,7 @@ contexts:
     - match: \*
       scope: constant.other.wildcard.asterisk.sql
       pop: 1
-    - match: \b(?i:order|by)\b
+    - match: \b(?i:by|order)\b
       scope: keyword.other.sql
       pop: 1
     - match: (?=\b{{parameter_modes}}\b|{{named_parameter}})
@@ -2307,13 +2307,13 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-altertable.html
     # https://www.postgresql.org/docs/current/sql-altersubscription.html
     # https://www.postgresql.org/docs/current/sql-altereventtrigger.html
-    - match: \b(?i:enable|disable|force)\b
+    - match: \b(?i:disable|enable|force)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-enable-action
     - include: pgsql-reset-clauses
 
   pgsql-inside-alter-enable-action:
-    - match: \b(?i:replica|always)\b
+    - match: \b(?i:always|replica)\b
       scope: storage.modifier.psql
     - match: \b(?i:trigger)\b
       scope: keyword.other.noun.sql
@@ -2403,7 +2403,7 @@ contexts:
   pgsql-inside-alter-table-with-clause:
     # <alter table with clause> ::= SET WITHOUT { OIDS | CLUSTER }
     # https://www.postgresql.org/docs/current/sql-altertable.html
-    - match: \b(?i:oids|cluster)\b
+    - match: \b(?i:cluster|oids)\b
       scope: storage.modifier.psql
       pop: 1
     - include: else-pop
@@ -3338,7 +3338,7 @@ contexts:
     # <alter type value clause> ::= VALUE [ IF NOT EXISTS ] <enum label>
     #   [ { BEFORE | AFTER | TO } <enum label> ]
     # https://www.postgresql.org/docs/current/sql-altertype.html
-    - match: \b(?i:before|after)\b
+    - match: \b(?i:after|before)\b
       scope: keyword.other.position.sql
     - match: \b(?i:to)\b
       scope: keyword.other.sql
@@ -3605,7 +3605,7 @@ contexts:
   pgsql-maybe-xml-option:
     - match: \b(?i:option)\b
       scope: variable.parameter.sql
-    - match: \b(?i:document|content)\b
+    - match: \b(?i:content|document)\b
       scope: constant.language.psql
       pop: 1
     - include: else-pop
@@ -3678,7 +3678,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: comma-separators
-    - match: \b(?i:old|new)\b
+    - match: \b(?i:new|old)\b
       scope: variable.language.transition.sql
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -4013,7 +4013,7 @@ contexts:
     # see <raise statement>
     # <level> ::= DEBUG | LOG | INFO | NOTICE | WARNING | EXCEPTION
     # https://www.postgresql.org/docs/current/plpgsql-errors-and-messages.html#PLPGSQL-STATEMENTS-RAISE
-    - match: \b(?i:debug|log|info|notice|warning|exception)\b
+    - match: \b(?i:debug|exception|info|log|notice|warning)\b
       scope: constant.language.psql
       set: pgsql-maybe-raise-condition
     - include: pgsql-maybe-raise-condition
@@ -4123,7 +4123,7 @@ contexts:
   pgsql-maybe-copy-force-option:
     - meta_include_prototype: false
     - include: comments
-    - match: \b(?i:quote|not|null)\b
+    - match: \b(?i:not|null|quote)\b
       scope: variable.parameter.sql
     - include: else-pop
 
@@ -4306,7 +4306,7 @@ contexts:
 
   pgsql-inside-import-statement:
     - meta_scope: meta.statement.import.sql
-    - match: \b(?i:limit|except)\b
+    - match: \b(?i:except|limit)\b
       scope: keyword.other.sql
       push: pgsql-maybe-import-table-name-list
     - match: \b(?i:from)\b
@@ -4386,7 +4386,7 @@ contexts:
     - include: table-names
 
   pgsql-maybe-lock-mode:
-    - match: \b(?i:access|row|share|update|exclusive)\b
+    - match: \b(?i:access|exclusive|row|share|update)\b
       scope: keyword.other.sql
     - match: \b(?i:mode)\b
       scope: keyword.other.sql
@@ -4416,7 +4416,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-cluster.html
     # https://www.postgresql.org/docs/current/sql-reindex.html
     # https://www.postgresql.org/docs/current/sql-repack.html
-    - match: \b(?i:vacuum|analy[sz]e|cluster|reindex|repack)\b
+    - match: \b(?i:analy[sz]e|cluster|reindex|repack|vacuum)\b
       scope: keyword.other.verb.sql
       set:
         - pgsql-inside-maintenance-statement
@@ -4527,7 +4527,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: pgsql-maintenance-option-list
-    - match: \b(?i:analy[sz]e|verbose|full|freeze)\b
+    - match: \b(?i:analy[sz]e|freeze|full|verbose)\b
       scope: storage.modifier.psql
     - include: else-pop
 
@@ -4578,7 +4578,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-notify.html
     # https://www.postgresql.org/docs/current/sql-listen.html
     # https://www.postgresql.org/docs/current/sql-unlisten.html
-    - match: \b(?i:listen|unlisten|notify)\b
+    - match: \b(?i:listen|notify|unlisten)\b
       scope: keyword.other.verb.sql
       set:
         - pgsql-inside-notify-statement
@@ -4690,7 +4690,7 @@ contexts:
     # <reset statement> ::= RESET <configuration parameter> | RESET ALL
     # https://www.postgresql.org/docs/current/sql-show.html
     # https://www.postgresql.org/docs/current/sql-reset.html
-    - match: \b(?i:show|reset)\b
+    - match: \b(?i:reset|show)\b
       scope: keyword.other.verb.sql
       set:
         - pgsql-show-meta
@@ -4701,13 +4701,13 @@ contexts:
     #   | TIME ZONE | SESSION AUTHORIZATION
     - meta_include_prototype: false
     - include: all-constant
-    - match: \b(?i:time|session)\b
+    - match: \b(?i:session|time)\b
       scope: variable.parameter.sql
       set: pgsql-maybe-special-setting-name-keyword
     - include: expect-variable-name
 
   pgsql-maybe-special-setting-name-keyword:
-    - match: \b(?i:zone|authorization)\b
+    - match: \b(?i:authorization|zone)\b
       scope: variable.parameter.sql
       pop: 1
     - include: else-pop
@@ -4834,7 +4834,7 @@ contexts:
     # <abbreviated grant object> ::= TABLES | SEQUENCES | FUNCTIONS | ROUTINES | TYPES | SCHEMAS
     #   | LARGE OBJECTS
     # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
-    - match: \b(?:{{plural_object_types}}|(?i:types|schemas))\b
+    - match: \b(?:{{plural_object_types}}|(?i:schemas|types))\b
       scope: keyword.other.noun.sql
       pop: 1
     - match: \b(?i:foreign)\b
@@ -4862,7 +4862,7 @@ contexts:
     # FOREIGN DATA WRAPPER | FOREIGN SERVER
     - match: \b(?i:data)\b
       scope: keyword.other.noun.sql
-    - match: \b(?i:wrapper|server)\b
+    - match: \b(?i:server|wrapper)\b
       scope: keyword.other.noun.sql
       set:
         - maybe-other-name-list
@@ -5015,7 +5015,7 @@ contexts:
     - include: immediately-pop
 
   pgsql-maybe-column-storage-mode:
-    - match: \b(?i:plain|external|extended|main)\b
+    - match: \b(?i:extended|external|main|plain)\b
       scope: constant.language.psql
       pop: 1
     - include: maybe-default-constant
@@ -5148,7 +5148,7 @@ contexts:
 
   pgsql-inside-substring-argument:
     # the <expression>, up to the <pattern>
-    - match: (?=\b(?i:from|for)\b)
+    - match: (?=\b(?i:for|from)\b)
       pop: 1
     - include: inside-function-call-argument
 
@@ -5201,7 +5201,7 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: expect-type
-    - match: \b(?i:no|indent|passing)\b
+    - match: \b(?i:indent|no|passing)\b
       scope: keyword.other.sql
     - match: \b(?i:preserve|strip)\b
       scope: keyword.other.sql
@@ -5217,7 +5217,7 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-xmlroot-option:
-    - match: \b(?i:version|standalone)\b
+    - match: \b(?i:standalone|version)\b
       scope: keyword.other.sql
       set: pgsql-maybe-xmlroot-option-value
     - include: else-pop
@@ -5238,7 +5238,7 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-xml-content-keyword:
-    - match: \b(?i:document|content)\b
+    - match: \b(?i:content|document)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
@@ -5432,12 +5432,12 @@ contexts:
   pgsql-function-attributes:
     # see <function attribute>
     # attributes followed by a value
-    - match: \b(?i:cost|rows|external)\b
+    - match: \b(?i:cost|external|rows)\b
       scope: variable.parameter.sql
     - match: \b{{function_attributes}}\b
       scope: storage.modifier.psql
     - include: not-operators
-    - match: \b(?i:security|parallel)\b
+    - match: \b(?i:parallel|security)\b
       scope: variable.parameter.sql
       push: pgsql-maybe-function-attribute-keyword
     - match: \b(?i:support)\b
@@ -5445,7 +5445,7 @@ contexts:
       push: expect-function-name
 
   pgsql-maybe-function-attribute-keyword:
-    - match: \b(?i:invoker|definer|unsafe|restricted|safe)\b
+    - match: \b(?i:definer|invoker|restricted|safe|unsafe)\b
       scope: constant.language.psql
       pop: 1
     - include: else-pop
@@ -6218,7 +6218,7 @@ contexts:
     # (without blanks, else a modulo operator behind a type cast: a :: int % type)
     # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-TYPE
     # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-ROWTYPES
-    - match: (%)((?i:type|rowtype))\b
+    - match: (%)((?i:rowtype|type))\b
       captures:
         1: punctuation.accessor.percent.psql
         2: storage.modifier.psql
@@ -6724,7 +6724,7 @@ contexts:
   pgsql-escape-sequences:
     # see <backslash escape sequence>
     - include: pgsql-octal-escapes
-    - match: '{{backslash}}(?:x\h{1,2}|u\h{4}|U\h{8})'
+    - match: '{{backslash}}(?:u\h{4}|U\h{8}|x\h{1,2})'
       scope: constant.character.escape.sql
     # \b \f \n \r \t and any other escaped character
     - match: '{{backslash}}(?:{{backslash}}|{{single_quote}}|{{double_quote}}|[^0-7xuU])'
@@ -6839,7 +6839,7 @@ variables:
   regexp_anchor_escapes: '[AmMyYZ]'
   regexp_backref_escapes: '[1-9]\d*'
   regexp_character_escapes: |-
-    (?x: c[^'\n] | x\h+ | u\h{4} | U\h{8} | [0-7]{1,3} | [^'\n] )
+    (?x: [0-7]{1,3} | c[^'\n] | u\h{4} | U\h{8} | x\h+ | [^'\n] )
   regexp_class_escapes: '[dswDSW]'
   # see pgsql-maybe-regexp-prefix
   regexp_flags: '[bcegimnpqstwx]'
@@ -6857,33 +6857,33 @@ variables:
 ###[ ACCESS CONTROL ]##########################################################
 
   additional_privilege_keywords: |-
-    (?xi: connect | temp(?:orary)? | maintain )
+    (?xi: connect | maintain | temp(?:orary)? )
   grant_object_types: |-
-    (?xi: database | domain | function | procedure | routine | language
-    | parameter | schema | sequence | tablespace | type )
+    (?xi: database | domain | function | language | parameter | procedure
+    | routine | schema | sequence | tablespace | type )
   # WITH { ADMIN | INHERIT | SET } OPTION, REVOKE { GRANT | ADMIN | INHERIT | SET } OPTION FOR
   grant_option_kinds: |-
-    (?xi: grant | admin | inherit | set )
+    (?xi: admin | grant | inherit | set )
   role_options: |-
-    (?xi: (?:no)?(?: superuser | createdb | createrole | inherit | login
-      | replication | bypassrls ) )
+    (?xi: (?:no)?(?: bypassrls | createdb | createrole | inherit | login
+      | replication | superuser ) )
 
 ###[ DATA DEFINITION ]#########################################################
 
   database_option_constants: |-
-    (?xi: true | false | on | off | default )
+    (?xi: default | false | off | on | true )
   database_options: |-
-    (?xi: encoding | strategy | locale(?:_provider)? | lc_collate | lc_ctype
-    | builtin_locale | icu_locale | icu_rules | collation_version
-    | allow_connections | connection_limit | is_template | oid )
+    (?xi: allow_connections | builtin_locale | collation_version
+    | connection_limit | encoding | icu_locale | icu_rules | is_template
+    | lc_collate | lc_ctype | locale(?:_provider)? | oid | strategy )
   # <option name>s of a <definition> with a data type as value
   definition_type_options: |-
-    (?xi: basetype | stype | mstype | leftarg | rightarg | subtype | like
-    | element )
+    (?xi: basetype | element | leftarg | like | mstype | rightarg | stype
+    | subtype )
   fdw_function_kinds: |-
-    (?xi: handler | validator | connection )
+    (?xi: connection | handler | validator )
   index_methods: |-
-    (?xi: btree | hash | gist | spgist | gin | brin )
+    (?xi: brin | btree | gin | gist | hash | spgist )
   # LIKE <source table> [ { INCLUDING | EXCLUDING } <like option> ... ]
   # https://www.postgresql.org/docs/current/sql-createtable.html
   like_options: |-
@@ -6891,8 +6891,8 @@ variables:
     | identity | indexes | statistics | storage )
   # (the lookahead decides whether EXCLUDE is a column name)
   table_constraint_begin: |-
-    (?xi: check | primary | foreign | unique
-    | exclude (?= \s* (?: \( | using\b | $ ) ) )
+    (?xi: check | exclude (?= \s* (?: \( | using\b | $ ) ) | foreign | primary
+    | unique )
   parameter_values: |-
     (?xi: auto | binary | cascaded | csv | ignore | local | match | silent
     | stop | stored | text | verbose | virtual )
@@ -6900,33 +6900,33 @@ variables:
 ###[ DATA MANIPULATION ]#######################################################
 
   configuration_parameter_begin: |-
-    (?xi: (?= {{simple_identifier}} (?:\.{{simple_identifier}})?
-      \s* (?: = | \b (?: to | from ) \b ) ) )
+    (?xi: (?= {{simple_identifier}} (?:\.{{simple_identifier}})? \s*
+      (?: = | \b (?: from | to ) \b ) ) )
 
 ###[ DATA TYPES ]##############################################################
 
   simple_types: |-
-    (?xi: smallint | int(?: eger | [248] )? | bigint | real
-    | double\s+precision | float[48] | smallserial | serial[248]? | bigserial
-    | money | bytea | bool(?:ean)? | time(?:tz)? | timestamp(?:tz)? | date
-    | interval | (?: int4 | int8 | num | ts | tstz | date )(?:multi)?range
-    | point | line | lseg | box | path | polygon | circle | cidr | inet
-    | macaddr8? | tsvector | tsquery
+    (?xi: bigint | bigserial | bool(?:ean)? | box | bytea | cidr | circle
+    | date | (?: date | int4 | int8 | num | ts | tstz )(?:multi)?range
+    | double\s+precision | float[48] | inet | int(?: [248] | eger )? | interval
+    | jsonb? | jsonpath | line | lseg | macaddr8? | money | path | pg_lsn
+    | pg_snapshot | point | polygon | real
     | reg(?: class | collation | config | database | dictionary | namespace
-      | oper(?:ator)? | proc(?:edure)? | role | type ) | pg_lsn | pg_snapshot
-    | txid_snapshot | uuid | text | xml | jsonb? | jsonpath )
+      | oper(?:ator)? | proc(?:edure)? | role | type )
+    | serial[248]? | smallint | smallserial | text | timestamp(?:tz)?
+    | time(?:tz)? | tsquery | tsvector | txid_snapshot | uuid | xml )
   # types whose names are no reserved words and common names of columns
   type_position_types: |-
-    (?xi: name | oid(?: 8 | vector )? | int2vector | [ctx]id | xid8 | aclitem
-    | refcursor
+    (?xi: aclitem
     | any(?: array | element | enum | multirange | nonarray | range )?
-    | anycompatible(?: array | multirange | nonarray | range )? | cstring
-    | internal | record | trigger | event_trigger | unknown | void
-    | (?: fdw | index_am | language | table_am | tsm )_handler
-    | pg_ddl_command )
+    | anycompatible(?: array | multirange | nonarray | range )? | [ctx]id
+    | cstring | event_trigger
+    | (?: fdw | index_am | language | table_am | tsm )_handler | int2vector
+    | internal | name | oid(?: 8 | vector )? | pg_ddl_command | record
+    | refcursor | trigger | unknown | void | xid8 )
   types_with_optional_number: |-
     (?xi: (?: bit | (?:national\s+)? char(?:acter)? | nchar ) (?:\s+varying)?
-    | varchar | bpchar | varbit | dec(?:imal)? | numeric | float )
+    | bpchar | dec(?:imal)? | float | numeric | varbit | varchar )
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -6937,19 +6937,20 @@ variables:
 
   # https://www.postgresql.org/docs/current/functions-aggregate.html
   additional_aggregate_functions: |-
-    (?xi: bit_(?: and | or | xor ) | bool_(?: and | or ) | mode | stddev
-    | variance | string_agg | range(?:_intersect)?_agg
-    | jsonb?_(?:object_)?agg(?:_unique)?(?:_strict)? )
+    (?xi: bit_(?: and | or | xor ) | bool_(?: and | or )
+    | jsonb?_(?:object_)?agg(?:_unique)?(?:_strict)? | mode
+    | range(?:_intersect)?_agg | stddev | string_agg | variance )
   # := is the older notation (see <named argument specification>)
   # https://www.postgresql.org/docs/current/sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-NAMED
   named_argument_operator: |-
     (?x: => | := )
   set_returning_functions: |-
-    (?xi: generate_series | generate_subscripts | regexp_matches
-    | regexp_split_to_table | string_to_table | jsonb?_each(?:_text)?
-    | jsonb?_array_elements(?:_text)? | jsonb?_to_record(?:set)?
-    | jsonb?_populate_record(?:set)? | jsonb?_object_keys | jsonb_path_query
-    | pg_options_to_table | pg_get_keywords | pg_ls_dir )
+    (?xi: generate_series | generate_subscripts
+    | jsonb?_array_elements(?:_text)? | jsonb?_each(?:_text)?
+    | jsonb?_object_keys | jsonb_path_query | jsonb?_populate_record(?:set)?
+    | jsonb?_to_record(?:set)? | pg_get_keywords | pg_ls_dir
+    | pg_options_to_table | regexp_matches | regexp_split_to_table
+    | string_to_table )
 
 ###[ IDENTIFIERS ]#############################################################
 
@@ -7025,16 +7026,16 @@ variables:
   ddl_target_flags: |-
     (?xi: global | local | temp(?:orary)? | unique | unlogged )
   ddl_target_other_modifiers: |-
-    (?xi: recursive | default | trusted )
+    (?xi: default | recursive | trusted )
   # ACCESS METHOD, EVENT TRIGGER, FOREIGN DATA WRAPPER, PROCEDURAL LANGUAGE,
   # MATERIALIZED VIEW, TEXT SEARCH { CONFIGURATION | DICTIONARY | PARSER | TEMPLATE }
   ddl_target_other_prefixes: |-
     (?xi: access | data | event | foreign | materialized | procedural | search
     | text )
   ddl_target_table_modifiers: |-
-    (?xi: global | local | temp(?:orary)? | unlogged | foreign )
+    (?xi: foreign | global | local | temp(?:orary)? | unlogged )
   plural_object_types: |-
-    (?xi: tables | sequences | functions | procedures | routines )
+    (?xi: functions | procedures | routines | sequences | tables )
   role_object_types: |-
     (?xi: group | role | user )
   schema_object_types: |-
@@ -7058,7 +7059,7 @@ variables:
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
     | {{loop_condition_keywords}} | begin | declare | end )
   conditional_keywords: |-
-    (?xi: if | els(?: e | if | eif ) | then )
+    (?xi: els(?: e | eif | if ) | if | then )
   loop_condition_keywords: (?i:while)
   loop_keywords: (?i:loop)
 
@@ -7075,7 +7076,7 @@ variables:
   routine_body_begin: |-
     (?xi: begin | return )
   function_attributes: |-
-    (?xi: immutable | stable | volatile | leakproof | strict | window )
+    (?xi: immutable | leakproof | stable | strict | volatile | window )
   function_clause_begin: |-
     (?xi: as | begin | called | cost | external | language | not | parallel
     | reset | restrict | return | returns | rows | security | set | support
@@ -7089,19 +7090,19 @@ variables:
     (?xi: fetch | move )
   # <fetch orientation> of <fetch statement> and <move statement>
   fetch_orientations: |-
-    (?xi: next | prior | first | last | absolute | relative | forward
-    | backward | all )
+    (?xi: absolute | all | backward | first | forward | last | next | prior
+    | relative )
   transaction_work_keywords: |-
-    (?xi: work | transaction )
+    (?xi: transaction | work )
   # <argmode> ::= IN | OUT | INOUT | VARIADIC
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   parameter_modes: |-
-    (?xi: inout | in | out | variadic )
+    (?xi: in | inout | out | variadic )
   # all PL/pgSQL loops end with END LOOP
   psm_end_loop_keywords: (?i:loop)
   raise_options: |-
-    (?xi: message | detail | hint | errcode | column | constraint | datatype
-    | table | schema )
+    (?xi: column | constraint | datatype | detail | errcode | hint | message
+    | schema | table )
 
 ###[ SESSIONS, TRANSACTIONS AND DIAGNOSTICS ]##################################
 
@@ -7109,5 +7110,5 @@ variables:
   # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-DIAGNOSTICS
   # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-EXCEPTION-DIAGNOSTICS
   additional_condition_information_items: |-
-    (?xi: pg_context | pg_routine_oid | pg_datatype_name | pg_exception_detail
-    | pg_exception_hint | pg_exception_context )
+    (?xi: pg_context | pg_datatype_name | pg_exception_context
+    | pg_exception_detail | pg_exception_hint | pg_routine_oid )
