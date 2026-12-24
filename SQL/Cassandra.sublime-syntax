@@ -937,7 +937,7 @@ contexts:
       push: cql-maybe-compact-storage-keyword
     # (the assignment decides whether an identifier is an option name)
     - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=(?!=))
-      push: [equals-assignment-operator, cql-inside-unquoted-option-name]
+      push: [maybe-equals-assignment-operator, cql-inside-unquoted-option-name]
     # see <table options>
     # <clustering order> ::= <column name> { ASC | DESC } [ , <column name> { ASC | DESC } ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-order

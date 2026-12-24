@@ -6551,7 +6551,7 @@ contexts:
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
     - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*=)'
       push:
-        - equals-assignment-operator
+        - maybe-equals-assignment-operator
         - graph-variable-meta
         - single-identifier
     # <path pattern prefix> ::= <path mode prefix>
@@ -7019,7 +7019,7 @@ contexts:
     - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*=\s*\()'
       push:
         - maybe-row-pattern-variable-list
-        - equals-assignment-operator
+        - maybe-equals-assignment-operator
         - row-pattern-variable-meta
         - single-identifier
     - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s+(?i:as)\b)'
@@ -10352,6 +10352,12 @@ contexts:
       pop: 1
     - include: else-pop
 
+  maybe-equals-assignment-operator:
+    - match: '='
+      scope: keyword.operator.assignment.sql
+      pop: 1
+    - include: else-pop
+
   maybe-operator:
     - meta_include_prototype: false
     - include: comments
@@ -10386,11 +10392,6 @@ contexts:
   equals-assignment-operators:
     - match: '='
       scope: keyword.operator.assignment.sql
-
-  equals-assignment-operator:
-    - match: '='
-      scope: keyword.operator.assignment.sql
-      pop: 1
 
   maybe-quantifier:
     # <quantified comparison predicate part 2> ::= <comp op> <quantifier> <query expression group>

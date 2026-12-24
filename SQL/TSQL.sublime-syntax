@@ -612,7 +612,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - tsql-maybe-broker-priority-criterion-value
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - include: tsql-inside-with-group
 
   tsql-maybe-broker-priority-criterion-value:
@@ -963,7 +963,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - tsql-maybe-endpoint-state-value
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push:
@@ -1856,7 +1856,7 @@ contexts:
       scope: variable.parameter.sql
       set:
         - tsql-with-other-assignment
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - include: else-pop
 
   tsql-master-key:
@@ -2090,7 +2090,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - tsql-maybe-message-type-validation-value
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
 
   tsql-maybe-message-type-validation-value:
     - match: \b(?i:empty|well_formed_xml)\b
@@ -2317,7 +2317,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - expect-function-name
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - include: tsql-execute-as-clauses
     - include: tsql-inside-with-group
 
@@ -2382,7 +2382,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - expect-role-name
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - include: tsql-database-option-list
 
   tsql-remote-service-keywords:
@@ -2467,7 +2467,7 @@ contexts:
       scope: variable.parameter.sql
       set:
         - tsql-maybe-affinity-value
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - include: else-pop
 
   tsql-maybe-affinity-value:
@@ -4809,7 +4809,7 @@ contexts:
       scope: variable.parameter.sql
       set:
         - expect-other-creation-name
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - include: else-pop
 
 ###[ DDL ALTER AVAILABILITY GROUP STATEMENTS ]#################################
@@ -5103,7 +5103,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - tsql-maybe-event-session-state-value
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - include: tsql-inside-event-session-statement
     - include: inside-alter-common-statement
 
@@ -5853,7 +5853,7 @@ contexts:
       scope: variable.parameter.sql
       set:
         - expect-database-creation-name
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - match: \b(?i:file)\b
       scope: keyword.other.noun.sql
       set: tsql-maybe-with-group
@@ -5873,7 +5873,7 @@ contexts:
       scope: variable.parameter.sql
       set:
         - tsql-expect-filegroup-name
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - include: tsql-database-option-list
 
   tsql-inside-alter-database-remove-action:
@@ -6977,7 +6977,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     - match: \b{{backup_devices}}\b
       scope: variable.parameter.sql
-      push: tsql-maybe-assignment-operator
+      push: maybe-equals-assignment-operator
     # <file or filegroup> ::= FILE = { <string literal> | <local variable> }
     #   | FILEGROUP = { <string literal> | <local variable> } | READ_WRITE_FILEGROUPS
     #   | PAGE = <string literal> (RESTORE only)
@@ -6985,7 +6985,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
     - match: \b(?i:file|filegroup|page)\b
       scope: variable.parameter.sql
-      push: tsql-maybe-assignment-operator
+      push: maybe-equals-assignment-operator
     - match: \b(?i:read_write_filegroups)\b
       scope: storage.modifier.tsql
     - match: \b(?i:with)\b
@@ -7669,7 +7669,7 @@ contexts:
     # TIMEOUT [ = ] <timeout> of WAITFOR, BEGIN CONVERSATION TIMER
     - match: \b(?i:timeout)\b
       scope: variable.parameter.sql
-      set: tsql-maybe-assignment-operator
+      set: maybe-equals-assignment-operator
     - include: else-pop
 
   tsql-maybe-timer-keyword:
@@ -7704,7 +7704,7 @@ contexts:
         \b(?xi: related_conversation | related_conversation_group | lifetime | encryption
         | error | description )\b
       scope: variable.parameter.sql
-      push: tsql-maybe-assignment-operator
+      push: maybe-equals-assignment-operator
     - include: onoff-constants
     - include: expressions
     - include: else-pop
@@ -8840,7 +8840,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - tsql-expect-classifier-function-value
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     # <audit option> ::= ... | ON_FAILURE = { CONTINUE | SHUTDOWN | FAIL_OPERATION } | ...
     # (CONTINUE and SHUTDOWN would start statements)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-server-audit-transact-sql
@@ -8848,7 +8848,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - tsql-maybe-on-failure-value
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     # see <alter server configuration statement>: SUSPEND_FOR_SNAPSHOT_BACKUP = ON
     #   ( GROUP = ( <database name> [ , ... ] ) [ , MODE = COPY_ONLY ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-server-configuration-transact-sql
@@ -8856,7 +8856,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - tsql-maybe-database-names-group
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     # <system versioning option> ::= SYSTEM_VERSIONING = ON [ ( HISTORY_TABLE = <schema name> .
     #   <table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
@@ -8864,7 +8864,7 @@ contexts:
       scope: variable.parameter.sql
       push:
         - tsql-maybe-with-group-assignment
-        - tsql-maybe-assignment-operator
+        - maybe-equals-assignment-operator
     - match: \b(?i:history_table)\b
       scope: variable.parameter.sql
       push: tsql-maybe-history-table-value
@@ -9435,10 +9435,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/compound-operators-transact-sql
     - match: '[-+/*%&^|]='
       scope: keyword.operator.assignment.sql
-
-  tsql-maybe-assignment-operator:
-    - include: equals-assignment-operator
-    - include: else-pop
 
   tsql-to-keywords:
     # TO of BACKUP ... TO, MOVE ... TO, ADD SENSITIVITY CLASSIFICATION TO, <range>

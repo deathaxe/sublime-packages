@@ -3443,17 +3443,13 @@ contexts:
       scope: variable.parameter.sql
       push:
         - mysql-maybe-replication-wild-table-list
-        - mysql-maybe-equals-assignment-operator
+        - maybe-equals-assignment-operator
     - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=)
       push:
         - mysql-maybe-replication-option-constant
-        - equals-assignment-operator
+        - maybe-equals-assignment-operator
         - mysql-replication-option-name-meta
         - inside-unquoted-identifier-part
-
-  mysql-maybe-equals-assignment-operator:
-    - include: equals-assignment-operator
-    - include: else-pop
 
   mysql-maybe-replication-option-constant:
     # REQUIRE_TABLE_PRIMARY_KEY_CHECK = { STREAM | ON | OFF | GENERATE }
