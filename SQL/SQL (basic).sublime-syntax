@@ -5880,6 +5880,7 @@ contexts:
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
         - inside-regex-function-argument-list
+        - maybe-xquery-regexp-string
         - maybe-regex-position-start-or-after
     - include: else-pop
 
@@ -5887,6 +5888,9 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
+    - match: \b(?i:flag)\b
+      scope: keyword.other.sql
+      push: maybe-regexp-flags
     - match: \b{{regex_function_keywords}}\b
       scope: keyword.other.sql
     - include: char-length-units-clauses
@@ -7326,8 +7330,8 @@ contexts:
     - match: \b(?i:like_regex)\b
       scope: keyword.operator.comparison.sql
       push:
-        - maybe-xquery-option-flag-keyword
-        - maybe-single-string
+        - maybe-xquery-option-flag-clause
+        - maybe-xquery-regexp-string
     # <like predicate> ::= <expression> [ NOT ] LIKE <pattern>
     #   [ ESCAPE <escape character> ]
     # <pattern> ::= <expression>
@@ -7575,11 +7579,18 @@ contexts:
       fail: like-predicates
     - include: else-pop
 
-  maybe-xquery-option-flag-keyword:
+  maybe-xquery-option-flag-clause:
+    # see <regex like predicate part 2>: FLAG <XQuery option flag>
     - match: \b(?i:flag)\b
       scope: keyword.other.sql
-      pop: 1
+      set: maybe-regexp-flags
     - include: else-pop
+
+  maybe-xquery-regexp-string:
+    # see <regex like predicate part 2>: <XQuery pattern>
+    # (other kinds of string literals are no patterns to look into)
+    - include: regexp-strings
+    - include: maybe-single-string
 
   maybe-like-pattern:
     # a string literal holding a <like predicate> pattern, without ESCAPE clause
@@ -9715,13 +9726,16 @@ contexts:
       scope: storage.modifier.mode.regexp.sql
 
   maybe-regexp-string:
-    # a string literal holding a regular expression
+    - include: regexp-strings
+    - include: else-pop
+
+  regexp-strings:
+    # string literals holding a regular expression
     - match: \b(?i:n)(?={{single_quote}})
       scope: meta.string.regexp.sql storage.type.string.sql
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: inside-regexp-string
-    - include: else-pop
 
   inside-regexp-string:
     # the content of a string literal holding a regular expression, in which a
@@ -9736,6 +9750,7 @@ contexts:
   regexp-content:
     # what the regular expressions of dialects and functions have in common
     # (SIMILAR TO patterns: similar-regexp-content)
+    - include: xquery-regexp-escapes
     - match: '[\^$]'
       scope: keyword.control.anchor.regexp.sql
     - match: \.
@@ -9817,6 +9832,7 @@ contexts:
     - include: pop-before-pattern-end
     - include: string-prototype
     - include: regexp-set-content
+    - include: xquery-regexp-escapes
 
   regexp-set-content:
     # see <character enumeration>
@@ -9827,10 +9843,28 @@ contexts:
     # equivalence class and collating element
     - match: \[([=.])[^'\]]+\1\]
       scope: constant.other.posix-class.regexp.sql
-    - match: '[^]''\\](-)[^]''\\]'
+    # (character class subtraction of XQuery: [a-z-[aeiou]])
+    - match: (-)(\[)(\^)?(?={{regexp_subtracted_class}})
+      captures:
+        1: keyword.operator.subtraction.regexp.sql
+        2: punctuation.definition.set.begin.regexp.sql
+        3: keyword.operator.logical.regexp.sql
+      push: inside-regexp-set
+    - match: '[^]''\\](-)(?!\[\^?{{regexp_subtracted_class}})[^]''\\]'
       scope: constant.other.range.regexp.sql
       captures:
         1: punctuation.separator.sequence.regexp.sql
+
+  xquery-regexp-escapes:
+    # <multi-character escape>, <category escape>, <back reference> and
+    # <single character escape> of XQuery patterns (dialects prepend their own)
+    # https://www.w3.org/TR/xpath-functions-31/#regex-syntax
+    - match: '{{backslash}}(?:[pP]\{[\w-]+\}|[sSiIcCdDwW])'
+      scope: keyword.control.character-class.regexp.sql
+    - match: '{{backslash}}[1-9]\d*'
+      scope: keyword.other.backref-and-recursion.regexp.sql
+    - match: '{{backslash}}[^''\n]'
+      scope: constant.character.escape.sql
 
 ###[ LITERAL STRINGS ]#########################################################
 
@@ -10600,9 +10634,11 @@ variables:
     (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
   json_wrapper_modifiers: (?i:conditional|unconditional|array)
   rank_function_types: (?i:rank|dense_rank|percent_rank|cume_dist)
-  regex_function_keywords: (?i:flag|in|with|from|occurrence|group|all)
+  regex_function_keywords: (?i:in|with|from|occurrence|group|all)
   regex_functions: (?i:substring_regex|occurrences_regex|position_regex|translate_regex)
-  regexp_flags: '[cims]'
+  regexp_flags: '[imqsx]'
+  # the rest of a subtracted character class after its '[', ending the class
+  regexp_subtracted_class: '(?:{{backslash}}[^'']|[^]''\\])+\]\]'
   # REPEAT ( <expression> , <count> ): a bracket not starting a query
   repeat_function_args: \s*\((?!\s*{{subquery_begin}}\b)
   special_argument_functions: (?i:position|substring|trim|overlay|char(?:acter)?_length)

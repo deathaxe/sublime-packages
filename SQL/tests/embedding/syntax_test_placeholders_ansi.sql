@@ -554,3 +554,17 @@ CALL
 --^ meta.statement.call.sql meta.function-call.sql - meta.group
 -- ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
 --    ^ - meta.statement - meta.function-call - meta.group
+
+-- <XQuery pattern> with placeholders and comment markers
+SELECT a LIKE_REGEX '--/*({x}[{y}])', a LIKE_REGEX 'b' FLAG '{f}' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                       ^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                           ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                                                      ^ - meta.statement
+--                  ^^^^^^^^^^^^^^^^ meta.string.regexp.sql - comment
+--                        ^^^ constant.other.placeholder.test
+--                            ^^^ constant.other.placeholder.test
+--                                                           ^^^ constant.other.placeholder.test
