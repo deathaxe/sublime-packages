@@ -4943,6 +4943,15 @@ contexts:
       pop: 1
     - include: inside-function-call-argument
 
+  inside-function-call-argument-list:
+    # <function call> ::= <function name> ( [ <argument> , ... ] [ VARIADIC <argument> ] ... )
+    # <argument> ::= [ <parameter name> { => | := } ] <expression>
+    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-FUNCTION-CALLS
+    # https://www.postgresql.org/docs/current/xfunc-sql.html#XFUNC-SQL-VARIADIC-FUNCTIONS
+    - meta_prepend: true
+    - match: \b(?i:variadic)\b
+      scope: storage.modifier.sql
+
   pgsql-assignment:
     - meta_scope: meta.statement.assignment.sql
     - include: pop-before-statement-end

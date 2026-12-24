@@ -24040,6 +24040,23 @@ SELECT * FROM t ORDER BY a USING;
 --                         ^^^^^ keyword.other.sql
 --                              ^ punctuation.terminator.statement.sql - meta.statement
 
+-- SELECT <function name> ( [ <expression> , ... ] VARIADIC [ <parameter name> => ] <expression> )
+SELECT f(VARIADIC a), g(1, VARIADIC ARRAY[2]), s.h(VARIADIC x => b);
+--       ^^^^^^^^ meta.function-call.sql meta.group.sql storage.modifier.sql
+--                ^ meta.function-call.sql meta.group.sql meta.column-name.sql
+--                         ^^^^^^^^ storage.modifier.sql
+--                                  ^^^^^ keyword.declaration.sql
+--                                                 ^^^^^^^^ storage.modifier.sql
+--                                                          ^ variable.parameter.sql
+--                                                            ^^ keyword.operator.assignment.sql
+--                                                               ^ meta.column-name.sql
+
+-- SELECT <function name> ( VARIADIC (incomplete)
+SELECT f(VARIADIC);
+--       ^^^^^^^^ storage.modifier.sql
+--               ^ meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+--                ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
