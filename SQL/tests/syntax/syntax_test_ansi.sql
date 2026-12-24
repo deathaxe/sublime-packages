@@ -6440,6 +6440,14 @@ CREATE PROCEDURE p() "lbl": BEGIN END;
 --                        ^ punctuation.separator.label.sql
 --                          ^^^^^ keyword.control.flow.begin.sql
 
+-- CREATE PROCEDURE <routine name> ( ) BEGIN <reserved word> : LOOP ... (no <beginning label>)
+CREATE PROCEDURE p () BEGIN select: LOOP; END;
+--                    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                           ^ - meta.statement
+--                          ^^^^^^ keyword.other.verb.sql - entity
+--                                      ^ punctuation.terminator.statement.sql
+--                                        ^^^ keyword.control.flow.end.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -18900,6 +18908,26 @@ SELECT * FROM a JOIN b USING WHERE c = 1;
 --                                 ^ meta.column-name.sql
 --                                   ^ keyword.operator.comparison.sql
 --                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- SELECT * FROM GRAPH_TABLE ( <property graph reference> MATCH <reserved word> = <node pattern> <graph table columns clause> )
+SELECT * FROM GRAPH_TABLE (g MATCH where = (a) COLUMNS (a.b));
+--^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                           ^ - meta.statement
+--                           ^^^^^ keyword.other.sql
+--                                 ^^^^^ keyword.other.sql - variable
+--                                             ^^^^^^^ keyword.other.noun.sql
+
+-- SELECT * FROM <table name> MATCH_RECOGNIZE ( PATTERN ( <row pattern> ) SUBSET <reserved word> = ( <row pattern variable name> )
+--   DEFINE <reserved word> AS <search condition> )
+SELECT * FROM t MATCH_RECOGNIZE (PATTERN (a) SUBSET where = (a) DEFINE where AS b > 1);
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql
+--                                                                                    ^ - meta.statement
+--                                           ^^^^^^ keyword.other.sql
+--                                                  ^^^^^ keyword.other.sql - variable
+--                                                              ^^^^^^ keyword.other.sql
+--                                                                     ^^^^^ keyword.other.sql - variable
 
 -- ----------------------------------------------------------------------------
 -- SET statements

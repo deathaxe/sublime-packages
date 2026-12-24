@@ -4081,7 +4081,7 @@ contexts:
     # labels precede BEGIN, LOOP, WHILE, REPEAT and FOR statements
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#beginning-label
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#statement-label
-    - match: '(?={{identifier_for_lookahead}}\s*:\s*{{psm_labeled_statements}}\b)'
+    - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*:\s*{{psm_labeled_statements}}\b)'
       push:
         - label-separator
         - label-definition-name-meta
@@ -6549,7 +6549,7 @@ contexts:
     #   | <abbreviated edge pattern> | <parenthesized path pattern expression> }
     #   [ <graph pattern quantifier> ] ...
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
-    - match: '(?={{identifier_for_lookahead}}\s*=)'
+    - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*=)'
       push:
         - equals-assignment-operator
         - graph-variable-meta
@@ -7016,13 +7016,13 @@ contexts:
     #   <row pattern variable name> AS <search condition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-subset-item
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-definition
-    - match: '(?={{identifier_for_lookahead}}\s*=\s*\()'
+    - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*=\s*\()'
       push:
         - maybe-row-pattern-variable-list
         - equals-assignment-operator
         - row-pattern-variable-meta
         - single-identifier
-    - match: '(?={{identifier_for_lookahead}}\s+(?i:as)\b)'
+    - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s+(?i:as)\b)'
       push:
         - maybe-assignment-as
         - row-pattern-variable-meta
