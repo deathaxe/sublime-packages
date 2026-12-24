@@ -2569,6 +2569,14 @@ contexts:
       set:
         - shutdown-meta
         - pop-before-next-token
+    # <kill statement> ::= KILL [ CONNECTION | QUERY ] <processlist id>
+    # <processlist id> ::= <expression>
+    # https://dev.mysql.com/doc/refman/26.10/en/kill.html
+    - match: \b(?i:kill)\b
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-kill-statement
+        - mysql-maybe-kill-target
 
   mysql-inside-clone-statement:
     - meta_scope: meta.statement.clone.sql
@@ -2611,6 +2619,12 @@ contexts:
     # the variable assignments of a SET statement
     - include: inside-set-statement
 
+  mysql-inside-kill-statement:
+    # see <kill statement>
+    - meta_scope: meta.statement.kill.sql
+    - include: pop-before-statement-end
+    - include: expressions
+
   mysql-inside-uninstall-statement:
     - meta_scope: meta.statement.uninstall.sql
     - include: mysql-inside-administration-statement
@@ -2646,6 +2660,12 @@ contexts:
     - match: \b(?i:soname)\b
       scope: keyword.other.sql
       set: maybe-if-exists-clause
+    - include: else-pop
+
+  mysql-maybe-kill-target:
+    - match: \b(?i:connection|query)\b
+      scope: keyword.other.noun.sql
+      pop: 1
     - include: else-pop
 
   mysql-restart-statement-meta:

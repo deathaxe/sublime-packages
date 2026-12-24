@@ -18476,6 +18476,46 @@ INSTALL COMPONENT 'a' SET GLOBAL a.x = 1, PERSIST b.y = 'z';
 --                                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- KILL statements
+-- ----------------------------------------------------------------------------
+
+-- KILL [ CONNECTION | QUERY ] <processlist id>
+KILL 5;
+-- <- meta.statement.kill.sql keyword.other.verb.sql
+-- ^^^ meta.statement.kill.sql
+--    ^ - meta.statement
+--   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+KILL CONNECTION @id;
+-- <- meta.statement.kill.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.kill.sql
+--                 ^ - meta.statement
+--   ^^^^^^^^^^ keyword.other.noun.sql
+--              ^ variable.other.sql punctuation.definition.variable.sql
+KILL
+-- <- meta.statement.kill.sql keyword.other.verb.sql
+-- ^ meta.statement.kill.sql
+    QUERY
+-- <- meta.statement.kill.sql
+-- ^^^^^^ meta.statement.kill.sql
+--  ^^^^^ keyword.other.noun.sql
+    CONNECTION_ID();
+-- <- meta.statement.kill.sql - meta.function-call
+-- ^ meta.statement.kill.sql - meta.function-call
+--  ^^^^^^^^^^^^^ meta.statement.kill.sql meta.function-call.sql support.function.sql - meta.group
+--               ^^ meta.statement.kill.sql meta.function-call.sql meta.group.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement - meta.function-call - meta.group
+
+-- KILL (incomplete)
+KILL;
+-- <- meta.statement.kill.sql keyword.other.verb.sql
+-- ^ meta.statement.kill.sql
+--  ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- LOAD statements
 -- ----------------------------------------------------------------------------
 
