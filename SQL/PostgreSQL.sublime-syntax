@@ -258,6 +258,7 @@ contexts:
 
   pgsql-inside-definition-value:
     # <definition value> ::= <data type> | <other name> | <operator>
+    #   | <other name> ( <data type> [ , ... ] )
     #   | OPERATOR ( <operator name> ) | <numeric literal> | <string literal> | NONE
     # <operator> ::= <operator characters>
     # https://www.postgresql.org/docs/current/sql-createoperator.html
@@ -273,6 +274,10 @@ contexts:
       push: pgsql-maybe-operator-name-group
     - match: (?=\b(?:{{simple_types}}|{{types_with_optional_number}})\b)
       push: expect-type
+    # (argument types of a support function)
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: inside-data-type-list
     # <reserved keyword> (def_arg of the PostgreSQL grammar)
     - include: reserved-words
     - include: other-names

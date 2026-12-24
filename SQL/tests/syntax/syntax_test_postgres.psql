@@ -6269,6 +6269,46 @@ CREATE AGGREGATE a;
 --               ^ meta.statement.create.sql meta.function.identifier.sql entity.name.function.sql
 --                ^ punctuation.terminator.statement.sql - meta.statement - meta.function.identifier
 
+-- CREATE AGGREGATE <name> ( <data type> ) ( SFUNC = <function name> ( <data type> , ... ) , <option name> = ... )
+CREATE AGGREGATE a(int4) (SFUNC = f(int8, int4), STYPE = int8, FINALFUNC = s.g(int8), INITCOND = '0');
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                      ^ meta.statement.create.sql - meta.group - meta.function.parameters
+--                       ^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.group meta.group
+--                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql meta.group.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.group meta.group
+--                                                                            ^^^^^^ meta.statement.create.sql meta.group.sql meta.group.sql
+--                                                                                  ^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.string - meta.group meta.group
+--                                                                                               ^^^ meta.statement.create.sql meta.group.sql meta.string.sql
+--                                                                                                  ^ meta.statement.create.sql meta.group.sql - meta.string
+--                                                                                                   ^ - meta.statement - meta.group
+--                        ^^^^^ variable.parameter.sql
+--                                ^ meta.other-name.sql
+--                                 ^ punctuation.section.group.begin.sql
+--                                  ^^^^ storage.type.sql - variable.parameter
+--                                        ^^^^ storage.type.sql - variable.parameter
+--                                               ^^^^^ variable.parameter.sql
+--                                                       ^^^^ storage.type.sql
+--                                                             ^^^^^^^^^ variable.parameter.sql
+--                                                                             ^^^^ storage.type.sql
+--                                                                                    ^^^^^^^^ variable.parameter.sql
+
+-- CREATE AGGREGATE <name> ( <data type> ) ( SFUNC = <function name> ( (incomplete)
+CREATE AGGREGATE a(int4) (SFUNC = f(;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                      ^ meta.statement.create.sql - meta.group - meta.function.parameters
+--                       ^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.group meta.group
+--                                 ^ meta.statement.create.sql meta.group.sql meta.group.sql
+--                                  ^ - meta.statement - meta.group
+--                                ^ meta.other-name.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE ASSERTION statements
 -- ----------------------------------------------------------------------------
