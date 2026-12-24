@@ -21302,7 +21302,7 @@ SELECT trim(both ' ' from a), a IS UNKNOWN, array_agg(x ORDER BY y) FROM t NATUR
 --                              ^^ keyword.operator.comparison.sql
 --                                 ^^^^^^^ constant.language.boolean.unknown.sql
 --                                        ^ punctuation.separator.sequence.sql
---                                          ^^^^^^^^^ support.function.sql
+--                                          ^^^^^^^^^ support.function.aggregate.sql
 --                                                   ^ punctuation.section.arguments.begin.sql
 --                                                    ^ meta.column-name.sql
 --                                                      ^^^^^ keyword.other.sql

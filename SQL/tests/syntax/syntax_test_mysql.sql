@@ -8290,7 +8290,7 @@ SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name
 --        ^ punctuation.separator.key-value.sql
 --          ^ punctuation.section.group.begin.sql
 --           ^^^^^^ keyword.other.verb.sql
---                  ^^^^^^^^^^^^^ support.function.sql
+--                  ^^^^^^^^^^^^^ support.function.aggregate.sql
 --                               ^ punctuation.section.arguments.begin.sql
 --                                ^^^^^^^^^^^^^^^^^^^ support.function.sql
 --                                                   ^ punctuation.section.arguments.begin.sql

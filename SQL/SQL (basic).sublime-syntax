@@ -5794,9 +5794,15 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#binary-set-function-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#inverse-distribution-function-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grouping-operation
-    - match: \b{{aggregate_functions}}(?=\s*\()
+    - match: \b(?:{{aggregate_functions}}|{{additional_aggregate_functions}})(?=\s*\()
       scope: support.function.aggregate.sql
       push: maybe-function-call-argument-list
+    # <JSON aggregate function> ::= <JSON object aggregate constructor>
+    #   | <JSON array aggregate constructor>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-aggregate-function
+    - match: \b(?i:json_(?:object|array)agg)(?=\s*\()
+      scope: support.function.aggregate.sql
+      push: maybe-json-function-argument-list
     # <listagg set function> ::= LISTAGG ( [ <set quantifier> ] <expression> ,
     #   <listagg separator> [ <listagg overflow clause> ] ) <within group specification>
     # <listagg separator> ::= <character string literal>
@@ -5943,7 +5949,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-exists-predicate
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-API-common-syntax
     # https://www.postgresql.org/docs/current/functions-json.html
-    - match: \b(?i:json(?:_(?:objectagg|object|arrayagg|array|value|query|exists|table|serialize|scalar))?)(?=\s*\()
+    - match: \b(?i:json(?:_(?:object|array|value|query|exists|table|serialize|scalar))?)(?=\s*\()
       scope: support.function.sql
       push: maybe-json-function-argument-list
     # <character position expression> ::= POSITION ( <expression> IN
@@ -6385,6 +6391,10 @@ contexts:
     #   [ <JSON input clause> ] [ <JSON output clause> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
     - include: select-statements
+    # <JSON object aggregate constructor> ::= JSON_OBJECTAGG ( <JSON name and value>
+    #   [ <JSON constructor null clause> ] [ <JSON key uniqueness constraint> ]
+    #   [ <JSON output clause> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-object-aggregate-constructor
     # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <expression>
     #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
     #   [ <JSON output clause> ] )
@@ -11302,8 +11312,12 @@ variables:
 
 ###[ FUNCTIONS ]###############################################################
 
+  # dialects add their aggregate functions here
+  additional_aggregate_functions: (?!x)x
+  # (ARRAY_AGG: <array aggregate function>, XMLAGG: ISO/IEC 9075-14)
   aggregate_functions: |-
     (?xi: avg | count | min | max | sum | any_value | any | some | every | stddev_(?:pop|samp)
+    | array_agg | xmlagg
     | var_(?:pop|samp) | collect | fusion | intersection | covar_(?:pop|samp) | corr
     | regr_(?:slope|intercept|count|r2|avgx|avgy|sxx|syy|sxy) | percentile_(?:cont|disc)
     | grouping )

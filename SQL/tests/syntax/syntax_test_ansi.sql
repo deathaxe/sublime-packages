@@ -471,7 +471,7 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
     JSON_ARRAYAGG ( a ORDER BY a DESC ABSENT ON NULL )
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql
---  ^^^^^^^^^^^^^ support.function.sql
+--  ^^^^^^^^^^^^^ support.function.aggregate.sql
 --                  ^ meta.column-name.sql
 --                    ^^^^^ keyword.other.sql
 --                          ^^ keyword.other.sql
@@ -13743,7 +13743,7 @@ SELECT ARRAY_AGG(x ORDER BY y DESC NULLS LAST), EXTRACT(TIMEZONE_HOUR FROM ts), 
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                                                                                      ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^ support.function.sql
+--     ^^^^^^^^^ support.function.aggregate.sql
 --              ^ punctuation.section.arguments.begin.sql
 --               ^ meta.column-name.sql
 --                 ^^^^^ keyword.other.sql
@@ -20946,6 +20946,27 @@ SELECT * FROM (TABLE t) AS x WHERE a IN (TABLE u);
 --                         ^ meta.alias.table.sql
 --                                       ^^^^^ keyword.other.verb.sql
 --                                             ^ meta.table-name.sql
+
+-- SELECT ARRAY_AGG ( <expression> ORDER BY ... ) , JSON_ARRAYAGG ( ... ) , JSON_OBJECTAGG ( ... ) , XMLAGG ( ... )
+SELECT ARRAY_AGG(a ORDER BY b), JSON_ARRAYAGG(c ABSENT ON NULL), JSON_OBJECTAGG(k VALUE v), XMLAGG(x);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--              ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                            ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                              ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                           ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                             ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                                                             ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                        ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                          ^^^^^^ meta.statement.select.sql meta.function-call.sql support.function.aggregate.sql - meta.group
+--                                                                                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                   ^ - meta.statement - meta.function-call - meta.group
+--                 ^^^^^ keyword.other.sql
+--                       ^^ keyword.other.sql
+--                                              ^^^^^^ keyword.other.sql
+--                                                                                ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements
