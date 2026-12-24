@@ -4654,6 +4654,16 @@ SELECT * FROM t WHERE a LIKE '%x%y_%' AND b LIKE 'a%';
 --                                 ^ constant.other.wildcard.percent.sql
 --                                                 ^ constant.other.wildcard.percent.sql
 
+-- SELECT <column name> , <column name> FROM <table name> WHERE <column name> = ... (functions of SQL)
+SELECT user, current_user FROM t WHERE user = 'a';
+-- <- meta.statement.select.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                            ^^^ meta.statement.select.sql meta.string.sql
+--                                               ^ - meta.statement - meta.string
+--     ^^^^ meta.column-name.sql - support.function
+--           ^^^^^^^^^^^^ meta.column-name.sql - support.function
+--                                     ^^^^ meta.column-name.sql - support.function
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------

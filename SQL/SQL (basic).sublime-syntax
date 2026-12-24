@@ -11473,7 +11473,7 @@ variables:
     (?xi: current_(?: date | time(?:stamp)? | catalog | schema | path | default_transform_group )
     | localtime(?:stamp)? )
   builtin_user_functions: |-
-    (?xi: (?: current | session | system )_user | current_role )
+    (?xi: (?: current_ | session_ | system_ )? user | current_role )
   # IF ( ... ) without THEN: the IF() function of MySQL, no IF statement
   if_function_args: \s*\((?![^;]*\b(?i:then)\b)
   json_behavior_events: (?i:null|empty|error)

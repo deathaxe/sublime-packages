@@ -25851,6 +25851,15 @@ SELECT JSON_OBJECT('a', value, 'b', value + 1), JSON_OBJECT(value);
 --                                        ^ keyword.operator.arithmetic.sql
 --                                                          ^^^^^ meta.column-name.sql - keyword
 
+-- SELECT <column name> FROM <table name> WHERE <column name> = ... (not reserved in MySQL)
+SELECT user FROM t WHERE user = 'a';
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                              ^^^ meta.statement.select.sql meta.string.sql
+--                                 ^ - meta.statement - meta.string
+--     ^^^^ meta.column-name.sql - support.function
+--                       ^^^^ meta.column-name.sql - support.function
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

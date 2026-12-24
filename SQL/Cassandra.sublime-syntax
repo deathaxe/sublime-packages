@@ -1116,6 +1116,8 @@ variables:
 
 ###[ FUNCTIONS ]###############################################################
 
+  # (CQL has no functions like CURRENT_USER, these words are names)
+  builtin_user_functions: (?!x)x
   native_scalar_functions: (?i:now|tojson|token|ttl|uuid|writetime)
 
 ###[ LITERALS ]################################################################

@@ -8724,6 +8724,19 @@ CREATE TABLE t (value int CHECK (value > 0));
 --                                          ^ - meta.statement - meta.table - meta.group
 --                               ^^^^^ meta.column-name.sql - constant
 
+-- CREATE TABLE <table name> ( <column name> <data type> DEFAULT USER NOT NULL , ... )
+CREATE TABLE t (a text DEFAULT USER NOT NULL, b int);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                             ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql
+--                                  ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                  ^ - meta.statement - meta.table - meta.group
+--                             ^^^^ support.function.user.sql - meta.column-name
+--                                  ^^^ keyword.operator.logical.sql
+--                                            ^ variable.other.member.declaration.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -21417,6 +21430,24 @@ SELECT JSON_OBJECT('a' : JOIN), b;
 --                       ^^^^ keyword.other.sql
 --                           ^ punctuation.section.arguments.end.sql
 --                              ^ meta.column-name.sql
+
+-- SELECT USER , <function name> ( USER ) , USER AS <alias> , <table name> . <column name> ... WHERE <column name> = USER
+SELECT USER, f(USER), user AS u, t.user FROM t WHERE a = USER;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql support.function.user.sql - meta.column-name
+--         ^^ meta.statement.select.sql - meta.function-call
+--           ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--             ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql support.function.user.sql - meta.column-name
+--                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                  ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                    ^^^^^ meta.statement.select.sql meta.function-call.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                                       ^^^^ meta.statement.select.sql meta.function-call.sql support.function.user.sql - meta.column-name
+--                                                           ^ - meta.statement - meta.function-call
+--                            ^ meta.alias.column.sql
+--                               ^^^^^^ meta.column-name.sql - support.function
 
 -- ----------------------------------------------------------------------------
 -- SET statements
