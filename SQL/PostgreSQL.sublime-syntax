@@ -925,11 +925,11 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createuser.html
     # https://www.postgresql.org/docs/current/sql-creategroup.html
     - meta_prepend: true
-    # IN { ROLE | GROUP } <role name> [ , ... ] | { ROLE | ADMIN } <role name> [ , ... ]
+    # IN { ROLE | GROUP } <role name> [ , ... ] | { ROLE | USER | ADMIN } <role name> [ , ... ]
     - match: \b(?i:in)\b
       scope: variable.parameter.sql
       push: pgsql-inside-role-in-clause
-    - match: \b(?i:role|admin)\b
+    - match: \b(?i:role|user|admin)\b
       scope: variable.parameter.sql
       push:
         - maybe-grantee-list

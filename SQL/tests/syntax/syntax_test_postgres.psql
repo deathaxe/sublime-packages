@@ -10942,6 +10942,20 @@ mapping_user;
 --^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --          ^ punctuation.terminator.statement.sql - meta.statement - meta.role
 
+-- CREATE GROUP <group name> [ WITH ] ADMIN <role name> , ... USER <role name> , ... IN ROLE <role name>
+CREATE GROUP g WITH ADMIN a, b USER c, d IN ROLE e;
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                  ^^^^^ variable.parameter.sql
+--                        ^ meta.role-name.sql
+--                           ^ meta.role-name.sql
+--                             ^^^^ variable.parameter.sql
+--                                  ^ meta.role-name.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^ meta.role-name.sql
+--                                       ^^ variable.parameter.sql
+--                                          ^^^^ variable.parameter.sql
+--                                               ^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE RULE statements
 -- ----------------------------------------------------------------------------
