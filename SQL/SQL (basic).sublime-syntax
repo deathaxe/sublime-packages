@@ -40,7 +40,7 @@ contexts:
     - include: reserved-words
 
   maybe-query-statement:
-    - include: table-clause
+    - include: table-statement
     - include: values-clause
     - include: with-clause
     - include: select-statement
@@ -748,6 +748,10 @@ contexts:
         - inside-select-statement
         - maybe-select-list
         - maybe-select-modifier-list
+    - match: (?=\b(?i:table)\b)
+      set:
+        - maybe-create-query-option-list
+        - maybe-query-statement
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
@@ -2794,6 +2798,28 @@ contexts:
         2: punctuation.accessor.dot.sql
       push: expect-column-name
 
+###[ DML TABLE STATEMENTS ]####################################################
+
+  table-statement:
+    # <explicit table> ::= TABLE <target table> [ <order by clause> ] [ <result offset clause> ]
+    #   [ <fetch first clause> ]
+    # (opt-in: ANSI, MySQL and PostgreSQL)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
+    - match: \b(?i:table)\b
+      scope: keyword.other.verb.sql
+      set:
+        - inside-table-statement
+        - expect-target-table-name
+
+  inside-table-statement:
+    - meta_scope: meta.statement.table.sql
+    - include: pop-before-statement-end
+    # (WITH CHECK OPTION of a view)
+    - match: (?=\b(?i:with)\b)
+      pop: 1
+    - include: dml-clauses
+    - include: sql-fragments
+
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
   truncate-statement:
@@ -3597,6 +3623,8 @@ contexts:
     - match: (?=\()
       pop: 2
       push: maybe-query-expression-group
+    - match: (?=\b(?i:table)\b)
+      pop: 1
     - include: pop-before-reserved-word
     - match: ','
       scope: punctuation.separator.sequence.cte.sql
@@ -8981,13 +9009,6 @@ contexts:
 
 ###[ TABLE CLAUSES ]###########################################################
 
-  table-clause:
-    # <explicit table> ::= TABLE <table or subquery>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
-    - match: \b(?i:table)\b
-      scope: keyword.other.noun.sql
-      set: maybe-table-or-subquery
-
   maybe-table-name-clause:
     # the <explicit table> operand of a set operator, MySQL IMPORT TABLE
     - include: table-name-clause
@@ -11399,7 +11420,7 @@ variables:
   match_recognize_option_keywords: (?i:one|all|show|omit|after)
   # <window partition clause>, <window order clause>, <row pattern recognition clause>
   partition_or_order_keywords: (?i:partition|order)
-  subquery_begin: (?i:select|with|values)
+  subquery_begin: (?i:select|with|values|table)
   # words following WITH which are no <query name> (reserved words are none either)
   with_clause_words: (?i:rollup|cube|ties)
   # keywords which can't be table aliases

@@ -8398,6 +8398,14 @@ CREATE TABLE t (a "T", b s."T" NOT NULL, c "s".t DEFAULT 1);
 --                                               ^^^^^^^ keyword.other.sql - support
 --                                                       ^ constant.numeric.value.sql
 
+-- CREATE TABLE <table name> AS TABLE <table name> WITH NO DATA
+CREATE TABLE a AS TABLE b WITH NO DATA;
+--     ^^^^^ keyword.other.noun.sql - meta.statement.table
+--                ^^^^^ meta.statement.create.sql meta.table.sql meta.statement.table.sql keyword.other.verb.sql
+--                      ^ meta.table-name.sql
+--                        ^^^^ meta.clause.with.sql keyword.other.sql - meta.statement.table
+--                                    ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -9363,6 +9371,14 @@ SELECT 2;
 --^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --      ^ - meta.statement - meta.view
 
+-- CREATE VIEW <table name> AS TABLE <table name> WITH CHECK OPTION
+CREATE VIEW v AS TABLE t WITH CHECK OPTION;
+--               ^^^^^ meta.statement.create.sql meta.view.sql meta.statement.table.sql keyword.other.verb.sql
+--                     ^ meta.table-name.sql
+--                       ^^^^ meta.view.sql meta.clause.with.sql keyword.other.sql - meta.statement.table
+--                            ^^^^^ keyword.other.verb.sql
+--                                        ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -9480,7 +9496,7 @@ DECLARE c CURSOR FOR TABLE t;
 -- <- meta.statement.declare.sql keyword.declaration.sql
 --     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                          ^ punctuation.terminator.statement.sql - meta.statement
---                   ^^^^^ keyword.other.noun.sql
+--                   ^^^^^ meta.statement.table.sql keyword.other.verb.sql
 --                         ^ meta.table-name.sql
 
 -- DECLARE <cursor name> ASENSITIVE CURSOR FOR <query expression>
@@ -20833,6 +20849,15 @@ SELECT * FROM t INTO x;
 --                   ^ variable.other.sql
 --                    ^ punctuation.terminator.statement.sql - meta.statement
 
+-- SELECT * FROM ( TABLE <table name> ) AS <table alias> WHERE <column name> IN ( TABLE <table name> )
+SELECT * FROM (TABLE t) AS x WHERE a IN (TABLE u);
+--             ^^^^^ meta.statement.select.sql meta.group.sql meta.statement.table.sql keyword.other.verb.sql
+--                   ^ meta.table-name.sql
+--                         ^ meta.alias.table.sql
+--                                       ^^^^^ meta.group.sql meta.statement.table.sql keyword.other.verb.sql
+--                                             ^ meta.table-name.sql
+--                                               ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -21314,6 +21339,51 @@ TRANSACTION;
 --         ^ - meta.statement
 --^^^^^^^^^ keyword.other.sql
 --         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- TABLE statements
+-- ----------------------------------------------------------------------------
+
+-- TABLE <table name>
+TABLE s.t;
+--^^^^^^^ meta.statement.table.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^ meta.table-name.sql
+
+-- TABLE <table name> ORDER BY <column name> <fetch first clause>
+TABLE t ORDER BY a FETCH FIRST ROW ONLY;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.table.sql
+--                                     ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^ meta.table-name.sql
+--      ^^^^^ keyword.other.sql
+--               ^ meta.column-name.sql
+--                 ^^^^^ keyword.other.sql
+
+-- TABLE <table name> UNION TABLE <table name> (split over lines)
+TABLE t
+-- <- meta.statement.table.sql keyword.other.verb.sql
+--    ^ meta.table-name.sql
+  UNION
+--^^^^^ meta.statement.table.sql keyword.other.sql
+  TABLE u;
+--^^^^^ meta.statement.table.sql keyword.other.noun.sql
+--      ^ meta.table-name.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ( TABLE <table name> ) UNION ( TABLE <table name> )
+(TABLE t) UNION (TABLE u);
+--^^^^ meta.statement.select.sql meta.group.sql meta.statement.table.sql keyword.other.verb.sql
+--     ^ meta.table-name.sql
+--        ^^^^^ meta.statement.select.sql keyword.other.sql
+--               ^^^^^ meta.group.sql meta.statement.table.sql keyword.other.verb.sql
+--                     ^ meta.table-name.sql
+
+-- TABLE (incomplete)
+TABLE;
+-- <- meta.statement.table.sql keyword.other.verb.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- TRUNCATE statements
@@ -22118,3 +22188,11 @@ WITH q AS SELECT 1;
 --        ^^^^^^^^ meta.statement.select.sql - meta.clause.with
 --                ^ punctuation.terminator.statement.sql - meta.statement
 --        ^^^^^^ keyword.other.verb.sql
+
+-- WITH <query name> AS ( TABLE <table name> ) TABLE <query name>
+WITH x AS (TABLE t) TABLE x;
+--         ^^^^^ meta.clause.with.sql meta.group.sql meta.statement.table.sql keyword.other.verb.sql
+--               ^ meta.table-name.sql
+--                  ^^^^^ meta.statement.table.sql keyword.other.verb.sql - meta.clause.with
+--                        ^ meta.table-name.sql
+--                         ^ punctuation.terminator.statement.sql - meta.statement

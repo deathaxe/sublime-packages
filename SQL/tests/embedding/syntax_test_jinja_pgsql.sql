@@ -1479,3 +1479,9 @@ MERGE INTO ONLY {{ t }} USING u ON a = b WHEN MATCHED THEN DO NOTHING;
 --         ^^^^ storage.modifier.sql
 --              ^^ meta.table-name.sql
 --                      ^^^^^ keyword.other.sql
+
+-- TABLE <table name> (interpolated names)
+TABLE {{ t }} ORDER BY a;
+-- <- meta.statement.table.sql keyword.other.verb.sql
+--    ^^ meta.statement.table.sql meta.table-name.sql
+--            ^^^^^ keyword.other.sql

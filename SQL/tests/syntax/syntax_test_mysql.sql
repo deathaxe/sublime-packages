@@ -25663,6 +25663,15 @@ SELECT * FROM t JOIN (SELECT 1, 2) AS x (a, b) ON a = b LEFT JOIN u v (c) ON c =
 --                                                                        ^^ keyword.control.conditional.sql
 --                                                                                ^ punctuation.terminator.statement.sql - meta.statement
 
+-- SELECT * FROM ( TABLE <table name> ) AS <table alias> WHERE <column name> IN ( TABLE <table name> )
+SELECT * FROM (TABLE t) AS x WHERE a IN (TABLE u);
+--             ^^^^^ meta.statement.select.sql meta.group.sql meta.statement.table.sql keyword.other.verb.sql
+--                   ^ meta.table-name.sql
+--                         ^ meta.alias.table.sql
+--                                       ^^^^^ meta.group.sql meta.statement.table.sql keyword.other.verb.sql
+--                                             ^ meta.table-name.sql
+--                                               ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -27994,6 +28003,18 @@ SELECT a FROM t USE INDEX (i);
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.use - meta.group
 --                        ^^^ meta.statement.select.sql meta.group.sql
 --                           ^ - meta.statement - meta.group
+
+-- ----------------------------------------------------------------------------
+-- WITH statements
+-- ----------------------------------------------------------------------------
+
+-- WITH <query name> AS ( TABLE <table name> ) TABLE <query name>
+WITH x AS (TABLE t) TABLE x;
+--         ^^^^^ meta.clause.with.sql meta.group.sql meta.statement.table.sql keyword.other.verb.sql
+--               ^ meta.table-name.sql
+--                  ^^^^^ meta.statement.table.sql keyword.other.verb.sql - meta.clause.with
+--                        ^ meta.table-name.sql
+--                         ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- XA statements

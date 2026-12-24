@@ -16,6 +16,10 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
+  dml-statement:
+    - meta_append: true
+    - include: table-statement
+
   other-statement:
     - meta_prepend: true
     - include: allocate-statement

@@ -14,7 +14,7 @@ contexts:
     - meta_append: true
     - include: mysql-load-statement
     - include: mysql-replace-statement
-    - include: mysql-table-statement
+    - include: table-statement
 
   other-statement:
     - meta_prepend: true
@@ -523,16 +523,10 @@ contexts:
     # <query expression> ::= SELECT ... | TABLE <table name> ... | VALUES <row constructor list> ...
     # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
     - meta_prepend: true
-    - match: (?=\b(?i:table|values)\b)
+    - match: (?=\b(?i:values)\b)
       set:
         - maybe-create-query-option-list
-        - mysql-maybe-table-or-values-query
-
-  mysql-maybe-table-or-values-query:
-    # (entered at TABLE or VALUES)
-    - include: mysql-table-statement
-    - include: values-clause
-    - include: else-pop
+        - maybe-query-statement
 
   mysql-create-table-group:
     # <create table group> ::= ( <table element> [ , ... ] ) | ( <query expression> )
@@ -1829,7 +1823,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - meta_include_prototype: false
     - include: mysql-replace-statement
-    - include: mysql-table-statement
+    - include: table-statement
     - include: declare-statement
     - include: execute-statement
     # DDL
@@ -2394,27 +2388,6 @@ contexts:
         - maybe-role-name-list
         - expect-role-name
     - include: else-pop
-
-###[ DML TABLE STATEMENTS ]####################################################
-
-  mysql-table-statement:
-    # <table statement> ::= TABLE <table name> [ ORDER BY <column name> ]
-    #   [ LIMIT <unsigned integer> [ OFFSET <unsigned integer> ] ] [ <into option> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/table.html
-    - match: \b(?i:table)\b
-      scope: keyword.other.verb.sql
-      set:
-        - mysql-inside-table-statement
-        - expect-table-name
-
-  mysql-inside-table-statement:
-    - meta_scope: meta.statement.table.sql
-    - include: pop-before-statement-end
-    # (WITH CHECK OPTION of a view)
-    - match: (?=\b(?i:with)\b)
-      pop: 1
-    - include: dml-clauses
-    - include: sql-fragments
 
 ###[ DML UPDATE STATEMENTS ]###################################################
 
@@ -5381,7 +5354,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     # table subquery
-    - match: (?=(?i:select)\b)
+    - match: (?=\b(?i:select|table)\b)
       set:
         - maybe-table-alias
         - inside-group
@@ -6513,8 +6486,6 @@ variables:
       | rlike | sounds \s+ like ) )\b | {{sounds_before_line_end}} )
   # SOUNDS whose LIKE may follow on a later line
   sounds_before_line_end: \b(?i:sounds)\b(?=\s*(?:$|{{comment_begin}}))
-  # TABLE <table name> is a query expression (TABLE statement)
-  subquery_begin: (?i:select|with|values|table)
   # (DO, MATCH_RECOGNIZE, NATURAL, OUTPUT, TABLESAMPLE, WITH: base)
   table_alias_end: |-
     (?xi: do | force | ignore | into | match_recognize | natural | on | output | straight_join
