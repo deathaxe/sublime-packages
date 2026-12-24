@@ -18786,35 +18786,54 @@ SELECT substring(s FROM /**/ '#"a' FOR /**/ '#') FROM t;
 --                                             ^ punctuation.section.arguments.end.sql
 --                                               ^^^^ keyword.other.sql
 
--- substring(<string> FROM <pattern> FOR <escape character>) with <escape string constant>s as <pattern>
-SELECT substring(s FROM E'a' FOR '\'), substring(s FROM E'b' FOR '^') FROM t;
+-- substring(<string> FROM <pattern> FOR <escape character>) with an <escape string constant> as <pattern>
+SELECT substring(s FROM E'a\\"(b_)' FOR '\'), substring(s FROM E'c\\%' FOR E'\\') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                                                          ^ - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql string.quoted.single.sql meta.group.regexp.sql
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                                                                      ^ - meta.statement
 --                 ^^^^ keyword.other.sql
---                      ^ storage.type.string.sql
---                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
---                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                           ^^^ keyword.other.sql
---                                                 ^^^^ keyword.other.sql
---                                                      ^ storage.type.string.sql
---                                                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                                           ^^^ keyword.other.sql
-SELECT substring(s FROM E'c' FOR '#'), substring(s FROM E'd' FOR '!') FROM t;
+--                      ^ meta.string.like.sql storage.type.string.sql
+--                       ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                            ^ punctuation.section.group.begin.regexp.sql
+--                               ^ punctuation.section.group.end.regexp.sql
+--                                ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                  ^^^ keyword.other.sql
+--                                      ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                        ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                        ^^^^ keyword.other.sql
+--                                                             ^ meta.string.like.sql storage.type.string.sql
+--                                                              ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                     ^^^ keyword.other.sql
+--                                                                         ^ meta.string.escape.sql string.quoted.single.sql storage.type.string.sql
+
+-- substring(<string> FROM <pattern> FOR <escape character>) with other string constants as <pattern>
+SELECT substring(s FROM U&'a' FOR '!'), substring(s FROM $$b$$ FOR '^') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---                                                                          ^ - meta.statement
---                 ^^^^ keyword.other.sql
---                      ^ storage.type.string.sql
---                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
---                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                            ^ - meta.statement
+--                      ^^ meta.string.sql storage.type.string.sql
+--                            ^^^ keyword.other.sql
+--                                 ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                         ^ meta.string.sql string.quoted.dollar.sql
+--                                                             ^^^ keyword.other.sql
+--                                                                  ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+
+-- substring(<string> FROM <pattern> FOR <escape character>) without or with another <escape character>
+SELECT substring(s FROM E'a' FOR), substring(s FROM E'b' FOR c), substring(s FROM E'd') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                            ^ - meta.statement
+--                      ^ meta.string.like.sql storage.type.string.sql
 --                           ^^^ keyword.other.sql
---                                                 ^^^^ keyword.other.sql
---                                                      ^ storage.type.string.sql
---                                                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                                           ^^^ keyword.other.sql
+--                              ^ punctuation.section.arguments.end.sql
+--                                                  ^ meta.string.like.sql storage.type.string.sql
+--                                                       ^^^ keyword.other.sql
+--                                                           ^ meta.column-name.sql
+--                                                                                ^ storage.type.string
+--                                                                                  ^ meta.string.regexp.psql string.quoted.single.psql
 
 -- substring(<string> FROM <start> FOR <count>), and a <pattern> without FOR is a POSIX regular expression
 SELECT substring(s FROM '#"(a)'), substring(s FROM 2 FOR 3) FROM t;

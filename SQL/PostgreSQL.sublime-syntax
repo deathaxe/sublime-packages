@@ -4794,7 +4794,24 @@ contexts:
       branch_point: pgsql-from-patterns
       branch:
         - pgsql-maybe-from-string-not-followed-by-for
-        - maybe-similar-string-followed-by-escape
+        - pgsql-maybe-from-string-followed-by-for
+
+  pgsql-maybe-from-string-followed-by-for:
+    # (the escapes of these string literals do not depend on the <escape character>)
+    - match: (?=\b(?i:E|U&){{single_quote}}|{{dollar_quote}}{{dollar_quote_tag}}{{dollar_quote}})
+      set:
+        - pgsql-maybe-for-escape-character-clause
+        - maybe-similar-pattern
+    - match: (?=\S)
+      set: maybe-similar-string-followed-by-escape
+
+  pgsql-maybe-for-escape-character-clause:
+    # see <from pattern clause>: FOR <escape character>
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      # (see maybe-like-escape-clause)
+      set: [immediately-pop, maybe-like-escape-clause-character]
+    - include: else-pop
 
   pgsql-maybe-from-string-not-followed-by-for:
     # a <start position> or a POSIX regular expression
