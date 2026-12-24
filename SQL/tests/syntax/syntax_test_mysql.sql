@@ -4504,6 +4504,42 @@ ALTER TABLE t ADD c int WITH SYSTEM VERSIONING, ADD d int WITHOUT SYSTEM VERSION
 --                                                                ^^^^^^ storage.modifier.sql
 --                                                                       ^^^^^^^^^^ storage.modifier.sql
 
+-- <alter column action> DROP MASKING POLICY, <column attribute> in <alter option>s
+ALTER TABLE t MODIFY c INT NOT SECONDARY, ALTER COLUMN s DROP MASKING POLICY, ADD j INT MASKING POLICY m;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                                                                      ^ - meta.statement - meta.table
+--                             ^^^^^^^^^ storage.modifier.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                                       ^^^^ keyword.other.verb.sql
+--                                                            ^^^^^^^ keyword.other.noun.sql
+--                                                                    ^^^^^^ keyword.other.noun.sql
+--                                                                          ^ punctuation.separator.sequence.sql
+--                                                                            ^^^ keyword.other.verb.sql
+--                                                                                                     ^ meta.other-name.sql
+ALTER TABLE t ALTER s DROP
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+    MASKING
+-- <- meta.statement.alter.sql meta.table.sql
+-- ^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--  ^^^^^^^ keyword.other.noun.sql
+    POLICY;
+-- <- meta.statement.alter.sql meta.table.sql
+-- ^^^^^^^ meta.statement.alter.sql meta.table.sql
+--        ^ - meta.statement - meta.table
+--  ^^^^^^ keyword.other.noun.sql
+
+-- <alter column action> (incomplete)
+ALTER TABLE t ALTER s DROP MASKING;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement - meta.table
+--                         ^^^^^^^ keyword.other.noun.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -13724,6 +13760,101 @@ CREATE TABLE t (a SET('x') CHARSET latin1, b SET('y') CHARACTER SET latin1 COLLA
 --                                                                  ^^^^^^ constant.other.sql - meta.column-name
 --                                                                         ^^^^^^^ keyword.other.sql
 --                                                                                 ^^^^^^^^^^ constant.other.sql
+
+-- <column attribute> ::= ... | NOT SECONDARY | SERIAL DEFAULT VALUE | MASKING POLICY <policy name>
+CREATE TABLE t (a BLOB NOT SECONDARY, b INT SERIAL DEFAULT VALUE COMMENT 'x', c INT MASKING POLICY p NOT NULL);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                                                            ^ - meta.statement - meta.table - meta.group
+--                     ^^^ keyword.operator.logical.sql
+--                         ^^^^^^^^^ storage.modifier.sql
+--                                          ^^^^^^ storage.modifier.sql
+--                                                 ^^^^^^^ storage.modifier.sql
+--                                                         ^^^^^ storage.modifier.sql
+--                                                               ^^^^^^^ variable.parameter.sql
+--                                                                            ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                  ^^^^^^^ keyword.other.noun.sql
+--                                                                                          ^^^^^^ keyword.other.noun.sql
+--                                                                                                 ^ meta.other-name.sql
+--                                                                                                   ^^^ keyword.operator.logical.sql
+--                                                                                                       ^^^^ constant.language.null.sql
+CREATE TABLE t (c INT SERIAL
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^ storage.modifier.sql
+    DEFAULT
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--  ^^^^^^^ storage.modifier.sql
+    VALUE, d INT MASKING
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--  ^^^^^ storage.modifier.sql
+--         ^ variable.other.member.declaration.sql
+--               ^^^^^^^ keyword.other.noun.sql
+    POLICY
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--  ^^^^^^ keyword.other.noun.sql
+    q);
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--    ^ - meta.statement - meta.table - meta.group
+--  ^ meta.other-name.sql
+
+-- <column attribute> (incomplete)
+CREATE TABLE t (a INT SERIAL, b INT SERIAL DEFAULT 1, c INT MASKING, d INT MASKING POLICY);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                                        ^ punctuation.terminator.statement.sql - meta.statement - meta.table - meta.group
+--                            ^ variable.other.member.declaration.sql
+--                                         ^^^^^^^ storage.modifier.sql
+--                                                    ^ variable.other.member.declaration.sql
+--                                                                   ^ variable.other.member.declaration.sql
+--                                                                                       ^ punctuation.section.group.end.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- CREATE EXTERNAL TABLE with <column attribute> EXTERNAL_FORMAT <string literal> (HeatWave)
+CREATE EXTERNAL TABLE t (d DATE EXTERNAL_FORMAT '%e %Y') FILE_FORMAT = (FORMAT csv) FILES = ('a') STRICT_LOAD = 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
+--              ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                      ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                                                     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                                 ^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                                                                          ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                                               ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                                                                                               ^ - meta.statement - meta.table
+--     ^^^^^^^^ keyword.other.noun.sql
+--              ^^^^^ keyword.other.noun.sql
+--                    ^ entity.name.struct.table.sql
+--                              ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                              ^^^^^^^ meta.string.sql string.quoted.single.sql
+--                                                       ^^^^^^^^^^^ variable.parameter.sql
+--                                                                                  ^^^^^ variable.parameter.sql
+--                                                                                                ^^^^^^^^^^^ variable.parameter.sql
+CREATE EXTERNAL TABLE t (ts TIMESTAMP EXTERNAL_FORMAT) ALLOW_MISSING_FILES = 1 AUTO_REFRESH_SOURCE = 'x' VERIFY_KEY_CONSTRAINTS = 0;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^^^^^^^^^^ meta.statement.create.sql - meta.table
+--              ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                                                                                                                 ^ - meta.statement - meta.table
+--                                    ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                   ^ punctuation.section.group.end.sql
+--                                                     ^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                             ^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements

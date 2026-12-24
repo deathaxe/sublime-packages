@@ -482,7 +482,8 @@ contexts:
 ###[ DDL CREATE TABLE STATEMENTS ]#############################################
 
   inside-create-table-statement:
-    # <create table statement> ::= CREATE [ TEMPORARY ] TABLE [ IF NOT EXISTS ] <table name>
+    # <create table statement> ::= CREATE [ TEMPORARY | EXTERNAL ] TABLE
+    #   [ IF NOT EXISTS ] <table name>
     #   { [ ( <table element> [ , ... ] ) ] [ <table options> ] [ <partition options> ]
     #     [ [ IGNORE | REPLACE ] [ AS ] <query expression> ]
     #   | LIKE <table name> | ( LIKE <table name> ) }
@@ -1250,9 +1251,13 @@ contexts:
     - include: operators
 
   inside-alter-column-action:
-    # see <alter column action>: SET { VISIBLE | INVISIBLE }
+    # see <alter column action>: SET { VISIBLE | INVISIBLE } | DROP MASKING POLICY
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
+    # https://dev.mysql.com/doc/refman/26.10/en/data-masking-policy-usage.html
     - meta_prepend: true
+    - match: \b(?i:masking)\b
+      scope: keyword.other.noun.sql
+      set: mysql-maybe-policy-keyword
     - match: \b(?i:visible|invisible)\b
       scope: storage.modifier.sql
       pop: 1
@@ -4307,9 +4312,15 @@ contexts:
     # <column attribute> ::= AUTO_INCREMENT | ASCII | BINARY | UNICODE | SRID <srid>
     #   | COLUMN_FORMAT { FIXED | DYNAMIC | DEFAULT } | STORAGE { DISK | MEMORY | DEFAULT }
     #   | ENGINE_ATTRIBUTE [ = ] <string literal>
-    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal>
+    #   | SECONDARY_ENGINE_ATTRIBUTE [ = ] <string literal> | NOT SECONDARY
+    #   | SERIAL DEFAULT VALUE | MASKING POLICY <policy name>
+    #   | EXTERNAL_FORMAT <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     # https://dev.mysql.com/doc/refman/26.10/en/string-type-syntax.html
+    # https://dev.mysql.com/doc/refman/26.10/en/numeric-type-syntax.html
+    # https://dev.mysql.com/doc/refman/26.10/en/data-masking-policy-usage.html
+    # https://dev.mysql.com/doc/heatwave/en/mys-hw-exclude-table-columns.html
+    # https://dev.mysql.com/doc/heatwave/en/mys-hw-lakehouse-table-syntax-sql.html
     # https://dev.mysql.com/doc/refman/26.10/en/spatial-type-overview.html
     # <json table column> ... EXISTS PATH (no <exists predicate>, which takes a query in brackets)
     - match: \b(?i:exists)\b(?!\s*\()
@@ -4326,9 +4337,20 @@ contexts:
     - match: \b(?i:storage)\b
       scope: variable.parameter.sql
       push: mysql-maybe-storage-media-value
-    - match: \b(?i:engine_attribute|secondary_engine_attribute)\b
+    - match: \b(?i:engine_attribute|secondary_engine_attribute|external_format)\b
       scope: variable.parameter.sql
       push: mysql-maybe-string-option-value
+    # (NOT: column-modifiers)
+    - match: \b(?i:secondary)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:serial)\b
+      scope: storage.modifier.sql
+      push: mysql-maybe-serial-default
+    - match: \b(?i:masking)\b
+      scope: keyword.other.noun.sql
+      push:
+        - maybe-other-name
+        - mysql-maybe-policy-keyword
 
   mysql-maybe-column-format-value:
     # { FIXED | DYNAMIC | DEFAULT }
@@ -4336,6 +4358,26 @@ contexts:
       scope: constant.language.sql
       pop: 1
     - include: maybe-default-constant
+
+  mysql-maybe-policy-keyword:
+    # MASKING POLICY (see <column attribute>)
+    - match: \b(?i:policy)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-serial-default:
+    # SERIAL DEFAULT VALUE (see <column attribute>)
+    - match: \b(?i:default)\b
+      scope: storage.modifier.sql
+      set: mysql-maybe-serial-value
+    - include: else-pop
+
+  mysql-maybe-serial-value:
+    - match: \b(?i:value)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
 
   mysql-maybe-storage-media-value:
     # { DISK | MEMORY | DEFAULT }
@@ -6108,6 +6150,8 @@ variables:
     | library | logfile | procedure | resource | schema | server | sql | table
     | tablespace | undo | user | view ) \b (?! \s+ (?i:set|drop) \b ) )
   database_option_keywords: (?i:character|default|encryption|read)
+  # (EXTERNAL: HeatWave Lakehouse tables)
+  ddl_target_table_modifiers: (?i:global|local|temp(?:orary)?|external)
   index_methods: (?i:btree|hash|rtree)
   index_option_keywords: (?i:key_block_size|engine_attribute|secondary_engine_attribute)
   insert_methods: (?i:no|first|last)
@@ -6118,12 +6162,15 @@ variables:
   partition_types: (?i:hash|range|list)
   server_options: (?i:host|database|user|password|socket|owner|port)
   table_parameters: |-
-    (?xi: auto_increment | autoextend_size | avg_row_length | checksum | compression | connection
-    | delay_key_write | encrypted | encryption | encryption_key_id | engine_attribute | ietf_quotes
-    | key_block_size | max_rows | min_rows | pack_keys | page_checksum
+    (?xi: allow_missing_files | auto_increment | auto_refresh_source | autoextend_size
+    | avg_row_length | checksum | compression | connection
+    | delay_key_write | encrypted | encryption | encryption_key_id | engine_attribute
+    | file_format | files | ietf_quotes | key_block_size | max_rows | min_rows | pack_keys
+    | page_checksum
     | page_compressed | page_compression_level | password | row_format | secondary_engine_attribute
     | sequence
-    | stats_auto_recalc | stats_persistent | stats_sample_pages | transactional )
+    | stats_auto_recalc | stats_persistent | stats_sample_pages | strict_load | transactional
+    | verify_key_constraints )
   table_row_formats: |-
     (?xi: dynamic | fixed | compressed | redundant | compact | page )
   tablespace_options: |-
