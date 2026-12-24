@@ -3565,6 +3565,7 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: pgsql-inside-on-conflict-clause
+
   maybe-insert-column-group:
     # INSERT INTO <table name> [ AS <table alias> ]
     # https://www.postgresql.org/docs/current/sql-insert.html
@@ -3573,6 +3574,21 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       push: [table-alias-name-meta, single-identifier]
 
+###[ DML MERGE STATEMENTS ]####################################################
+
+  merge-operations:
+    # <merge operation specification> ::= ... | DO NOTHING
+    # https://www.postgresql.org/docs/current/sql-merge.html
+    - meta_prepend: true
+    - match: \b(?i:do)\b
+      scope: keyword.other.sql
+      push: pgsql-maybe-nothing-keyword
+
+  pgsql-maybe-nothing-keyword:
+    - match: \b(?i:nothing)\b
+      scope: keyword.other.psql
+      pop: 1
+    - include: else-pop
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
@@ -3658,11 +3674,11 @@ contexts:
   dml-clauses:
     - meta_prepend: true
     - include: join-clauses
+    - include: select-into-clauses
     # see <returning with clause>
     - match: \b(?i:returning)\b
       scope: keyword.other.sql
       push: pgsql-maybe-returning-with-clause
-    - include: select-into-clauses
     # <delete using clause> ::= USING <from item> [ , ... ]
     # https://www.postgresql.org/docs/current/sql-delete.html
     - match: \b(?i:using)\b(?!\s*\()
@@ -3678,6 +3694,11 @@ contexts:
     - match: \b(?i:distinct)\b
       scope: keyword.other.sql
       push: pgsql-maybe-on-keyword
+
+  maybe-table-reference-list:
+    - meta_prepend: true
+    - include: join-clauses
+
   pgsql-maybe-returning-with-clause:
     # <returning with clause> ::= RETURNING WITH ( { OLD | NEW } AS <table alias> [ , ... ] )
     # https://www.postgresql.org/docs/current/dml-returning.html
@@ -3704,11 +3725,6 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       push: expect-table-alias-name
-
-
-  maybe-table-reference-list:
-    - meta_prepend: true
-    - include: join-clauses
 
   pgsql-inside-on-conflict-clause:
     - match: \b(?i:conflict)\b
@@ -3743,16 +3759,13 @@ contexts:
     #   | DO SELECT [ FOR { UPDATE | NO KEY UPDATE | SHARE | KEY SHARE } ] [ WHERE <expression> ]
     #   | DO UPDATE SET <set clause list> [ WHERE <expression> ]
     # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
-    - match: \b(?i:nothing)\b
-      scope: keyword.other.psql
-      pop: 1
     - match: \b(?i:select)\b
       scope: keyword.other.verb.sql
       pop: 1
     - match: \b(?i:update)\b
       scope: keyword.other.verb.sql
       set: maybe-set-clause-list
-    - include: else-pop
+    - include: pgsql-maybe-nothing-keyword
 
   pgsql-maybe-into-table:
     - meta_include_prototype: false

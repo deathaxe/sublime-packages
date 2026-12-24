@@ -17871,6 +17871,7 @@ INSERT INTO t TABLE u ON CONFLICT DO NOTHING RETURNING a;
 --                                   ^^^^^^^ keyword.other.psql
 --                                           ^^^^^^^^^ keyword.other.sql
 --                                                     ^ meta.column-name.sql
+
 -- INSERT INTO <table name> AS <table alias> ( <column name> ) <query expression>
 INSERT INTO t AS x (a) SELECT 1;
 --          ^ meta.table-name.sql
@@ -17884,6 +17885,7 @@ INSERT INTO t AS x (SELECT 1);
 --               ^ meta.alias.table.sql
 --                  ^^^^^^ meta.group.sql meta.statement.select.sql keyword.other.verb.sql
 --                           ^ punctuation.terminator.statement.sql - meta.statement
+
 -- <insert statement> RETURNING WITH ( OLD AS <table alias> , NEW AS <table alias> ) <expression> , ...
 INSERT INTO t VALUES (1) RETURNING WITH (OLD AS o, NEW AS n) o.a, n.b;
 --                       ^^^^^^^^^ keyword.other.sql
@@ -17908,7 +17910,6 @@ INSERT INTO t VALUES (1) RETURNING WITH (OLD ;
 INSERT INTO t VALUES (1) RETURNING WITH;
 --                                 ^^^^ meta.clause.with.sql keyword.other.sql
 --                                     ^ punctuation.terminator.statement.sql - meta.statement - meta.clause
-
 
 -- ----------------------------------------------------------------------------
 -- LISTEN statements
@@ -18150,6 +18151,29 @@ END WHILE;
 -- <- keyword.control.flow.end.sql - keyword.control.loop.end
 --^ keyword.control.flow.end.sql
 --  ^^^^^ keyword.control.loop.sql
+
+-- ----------------------------------------------------------------------------
+-- MERGE statements
+-- ----------------------------------------------------------------------------
+
+-- MERGE INTO ONLY <table name> AS <table alias> ... THEN DO NOTHING
+MERGE INTO ONLY t AS x USING u ON a = b WHEN MATCHED THEN DO NOTHING WHEN NOT MATCHED THEN DO NOTHING;
+--         ^^^^ storage.modifier.sql
+--              ^ meta.table-name.sql
+--                ^^ keyword.operator.assignment.as.sql
+--                   ^ meta.alias.table.sql
+--                                                   ^^^^ keyword.control.conditional.sql
+--                                                        ^^ meta.statement.merge.sql keyword.other.sql
+--                                                           ^^^^^^^ keyword.other.psql
+--                                                                   ^^^^ keyword.control.conditional.sql
+--                                                                                         ^^ keyword.other.sql
+--                                                                                            ^^^^^^^ keyword.other.psql
+--                                                                                                   ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ... WHEN MATCHED THEN DO (incomplete)
+MERGE INTO t USING u ON a = b WHEN MATCHED THEN DO;
+--                                              ^^ keyword.other.sql
+--                                                ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- PERFORM statements

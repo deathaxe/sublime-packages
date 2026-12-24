@@ -11974,6 +11974,15 @@ MERGE INTO t USING s ON a = b WHEN NOT MATCHED BY;
 --                                               ^ punctuation.terminator.statement.sql - meta.statement
 --                                             ^^ keyword.control.conditional.sql
 
+-- MERGE INTO ONLY ( <table name> ) AS <table alias> USING ...
+MERGE INTO ONLY (t) AS x USING u ON a = b WHEN MATCHED THEN DELETE;
+--    ^^^^ keyword.other.sql
+--         ^^^^ storage.modifier.sql
+--              ^ meta.group.sql punctuation.section.group.begin.sql
+--               ^ meta.group.sql meta.table-name.sql
+--                     ^ meta.alias.table.sql
+--                       ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- OPEN statements
 -- ----------------------------------------------------------------------------

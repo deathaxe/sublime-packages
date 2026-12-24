@@ -2365,7 +2365,7 @@ contexts:
       set:
         - inside-merge-statement
         - maybe-table-alias
-        - expect-table-name
+        - expect-target-table-name
         - maybe-into
 
   inside-merge-statement:
