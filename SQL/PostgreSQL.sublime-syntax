@@ -4822,6 +4822,133 @@ contexts:
 
 ###[ SIMILAR PREDICATES ]######################################################
 
+  maybe-similar-string-followed-by-custom-escape:
+    - meta_prepend: true
+    - include: pgsql-similar-custom-escape-dollar-strings
+    - include: pgsql-similar-custom-escape-escape-strings
+
+  similar-custom-escapes:
+    # see similar-backslash-escapes
+    - meta_prepend: true
+    - match: '{{similar_custom_escape_character}}{{regexp_anchor_escapes}}'
+      scope: keyword.control.anchor.regexp.sql
+    - match: '{{similar_custom_escape_character}}{{regexp_class_escapes}}'
+      scope: keyword.control.character-class.regexp.sql
+    - match: '{{similar_custom_escape_character}}{{regexp_character_escapes}}'
+      scope: constant.character.escape.sql
+
+  pgsql-similar-custom-escape-dollar-strings:
+    # see maybe-like-string-followed-by-custom-escape
+    - match: (?={{pgsql_dollar_string_begin}}{{pgsql_similar_dollar_string_custom_escape}}){{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - similar-else-fail
+        - like-escape-character-guessed
+        - maybe-like-escape-keyword
+        - pgsql-inside-similar-dollar-string-custom-escape
+
+  pgsql-inside-similar-dollar-string-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.dollar.sql
+    - match: '{{dollar_quote}}(\2){{dollar_quote}}'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - include: pgsql-similar-dollar-string-custom-escape-content
+
+  pgsql-similar-dollar-string-custom-escape-content:
+    - include: string-prototype
+    - match: '{{pgsql_similar_dollar_string_custom_escape_character}}{{double_quote}}'
+      scope: punctuation.separator.capture.regexp.sql
+    - include: pgsql-similar-dollar-string-custom-escapes
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push: pgsql-inside-similar-dollar-string-group-custom-escape
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: pgsql-inside-similar-dollar-string-set-custom-escape
+    - include: similar-regexp-content
+
+  pgsql-inside-similar-dollar-string-group-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pgsql-pop-before-dollar-quote
+    - include: pgsql-similar-dollar-string-custom-escape-content
+
+  pgsql-inside-similar-dollar-string-set-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: regexp-set-end
+    - include: pgsql-pop-before-dollar-quote
+    - include: string-prototype
+    - include: pgsql-similar-dollar-string-custom-escapes
+    - include: regexp-set-content
+
+  pgsql-similar-dollar-string-custom-escapes:
+    # see similar-custom-escapes
+    - match: '{{pgsql_similar_dollar_string_custom_escape_character}}{{regexp_anchor_escapes}}'
+      scope: keyword.control.anchor.regexp.sql
+    - match: '{{pgsql_similar_dollar_string_custom_escape_character}}{{regexp_class_escapes}}'
+      scope: keyword.control.character-class.regexp.sql
+    - match: '{{pgsql_similar_dollar_string_custom_escape_character}}{{regexp_character_escapes}}'
+      scope: constant.character.escape.sql
+
+  pgsql-similar-custom-escape-escape-strings:
+    # see maybe-like-string-followed-by-custom-escape
+    - match: \b(?i:E)(?={{single_quote}}{{pgsql_similar_escape_string_custom_escape}})
+      scope: storage.type.string.sql
+      set:
+        - similar-else-fail
+        - like-escape-character-guessed
+        - maybe-like-escape-keyword
+        - pgsql-inside-similar-escape-string-custom-escape
+        - single-quoted-pattern-begin
+
+  pgsql-inside-similar-escape-string-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - match: '{{pgsql_similar_escape_string_custom_escape_character}}{{double_quote}}'
+      scope: punctuation.separator.capture.regexp.sql
+    - include: pgsql-similar-escape-string-custom-escapes
+    - include: pgsql-escape-sequences
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push: pgsql-inside-similar-escape-string-group-custom-escape
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: pgsql-inside-similar-escape-string-set-custom-escape
+    - include: inside-similar-single-quoted-string
+
+  pgsql-inside-similar-escape-string-group-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pop-before-pattern-end
+    - include: pgsql-inside-similar-escape-string-custom-escape
+
+  pgsql-inside-similar-escape-string-set-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: pgsql-similar-escape-string-custom-escapes
+    - include: pgsql-escape-sequences
+    - include: inside-regexp-set
+
+  pgsql-similar-escape-string-custom-escapes:
+    # see similar-custom-escapes
+    # (only the escape character before a string escape, which follows)
+    - match: '{{pgsql_similar_escape_string_custom_escape_character}}(?={{backslash}}|(?:{{single_quote}}){2})'
+      scope: constant.character.escape.sql
+    - match: '{{pgsql_similar_escape_string_custom_escape_character}}{{regexp_anchor_escapes}}'
+      scope: keyword.control.anchor.regexp.sql
+    - match: '{{pgsql_similar_escape_string_custom_escape_character}}{{regexp_class_escapes}}'
+      scope: keyword.control.character-class.regexp.sql
+    - match: '{{pgsql_similar_escape_string_custom_escape_character}}{{regexp_character_escapes}}'
+      scope: constant.character.escape.sql
+
   inside-similar-single-quoted-string-caret-escape:
     # see <similar predicate>: the <escape character> ^ becomes a backslash, also
     # inside brackets, so that [^ negates no set
@@ -4841,27 +4968,7 @@ contexts:
     - match: \^{{regexp_character_escapes}}
       scope: constant.character.escape.sql
 
-  similar-exclamation-escapes:
-    # see similar-backslash-escapes
-    - meta_prepend: true
-    - match: '!{{regexp_anchor_escapes}}'
-      scope: keyword.control.anchor.regexp.sql
-    - match: '!{{regexp_class_escapes}}'
-      scope: keyword.control.character-class.regexp.sql
-    - match: '!{{regexp_character_escapes}}'
-      scope: constant.character.escape.sql
-
-  similar-hash-escapes:
-    # see similar-backslash-escapes
-    - meta_prepend: true
-    - match: '#{{regexp_anchor_escapes}}'
-      scope: keyword.control.anchor.regexp.sql
-    - match: '#{{regexp_class_escapes}}'
-      scope: keyword.control.character-class.regexp.sql
-    - match: '#{{regexp_character_escapes}}'
-      scope: constant.character.escape.sql
-
-  maybe-similar-string-not-followed-by-escape:
+  maybe-similar-string:
     # see <similar predicate>
     # (backslash is the default <escape character>)
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
@@ -4871,9 +4978,7 @@ contexts:
     - include: pgsql-similar-escape-strings
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set:
-        - maybe-similar-escape-fail
-        - inside-similar-single-quoted-string-backslash-escape
+      set: inside-similar-single-quoted-string-backslash-escape
 
   similar-backslash-escapes:
     # the <escape character> followed by a letter or digit: escapes of POSIX regular expressions
@@ -4886,7 +4991,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set: [maybe-like-escape-clause, pgsql-inside-similar-dollar-string]
+      set: pgsql-inside-similar-dollar-string
 
   pgsql-inside-similar-dollar-string:
     # see <similar predicate>
@@ -4924,7 +5029,7 @@ contexts:
       captures:
         1: storage.type.string.sql
         2: punctuation.definition.string.begin.sql
-      set: [maybe-like-escape-clause, pgsql-inside-similar-escape-string]
+      set: pgsql-inside-similar-escape-string
 
   pgsql-inside-similar-escape-string:
     # see <similar predicate>
@@ -4965,9 +5070,8 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-from-pattern-followed-by-for:
-    - match: (?=(?:\b(?i:n))?{{single_quote}})
+    - match: (?=(?:\b(?i:n))?{{pattern_string_begin}})
       set: maybe-similar-string-followed-by-escape
-    # (the escapes of other patterns do not depend on the <escape character>)
     - match: (?=\S)
       set:
         # (see maybe-like-escape-clause)
@@ -5706,6 +5810,11 @@ variables:
   pgsql_like_dollar_string_custom_escape_character: (?={{like_escape_symbols}})(?={{pgsql_like_dollar_string_custom_escape}})\1
   pgsql_like_escape_string_custom_escape: '{{pgsql_escape_string_characters}}({{like_escape_symbols}})(?:{{backslash}}|{{like_escapable}})'
   pgsql_like_escape_string_custom_escape_character: (?={{like_escape_symbols}})(?={{pgsql_like_escape_string_custom_escape}})\1
+  pgsql_similar_dollar_string_custom_escape: '{{pgsql_dollar_string_characters}}(?!{{pgsql_dollar_string_begin}})({{similar_escape_symbols}})(?!{{pgsql_dollar_string_begin}}){{similar_escapable}}'
+  pgsql_similar_dollar_string_custom_escape_character: (?={{similar_escape_symbols}})(?={{pgsql_similar_dollar_string_custom_escape}})\1
+  pgsql_similar_escape_string_custom_escape: '{{pgsql_escape_string_characters}}({{similar_escape_symbols}}){{similar_escapable}}'
+  pgsql_similar_escape_string_custom_escape_character: (?={{similar_escape_symbols}})(?={{pgsql_similar_escape_string_custom_escape}})\1
+  similar_escapable: (?:[^\s']|(?:{{single_quote}}){2})
 
 ###[ OBJECT TYPES ]############################################################
 

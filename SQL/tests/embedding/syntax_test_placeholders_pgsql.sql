@@ -719,6 +719,18 @@ SELECT a ~ $$(?x){x}(?:{y}#{z}$$, b ~ $$***={v}$$, c ~ $$[{w}](b{u}){p}$$, d SIM
 --                                                                                        ^^^ constant.other.placeholder.test
 --                                                                                             ^^^ meta.group.regexp.sql constant.other.placeholder.test
 
+-- <similar predicate> with an <escape character> and placeholders in other string constants
+SELECT a SIMILAR TO $$x!%{x}[{y}]({z})$$ ESCAPE '!', b SIMILAR TO E'x!%{u}[{v}]' ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--                     ^^ constant.character.escape.sql
+--                       ^^^ meta.string.like.sql constant.other.placeholder.test
+--                           ^^^ meta.string.like.sql meta.set.regexp.sql constant.other.placeholder.test
+--                                ^^^ meta.string.like.sql meta.group.regexp.sql constant.other.placeholder.test
+--                                                                   ^^ constant.character.escape.sql
+--                                                                     ^^^ meta.string.like.sql constant.other.placeholder.test
+--                                                                         ^^^ meta.string.like.sql meta.set.regexp.sql constant.other.placeholder.test
+--                                                                                                ^ - meta.statement
+
 -- <like predicate> with placeholders in Unicode and dollar-quoted <pattern>s
 SELECT a LIKE U&'--/*''{x}%', b LIKE $$--/*{y}%$$ FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

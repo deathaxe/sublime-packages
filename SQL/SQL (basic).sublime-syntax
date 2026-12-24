@@ -7682,6 +7682,11 @@ contexts:
       pop: 1
     - include: else-pop
 
+  like-escape-prefixes:
+    # ESCAPE N'!' (see <national character string literal>)
+    - match: \b(?i:n)(?={{single_quote}})
+      scope: meta.string.escape.sql storage.type.string.sql
+
   pattern-operators:
     # (the <pattern> may go on with an operator: 'a%' || b, 'a%' + b, 'a%' COLLATE c)
     - match: (?=\|\||\+)
@@ -7731,59 +7736,6 @@ contexts:
     - include: regexp-strings
     - include: maybe-single-string
 
-  like-caret-escapes:
-    # (before a string escape or ' ' only the escape character: the sequence follows)
-    - match: \^(?:(?={{string_escape}}|(?:{{single_quote}}){2})|(?!{{single_quote}}).)
-      scope: constant.character.escape.sql
-
-  like-escape-character-caret:
-    # the escape character a branch guessed: pop: 2 also drops the retry
-    # context of the branch below, which the <pattern> family of the caller owns
-    - include: like-escape-prefixes
-    - match: ({{single_quote}})(\^)({{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 2
-    - include: else-pop
-
-  like-escape-character-exclamation:
-    - include: like-escape-prefixes
-    - match: ({{single_quote}})(!)({{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 2
-    - include: else-pop
-
-  like-escape-character-hash:
-    - include: like-escape-prefixes
-    - match: ({{single_quote}})(#)({{single_quote}})
-      scope: meta.string.escape.sql string.quoted.single.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 2
-    - include: else-pop
-
-  like-escape-prefixes:
-    # ESCAPE N'!' (see <national character string literal>)
-    - match: \b(?i:n)(?={{single_quote}})
-      scope: meta.string.escape.sql storage.type.string.sql
-
-  like-exclamation-escapes:
-    - match: '!(?:(?={{string_escape}}|(?:{{single_quote}}){2})|(?!{{single_quote}}).)'
-      scope: constant.character.escape.sql
-
-  like-hash-escapes:
-    - match: '#(?:(?={{string_escape}}|(?:{{single_quote}}){2})|(?!{{single_quote}}).)'
-      scope: constant.character.escape.sql
-
 ###[ SIMILAR PREDICATES ]######################################################
 
   similar-predicates:
@@ -7815,10 +7767,54 @@ contexts:
       branch:
         - maybe-similar-string-followed-by-escape-slash
         - maybe-similar-string-followed-by-escape-caret
-        - maybe-similar-string-followed-by-escape-hash
-        - maybe-similar-string-followed-by-escape-exclamation
+        - maybe-similar-string-followed-by-custom-escape
         - maybe-similar-string-followed-by-unknown-escape
       pop: 1
+
+  maybe-similar-string-followed-by-custom-escape:
+    # see maybe-like-string-followed-by-custom-escape
+    - include: like-pattern-prefixes
+    - match: '{{single_quote}}(?={{similar_custom_escape}})'
+      scope: punctuation.definition.string.begin.sql
+      set:
+        - similar-else-fail
+        - like-escape-character-guessed
+        - maybe-like-escape-keyword
+        - inside-similar-single-quoted-string-custom-escape
+    - include: similar-else-fail
+
+  inside-similar-single-quoted-string-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - match: '{{similar_custom_escape_character}}{{double_quote}}'
+      scope: punctuation.separator.capture.regexp.sql
+    - include: similar-custom-escapes
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push: inside-similar-group-custom-escape
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: inside-regexp-set-custom-escape
+    - include: inside-similar-single-quoted-string
+
+  inside-regexp-set-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: similar-custom-escapes
+    - include: inside-regexp-set
+
+  inside-similar-group-custom-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pop-before-pattern-end
+    - include: inside-similar-single-quoted-string-custom-escape
+
+  similar-custom-escapes:
+    - match: '{{similar_custom_escape_character}}(?:(?={{string_escape}}|(?:{{single_quote}}){2})|(?!{{single_quote}}).)'
+      scope: constant.character.escape.sql
 
   maybe-similar-string-followed-by-escape-caret:
     - include: like-pattern-prefixes
@@ -7826,7 +7822,7 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set:
         - similar-else-fail
-        - like-escape-character-caret
+        - similar-escape-character-caret
         - maybe-like-escape-keyword
         - inside-similar-single-quoted-string-caret-escape
     - include: similar-else-fail
@@ -7861,93 +7857,19 @@ contexts:
     - include: inside-similar-single-quoted-string-caret-escape
 
   similar-caret-escapes:
-    - include: like-caret-escapes
+    - match: \^(?:(?={{string_escape}}|(?:{{single_quote}}){2})|(?!{{single_quote}}).)
+      scope: constant.character.escape.sql
 
-  maybe-similar-string-followed-by-escape-exclamation:
-    - include: like-pattern-prefixes
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.begin.sql
-      set:
-        - similar-else-fail
-        - like-escape-character-exclamation
-        - maybe-like-escape-keyword
-        - inside-similar-single-quoted-string-exclamation-escape
-    - include: similar-else-fail
-
-  inside-similar-single-quoted-string-exclamation-escape:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: '!{{double_quote}}'
-      scope: punctuation.separator.capture.regexp.sql
-    - include: similar-exclamation-escapes
-    - match: \(
-      scope: punctuation.section.group.begin.regexp.sql
-      push: inside-similar-group-exclamation-escape
-    - match: (\[)(\^)?\]?
+  similar-escape-character-caret:
+    - include: like-escape-prefixes
+    - match: ({{single_quote}})(\^)({{single_quote}})
+      scope: meta.string.escape.sql string.quoted.single.sql
       captures:
-        1: punctuation.definition.set.begin.regexp.sql
-        2: keyword.operator.logical.regexp.sql
-      push: inside-regexp-set-exclamation-escape
-    - include: inside-similar-single-quoted-string
-
-  inside-regexp-set-exclamation-escape:
-    - meta_include_prototype: false
-    - meta_scope: meta.set.regexp.sql
-    - include: similar-exclamation-escapes
-    - include: inside-regexp-set
-
-  inside-similar-group-exclamation-escape:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.regexp.sql
-    - include: regexp-group-end
-    - include: pop-before-pattern-end
-    - include: inside-similar-single-quoted-string-exclamation-escape
-
-  similar-exclamation-escapes:
-    - include: like-exclamation-escapes
-
-  maybe-similar-string-followed-by-escape-hash:
-    - include: like-pattern-prefixes
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.begin.sql
-      set:
-        - similar-else-fail
-        - like-escape-character-hash
-        - maybe-like-escape-keyword
-        - inside-similar-single-quoted-string-hash-escape
-    - include: similar-else-fail
-
-  inside-similar-single-quoted-string-hash-escape:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - match: '#{{double_quote}}'
-      scope: punctuation.separator.capture.regexp.sql
-    - include: similar-hash-escapes
-    - match: \(
-      scope: punctuation.section.group.begin.regexp.sql
-      push: inside-similar-group-hash-escape
-    - match: (\[)(\^)?\]?
-      captures:
-        1: punctuation.definition.set.begin.regexp.sql
-        2: keyword.operator.logical.regexp.sql
-      push: inside-regexp-set-hash-escape
-    - include: inside-similar-single-quoted-string
-
-  inside-regexp-set-hash-escape:
-    - meta_include_prototype: false
-    - meta_scope: meta.set.regexp.sql
-    - include: similar-hash-escapes
-    - include: inside-regexp-set
-
-  inside-similar-group-hash-escape:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.regexp.sql
-    - include: regexp-group-end
-    - include: pop-before-pattern-end
-    - include: inside-similar-single-quoted-string-hash-escape
-
-  similar-hash-escapes:
-    - include: like-hash-escapes
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 2
+    - include: else-pop
 
   maybe-similar-string-followed-by-escape-slash:
     - include: like-pattern-prefixes
@@ -7972,16 +7894,36 @@ contexts:
         - maybe-like-escape-character-any
         - maybe-like-escape-keyword
         - inside-similar-single-quoted-string
+    # (other string literals keep their default escapes)
+    - match: (?={{pattern_string_begin}})
+      set:
+        # (see maybe-like-escape-clause)
+        - immediately-pop
+        - maybe-like-escape-clause-character
+        - maybe-like-escape-keyword
+        - maybe-similar-string
     - include: else-pop
 
   maybe-similar-string-not-followed-by-escape:
     - include: like-pattern-prefixes
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.begin.sql
+    - match: (?={{pattern_string_begin}})
       set:
         - maybe-similar-escape-fail
-        - inside-similar-single-quoted-string
+        - maybe-similar-string
     - include: maybe-pattern-expression
+
+  maybe-similar-escape-fail:
+    - include: pattern-operators
+    - match: (?=\b(?i:escape)\b)
+      fail: similar-patterns
+    - include: else-pop
+
+  maybe-similar-string:
+    # the <pattern> with its default escapes (dialects add other string literals)
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-similar-single-quoted-string
+    - include: else-pop
 
   inside-similar-single-quoted-string-backslash-escape:
     - meta_include_prototype: false
@@ -8061,17 +8003,11 @@ contexts:
     - include: like-backslash-escapes
     - include: like-backslash-escape-before-quote-symbol
 
-  maybe-similar-escape-fail:
-    - include: pattern-operators
-    - match: (?=\b(?i:escape)\b)
-      fail: similar-patterns
-    - include: else-pop
-
   similar-unicode-strings:
     # <similar predicate> with a <Unicode character string literal> as <pattern>
     # (opt-in; no regular expression highlighting)
     - match: (?=\b(?i:U&){{single_quote}})
-      set: [maybe-like-escape-clause, maybe-single-string]
+      set: maybe-single-string
 
   maybe-similar-to-keyword:
     - match: \b(?i:to)\b
@@ -10944,8 +10880,13 @@ variables:
   like_escape_symbols: '[!#$^|~]'
   octal_digits: (?:_?[0-7])+
   octal_integer_prefix: 0[oO]
-  # the begin of a string literal, which LIKE takes as <pattern>
+  # the begin of a string literal, which LIKE and SIMILAR TO take as <pattern>
   pattern_string_begin: '{{single_quote}}'
+  # <similar predicate>: see like_custom_escape (without ^, which negates sets)
+  similar_custom_escape: '{{single_quoted_characters}}({{similar_escape_symbols}}){{similar_escapable}}'
+  similar_custom_escape_character: (?={{similar_escape_symbols}})(?={{similar_custom_escape}})\1
+  similar_escapable: (?:[\[\]"%()*+?^_{|}-]|\1|{{string_escape}}|(?:{{single_quote}}){2})
+  similar_escape_symbols: '[!#$~]'
   single_quoted_characters: (?>{{string_escape}}|(?:{{single_quote}}){2}|[^'])*
   # ANSI strings have no escape sequences, quotes are escaped by doubling them
   string_escape: (?!x)x

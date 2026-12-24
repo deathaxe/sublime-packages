@@ -18696,6 +18696,87 @@ SELECT a SIMILAR TO $$%\"('|\d)\"[^\t']+\_\'.$$ ESCAPE '\', b SIMILAR TO $x$(c$x
 --                                              ^^^^^^ keyword.operator.comparison.sql
 --                                                                                ^^^^ keyword.other.sql
 
+-- <similar predicate> with <escape string constant>s and <dollar-quoted string constant>s, and an <escape character> other than the backslash
+SELECT a SIMILAR TO E'--\'!((a!%--[^!]\'c-e--]!d!"!m|%)!x41!\\d\\d' ESCAPE '!', b SIMILAR TO $$--!#((a#%--[^#]'c-e--]#d#"#m|%)#x41\d#$$ ESCAPE '#' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                          ^^^^^^ meta.statement.select.sql meta.string.like.sql string.quoted.single.sql meta.group.regexp.sql - meta.set
+--                                ^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql string.quoted.single.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                            ^^^^^^^^^ meta.statement.select.sql meta.string.like.sql string.quoted.single.sql meta.group.regexp.sql - meta.set
+--                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                                                                                  ^^^^^^ meta.statement.select.sql meta.string.like.sql string.quoted.dollar.sql meta.group.regexp.sql - meta.set
+--                                                                                                        ^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql string.quoted.dollar.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                                                                                                   ^^^^^^^^^ meta.statement.select.sql meta.string.like.sql string.quoted.dollar.sql meta.group.regexp.sql - meta.set
+--                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.set
+--                                                                                                                                                       ^ - meta.statement
+--                  ^ meta.string.like.sql string.quoted.single.sql storage.type.string.sql
+--                   ^ meta.string.like.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+--                    ^^ - comment
+--                      ^^^^ constant.character.escape.sql
+--                          ^ punctuation.section.group.begin.regexp.sql
+--                            ^^ constant.character.escape.sql
+--                              ^^ - comment
+--                                ^ punctuation.definition.set.begin.regexp.sql
+--                                 ^ keyword.operator.logical.regexp.sql
+--                                  ^^^^ constant.character.escape.sql
+--                                      ^^^ constant.other.range.regexp.sql
+--                                         ^^ - comment
+--                                           ^ punctuation.definition.set.end.regexp.sql
+--                                            ^^ keyword.control.character-class.regexp.sql
+--                                              ^^ punctuation.separator.capture.regexp.sql
+--                                                ^^ keyword.control.anchor.regexp.sql
+--                                                  ^ keyword.operator.alternation.regexp.sql
+--                                                   ^ constant.other.wildcard.percent.sql
+--                                                    ^ punctuation.section.group.end.regexp.sql
+--                                                     ^^^^^^^ constant.character.escape.sql
+--                                                            ^ - constant - keyword
+--                                                               ^ - constant - keyword
+--                                                                  ^^^^^^ keyword.operator.comparison.sql
+--                                                                          ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                           ^^ meta.string.like.sql string.quoted.dollar.sql punctuation.definition.string.begin.sql
+--                                                                                             ^^^ meta.string.like.sql string.quoted.dollar.sql - comment - constant
+--                                                                                                ^^ constant.character.escape.sql
+--                                                                                                  ^ punctuation.section.group.begin.regexp.sql
+--                                                                                                    ^^ constant.character.escape.sql
+--                                                                                                        ^ punctuation.definition.set.begin.regexp.sql
+--                                                                                                         ^ keyword.operator.logical.regexp.sql
+--                                                                                                          ^^ constant.character.escape.sql
+--                                                                                                             ^^^ constant.other.range.regexp.sql
+--                                                                                                                ^^ - comment - punctuation
+--                                                                                                                  ^ punctuation.definition.set.end.regexp.sql
+--                                                                                                                   ^^ keyword.control.character-class.regexp.sql
+--                                                                                                                     ^^ punctuation.separator.capture.regexp.sql
+--                                                                                                                       ^^ keyword.control.anchor.regexp.sql
+--                                                                                                                         ^ keyword.operator.alternation.regexp.sql
+--                                                                                                                          ^ constant.other.wildcard.percent.sql
+--                                                                                                                           ^ punctuation.section.group.end.regexp.sql
+--                                                                                                                            ^^^^ constant.character.escape.sql
+--                                                                                                                                ^^^ - constant - keyword
+--                                                                                                                                   ^^ meta.string.like.sql string.quoted.dollar.sql punctuation.definition.string.end.sql
+--                                                                                                                                      ^^^^^^ keyword.operator.comparison.sql
+--                                                                                                                                              ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+
+-- <similar predicate> with other string constants: escape characters without effect, missing ends of groups and sets
+SELECT a SIMILAR TO E'x!%(\\_' ESCAPE '?', b SIMILAR TO $t$y(z!%$t$ ESCAPE '!', c SIMILAR TO $$[a#%$$ ESCAPE '#', d SIMILAR TO E'(e~%' ESCAPE '~', f SIMILAR TO $$g!%h#_$$ ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--                     ^ - constant
+--                      ^ constant.other.wildcard.percent.sql
+--                        ^^^ constant.character.escape.sql
+--                                     ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                      ^^^ meta.string.like.sql string.quoted.dollar.sql punctuation.definition.string.begin.sql
+--                                                            ^^ constant.character.escape.sql
+--                                                              ^^^ meta.string.like.sql string.quoted.dollar.sql punctuation.definition.string.end.sql - meta.group
+--                                                                          ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                               ^^ constant.character.escape.sql
+--                                                                                                 ^^ meta.string.like.sql string.quoted.dollar.sql punctuation.definition.string.end.sql - meta.set
+--                                                                                                            ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                                                                 ^^ constant.character.escape.sql
+--                                                                                                                                   ^^^^^^^^^^^ - meta.group
+--                                                                                                                                             ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                                                                                                  ^ constant.other.wildcard.percent.sql
+--                                                                                                                                                                                 ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                                                                                                                          ^ punctuation.terminator.statement.sql - meta.statement
+
 -- <like operator> ::= <expression> { ~~ | ~~* | !~~ | !~~* } <pattern> (LIKE, ILIKE, NOT LIKE, NOT ILIKE)
 SELECT * FROM t WHERE a ~~ 'a_%' OR b !~~* '%b''c' AND c ~~* 'd' OR d !~~ 'e';
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -19186,6 +19267,24 @@ SELECT substring(s FROM N'a!"_' FOR '!'), substring(s FROM N'a^"_' FOR '^'), sub
 --                                                                                                            ^ meta.string.escape.sql string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                             ^ punctuation.section.arguments.end.sql
 --                                                                                                               ^^^^ keyword.other.sql
+
+-- <from pattern clause> with other string constants and an <escape character>
+SELECT substring(a FROM E'x!"(y!_)!"' FOR '!'), substring(a, $$x#"y#_#"\d$$, '#'), substring(a FROM E'\\d!' FOR 2) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--                         ^^ punctuation.separator.capture.regexp.sql
+--                             ^^ constant.character.escape.sql
+--                                ^^ punctuation.separator.capture.regexp.sql
+--                                    ^^^ keyword.other.sql
+--                                         ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                              ^^ punctuation.separator.capture.regexp.sql
+--                                                                 ^^ constant.character.escape.sql
+--                                                                   ^^ punctuation.separator.capture.regexp.sql
+--                                                                     ^^ - constant - keyword
+--                                                                            ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                                       ^ - constant
+--                                                                                                          ^^^ keyword.other.sql
+--                                                                                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                       ^ punctuation.terminator.statement.sql - meta.statement
 
 -- substring(<string> FROM <pattern> FOR <escape character>) with comments
 SELECT substring(s FROM /**/ '#"a' FOR /**/ '#') FROM t;

@@ -1186,7 +1186,7 @@ contexts:
 
 ###[ SIMILAR PREDICATES ]######################################################
 
-  maybe-similar-string-not-followed-by-escape:
+  maybe-similar-string:
     - meta_prepend: true
     - include: similar-unicode-strings
 
