@@ -224,6 +224,7 @@ contexts:
     #   [ <element table key clause> ] <source vertex table> <destination vertex table>
     #   [ <element table label and properties> ]
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
+    - meta_include_prototype: false
     - include: comments
     - include: pop-before-next-item
     - match: (?=\S)
@@ -309,11 +310,15 @@ contexts:
     - include: else-pop
 
   maybe-label-definition-name:
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{identifier_begin}}'
       set: [label-definition-name-meta, single-identifier]
     - include: else-pop
 
   graph-vertex-table-reference:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:key)\b
       scope: keyword.other.sql
       set:
@@ -390,6 +395,7 @@ contexts:
     # <transliteration routine> ::= <specific routine designator>
     # see <specific routine designator>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transliteration-source
+    - meta_include_prototype: false
     - match: \b{{routine_type_modifiers}}\b
       scope: keyword.other.noun.sql
     - match: \b{{routine_types}}\b
@@ -753,6 +759,7 @@ contexts:
     - include: immediately-pop
 
   maybe-disconnect-object:
+    - meta_include_prototype: false
     - match: \b(?i:all|current)\b
       scope: keyword.other.sql
       pop: 1

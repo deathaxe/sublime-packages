@@ -120,6 +120,30 @@ SELECT {{ a }} AS {{ b }} FROM {{ k }}.{{ t }} WHERE a IN ({{ ids }}) AND b = '{
 --                                                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                   ^ punctuation.terminator.statement.sql
 
+-- outputs as <column name>s and <cql type>
+CREATE TABLE {{ t }} ({{ a }} int PRIMARY KEY, b list<{{ type }}>, c_{{ i }} text);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation
+--           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.interpolation.test
+--                  ^ meta.statement.create.sql meta.table.sql - meta.group - meta.interpolation
+--                   ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                    ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                    ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
+--                                                              ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                                   ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
+--                                                                          ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                                                ^ - meta.statement - meta.group - meta.table
+--           ^^^^^^^ entity.name.struct.table.sql
+--                   ^ punctuation.section.group.begin.sql
+--                    ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                            ^^^ storage.type.sql
+--                                                    ^^^^^^^^^^ meta.generic.cql support.type.sql
+--                                                              ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                                                   ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                           ^^^^ storage.type.sql
+
 -- outputs as columns and values of an <insert statement>
 INSERT INTO {{ t }} ({{ a }}, b) VALUES ({{ x }}, '{{ y }}') USING TTL {{ ttl }};
 -- <- meta.statement.insert.sql keyword.other.verb.sql - meta.interpolation
@@ -369,6 +393,16 @@ DROP INDEX /* c */ {{ t }};
 --                        ^ - meta.statement - meta.index
 --         ^^^^^^^ comment.block.sql
 --                 ^^^^^^^ meta.index-name.sql
+
+-- ALTER TABLE t RENAME <placeholder>; (comments before names)
+ALTER TABLE t RENAME /* c */ {{ a }};
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                           ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                  ^ - meta.statement - meta.interpolation - meta.table
+--                           ^^^^^^^ meta.column-name.sql
+--                                  ^ punctuation.terminator.statement.sql
 
 -- DROP VIEW <placeholder>; (words on several lines)
 DROP

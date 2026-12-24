@@ -268,6 +268,8 @@ contexts:
     # <create library language clause> ::= JAVASCRIPT <create javascript library statement>
     #   | <language name> [ COMMENT <string literal> ] AS <library code>
     # https://dev.mysql.com/doc/refman/26.10/en/create-library.html
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:javascript)\b
       scope: constant.other.sql
       set: mysql-inside-create-javascript-library-statement
@@ -328,6 +330,7 @@ contexts:
 
   mysql-inside-masking-policy-parameter-list:
     # <policy argument> ::= <parameter name> (no data type)
+    - meta_include_prototype: false
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
     - include: pop-before-terminator
@@ -624,6 +627,7 @@ contexts:
     # <tablespace use clause> ::= USE LOGFILE GROUP <logfile group name>
     # <logfile group name> ::= <other name>
     # https://dev.mysql.com/doc/refman/26.10/en/create-tablespace.html
+    - meta_include_prototype: false
     - match: \b(?i:logfile|group)\b
       scope: keyword.other.noun.sql
     - include: maybe-other-name
@@ -1282,6 +1286,8 @@ contexts:
   mysql-alter-table-add-target:
     # <system versioning clause> ::= { ADD | DROP } SYSTEM VERSIONING
     # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
+    - meta_include_prototype: false
+    - include: comments
     - include: add-system-versioning-clause
     # see <alter option>: ADD [ CONSTRAINT [ <constraint name> ] ] CHECK ( <expression> )
     # (the statement scopes CHECK and its condition)
@@ -1337,6 +1343,8 @@ contexts:
     - include: mysql-alter-table-add-index-kind
 
   mysql-alter-table-add-index-kind:
+    - meta_include_prototype: false
+    - include: comments
     - include: mysql-alter-table-add-index-key
     - match: (?=\S)
       set:
@@ -1405,6 +1413,7 @@ contexts:
     #   | ALTER INDEX <index name> { VISIBLE | INVISIBLE }
     #   | ALTER { CHECK | CONSTRAINT } <constraint name> [ NOT ] ENFORCED
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
+    - meta_include_prototype: false
     - match: \b(?i:check)\b
       scope: keyword.other.sql
       set: expect-constraint-name
@@ -1424,6 +1433,7 @@ contexts:
     - include: else-pop
 
   mysql-alter-table-change-target:
+    - meta_include_prototype: false
     - include: mysql-alter-table-change-column
 
   mysql-alter-table-change-column:
@@ -1439,6 +1449,8 @@ contexts:
 
   mysql-alter-table-drop-target:
     # see <system versioning clause>
+    - meta_include_prototype: false
+    - include: comments
     - include: add-system-versioning-clause
     - include: mysql-alter-table-drop-constraint
     - include: mysql-alter-table-drop-index
@@ -1490,6 +1502,7 @@ contexts:
         - maybe-if-exists-clause
 
   mysql-alter-table-modify-target:
+    - meta_include_prototype: false
     - include: mysql-alter-table-modify-column
 
   mysql-alter-table-modify-column:
@@ -1514,6 +1527,8 @@ contexts:
     - include: else-pop
 
   mysql-alter-table-rename-target:
+    - meta_include_prototype: false
+    - include: comments
     - include: mysql-alter-table-rename-column
     - include: mysql-alter-table-rename-index
     # (must be the last one)
@@ -1581,6 +1596,8 @@ contexts:
 
   mysql-alter-partition-name-list:
     # { <partition name> [ , ... ] | ALL }
+    - meta_include_prototype: false
+    - include: comments
     - include: all-constant
     - match: (?=\S)
       set:
@@ -1825,6 +1842,7 @@ contexts:
 
   mysql-describe-column:
     # see <describe statement>
+    - meta_include_prototype: false
     - include: pop-before-statement-end
     - include: string
     - include: expect-column-name
@@ -2158,6 +2176,7 @@ contexts:
       set: mysql-maybe-set-other-assignment
 
   mysql-maybe-set-scope-target:
+    - meta_include_prototype: false
     # SET { GLOBAL | SESSION | LOCAL } TRANSACTION <transaction characteristic> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/set-transaction.html
     - match: \b(?i:transaction)\b
@@ -2166,6 +2185,8 @@ contexts:
     - include: mysql-maybe-set-other-assignment
 
   mysql-maybe-set-other-assignment:
+    - meta_include_prototype: false
+    - include: comments
     # <set variable statement> ::= SET <variable> = <expression> [ , <variable> = <expression> ] ...
     # <variable> ::= <variable name> | <parameter name>
     #   | { GLOBAL | @@GLOBAL. } <variable name>
@@ -2173,7 +2194,7 @@ contexts:
     #   | { PERSIST_ONLY | @@PERSIST_ONLY. } <variable name>
     #   | [ SESSION | @@SESSION. | @@ ] <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
-    - match: (?=\b\w+\s*:?=)
+    - match: (?={{simple_identifier}}\s*:?=)
       scope: punctuation.accessor.dot.mysql
       push:
         - mysql-variable-member
@@ -2227,6 +2248,8 @@ contexts:
 
   mysql-inside-set-names-clause:
     # { <character set name> | DEFAULT } (COLLATE: the SET expressions)
+    - meta_include_prototype: false
+    - include: comments
     - include: default-constant
     - match: (?=\S)
       set: expect-character-set-name
@@ -2430,6 +2453,7 @@ contexts:
     - include: mysql-values
 
   mysql-into-target:
+    - meta_include_prototype: false
     - match: \b(?i:outfile)\b
       scope: keyword.other.sql
       set:
@@ -2472,6 +2496,7 @@ contexts:
     - include: else-pop
 
   mysql-insert-set-clause-list:
+    - meta_include_prototype: false
     - include: set-clause-list
 
 ###[ DML JOIN CLAUSES ]########################################################
@@ -2987,6 +3012,8 @@ contexts:
     # <condition value> ::= <error code> | SQLSTATE [ VALUE ] <sqlstate value>
     #   | <condition name> | SQLWARNING | NOT FOUND | SQLEXCEPTION
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
+    - meta_include_prototype: false
+    - include: comments
     - include: pop-before-terminator
     - match: \b(?i:sqlstate)\b
       scope: keyword.other.sql
@@ -3089,6 +3116,8 @@ contexts:
     # <flush tables statement> ::= FLUSH [ NO_WRITE_TO_BINLOG | LOCAL ] <tables option>
     # see <tables option>
     # https://dev.mysql.com/doc/refman/26.10/en/flush.html
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       set:
@@ -3152,6 +3181,8 @@ contexts:
     - include: else-pop
 
   mysql-maybe-handler-read-target:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:first|next)\b
       scope: keyword.other.sql
       pop: 1
@@ -3431,6 +3462,7 @@ contexts:
     - include: else-pop
 
   mysql-maybe-channel-name:
+    - meta_include_prototype: false
     - match: (?={{single_quote}}|{{double_quote}})
       pop: 1
     - include: maybe-other-name
@@ -3668,6 +3700,7 @@ contexts:
   mysql-show-database-name:
     # SHOW { BINLOG | RELAYLOG } EVENTS [ IN <log name> ] [ FROM <position> ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-binlog-events.html
+    - meta_include_prototype: false
     - match: (?={{single_quote}}|{{double_quote}}|\d)
       pop: 1
     - include: expect-database-name
@@ -4083,6 +4116,7 @@ contexts:
     - include: else-pop
 
   mysql-expect-role-name-or-all:
+    - meta_include_prototype: false
     - include: all-constant
     - include: none-constant
     - include: expect-role-name
@@ -4690,6 +4724,7 @@ contexts:
     - include: else-pop
 
   mysql-inside-current-user-in-argument-list:
+    - meta_include_prototype: false
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
@@ -4817,6 +4852,8 @@ contexts:
       set: mysql-inside-function-language-clause
 
   mysql-inside-function-language-clause:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:javascript)\b
       scope: constant.other.sql
       set: mysql-expect-javascript-function-characteristic-list
@@ -4886,6 +4923,7 @@ contexts:
   mysql-inside-library-reference-list:
     # <library reference> ::= [ <database name> . ] <library name> [ [ AS ] <table alias> ]
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
@@ -5051,6 +5089,8 @@ contexts:
         - mysql-maybe-partition
 
   mysql-maybe-partition:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:(?:sub)?partition)\b
       scope: keyword.other.noun.sql
     - include: else-pop
@@ -5065,7 +5105,9 @@ contexts:
       set: mysql-inside-partition-name-list
 
   mysql-inside-partition-name-list:
+    - meta_include_prototype: false
     - meta_scope: meta.group.partitions.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -5189,6 +5231,7 @@ contexts:
 
   mysql-maybe-secondary-engine-name:
     # <engine name> | NULL
+    - meta_include_prototype: false
     - include: null-constant
     - include: mysql-maybe-engine-name
 
@@ -5207,7 +5250,9 @@ contexts:
     - include: else-pop
 
   mysql-inside-table-name-list:
+    - meta_include_prototype: false
     - meta_scope: meta.sequence.tables.sql
+    - include: comments
     - match: \)
       scope: punctuation.section.sequence.end.sql
       pop: 1
@@ -5237,6 +5282,8 @@ contexts:
     # <engine name> ::= <identifier> | <string literal> (reserved words
     #   included: ENGINE = MERGE)
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html#create-table-options
+    - meta_include_prototype: false
+    - include: comments
     - include: equals-assignment-operators
     - match: (?={{single_quote}})|{{identifier_begin}}
       set: [mysql-engine-name-meta, mysql-identifier-or-string-part]
@@ -5255,6 +5302,8 @@ contexts:
       push: mysql-expect-tablespace-name
 
   mysql-expect-tablespace-name:
+    - meta_include_prototype: false
+    - include: comments
     - include: assignment-operators
     - match: (?=\S)
       set:
@@ -5336,6 +5385,7 @@ contexts:
       set: mysql-inside-table-reference-list
 
   mysql-inside-table-reference-list:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
     - match: \)
       scope: punctuation.section.group.end.sql
@@ -5400,7 +5450,9 @@ contexts:
     - include: else-pop
 
   mysql-inside-index-name-list:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -5545,6 +5597,7 @@ contexts:
 
   mysql-character-set-value:
     # [ = ] <character set name>
+    - meta_include_prototype: false
     - include: assignment-operators
     - include: expect-character-set-name
 
@@ -5552,6 +5605,7 @@ contexts:
 
   mysql-collation-value:
     # [ = ] <collation name>
+    - meta_include_prototype: false
     - include: assignment-operators
     - include: expect-collation-name
 
@@ -5748,6 +5802,7 @@ contexts:
     # character set, collation and engine names, user variables
     # https://dev.mysql.com/doc/refman/26.10/en/identifiers.html
     # https://dev.mysql.com/doc/refman/26.10/en/account-names.html
+    - meta_include_prototype: false
     - include: single-quoted-identifier-part
     - include: identifier-part
 

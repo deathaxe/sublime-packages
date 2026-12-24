@@ -8738,6 +8738,19 @@ CREATE INDEX CONCURRENTLY i ON t USING gin (a) WHERE a IS NOT NULL;
 --                                                            ^^^^ constant.language.null.sql
 --                                                                ^ punctuation.terminator.statement.sql
 
+-- CREATE INDEX /* comment */ CONCURRENTLY /* comment */ <index name> ON <table name> ( <column name> )
+CREATE INDEX /* c */ CONCURRENTLY /* c */ i ON t (a);
+-- <- meta.statement.create.sql keyword.other.verb.sql
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                               ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                                                  ^ punctuation.terminator.statement.sql - meta.statement
+--     ^^^^^ keyword.other.noun.sql
+--                   ^^^^^^^^^^^^ storage.modifier.psql
+--                                        ^ entity.name.struct.index.sql
+--                                          ^^ keyword.other.sql
+--                                             ^ meta.table-name.sql
+
 -- CREATE INDEX <index name> ON <table name> ( <column name> )
 CREATE INDEX i ON t (a);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
@@ -14287,6 +14300,16 @@ DROP INDEX CONCURRENTLY i;
 --         ^^^^^^^^^^^^ storage.modifier.psql
 --                      ^ meta.index-name.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- DROP INDEX /* comment */ CONCURRENTLY <name>
+DROP INDEX /* c */ CONCURRENTLY i;
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^ keyword.other.noun.sql
+--                 ^^^^^^^^^^^^ storage.modifier.psql
+--                              ^ meta.index-name.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP LANGUAGE statements

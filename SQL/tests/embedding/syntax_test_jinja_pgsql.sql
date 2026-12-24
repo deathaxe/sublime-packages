@@ -148,6 +148,24 @@ SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN 
 --                                                                                                   ^^^^^^^ string.quoted.single.sql
 --                                                                                                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
 
+-- a <with clause> with an output as <query name>
+WITH {{ q }} AS (SELECT a FROM {{ ref('t') }}) SELECT a FROM q;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.interpolation
+--^^^ meta.clause.with.sql - meta.statement - meta.interpolation
+--   ^^^^^^^ meta.clause.with.sql meta.interpolation.test - meta.statement
+--          ^^^^ meta.clause.with.sql - meta.statement - meta.group - meta.interpolation
+--              ^ meta.clause.with.sql meta.group.sql - meta.statement
+--               ^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.interpolation
+--                             ^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.interpolation.test
+--                                           ^ meta.clause.with.sql meta.group.sql - meta.statement - meta.interpolation
+--                                            ^ meta.clause.with.sql - meta.statement - meta.group
+--                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                                            ^ - meta.statement
+--   ^^^^^^^ meta.cte-table-name.sql
+--           ^^ keyword.operator.assignment.as.sql
+--                             ^^^^^^^^^^^^^^ meta.table-name.sql
+--                                           ^ punctuation.section.group.end.sql
+
 -- a <select list> built by a loop
 SELECT {% for c in cols %}{{ c }}{% if not loop.last %}, {% endif %}{% endfor %} FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.interpolation
@@ -338,6 +356,41 @@ SELECT a FROM {{ ref(
 --                               ^^^^^^^ comment.line.double-dash.sql
 --                                       ^ comment.line.double-dash.sql
 
+-- outputs in <alter table statement>s
+ALTER TABLE {{ t }} ADD COLUMN {{ a }} INTEGER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--          ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                 ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                             ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                    ^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                            ^ - meta.statement - meta.table
+--          ^^^^^^^ meta.table-name.sql
+--                  ^^^ keyword.other.verb.sql
+--                             ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                     ^^^^^^^ storage.type.sql
+
+-- ALTER TABLE t DROP COLUMN <placeholder>;
+ALTER TABLE t DROP COLUMN {{ a }};
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                        ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                               ^ - meta.statement - meta.interpolation - meta.table
+--                        ^^^^^^^ meta.column-name.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- outputs as <configuration parameter>s
+SET {{ a }} TO b;
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.interpolation
+--^^ meta.statement.set.sql - meta.interpolation
+--  ^^^^^^^ meta.statement.set.sql meta.interpolation.test
+--         ^^^^^ meta.statement.set.sql - meta.interpolation
+--              ^ - meta.statement
+--  ^^^^^^^ variable.other.sql
+--          ^^ keyword.operator.assignment.sql
+
 -- SET v_<placeholder> = 'a';
 SET v_{{ x }} = 'a';
 -- <- meta.statement.set.sql keyword.other.verb.sql - meta.interpolation
@@ -348,6 +401,92 @@ SET v_{{ x }} = 'a';
 --                 ^ - meta.statement - meta.string
 --    ^^^^^^^ variable.other.sql
 --            ^ keyword.operator.assignment.sql
+
+-- ALTER DATABASE d SET <placeholder> TO 'b';
+ALTER DATABASE d SET {{ a }} TO 'b';
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.interpolation
+--                   ^^^^^^^ meta.statement.alter.sql meta.interpolation.test
+--                          ^^^^ meta.statement.alter.sql - meta.interpolation - meta.string
+--                              ^^^ meta.statement.alter.sql meta.string.sql
+--                                 ^ - meta.statement - meta.string
+--                   ^^^^^^^ meta.schema.sql variable.other.sql
+--                           ^^ meta.schema.sql keyword.operator.assignment.sql
+
+-- output as <returns data type>
+CREATE FUNCTION {{ f }} ({{ a }} INTEGER) RETURNS {{ type }} LANGUAGE sql AS 'SELECT 1';
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.interpolation
+--              ^^^^^^^ meta.statement.create.sql meta.function.identifier.sql meta.interpolation.test
+--                     ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group - meta.interpolation
+--                      ^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.interpolation
+--                       ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.interpolation.test
+--                              ^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.interpolation
+--                                       ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.function.return-value - meta.group
+--                                        ^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.interpolation
+--                                                ^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql meta.interpolation.test
+--                                                          ^ meta.statement.create.sql meta.function.return-value.sql - meta.interpolation
+--                                                           ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body - meta.function.return-value - meta.string
+--                                                                           ^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.string.sql
+--                                                                                     ^ - meta.statement - meta.function.body - meta.string
+--              ^^^^^^^ entity.name.function.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^^^^ variable.parameter.sql
+--                               ^^^^^^^ storage.type.sql
+--                                                ^^^^^^^^^^ support.type.sql
+--                                                           ^^^^^^^^ variable.parameter.sql
+
+-- output as commented table
+COMMENT ON CONSTRAINT c ON {{ t }} IS 'a';
+-- <- meta.statement.comment.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.interpolation
+--                         ^^^^^^^ meta.statement.comment.sql meta.interpolation.test
+--                                ^^^^ meta.statement.comment.sql - meta.interpolation - meta.string
+--                                    ^^^ meta.statement.comment.sql meta.string.sql
+--                                       ^ - meta.statement - meta.string
+--                         ^^^^^^^ meta.table-name.sql
+--                                 ^^ keyword.operator.assignment.is.sql
+
+-- outputs in RENAME
+ALTER TABLE t RENAME /* c */ COLUMN {{ a }} TO {{ b }};
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                  ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                         ^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                             ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                    ^ - meta.statement - meta.interpolation - meta.table
+--                                  ^^^^^^^ meta.column-name.sql
+--                                          ^^ keyword.other.sql
+--                                             ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- output as <user name>
+SET SESSION AUTHORIZATION {{ u }};
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.interpolation
+--                        ^^^^^^^ meta.statement.set.sql meta.interpolation.test
+--                               ^ - meta.statement - meta.interpolation
+--                        ^^^^^^^ meta.role-name.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- outputs as <label name>s
+DO $$ << /* c */ {{ a }} >> BEGIN EXIT /* c */ {{ a }} WHEN b; END $$;
+-- <- meta.statement.do.sql keyword.other.verb.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql - meta.interpolation
+--               ^^^^^^^ meta.statement.do.sql meta.block.psql meta.interpolation.test
+--                      ^^^^ meta.statement.do.sql meta.block.psql - meta.interpolation
+--                          ^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.interpolation
+--                                             ^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.interpolation.test
+--                                                    ^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.interpolation
+--                                                                ^^^ meta.statement.do.sql meta.block.psql
+--                                                                   ^ - meta.statement - meta.block
+--               ^^^^^^^ entity.name.label.sql
+--                       ^^ entity.name.label.sql punctuation.definition.label.end.psql
+--                                             ^^^^^^^ meta.label-name.sql
+--                                                     ^^^^ keyword.control.conditional.when.sql
 
 -- DROP VIEW <placeholder>;
 DROP VIEW {{ t }};
@@ -663,6 +802,176 @@ CALL /* c */ {{ t }}(1);
 --           ^^^^^^^ support.function.sql
 --   ^^^^^^^ comment.block.sql
 
+-- ALTER DATABASE d RESET <placeholder>; (comments before names)
+ALTER DATABASE d RESET /* c */ {{ work_mem }};
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.interpolation
+--                             ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.interpolation.test
+--                                           ^ - meta.statement - meta.interpolation
+--                             ^^^^^^^^^^^^^^ meta.schema.sql variable.other.sql
+--                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER INDEX <placeholder> SET TABLESPACE ts; (comments before names)
+ALTER INDEX /* c */ {{ i }} SET TABLESPACE ts;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.interpolation
+--                  ^^^^^^^ meta.statement.alter.sql meta.interpolation.test
+--                         ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.interpolation
+--                                           ^ - meta.statement
+--                  ^^^^^^^ meta.index.sql meta.index-name.sql
+--                          ^^^ meta.index.sql keyword.other.verb.sql
+
+-- ALTER PUBLICATION p DROP TABLE <placeholder>; (comments before names)
+ALTER PUBLICATION p DROP TABLE /* c */ {{ t }};
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.interpolation
+--                                     ^^^^^^^ meta.statement.alter.sql meta.interpolation.test
+--                                            ^ - meta.statement - meta.interpolation
+--                                     ^^^^^^^ meta.publication.sql meta.table-name.sql
+--                                            ^ punctuation.terminator.statement.sql
+
+-- ALTER SUBSCRIPTION s SKIP (<placeholder> = '0/0'); (comments before names)
+ALTER SUBSCRIPTION s SKIP (/* c */ {{ lsn }} = '0/0');
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.group
+--                        ^^^^^^^^^ meta.statement.alter.sql meta.group.sql - meta.interpolation
+--                                 ^^^^^^^^^ meta.statement.alter.sql meta.group.sql meta.interpolation.test
+--                                          ^^^ meta.statement.alter.sql meta.group.sql - meta.interpolation - meta.string
+--                                             ^^^^^ meta.statement.alter.sql meta.group.sql meta.string.sql
+--                                                  ^ meta.statement.alter.sql meta.group.sql - meta.string
+--                                                   ^ - meta.statement - meta.group
+--                                 ^^^^^^^^^ meta.subscription.sql variable.parameter.sql
+--                                           ^ meta.subscription.sql keyword.operator.comparison.sql
+
+-- ALTER TABLE t ALTER a SET COMPRESSION <placeholder>; (comments before names)
+ALTER TABLE t ALTER a SET COMPRESSION /* c */ {{ lz4 }};
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                            ^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                     ^ - meta.statement - meta.interpolation - meta.table
+--                                            ^^^^^^^^^ constant.other.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE t ENABLE REPLICA TRIGGER <placeholder>, DISABLE RULE r; (comments before names)
+ALTER TABLE t ENABLE REPLICA TRIGGER /* c */ {{ tr }}, DISABLE RULE r;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                           ^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                   ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                                   ^ - meta.statement - meta.table
+--                                           ^^^^^^^^ meta.other-name.sql
+--                                                   ^ punctuation.separator.sequence.sql
+
+-- ALTER TABLE t RENAME <placeholder> TO b; (comments before names)
+ALTER TABLE t RENAME /* c */ {{ a }} TO b;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                           ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                  ^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                       ^ - meta.statement - meta.table
+--                           ^^^^^^^ meta.column-name.sql
+--                                   ^^ keyword.other.sql
+
+-- ALTER TABLE t SET ACCESS METHOD <placeholder>, SET ACCESS METHOD DEFAULT; (comments before names)
+ALTER TABLE t SET ACCESS METHOD /* c */ {{ heap }}, SET ACCESS METHOD DEFAULT;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                      ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                                           ^ - meta.statement - meta.table
+--                                      ^^^^^^^^^^ meta.other-name.sql
+--                                                ^ punctuation.separator.sequence.sql
+
+-- ALTER TEXT SEARCH DICTIONARY d (<placeholder> = newrussian); (comments before names)
+ALTER TEXT SEARCH DICTIONARY d (/* c */ {{ StopWords }} = newrussian);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.group
+--                             ^^^^^^^^^ meta.statement.alter.sql meta.group.sql - meta.interpolation
+--                                      ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.group.sql meta.interpolation.test
+--                                                     ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.group.sql - meta.interpolation
+--                                                                   ^ - meta.statement - meta.group
+--                                      ^^^^^^^^^^^^^^^ meta.text-search.sql variable.parameter.sql
+--                                                      ^ meta.text-search.sql keyword.operator.assignment.sql
+
+-- CLUSTER (VERBOSE) <placeholder> USING <placeholder>; (comments before names)
+CLUSTER (VERBOSE) /* c */ {{ t }} /* c */ USING /* c */ {{ i }};
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.maintenance.sql - meta.group
+--      ^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--               ^^^^^^^^^ meta.statement.maintenance.sql - meta.group - meta.interpolation
+--                        ^^^^^^^ meta.statement.maintenance.sql meta.interpolation.test
+--                               ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql - meta.interpolation
+--                                                      ^^^^^^^ meta.statement.maintenance.sql meta.interpolation.test
+--                                                             ^ - meta.statement - meta.interpolation
+--                        ^^^^^^^ meta.table-name.sql
+--                                ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                      ^^^^^^^ meta.index-name.sql
+--                                                             ^ punctuation.terminator.statement.sql
+
+-- CLUSTER VERBOSE <placeholder>; (comments before names)
+CLUSTER /* c */ VERBOSE /* c */ {{ t }};
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql - meta.interpolation
+--                              ^^^^^^^ meta.statement.maintenance.sql meta.interpolation.test
+--                                     ^ - meta.statement - meta.interpolation
+--                              ^^^^^^^ meta.table-name.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE mydb OWNER <placeholder> TEMPLATE template0; (comments before names)
+CREATE DATABASE mydb OWNER /* c */ {{ bob }} TEMPLATE template0;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.interpolation
+--                                 ^^^^^^^^^ meta.statement.create.sql meta.interpolation.test
+--                                          ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.interpolation
+--                                                             ^ - meta.statement
+--                                 ^^^^^^^^^ meta.schema.sql meta.role-name.sql
+--                                           ^^^^^^^^ meta.schema.sql variable.parameter.sql
+
+-- CREATE MATERIALIZED VIEW mv USING heap TABLESPACE <placeholder> AS SELECT 1; (comments before names)
+CREATE MATERIALIZED VIEW mv USING heap TABLESPACE /* c */ {{ fast }} AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.interpolation
+--                                                        ^^^^^^^^^^ meta.statement.create.sql meta.interpolation.test
+--                                                                  ^^^^ meta.statement.create.sql - meta.statement.select - meta.interpolation
+--                                                                      ^^^^^^^^ meta.statement.create.sql meta.statement.select.sql
+--                                                                              ^ - meta.statement
+--                                                        ^^^^^^^^^^ meta.view.sql meta.other-name.sql
+--                                                                   ^^ meta.view.sql keyword.operator.assignment.as.sql
+
+-- CREATE PUBLICATION p FOR ALL SEQUENCES, ALL TABLES EXCEPT (TABLE <placeholder>, departments); (comments before names)
+CREATE PUBLICATION p FOR ALL SEQUENCES, ALL TABLES EXCEPT (TABLE /* c */ {{ users }}, departments);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.group
+--                                                        ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.interpolation
+--                                                                       ^^^^^^^^^^^ meta.statement.create.sql meta.group.sql meta.interpolation.test
+--                                                                                  ^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.interpolation
+--                                                                                                ^ - meta.statement - meta.group
+--                                                                       ^^^^^^^^^^^ meta.publication.sql meta.table-name.sql
+--                                                                                  ^ meta.publication.sql punctuation.separator.sequence.sql
+
+-- CREATE PUBLICATION p FOR TABLES IN SCHEMA <placeholder>; (comments before names)
+CREATE PUBLICATION p FOR TABLES IN SCHEMA /* c */ {{ s }};
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.interpolation
+--                                                ^^^^^^^ meta.statement.create.sql meta.interpolation.test
+--                                                       ^ - meta.statement - meta.interpolation
+--                                                ^^^^^^^ meta.publication.sql meta.database-name.sql
+--                                                       ^ punctuation.terminator.statement.sql
+
+-- CREATE TEMPORARY SEQUENCE IF NOT EXISTS s OWNED BY <placeholder>.a; (comments before names)
+CREATE TEMPORARY SEQUENCE IF NOT EXISTS s OWNED BY /* c */ {{ t }}.a;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.interpolation
+--                                                         ^^^^^^^ meta.statement.create.sql meta.interpolation.test
+--                                                                ^^ meta.statement.create.sql - meta.interpolation
+--                                                                  ^ - meta.statement
+--                                                         ^^^^^^^ meta.sequence.sql meta.column-name.sql
+--                                                                ^ meta.sequence.sql meta.column-name.sql punctuation.accessor.dot.sql
+
 -- REINDEX (VERBOSE) TABLE CONCURRENTLY <placeholder>; (comments before names)
 REINDEX (VERBOSE) /* c */ TABLE /* c */ CONCURRENTLY /* c */ {{ t }};
 -- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
@@ -673,6 +982,38 @@ REINDEX (VERBOSE) /* c */ TABLE /* c */ CONCURRENTLY /* c */ {{ t }};
 --                                                                  ^ - meta.statement - meta.interpolation
 --                                                           ^^^^^^^ meta.table-name.sql
 --                                                                  ^ punctuation.terminator.statement.sql
+
+-- REINDEX INDEX <placeholder>; (comments before names)
+REINDEX /* c */ INDEX /* c */ {{ i }};
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql - meta.interpolation
+--                            ^^^^^^^ meta.statement.maintenance.sql meta.interpolation.test
+--                                   ^ - meta.statement - meta.interpolation
+--                            ^^^^^^^ meta.index-name.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- RESET <placeholder>; (comments before names)
+RESET /* c */ {{ search_path }};
+-- <- meta.statement.show.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^ meta.statement.show.sql - meta.interpolation
+--            ^^^^^^^^^^^^^^^^^ meta.statement.show.sql meta.interpolation.test
+--                             ^ - meta.statement - meta.interpolation
+--            ^^^^^^^^^^^^^^^^^ variable.other.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- TRUNCATE TABLE ONLY <placeholder>, <placeholder> * CONTINUE IDENTITY RESTRICT; (comments before names)
+TRUNCATE /* c */ TABLE /* c */ ONLY /* c */ {{ t }}, /* c */ {{ u }} * CONTINUE IDENTITY RESTRICT;
+-- <- meta.statement.truncate.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.truncate.sql - meta.interpolation
+--                                          ^^^^^^^ meta.statement.truncate.sql meta.interpolation.test
+--                                                 ^^^^^^^^^^ meta.statement.truncate.sql - meta.interpolation
+--                                                           ^^^^^^^ meta.statement.truncate.sql meta.interpolation.test
+--                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.truncate.sql - meta.interpolation
+--                                                                                               ^ - meta.statement
+--                                          ^^^^^^^ meta.table-name.sql
+--                                                 ^ punctuation.separator.sequence.sql
+--                                                           ^^^^^^^ meta.table-name.sql
+--                                                                   ^ constant.other.wildcard.asterisk.sql
 
 -- ALTER OPERATOR - (NONE, int) SET SCHEMA s; (template comment)
 ALTER OPERATOR - ({# c #} NONE, int) SET SCHEMA s;

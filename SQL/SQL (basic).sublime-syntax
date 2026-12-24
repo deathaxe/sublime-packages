@@ -855,7 +855,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#typed-table-element
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#view-element
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#self-referencing-column-specification
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -1047,6 +1049,8 @@ contexts:
     - include: else-pop
 
   maybe-transition-table-or-variable-keyword:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:row|table)\b
       scope: keyword.other.noun.sql
       pop: 1
@@ -1464,6 +1468,8 @@ contexts:
 
   expect-function-signature:
     # (own context: the separator stays outside meta.function)
+    - meta_include_prototype: false
+    - include: comments
     - match: (?=\S)
       set:
         - function-meta
@@ -1485,6 +1491,7 @@ contexts:
       pop: 1
 
   inside-function-signature:
+    - meta_include_prototype: false
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
@@ -1495,6 +1502,8 @@ contexts:
 
   function-signature-item:
     # hook: dialects prepend argument modes and names
+    - meta_include_prototype: false
+    - include: comments
     - match: (?=\S)
       set:
         - maybe-type-modifier
@@ -1624,6 +1633,7 @@ contexts:
   maybe-transforms-to-be-dropped:
     # <transforms to be dropped> ::= ALL | <group name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transforms-to-be-dropped
+    - meta_include_prototype: false
     - include: all-constant
     - include: pop-before-for
     - match: '{{identifier_begin}}'
@@ -1800,6 +1810,7 @@ contexts:
     - include: expressions-or-column-names
 
   maybe-alter-index-if-exists-clause:
+    - meta_include_prototype: false
     - include: maybe-if-exists-clause
 
 ###[ DDL ALTER OTHER STATEMENTS ]##############################################
@@ -1931,6 +1942,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-constraint-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-table-period-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#add-system-versioning-clause
+    - meta_include_prototype: false
+    - include: comments
     - include: column-keywords
     - include: add-constraint-clause
     - match: (?=\b{{table_constraint_begin}}\b)
@@ -1968,6 +1981,8 @@ contexts:
       set: maybe-system-versioning-clause
 
   inside-alter-table-alter-action:
+    - meta_include_prototype: false
+    - include: comments
     - include: column-keywords
     - include: alter-constraint-clause
     - match: (?=\S)
@@ -2079,6 +2094,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-period-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-system-versioning-clause
     # (PERIOD and SYSTEM can be column names)
+    - meta_include_prototype: false
+    - include: comments
     - include: column-keywords
     - include: drop-constraint-clause
     - match: (?=\b{{table_period_begin}}\b)
@@ -2506,6 +2523,8 @@ contexts:
     - include: sql-fragments
 
   maybe-set-target:
+    - meta_include_prototype: false
+    - include: comments
     # see <multiple variable assignment>
     # <assignment target list> ::= ( <assignment target> [ { , <assignment target> }... ] )
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-target-list
@@ -2611,7 +2630,9 @@ contexts:
     - include: expect-role-name
 
   inside-assignment-target-list:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
@@ -2635,6 +2656,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-descriptor-information
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#header-item-name
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#descriptor-item-name
+    - meta_include_prototype: false
+    - include: comments
     - include: pop-before-statement-end
     - match: \b(?i:value)\b
       scope: keyword.other.sql
@@ -2643,6 +2666,8 @@ contexts:
     - include: information-assignments
 
   inside-set-constraints-statement:
+    - meta_include_prototype: false
+    - include: comments
     - include: pop-before-statement-end
     - include: constraint-check-time
     - include: all-constants
@@ -2766,6 +2791,8 @@ contexts:
 
   maybe-truncate-table-keyword:
     # see <truncate statement>: TABLE
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:table)\b
       scope: keyword.other.noun.sql
       pop: 1
@@ -3017,6 +3044,8 @@ contexts:
     - include: else-pop
 
   maybe-into:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:into)\b
       scope: keyword.other.sql
       pop: 1
@@ -3051,6 +3080,7 @@ contexts:
     # <set clause> ::= <set target> = <update source>
     #   | <multiple column assignment>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-clause-list
+    - meta_include_prototype: false
     - include: set-clause-list-end
     - include: comma-separators
     - match: (?=\S)
@@ -3073,6 +3103,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-target
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiple-column-assignment
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-target-list
+    - meta_include_prototype: false
+    - include: comments
     - include: column-name-list
     - include: set-clause-target-variable
     - match: (?=\S)
@@ -3324,6 +3356,8 @@ contexts:
     - include: else-pop
 
   maybe-window-definition:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: maybe-window-specification
@@ -3473,6 +3507,8 @@ contexts:
     # see <with clause>
     # a known word or a bracket is left to the host, any other name is a <query name>
     # (clauses whose words may follow on later lines, which their hosts miss)
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:ordinality)\b
       scope: storage.modifier.sql
       pop: 1
@@ -3489,6 +3525,7 @@ contexts:
     - include: else-pop
 
   maybe-recursive:
+    - meta_include_prototype: false
     - match: \b(?i:recursive)\b
       scope: storage.modifier.sql
       pop: 1
@@ -3869,6 +3906,8 @@ contexts:
   inside-leave-statement:
     # see <leave statement>: the statement label (missing before END, no reserved word in
     # every dialect; single-identifier pops before reserved words and the terminator)
+    - meta_include_prototype: false
+    - include: comments
     - include: pop-before-end
     - match: (?=\S)
       set: expect-label-name
@@ -4038,6 +4077,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#signal-value
     # (optional after RESIGNAL, missing before END, no reserved word in every dialect; the
     # condition name pops before reserved words like SET)
+    - meta_include_prototype: false
     - include: pop-before-end
     - include: condition-value
 
@@ -4048,6 +4088,8 @@ contexts:
     # (the <condition name> of RESIGNAL is optional)
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#condition-value
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#sqlstate-value
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:sqlstate)\b
       scope: keyword.other.sql
       set:
@@ -4216,6 +4258,8 @@ contexts:
     #   <identifier chain>
     #       '[' <simple value specification> ']'
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#_6_4_value_specification_and_target_specification
+    - meta_include_prototype: false
+    - include: comments
     - match: (?=\S)
       set: [maybe-variable-declaration-separator, expect-variable-name]
 
@@ -4223,6 +4267,8 @@ contexts:
     # <fetch orientation> ::= NEXT | PRIOR | FIRST | LAST
     #   | { ABSOLUTE | RELATIVE } <simple value specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-orientation
+    - meta_include_prototype: false
+    - include: comments
     - match: \b{{fetch_orientations}}\b
       scope: keyword.other.sql
     - include: sign-operators
@@ -4256,6 +4302,8 @@ contexts:
 
   inside-declaration:
     # a declaration ends with its statement
+    - meta_include_prototype: false
+    - include: comments
     - include: pop-before-statement-end
     # <handler declaration> ::=
     #   DECLARE <handler type> HANDLER FOR <condition value list> <handler action>
@@ -4296,6 +4344,8 @@ contexts:
         - expect-variable-name
 
   maybe-variable-declaration-separator:
+    - meta_include_prototype: false
+    - include: comments
     - include: variable-name-separators
     - include: else-pop
 
@@ -4309,6 +4359,8 @@ contexts:
     # <cursor scrollability> ::= SCROLL | NO SCROLL
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-sensitivity
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-scrollability
+    - meta_include_prototype: false
+    - include: comments
     - match: (?i:(?:a|in)?sensitive|no|scroll)\b
       scope: storage.modifier.sql
     - include: cursor-declaration-type
@@ -4424,6 +4476,8 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#condition-information-item
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#all-information
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#all-qualifier
+    - meta_include_prototype: false
+    - include: comments
     - include: pop-before-statement-end
     - match: \b(?i:all|condition|statement)\b
       scope: keyword.other.sql
@@ -4476,6 +4530,7 @@ contexts:
     # <deallocate descriptor statement> ::= DEALLOCATE [ SQL ] DESCRIPTOR
     #   <conventional descriptor name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#deallocate-descriptor-statement
+    - meta_include_prototype: false
     - match: \b(?i:prepare)\b
       scope: keyword.other.sql
     - include: descriptor-clause
@@ -4506,6 +4561,7 @@ contexts:
   maybe-sql-statement-name:
     # <execute immediate statement> ::= EXECUTE IMMEDIATE <SQL statement variable>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#execute-immediate-statement
+    - meta_include_prototype: false
     - match: \b(?i:immediate)\b
       scope: keyword.other.sql
       pop: 1
@@ -4621,6 +4677,8 @@ contexts:
     - include: immediately-pop
 
   maybe-savepoint-keyword:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:savepoint)\b
       scope: keyword.other.noun.sql
       pop: 1
@@ -5096,6 +5154,7 @@ contexts:
 
   expect-column-declaration:
     # used by MySQL
+    - meta_include_prototype: false
     - include: column-declaration-list
     - match: (?=\S)
       set:
@@ -5122,7 +5181,9 @@ contexts:
         - maybe-table-element
 
   inside-column-declaration-list:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - match: ','
@@ -5283,6 +5344,8 @@ contexts:
 
   maybe-foreign-key-name:
     # hook for dialects naming the index of a foreign key
+    - meta_include_prototype: false
+    - include: comments
     - include: else-pop
 
   maybe-generated-always-keyword:
@@ -5347,6 +5410,8 @@ contexts:
     - include: else-pop
 
   maybe-referential-triggered-action:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:delete|update)\b
       scope: keyword.other.verb.sql
       set: maybe-referential-action
@@ -5431,6 +5496,8 @@ contexts:
     - include: else-pop
 
   maybe-period-name-declaration:
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{identifier_begin}}'
       set: [period-definition-name-meta, single-identifier]
     - include: else-pop
@@ -5460,6 +5527,8 @@ contexts:
   maybe-table-element:
     # used by MySQL
     # see <table element>: elements starting with a keyword (MySQL index definitions)
+    - meta_include_prototype: false
+    - include: comments
     - include: else-pop
 
 ###[ FILTER EXPRESSIONS ]######################################################
@@ -6259,6 +6328,8 @@ contexts:
 
   maybe-function-language-name:
     # <language name> ::= <identifier>
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{identifier_begin}}'
       set: [language-name-meta, single-identifier]
     - include: else-pop
@@ -6379,6 +6450,7 @@ contexts:
 
   expect-returns-type:
     # see <null-call clause>
+    - meta_include_prototype: false
     - include: null-constant
     # <returns table type> ::= TABLE <table function column list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-table-type
@@ -6399,6 +6471,7 @@ contexts:
     - include: else-pop
 
   inside-table-function-column-list:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-terminator
@@ -6475,6 +6548,7 @@ contexts:
     - include: else-pop
 
   inside-function-parameter-list:
+    - meta_include_prototype: false
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
@@ -6497,6 +6571,8 @@ contexts:
   expect-parameter-name:
     # <parameter name> ::= <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-name
+    - meta_include_prototype: false
+    - include: comments
     - match: (?=\S)
       set:
         - variable-parameter
@@ -6524,6 +6600,8 @@ contexts:
   maybe-parameter-modifier:
     # <parameter mode> ::= IN | OUT | INOUT
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-mode
+    - meta_include_prototype: false
+    - include: comments
     - match: \b{{parameter_modes}}\b
       scope: storage.modifier.sql
       pop: 1
@@ -6648,7 +6726,9 @@ contexts:
       scope: keyword.operator.quantifier.sql
 
   inside-graph-edge:
+    - meta_include_prototype: false
     - meta_scope: meta.graph.edge.sql
+    - include: comments
     - match: (\])([-~]>?)
       captures:
         1: punctuation.section.brackets.end.sql
@@ -6664,7 +6744,9 @@ contexts:
     - include: graph-path-patterns
 
   inside-graph-vertex:
+    - meta_include_prototype: false
     - meta_scope: meta.graph.vertex.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: graph-element-pattern-fillers
@@ -6751,7 +6833,9 @@ contexts:
     - include: else-pop
 
   inside-graph-variable-list:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
@@ -7104,7 +7188,9 @@ contexts:
     # row pattern variables and quantifiers, e.g. ( a b+ c* | d{2,3} )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-quantifier
+    - meta_include_prototype: false
     - meta_scope: meta.group.row-pattern.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - match: \(
@@ -7162,6 +7248,8 @@ contexts:
     # <sample method> ::= BERNOULLI | SYSTEM
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sample-method
     # (extensions add methods: TABLESAMPLE system_rows (10))
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{simple_identifier_begin}}'
       set: [table-sample-method-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
@@ -7386,7 +7474,9 @@ contexts:
     #   | ONLY <user-defined type name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#type-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exclusive-user-defined-type-specification
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
@@ -8276,7 +8366,9 @@ contexts:
     # used by PostgreSQL
     # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-type-list
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
@@ -8289,6 +8381,7 @@ contexts:
     - include: else-pop
 
   inside-cast-data-type-list:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
     - include: group-end
     - include: pop-before-statement-end
@@ -8340,6 +8433,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extended-descriptor-name
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#PTF-descriptor-name
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#scope-option
+    - meta_include_prototype: false
     - match: \b(?i:global|local|ptf)\b
       scope: storage.modifier.sql
     - include: maybe-simple-value
@@ -8589,7 +8683,9 @@ contexts:
     # <JSON table column error behavior> ::= ERROR | NULL | DEFAULT <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-column-definition
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-regular-column-definition
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -8606,6 +8702,7 @@ contexts:
         - expect-column-declaration-name
 
   expect-json-table-column-type:
+    - meta_include_prototype: false
     - include: pop-before-for
     - include: expect-type
 
@@ -8660,7 +8757,9 @@ contexts:
     #   | { UNION | CROSS } [ , { INNER | OUTER } ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-plan
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-default-plan-choices
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -8699,6 +8798,7 @@ contexts:
     - include: expect-table-name
 
   inside-only-table-name-clause:
+    - meta_include_prototype: false
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
@@ -8725,6 +8825,8 @@ contexts:
     # (vendor extensions, not ISO; each target has its own TO clause)
     # https://www.postgresql.org/docs/current/sql-altertable.html
     # https://www.postgresql.org/docs/current/sql-altertype.html
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set: expect-other-creation-name
@@ -8865,6 +8967,8 @@ contexts:
 
   maybe-column:
     # used by MySQL
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:column)\b
       scope: keyword.other.noun.sql
       pop: 1
@@ -8883,6 +8987,8 @@ contexts:
     - include: else-pop
 
   maybe-to:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       pop: 1
@@ -9023,6 +9129,8 @@ contexts:
       scope: storage.modifier.sql
 
   expect-user-defined-type-name:
+    - meta_include_prototype: false
+    - include: comments
     - match: (?=\S)
       set: inside-user-defined-type
 
@@ -10624,6 +10732,8 @@ contexts:
       scope: keyword.operator.arithmetic.sql
 
   maybe-assignment-as:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       pop: 1
@@ -10732,6 +10842,7 @@ contexts:
     - include: inside-unquoted-identifier-part
 
   maybe-parameter:
+    - meta_include_prototype: false
     - include: host-parameter
     - include: maybe-other-name
 

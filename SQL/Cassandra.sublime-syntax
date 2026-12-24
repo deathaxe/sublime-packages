@@ -1008,6 +1008,7 @@ contexts:
 
   cql-expect-generic-type:
     # the dimension of a <vector type>
+    - meta_include_prototype: false
     - match: '{{decimal_digits}}'
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
       pop: 1

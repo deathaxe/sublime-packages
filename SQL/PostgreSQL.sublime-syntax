@@ -208,7 +208,9 @@ contexts:
       set: pgsql-inside-definition-list
 
   pgsql-inside-definition-list:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
@@ -272,7 +274,9 @@ contexts:
       set: pgsql-inside-parameter-group
 
   pgsql-inside-parameter-group:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     # OPTIONS ( [ ADD | SET | DROP ] <option> [ <expression> ] [ , ... ] )
@@ -767,6 +771,8 @@ contexts:
     # <publication all object> ::= ALL TABLES [ EXCEPT ( <except table object> [ , ... ] ) ]
     #   | ALL SEQUENCES
     # https://www.postgresql.org/docs/current/sql-createpublication.html
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:except)\b
       scope: keyword.other.sql
       push: pgsql-maybe-publication-except-group
@@ -785,7 +791,9 @@ contexts:
     - include: else-pop
 
   pgsql-inside-publication-except-group:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: pgsql-publication-tables
@@ -824,6 +832,8 @@ contexts:
 
   pgsql-maybe-publication-schema-list:
     # TABLES IN SCHEMA { <schema name> | CURRENT_SCHEMA } [ , ... ]
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:current_schema)\b
       scope: constant.language.psql
     # next publication object, or the next schema
@@ -1027,6 +1037,7 @@ contexts:
     - include: else-pop
 
   pgsql-option-user-name:
+    - meta_include_prototype: false
     - include: equals-assignment-operators
     - include: expect-role-name
 
@@ -1039,6 +1050,7 @@ contexts:
       push: pgsql-maybe-option-other-name
 
   pgsql-maybe-option-other-name:
+    - meta_include_prototype: false
     - include: equals-assignment-operators
     - include: maybe-other-name
 
@@ -1067,6 +1079,7 @@ contexts:
     - include: else-pop
 
   pgsql-sequence-owner:
+    - meta_include_prototype: false
     - include: none-constant
     - include: expect-column-name
 
@@ -2242,6 +2255,7 @@ contexts:
     # <alter enable trigger clause> ::= { ENABLE [ REPLICA | ALWAYS ] | DISABLE } TRIGGER
     #   { <trigger name> | ALL | USER }
     # https://www.postgresql.org/docs/current/sql-altertable.html
+    - meta_include_prototype: false
     - match: \b(?i:all|user)\b
       scope: constant.language.psql
       pop: 1
@@ -2263,10 +2277,12 @@ contexts:
 
   pgsql-inside-alter-reset-action:
     # <alter reset action> ::= <reset clause>
+    - meta_include_prototype: false
     - include: pgsql-parameter-group
     - include: pgsql-expect-setting-name
 
   pgsql-inside-alter-set-action:
+    - meta_include_prototype: false
     # <alter set action> ::= <set schema clause> | <alter table set action>
     #   | <set configuration clause>
     # <set schema clause> ::= SET SCHEMA <schema name>
@@ -2325,6 +2341,7 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-alter-access-method-name:
+    - meta_include_prototype: false
     - include: default-constant
     - include: maybe-other-name
 
@@ -2967,6 +2984,7 @@ contexts:
     # <alter table rename action> ::= RENAME TO <table name> | <rename column clause>
     #   | <rename constraint clause>
     # https://www.postgresql.org/docs/current/sql-altertable.html#SQL-ALTERTABLE-DESC-RENAME
+    - meta_include_prototype: false
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       set: expect-table-creation-name
@@ -3257,6 +3275,7 @@ contexts:
     - include: else-pop
 
   pgsql-constraint-target-type:
+    - meta_include_prototype: false
     - match: (?i:domain)\b
       scope: keyword.other.noun.sql
       set: maybe-other-name
@@ -3351,6 +3370,7 @@ contexts:
       set: pgsql-expect-session-authorization-value
 
   pgsql-expect-session-authorization-value:
+    - meta_include_prototype: false
     - include: default-constant
     - include: expect-role-name
 
@@ -3546,6 +3566,8 @@ contexts:
       set: [pgsql-maybe-exit-when-keyword, pgsql-maybe-exit-label-name]
 
   pgsql-maybe-exit-label-name:
+    - meta_include_prototype: false
+    - include: comments
     - include: pop-before-when
     - match: '{{identifier_begin}}'
       set: [label-name-meta, single-identifier]
@@ -3929,7 +3951,9 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-cluster.html
     # https://www.postgresql.org/docs/current/sql-reindex.html
     # https://www.postgresql.org/docs/current/sql-repack.html
+    - meta_include_prototype: false
     - meta_scope: meta.statement.maintenance.sql
+    - include: comments
     - include: pop-before-statement-end
     # <cluster using clause> ::= USING <index name> (CLUSTER)
     # <repack using clause> ::= USING INDEX [ <index name> ] (REPACK)
@@ -3970,6 +3994,7 @@ contexts:
     - include: sql-fragments
 
   pgsql-inside-maintenance-using-clause:
+    - meta_include_prototype: false
     - match: \b(?i:index)\b
       scope: keyword.other.noun.sql
       set: expect-index-name
@@ -3977,6 +4002,8 @@ contexts:
 
   pgsql-maybe-concurrently-keyword:
     # see <refresh materialized view statement>, <create index statement>: [ CONCURRENTLY ]
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:concurrently)\b
       scope: storage.modifier.psql
       pop: 1
@@ -4000,6 +4027,8 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-explain.html
     # https://www.postgresql.org/docs/current/sql-vacuum.html
     # https://www.postgresql.org/docs/current/sql-analyze.html
+    - meta_include_prototype: false
+    - include: comments
     - include: pgsql-maintenance-option-list
     - match: \b{{maintenance_options}}\b
       scope: storage.modifier.psql
@@ -4121,6 +4150,7 @@ contexts:
   pgsql-expect-setting-name:
     # see <show statement>, <reset statement>: ALL | <configuration parameter>
     #   | TIME ZONE | SESSION AUTHORIZATION
+    - meta_include_prototype: false
     - include: all-constant
     - match: \b(?i:time|session)\b
       scope: variable.parameter.sql
@@ -4335,6 +4365,8 @@ contexts:
         2: storage.modifier.psql
 
   pgsql-maybe-column-compression-method:
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{identifier_begin}}'
       set: [pgsql-compression-method-name-meta, identifier-part]
     - include: else-pop

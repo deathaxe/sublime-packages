@@ -331,6 +331,8 @@ contexts:
     - include: immediately-pop
 
   tsql-maybe-create-audit-specification-keyword:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:specification)\b
       scope: keyword.other.noun.sql
       set:
@@ -807,7 +809,9 @@ contexts:
 
   tsql-inside-create-contract-group:
     # see <create contract statement>: <message type name> SENT BY { INITIATOR | TARGET | ANY }
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -1204,7 +1208,9 @@ contexts:
   tsql-inside-event-session-action-group:
     # ( [ <event module guid> . ] <event package name> . <action name> [ , ... ] )
     # <action name> ::= <identifier>
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -1487,6 +1493,7 @@ contexts:
     - include: inside-create-common-statement
 
   tsql-maybe-source-stoplist-value:
+    - meta_include_prototype: false
     - match: \b(?i:system)\b
       scope: keyword.other.sql
       set: tsql-maybe-system-stoplist-keyword
@@ -1701,13 +1708,16 @@ contexts:
     - include: else-pop
 
   tsql-maybe-fulltext-catalog-value:
+    - meta_include_prototype: false
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: tsql-inside-fulltext-catalog-group
     - include: maybe-other-name
 
   tsql-inside-fulltext-catalog-group:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -2243,13 +2253,17 @@ contexts:
     - include: else-pop
 
   tsql-maybe-filegroup-name:
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{identifier_begin}}'
       set: [tsql-filegroup-name-meta, single-identifier]
     - include: else-pop
 
   tsql-inside-partition-object-group:
     # input parameter type, boundary values or file groups
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -2854,7 +2868,9 @@ contexts:
   tsql-inside-service-contract-group:
     # see <create service statement>: ( { <contract name> | '[DEFAULT]' } [ , ... ] )
     # see <alter service statement>: ( { ADD | DROP } CONTRACT <contract name> [ , ... ] )
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
@@ -3009,6 +3025,7 @@ contexts:
 
   tsql-trigger-target:
     # see <create ddl trigger statement>: ON { ALL SERVER | DATABASE }
+    - meta_include_prototype: false
     - match: \b(?i:all)\b
       scope: storage.modifier.tsql
     - include: tsql-server-database-scope
@@ -3192,6 +3209,8 @@ contexts:
     #   | EXTERNAL { <pool name> | "default" }
     # (ALTER WORKLOAD GROUP has no EXTERNAL pool; accepted)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-workload-group-transact-sql
+    - meta_include_prototype: false
+    - include: comments
     - include: tsql-external-pool-clause
     - match: (?=\S)
       set:
@@ -3598,6 +3617,8 @@ contexts:
         - tsql-maybe-drop-audit-specification-keyword
 
   tsql-maybe-drop-audit-specification-keyword:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:specification)\b
       scope: keyword.other.noun.sql
       set:
@@ -4772,6 +4793,8 @@ contexts:
         - tsql-maybe-alter-audit-specification-keyword
 
   tsql-maybe-alter-audit-specification-keyword:
+    - meta_include_prototype: false
+    - include: comments
     - match: \b(?i:specification)\b
       scope: keyword.other.noun.sql
       set:
@@ -6093,6 +6116,8 @@ contexts:
     - include: expressions
 
   tsql-maybe-switch-target:
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{name_begin}}'
       set: [table-name-meta, single-identifier]
     - include: else-pop
@@ -6116,6 +6141,8 @@ contexts:
     - include: else-pop
 
   tsql-alter-table-trigger-name-list:
+    - meta_include_prototype: false
+    - include: comments
     - include: all-constants
     - include: comma-separators
     - include: pop-before-reserved-word
@@ -6391,6 +6418,8 @@ contexts:
         - expect-table-name
 
   tsql-maybe-statistics-name:
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{identifier_begin}}'
       set: [index-name-meta, single-identifier]
     - include: else-pop
@@ -7335,7 +7364,7 @@ contexts:
     #   [ FOR UPDATE [ OF <column name> [ , ... ] ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
     # (names without @ are cursor names)
-    - match: (?=\w|\[)
+    - match: (?=\w|\[|{{interpolation_start}})
       set:
         - variable-declaration-type
         - cursor-name-meta
@@ -7398,6 +7427,8 @@ contexts:
     #   | { EXEC | EXECUTE } ( { <local variable> | [ N ] <tsql string> } [ + ... ] )
     #   [ AS { LOGIN | USER } = <role name> ] [ AT <linked server name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
+    - meta_include_prototype: false
+    - include: comments
     - include: pop-before-reserved-word
     # <execute as statement> ::= { EXEC | EXECUTE } AS { LOGIN | USER } = <role name>
     #   [ WITH { NO REVERT | COOKIE INTO <local variable> } ]
@@ -7720,6 +7751,7 @@ contexts:
 
   tsql-maybe-broker-service-name:
     # a service or contract name (TO SERVICE takes a string)
+    - meta_include_prototype: false
     - match: (?=(?:\b(?i:N))?{{single_quote}})
       pop: 1
     - include: maybe-other-name
@@ -7894,12 +7926,14 @@ contexts:
     - include: else-pop
 
   tsql-maybe-transaction-name:
+    - meta_include_prototype: false
+    - include: comments
     - include: pop-before-statement-end
     - include: pop-before-reserved-word
     # a label definition on the next line
     - match: (?={{simple_identifier}}:(?!:))
       pop: 1
-    - match: (?=[\w@\[])
+    - match: (?=[\w@\[]|{{interpolation_start}})
       set:
         - tsql-transaction-name-meta
         - single-identifier
@@ -7974,6 +8008,8 @@ contexts:
   tsql-trigger-name-list:
     # see <enable trigger statement>: { <trigger name> [ , ... ] | ALL }
     #   ON { <object name> | DATABASE | ALL SERVER }
+    - meta_include_prototype: false
+    - include: comments
     - include: all-constants
     - include: tsql-trigger-on-clause
     - include: comma-separators
@@ -8167,7 +8203,9 @@ contexts:
     - include: else-pop
 
   tsql-inside-edge-constraint-group:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: tsql-to-keywords
@@ -8427,7 +8465,9 @@ contexts:
     - include: else-pop
 
   tsql-inside-graph-argument-list:
+    - meta_include_prototype: false
     - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: comments
     - include: function-call-argument-list-end
     - include: tsql-graph-search-patterns
 
@@ -8470,7 +8510,9 @@ contexts:
     - include: graph-variables
 
   tsql-inside-graph-edge:
+    - meta_include_prototype: false
     - meta_scope: meta.graph.edge.sql
+    - include: comments
     - match: (\))\s*(->?)
       captures:
         1: punctuation.section.group.end.sql
@@ -8481,7 +8523,9 @@ contexts:
     - include: graph-variables
 
   tsql-inside-graph-path-group:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: tsql-graph-search-patterns
 
@@ -8897,6 +8941,7 @@ contexts:
     - include: tsql-with-simple-option-list
 
   tsql-expect-classifier-function-value:
+    - meta_include_prototype: false
     - include: null-constant
     - include: expect-function-name
 
@@ -8925,7 +8970,9 @@ contexts:
     - include: else-pop
 
   tsql-inside-database-names-group:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
@@ -8946,6 +8993,8 @@ contexts:
     - include: else-pop
 
   tsql-index-hint-value:
+    - meta_include_prototype: false
+    - include: comments
     - include: tsql-index-names-group
     - match: (?=\S)
       set: expect-index-name
@@ -8956,7 +9005,9 @@ contexts:
       set: tsql-inside-index-names-group
 
   tsql-inside-index-names-group:
+    - meta_include_prototype: false
     - meta_content_scope: meta.group.tsql
+    - include: comments
     - include: tsql-group-end
     - include: pop-before-statement-end
     - include: comma-separators
