@@ -2608,6 +2608,15 @@ CREATE TABLE t (k int PRIMARY KEY, v text STATIC MASKED WITH mask_inner(1, null)
 --              ^^^^ keyword.other.sql - support
 --                   ^^^^^^^ constant.language.default.sql
 
+-- CREATE TABLE <table name> ( <column name> <user-defined type name> , ... ) (delimited type names)
+CREATE TABLE t (a "T" PRIMARY KEY, b ks."T");
+--                ^^^ support.type.sql - meta.column-name
+--                ^ punctuation.definition.identifier.begin.sql
+--                  ^ punctuation.definition.identifier.end.sql
+--                    ^^^^^^^ keyword.other.sql - support
+--                                   ^^^^^^ support.type.sql - meta.column-name
+--                                     ^ punctuation.accessor.dot.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------

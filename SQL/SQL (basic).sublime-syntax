@@ -9170,7 +9170,12 @@ contexts:
   expect-user-defined-type:
     # reserved words are no type names
     - match: '{{name_begin}}'
-      set: [maybe-after-type, maybe-group, maybe-type-modifier, inside-user-defined-type]
+      set:
+        - maybe-after-type
+        - maybe-group
+        - maybe-type-modifier
+        - user-defined-type-name-meta
+        - single-identifier
     - include: else-pop
 
   maybe-after-type:
@@ -9218,20 +9223,13 @@ contexts:
       scope: storage.modifier.sql
 
   expect-user-defined-type-name:
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: inside-user-defined-type
-
-  inside-user-defined-type:
     # <user-defined type name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-name
-    # note: may contain foreign variable interpolation
     - meta_include_prototype: false
-    - meta_scope: support.type.sql
-    - match: \.
-      scope: punctuation.accessor.dot.sql
-    - include: inside-unquoted-identifier-part
+    - include: comments
+    - match: '{{name_begin}}'
+      set: [user-defined-type-name-meta, single-identifier]
+    - include: else-pop
 
   maybe-default-value:
     - include: default-clause

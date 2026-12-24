@@ -15774,6 +15774,17 @@ CREATE TABLE t (enforced int, generated int, connection int, sparse int SPARSE);
 --                                                           ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                      ^^^^^^ storage.modifier.tsql
 
+-- CREATE TABLE <table name> ( <column name> <user-defined type name> , ... ) (delimited type names)
+CREATE TABLE t (a [T], b dbo.[T] NOT NULL, c "s"."T" NULL);
+--                ^^^ support.type.sql - meta.column-name
+--                ^ punctuation.definition.identifier.begin.sql
+--                  ^ punctuation.definition.identifier.end.sql
+--                       ^^^^^^^ support.type.sql - meta.column-name
+--                          ^ punctuation.accessor.dot.sql
+--                               ^^^ keyword.operator.logical.sql - support
+--                                           ^^^^^^^ support.type.sql - meta.column-name
+--                                                   ^^^^ constant.language.null.sql - support
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------

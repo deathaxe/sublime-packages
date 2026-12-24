@@ -12765,6 +12765,21 @@ CREATE FOREIGN TABLE t PARTITION OF p DEFAULT SERVER s;
 --                                            ^^^^^^ keyword.other.noun.sql
 --                                                   ^ meta.other-name.sql
 
+-- CREATE TABLE <table name> ( <column name> <user-defined type name> , ... ) (delimited type names)
+CREATE TABLE t (a "T"[] NOT NULL, b s."T"(3), c "s".t DEFAULT 'x'::"T");
+--                ^^^ support.type.sql - meta.column-name
+--                ^ punctuation.definition.identifier.begin.sql
+--                  ^ punctuation.definition.identifier.end.sql
+--                   ^ punctuation.section.brackets.begin.sql - support
+--                      ^^^ keyword.operator.logical.sql
+--                                  ^^^^^ support.type.sql - meta.column-name - meta.function-call
+--                                   ^ punctuation.accessor.dot.sql
+--                                        ^ constant.numeric.value.sql - support
+--                                              ^^^^^ support.type.sql - meta.column-name
+--                                                    ^^^^^^^ keyword.other.sql
+--                                                               ^^ keyword.operator.cast.psql
+--                                                                 ^^^ support.type.sql - meta.column-name
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -23472,6 +23487,15 @@ SELECT a OPERATOR(pg_catalog.+) b, OPERATOR(*) c, operator(d);
 --                              ^ meta.column-name.sql
 --                                 ^^^^^^^^ keyword.other.sql
 --                                          ^ keyword.operator.sql
+
+-- SELECT <expression> :: <user-defined type name> ARRAY '[' <size> ']'
+SELECT a::s.t ARRAY[3], b;
+--        ^^^ support.type.sql
+--            ^^^^^ storage.type.sql
+--                 ^ meta.brackets.sql punctuation.section.brackets.begin.sql
+--                  ^ meta.brackets.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                   ^ meta.brackets.sql punctuation.section.brackets.end.sql
+--                      ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

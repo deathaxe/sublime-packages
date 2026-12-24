@@ -8381,6 +8381,23 @@ CREATE TABLE t (a int PRIMARY);
 --                           ^ punctuation.section.group.end.sql
 --                            ^ punctuation.terminator.statement.sql - meta.statement
 
+-- CREATE TABLE <table name> ( <column name> <user-defined type name> , ... ) (delimited type names)
+CREATE TABLE t (a "T", b s."T" NOT NULL, c "s".t DEFAULT 1);
+--              ^ variable.other.member.declaration.sql
+--                ^^^ support.type.sql - meta.column-name
+--                ^ punctuation.definition.identifier.begin.sql
+--                  ^ punctuation.definition.identifier.end.sql
+--                   ^ punctuation.separator.sequence.sql - support
+--                     ^ variable.other.member.declaration.sql
+--                       ^^^^^ support.type.sql - meta.column-name
+--                        ^ punctuation.accessor.dot.sql
+--                         ^ punctuation.definition.identifier.begin.sql
+--                             ^^^ keyword.operator.logical.sql - support
+--                                         ^^^^^ support.type.sql - meta.column-name
+--                                            ^ punctuation.accessor.dot.sql
+--                                               ^^^^^^^ keyword.other.sql - support
+--                                                       ^ constant.numeric.value.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
