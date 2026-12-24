@@ -3595,7 +3595,8 @@ contexts:
     - match: \b(?i:ordinality)\b
       scope: storage.modifier.sql
       pop: 1
-    - match: (?=\b(?:{{create_query_option_modifiers}}|(?i:data))\b)
+    # (DATA is no reserved word: a <query name> before its columns or AS)
+    - match: (?=\b(?:{{create_query_option_modifiers}}|(?i:data)(?!\s*(?:\(|(?i:as)\b)))\b)
       set: inside-create-query-with-clause
     - match: (?=\b(?:{{with_clause_words}}|{{reserved}})\b)
       pop: 1
