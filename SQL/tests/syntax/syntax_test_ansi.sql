@@ -6547,6 +6547,45 @@ CREATE PROPERTY GRAPH g VERTEX TABLES (person);
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- CREATE PROPERTY GRAPH <property graph name> VERTEX TABLES ( <table name> KEY (incomplete) LABEL <label name> )
+CREATE PROPERTY GRAPH g VERTEX TABLES (a KEY LABEL l);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.graph
+--^^^^ meta.statement.create.sql - meta.graph
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.group
+--                                    ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql
+--                                                   ^ punctuation.terminator.statement.sql - meta.statement
+--                                     ^ meta.table-name.sql
+--                                       ^^^ keyword.other.sql
+--                                           ^^^^^ keyword.other.noun.sql
+--                                                 ^ entity.name.label.sql
+--                                                  ^ punctuation.section.group.end.sql
+
+-- CREATE PROPERTY GRAPH <property graph name> VERTEX TABLES ( <table name> PROPERTIES ALL COLUMNS EXCEPT (incomplete) )
+CREATE PROPERTY GRAPH g VERTEX TABLES (a PROPERTIES ALL COLUMNS EXCEPT);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.graph
+--^^^^ meta.statement.create.sql - meta.graph
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.group
+--                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql
+--                                                                     ^ punctuation.terminator.statement.sql - meta.statement
+--                                                              ^^^^^^ keyword.other.sql
+--                                                                    ^ punctuation.section.group.end.sql
+
+-- CREATE PROPERTY GRAPH <property graph name> EDGE TABLES ( <table name>
+--   SOURCE KEY (incomplete) REFERENCES <table alias> DESTINATION <table alias> )
+CREATE PROPERTY GRAPH g EDGE TABLES (e SOURCE KEY REFERENCES a DESTINATION b);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.graph
+--^^^^ meta.statement.create.sql - meta.graph
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql
+--                                                                           ^ punctuation.terminator.statement.sql - meta.statement
+--                                     ^^^^^^ keyword.other.sql
+--                                            ^^^ keyword.other.sql
+--                                                ^^^^^^^^^^ keyword.other.sql
+--                                                           ^ meta.table-name.sql
+--                                                             ^^^^^^^^^^^ keyword.other.sql
+--                                                                         ^ meta.table-name.sql
+--                                                                          ^ punctuation.section.group.end.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
 -- ----------------------------------------------------------------------------

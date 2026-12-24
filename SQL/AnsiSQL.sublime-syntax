@@ -239,7 +239,7 @@ contexts:
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - match: \b(?i:key)\b
       scope: keyword.other.sql
-      push: column-name-list
+      push: maybe-column-name-list
     # <source vertex table> ::= SOURCE [ KEY ( <column name list> ) REFERENCES ]
     #   <table alias> [ ( <column name list> ) ]
     # <destination vertex table> ::= DESTINATION ... (likewise)
@@ -291,7 +291,7 @@ contexts:
   maybe-graph-properties-except:
     - match: \b(?i:except)\b
       scope: keyword.other.sql
-      set: column-name-list
+      set: maybe-column-name-list
     - include: else-pop
 
   inside-graph-properties-list:
@@ -318,7 +318,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - maybe-graph-vertex-table-references-clause
-        - column-name-list
+        - maybe-column-name-list
     - match: (?=\S)
       set:
         - maybe-column-name-list
