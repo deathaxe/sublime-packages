@@ -2577,6 +2577,13 @@ contexts:
       set:
         - mysql-inside-kill-statement
         - mysql-maybe-kill-target
+    # <help statement> ::= HELP <string literal>
+    # https://dev.mysql.com/doc/refman/26.10/en/help.html
+    - match: \b(?i:help)\b
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-help-statement
+        - maybe-single-string
 
   mysql-inside-clone-statement:
     - meta_scope: meta.statement.clone.sql
@@ -2595,6 +2602,11 @@ contexts:
     - include: assignment-operators
     - include: pop-before-statement-end
     - include: expressions
+
+  mysql-inside-help-statement:
+    # see <help statement>
+    - meta_scope: meta.statement.help.sql
+    - include: pop-before-statement-end
 
   mysql-inside-import-statement:
     - meta_scope: meta.statement.import.sql

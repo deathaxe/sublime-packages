@@ -17845,6 +17845,35 @@ SELECT 1;
 --      ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- HELP statements
+-- ----------------------------------------------------------------------------
+
+-- HELP <string literal>
+HELP 'data types';
+-- <- meta.statement.help.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^ meta.statement.help.sql
+--               ^ - meta.statement
+--   ^ meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+HELP
+-- <- meta.statement.help.sql keyword.other.verb.sql
+-- ^ meta.statement.help.sql
+    "contents";
+-- <- meta.statement.help.sql
+-- ^^^^^^^^^^^ meta.statement.help.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
+--   ^^^^^^^^ meta.string.sql string.quoted.double.sql
+
+-- HELP (incomplete)
+HELP;
+-- <- meta.statement.help.sql keyword.other.verb.sql
+-- ^ meta.statement.help.sql
+--  ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- IMPORT statements
 -- ----------------------------------------------------------------------------
 
