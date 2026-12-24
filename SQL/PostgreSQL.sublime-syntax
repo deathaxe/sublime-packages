@@ -5391,8 +5391,31 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-do.html
     # (the statements of SQL functions, a PL/pgSQL block)
     - include: statement-terminators
+    - include: pgsql-compile-options
     - match: (?=\S)
       push: [procedural-statement-list-item, maybe-query-expression-group]
+
+  pgsql-compile-options:
+    # <compile option> ::= # OPTION DUMP | # PRINT_STRICT_PARAMS { ON | OFF }
+    #   | # VARIABLE_CONFLICT { ERROR | USE_VARIABLE | USE_COLUMN }
+    # https://www.postgresql.org/docs/current/plpgsql-implementation.html#PLPGSQL-VAR-SUBST
+    # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-SQL-ONEROW
+    - match: '#'
+      scope: keyword.control.directive.psql punctuation.definition.keyword.psql
+      push: [pgsql-maybe-compile-option-value, pgsql-maybe-compile-option-name]
+
+  pgsql-maybe-compile-option-name:
+    - match: \b(?i:option|print_strict_params|variable_conflict)\b
+      scope: keyword.control.directive.psql
+      pop: 1
+    - include: else-pop
+
+  pgsql-maybe-compile-option-value:
+    - include: onoff-constants
+    - match: \b(?i:dump|error|use_column|use_variable)\b
+      scope: constant.language.psql
+      pop: 1
+    - include: else-pop
 
   pgsql-maybe-assignment-operator:
     - match: \[

@@ -16007,6 +16007,52 @@ DO $$ DECLARE a ALIAS; b ALIAS FOR; r integer; BEGIN NULL; END; $$;
 --                                ^ punctuation.terminator.statement.sql
 --                                  ^ variable.other.sql
 
+-- # <compile option> <value> ... <block>
+DO $$ #variable_conflict use_column
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--    ^ keyword.control.directive.psql punctuation.definition.keyword.psql
+--     ^^^^^^^^^^^^^^^^^ keyword.control.directive.psql
+--                       ^^^^^^^^^^ constant.language.psql
+  #print_strict_params on
+-- <- meta.statement.do.sql meta.block.psql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--^ keyword.control.directive.psql punctuation.definition.keyword.psql
+-- ^^^^^^^^^^^^^^^^^^^ keyword.control.directive.psql
+--                     ^^ constant.language.boolean.true.sql
+  # option dump BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql meta.block.psql
+--^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--              ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                             ^^^^ meta.statement.do.sql meta.block.psql
+--                                 ^ - meta.statement - meta.block
+--  ^^^^^^ keyword.control.directive.psql
+--         ^^^^ constant.language.psql
+--              ^^^^^ keyword.control.flow.begin.sql
+
+-- # <compile option> (incomplete)
+DO $$ # BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^ meta.statement.do.sql meta.block.psql
+--      ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                     ^^^^ meta.statement.do.sql meta.block.psql
+--                         ^ - meta.statement - meta.block
+--    ^ keyword.control.directive.psql punctuation.definition.keyword.psql
+--      ^^^^^ keyword.control.flow.begin.sql
+
+-- # <compile option> <value> (missing value)
+DO $$ #option BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--            ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                           ^^^^ meta.statement.do.sql meta.block.psql
+--                               ^ - meta.statement - meta.block
+--     ^^^^^^ keyword.control.directive.psql
+--            ^^^^^ keyword.control.flow.begin.sql
+
 -- DECLARE <variable name> ALIAS FOR <variable name> (missing terminator)
 DO $$ DECLARE a ALIAS FOR c r integer; BEGIN NULL; END; $$;
 -- <- meta.statement.do.sql - meta.block
