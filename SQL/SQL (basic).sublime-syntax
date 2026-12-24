@@ -5840,6 +5840,9 @@ contexts:
     - match: \b(?i:flag)\b
       scope: keyword.other.sql
       push: maybe-regexp-flags
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push: maybe-regexp-replacement-string
     - match: \b{{regex_function_keywords}}\b
       scope: keyword.other.sql
     - include: char-length-units-clauses
@@ -5956,6 +5959,7 @@ contexts:
     - include: else-pop
 
   maybe-regexp-flags-sixth-argument-list:
+    # (the third argument is a position or, as string literal, the replacement)
     # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
     - meta_scope: meta.function-call.sql
     - match: \(
@@ -5969,6 +5973,7 @@ contexts:
         - inside-function-call-argument
         - maybe-function-call-argument-separator
         - inside-function-call-argument
+        - maybe-regexp-replacement-string
         - maybe-function-call-argument-separator
         - inside-function-call-argument
         - maybe-regexp-string
@@ -9875,6 +9880,28 @@ contexts:
     - match: '{{regexp_flags}}'
       scope: storage.modifier.mode.regexp.sql
 
+  maybe-regexp-replacement-string:
+    # the replacement of a regular expression function
+    - match: \b(?i:n)(?={{single_quote}})
+      scope: meta.string.sql storage.type.string.sql
+    - match: '{{single_quote}}'
+      scope: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+      set: inside-regexp-replacement-string
+    - include: else-pop
+
+  inside-regexp-replacement-string:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
+    - include: regexp-replacement-escapes
+    - include: inside-single-quoted-string
+
+  regexp-replacement-escapes:
+    # (dialects define the escapes by variables)
+    - match: '{{regexp_replacement_backref}}'
+      scope: keyword.other.backref-and-recursion.regexp.sql
+    - match: '{{regexp_replacement_escape}}'
+      scope: constant.character.escape.sql
+
   maybe-regexp-string:
     - include: regexp-strings
     - include: else-pop
@@ -10804,7 +10831,7 @@ variables:
     (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
   json_wrapper_modifiers: (?i:conditional|unconditional|array)
   rank_function_types: (?i:rank|dense_rank|percent_rank|cume_dist)
-  regex_function_keywords: (?i:in|with|from|occurrence|group|all)
+  regex_function_keywords: (?i:in|from|occurrence|group|all)
   regex_functions: (?i:substring_regex|occurrences_regex|position_regex|translate_regex)
   # the characters after the backslash of XQuery patterns: <single character escape>,
   # <multi-character escape>, <category escape> and <back reference>
@@ -10814,6 +10841,10 @@ variables:
   regexp_character_escapes: '[^''\n]'
   regexp_class_escapes: (?:[pP]\{[\w-]+\}|[sSiIcCdDwW])
   regexp_flags: '[imqsx]'
+  # <XQuery replacement string>
+  # https://www.w3.org/TR/xpath-functions-31/#func-replace
+  regexp_replacement_backref: \$\d+
+  regexp_replacement_escape: '{{backslash}}(?:{{backslash}}|\$)'
   # see regexp-function-calls
   regexp_third_flags_functions: (?i:regexp_like)
   regexp_fourth_flags_functions: (?i:regexp_count)

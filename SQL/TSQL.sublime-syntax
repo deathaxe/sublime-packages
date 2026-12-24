@@ -9480,6 +9480,9 @@ variables:
   regexp_character_escapes: (?:x\h{2}|x\{\h+\}|0[0-7]*|[^'\n])
   regexp_class_escapes: (?:[pP](?:\{\^?\w+\}|[A-Z])|[dswDSW])
   regexp_flags: '[cims]'
+  # https://learn.microsoft.com/en-us/sql/t-sql/functions/regexp-replace-transact-sql
+  regexp_replacement_backref: '{{backslash}}[1-9&]'
+  regexp_replacement_escape: (?:{{backslash}}){2}
   regexp_third_flags_functions: (?i:regexp_(?:like|matches|split_to_table))
   regexp_sixth_flags_functions: (?i:regexp_(?:instr|replace))
   # (no character class subtraction)

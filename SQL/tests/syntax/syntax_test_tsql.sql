@@ -30582,6 +30582,21 @@ SELECT REGEXP_INSTR(a, 'z+', 1, 1, 0, 'm'), REGEXP_REPLACE(a, 'v+', 'i', 1, 0, '
 --                                                                   ^ meta.string.sql - storage.modifier
 --                                                                              ^ storage.modifier.mode.regexp.sql
 
+-- REGEXP_REPLACE with capture groups and escapes in the replacement
+SELECT REGEXP_REPLACE(a, '(b)', '\1\\2''--\&', 1, 0, 'i'), REGEXP_REPLACE(a, '(c)', N'(\1) ') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                  ^ - meta.statement
+--                               ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                 ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                   ^ meta.string.sql string.quoted.single.sql - constant - keyword
+--                                    ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                      ^^ meta.string.sql string.quoted.single.sql - comment
+--                                        ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                    ^ storage.modifier.mode.regexp.sql
+--                                                                                  ^ meta.string.sql storage.type.string.sql
+--                                                                                     ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+
 -- regexp table functions
 SELECT * FROM REGEXP_MATCHES(a, 'q+', 'i') m CROSS APPLY REGEXP_SPLIT_TO_TABLE(a, 'r+') s;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

@@ -19571,6 +19571,42 @@ SELECT regexp_replace(a, 'b+' || c, 'd', 'i') FROM t;
 --                                  ^^^ meta.string.sql string.quoted.single.sql - storage
 --                                        ^ storage.modifier.mode.regexp.sql
 
+-- regexp_replace with back references and escapes in the <replacement>, given as any <string constant>
+SELECT regexp_replace(a, '(b)', '\1\\2''--\&', 'g'), regexp_replace(a, '(c)', E'\\1\\\\2\'\1--\\&'), regexp_replace(a, '(d)', $$\1\\2--'\&$$, 1) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                                                     ^ - meta.statement
+--                               ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                 ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                   ^ meta.string.sql string.quoted.single.sql - constant - keyword
+--                                    ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                      ^^ meta.string.sql string.quoted.single.sql - comment
+--                                        ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                              ^ storage.modifier.mode.regexp.sql
+--                                                                            ^^ meta.string.sql
+--                                                                              ^^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                                                 ^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                     ^ meta.string.sql string.quoted.single.sql - constant - keyword
+--                                                                                      ^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                                          ^^ meta.string.sql string.quoted.single.sql - comment
+--                                                                                            ^^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                                                                                            ^^ meta.string.sql string.quoted.dollar.sql punctuation.definition.string.begin.sql
+--                                                                                                                              ^^ meta.string.sql string.quoted.dollar.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                                                                                                ^^ meta.string.sql string.quoted.dollar.sql constant.character.escape.sql
+--                                                                                                                                  ^ meta.string.sql string.quoted.dollar.sql - constant - keyword
+--                                                                                                                                   ^^^ meta.string.sql string.quoted.dollar.sql - comment
+--                                                                                                                                      ^^ meta.string.sql string.quoted.dollar.sql keyword.other.backref-and-recursion.regexp.sql
+SELECT regexp_replace(string=>a, pattern=>'(b)', replacement=>'\1', flags=>'g'), regexp_replace(a, '(c)', '\1' || d, 'i') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                              ^ - meta.statement
+--                                               ^^^^^^^^^^^ meta.column-name.sql
+--                                                          ^^ keyword.operator.assignment.sql
+--                                                             ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                                          ^ storage.modifier.mode.regexp.sql
+--                                                                                                         ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                                                                             ^^ keyword.operator.concatenation.sql
+
 -- regexp_* functions in FROM, with <regexp flags>
 SELECT * FROM regexp_matches(a, 'b+', 'g') m, regexp_split_to_table(a, $$c+$$, 'i') s;
 -- <- meta.statement.select.sql keyword.other.verb.sql

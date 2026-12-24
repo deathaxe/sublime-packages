@@ -18887,6 +18887,30 @@ SELECT TRANSLATE_REGEX('(x)' IN s WITH '(y)') FROM t;
 --                      ^ punctuation.section.group.begin.regexp.sql
 --                                     ^^^^^ meta.string.sql - meta.string.regexp
 
+-- <regex transliteration> with variables and escapes in the <XQuery replacement string>
+SELECT TRANSLATE_REGEX('(a)' IN s WITH '$1\$2\\''$0--' OCCURRENCE ALL), TRANSLATE_REGEX('b' IN s WITH c || N'$1') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                      ^ - meta.statement
+--                                ^^^^ keyword.other.sql
+--                                      ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                        ^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                          ^ meta.string.sql string.quoted.single.sql - constant - keyword
+--                                           ^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                               ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                 ^^ meta.string.sql string.quoted.single.sql - comment
+--                                                     ^^^^^^^^^^ keyword.other.sql
+--                                                                                                      ^^ keyword.operator.concatenation.sql
+--                                                                                                           ^^ meta.string.sql - keyword
+SELECT TRANSLATE_REGEX('b' IN s WITH), TRANSLATE_REGEX('b' IN s WITH N'x$1' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                ^ - meta.statement
+--                                  ^ punctuation.section.arguments.end.sql
+--                                                                   ^ meta.string.sql storage.type.string.sql
+--                                                                      ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                                          ^^^^ keyword.other.sql
+
 -- <XQuery pattern> (incomplete)
 SELECT a LIKE_REGEX FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

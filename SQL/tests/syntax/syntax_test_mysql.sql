@@ -24320,6 +24320,24 @@ SELECT 1;
 -- ^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
 
+-- <regexp function> with capture groups and escapes in the replacement
+SELECT REGEXP_REPLACE(a, '(b)', '$1${c}\\$2\n\\\\''--', 1, 0, 'i'), REGEXP_REPLACE(a, '(d)', "#$1\\$""", 2) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                                ^ - meta.statement
+--                               ^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                 ^^^^ meta.string.sql string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                     ^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                        ^ meta.string.sql string.quoted.single.sql - constant - keyword
+--                                         ^^^^^^^^ meta.string.sql string.quoted.single.sql constant.character.escape.sql
+--                                                 ^^ meta.string.sql string.quoted.single.sql - comment
+--                                                            ^^^ meta.string.sql string.quoted.single.sql
+--                                                             ^ storage.modifier.mode.regexp.sql
+--                                                                                           ^ meta.string.sql string.quoted.double.sql punctuation.definition.string.begin.sql
+--                                                                                            ^ meta.string.sql string.quoted.double.sql - comment
+--                                                                                             ^^ meta.string.sql string.quoted.double.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                                                               ^^^^^ meta.string.sql string.quoted.double.sql constant.character.escape.sql
+
 -- <match type> (quotes and comment markers)
 SELECT REGEXP_LIKE(a, 'x', 'i#'), REGEXP_LIKE(a, 'y', "m#/*") FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

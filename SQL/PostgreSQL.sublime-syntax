@@ -4405,6 +4405,7 @@ contexts:
         - maybe-regexp-flags
         - maybe-function-call-argument-separator
         - inside-function-call-argument
+        - maybe-regexp-replacement-string
         - maybe-function-call-argument-separator
         - inside-function-call-argument
         - maybe-regexp-string
@@ -5056,6 +5057,35 @@ contexts:
     - meta_prepend: true
     - include: pgsql-regexp-argument-names
 
+  maybe-regexp-replacement-string:
+    # see <regexp function>: E'\\1', $$\1$$
+    - meta_prepend: true
+    - include: pgsql-regexp-argument-names
+    - match: \b((?i:E))({{single_quote}})
+      captures:
+        1: meta.string.sql storage.type.string.sql
+        2: meta.string.sql string.quoted.single.sql punctuation.definition.string.begin.sql
+      set: pgsql-inside-regexp-replacement-escape-string
+    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: pgsql-inside-regexp-replacement-dollar-string
+
+  pgsql-inside-regexp-replacement-dollar-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.sql string.quoted.dollar.sql
+    - include: regexp-replacement-escapes
+    - include: inside-dollar-quoted-string
+
+  pgsql-inside-regexp-replacement-escape-string:
+    # (the string literal reads \\ as the backslash of the replacement)
+    - meta_include_prototype: false
+    - meta_content_scope: meta.string.sql string.quoted.single.sql
+    - match: (?:{{backslash}}){2}[1-9&]
+      scope: keyword.other.backref-and-recursion.regexp.sql
+    - match: (?:{{backslash}}){4}
+      scope: constant.character.escape.sql
+    - include: pgsql-inside-single-quoted-escape-string
+
   maybe-regexp-string:
     - meta_prepend: true
     - include: pgsql-regexp-argument-names
@@ -5090,7 +5120,7 @@ contexts:
 
   pgsql-regexp-argument-names:
     # pattern => 'x', flags => 'i' (see <named argument specification>)
-    - match: \b(?i:flags|pattern)\b(?=\s*=>)
+    - match: \b(?i:flags|pattern|replacement)\b(?=\s*=>)
       scope: meta.column-name.sql
     - match: =>
       scope: keyword.operator.assignment.sql
@@ -5535,6 +5565,9 @@ variables:
   regexp_class_escapes: '[dswDSW]'
   # see pgsql-maybe-regexp-prefix
   regexp_flags: '[bcegimnpqstwx]'
+  # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
+  regexp_replacement_backref: '{{backslash}}[1-9&]'
+  regexp_replacement_escape: (?:{{backslash}}){2}
   regexp_third_flags_functions: (?i:regexp_(?:like|match(?:es)?|split_to_(?:array|table)))
   regexp_expanded_prefix: \(\?[a-z]*x[a-z]*\)
   regexp_literal_prefix: \*\*\*=|\(\?[a-z]*q[a-z]*\)
