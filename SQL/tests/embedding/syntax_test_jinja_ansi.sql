@@ -433,6 +433,29 @@ ALTER TABLE t DROP COLUMN {{ a }};
 --                        ^^^^^^^ meta.column-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- outputs in strings of digits
+SELECT X'{{ x }}', N'{{ y }}', U&'{{ z }}';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--       ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--              ^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--               ^^ meta.statement.select.sql - meta.string
+--                 ^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                   ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--                          ^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                           ^^ meta.statement.select.sql - meta.string
+--                             ^^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                                ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--                                       ^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                                        ^ - meta.statement - meta.string
+--       ^^^^^^^ string.quoted.single.sql
+--              ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                   ^^^^^^^ string.quoted.single.sql
+--                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                ^^^^^^^ string.quoted.single.sql
+--                                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
+
 -- outputs in assigned names
 CREATE PROCEDURE p () BEGIN ATOMIC SET v_{{ x }} = {{ y }}; END;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function - meta.block

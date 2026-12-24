@@ -410,6 +410,29 @@ SELECT a FROM t WHERE a LIKE '%{{ x }}\_%' AND b LIKE '%{{ y }}!%' ESCAPE '!';
 --                                                      ^^^^^^^ string.quoted.single.sql
 --                                                             ^^ string.quoted.single.sql constant.character.escape.sql
 
+-- outputs in <hexadecimal literal>s and <bit value literal>s
+SELECT X'{{ x }}', B'{{ y }}', "{{ z }}";
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+-- ^^^^ meta.statement.select.sql - meta.string
+--     ^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--       ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--              ^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--               ^^ meta.statement.select.sql - meta.string
+--                 ^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                   ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--                          ^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                           ^^ meta.statement.select.sql - meta.string
+--                             ^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                              ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--                                     ^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                                      ^ - meta.statement - meta.string
+--       ^^^^^^^ string.quoted.single.sql
+--              ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                   ^^^^^^^ string.quoted.single.sql
+--                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                              ^^^^^^^ string.quoted.double.sql
+--                                     ^ string.quoted.double.sql punctuation.definition.string.end.sql
+
 -- outputs as <user variable>s
 SET @{{ a }} = {{ x }}, @b_{{ i }} := @{{ c }};
 -- <- meta.statement.set.sql keyword.other.verb.sql - meta.interpolation

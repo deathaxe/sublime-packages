@@ -412,6 +412,35 @@ ALTER TABLE t DROP COLUMN {{ a }};
 --                        ^^^^^^^ meta.column-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- outputs in <bit-string constant>s and <dollar-quoted string constant>s
+SELECT X'{{ x }}', B'{{ y }}', E'{{ z }}\n', $$a {{ x }} b$$;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^ meta.statement.select.sql - meta.string
+--     ^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--       ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--              ^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--               ^^ meta.statement.select.sql - meta.string
+--                 ^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                   ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--                          ^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                           ^^ meta.statement.select.sql - meta.string
+--                             ^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                               ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--                                      ^^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                                         ^^ meta.statement.select.sql - meta.string
+--                                           ^^^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                                               ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
+--                                                      ^^^^ meta.statement.select.sql meta.string.sql - meta.interpolation
+--                                                          ^ - meta.statement - meta.string
+--       ^^^^^^^ string.quoted.single.sql
+--              ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                   ^^^^^^^ string.quoted.single.sql
+--                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                               ^^^^^^^ string.quoted.single.sql
+--                                      ^^ string.quoted.single.sql constant.character.escape.sql
+--                                               ^^^^^^^ string.quoted.dollar.sql
+--                                                       ^ string.quoted.dollar.sql
+
 -- output as <type name> of a cast
 SELECT a::{{ type }}, b::VARCHAR({{ n }}) FROM t LIMIT {{ m }};
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.interpolation

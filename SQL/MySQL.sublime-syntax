@@ -6085,6 +6085,7 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
+    - include: string-prototype
     - match: '[^01'']+'
       scope: invalid.illegal.not-a-bit.sql
 

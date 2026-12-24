@@ -10358,6 +10358,7 @@ contexts:
     - match: '{{dollar_quote}}(\1){{dollar_quote}}'
       scope: punctuation.definition.string.end.sql
       pop: 1
+    - include: string-prototype
 
   single-quoted-charset-strings:
     # <character string literal> ::= [ <introducer> <character set name> ]
@@ -10401,6 +10402,7 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.string.sql string.quoted.single.sql
     - include: single-quoted-string-end
+    - include: string-prototype
     - match: '[^\h\s'']+'
       scope: invalid.illegal.not-a-hex-digit.sql
 
