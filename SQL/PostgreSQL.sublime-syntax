@@ -29,6 +29,7 @@ contexts:
     - include: pgsql-maintenance-statement
     - include: pgsql-notify-statement
     - include: pgsql-perform-statement
+    - include: pgsql-reassign-statement
     - include: pgsql-refresh-statement
     - include: pgsql-security-label-statement
     - include: pgsql-show-statement
@@ -2035,6 +2036,9 @@ contexts:
       set: pgsql-maybe-owned-by-keyword
 
   pgsql-maybe-owned-by-keyword:
+    # (REASSIGN OWNED BY, DROP OWNED BY: OWNED is consumed there)
+    - match: \b(?i:owned)\b
+      scope: keyword.other.psql
     - match: \b(?i:by)\b
       scope: keyword.other.sql
       set:
@@ -4473,6 +4477,29 @@ contexts:
     - include: pop-before-statement-end
     - include: dml-clauses
     - include: sql-fragments
+
+###[ REASSIGN STATEMENTS ]#####################################################
+
+  pgsql-reassign-statement:
+    # <reassign owned statement> ::= REASSIGN OWNED BY <role name> [ , ... ] TO <role name>
+    # https://www.postgresql.org/docs/current/sql-reassign-owned.html
+    - match: \b(?i:reassign)\b
+      scope: keyword.other.verb.sql
+      set:
+        - pgsql-reassign-meta
+        - pgsql-maybe-reassign-target
+        - pgsql-maybe-owned-by-keyword
+
+  pgsql-maybe-reassign-target:
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: expect-role-name
+    - include: else-pop
+
+  pgsql-reassign-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.reassign.sql
+    - include: immediately-pop
 
 ###[ REFRESH STATEMENTS ]######################################################
 

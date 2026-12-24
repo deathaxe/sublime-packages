@@ -1498,3 +1498,8 @@ PREPARE {{ p }} AS SELECT 1;
 --      ^^ meta.statement.prepare.sql meta.other-name.sql
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^ keyword.other.verb.sql
+
+-- REASSIGN OWNED BY <role name> TO <role name> (interpolated names)
+REASSIGN OWNED BY {{ a }} TO {{ b }};
+--                ^^ meta.role-name.sql
+--                           ^^ meta.role-name.sql

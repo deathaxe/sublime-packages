@@ -18638,6 +18638,37 @@ RAISE NOTICE USING MESSAGE = 'm';
 --                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- REASSIGN OWNED statements
+-- ----------------------------------------------------------------------------
+
+-- REASSIGN OWNED BY { <role name> | CURRENT_ROLE | CURRENT_USER | SESSION_USER } , ... TO <role name>
+REASSIGN OWNED BY a, CURRENT_USER TO b;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.reassign.sql
+--                                    ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^ keyword.other.psql
+--             ^^ keyword.other.sql
+--                ^ meta.role-name.sql
+--                 ^ punctuation.separator.sequence.sql
+--                   ^^^^^^^^^^^^ support.function.user.sql
+--                                ^^ keyword.other.sql
+--                                   ^ meta.role-name.sql
+
+-- REASSIGN OWNED BY <role name> (incomplete)
+REASSIGN OWNED BY a;
+--                ^ meta.role-name.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement
+
+-- REASSIGN (incomplete)
+REASSIGN;
+--      ^ punctuation.terminator.statement.sql - meta.statement
+
+-- REASSIGN OWNED BY <role name> TO <role name> (followed by a comment)
+REASSIGN OWNED BY a TO b/* c */;
+--                     ^ meta.statement.reassign.sql meta.role-name.sql
+--                      ^^ comment.block.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- REFRESH statements
 -- ----------------------------------------------------------------------------
 
