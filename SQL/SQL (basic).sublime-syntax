@@ -4083,14 +4083,15 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#statement-label
     - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*:\s*{{psm_labeled_statements}}\b)'
       push:
-        - label-separator
+        - maybe-label-separator
         - label-definition-name-meta
         - single-identifier
 
-  label-separator:
+  maybe-label-separator:
     - match: ':'
       scope: punctuation.separator.label.sql
       pop: 1
+    - include: else-pop
 
   while-statement:
     # used by AnsiSQL, MySQL and PostgreSQL
@@ -5748,89 +5749,6 @@ contexts:
       scope: support.function.scalar.sql
       push: expect-user-defined-type-name
 
-  expect-regexp-flags-fifth-argument-list:
-    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - inside-function-call-argument-list
-        - maybe-regexp-flags
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-regexp-string
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-
-  expect-regexp-flags-fourth-argument-list:
-    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - inside-function-call-argument-list
-        - maybe-regexp-flags
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-regexp-string
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-
-  expect-regexp-flags-sixth-argument-list:
-    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - inside-function-call-argument-list
-        - maybe-regexp-flags
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-regexp-string
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-
-  expect-regexp-flags-third-argument-list:
-    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - inside-function-call-argument-list
-        - maybe-regexp-flags
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-        - maybe-regexp-string
-        - maybe-function-call-argument-separator
-        - inside-function-call-argument
-
-  inside-function-call-argument:
-    # one argument, up to the , or ) which follows it
-    - match: (?=[,)])
-      pop: 1
-    - include: pop-before-terminator
-    - include: expressions-or-column-names
-    - include: reserved-words
-
-  maybe-function-call-argument-separator:
-    # , before the next argument of a function with special arguments
-    - match: ','
-      scope: punctuation.separator.arguments.sql
-      pop: 1
-    - include: else-pop
-
   maybe-cast-argument-list:
     # <cast specification> ::=
     #   CAST ( <cast operand> AS <cast target> [ FORMAT <cast template> ] )
@@ -5932,6 +5850,93 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-position-start-or-after
     - match: \b(?i:start|after)\b
       scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-regexp-flags-fifth-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+    - include: else-pop
+
+  maybe-regexp-flags-fourth-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+    - include: else-pop
+
+  maybe-regexp-flags-sixth-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+    - include: else-pop
+
+  maybe-regexp-flags-third-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-function-call-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+    - include: else-pop
+
+  inside-function-call-argument:
+    # one argument, up to the , or ) which follows it
+    - match: (?=[,)])
+      pop: 1
+    - include: pop-before-terminator
+    - include: expressions-or-column-names
+    - include: reserved-words
+
+  maybe-function-call-argument-separator:
+    # , before the next argument of a function with special arguments
+    - match: ','
+      scope: punctuation.separator.arguments.sql
       pop: 1
     - include: else-pop
 
@@ -7922,7 +7927,7 @@ contexts:
     # <similar predicate> with a <Unicode character string literal> as <pattern>
     # (opt-in; no regular expression highlighting)
     - match: (?=\b(?i:U&){{single_quote}})
-      set: [maybe-like-escape-clause, single-quoted-unicode-string]
+      set: [maybe-like-escape-clause, maybe-single-string]
 
 ###[ SIMILAR SUBSTRING CLAUSES ]###############################################
 
@@ -9421,6 +9426,26 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
+  maybe-single-quoted-identifier-part:
+    # used by MySQL and T-SQL
+    - include: single-quoted-identifier-part
+    - include: else-pop
+
+  single-quoted-identifier-part:
+    # used by MySQL and T-SQL
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.identifier.begin.sql
+      set: inside-single-quoted-identifier-part
+
+  inside-single-quoted-identifier-part:
+    # note: may contain foreign variable interpolation
+    - meta_include_prototype: false
+    - include: single-quoted-string-escapes
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.identifier.end.sql
+      pop: 1
+    - include: identifier-prototype
+
   single-identifier:
     # <identifier chain> ::= <identifier> [ { . <identifier> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identifier-chain
@@ -9497,6 +9522,7 @@ contexts:
       set:
         - maybe-unicode-delimited-identifier-uescape-backslash
         - inside-unicode-delimited-identifier-part-backslash-escape
+    - include: unicode-delimited-identifier-else-fail
 
   inside-unicode-delimited-identifier-part-backslash-escape:
     - meta_include_prototype: false
@@ -9522,6 +9548,7 @@ contexts:
         - unicode-delimited-identifier-uescape-exclamation
         - maybe-unicode-uescape-keyword
         - inside-unicode-delimited-identifier-part-exclamation-escape
+    - include: unicode-delimited-identifier-else-fail
 
   inside-unicode-delimited-identifier-part-exclamation-escape:
     - meta_include_prototype: false
@@ -9540,6 +9567,7 @@ contexts:
         - unicode-delimited-identifier-uescape-hash
         - maybe-unicode-uescape-keyword
         - inside-unicode-delimited-identifier-part-hash-escape
+    - include: unicode-delimited-identifier-else-fail
 
   inside-unicode-delimited-identifier-part-hash-escape:
     - meta_include_prototype: false
@@ -9561,6 +9589,7 @@ contexts:
       set:
         - maybe-unicode-escape-specifier
         - inside-double-quoted-identifier-part
+    - include: else-pop
 
   inside-double-quoted-identifier-part:
     # note: may contain foreign variable interpolation
@@ -9584,6 +9613,8 @@ contexts:
     - include: identifier-prototype
     - include: pop-on-identifier-break
 
+  identifier-prototype: []
+
   maybe-identifier-accessor:
     - meta_include_prototype: false
     - match: \s*(\.)\s*(\*)
@@ -9596,23 +9627,6 @@ contexts:
         1: punctuation.accessor.dot.sql
       set: single-identifier
     - include: immediately-pop
-
-  single-quoted-identifier-part:
-    # used by MySQL and T-SQL
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.identifier.begin.sql
-      set: inside-single-quoted-identifier-part
-
-  inside-single-quoted-identifier-part:
-    # note: may contain foreign variable interpolation
-    - meta_include_prototype: false
-    - include: single-quoted-string-escapes
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.identifier.end.sql
-      pop: 1
-    - include: identifier-prototype
-
-  identifier-prototype: []
 
 ###[ LITERALS ]################################################################
 
@@ -10063,7 +10077,7 @@ contexts:
     #   <Unicode escape specifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
     - match: (?=\b(?i:U&){{single_quote}})
-      push: single-quoted-unicode-string
+      push: maybe-single-string
 
   single-quoted-unicode-string:
     # Unicode literals take the escape character of their UESCAPE clause:
@@ -10087,6 +10101,7 @@ contexts:
       set:
         - maybe-unicode-character-string-literal-uescape-backslash
         - inside-single-quoted-unicode-string-backslash-escape
+    - include: unicode-character-string-literal-else-fail
 
   inside-single-quoted-unicode-string-backslash-escape:
     - meta_include_prototype: false
@@ -10132,6 +10147,7 @@ contexts:
         - unicode-character-string-literal-uescape-exclamation
         - maybe-unicode-uescape-keyword
         - inside-single-quoted-unicode-string-exclamation-escape
+    - include: unicode-character-string-literal-else-fail
 
   inside-single-quoted-unicode-string-exclamation-escape:
     - meta_include_prototype: false
@@ -10165,6 +10181,7 @@ contexts:
         - unicode-character-string-literal-uescape-hash
         - maybe-unicode-uescape-keyword
         - inside-single-quoted-unicode-string-hash-escape
+    - include: unicode-character-string-literal-else-fail
 
   inside-single-quoted-unicode-string-hash-escape:
     - meta_include_prototype: false
@@ -10207,6 +10224,7 @@ contexts:
       set:
         - maybe-unicode-escape-specifier
         - inside-single-quoted-string
+    - include: else-pop
 
   inside-single-quoted-string:
     - meta_include_prototype: false

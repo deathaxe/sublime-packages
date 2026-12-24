@@ -509,12 +509,13 @@ contexts:
     - match: (?=\b(?i:table|values)\b)
       set:
         - maybe-create-query-option-list
-        - mysql-expect-table-or-values-query
+        - mysql-maybe-table-or-values-query
 
-  mysql-expect-table-or-values-query:
+  mysql-maybe-table-or-values-query:
     # (entered at TABLE or VALUES)
     - include: mysql-table-statement
     - include: values-clause
+    - include: else-pop
 
   mysql-create-table-group:
     # <create table group> ::= ( <table element> [ , ... ] ) | ( <query expression> )
@@ -528,12 +529,15 @@ contexts:
       branch:
         - mysql-create-table-query-group
         - mysql-create-table-partition-group
-        - column-declaration-list
+        - maybe-column-declaration-list
+    - include: else-pop
 
   mysql-create-table-partition-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: mysql-inside-create-table-partition-group
+    - match: (?=\S)
+      fail: mysql-create-table-group
 
   mysql-inside-create-table-partition-group:
     - meta_scope: meta.group.partitions.sql
@@ -549,6 +553,8 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       set: mysql-inside-create-table-query-group
+    - match: (?=\S)
+      fail: mysql-create-table-group
 
   mysql-inside-create-table-query-group:
     - meta_scope: meta.group.sql
@@ -3915,10 +3921,10 @@ contexts:
     # (CHAR ( is no data type in expressions)
     - match: \b(?i:char)(?=\s*\()
       scope: support.function.string.sql
-      push: mysql-expect-char-argument-list
+      push: mysql-maybe-char-argument-list
     - match: \b(?i:convert)(?=\s*\()
       scope: support.function.string.sql
-      push: mysql-expect-convert-argument-list
+      push: mysql-maybe-convert-argument-list
     - match: \b{{string_functions}}\b
       scope: support.function.string.sql
       push: maybe-function-call-argument-list
@@ -4544,21 +4550,22 @@ contexts:
       scope: punctuation.section.braces.begin.sql
       push:
         - mysql-inside-odbc-escape
-        - mysql-expect-odbc-escape-identifier
-
-  mysql-expect-odbc-escape-identifier:
-    - match: \b(?i:ts|t|d)\b
-      scope: storage.type.sql
-      pop: 1
-    - match: '{{simple_identifier}}'
-      scope: keyword.other.sql
-      pop: 1
+        - mysql-maybe-odbc-escape-identifier
 
   mysql-inside-odbc-escape:
     - meta_scope: meta.braces.mysql
     - include: braces-end
     - include: pop-before-terminator
     - include: expressions-or-column-names
+
+  mysql-maybe-odbc-escape-identifier:
+    - match: \b(?i:ts|t|d)\b
+      scope: storage.type.sql
+      pop: 1
+    - match: '{{simple_identifier}}'
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
@@ -4569,13 +4576,14 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/aggregate-functions.html#function_group-concat
     - match: \b(?i:group_concat)(?=\s*\()
       scope: support.function.aggregate.sql
-      push: mysql-expect-group-concat-argument-list
+      push: mysql-maybe-group-concat-argument-list
 
-  mysql-expect-group-concat-argument-list:
+  mysql-maybe-group-concat-argument-list:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set: mysql-inside-group-concat-argument-list
+    - include: else-pop
 
   mysql-inside-group-concat-argument-list:
     - meta_content_scope: meta.function-call.sql meta.group.sql
@@ -4598,13 +4606,13 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/regexp.html
     - match: \b(?i:regexp_like)\b(?=\s*\()
       scope: support.function.sql
-      push: expect-regexp-flags-third-argument-list
+      push: maybe-regexp-flags-third-argument-list
     - match: \b(?i:regexp_substr)\b(?=\s*\()
       scope: support.function.sql
-      push: expect-regexp-flags-fifth-argument-list
+      push: maybe-regexp-flags-fifth-argument-list
     - match: \b(?i:regexp_(?:instr|replace))\b(?=\s*\()
       scope: support.function.sql
-      push: expect-regexp-flags-sixth-argument-list
+      push: maybe-regexp-flags-sixth-argument-list
     # <weight string function> ::= WEIGHT_STRING ( <expression>
     #   [ AS { CHAR | BINARY } ( <length> ) ] ) (arguments like those of CAST)
     # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_weight-string
@@ -4621,7 +4629,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_timestampadd
     - match: \b(?i:timestampadd|timestampdiff)(?=\s*\()
       scope: support.function.sql
-      push: mysql-expect-timestamp-argument-list
+      push: mysql-maybe-timestamp-argument-list
     # <json duality object expression> ::= JSON_DUALITY_OBJECT (
     #   [ WITH <table annotations expression> ] <json duality key value pair> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
@@ -4638,41 +4646,13 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-masking-policy.html
     - match: \b(?i:current_role_in|current_user_in)(?=\s*\()
       scope: support.function.sql
-      push: mysql-current-user-in-argument-list
+      push: mysql-maybe-current-user-in-argument-list
 
   inside-cast-argument-list:
     - meta_prepend: true
     # see <time zone>: CAST ( <expression> AT <time zone specifier> AS <data type> )
     # https://dev.mysql.com/doc/refman/26.10/en/cast-functions.html#function_cast
     - include: time-zone-expressions
-
-  mysql-current-user-in-argument-list:
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: mysql-inside-current-user-in-argument-list
-
-  mysql-inside-current-user-in-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-argument-list-end
-    - include: function-call-argument-separators
-    - include: pop-before-statement-end
-    - match: (?=\S)
-      push: expect-role-name
-
-  mysql-expect-timestamp-argument-list:
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: [inside-function-call-argument-list, mysql-maybe-timestamp-unit]
-
-  mysql-maybe-timestamp-unit:
-    # see <unit>: with an optional SQL_TSI_ prefix
-    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_timestampadd
-    - match: \b(?i:sql_tsi_)?{{time_units}}\b
-      scope: keyword.other.unit.sql
-      pop: 1
-    - include: else-pop
 
   mysql-maybe-against-argument-list:
     - meta_scope: meta.function-call.sql
@@ -4713,6 +4693,21 @@ contexts:
       scope: storage.modifier.mysql
       pop: 1
     - include: else-pop
+
+  mysql-maybe-current-user-in-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: mysql-inside-current-user-in-argument-list
+    - include: else-pop
+
+  mysql-inside-current-user-in-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - include: pop-before-statement-end
+    - match: (?=\S)
+      push: expect-role-name
 
   mysql-maybe-json-duality-object-argument-list:
     - meta_scope: meta.function-call.sql
@@ -4755,20 +4750,36 @@ contexts:
     - match: \b(?i:insert|update|delete)\b
       scope: keyword.other.verb.sql
 
-  mysql-expect-char-argument-list:
+  mysql-maybe-timestamp-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: [inside-function-call-argument-list, mysql-maybe-timestamp-unit]
+    - include: else-pop
+
+  mysql-maybe-timestamp-unit:
+    # see <unit>: with an optional SQL_TSI_ prefix
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_timestampadd
+    - match: \b(?i:sql_tsi_)?{{time_units}}\b
+      scope: keyword.other.unit.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-char-argument-list:
     # <char function> ::= CHAR ( <expression> [ , ... ] [ USING <character set name> ] )
     # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_char
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set: mysql-inside-char-argument-list
+    - include: else-pop
 
   mysql-inside-char-argument-list:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: mysql-using-character-set-clauses
     - include: inside-function-call-argument-list
 
-  mysql-expect-convert-argument-list:
+  mysql-maybe-convert-argument-list:
     # <convert function> ::= CONVERT ( <expression> , <data type> )
     #   | CONVERT ( <expression> USING <character set name> )
     # https://dev.mysql.com/doc/refman/26.10/en/cast-functions.html#function_convert
@@ -4776,6 +4787,7 @@ contexts:
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set: mysql-inside-convert-argument-list
+    - include: else-pop
 
   mysql-inside-convert-argument-list:
     - meta_content_scope: meta.function-call.sql meta.group.sql
@@ -5647,12 +5659,15 @@ contexts:
     - match: \b(?i:interval)\b
       scope: support.function.sql
       set: maybe-function-call-argument-list
+    - include: else-pop
 
   mysql-temporal-interval:
     # see <temporal interval>
     - match: \b(?i:interval)\b
       scope: storage.type.interval.sql
       set: mysql-maybe-temporal-interval-group
+    - match: (?=\S)
+      fail: mysql-interval
 
   mysql-maybe-temporal-interval-group:
     - match: \(
@@ -5686,17 +5701,17 @@ contexts:
   expect-character-set-name:
     - meta_prepend: true
     - match: (?={{single_quote}})
-      set: [character-set-name-meta, single-quoted-identifier-part]
+      set: [character-set-name-meta, maybe-single-quoted-identifier-part]
 
   expect-collation-name:
     - meta_prepend: true
     - match: (?={{single_quote}})
-      set: [collation-name-meta, single-quoted-identifier-part]
+      set: [collation-name-meta, maybe-single-quoted-identifier-part]
 
   expect-column-alias-name:
     - meta_prepend: true
     - match: (?={{single_quote}})
-      set: [column-alias-name-meta, single-quoted-identifier-part]
+      set: [column-alias-name-meta, maybe-single-quoted-identifier-part]
 
   expect-variable-name:
     # see <user variable> of mysql-variables
@@ -5713,7 +5728,7 @@ contexts:
   user-identifier:
     - meta_prepend: true
     - match: (?={{single_quote}})
-      set: [user-identifier-accessor, single-quoted-identifier-part]
+      set: [user-identifier-accessor, maybe-single-quoted-identifier-part]
 
   user-identifier-accessor:
     # <role name> ::= <identifier> [ @ <host name> ]
@@ -5727,6 +5742,11 @@ contexts:
       set: mysql-identifier-host-part
 
 ###[ IDENTIFIERS ]#############################################################
+
+  inside-single-quoted-identifier-part:
+    # a string-quoted name takes the escapes of string literals
+    - meta_prepend: true
+    - include: string-escapes
 
   mysql-identifier-host-part:
     - meta_include_prototype: false
@@ -5786,11 +5806,6 @@ contexts:
     # a double-quoted name is a string unless ANSI_QUOTES is enabled (the
     # default): it takes the escapes of string literals
     # https://dev.mysql.com/doc/refman/26.10/en/identifiers.html
-    - meta_prepend: true
-    - include: string-escapes
-
-  inside-single-quoted-identifier-part:
-    # a string-quoted name takes the escapes of string literals
     - meta_prepend: true
     - include: string-escapes
 
@@ -6140,11 +6155,14 @@ contexts:
     - match: \b(?i:sounds)\b
       scope: meta.column-name.sql
       pop: 1
+    - include: else-pop
 
   mysql-sounds-like-operator:
     - match: \b(?i:sounds)\b
       scope: keyword.operator.comparison.sql
       set: mysql-inside-sounds-like-operator
+    - match: (?=\S)
+      fail: mysql-sounds-like
 
   mysql-inside-sounds-like-operator:
     - match: \b(?i:like)\b

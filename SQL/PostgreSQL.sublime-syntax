@@ -4370,7 +4370,7 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - match: \b(?i:substring)\b(?=\s*\()
       scope: support.function.sql
-      push: pgsql-expect-substring-argument-list
+      push: pgsql-maybe-substring-argument-list
     # <regexp function> ::= <regexp function name> ( <expression> , <pattern> [ , ... ] )
     # <regexp function name> ::= regexp_count | regexp_instr | regexp_like | regexp_match
     #   | regexp_matches | regexp_replace | regexp_split_to_array | regexp_split_to_table
@@ -4378,9 +4378,9 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-string.html#FUNCTIONS-STRING-OTHER
     - match: \b{{regexp_functions}}(?=\s*\()
       scope: support.function.sql
-      push: pgsql-expect-regexp-argument-list
+      push: pgsql-maybe-regexp-argument-list
 
-  pgsql-expect-regexp-argument-list:
+  pgsql-maybe-regexp-argument-list:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
@@ -4389,12 +4389,14 @@ contexts:
         - pgsql-maybe-regexp
         - maybe-function-call-argument-separator
         - inside-function-call-argument
+    - include: else-pop
 
-  pgsql-expect-substring-argument-list:
+  pgsql-maybe-substring-argument-list:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set: pgsql-inside-substring-argument-list
+    - include: else-pop
 
   pgsql-inside-substring-argument-list:
     - meta_content_scope: meta.function-call.sql meta.group.sql
@@ -4549,7 +4551,7 @@ contexts:
       scope: support.function.psql
       set:
         - maybe-table-alias
-        - pgsql-expect-regexp-argument-list
+        - pgsql-maybe-regexp-argument-list
     - match: \b{{set_returning_functions}}(?=\s*\()
       scope: support.function.psql
       set:
@@ -4577,7 +4579,7 @@ contexts:
         2: keyword.other.sql
       set:
         - maybe-table-alias
-        - group
+        - maybe-group
 
 ###[ IF EXISTS PREDICATES ]####################################################
 
@@ -4716,7 +4718,7 @@ contexts:
     # <similar predicate> with a <dollar-quoted string constant> as <pattern>
     # (no regular expression highlighting)
     - match: (?={{dollar_quote}}{{dollar_quote_tag}}{{dollar_quote}})
-      set: [maybe-like-escape-clause, dollar-quoted-string]
+      set: [maybe-like-escape-clause, maybe-single-string]
 
   pgsql-similar-escape-strings:
     # <similar predicate> with an <escape string constant> as <pattern>
