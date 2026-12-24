@@ -2423,10 +2423,8 @@ contexts:
 
   pgsql-alter-set-value:
     # see <set configuration clause>
-    # (ALTER FUNCTION | PROCEDURE | ROUTINE take further actions after the value)
-    - match: |-
-        (?x)(?=\b(?: (?i:set|reset|restrict|security|parallel|support|called|returns|not)
-                   | {{function_attributes}} )\b)
+    # (CREATE | ALTER FUNCTION take further attributes after the value)
+    - match: (?=\b(?:{{function_attributes}}|{{function_clause_begin}})\b)
       pop: 1
     - match: \b(?i:from)\b
       scope: keyword.other.sql
@@ -4898,12 +4896,19 @@ contexts:
     #   | <statement list> } ...
     # https://www.postgresql.org/docs/current/sql-createfunction.html
     - meta_prepend: true
-    # see <function definition>
+    # see <function definition> (further attributes may follow)
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      set:
-        - pgsql-maybe-dollar-quoted-body
-        - pgsql-expect-function-body-definition
+      push: pgsql-expect-function-body-definition
+    # see <set configuration clause>
+    - match: \b(?i:set)\b
+      scope: keyword.other.verb.sql
+      push: pgsql-inside-alter-set-action
+    # <function transform clause> ::= TRANSFORM FOR TYPE <user-defined type name> [ , ... ]
+    # https://www.postgresql.org/docs/current/sql-createfunction.html
+    - match: \b(?i:transform)\b
+      scope: variable.parameter.sql
+      push: pgsql-maybe-transform-type-list
     # <function attribute> ::= WINDOW | { IMMUTABLE | STABLE | VOLATILE } | [ NOT ] LEAKPROOF
     #   | STRICT | PARALLEL { UNSAFE | RESTRICTED | SAFE }
     #   | [ EXTERNAL ] SECURITY { INVOKER | DEFINER } | COST <execution cost>
@@ -4923,6 +4928,17 @@ contexts:
     - include: strings
     - include: comma-separators
     - include: else-pop
+
+  pgsql-maybe-transform-type-list:
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      push: maybe-for-type-keyword
+    - include: comma-separators
+    - include: else-pop
+
+  expect-parameter-name:
+    - meta_prepend: true
+    - include: unnamed-parameters
 
   pgsql-maybe-dollar-quoted-body:
     # <dollar-quoted string constant> [ LANGUAGE <language name> ] [ <function attribute> ... ]
@@ -4966,10 +4982,6 @@ contexts:
       scope: constant.language.psql
       pop: 1
     - include: else-pop
-
-  expect-parameter-name:
-    - meta_prepend: true
-    - include: unnamed-parameters
 
 ###[ OBJECT DESIGNATOR EXPRESSIONS ]###########################################
 
@@ -6472,9 +6484,15 @@ variables:
   # the terminator, or the end of the line: the last END of a PL/pgSQL block needs no
   # semicolon (the escape of the dollar-quoted body hides its closing tag)
   ending_label_end: (?:;|$)
+  # <sql body> ::= RETURN <expression> | BEGIN ATOMIC <statement list> END
+  # https://www.postgresql.org/docs/current/sql-createfunction.html
+  routine_body_begin: (?i:begin|return)
   function_attribute_values: (?i:invoker|definer|unsafe|restricted|safe)
   function_attributes: |-
     (?xi: immutable | stable | volatile | leakproof | strict | window )
+  function_clause_begin: |-
+    (?xi: as | begin | called | cost | external | language | not | parallel | reset | restrict
+    | return | returns | rows | security | set | support | transform )
   # <argmode> ::= IN | OUT | INOUT | VARIADIC
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   parameter_modes: (?i:inout|in|out|variadic)
