@@ -5845,6 +5845,37 @@ CHANGE REPLICATION FILTER REPLICATE_DO_DB = (), REPLICATE_IGNORE_DB = (db3) FOR 
 --                                                                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CHECK statements
+-- ----------------------------------------------------------------------------
+
+-- CHECK TABLE <table name> [ , <table name> ] [ <check option> ] ...
+CHECK TABLE t1, db.t2 FOR UPGRADE QUICK;
+-- <- meta.statement.check.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.check.sql
+--                                     ^ - meta.statement
+--    ^^^^^ keyword.other.noun.sql
+--          ^^ meta.table-name.sql
+--              ^^^^^ meta.table-name.sql
+--                    ^^^ storage.modifier.mysql
+--                        ^^^^^^^ storage.modifier.mysql
+--                                ^^^^^ storage.modifier.mysql
+CHECK TABLE t FAST MEDIUM
+-- <- meta.statement.check.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.check.sql
+--            ^^^^ storage.modifier.mysql
+--                 ^^^^^^ storage.modifier.mysql
+    EXTENDED CHANGED;
+-- <- meta.statement.check.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.check.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+--  ^^^^^^^^ storage.modifier.mysql
+--           ^^^^^^^ storage.modifier.mysql
+CHECK TABLE;
+-- <- meta.statement.check.sql keyword.other.verb.sql
+-- ^^^^^^^^ meta.statement.check.sql
+--         ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- CLONE statements
 -- ----------------------------------------------------------------------------
 

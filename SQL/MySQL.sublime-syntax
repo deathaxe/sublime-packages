@@ -3457,6 +3457,15 @@ contexts:
         - mysql-inside-analyze-statement
         - mysql-maybe-maintenance-target
 
+    # <check table statement> ::= CHECK TABLE <table name> [ , ... ] [ <check option> ] ...
+    # https://dev.mysql.com/doc/refman/26.10/en/check-table.html
+    # (CHECK ( <search condition> ) is a constraint)
+    - match: \b(?i:check)\b(?=\s+(?i:tables?)\b|\s*$)
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-check-statement
+        - mysql-maybe-maintenance-target
+
   mysql-inside-analyze-statement:
     # <analyze statement> ::= <analyze table statement>
     # <histogram option> ::=
@@ -3488,6 +3497,15 @@ contexts:
       scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
+
+  mysql-inside-check-statement:
+    # <check statement> ::= <check table statement>
+    # <check option> ::= FOR UPGRADE | QUICK | FAST | MEDIUM | EXTENDED | CHANGED
+    # https://dev.mysql.com/doc/refman/26.10/en/check-table.html
+    - meta_scope: meta.statement.check.sql
+    - match: \b{{check_table_options}}\b
+      scope: storage.modifier.mysql
+    - include: pop-before-statement-end
 
   mysql-maybe-maintenance-target:
     # [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE <table name> [ , ... ]
@@ -5744,6 +5762,7 @@ variables:
 
 ###[ OTHER STATEMENTS ]########################################################
 
+  check_table_options: (?i:changed|extended|fast|for|medium|quick|upgrade)
   clone_options: |-
     (?xi: by | identified | instance | local | no | require | ssl )
   desc_statement_lookahead: |-
