@@ -18892,6 +18892,25 @@ END IF;
 --^^^^ keyword.control.conditional.endif.sql
 --    ^ punctuation.terminator.statement.sql
 
+-- <if statement> with <statements> missing their terminator
+IF a THEN SELECT b ELSEIF c THEN SELECT d ELSIF e THEN SELECT f ELSE SELECT g; END IF;
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql
+--^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--       ^ - meta.statement
+--        ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                 ^^^^^^^^^^^^^ meta.statement.conditional.elseif.sql - meta.statement.select
+--                              ^ - meta.statement
+--                               ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                                        ^^^^^^^^^^^^ meta.statement.conditional.elseif.sql - meta.statement.select
+--                                                    ^ - meta.statement
+--                                                     ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                                                              ^^^^ meta.statement.conditional.else.sql keyword.control.conditional.else.sql - meta.statement.select
+--                                                                  ^ - meta.statement
+--                                                                   ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                                                                           ^^^^^^^^^ - meta.statement
+--                 ^^^^^^ keyword.control.conditional.elseif.sql
+--                                        ^^^^^ keyword.control.conditional.elseif.sql
+
 -- ----------------------------------------------------------------------------
 -- IMPORT FOREIGN SCHEMA statements
 -- ----------------------------------------------------------------------------
