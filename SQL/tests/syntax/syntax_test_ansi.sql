@@ -748,6 +748,26 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                   ^ punctuation.section.arguments.end.sql
 --                                                     ^ punctuation.section.arguments.end.sql
 
+-- <named argument specification> ::= <SQL parameter name> => <named argument SQL argument>
+-- (parameters may be named like types and keywords)
+SELECT f(start => 1, "Date" => a, text => b, c = d) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                 ^ meta.statement.select.sql - meta.function-call
+--                                                        ^ - meta.statement
+--       ^^^^^ variable.parameter.sql - meta.column-name
+--             ^^ keyword.operator.assignment.sql
+--                   ^^^^^^ variable.parameter.sql - meta.column-name
+--                          ^^ keyword.operator.assignment.sql
+--                             ^ meta.column-name.sql - variable.parameter
+--                                ^^^^ variable.parameter.sql - storage
+--                                     ^^ keyword.operator.assignment.sql
+--                                        ^ meta.column-name.sql - variable.parameter
+--                                           ^ meta.column-name.sql - variable.parameter
+--                                             ^ keyword.operator.comparison.sql
+
 -- ----------------------------------------------------------------------------
 -- ALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -19103,7 +19123,7 @@ SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER
 --                                                                                                         ^^^^ keyword.other.sql
 --                                                                                                              ^^^^ keyword.control.conditional.when.sql
 --                                                                                                                   ^^^^^ keyword.other.sql
---                                                                                                                           ^^^^ meta.column-name.sql
+--                                                                                                                           ^^^^ variable.parameter.sql
 --                                                                                                                                ^^ keyword.operator.assignment.sql
 --                                                                                                                                   ^^^^^^^^^^ support.function.sql
 --                                                                                                                                                ^^ meta.column-name.sql

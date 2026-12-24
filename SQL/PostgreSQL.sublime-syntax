@@ -5082,6 +5082,9 @@ contexts:
 
   pgsql-maybe-from-pattern-not-followed-by-for:
     # a <start position> or a POSIX regular expression
+    # (named arguments are left to the argument list)
+    - match: '{{named_argument_begin}}'
+      pop: 1
     - match: (?=\S)
       set: [pgsql-maybe-from-for-fail, pgsql-maybe-from-regexp]
 
@@ -5267,10 +5270,10 @@ contexts:
     - include: expressions-or-column-names
 
   pgsql-regexp-argument-names:
-    # pattern => 'x', flags => 'i' (see <named argument specification>)
-    - match: \b(?i:flags|pattern|replacement)\b(?=\s*=>)
-      scope: meta.column-name.sql
-    - match: =>
+    # pattern => 'x', flags := 'i' (see <named argument specification>)
+    - match: \b(?i:flags|pattern|replacement)\b(?=\s*{{named_argument_operator}})
+      scope: variable.parameter.sql
+    - match: '{{named_argument_operator}}'
       scope: keyword.operator.assignment.sql
 
   regexp-strings:
@@ -5788,6 +5791,9 @@ variables:
 
 ###[ FUNCTIONS ]###############################################################
 
+  # := is the older notation (see <named argument specification>)
+  # https://www.postgresql.org/docs/current/sql-syntax-calling-funcs.html#SQL-SYNTAX-CALLING-FUNCS-NAMED
+  named_argument_operator: (?:=>|:=)
   set_returning_functions: |-
     (?xi: generate_series | generate_subscripts | regexp_matches | regexp_split_to_table
     | string_to_table | jsonb?_each(?:_text)? | jsonb?_array_elements(?:_text)?

@@ -5868,6 +5868,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
+    - include: named-arguments
     - match: \b{{special_function_argument_keywords}}\b
       scope: keyword.other.sql
     - include: char-length-units-clauses
@@ -5900,6 +5901,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
+    - include: named-arguments
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: maybe-other-name
@@ -6001,6 +6003,7 @@ contexts:
     - match: (?=[,)])
       pop: 1
     - include: pop-before-terminator
+    - include: named-arguments
     - include: expressions-or-column-names
     - include: reserved-words
 
@@ -6066,6 +6069,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
+    - include: named-arguments
     # <array aggregate function> ::=
     #   ARRAY_AGG ( <expression> [ ORDER BY <sort specification list> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#array-aggregate-function
@@ -6097,6 +6101,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
+    - include: named-arguments
     # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
     #   [ <JSON input clause> ] [ <JSON output clause> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
@@ -6120,6 +6125,23 @@ contexts:
   function-call-argument-separators:
     - match: ','
       scope: punctuation.separator.arguments.sql
+
+  named-arguments:
+    # <named argument specification> ::= <parameter name> => <named argument SQL argument>
+    # <named argument SQL argument> ::= <expression>
+    # (the operator tells parameters named like a type or keyword from those)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#named-argument-specification
+    - match: '{{named_argument_begin}}'
+      push:
+        - maybe-named-argument-operator
+        - variable-parameter
+        - identifier-part
+
+  maybe-named-argument-operator:
+    - match: '{{named_argument_operator}}'
+      scope: keyword.operator.assignment.sql
+      pop: 1
+    - include: else-pop
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
@@ -10462,9 +10484,7 @@ contexts:
     - include: comments
     # (other operators and predicates are left to the enclosing expression; these precede
     # the assignment operators)
-    # <named argument specification> ::= <parameter name> => <named argument SQL argument>
-    # <named argument SQL argument> ::= <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#named-argument-specification
+    # see <named argument specification>: the operator on the line after the <parameter name>
     - match: '=>'
       scope: keyword.operator.assignment.sql
       pop: 1
@@ -10800,6 +10820,9 @@ variables:
   json_clause_keywords: |-
     (?xi: key | value | passing | path | (?: absent | error ) (?= \s+ on \b ) )
   json_wrapper_modifiers: (?i:conditional|unconditional|array)
+  named_argument_begin: (?={{identifier_part_for_lookahead}}\s*{{named_argument_operator}})
+  # between the name and the value of a named argument
+  named_argument_operator: '=>'
   rank_function_types: (?i:rank|dense_rank|percent_rank|cume_dist)
   regex_function_keywords: (?i:in|from|occurrence|group|all)
   regex_functions: (?i:substring_regex|occurrences_regex|position_regex|translate_regex)
