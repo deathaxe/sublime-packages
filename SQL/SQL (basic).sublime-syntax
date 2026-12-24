@@ -4287,7 +4287,7 @@ contexts:
         - cursor-meta
         - pop-before-next-token
         - expect-cursor-name
-    - match: \b(?i:fetch)\b
+    - match: \b{{fetch_keywords}}\b
       scope: keyword.other.verb.sql
       set:
         - cursor-meta
@@ -11495,6 +11495,7 @@ variables:
   elseif_keywords: (?i:elseif)
   # what follows an <ending label> (the terminator)
   ending_label_end: ;
+  fetch_keywords: (?i:fetch)
   fetch_orientations: (?i:next|prior|first|last|absolute|relative)
   handler_types: (?i:continue|exit|undo)
   parameter_modes: |-

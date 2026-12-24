@@ -4105,6 +4105,23 @@ contexts:
     - include: literals-and-variables
     - include: else-pop
 
+###[ CURSOR STATEMENTS ]#######################################################
+
+  maybe-fetch-orientation:
+    # <close statement> ::= CLOSE { <cursor name> | ALL }
+    # <fetch statement> ::= FETCH [ <fetch orientation> ] [ FROM | IN ] <cursor name>
+    # <move statement> ::= MOVE [ <fetch orientation> ] [ FROM | IN ] <cursor name>
+    # <fetch orientation> ::= NEXT | PRIOR | FIRST | LAST | { ABSOLUTE | RELATIVE } <signed integer>
+    #   | <signed integer> | ALL | { FORWARD | BACKWARD } [ <signed integer> | ALL ]
+    # <signed integer> ::= [ <sign> ] <unsigned integer>
+    # https://www.postgresql.org/docs/current/sql-close.html
+    # https://www.postgresql.org/docs/current/sql-fetch.html
+    # https://www.postgresql.org/docs/current/sql-move.html
+    - meta_prepend: true
+    - match: \b(?i:in)\b
+      scope: keyword.other.sql
+      pop: 1
+
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:
@@ -6006,6 +6023,13 @@ contexts:
 
 ###[ OBJECTS ]#################################################################
 
+  expect-cursor-name:
+    # see <close statement>
+    - meta_prepend: true
+    - match: \b(?i:all)\b
+      scope: constant.language.sql
+      pop: 1
+
   maybe-after-table-alias-name:
     # <column definition list> ::= ( <column name> [ <data type> ] [ COLLATE <collation name> ]
     #   [ , ... ] )
@@ -6781,6 +6805,10 @@ variables:
   function_clause_begin: |-
     (?xi: as | begin | called | cost | external | language | not | parallel | reset | restrict
     | return | returns | rows | security | set | support | transform )
+  fetch_keywords: (?i:fetch|move)
+  # <fetch orientation> of <fetch statement> and <move statement>
+  fetch_orientations: |-
+    (?xi: next | prior | first | last | absolute | relative | forward | backward | all )
   # <argmode> ::= IN | OUT | INOUT | VARIADIC
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   parameter_modes: (?i:inout|in|out|variadic)

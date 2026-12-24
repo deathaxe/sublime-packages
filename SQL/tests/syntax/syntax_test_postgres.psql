@@ -4549,6 +4549,28 @@ CHECKPOINT (FLUSH_UNLOGGED true, MODE FAST);
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CLOSE statements
+-- ----------------------------------------------------------------------------
+
+-- CLOSE ALL
+CLOSE ALL;
+--^^^^^^^ meta.statement.cursor.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^ constant.language.sql
+
+-- CLOSE <cursor name>
+CLOSE "a";
+--^^^ meta.statement.cursor.sql keyword.other.verb.sql
+--    ^^^ meta.cursor-name.sql
+--       ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CLOSE ALL <cluster statement> (missing terminator)
+CLOSE ALL CLUSTER;
+--    ^^^ constant.language.sql
+--        ^^^^^^^ keyword.other.verb.sql - meta.statement.cursor
+
+-- ----------------------------------------------------------------------------
 -- CLUSTER statements
 -- ----------------------------------------------------------------------------
 
@@ -17282,6 +17304,59 @@ FETCH NEXT c;
 --         ^ meta.cursor-name.sql
 --          ^ punctuation.terminator.statement.sql
 
+-- FETCH [ NEXT | PRIOR | FIRST | LAST ] IN <cursor name>
+FETCH PRIOR IN c;
+--^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.sql
+--          ^^ keyword.other.sql
+--             ^ meta.cursor-name.sql
+
+-- FETCH { ABSOLUTE | RELATIVE } <signed integer> IN <cursor name>
+FETCH RELATIVE -1 IN c;
+--    ^^^^^^^^ keyword.other.sql
+--              ^ constant.numeric.value.sql
+--                ^^ keyword.other.sql
+--                   ^ meta.cursor-name.sql
+
+-- FETCH ALL FROM <cursor name>
+FETCH ALL FROM c;
+--    ^^^ keyword.other.sql
+--        ^^^^ keyword.other.sql
+--             ^ meta.cursor-name.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement
+
+-- FETCH { FORWARD | BACKWARD } [ <signed integer> | ALL ] [ FROM | IN ] <cursor name>
+FETCH FORWARD 10 FROM c;
+--    ^^^^^^^ keyword.other.sql
+--            ^^ constant.numeric.value.sql
+--               ^^^^ keyword.other.sql
+--                    ^ meta.cursor-name.sql
+
+-- FETCH { FORWARD | BACKWARD } [ <signed integer> | ALL ] [ FROM | IN ] <cursor name>
+FETCH BACKWARD ALL c;
+--    ^^^^^^^^ keyword.other.sql
+--             ^^^ keyword.other.sql
+--                 ^ meta.cursor-name.sql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+
+-- FETCH FORWARD FROM <cursor name> INTO <variable name> , ... (PL/pgSQL)
+DO $$ BEGIN FETCH FORWARD FROM c INTO a, b; END $$;
+--                ^^^^^^^ keyword.other.sql
+--                        ^^^^ keyword.other.sql
+--                             ^ meta.cursor-name.sql
+--                               ^^^^ keyword.other.sql
+--                                    ^ variable.other.sql
+--                                       ^ variable.other.sql
+--                                          ^^^ keyword.control.flow.end.sql
+
+-- FETCH IN <cursor name> (named like a direction)
+FETCH IN first;
+--    ^^ keyword.other.sql
+--       ^^^^^ meta.cursor-name.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- IF statements
 -- ----------------------------------------------------------------------------
@@ -18212,6 +18287,32 @@ MERGE INTO ONLY t AS x USING u ON a = b WHEN MATCHED THEN DO NOTHING WHEN NOT MA
 MERGE INTO t USING u ON a = b WHEN MATCHED THEN DO;
 --                                              ^^ keyword.other.sql
 --                                                ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
+-- MOVE statements
+-- ----------------------------------------------------------------------------
+
+-- MOVE FORWARD <signed integer> IN <cursor name>
+MOVE FORWARD 3 IN c;
+--^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                 ^ punctuation.terminator.statement.sql - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^^^^ keyword.other.sql
+--           ^ constant.numeric.value.sql
+--             ^^ keyword.other.sql
+--                ^ meta.cursor-name.sql
+
+-- MOVE <cursor name>
+MOVE c;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql
+--   ^ meta.cursor-name.sql
+--    ^ punctuation.terminator.statement.sql - meta.statement
+
+-- MOVE LAST FROM (incomplete)
+MOVE LAST FROM;
+--   ^^^^ keyword.other.sql
+--        ^^^^ keyword.other.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- PERFORM statements
