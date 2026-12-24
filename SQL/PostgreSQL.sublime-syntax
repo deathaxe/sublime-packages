@@ -4581,7 +4581,31 @@ contexts:
     # branches)
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
     - meta_prepend: true
+    - include: like-unicode-strings
+    - include: pgsql-like-dollar-strings
     - include: pgsql-like-escape-strings
+
+  maybe-like-pattern:
+    # string ~~ E'pattern' (see <like operator>)
+    - meta_prepend: true
+    - include: like-unicode-strings
+    - include: pgsql-like-dollar-strings
+    - include: pgsql-like-escape-strings
+
+  inside-like-single-quoted-string-without-escape:
+    # see <like predicate>
+    # LIKE 'a\_b' (backslash is the default escape character, unlike in the standard;
+    # of ILIKE and SIMILAR TO as well)
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
+    - meta_prepend: true
+    # (the backslash never escapes the quote which ends the string)
+    - match: '{{backslash}}(?!{{single_quote}}){{escaped_character}}'
+      scope: constant.character.escape.sql
+
+  inside-like-unicode-string:
+    - meta_prepend: true
+    - include: pgsql-like-double-backslash-escapes
 
   like-backslash-escape-character:
     # ESCAPE E'\\'
@@ -4596,21 +4620,24 @@ contexts:
         4: punctuation.definition.string.end.sql
       pop: 2
 
-  maybe-like-pattern:
-    # string ~~ E'pattern' (see <like operator>)
-    - meta_prepend: true
-    - include: pgsql-like-escape-strings
+  pgsql-like-dollar-strings:
+    # <like predicate> with a <dollar-quoted string constant> as <pattern>
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: [maybe-like-escape-clause, pgsql-inside-like-dollar-string]
 
-  inside-like-single-quoted-string-without-escape:
-    # see <like predicate>
-    # LIKE 'a\_b' (backslash is the default escape character, unlike in the standard;
-    # of ILIKE and SIMILAR TO as well)
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
-    - meta_prepend: true
-    # (the backslash never escapes the quote which ends the string)
-    - match: '{{backslash}}(?!{{single_quote}}){{escaped_character}}'
+  pgsql-inside-like-dollar-string:
+    # see <dollar-quoted string constant>: no string escapes, only those of the pattern
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.dollar.sql
+    - match: '{{dollar_quote}}(\1){{dollar_quote}}'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - include: string-prototype
+    - match: '{{backslash}}(?!{{dollar_quote}}){{escaped_character}}'
       scope: constant.character.escape.sql
+    - include: like-wildcards
 
   pgsql-like-escape-strings:
     # <like predicate> with an <escape string constant> as <pattern>
@@ -4629,11 +4656,14 @@ contexts:
     - include: single-quoted-string-escapes
     - include: single-quoted-pattern-end
     - include: string-prototype
+    - include: pgsql-like-double-backslash-escapes
+    - include: pgsql-escape-sequences
+    - include: like-wildcards
+
+  pgsql-like-double-backslash-escapes:
     # a backslash or a wildcard which is escaped in the pattern
     - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[%_]
       scope: constant.character.escape.sql
-    - include: pgsql-escape-sequences
-    - include: like-wildcards
 
 ###[ SIMILAR PREDICATES ]######################################################
 
@@ -4642,6 +4672,8 @@ contexts:
     # (backslash is the default <escape character>)
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
     - meta_prepend: true
+    - include: similar-unicode-strings
+    - include: pgsql-similar-dollar-strings
     - include: pgsql-similar-escape-strings
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
@@ -4654,6 +4686,12 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-CLASS-SHORTHAND-ESCAPES-TABLE
     - meta_prepend: true
     - include: pgsql-regexp-shorthand-escapes
+
+  pgsql-similar-dollar-strings:
+    # <similar predicate> with a <dollar-quoted string constant> as <pattern>
+    # (no regular expression highlighting)
+    - match: (?={{dollar_quote}}{{dollar_quote_tag}}{{dollar_quote}})
+      set: [maybe-like-escape-clause, dollar-quoted-string]
 
   pgsql-similar-escape-strings:
     # <similar predicate> with an <escape string constant> as <pattern>

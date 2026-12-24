@@ -694,3 +694,17 @@ SELECT a ~ '{x}({y}|[{z}])', b ~ E'{v}({w}[{u}])' FROM t;
 --                                 ^^^ constant.other.placeholder.test
 --                                     ^^^ constant.other.placeholder.test
 --                                         ^^^ constant.other.placeholder.test
+
+-- <like predicate> with placeholders in Unicode and dollar-quoted <pattern>s
+SELECT a LIKE U&'--/*''{x}%', b LIKE $$--/*{y}%$$ FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                      ^ - meta.statement
+--            ^^^^^^^^^^^^^^ meta.string.like.sql string.quoted.single.sql - comment
+--              ^ punctuation.definition.string.begin.sql
+--                   ^^ constant.character.escape.sql
+--                     ^^^ constant.other.placeholder.test
+--                        ^ constant.other.wildcard.percent.sql
+--                                   ^^^^^^^^^^^^ meta.string.like.sql string.quoted.dollar.sql - comment
+--                                         ^^^ constant.other.placeholder.test
+--                                            ^ constant.other.wildcard.percent.sql

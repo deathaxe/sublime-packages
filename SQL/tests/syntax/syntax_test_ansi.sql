@@ -18798,6 +18798,30 @@ SELECT a LIKE 'x' ESCAPE '''' FROM t;
 --                          ^ punctuation.definition.string.end.sql
 --                            ^^^^ keyword.other.sql
 
+-- <like predicate> with a <Unicode character string literal> as <pattern>
+SELECT a LIKE U&'x\005F%' ESCAPE '!', b LIKE U&'y_' UESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                    ^ - meta.statement
+--            ^^^^^^^^^^^ meta.string.like.sql string.quoted.single.sql
+--            ^^ storage.type.string.sql
+--                ^^^^^ constant.character.escape.sql
+--                     ^ constant.other.wildcard.percent.sql
+--                        ^^^^^^ keyword.operator.comparison.sql
+--                                ^ constant.character.escape.sql
+--                                               ^ constant.other.wildcard.underscore.sql
+--                                                  ^^^^^^^ keyword.other.sql
+--                                                              ^^^^ keyword.other.sql
+
+-- <similar predicate> with a <Unicode character string literal> as <pattern>
+SELECT a SIMILAR TO U&'z' ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ - meta.statement
+--                  ^^ meta.string.sql storage.type.string.sql
+--                        ^^^^^^ keyword.operator.comparison.sql
+--                                ^ constant.character.escape.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

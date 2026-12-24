@@ -19418,6 +19418,55 @@ SELECT a LIKE 'x\%y' ESCAPE E'\\' FROM t;
 --                              ^ punctuation.definition.string.end.sql
 --                                ^^^^ keyword.other.sql
 
+-- <like predicate> with a <Unicode character string literal> as <pattern>
+SELECT a LIKE U&'x\\%y%' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                             ^ - meta.statement
+--            ^^ meta.string.like.sql storage.type.string.sql
+--                ^^^ constant.character.escape.sql
+--                    ^ constant.other.wildcard.percent.sql
+
+-- <like predicate> with a <dollar-quoted string constant> as <pattern>
+SELECT a LIKE $$y_\_$$ ESCAPE '\', b LIKE $t$z%$t$ FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                       ^ - meta.statement
+--            ^^ punctuation.definition.string.begin.sql
+--               ^ constant.other.wildcard.underscore.sql
+--                ^^ constant.character.escape.sql
+--                  ^^ punctuation.definition.string.end.sql
+--                     ^^^^^^ keyword.operator.comparison.sql
+--                                            ^ constant.other.wildcard.percent.sql
+--                                                 ^^^^ keyword.other.sql
+
+-- <similar predicate> with a <dollar-quoted string constant> as <pattern>
+SELECT a SIMILAR TO $$w%$$ ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                          ^ - meta.statement
+--                    ^^ meta.string.sql string.quoted.dollar.sql
+--                         ^^^^^^ keyword.operator.comparison.sql
+--                                 ^ constant.character.escape.sql
+
+-- <like operator> with Unicode and dollar-quoted <pattern>s
+SELECT a ~~ U&'x_', b ~~ $$y%$$ FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
+--          ^^ meta.string.like.sql storage.type.string.sql
+--              ^ constant.other.wildcard.underscore.sql
+--                       ^^^^^^ meta.string.like.sql string.quoted.dollar.sql
+--                          ^ constant.other.wildcard.percent.sql
+
+-- <similar predicate> with a <Unicode character string literal> as <pattern>
+SELECT a SIMILAR TO U&'z' ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ - meta.statement
+--                        ^^^^^^ keyword.operator.comparison.sql
+--                                ^ constant.character.escape.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

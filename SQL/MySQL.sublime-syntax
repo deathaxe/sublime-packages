@@ -5467,34 +5467,6 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set: [maybe-like-escape-clause, mysql-inside-like-double-quoted-string]
 
-  like-backslash-escape-character:
-    # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
-    # ESCAPE "\\"
-    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
-    - meta_prepend: true
-    - match: ({{double_quote}})({{like_escape_backslash}})({{double_quote}})
-      scope: meta.string.escape.sql string.quoted.double.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 2
-
-  maybe-like-escape-character-any:
-    # see <like predicate>
-    - meta_prepend: true
-    - include: mysql-like-double-quoted-escape-character
-
-  mysql-like-double-quoted-escape-character:
-    # ESCAPE "!", ESCAPE ""
-    - match: ({{double_quote}})(?!{{backslash}})([^"])?({{double_quote}})(?!{{double_quote}})
-      scope: meta.string.escape.sql string.quoted.double.sql
-      captures:
-        1: punctuation.definition.string.begin.sql
-        2: constant.character.escape.sql
-        3: punctuation.definition.string.end.sql
-      pop: 1
-
   maybe-like-pattern:
     # see <like predicate>
     - meta_prepend: true
@@ -5529,6 +5501,34 @@ contexts:
       scope: storage.type.sql
     - match: '{{character_set_introducer}}(?=\s*(?:{{single_quote}}|{{double_quote}}|$))'
       scope: meta.string.like.sql storage.modifier.charset.sql
+
+  like-backslash-escape-character:
+    # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
+    # ESCAPE "\\"
+    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
+    - meta_prepend: true
+    - match: ({{double_quote}})({{like_escape_backslash}})({{double_quote}})
+      scope: meta.string.escape.sql string.quoted.double.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 2
+
+  maybe-like-escape-character-any:
+    # see <like predicate>
+    - meta_prepend: true
+    - include: mysql-like-double-quoted-escape-character
+
+  mysql-like-double-quoted-escape-character:
+    # ESCAPE "!", ESCAPE ""
+    - match: ({{double_quote}})(?!{{backslash}})([^"])?({{double_quote}})(?!{{double_quote}})
+      scope: meta.string.escape.sql string.quoted.double.sql
+      captures:
+        1: punctuation.definition.string.begin.sql
+        2: constant.character.escape.sql
+        3: punctuation.definition.string.end.sql
+      pop: 1
 
   mysql-inside-like-double-quoted-string:
     # see <like predicate>

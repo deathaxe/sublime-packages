@@ -7562,6 +7562,87 @@ contexts:
         - inside-like-single-quoted-string-without-escape
     - include: else-pop
 
+  maybe-like-escape-fail:
+    - match: (?=\b(?i:escape)\b)
+      fail: like-predicates
+    - include: else-pop
+
+  maybe-xquery-option-flag-clause:
+    # see <regex like predicate part 2>: FLAG <XQuery option flag>
+    - match: \b(?i:flag)\b
+      scope: keyword.other.sql
+      set: maybe-regexp-flags
+    - include: else-pop
+
+  maybe-xquery-regexp-string:
+    # see <regex like predicate part 2>: <XQuery pattern>
+    # (other kinds of string literals are no patterns to look into)
+    - include: regexp-strings
+    - include: maybe-single-string
+
+  maybe-like-pattern:
+    # a string literal holding a <like predicate> pattern, without ESCAPE clause
+    - include: like-pattern-prefixes
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-like-single-quoted-string-without-escape
+    - include: else-pop
+
+  inside-like-single-quoted-string-without-escape:
+    # hook for escapes of LIKE patterns without ESCAPE clause (default escape characters)
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: inside-like-single-quoted-string
+
+  inside-like-single-quoted-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: like-wildcards
+
+  like-pattern-prefixes:
+    # LIKE N'a%' (see <national character string literal>)
+    - match: \b(?i:n)(?={{single_quote}})
+      scope: meta.string.like.sql storage.type.string.sql
+
+  like-unicode-strings:
+    # <like predicate> with a <Unicode character string literal> as <pattern>
+    # (opt-in; the Unicode escapes do not depend on ESCAPE, hence no branches)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
+    - match: \b((?i:U&))({{single_quote}})
+      captures:
+        1: meta.string.like.sql storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+      set:
+        - maybe-like-escape-clause
+        - maybe-unicode-escape-specifier
+        - inside-like-unicode-string
+
+  inside-like-unicode-string:
+    # see <Unicode escape value>
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: unicode-backslash-escapes
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: like-wildcards
+
+  like-wildcards:
+    # <like predicate> wildcards
+    - include: percent-wildcards
+    - match: '_'
+      scope: constant.other.wildcard.underscore.sql
+
+  single-quoted-pattern-end:
+    # closing quote of pattern strings (LIKE, regexp) scoped by their own
+    # meta_scope; literal strings end with single-quoted-string-end
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+
   maybe-like-escape-clause:
     # see <like predicate>: [ ESCAPE <escape character> ], after patterns whose
     # escapes do not depend on it (no branches)
@@ -7611,64 +7692,6 @@ contexts:
     # ESCAPE N'!' (see <national character string literal>)
     - match: \b(?i:n)(?={{single_quote}})
       scope: meta.string.escape.sql storage.type.string.sql
-
-  maybe-like-escape-fail:
-    - match: (?=\b(?i:escape)\b)
-      fail: like-predicates
-    - include: else-pop
-
-  maybe-xquery-option-flag-clause:
-    # see <regex like predicate part 2>: FLAG <XQuery option flag>
-    - match: \b(?i:flag)\b
-      scope: keyword.other.sql
-      set: maybe-regexp-flags
-    - include: else-pop
-
-  maybe-xquery-regexp-string:
-    # see <regex like predicate part 2>: <XQuery pattern>
-    # (other kinds of string literals are no patterns to look into)
-    - include: regexp-strings
-    - include: maybe-single-string
-
-  maybe-like-pattern:
-    # a string literal holding a <like predicate> pattern, without ESCAPE clause
-    - include: like-pattern-prefixes
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.begin.sql
-      set: inside-like-single-quoted-string-without-escape
-    - include: else-pop
-
-  inside-like-single-quoted-string-without-escape:
-    # hook for escapes of LIKE patterns without ESCAPE clause (default escape characters)
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - include: inside-like-single-quoted-string
-
-  inside-like-single-quoted-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - include: single-quoted-string-escapes
-    - include: single-quoted-pattern-end
-    - include: string-prototype
-    - include: like-wildcards
-
-  like-wildcards:
-    # <like predicate> wildcards
-    - include: percent-wildcards
-    - match: '_'
-      scope: constant.other.wildcard.underscore.sql
-
-  single-quoted-pattern-end:
-    # closing quote of pattern strings (LIKE, regexp) scoped by their own
-    # meta_scope; literal strings end with single-quoted-string-end
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.end.sql
-      pop: 1
-
-  like-pattern-prefixes:
-    # LIKE N'a%' (see <national character string literal>)
-    - match: \b(?i:n)(?={{single_quote}})
-      scope: meta.string.like.sql storage.type.string.sql
 
 ###[ SIMILAR PREDICATES ]######################################################
 
@@ -7896,6 +7919,12 @@ contexts:
   similar-backslash-escapes:
     - include: like-backslash-escapes
     - include: like-backslash-escape-before-quote-symbol
+
+  similar-unicode-strings:
+    # <similar predicate> with a <Unicode character string literal> as <pattern>
+    # (opt-in; no regular expression highlighting)
+    - match: (?=\b(?i:U&){{single_quote}})
+      set: [maybe-like-escape-clause, single-quoted-unicode-string]
 
 ###[ SIMILAR SUBSTRING CLAUSES ]###############################################
 

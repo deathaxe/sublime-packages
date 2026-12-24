@@ -1174,6 +1174,18 @@ contexts:
         - maybe-column-name-list
         - maybe-by-keyword
 
+###[ LIKE PREDICATES ]#########################################################
+
+  maybe-like-string-not-followed-by-escape:
+    - meta_prepend: true
+    - include: like-unicode-strings
+
+###[ SIMILAR PREDICATES ]######################################################
+
+  maybe-similar-string-not-followed-by-escape:
+    - meta_prepend: true
+    - include: similar-unicode-strings
+
 ###[ AS CLAUSES ]##############################################################
 
   maybe-as-table-name-clause:
