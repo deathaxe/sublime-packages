@@ -5522,9 +5522,13 @@ contexts:
   like-pattern-prefixes:
     # LIKE BINARY 'A%' (cast operator, see <like predicate>)
     # https://dev.mysql.com/doc/refman/26.10/en/cast-functions.html#operator_binary
+    # LIKE _utf8mb4'A%' (see <character set introducer>)
+    # https://dev.mysql.com/doc/refman/26.10/en/charset-introducer.html
     - meta_prepend: true
     - match: \b(?i:binary)\b
       scope: storage.type.sql
+    - match: '{{character_set_introducer}}(?=\s*(?:{{single_quote}}|{{double_quote}}|$))'
+      scope: meta.string.like.sql storage.modifier.charset.sql
 
   mysql-inside-like-double-quoted-string:
     # see <like predicate>

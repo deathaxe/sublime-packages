@@ -24381,6 +24381,30 @@ SELECT a FROM t WHERE b LIKE 'x' ESCAPE "^" AND c LIKE 'y' ESCAPE "#";
 --                                                                ^ punctuation.definition.string.begin.sql
 --                                                                  ^ punctuation.definition.string.end.sql
 
+-- <like predicate> with a <character set introducer>
+SELECT a LIKE _utf8mb4'x%', b LIKE _latin1 'y_' ESCAPE '!', c LIKE _binary"z%" FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                   ^ - meta.statement
+--            ^^^^^^^^^^^^ meta.string.like.sql
+--            ^^^^^^^^ storage.modifier.charset.sql
+--                      ^ constant.other.wildcard.percent.sql
+--                                 ^^^^^^^ meta.string.like.sql storage.modifier.charset.sql
+--                                           ^ constant.other.wildcard.underscore.sql
+--                                              ^^^^^^ keyword.operator.comparison.sql
+--                                                      ^ constant.character.escape.sql
+--                                                                 ^^^^^^^ storage.modifier.charset.sql
+--                                                                          ^ constant.other.wildcard.percent.sql
+SELECT a LIKE _utf8mb4
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--            ^^^^^^^^ storage.modifier.charset.sql
+    'x%' FROM t;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^ meta.statement.select.sql
+--             ^ - meta.statement
+--    ^ constant.other.wildcard.percent.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
