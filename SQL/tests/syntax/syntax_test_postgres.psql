@@ -14071,6 +14071,13 @@ MAPPING
 ;
 -- <- punctuation.terminator.statement.sql - meta.statement - meta.user-mapping
 
+-- CREATE USER MAPPING FOR USER SERVER <server name>
+CREATE USER MAPPING FOR USER SERVER s;
+--                  ^^^ keyword.other.sql
+--                      ^^^^ meta.user-mapping.sql support.function.user.sql - meta.role-name
+--                           ^^^^^^ keyword.other.noun.sql
+--                                  ^ meta.other-name.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------

@@ -1662,7 +1662,15 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createusermapping.html
     - match: \b(?i:for)\b
       scope: keyword.other.sql
-      push: expect-grantee
+      push: pgsql-expect-user-mapping-user
+
+  pgsql-expect-user-mapping-user:
+    - meta_include_prototype: false
+    # (USER is an alias of CURRENT_USER)
+    - match: \b(?i:user)\b
+      scope: support.function.user.sql
+      pop: 1
+    - include: expect-grantee
 
   pgsql-user-mapping-meta:
     - meta_include_prototype: false

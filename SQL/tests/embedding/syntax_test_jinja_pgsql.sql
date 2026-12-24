@@ -1430,3 +1430,9 @@ CREATE AGGREGATE a ({{ t }}, u{{ e }}/* c */) (sfunc = f);
 --                            ^^ support.type.sql
 --                                   ^^ comment.block.sql - support
 --                                             ^^^^^ variable.parameter.sql
+
+-- CREATE USER MAPPING FOR <role name> SERVER <server name> (interpolated role name)
+CREATE USER MAPPING FOR {{ u }} SERVER s;
+--                      ^^ meta.user-mapping.sql meta.role-name.sql
+--                              ^^^^^^ keyword.other.noun.sql - meta.role-name
+--                                     ^ meta.other-name.sql
