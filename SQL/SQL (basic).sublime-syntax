@@ -8862,7 +8862,8 @@ contexts:
     - include: else-pop
 
   key-value-separators:
-    - match: ':'
+    # (no cast operator, e.g. JSON_OBJECT('a': b::int))
+    - match: ':(?!:)'
       scope: punctuation.separator.key-value.sql
 
   maybe-json-clause-keyword:

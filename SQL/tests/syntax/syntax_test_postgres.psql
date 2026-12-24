@@ -26178,6 +26178,21 @@ SELECT mode() WITHIN GROUP (ORDER BY x), mode FROM t;
 --            ^^^^^^ keyword.other.sql
 --                                       ^^^^ meta.column-name.sql - support
 
+-- SELECT JSON_OBJECT ( <expression> : <expression> :: <data type> , ... )
+SELECT JSON_OBJECT('a': b::int, c::text: 1);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                         ^ - meta.statement - meta.function-call - meta.group
+--                    ^ punctuation.separator.key-value.sql
+--                       ^^ keyword.operator.cast.psql
+--                         ^^^ storage.type.sql
+--                               ^^ keyword.operator.cast.psql
+--                                 ^^^^ storage.type.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
