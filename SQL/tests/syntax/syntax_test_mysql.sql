@@ -24343,6 +24343,19 @@ SELECT a FROM t GROUP BY INTERVAL (1) YEAR;
 --                                ^ punctuation.section.group.begin.sql
 --                                    ^^^^ keyword.other.unit.sql
 
+-- <like predicate> (\\% and \\_ are literal with the default escape character)
+SELECT a FROM t WHERE b LIKE 'x\\%y\\\\%' AND c LIKE "\\_\\\\_" AND d LIKE '\\%' ESCAPE '\\';
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                          ^ - meta.statement
+--                             ^^^ constant.character.escape.sql
+--                                 ^^^^ constant.character.escape.sql
+--                                     ^ constant.other.wildcard.percent.sql
+--                                                    ^^^ constant.character.escape.sql
+--                                                       ^^^^ constant.character.escape.sql
+--                                                           ^ constant.other.wildcard.underscore.sql
+--                                                                          ^^^ constant.character.escape.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

@@ -5420,6 +5420,11 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
+  inside-like-single-quoted-string-slash-escape:
+    # see <like predicate>
+    - meta_prepend: true
+    - include: mysql-like-double-backslash-escapes
+
   maybe-like-string-not-followed-by-escape:
     # see <like predicate>: LIKE "x%" (a string literal unless ANSI_QUOTES is set;
     # taken here, else a select list reads it as column alias)
@@ -5469,6 +5474,7 @@ contexts:
     # LIKE 'a\_b' (backslash is the default escape character)
     # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
     - meta_prepend: true
+    - include: mysql-like-double-backslash-escapes
     - include: string-escapes
 
   inside-like-single-quoted-string:
@@ -5491,8 +5497,17 @@ contexts:
     # see <like predicate>
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.double.sql
+    - include: mysql-like-double-backslash-escapes
     - include: mysql-inside-double-quoted-string
     - include: like-wildcards
+
+  mysql-like-double-backslash-escapes:
+    # the string literal reads \\ as a backslash, which escapes a following wildcard;
+    # \\\\ is an escaped backslash of the pattern
+    - match: (?:{{backslash}}){4}
+      scope: constant.character.escape.sql
+    - match: (?:{{backslash}}){2}[%_]
+      scope: constant.character.escape.sql
 
 ###[ CHARACTER SET CLAUSES ]###################################################
 
