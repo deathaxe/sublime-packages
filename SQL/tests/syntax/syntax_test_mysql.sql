@@ -5533,6 +5533,111 @@ ALTER MATERIALIZED;
 --                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ANALYZE statements
+-- ----------------------------------------------------------------------------
+
+-- ANALYZE [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE <table name> [ , <table name> ]
+ANALYZE TABLE t1, db.t2;
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--                     ^ - meta.statement
+--      ^^^^^ keyword.other.noun.sql
+--            ^^ meta.table-name.sql
+--              ^ punctuation.separator.sequence.sql
+--                ^^^^^ meta.table-name.sql
+--                  ^ punctuation.accessor.dot.sql
+ANALYZE NO_WRITE_TO_BINLOG TABLE t;
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--                                ^ - meta.statement
+--      ^^^^^^^^^^^^^^^^^^ storage.modifier.mysql
+--                               ^ meta.table-name.sql
+ANALYZE LOCAL
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^^^^^^^ meta.statement.analyze.sql
+--      ^^^^^ storage.modifier.mysql
+    TABLE
+-- <- meta.statement.analyze.sql
+-- ^^^^^^ meta.statement.analyze.sql
+--  ^^^^^ keyword.other.noun.sql
+    t;
+-- <- meta.statement.analyze.sql
+-- ^^ meta.statement.analyze.sql
+--   ^ punctuation.terminator.statement.sql - meta.statement
+--  ^ meta.table-name.sql
+
+-- ANALYZE TABLE <table name> UPDATE HISTOGRAM ON <column name> [ , ... ] [ WITH <unsigned integer> BUCKETS ] [ { MANUAL | AUTO } UPDATE ]
+ANALYZE TABLE t UPDATE HISTOGRAM ON c1, c2 WITH 16 BUCKETS AUTO UPDATE;
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--                                                                    ^ - meta.statement
+--              ^^^^^^ keyword.other.verb.sql
+--                     ^^^^^^^^^ keyword.other.noun.sql
+--                               ^^ keyword.other.sql
+--                                  ^^ meta.column-name.sql
+--                                    ^ punctuation.separator.sequence.sql
+--                                      ^^ meta.column-name.sql
+--                                         ^^^^ keyword.other.sql
+--                                              ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                 ^^^^^^^ keyword.other.sql
+--                                                         ^^^^ storage.modifier.mysql
+--                                                              ^^^^^^ storage.modifier.mysql
+
+-- ANALYZE TABLE <table name> UPDATE HISTOGRAM ON <column name> USING DATA <string literal>
+ANALYZE TABLE t UPDATE
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--              ^^^^^^ keyword.other.verb.sql
+    HISTOGRAM ON c1 USING DATA '{}';
+-- <- meta.statement.analyze.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--                                 ^ - meta.statement
+--  ^^^^^^^^^ keyword.other.noun.sql
+--               ^^ meta.column-name.sql
+--                  ^^^^^ keyword.other.sql
+--                        ^^^^ keyword.other.sql
+
+-- ANALYZE TABLE <table name> DROP HISTOGRAM ON <column name> [ , ... ]
+ANALYZE TABLE t DROP
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--              ^^^^ keyword.other.verb.sql
+    HISTOGRAM ON c1, c2;
+-- <- meta.statement.analyze.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--                     ^ - meta.statement
+--  ^^^^^^^^^ keyword.other.noun.sql
+
+-- ANALYZE (incomplete)
+ANALYZE TABLE;
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^^^^^^^ meta.statement.analyze.sql
+--           ^ punctuation.terminator.statement.sql - meta.statement
+ANALYZE;
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.analyze.sql
+--     ^ punctuation.terminator.statement.sql - meta.statement
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- ANALYZE TABLE (incomplete histogram options)
+ANALYZE TABLE t UPDATE HISTOGRAM ON c AUTO;
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--                                        ^ punctuation.terminator.statement.sql - meta.statement
+--                                    ^^^^ storage.modifier.mysql
+ANALYZE TABLE t UPDATE
+-- <- meta.statement.analyze.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
+--              ^^^^^^ keyword.other.verb.sql
+    ;
+-- <- meta.statement.analyze.sql
+-- ^ meta.statement.analyze.sql
+--  ^ punctuation.terminator.statement.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- BEGIN statements
 -- ----------------------------------------------------------------------------
 

@@ -27,6 +27,7 @@ contexts:
     - include: mysql-rename-statement
     - include: mysql-replication-statement
     - include: mysql-show-statement
+    - include: mysql-table-maintenance-statement
     - include: deallocate-statement
     - include: get-statement
     - include: prepare-statement
@@ -3443,6 +3444,61 @@ contexts:
     # <get statement> ::= <get diagnostics statement>
     - meta_prepend: true
     - include: get-diagnostics-branch
+
+###[ TABLE MAINTENANCE STATEMENTS ]############################################
+
+  mysql-table-maintenance-statement:
+    # <analyze table statement> ::= ANALYZE [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE <table name>
+    #   [ , ... ] [ <histogram option> ]
+    # https://dev.mysql.com/doc/refman/26.10/en/analyze-table.html
+    - match: \b(?i:analyze)\b
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-analyze-statement
+        - mysql-maybe-maintenance-target
+
+  mysql-inside-analyze-statement:
+    # <analyze statement> ::= <analyze table statement>
+    # <histogram option> ::=
+    #     UPDATE HISTOGRAM ON <column name> [ , ... ] [ WITH <unsigned integer> BUCKETS ]
+    #       [ { MANUAL | AUTO } UPDATE ]
+    #   | UPDATE HISTOGRAM ON <column name> USING DATA <string literal>
+    #   | DROP HISTOGRAM ON <column name> [ , ... ]
+    # https://dev.mysql.com/doc/refman/26.10/en/analyze-table.html
+    - meta_scope: meta.statement.analyze.sql
+    - match: \b(?i:update|drop)\b(?=\s+(?i:histogram)\b|\s*$)
+      scope: keyword.other.verb.sql
+      push: mysql-maybe-histogram-keyword
+    - match: \b(?i:manual|auto)\b
+      scope: storage.modifier.mysql
+      push: mysql-maybe-auto-update-keyword
+    - match: \b(?i:on|with|buckets|using|data)\b
+      scope: keyword.other.sql
+    - include: pop-before-statement-end
+    - include: sql-fragments
+
+  mysql-maybe-auto-update-keyword:
+    - match: \b(?i:update)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-histogram-keyword:
+    - match: \b(?i:histogram)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
+
+  mysql-maybe-maintenance-target:
+    # [ NO_WRITE_TO_BINLOG | LOCAL ] TABLE <table name> [ , ... ]
+    - match: \b(?i:no_write_to_binlog|local)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:tables?)\b
+      scope: keyword.other.noun.sql
+      set:
+        - maybe-table-name-sequence
+        - expect-table-name
+    - include: else-pop
 
 ###[ TRANSACTION STATEMENTS ]##################################################
 
