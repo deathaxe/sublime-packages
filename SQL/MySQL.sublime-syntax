@@ -5443,13 +5443,26 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.double.sql
     - match: '{{mysql_like_double_quoted_custom_escape_character}}(?:(?={{string_escape}}|(?:{{double_quote}}){2})|(?!{{double_quote}}).)'
       scope: constant.character.escape.sql
-    - include: mysql-inside-double-quoted-string
-    - include: like-wildcards
+    - include: mysql-inside-like-double-quoted-string
 
   inside-like-single-quoted-string-slash-escape:
     # see <like predicate>
     - meta_prepend: true
     - include: like-double-backslash-escapes
+
+  maybe-like-string-unknown-escape:
+    - meta_prepend: true
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-like-double-quoted-string
+
+  mysql-inside-like-double-quoted-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.double.sql
+    # (\% and \_ keep their backslash, see inside-like-single-quoted-string)
+    - match: '{{backslash}}(?=[%_])'
+    - include: mysql-inside-double-quoted-string
+    - include: like-wildcards
 
   maybe-like-pattern:
     # see <like predicate>: LIKE "x%" (a string literal unless ANSI_QUOTES is set;
@@ -5458,7 +5471,7 @@ contexts:
     - meta_prepend: true
     - match: '{{double_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set: mysql-inside-like-double-quoted-string
+      set: mysql-inside-like-double-quoted-string-without-escape
 
   inside-like-single-quoted-string-without-escape:
     # see <like predicate>
@@ -5488,7 +5501,7 @@ contexts:
     - match: '{{character_set_introducer}}(?=\s*(?:{{single_quote}}|{{double_quote}}|$))'
       scope: meta.string.like.sql storage.modifier.charset.sql
 
-  mysql-inside-like-double-quoted-string:
+  mysql-inside-like-double-quoted-string-without-escape:
     # see <like predicate>
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.double.sql
@@ -5927,6 +5940,7 @@ contexts:
     - include: string-prototype
     - include: regexp-set-double-backslash-escapes
     - include: mysql-pop-before-double-quote
+    - include: regexp-set-subtractions
     - include: regexp-set-content
 
   mysql-pop-before-double-quote:

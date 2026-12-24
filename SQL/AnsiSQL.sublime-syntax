@@ -1180,11 +1180,19 @@ contexts:
     - meta_prepend: true
     - include: like-custom-escape-unicode-strings
 
+  maybe-like-string-unknown-escape:
+    - meta_prepend: true
+    - include: like-unknown-escape-unicode-strings
+
   maybe-like-pattern:
     - meta_prepend: true
     - include: like-unicode-strings
 
 ###[ SIMILAR PREDICATES ]######################################################
+
+  maybe-similar-string-unknown-escape:
+    - meta_prepend: true
+    - include: similar-unicode-strings
 
   maybe-similar-string:
     - meta_prepend: true

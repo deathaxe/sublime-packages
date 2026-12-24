@@ -795,6 +795,46 @@ SELECT a LIKE E'{x}!_' ESCAPE '!', b LIKE $${y}~_$$ ESCAPE '~', c LIKE '{z}#_' E
 --                                                                      ^^^ constant.other.placeholder.test
 --                                                                         ^^ constant.character.escape.sql
 
+-- <like predicate> and <similar predicate> with placeholders beside an unknown <escape character>
+SELECT a LIKE E'{x}\\_' ESCAPE 'x', b LIKE $${y}\_$$ ESCAPE 'x', c SIMILAR TO $${z}({u}[{v}])$$ ESCAPE 'x', d SIMILAR TO E'{w}({r}[{s}])' ESCAPE 'x' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^^^^^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                     ^^^^^^^^ meta.statement.select.sql - meta.string
+--                             ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                         ^^^^^^^^^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                                  ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                          ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                            ^^^^^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                                                                 ^^^^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql - meta.set
+--                                                                                     ^^^^^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                                                                          ^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql - meta.set
+--                                                                                           ^^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                                                                             ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                     ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                       ^^^^^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                                                                                                            ^^^^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql - meta.set
+--                                                                                                                                ^^^^^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                                                                                                                     ^ meta.statement.select.sql meta.string.like.sql meta.group.regexp.sql - meta.set
+--                                                                                                                                      ^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                                                                                                                       ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                                               ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                                                                                  ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                                                         ^ - meta.statement
+--              ^^^ constant.other.placeholder.test
+--                   ^ constant.other.wildcard.underscore.sql
+--                                           ^^^ constant.other.placeholder.test
+--                                               ^ constant.other.wildcard.underscore.sql
+--                                                                              ^^^ constant.other.placeholder.test
+--                                                                                  ^^^ constant.other.placeholder.test
+--                                                                                      ^^^ constant.other.placeholder.test
+--                                                                                                                         ^^^ constant.other.placeholder.test
+--                                                                                                                             ^^^ constant.other.placeholder.test
+--                                                                                                                                 ^^^ constant.other.placeholder.test
+
 -- <block> with placeholders in << <label name> >>, unquoted and delimited
 DO $$ BEGIN <<l_{x}>> LOOP EXIT; END LOOP; <<"a {y}">> LOOP EXIT; END LOOP; END $$;
 --          ^^^^^^^^^ entity.name.label.sql

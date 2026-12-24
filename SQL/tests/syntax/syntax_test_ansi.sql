@@ -15438,6 +15438,76 @@ SELECT * FROM t WHERE a SIMILAR TO 'b$(c(d$)[e$]f])|$$' ESCAPE '$' AND g SIMILAR
 --                                                                                                                                ^ constant.other.wildcard.percent.sql
 --                                                                                                                                           ^ string.quoted.single.sql constant.character.escape.sql
 
+-- <similar predicate>: without ESCAPE clause no character escapes, in sets neither; a set holds
+--   no other one
+SELECT a SIMILAR TO 'b\d[\d]' , c SIMILAR TO 'd!%[\d!]]' ESCAPE '!', e SIMILAR TO '[f-g-[\d]]' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                  ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                      ^^^^ meta.statement.select.sql meta.string.like.sql meta.set.regexp.sql - meta.group
+--                          ^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                           ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                           ^^^^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                               ^^^^^^ meta.statement.select.sql meta.string.like.sql meta.set.regexp.sql - meta.group
+--                                                     ^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                                      ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                              ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                 ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                ^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                                                                 ^^^^^^^^^ meta.statement.select.sql meta.string.like.sql meta.set.regexp.sql - meta.group
+--                                                                                          ^^ meta.statement.select.sql meta.string.like.sql - meta.group - meta.set
+--                                                                                            ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                   ^ - meta.statement
+--                    ^^ string.quoted.single.sql - constant - keyword
+--                      ^ punctuation.definition.set.begin.regexp.sql
+--                       ^^ string.quoted.single.sql - constant - keyword
+--                         ^ punctuation.definition.set.end.regexp.sql
+--                                             ^^ constant.character.escape.sql
+--                                                ^^ string.quoted.single.sql - constant - keyword
+--                                                  ^^ constant.character.escape.sql
+--                                                    ^ punctuation.definition.set.end.regexp.sql
+--                                                                                 ^ punctuation.definition.set.begin.regexp.sql
+--                                                                                       ^^ string.quoted.single.sql - constant - keyword
+--                                                                                         ^ punctuation.definition.set.end.regexp.sql
+--                                                                                          ^ string.quoted.single.sql - punctuation
+
+-- <like predicate>, whose ESCAPE clause names no character of the <Unicode character string literal>
+SELECT a LIKE U&'b%\\_\0041' ESCAPE 'x' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                          ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                  ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                     ^^^^^^^ meta.statement.select.sql - meta.string
+--                                            ^ - meta.statement
+--                ^ constant.other.wildcard.percent.sql
+--                 ^^ constant.character.escape.sql
+--                   ^ constant.other.wildcard.underscore.sql - constant.character
+--                    ^^^^^ constant.character.escape.sql
+--                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                   ^ constant.character.escape.sql
+
+-- (UESCAPE names the escape character of the string literal, ESCAPE that of the <pattern>)
+SELECT a LIKE U&'b%?0041_' UESCAPE '?' ESCAPE 'x' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                        ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                 ^^^ meta.statement.select.sql meta.string.sql - meta.string.like - meta.string.escape
+--                                    ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                            ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                               ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                      ^ - meta.statement
+--            ^^ string.quoted.single.sql storage.type.string.sql
+--              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                ^ constant.other.wildcard.percent.sql
+--                      ^ constant.other.wildcard.underscore.sql
+--                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                         ^^^^^^^ keyword.other.sql
+--                                     ^^^^^^ keyword.operator.comparison.sql
+--                                             ^ constant.character.escape.sql
+--                                                ^^^^ keyword.other.sql
+
 -- <similar predicate> without ESCAPE: a backslash is no <escape character>
 SELECT * FROM t WHERE a SIMILAR TO '(\)\%' AND b NOT SIMILAR TO N'(c)_';
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp

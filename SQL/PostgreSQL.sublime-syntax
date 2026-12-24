@@ -4662,11 +4662,7 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - match: '{{pgsql_like_escape_string_custom_escape_character}}(?:(?={{backslash}}|(?:{{single_quote}}){2})|(?!{{single_quote}}).)'
       scope: constant.character.escape.sql
-    - include: single-quoted-string-escapes
-    - include: single-quoted-pattern-end
-    - include: string-prototype
-    - include: pgsql-escape-sequences
-    - include: like-wildcards
+    - include: pgsql-inside-like-escape-string
 
   maybe-like-escape-keyword:
     # see <from pattern clause> (after other patterns only ESCAPE leads here, so that the FOR
@@ -4678,6 +4674,19 @@ contexts:
     - match: ','
       scope: punctuation.separator.arguments.sql
       pop: 1
+
+  maybe-like-string-unknown-escape:
+    # (see maybe-like-pattern)
+    - meta_prepend: true
+    - include: like-unknown-escape-unicode-strings
+    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: pgsql-inside-like-dollar-string
+    - match: \b((?i:E))({{single_quote}})
+      captures:
+        1: storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+      set: pgsql-inside-like-escape-string
 
   maybe-like-string-not-followed-by-escape:
     # <like predicate> ::= <expression> [ NOT ] LIKE <pattern> [ ESCAPE <escape character> ]
@@ -4714,18 +4723,23 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set: pgsql-inside-like-dollar-string
+      set: pgsql-inside-like-dollar-string-without-escape
+
+  pgsql-inside-like-dollar-string-without-escape:
+    # see <dollar-quoted string constant>: no string escapes, only those of the pattern
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.dollar.sql
+    - match: '{{backslash}}(?!{{dollar_quote}}){{escaped_character}}'
+      scope: constant.character.escape.sql
+    - include: pgsql-inside-like-dollar-string
 
   pgsql-inside-like-dollar-string:
-    # see <dollar-quoted string constant>: no string escapes, only those of the pattern
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.dollar.sql
     - match: '{{dollar_quote}}(\1){{dollar_quote}}'
       scope: punctuation.definition.string.end.sql
       pop: 1
     - include: string-prototype
-    - match: '{{backslash}}(?!{{dollar_quote}}){{escaped_character}}'
-      scope: constant.character.escape.sql
     - include: like-wildcards
 
   pgsql-like-escape-strings:
@@ -4735,17 +4749,23 @@ contexts:
       captures:
         1: storage.type.string.sql
         2: punctuation.definition.string.begin.sql
-      set: pgsql-inside-like-escape-string
+      set: pgsql-inside-like-escape-string-without-escape
 
-  pgsql-inside-like-escape-string:
+  pgsql-inside-like-escape-string-without-escape:
     # E'a\\_%': string escapes apply first, then those of the pattern
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: like-double-backslash-escapes
+    - include: pgsql-inside-like-escape-string
+
+  pgsql-inside-like-escape-string:
+    # (escapes of the string literal only)
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - include: single-quoted-string-escapes
     - include: single-quoted-pattern-end
     - include: string-prototype
-    - include: like-double-backslash-escapes
     - include: pgsql-escape-sequences
     - include: like-wildcards
 
@@ -4881,11 +4901,8 @@ contexts:
   pgsql-inside-similar-dollar-string-set-custom-escape:
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
-    - include: regexp-set-end
-    - include: pgsql-pop-before-dollar-quote
-    - include: string-prototype
     - include: pgsql-similar-dollar-string-custom-escapes
-    - include: regexp-set-content
+    - include: pgsql-inside-similar-dollar-string-set
 
   pgsql-similar-dollar-string-custom-escapes:
     # see similar-custom-escapes
@@ -4913,7 +4930,6 @@ contexts:
     - match: '{{pgsql_similar_escape_string_custom_escape_character}}{{double_quote}}'
       scope: punctuation.separator.capture.regexp.sql
     - include: pgsql-similar-escape-string-custom-escapes
-    - include: pgsql-escape-sequences
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
       push: pgsql-inside-similar-escape-string-group-custom-escape
@@ -4922,7 +4938,7 @@ contexts:
         1: punctuation.definition.set.begin.regexp.sql
         2: keyword.operator.logical.regexp.sql
       push: pgsql-inside-similar-escape-string-set-custom-escape
-    - include: inside-similar-single-quoted-string
+    - include: pgsql-inside-similar-escape-string
 
   pgsql-inside-similar-escape-string-group-custom-escape:
     - meta_include_prototype: false
@@ -4935,8 +4951,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
     - include: pgsql-similar-escape-string-custom-escapes
-    - include: pgsql-escape-sequences
-    - include: inside-regexp-set
+    - include: pgsql-inside-similar-escape-string-set
 
   pgsql-similar-escape-string-custom-escapes:
     # see similar-custom-escapes
@@ -4969,6 +4984,82 @@ contexts:
     - match: \^{{regexp_character_escapes}}
       scope: constant.character.escape.sql
 
+  maybe-similar-string-unknown-escape:
+    # (see maybe-similar-string)
+    - meta_prepend: true
+    - include: similar-unicode-strings
+    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: pgsql-inside-similar-dollar-string
+    - match: \b((?i:E))({{single_quote}})
+      captures:
+        1: storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+      set: pgsql-inside-similar-escape-string
+
+  pgsql-inside-similar-dollar-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.dollar.sql
+    - match: '{{dollar_quote}}(\1){{dollar_quote}}'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - include: pgsql-similar-dollar-string-content
+
+  pgsql-similar-dollar-string-content:
+    - include: string-prototype
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push: pgsql-inside-similar-dollar-string-group
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: pgsql-inside-similar-dollar-string-set
+    - include: similar-regexp-content
+
+  pgsql-inside-similar-dollar-string-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pgsql-pop-before-dollar-quote
+    - include: pgsql-similar-dollar-string-content
+
+  pgsql-inside-similar-dollar-string-set:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: regexp-set-end
+    - include: pgsql-pop-before-dollar-quote
+    - include: string-prototype
+    - include: regexp-set-content
+
+  pgsql-inside-similar-escape-string:
+    # (escapes of the string literal only)
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: pgsql-escape-sequences
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push: pgsql-inside-similar-escape-string-group
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: pgsql-inside-similar-escape-string-set
+    - include: inside-similar-single-quoted-string
+
+  pgsql-inside-similar-escape-string-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pop-before-pattern-end
+    - include: pgsql-inside-similar-escape-string
+
+  pgsql-inside-similar-escape-string-set:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: pgsql-escape-sequences
+    - include: inside-similar-regexp-set
+
   maybe-similar-string:
     # see <similar predicate>
     # (backslash is the default <escape character>)
@@ -4992,9 +5083,9 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set: pgsql-inside-similar-dollar-string
+      set: pgsql-inside-similar-dollar-string-backslash-escape
 
-  pgsql-inside-similar-dollar-string:
+  pgsql-inside-similar-dollar-string-backslash-escape:
     # see <similar predicate>
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.dollar.sql
@@ -5002,26 +5093,26 @@ contexts:
       scope: punctuation.definition.string.end.sql
       pop: 1
     - include: string-prototype
-    - include: pgsql-similar-dollar-string-content
+    - include: pgsql-similar-dollar-string-backslash-escape-content
 
-  pgsql-similar-dollar-string-content:
+  pgsql-similar-dollar-string-backslash-escape-content:
     - match: '{{backslash}}{{double_quote}}'
       scope: punctuation.separator.capture.regexp.sql
     - include: pgsql-dollar-string-pattern-escapes
     - include: regexp-escapes
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
-      push: pgsql-inside-similar-dollar-string-group
+      push: pgsql-inside-similar-dollar-string-group-backslash-escape
     - include: pgsql-regexp-dollar-string-sets
     - include: similar-regexp-content
 
-  pgsql-inside-similar-dollar-string-group:
+  pgsql-inside-similar-dollar-string-group-backslash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
     - include: regexp-group-end
     - include: pgsql-pop-before-dollar-quote
     - include: string-prototype
-    - include: pgsql-similar-dollar-string-content
+    - include: pgsql-similar-dollar-string-backslash-escape-content
 
   pgsql-similar-escape-strings:
     # <similar predicate> with an <escape string constant> as <pattern>
@@ -5030,9 +5121,9 @@ contexts:
       captures:
         1: storage.type.string.sql
         2: punctuation.definition.string.begin.sql
-      set: pgsql-inside-similar-escape-string
+      set: pgsql-inside-similar-escape-string-backslash-escape
 
-  pgsql-inside-similar-escape-string:
+  pgsql-inside-similar-escape-string-backslash-escape:
     # see <similar predicate>
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.single.sql
@@ -5041,16 +5132,16 @@ contexts:
     - include: regexp-double-backslash-escapes
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
-      push: pgsql-inside-similar-escape-string-group
+      push: pgsql-inside-similar-escape-string-group-backslash-escape
     - include: regexp-escape-string-sets
     - include: inside-similar-single-quoted-string
 
-  pgsql-inside-similar-escape-string-group:
+  pgsql-inside-similar-escape-string-group-backslash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
     - include: regexp-group-end
     - include: pop-before-pattern-end
-    - include: pgsql-inside-similar-escape-string
+    - include: pgsql-inside-similar-escape-string-backslash-escape
 
 ###[ FROM PATTERN CLAUSES ]####################################################
 

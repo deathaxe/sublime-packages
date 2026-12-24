@@ -7512,6 +7512,13 @@ contexts:
         - like-escape-character-slash
         - maybe-like-escape-keyword
         - inside-like-single-quoted-string-slash-escape
+    # (the default escapes of other string literals)
+    - match: (?={{pattern_string_begin}})
+      set:
+        - like-else-fail
+        - like-escape-character-slash
+        - maybe-like-escape-keyword
+        - maybe-like-pattern
     - include: like-else-fail
 
   inside-like-single-quoted-string-slash-escape:
@@ -7542,21 +7549,13 @@ contexts:
     - include: else-pop
 
   maybe-like-string-followed-by-unknown-escape:
+    # (no escapes of the <pattern>, not even the default ones, which ESCAPE replaces)
     - include: like-pattern-prefixes
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.begin.sql
+    - match: (?={{pattern_string_begin}})
       set:
         - maybe-like-escape-character-any
         - maybe-like-escape-keyword
-        - inside-like-single-quoted-string
-    # (other string literals keep their default escapes)
-    - match: (?={{pattern_string_begin}})
-      set:
-        # (see maybe-like-escape-clause)
-        - immediately-pop
-        - maybe-like-escape-clause-character
-        - maybe-like-escape-keyword
-        - maybe-like-pattern
+        - maybe-like-string-unknown-escape
     - include: else-pop
 
   maybe-like-escape-keyword:
@@ -7565,6 +7564,23 @@ contexts:
       scope: keyword.operator.comparison.sql
       pop: 1
     - include: else-pop
+
+  maybe-like-string-unknown-escape:
+    # the <pattern> without its escapes (dialects add other string literals)
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-like-single-quoted-string
+    - include: else-pop
+
+  like-unknown-escape-unicode-strings:
+    # see like-unicode-strings and maybe-like-string-unknown-escape
+    - match: \b((?i:U&))({{single_quote}})
+      captures:
+        1: storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+      set:
+        - maybe-unicode-escape-specifier
+        - inside-like-unicode-string
 
   maybe-like-string-not-followed-by-escape:
     # (includes the prototype: comments before the <pattern>, in every branch)
@@ -7610,7 +7626,7 @@ contexts:
 
   like-unicode-strings:
     # <like predicate> with a <Unicode character string literal> as <pattern>
-    # (opt-in, as like-custom-escape-unicode-strings)
+    # (opt-in, as like-custom-escape-unicode-strings and like-unknown-escape-unicode-strings)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
     - match: \b((?i:U&))({{single_quote}})
       captures:
@@ -7831,7 +7847,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
     - include: similar-custom-escapes
-    - include: inside-regexp-set
+    - include: inside-similar-regexp-set
 
   inside-similar-group-custom-escape:
     - meta_include_prototype: false
@@ -7875,7 +7891,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
     - include: similar-caret-escapes
-    - include: inside-regexp-set
+    - include: inside-similar-regexp-set
 
   inside-similar-group-caret-escape:
     - meta_include_prototype: false
@@ -7908,6 +7924,13 @@ contexts:
         - like-escape-character-slash
         - maybe-like-escape-keyword
         - inside-similar-single-quoted-string-backslash-escape
+    # (the default escapes of other string literals)
+    - match: (?={{pattern_string_begin}})
+      set:
+        - similar-else-fail
+        - like-escape-character-slash
+        - maybe-like-escape-keyword
+        - maybe-similar-string
     - include: similar-else-fail
 
   similar-else-fail:
@@ -7915,21 +7938,20 @@ contexts:
       fail: similar-string-escapes
 
   maybe-similar-string-followed-by-unknown-escape:
+    # see maybe-like-string-followed-by-unknown-escape
     - include: like-pattern-prefixes
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.begin.sql
+    - match: (?={{pattern_string_begin}})
       set:
         - maybe-like-escape-character-any
         - maybe-like-escape-keyword
-        - inside-similar-single-quoted-string
-    # (other string literals keep their default escapes)
-    - match: (?={{pattern_string_begin}})
-      set:
-        # (see maybe-like-escape-clause)
-        - immediately-pop
-        - maybe-like-escape-clause-character
-        - maybe-like-escape-keyword
-        - maybe-similar-string
+        - maybe-similar-string-unknown-escape
+    - include: else-pop
+
+  maybe-similar-string-unknown-escape:
+    # the <pattern> without its escapes (dialects add other string literals)
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: inside-similar-single-quoted-string
     - include: else-pop
 
   maybe-similar-string-not-followed-by-escape:
@@ -7973,7 +7995,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
     - include: similar-backslash-escapes
-    - include: inside-regexp-set
+    - include: inside-similar-regexp-set
 
   inside-similar-group-backslash-escape:
     - meta_include_prototype: false
@@ -8006,7 +8028,7 @@ contexts:
     - include: regexp-quantifiers
     - include: regexp-alternations
     - include: similar-regexp-groups
-    - include: regexp-sets
+    - include: similar-regexp-sets
 
   similar-regexp-groups:
     # see <regular primary>
@@ -8026,6 +8048,24 @@ contexts:
     - match: \)
       scope: punctuation.section.group.end.regexp.sql
       pop: 1
+
+  similar-regexp-sets:
+    # <regular character set> ::= _ | '[' [ ^ ] <character enumeration> ... ']'
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-character-set
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: inside-similar-regexp-set
+
+  inside-similar-regexp-set:
+    # (the <escape character> is known by the including contexts only)
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: regexp-set-end
+    - include: pop-before-pattern-end
+    - include: string-prototype
+    - include: regexp-set-content
 
   similar-backslash-escapes:
     - include: like-backslash-escapes
@@ -9994,8 +10034,7 @@ contexts:
       scope: keyword.operator.quantifier.regexp.sql
 
   regexp-sets:
-    # <regular character set> ::= _ | '[' [ ^ ] <character enumeration> ... ']'
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-character-set
+    # see <regular character set>
     - match: (\[)(\^)?\]?
       captures:
         1: punctuation.definition.set.begin.regexp.sql
@@ -10013,6 +10052,7 @@ contexts:
     - include: regexp-set-end
     - include: pop-before-pattern-end
     - include: string-prototype
+    - include: regexp-set-subtractions
     - include: regexp-set-content
     - include: regexp-set-escapes
 
@@ -10025,13 +10065,6 @@ contexts:
     # equivalence class and collating element
     - match: \[([=.])[^'\]]+\1\]
       scope: constant.other.posix-class.regexp.sql
-    # (character class subtraction of XQuery: [a-z-[aeiou]])
-    - match: (-)(\[)(\^)?(?={{regexp_subtracted_class}})
-      captures:
-        1: keyword.operator.subtraction.regexp.sql
-        2: punctuation.definition.set.begin.regexp.sql
-        3: keyword.operator.logical.regexp.sql
-      push: inside-regexp-set
     - match: '[^]''\\](-)(?!\[\^?{{regexp_subtracted_class}})[^]''\\]'
       scope: constant.other.range.regexp.sql
       captures:
@@ -10048,6 +10081,15 @@ contexts:
       scope: keyword.control.character-class.regexp.sql
     - match: '{{backslash}}{{regexp_character_escapes}}'
       scope: constant.character.escape.sql
+
+  regexp-set-subtractions:
+    # (character class subtraction of XQuery: [a-z-[aeiou]])
+    - match: (-)(\[)(\^)?(?={{regexp_subtracted_class}})
+      captures:
+        1: keyword.operator.subtraction.regexp.sql
+        2: punctuation.definition.set.begin.regexp.sql
+        3: keyword.operator.logical.regexp.sql
+      push: inside-regexp-set
 
 ###[ LITERAL STRINGS ]#########################################################
 
