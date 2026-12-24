@@ -2128,6 +2128,12 @@ mapping_user;
 --^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --          ^ punctuation.terminator.statement.sql - meta.statement - meta.role
 
+-- ALTER ROLE <role name> SET <configuration parameter> = { ON | OFF }
+ALTER ROLE r SET a = on;
+--                 ^ meta.statement.alter.sql meta.role.sql keyword.operator.assignment.sql
+--                   ^^ meta.statement.alter.sql meta.role.sql constant.language.boolean.true.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER ROUTINE statements
 -- ----------------------------------------------------------------------------
@@ -12928,6 +12934,12 @@ CREATE TABLE t (a "T"[] NOT NULL, b s."T"(3), c "s".t DEFAULT 'x'::"T");
 --                                                    ^^^^^^^ keyword.other.sql
 --                                                               ^^ keyword.operator.cast.psql
 --                                                                 ^^^ support.type.sql - meta.column-name
+
+-- CREATE TABLE <table name> ( <column definition> ) WITH ( <storage parameter> = { ON | OFF } , ... )
+CREATE TABLE t (a int) WITH (b = on, c.d = off, e = f);
+--                               ^^ meta.clause.with.sql meta.group.sql constant.language.boolean.true.sql
+--                                         ^^^ meta.clause.with.sql meta.group.sql constant.language.boolean.false.sql
+--                                                  ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
@@ -23899,6 +23911,26 @@ SET LOCAL TRANSACTION READ WRITE;
 --                    ^^^^ constant.language.transaction.sql
 --                         ^^^^^ constant.language.transaction.sql
 --                              ^ punctuation.terminator.statement.sql
+
+-- SET <configuration parameter> { TO | = } { ON | OFF }
+SET a TO on; SET b = OFF;
+--       ^^ meta.statement.set.sql constant.language.boolean.true.sql
+--                   ^^^ meta.statement.set.sql constant.language.boolean.false.sql
+
+-- SET <configuration parameter> FROM CURRENT
+SET a.b FROM CURRENT;
+--  ^^^ meta.statement.set.sql variable.other.sql
+--      ^^^^ meta.statement.set.sql keyword.other.sql
+--           ^^^^^^^ meta.statement.set.sql constant.language.psql
+--                  ^ punctuation.terminator.statement.sql - meta.statement
+
+-- SET <configuration parameter> = <expression> , ...
+SET a = b, 'c', 1;
+--  ^ variable.other.sql
+--    ^ keyword.operator.assignment.sql
+--      ^ meta.column-name.sql
+--       ^ punctuation.separator.sequence.sql
+--              ^ constant.numeric.value.sql
 
 -- ----------------------------------------------------------------------------
 -- SHOW statements

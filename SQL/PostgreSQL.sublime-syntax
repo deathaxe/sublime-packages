@@ -326,6 +326,7 @@ contexts:
     # fixed values (buffering = auto, FORMAT csv)
     - match: \b{{parameter_values}}\b(?!\s*[.(])
       scope: constant.language.psql
+    - include: onoff-constants
     - include: expressions-or-column-names
     # <reserved keyword> (def_arg of the PostgreSQL grammar)
     - include: reserved-words
@@ -2416,7 +2417,7 @@ contexts:
     #   { <expression> | DEFAULT } | SET <configuration parameter> FROM CURRENT
     #   (ALTER DATABASE | ROLE | SYSTEM)
     # https://www.postgresql.org/docs/current/sql-alterdatabase.html
-    - match: (?={{simple_identifier}}(?:\.{{simple_identifier}})?\s*(?:=|\b(?i:to|from)\b))
+    - match: '{{configuration_parameter_begin}}'
       set: [pgsql-alter-set-value, variable-name-meta, single-identifier]
     # SET DEFAULT | SET NOT NULL (ALTER DOMAIN)
     - include: inside-alter-column-action
@@ -2426,16 +2427,7 @@ contexts:
     # (CREATE | ALTER FUNCTION take further attributes after the value)
     - match: (?=\b(?:{{function_attributes}}|{{function_clause_begin}})\b)
       pop: 1
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
-      set: pgsql-maybe-current-keyword
     - include: pgsql-set-value
-
-  pgsql-maybe-current-keyword:
-    - match: \b(?i:current)\b
-      scope: constant.language.psql
-      pop: 1
-    - include: else-pop
 
   pgsql-inside-alter-access-method-clause:
     - match: \b(?i:method)\b
@@ -2508,6 +2500,12 @@ contexts:
 
   pgsql-maybe-owned-by-clause:
     - include: pgsql-drop-owned
+    - include: else-pop
+
+  pgsql-maybe-current-keyword:
+    - match: \b(?i:current)\b
+      scope: constant.language.psql
+      pop: 1
     - include: else-pop
 
   pgsql-refresh-version-clauses:
@@ -3563,8 +3561,8 @@ contexts:
 ###[ DML SET STATEMENTS ]######################################################
 
   maybe-set-target:
-    # <set statement> ::= SET [ SESSION | LOCAL ] <configuration parameter> { TO | = }
-    #   { <expression> [ , ... ] | DEFAULT }
+    # <set statement> ::= SET [ SESSION | LOCAL ] <configuration parameter>
+    #   { { TO | = } { <expression> [ , ... ] | DEFAULT } | FROM CURRENT }
     #   | SET [ SESSION | LOCAL ] TIME ZONE { <expression> | LOCAL | DEFAULT }
     # https://www.postgresql.org/docs/current/sql-set.html
     # <set role statement> ::= SET [ SESSION | LOCAL ] ROLE { <role name> | NONE }
@@ -3578,7 +3576,7 @@ contexts:
     - match: \b(?i:session)\b
       scope: storage.modifier.psql
       push: inside-set-session-clause
-    - match: (?={{simple_identifier}}(?:\.{{simple_identifier}})?\s+(?i:to)\b)
+    - match: '{{configuration_parameter_begin}}'
       set: [pgsql-set-value, variable-name-meta, single-identifier]
 
   inside-set-session-clause:
@@ -3598,10 +3596,14 @@ contexts:
     - include: expect-role-name
 
   pgsql-set-value:
-    # see <set statement>: { TO | = } { <expression> [ , ... ] | DEFAULT }
+    # see <set statement>: { TO | = } { <expression> [ , ... ] | DEFAULT } | FROM CURRENT
     - match: \b(?i:to)\b|=
       scope: keyword.operator.assignment.sql
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-current-keyword
     - include: default-constants
+    - include: onoff-constants
     - include: pop-before-reserved-word
     - include: comma-separators
     - include: literals-and-variables
@@ -6365,6 +6367,9 @@ variables:
 
 ###[ DATA MANIPULATION ]#######################################################
 
+  configuration_parameter_begin: |-
+    (?x: (?= {{simple_identifier}} (?:\.{{simple_identifier}})?
+             \s* (?: = | \b(?i:to|from)\b ) ) )
   copy_sources: (?i:stdin|stdout)
 
 ###[ DATA TYPES ]##############################################################
