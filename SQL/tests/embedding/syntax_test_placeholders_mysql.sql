@@ -680,3 +680,27 @@ TABLES
 -- <- meta.statement.lock.sql meta.table-name.sql constant.other.placeholder.test
 -- ^^^^^ meta.statement.lock.sql
 --      ^ - meta.statement
+
+-- <regexp predicate> with placeholders in the pattern and its groups and sets
+SELECT a REGEXP '{x}({y}|[{z}](--))', b RLIKE "{v}({w}[{u}](--))" FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+-- ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                  ^^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                       ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql - meta.group.regexp meta.group.regexp
+--                            ^^^^ meta.statement.select.sql meta.group.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                                ^ meta.statement.select.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                                 ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                                ^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                                    ^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql - meta.group.regexp meta.group.regexp
+--                                                         ^^^^ meta.statement.select.sql meta.group.regexp.sql meta.group.regexp.sql - meta.set.regexp
+--                                                             ^ meta.statement.select.sql meta.group.regexp.sql - meta.group.regexp meta.group.regexp
+--                                                              ^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                                                      ^ - meta.statement
+--              ^^^^^^^^^^^^^^^^^^^^ meta.string.regexp.sql - comment
+--               ^^^ constant.other.placeholder.test
+--                   ^^^ constant.other.placeholder.test
+--                        ^^^ constant.other.placeholder.test
+--                                            ^^^^^^^^^^^^^^^^^^^ meta.string.regexp.sql - comment
+--                                             ^^^ constant.other.placeholder.test
+--                                                 ^^^ constant.other.placeholder.test
+--                                                     ^^^ constant.other.placeholder.test

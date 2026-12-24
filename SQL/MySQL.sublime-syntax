@@ -5627,6 +5627,123 @@ contexts:
     - match: \b{{time_units}}(?!\()\b(?!\s*\.)
       scope: keyword.other.unit.sql
 
+###[ LITERAL REGULAR EXPRESSIONS ]#############################################
+
+  mysql-maybe-regexp-pattern:
+    # <pattern> given as string literal
+    # https://dev.mysql.com/doc/refman/26.10/en/regexp.html
+    - include: mysql-regexp-strings
+    - include: else-pop
+
+  mysql-regexp-strings:
+    # ICU regular expressions, to which string escapes apply first
+    # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#regexp-syntax
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-regexp-string
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-double-quoted-regexp-string
+
+  mysql-inside-double-quoted-regexp-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.regexp.sql string.quoted.double.sql
+    - include: mysql-double-quoted-string-escapes
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - include: string-prototype
+    - include: mysql-double-quoted-regexp-content
+
+  mysql-double-quoted-regexp-content:
+    - include: mysql-regexp-escapes
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - mysql-inside-double-quoted-regexp-group
+        - maybe-regexp-group-kind
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: mysql-inside-double-quoted-regexp-set
+    - include: regexp-content
+
+  mysql-inside-double-quoted-regexp-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - match: \)
+      scope: punctuation.section.group.end.regexp.sql
+      pop: 1
+    - include: string-prototype
+    - include: mysql-double-quoted-regexp-content
+    - include: mysql-pop-before-double-quote
+
+  mysql-inside-double-quoted-regexp-set:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - match: \]
+      scope: punctuation.definition.set.end.regexp.sql
+      pop: 1
+    - include: string-prototype
+    - include: mysql-regexp-escapes
+    - include: mysql-pop-before-double-quote
+    - include: regexp-set-content
+
+  mysql-pop-before-double-quote:
+    # groups and sets of a pattern end with the string literal, at the latest
+    - include: mysql-double-quoted-string-escapes
+    - match: (?={{double_quote}})
+      pop: 1
+
+  mysql-inside-regexp-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.regexp.sql string.quoted.single.sql
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: mysql-regexp-content
+
+  mysql-regexp-content:
+    - include: mysql-regexp-escapes
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - mysql-inside-regexp-group
+        - maybe-regexp-group-kind
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: mysql-inside-regexp-set
+    - include: regexp-content
+
+  mysql-inside-regexp-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: string-prototype
+    # (before the group end, which reads \\ as a string escape)
+    - include: mysql-regexp-content
+    - include: regexp-group-end
+
+  mysql-inside-regexp-set:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: mysql-regexp-escapes
+    - include: inside-regexp-set
+
+  mysql-regexp-escapes:
+    # '\\d': the string literal reads \\ as the backslash of the regular expression
+    - match: (?:{{backslash}}){2}[bBAzZG]
+      scope: keyword.control.anchor.regexp.sql
+    - match: (?:{{backslash}}){2}(?:[pP]\{\w+\}|[dswDSWhvHVRX])
+      scope: keyword.control.character-class.regexp.sql
+    - match: (?:{{backslash}}){2}(?:[1-9]\d*|k<\w+>)
+      scope: keyword.other.backref-and-recursion.regexp.sql
+    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}(?:x\h{2}|x\{\h+\}|u\h{4}|U\h{8}|0[0-7]*|[^''"\n])
+      scope: constant.character.escape.sql
+    - include: string-escapes
+
 ###[ LITERAL STRINGS ]#########################################################
 
   mysql-inside-json-accessor-string:
@@ -5748,6 +5865,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#operator_regexp
     - match: \b(?i:regexp|rlike)\b
       scope: keyword.operator.comparison.sql
+      push: mysql-maybe-regexp-pattern
     # <sounds like predicate> ::= <expression> SOUNDS LIKE <expression>
     # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#operator_sounds-like
     # (SOUNDS is no reserved word: a column name unless LIKE follows; LIKE is consumed

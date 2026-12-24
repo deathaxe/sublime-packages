@@ -9650,6 +9650,12 @@ contexts:
     - match: \?#[^)']*
       scope: comment.block.regexp.sql
       pop: 1
+    - match: (\?P?<)([A-Za-z_]\w*)(>)
+      captures:
+        1: punctuation.definition.capture-group-name.begin.regexp.sql
+        2: entity.name.capture-group.regexp.sql
+        3: punctuation.definition.capture-group-name.end.regexp.sql
+      pop: 1
     - match: \?(?::|<?[=!])
       scope: constant.other.assertion.regexp.sql
       pop: 1
@@ -9690,6 +9696,10 @@ contexts:
       pop: 1
     - include: pop-before-pattern-end
     - include: string-prototype
+    - include: regexp-set-content
+
+  regexp-set-content:
+    # see <character enumeration>
     - match: |-
         (?x) \[: (?i:alnum|alpha|ascii|blank|cntrl|digit|graph|lower|print
         |punct|space|upper|whitespace|word|xdigit) :\]

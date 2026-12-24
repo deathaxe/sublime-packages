@@ -23294,9 +23294,9 @@ SELECT a + 'b' + c 'd', a = 'e', a REGEXP 'f', a RLIKE 'g', a XOR 'h', a AND NOT
 --                 ^^^ meta.alias.column.sql - string
 --                          ^^^ meta.string.sql string.quoted.single.sql - meta.alias
 --                                 ^^^^^^ keyword.operator.comparison.sql
---                                        ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                        ^^^ meta.string.regexp.sql string.quoted.single.sql - meta.alias
 --                                               ^^^^^ keyword.operator.comparison.sql
---                                                     ^^^ meta.string.sql string.quoted.single.sql - meta.alias
+--                                                     ^^^ meta.string.regexp.sql string.quoted.single.sql - meta.alias
 --                                                            ^^^ keyword.operator.logical.sql
 --                                                                ^^^ meta.string.sql string.quoted.single.sql - meta.alias
 --                                                                               ^^^ meta.string.sql string.quoted.single.sql - meta.alias
@@ -23640,6 +23640,161 @@ SELECT * FROM (a JOIN b USING (x) LEFT JOIN c);
 --                      ^^^^^ keyword.other.sql
 --                                ^^^^ keyword.other.sql
 --                                     ^^^^ keyword.other.sql
+
+-- <expression> [ NOT ] { REGEXP | RLIKE } <pattern> (ICU under string escapes)
+SELECT * FROM t WHERE a REGEXP '^(?:a|b)+\\d\\.\\\\[[:alpha:]\\w]{2}$';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                               ^^^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                      ^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.set.regexp
+--                                                 ^^^^^^^^^^^^^^ meta.statement.select.sql meta.set.regexp.sql
+--                                                               ^^^^^ meta.statement.select.sql - meta.set.regexp
+--                                                                    ^ - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.string.regexp
+--                      ^^^^^^ keyword.operator.comparison.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.regexp.sql string.quoted.single.sql
+--                              ^ keyword.control.anchor.regexp.sql
+--                               ^ punctuation.section.group.begin.regexp.sql
+--                                ^^ constant.other.assertion.regexp.sql
+--                                   ^ keyword.operator.alternation.regexp.sql
+--                                     ^ punctuation.section.group.end.regexp.sql
+--                                      ^ keyword.operator.quantifier.regexp.sql
+--                                       ^^^ keyword.control.character-class.regexp.sql
+--                                          ^^^ constant.character.escape.sql
+--                                             ^^^^ constant.character.escape.sql
+--                                                 ^ punctuation.definition.set.begin.regexp.sql
+--                                                  ^^^^^^^^^ constant.other.posix-class.regexp.sql
+--                                                           ^^^ keyword.control.character-class.regexp.sql
+--                                                              ^ punctuation.definition.set.end.regexp.sql
+--                                                               ^^^ keyword.operator.quantifier.regexp.sql
+
+-- <pattern> with named groups, back references, options and a comment
+SELECT a RLIKE '(?i)(?<n>x)\\k<n>\\1\\b\\p{L}\\n\n(?#c).' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                                ^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                                     ^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                                              ^ - meta.statement
+--       ^^^^^ keyword.operator.comparison.sql
+--               ^^ storage.modifier.mode.regexp.sql
+--                   ^^ punctuation.definition.capture-group-name.begin.regexp.sql
+--                     ^ entity.name.capture-group.regexp.sql
+--                      ^ punctuation.definition.capture-group-name.end.regexp.sql
+--                         ^^^^^^ keyword.other.backref-and-recursion.regexp.sql
+--                               ^^^ keyword.other.backref-and-recursion.regexp.sql
+--                                  ^^^ keyword.control.anchor.regexp.sql
+--                                     ^^^^^^ keyword.control.character-class.regexp.sql
+--                                           ^^^ constant.character.escape.sql
+--                                              ^^ constant.character.escape.sql
+--                                                 ^^^ comment.block.regexp.sql
+--                                                     ^ keyword.other.any.regexp.sql
+
+-- <pattern> as <double quoted string>
+SELECT a FROM t WHERE b NOT RLIKE "(x|y)+'z\"[\"'\\d-]\\s\"\"";
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                 ^^^^^ meta.statement.select.sql meta.group.regexp.sql
+--                                      ^^^^^ meta.statement.select.sql - meta.group.regexp - meta.set.regexp
+--                                           ^^^^^^^^^ meta.statement.select.sql meta.set.regexp.sql
+--                                                    ^^^^^^^^ meta.statement.select.sql - meta.set.regexp
+--                                                            ^ - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.string.regexp
+--                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.regexp.sql string.quoted.double.sql
+--                                      ^ keyword.operator.quantifier.regexp.sql
+--                                               ^^^ keyword.control.character-class.regexp.sql
+--                                                    ^^^ keyword.control.character-class.regexp.sql
+
+-- <pattern> on the next line
+SELECT a REGEXP /* c */
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+    'x.' AS b, c RLIKE
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--  ^^^^ meta.string.regexp.sql
+    "y." FROM t;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^ meta.statement.select.sql
+--             ^ - meta.statement
+--  ^^^^ meta.string.regexp.sql
+--       ^^^^ keyword.other.sql
+
+-- <pattern> (incomplete)
+SELECT a REGEXP '([' AS b, a REGEXP "([" AS c;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+-- ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--               ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                ^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
+--                 ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.set.regexp
+--                                   ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                    ^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                     ^^^^^^ meta.statement.select.sql - meta.group.regexp - meta.set.regexp
+--                                           ^ - meta.statement
+--                   ^^ keyword.operator.assignment.as.sql
+--                                       ^^ keyword.operator.assignment.as.sql
+SELECT a REGEXP;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^ meta.statement.select.sql
+--             ^ punctuation.terminator.statement.sql - meta.statement
+
+-- <pattern> with quote symbols and comment markers in groups and sets
+SELECT a REGEXP '''#/*(#''[^/*a-z]#)' AS b, c REGEXP """#/*(?=#""[^/*[:digit:]]#)" AS d;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                    ^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                        ^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                ^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                                         ^^^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                                                             ^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                                                               ^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                                                                     ^ - meta.statement
+--              ^^^^^^^^^^^^^^^^^^^^^ meta.string.regexp.sql - comment
+--              ^ punctuation.definition.string.begin.sql
+--               ^^ constant.character.escape.sql
+--                    ^ punctuation.section.group.begin.regexp.sql
+--                      ^^ constant.character.escape.sql
+--                        ^ punctuation.definition.set.begin.regexp.sql
+--                         ^ keyword.operator.logical.regexp.sql
+--                            ^^^ constant.other.range.regexp.sql
+--                               ^ punctuation.definition.set.end.regexp.sql
+--                                 ^ punctuation.section.group.end.regexp.sql
+--                                  ^ punctuation.definition.string.end.sql
+--                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.string.regexp.sql - comment
+--                                                   ^ punctuation.definition.string.begin.sql
+--                                                    ^^ constant.character.escape.sql
+--                                                         ^ punctuation.section.group.begin.regexp.sql
+--                                                          ^^ constant.other.assertion.regexp.sql
+--                                                             ^^ constant.character.escape.sql
+--                                                               ^ punctuation.definition.set.begin.regexp.sql
+--                                                                ^ keyword.operator.logical.regexp.sql
+--                                                                   ^^^^^^^^^ constant.other.posix-class.regexp.sql
+--                                                                            ^ punctuation.definition.set.end.regexp.sql
+--                                                                              ^ punctuation.section.group.end.regexp.sql
+--                                                                               ^ punctuation.definition.string.end.sql
+
+-- <pattern> with escapes in groups and sets
+SELECT a REGEXP '(\\d[^\\s])', b REGEXP "(\\d[^\\s])";
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.regexp
+-- ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--               ^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                   ^^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
+--                         ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                          ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.regexp
+--                                       ^^^^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                           ^^^^^^ meta.statement.select.sql meta.group.regexp.sql meta.set.regexp.sql
+--                                                 ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
+--                                                  ^ meta.statement.select.sql - meta.group.regexp
+--                                                   ^ - meta.statement
+--                ^^^ keyword.control.character-class.regexp.sql
+--                    ^ keyword.operator.logical.regexp.sql
+--                     ^^^ keyword.control.character-class.regexp.sql
+--                                        ^^^ keyword.control.character-class.regexp.sql
+--                                            ^ keyword.operator.logical.regexp.sql
+--                                             ^^^ keyword.control.character-class.regexp.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements
