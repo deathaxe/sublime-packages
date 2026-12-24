@@ -9156,6 +9156,7 @@ contexts:
     # a <column constraint definition> may follow
     - match: (?=\b{{column_constraint_begin}}\b)
       pop: 1
+    - include: pop-before-next-item
     - include: pop-before-reserved-word
     - include: expressions
     - include: else-pop

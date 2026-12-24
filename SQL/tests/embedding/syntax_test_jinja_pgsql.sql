@@ -180,6 +180,37 @@ SELECT {% for c in cols %}{{ c }}{% if not loop.last %}, {% endif %}{% endfor %}
 --                                                     ^ punctuation.separator.sequence.sql
 --                                                                               ^^^^ keyword.other.sql
 
+-- outputs as <column name>s, <length> and <data type>
+CREATE TABLE {{ t }} ({{ a }} INT DEFAULT 1, {{ b }} CHAR(1) NOT NULL, c VARCHAR({{ n }}), d_{{ i }} {{ type }} NOT NULL);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation
+--           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.interpolation.test
+--                  ^ meta.statement.create.sql meta.table.sql - meta.group - meta.interpolation
+--                   ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                    ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
+--                           ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                                               ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
+--                                                                                      ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                                                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
+--                                                                                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                                                                   ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
+--                                                                                                             ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                                                                                       ^ - meta.statement - meta.group - meta.table
+--           ^^^^^^^ entity.name.struct.table.sql
+--                   ^ punctuation.section.group.begin.sql
+--                    ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                            ^^^ storage.type.sql
+--                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                   ^^^^ storage.type.sql
+--                                                                               ^^^^^^^ storage.type.sql meta.parens.sql
+--                                                                                      ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                                                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                   ^^^^^^^^^^ support.type.sql
+--                                                                                                              ^^^ keyword.operator.logical.sql
+
 -- outputs as columns and values of an <insert statement>
 INSERT INTO {{ t }} ({{ a }}, b) VALUES ({{ x }}, '{{ y }}');
 -- <- meta.statement.insert.sql keyword.other.verb.sql - meta.interpolation
