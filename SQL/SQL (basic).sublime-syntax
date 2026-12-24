@@ -4685,7 +4685,7 @@ contexts:
     - include: using-clauses
     - include: into-clauses
     - include: host-parameters
-    - include: expressions
+    - include: expressions-or-column-names
     - include: reserved-words
 
   maybe-sql-statement-name:
