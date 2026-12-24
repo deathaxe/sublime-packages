@@ -4452,6 +4452,7 @@ contexts:
       scope: keyword.other.sql
       set: pgsql-inside-grant-on-all-clause
     # <abbreviated grant object> ::= TABLES | SEQUENCES | FUNCTIONS | ROUTINES | TYPES | SCHEMAS
+    #   | LARGE OBJECTS
     # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
     - match: \b(?:{{plural_object_types}}|(?i:types|schemas))\b
       scope: keyword.other.noun.sql
@@ -4496,6 +4497,10 @@ contexts:
       set:
         - pgsql-maybe-large-object-oid-list
         - pgsql-maybe-unsigned-integer
+    # see <abbreviated grant object>
+    - match: \b(?i:objects)\b
+      scope: keyword.other.noun.sql
+      pop: 1
     - include: else-pop
 
   pgsql-maybe-large-object-oid-list:
@@ -4506,10 +4511,18 @@ contexts:
 
   inside-grant-with-option-clause:
     # <grant with option clause> ::= WITH { GRANT | ADMIN | INHERIT | SET }
-    #   { OPTION | TRUE | FALSE }
+    #   { OPTION | TRUE | FALSE } [ , ... ]
     # https://www.postgresql.org/docs/current/sql-grant.html
     - meta_prepend: true
     - include: boolean-constant
+
+  expect-grantee:
+    # <grantee> ::= [ GROUP ] <role name> | PUBLIC | CURRENT_ROLE | CURRENT_USER | SESSION_USER
+    # https://www.postgresql.org/docs/current/sql-grant.html
+    - meta_prepend: true
+    - match: \b(?i:group)\b
+      scope: keyword.other.noun.sql
+      set: expect-role-name
 
   user-privileges:
     # <grant statement> ::= GRANT { <privilege> [ , ... ] | ALL [ PRIVILEGES ] }

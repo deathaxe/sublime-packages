@@ -3692,6 +3692,7 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
+        - maybe-grant-with-option-list
         - with-clause-meta
         - inside-grant-with-clause
     - include: user-privileges
@@ -5067,6 +5068,22 @@ contexts:
         - maybe-table-name-sequence
         - expect-table-name
 
+  maybe-by-role-name-clause:
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      set: expect-grantee
+    - include: else-pop
+
+  maybe-grant-with-option-list:
+    # (more than one option is a vendor extension, not ISO)
+    # https://www.postgresql.org/docs/current/sql-grant.html
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push:
+        - with-clause-meta
+        - inside-grant-with-clause
+    - include: else-pop
+
   inside-grant-with-clause:
     # WITH { GRANT | HIERARCHY | ADMIN } OPTION
     - match: \b{{grant_option_kinds}}\b
@@ -5081,12 +5098,6 @@ contexts:
     - match: \b(?i:option)\b
       scope: keyword.other.sql
       pop: 1
-    - include: else-pop
-
-  maybe-by-role-name-clause:
-    - match: \b(?i:by)\b
-      scope: keyword.other.sql
-      set: expect-role-name
     - include: else-pop
 
   to-grantee-clauses:

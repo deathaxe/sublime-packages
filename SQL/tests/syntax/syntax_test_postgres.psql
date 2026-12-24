@@ -464,6 +464,23 @@ ALTER DEFAULT PRIVILEGES IN;
 --                       ^^ keyword.other.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- ALTER DEFAULT PRIVILEGES GRANT <privilege> ON LARGE OBJECTS TO GROUP <role name> , PUBLIC WITH GRANT OPTION
+ALTER DEFAULT PRIVILEGES GRANT SELECT ON LARGE OBJECTS TO GROUP a, PUBLIC WITH GRANT OPTION;
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.statement.grant
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.grant.sql - meta.clause
+--                                                                        ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statement.grant.sql meta.clause.with.sql
+--                                       ^^^^^ keyword.other.noun.sql
+--                                             ^^^^^^^ keyword.other.noun.sql
+--                                                     ^^ keyword.other.sql
+--                                                        ^^^^^ keyword.other.noun.sql
+--                                                              ^ meta.role-name.sql
+--                                                               ^ punctuation.separator.sequence.sql
+--                                                                 ^^^^^^ constant.language.public.sql
+--                                                                        ^^^^ keyword.other.sql
+--                                                                             ^^^^^ keyword.other.sql
+--                                                                                   ^^^^^^ keyword.other.sql
+--                                                                                         ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
 -- ----------------------------------------------------------------------------
@@ -16710,6 +16727,34 @@ GRANT SELECT ON LARGE OBJECT 1234, 5678 TO bob;
 --                                         ^^^ meta.role-name.sql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- GRANT <role name> TO GROUP <role name> , <role name> WITH ADMIN TRUE , INHERIT FALSE , SET OPTION
+--   GRANTED BY { PUBLIC | GROUP <role name> }
+GRANT a TO GROUP b, c WITH ADMIN TRUE, INHERIT FALSE, SET OPTION GRANTED BY PUBLIC;
+--^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
+--                                                               ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause
+--    ^ meta.role-name.sql
+--         ^^^^^ keyword.other.noun.sql
+--               ^ meta.role-name.sql
+--                  ^ meta.role-name.sql
+--                         ^^^^^ keyword.other.sql
+--                               ^^^^ constant.language.boolean.true.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^^^^^^^ keyword.other.sql
+--                                             ^^^^^ constant.language.boolean.false.sql
+--                                                  ^ punctuation.separator.sequence.sql
+--                                                    ^^^ keyword.other.sql
+--                                                        ^^^^^^ keyword.other.sql
+--                                                               ^^^^^^^ keyword.other.sql
+--                                                                       ^^ keyword.other.sql
+--                                                                          ^^^^^^ constant.language.public.sql
+--                                                                                ^ punctuation.terminator.statement.sql - meta.statement
+
+-- GRANT <role name> TO GROUP (incomplete)
+GRANT a TO GROUP;
+--         ^^^^^ keyword.other.noun.sql
+--              ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- FETCH statements
 -- ----------------------------------------------------------------------------
@@ -18183,6 +18228,18 @@ REVOKE SET OPTION FOR r FROM bob;
 --                    ^ meta.role-name.sql
 --                      ^^^^ keyword.other.sql
 --                           ^^^ meta.role-name.sql
+
+-- REVOKE <role name> FROM GROUP <role name> , GROUP <role name> GRANTED BY GROUP <role name> CASCADE
+REVOKE a FROM GROUP b, GROUP c GRANTED BY GROUP d CASCADE;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--            ^^^^^ keyword.other.noun.sql
+--                  ^ meta.role-name.sql
+--                     ^^^^^ keyword.other.noun.sql
+--                           ^ meta.role-name.sql
+--                             ^^^^^^^ keyword.other.sql
+--                                        ^^^^^ keyword.other.noun.sql
+--                                              ^ meta.role-name.sql
+--                                                ^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SECURITY LABEL statements
