@@ -3507,15 +3507,31 @@ contexts:
     # (labels precede blocks and loops, which they name)
     - match: <<
       scope: punctuation.definition.label.begin.psql
-      push: pgsql-inside-statement-label
+      push:
+        - pgsql-maybe-statement-label-end
+        - pgsql-maybe-statement-label-name
 
-  pgsql-inside-statement-label:
-    - meta_include_prototype: false
+  pgsql-maybe-statement-label-end:
     - meta_scope: entity.name.label.sql
     - match: '>>'
       scope: punctuation.definition.label.end.psql
       pop: 1
+    - include: else-pop
+
+  pgsql-maybe-statement-label-name:
+    # (a label is one token: the quotes of a delimited name have no scopes)
+    - match: (?i:U&)?{{double_quote}}
+      set: pgsql-inside-double-quoted-label-name
+    - match: '{{identifier_begin}}'
+      set: inside-unquoted-identifier-part
+    - include: else-pop
+
+  pgsql-inside-double-quoted-label-name:
+    - meta_include_prototype: false
     - include: identifier-prototype
+    - match: (?:{{double_quote}}){2}
+    - match: '{{double_quote}}'
+      pop: 1
 
   pgsql-exit-statement:
     # <exit statement> ::= EXIT [ <label name> ] [ WHEN <expression> ]

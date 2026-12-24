@@ -13427,6 +13427,44 @@ DO $$ BEGIN <<"my lbl">> LOOP EXIT; END LOOP; END $$;
 --                    ^^ punctuation.definition.label.end.psql
 --                       ^^^^ keyword.control.loop.sql
 
+-- DO $$ BEGIN << <label name> >> LOOP ... (a delimited name containing quotes, brackets and a comment marker)
+DO $$ BEGIN <<"a "">>"" -- b">> LOOP EXIT; END LOOP; END $$;
+--          ^^^^^^^^^^^^^^^^^^^ entity.name.label.sql - comment
+--          ^^ punctuation.definition.label.begin.psql
+--                 ^^ - punctuation
+--                           ^^ punctuation.definition.label.end.psql
+--                              ^^^^ keyword.control.loop.sql - entity
+
+-- DO $$ BEGIN << <label name> >> LOOP ... (split over lines)
+DO $$ BEGIN <<
+--          ^^ entity.name.label.sql punctuation.definition.label.begin.psql
+  l1
+--^^ entity.name.label.sql
+  >> LOOP EXIT; END LOOP; END $$;
+--^^ entity.name.label.sql punctuation.definition.label.end.psql
+--   ^^^^ keyword.control.loop.sql - entity
+
+-- DO $$ BEGIN << <label name> (incomplete) LOOP EXIT ; END LOOP ; END $$
+DO $$ BEGIN << lbl LOOP EXIT; END LOOP; END $$;
+-- ^^ meta.statement.do.sql meta.block.psql - meta.block.sql
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                                          ^^ meta.statement.do.sql meta.block.psql - meta.block.sql
+--                                            ^ - meta.statement
+--          ^^^^^^ entity.name.label.sql
+--          ^^ punctuation.definition.label.begin.psql
+--                 ^^^^ keyword.control.loop.sql - entity
+--                          ^ punctuation.terminator.statement.sql - entity
+--                                      ^^^ keyword.control.flow.end.sql - entity
+
+-- DO $$ BEGIN << (incomplete) ; << <label name> (incomplete) ; END $$
+DO $$ BEGIN << ; << lbl; END $$;
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--          ^^ entity.name.label.sql punctuation.definition.label.begin.psql
+--             ^ punctuation.terminator.statement.sql - entity
+--               ^^^^^^ entity.name.label.sql
+--                     ^ punctuation.terminator.statement.sql - entity
+--                       ^^^ keyword.control.flow.end.sql - entity
+
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
 -- ----------------------------------------------------------------------------

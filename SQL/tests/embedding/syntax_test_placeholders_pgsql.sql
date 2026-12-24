@@ -708,3 +708,12 @@ SELECT a LIKE U&'--/*''{x}%', b LIKE $$--/*{y}%$$ FROM t;
 --                                   ^^^^^^^^^^^^ meta.string.like.sql string.quoted.dollar.sql - comment
 --                                         ^^^ constant.other.placeholder.test
 --                                            ^ constant.other.wildcard.percent.sql
+
+-- <block> with placeholders in << <label name> >>, unquoted and delimited
+DO $$ BEGIN <<l_{x}>> LOOP EXIT; END LOOP; <<"a {y}">> LOOP EXIT; END LOOP; END $$;
+--          ^^^^^^^^^ entity.name.label.sql
+--              ^^^ constant.other.placeholder.test
+--                    ^^^^ keyword.control.loop.sql - entity
+--                                         ^^^^^^^^^^^ entity.name.label.sql
+--                                              ^^^ constant.other.placeholder.test
+--                                                     ^^^^ keyword.control.loop.sql - entity
