@@ -4777,6 +4777,15 @@ CLUSTER VERBOSE t;
 --              ^ meta.table-name.sql
 --               ^ punctuation.terminator.statement.sql
 
+-- CLUSTER <index name> ON <table name> (before PostgreSQL 8.3)
+CLUSTER i ON t;
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql
+--^^^^^^^^^^^^ meta.statement.maintenance.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
+--^^^^^ keyword.other.verb.sql
+--        ^^ keyword.other.sql
+--           ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- COMMENT statements
 -- ----------------------------------------------------------------------------

@@ -4477,7 +4477,7 @@ contexts:
     # <analyze statement> ::= ANALYZE [ <maintenance options> ]
     #   [ <table and columns> [ , ... ] ]
     # <cluster statement> ::= CLUSTER [ <maintenance options> ]
-    #   [ <table name> [ USING <index name> ] ]
+    #   [ <table name> [ USING <index name> ] | <index name> ON <table name> ]
     # <reindex statement> ::= REINDEX [ <maintenance options> ]
     #   { INDEX | TABLE | SCHEMA | DATABASE | SYSTEM } [ CONCURRENTLY ] [ <other name> ]
     # <repack statement> ::= REPACK [ <maintenance options> ]
@@ -4554,7 +4554,7 @@ contexts:
     # <table and columns> ::= [ ONLY ] <table name> [ * ] [ ( <column name> [ , ... ] ) ]
     # https://www.postgresql.org/docs/current/sql-vacuum.html
     - include: pgsql-only-modifiers
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push:
         - maybe-column-name-list
         - table-name-meta
