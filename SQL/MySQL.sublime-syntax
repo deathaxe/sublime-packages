@@ -4600,15 +4600,7 @@ contexts:
     # <position>, <occurrence>, <return option> ::= <expression>
     # <match type> ::= <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/regexp.html
-    - match: \b(?i:regexp_like)\b(?=\s*\()
-      scope: support.function.sql
-      push: maybe-regexp-flags-third-argument-list
-    - match: \b(?i:regexp_substr)\b(?=\s*\()
-      scope: support.function.sql
-      push: maybe-regexp-flags-fifth-argument-list
-    - match: \b(?i:regexp_(?:instr|replace))\b(?=\s*\()
-      scope: support.function.sql
-      push: maybe-regexp-flags-sixth-argument-list
+    - include: regexp-function-calls
     # <weight string function> ::= WEIGHT_STRING ( <expression>
     #   [ AS { CHAR | BINARY } ( <length> ) ] ) (arguments like those of CAST)
     # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_weight-string
@@ -5460,7 +5452,7 @@ contexts:
   inside-like-single-quoted-string-slash-escape:
     # see <like predicate>
     - meta_prepend: true
-    - include: mysql-like-double-backslash-escapes
+    - include: like-double-backslash-escapes
 
   maybe-like-string-not-followed-by-escape:
     # see <like predicate>: LIKE "x%" (a string literal unless ANSI_QUOTES is set;
@@ -5483,7 +5475,7 @@ contexts:
     # LIKE 'a\_b' (backslash is the default escape character)
     # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
     - meta_prepend: true
-    - include: mysql-like-double-backslash-escapes
+    - include: like-double-backslash-escapes
     - include: string-escapes
 
   inside-like-single-quoted-string:
@@ -5538,17 +5530,9 @@ contexts:
     # see <like predicate>
     - meta_include_prototype: false
     - meta_scope: meta.string.like.sql string.quoted.double.sql
-    - include: mysql-like-double-backslash-escapes
+    - include: like-double-backslash-escapes
     - include: mysql-inside-double-quoted-string
     - include: like-wildcards
-
-  mysql-like-double-backslash-escapes:
-    # the string literal reads \\ as a backslash, which escapes a following wildcard;
-    # \\\\ is an escaped backslash of the pattern
-    - match: (?:{{backslash}}){4}
-      scope: constant.character.escape.sql
-    - match: (?:{{backslash}}){2}[%_]
-      scope: constant.character.escape.sql
 
 ###[ CHARACTER SET CLAUSES ]###################################################
 
@@ -5897,7 +5881,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#regexp-syntax
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set: mysql-inside-regexp-string
+      set: inside-regexp-escape-string
     - match: '{{double_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: mysql-inside-double-quoted-regexp-string
@@ -5913,7 +5897,7 @@ contexts:
     - include: mysql-double-quoted-regexp-content
 
   mysql-double-quoted-regexp-content:
-    - include: mysql-regexp-escapes
+    - include: regexp-double-backslash-escapes
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
       push:
@@ -5929,9 +5913,7 @@ contexts:
   mysql-inside-double-quoted-regexp-group:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
-    - match: \)
-      scope: punctuation.section.group.end.regexp.sql
-      pop: 1
+    - include: regexp-group-end
     - include: string-prototype
     - include: mysql-double-quoted-regexp-content
     - include: mysql-pop-before-double-quote
@@ -5939,11 +5921,9 @@ contexts:
   mysql-inside-double-quoted-regexp-set:
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
-    - match: \]
-      scope: punctuation.definition.set.end.regexp.sql
-      pop: 1
+    - include: regexp-set-end
     - include: string-prototype
-    - include: mysql-regexp-escapes
+    - include: regexp-set-double-backslash-escapes
     - include: mysql-pop-before-double-quote
     - include: regexp-set-content
 
@@ -5952,54 +5932,6 @@ contexts:
     - include: mysql-double-quoted-string-escapes
     - match: (?={{double_quote}})
       pop: 1
-
-  mysql-inside-regexp-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.regexp.sql string.quoted.single.sql
-    - include: single-quoted-string-escapes
-    - include: single-quoted-pattern-end
-    - include: string-prototype
-    - include: mysql-regexp-content
-
-  mysql-regexp-content:
-    - include: mysql-regexp-escapes
-    - match: \(
-      scope: punctuation.section.group.begin.regexp.sql
-      push:
-        - mysql-inside-regexp-group
-        - maybe-regexp-group-kind
-    - match: (\[)(\^)?\]?
-      captures:
-        1: punctuation.definition.set.begin.regexp.sql
-        2: keyword.operator.logical.regexp.sql
-      push: mysql-inside-regexp-set
-    - include: regexp-content
-
-  mysql-inside-regexp-group:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.regexp.sql
-    - include: string-prototype
-    # (before the group end, which reads \\ as a string escape)
-    - include: mysql-regexp-content
-    - include: regexp-group-end
-
-  mysql-inside-regexp-set:
-    - meta_include_prototype: false
-    - meta_scope: meta.set.regexp.sql
-    - include: mysql-regexp-escapes
-    - include: inside-regexp-set
-
-  mysql-regexp-escapes:
-    # '\\d': the string literal reads \\ as the backslash of the regular expression
-    - match: (?:{{backslash}}){2}[bBAzZG]
-      scope: keyword.control.anchor.regexp.sql
-    - match: (?:{{backslash}}){2}(?:[pP]\{\w+\}|[dswDSWhvHVRX])
-      scope: keyword.control.character-class.regexp.sql
-    - match: (?:{{backslash}}){2}(?:[1-9]\d*|k<\w+>)
-      scope: keyword.other.backref-and-recursion.regexp.sql
-    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}(?:x\h{2}|x\{\h+\}|u\h{4}|U\h{8}|0[0-7]*|[^''"\n])
-      scope: constant.character.escape.sql
-    - include: string-escapes
 
 ###[ LITERAL STRINGS ]#########################################################
 
@@ -6324,7 +6256,15 @@ variables:
   load_data_format_keywords: (?i:fields|columns|lines)
   load_data_modifiers: (?i:low_priority|concurrent|local)
   load_data_separator_keywords: (?i:terminated|enclosed|escaped|starting)
+  # the characters after the backslash of ICU regular expressions
+  # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#regexp-syntax
+  regexp_anchor_escapes: '[bBAzZG]'
+  regexp_backref_escapes: (?:[1-9]\d*|k<\w+>)
+  regexp_character_escapes: (?:x\h{2}|x\{\h+\}|u\h{4}|U\h{8}|0[0-7]*|[^'"\n])
+  regexp_class_escapes: (?:[pP]\{\w+\}|[dswDSWhvHVRX])
   regexp_flags: '[cimnu]'
+  regexp_fourth_flags_functions: (?!x)x
+  regexp_sixth_flags_functions: (?i:regexp_(?:instr|replace))
   select_modifiers: |-
     (?xi: high_priority | sql_big_result | sql_buffer_result | sql_cache | sql_calc_found_rows
     | sql_no_cache | sql_small_result | straight_join )

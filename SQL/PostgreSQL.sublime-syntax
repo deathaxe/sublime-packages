@@ -4365,28 +4365,49 @@ contexts:
   built-in-scalar-function-calls:
     - meta_prepend: true
     # <substring function> ::=
-    #     SUBSTRING ( <expression> FROM <pattern> [ FOR <escape character> ] )
+    #     SUBSTRING ( <expression> { FROM | , } <pattern> [ { FOR | , } <escape character> ] )
     #   | SUBSTRING ( <expression> SIMILAR <pattern> ESCAPE <escape character> ) | ...
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - match: \b(?i:substring)\b(?=\s*\()
       scope: support.function.sql
       push: pgsql-maybe-substring-argument-list
-    # <regexp function> ::= <regexp function name> ( <expression> , <pattern> [ , ... ] )
-    # <regexp function name> ::= regexp_count | regexp_instr | regexp_like | regexp_match
-    #   | regexp_matches | regexp_replace | regexp_split_to_array | regexp_split_to_table
-    #   | regexp_substr
+    # <regexp function> ::=
+    #     { REGEXP_LIKE | REGEXP_MATCH | REGEXP_MATCHES | REGEXP_SPLIT_TO_ARRAY
+    #       | REGEXP_SPLIT_TO_TABLE } ( <expression> , <pattern> [ , <regexp flags> ] )
+    #   | REGEXP_COUNT ( <expression> , <pattern> [ , <start> [ , <regexp flags> ] ] )
+    #   | REGEXP_SUBSTR ( <expression> , <pattern> [ , <start> [ , <occurrence>
+    #     [ , <regexp flags> [ , <group> ] ] ] ] )
+    #   | REGEXP_INSTR ( <expression> , <pattern> [ , <start> [ , <occurrence>
+    #     [ , <return option> [ , <regexp flags> [ , <group> ] ] ] ] ] )
+    #   | REGEXP_REPLACE ( <expression> , <pattern> , <expression> [ , <regexp flags> ] )
+    #   | REGEXP_REPLACE ( <expression> , <pattern> , <expression> , <start>
+    #     [ , <occurrence> [ , <regexp flags> ] ] )
+    # <start>, <occurrence>, <return option>, <group> ::= <expression>
+    # <regexp flags> ::= <string literal> of the <embedded option>s and the flag g
     # https://www.postgresql.org/docs/current/functions-string.html#FUNCTIONS-STRING-OTHER
-    - match: \b{{regexp_functions}}(?=\s*\()
+    - include: regexp-function-calls
+    - match: \b(?i:regexp_replace)\b(?=\s*\()
       scope: support.function.sql
-      push: pgsql-maybe-regexp-argument-list
+      push: pgsql-maybe-regexp-replace-argument-list
 
-  pgsql-maybe-regexp-argument-list:
+  pgsql-maybe-regexp-replace-argument-list:
+    # see <regexp function>: <regexp flags> are the fourth or sixth argument
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
         - inside-function-call-argument-list
-        - pgsql-maybe-regexp
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
         - maybe-function-call-argument-separator
         - inside-function-call-argument
     - include: else-pop
@@ -4395,13 +4416,17 @@ contexts:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: pgsql-inside-substring-argument-list
+      set:
+        - inside-special-function-argument-list
+        - pgsql-maybe-from-pattern-clause
+        - pgsql-inside-substring-argument
     - include: else-pop
 
-  pgsql-inside-substring-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: pgsql-from-pattern-clauses
-    - include: inside-special-function-argument-list
+  pgsql-inside-substring-argument:
+    # the <expression>, up to the <pattern>
+    - match: (?=\b(?i:from|for)\b)
+      pop: 1
+    - include: inside-function-call-argument
 
   pgsql-assignment:
     - meta_scope: meta.statement.assignment.sql
@@ -4551,7 +4576,7 @@ contexts:
       scope: support.function.psql
       set:
         - maybe-table-alias
-        - pgsql-maybe-regexp-argument-list
+        - maybe-regexp-flags-third-argument-list
     - match: \b{{set_returning_functions}}(?=\s*\()
       scope: support.function.psql
       set:
@@ -4595,10 +4620,13 @@ contexts:
 
   maybe-like-escape-keyword:
     # see <from pattern clause> (after other patterns only ESCAPE leads here, so that the FOR
-    # of a locking clause is left alone)
+    # of a locking clause and the , of a list are left alone)
     - meta_prepend: true
     - match: \b(?i:for)\b
       scope: keyword.other.sql
+      pop: 1
+    - match: ','
+      scope: punctuation.separator.arguments.sql
       pop: 1
 
   maybe-like-string-not-followed-by-escape:
@@ -4607,6 +4635,7 @@ contexts:
     # branches)
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
     - meta_prepend: true
+    - include: pgsql-like-quantifiers
     - include: like-unicode-strings
     - include: pgsql-like-dollar-strings
     - include: pgsql-like-escape-strings
@@ -4614,6 +4643,7 @@ contexts:
   maybe-like-pattern:
     # string ~~ E'pattern' (see <like operator>)
     - meta_prepend: true
+    - include: pgsql-like-quantifiers
     - include: like-unicode-strings
     - include: pgsql-like-dollar-strings
     - include: pgsql-like-escape-strings
@@ -4631,13 +4661,7 @@ contexts:
 
   inside-like-unicode-string:
     - meta_prepend: true
-    - include: pgsql-like-double-backslash-escapes
-
-  maybe-like-escape-clause:
-    # LIKE a::text ESCAPE '!' (see <type cast>)
-    - meta_prepend: true
-    - match: (?=::)
-      push: expression-operator
+    - include: like-double-backslash-escapes
 
   like-backslash-escape-character:
     # ESCAPE E'\\'
@@ -4651,6 +4675,14 @@ contexts:
         3: constant.character.escape.sql
         4: punctuation.definition.string.end.sql
       pop: 2
+
+  pattern-operators:
+    # LIKE a::text ESCAPE '!' (see <type cast>), LIKE a->>'b' ESCAPE '!' (see <json operator>)
+    - meta_prepend: true
+    - match: (?=::)
+      push: expression-operator
+    - match: (?=->|#>)
+      push: [maybe-pattern-operand, expression-operator]
 
   pgsql-like-dollar-strings:
     # <like predicate> with a <dollar-quoted string constant> as <pattern>
@@ -4688,14 +4720,49 @@ contexts:
     - include: single-quoted-string-escapes
     - include: single-quoted-pattern-end
     - include: string-prototype
-    - include: pgsql-like-double-backslash-escapes
+    - include: like-double-backslash-escapes
     - include: pgsql-escape-sequences
     - include: like-wildcards
 
-  pgsql-like-double-backslash-escapes:
-    # a backslash or a wildcard which is escaped in the pattern
-    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[%_]
-      scope: constant.character.escape.sql
+  pgsql-like-quantifiers:
+    # <array comparison> ::= <expression> <operator> { ANY | SOME | ALL } ( <expression> )
+    # LIKE ANY (ARRAY['a%', 'b%'])
+    # https://www.postgresql.org/docs/current/functions-comparisons.html#FUNCTIONS-COMPARISONS-ANY-SOME
+    - match: \b{{quantifiers}}\b
+      scope: keyword.operator.comparison.sql
+      set: pgsql-maybe-like-array-group
+
+  pgsql-maybe-like-array-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: [pgsql-inside-like-array-group, maybe-statement]
+    - include: else-pop
+
+  pgsql-inside-like-array-group:
+    - meta_scope: meta.group.sql
+    - include: pgsql-like-arrays
+    - include: inside-group
+
+  pgsql-like-arrays:
+    - match: \[
+      scope: punctuation.section.brackets.begin.psql
+      push: [pgsql-inside-like-array, maybe-like-pattern]
+
+  pgsql-inside-like-array:
+    - include: pgsql-pattern-array-end
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-like-pattern
+    - include: pgsql-like-arrays
+    - include: expressions-or-column-names
+
+  pgsql-pattern-array-end:
+    - match: \]
+      scope: punctuation.section.brackets.end.psql
+      pop: 1
+    - match: (?=\))
+      pop: 1
+    - include: pop-before-terminator
 
 ###[ SIMILAR PREDICATES ]######################################################
 
@@ -4708,6 +4775,36 @@ contexts:
       scope: punctuation.definition.set.begin.regexp.sql
       push: inside-regexp-set-caret-escape
 
+  similar-caret-escapes:
+    # see similar-backslash-escapes
+    - meta_prepend: true
+    - match: \^{{regexp_anchor_escapes}}
+      scope: keyword.control.anchor.regexp.sql
+    - match: \^{{regexp_class_escapes}}
+      scope: keyword.control.character-class.regexp.sql
+    - match: \^{{regexp_character_escapes}}
+      scope: constant.character.escape.sql
+
+  similar-exclamation-escapes:
+    # see similar-backslash-escapes
+    - meta_prepend: true
+    - match: '!{{regexp_anchor_escapes}}'
+      scope: keyword.control.anchor.regexp.sql
+    - match: '!{{regexp_class_escapes}}'
+      scope: keyword.control.character-class.regexp.sql
+    - match: '!{{regexp_character_escapes}}'
+      scope: constant.character.escape.sql
+
+  similar-hash-escapes:
+    # see similar-backslash-escapes
+    - meta_prepend: true
+    - match: '#{{regexp_anchor_escapes}}'
+      scope: keyword.control.anchor.regexp.sql
+    - match: '#{{regexp_class_escapes}}'
+      scope: keyword.control.character-class.regexp.sql
+    - match: '#{{regexp_character_escapes}}'
+      scope: constant.character.escape.sql
+
   maybe-similar-string-not-followed-by-escape:
     # see <similar predicate>
     # (backslash is the default <escape character>)
@@ -4719,21 +4816,50 @@ contexts:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
-        - maybe-like-escape-clause
         - maybe-similar-escape-fail
         - inside-similar-single-quoted-string-backslash-escape
 
   similar-backslash-escapes:
-    # the <escape character> followed by a letter: escapes of POSIX regular expressions
-    # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-CLASS-SHORTHAND-ESCAPES-TABLE
+    # the <escape character> followed by a letter or digit: escapes of POSIX regular expressions
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
     - meta_prepend: true
-    - include: pgsql-regexp-shorthand-escapes
+    - include: regexp-escapes
 
   pgsql-similar-dollar-strings:
     # <similar predicate> with a <dollar-quoted string constant> as <pattern>
-    # (no regular expression highlighting)
-    - match: (?={{dollar_quote}}{{dollar_quote_tag}}{{dollar_quote}})
-      set: [maybe-like-escape-clause, maybe-single-string]
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: [maybe-like-escape-clause, pgsql-inside-similar-dollar-string]
+
+  pgsql-inside-similar-dollar-string:
+    # see <similar predicate>
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.dollar.sql
+    - match: '{{dollar_quote}}(\1){{dollar_quote}}'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - include: string-prototype
+    - include: pgsql-similar-dollar-string-content
+
+  pgsql-similar-dollar-string-content:
+    - match: '{{backslash}}{{double_quote}}'
+      scope: punctuation.separator.capture.regexp.sql
+    - include: pgsql-dollar-string-pattern-escapes
+    - include: regexp-escapes
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push: pgsql-inside-similar-dollar-string-group
+    - include: pgsql-regexp-dollar-string-sets
+    - include: similar-regexp-content
+
+  pgsql-inside-similar-dollar-string-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pgsql-pop-before-dollar-quote
+    - include: string-prototype
+    - include: pgsql-similar-dollar-string-content
 
   pgsql-similar-escape-strings:
     # <similar predicate> with an <escape string constant> as <pattern>
@@ -4750,83 +4876,66 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - match: (?:{{backslash}}){2}{{double_quote}}
       scope: punctuation.separator.capture.regexp.sql
-    - include: pgsql-similar-escape-string-escapes
+    - include: regexp-double-backslash-escapes
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
       push: pgsql-inside-similar-escape-string-group
-    - match: (\[)(\^)?\]?
-      captures:
-        1: punctuation.definition.set.begin.regexp.sql
-        2: keyword.operator.logical.regexp.sql
-      push: pgsql-inside-regexp-set-escape-string
+    - include: regexp-escape-string-sets
     - include: inside-similar-single-quoted-string
-
-  pgsql-inside-regexp-set-escape-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.set.regexp.sql
-    - include: pgsql-similar-escape-string-escapes
-    - include: inside-regexp-set
 
   pgsql-inside-similar-escape-string-group:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
     - include: regexp-group-end
+    - include: pop-before-pattern-end
     - include: pgsql-inside-similar-escape-string
-
-  pgsql-similar-escape-string-escapes:
-    # E'a\\_|\\d': string escapes apply first, then those of the pattern
-    - match: (?:{{backslash}}){2}[AmMyYZ]
-      scope: keyword.control.anchor.regexp.sql
-    - match: (?:{{backslash}}){2}[dswDSW]
-      scope: keyword.control.character-class.regexp.sql
-    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[^[:alnum:]\\'\n]
-      scope: constant.character.escape.sql
-    - include: pgsql-escape-sequences
 
 ###[ FROM PATTERN CLAUSES ]####################################################
 
-  pgsql-from-pattern-clauses:
-    # <from pattern clause> ::= FROM <pattern> FOR <escape character>
-    # see substring(), the <pattern> being that of a <similar predicate>
+  pgsql-maybe-from-pattern-clause:
+    # <from pattern clause> ::= { FROM | , } <pattern> [ { FOR | , } <escape character> ]
+    # see <substring function>, the <pattern> being that of a <similar predicate>, or a POSIX
+    # regular expression without <escape character>
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
+    - match: \b((?i:from))\b|(,)
+      captures:
+        1: keyword.other.sql
+        2: punctuation.separator.arguments.sql
       branch_point: pgsql-from-patterns
       branch:
-        - pgsql-maybe-from-string-not-followed-by-for
-        - pgsql-maybe-from-string-followed-by-for
-
-  pgsql-maybe-from-string-followed-by-for:
-    # (the escapes of these string literals do not depend on the <escape character>)
-    - match: (?=\b(?i:E|U&){{single_quote}}|{{dollar_quote}}{{dollar_quote_tag}}{{dollar_quote}})
-      set:
-        - pgsql-maybe-for-escape-character-clause
-        - maybe-similar-pattern
-    - match: (?=\S)
-      set: maybe-similar-string-followed-by-escape
-
-  pgsql-maybe-for-escape-character-clause:
-    # see <from pattern clause>: FOR <escape character>
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      # (see maybe-like-escape-clause)
-      set: [immediately-pop, maybe-like-escape-clause-character]
+        - pgsql-maybe-from-pattern-not-followed-by-for
+        - pgsql-maybe-from-pattern-followed-by-for
+      pop: 1
     - include: else-pop
 
-  pgsql-maybe-from-string-not-followed-by-for:
+  pgsql-maybe-from-pattern-followed-by-for:
+    - match: (?=(?:\b(?i:n))?{{single_quote}})
+      set: maybe-similar-string-followed-by-escape
+    # (the escapes of other patterns do not depend on the <escape character>)
+    - match: (?=\S)
+      set:
+        # (see maybe-like-escape-clause)
+        - immediately-pop
+        - maybe-like-escape-clause-character
+        - maybe-like-escape-keyword
+        - maybe-similar-pattern
+
+  pgsql-maybe-from-pattern-not-followed-by-for:
     # a <start position> or a POSIX regular expression
     - match: (?=\S)
       set: [pgsql-maybe-from-for-fail, pgsql-maybe-from-regexp]
 
   pgsql-maybe-from-for-fail:
-    - match: (?=\b(?i:for)\b)
+    - include: pattern-operators
+    - match: (?=\b(?i:for)\b|,)
       fail: pgsql-from-patterns
     - include: else-pop
 
   pgsql-maybe-from-regexp:
-    # other strings are consumed too, to see a following FOR
-    - include: pgsql-regexp-strings
-    - include: maybe-single-string
+    # (other expressions are consumed too, to see a following FOR)
+    - include: regexp-strings
+    - include: string
+    - include: maybe-pattern-operand
 
 ###[ CAST CLAUSES ]############################################################
 
@@ -4928,34 +5037,231 @@ contexts:
 
 ###[ LITERAL REGULAR EXPRESSIONS ]#############################################
 
+  regexp-set-double-backslash-escapes:
+    - meta_append: true
+    - include: pgsql-escape-sequences
+
+  maybe-regexp-flags:
+    - meta_prepend: true
+    - include: pgsql-regexp-argument-names
+
+  maybe-regexp-string:
+    - meta_prepend: true
+    - include: pgsql-regexp-argument-names
+    # ~ ANY (ARRAY['^a', 'b$']) (see <array comparison>)
+    - match: \b{{quantifiers}}\b
+      scope: keyword.operator.comparison.sql
+      set: pgsql-maybe-regexp-array-group
+
+  pgsql-maybe-regexp-array-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: [pgsql-inside-regexp-array-group, maybe-statement]
+    - include: else-pop
+
+  pgsql-inside-regexp-array-group:
+    - meta_scope: meta.group.sql
+    - include: pgsql-regexp-arrays
+    - include: inside-group
+
+  pgsql-regexp-arrays:
+    - match: \[
+      scope: punctuation.section.brackets.begin.psql
+      push: [pgsql-inside-regexp-array, maybe-regexp-string]
+
+  pgsql-inside-regexp-array:
+    - include: pgsql-pattern-array-end
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-regexp-string
+    - include: pgsql-regexp-arrays
+    - include: expressions-or-column-names
+
+  pgsql-regexp-argument-names:
+    # pattern => 'x', flags => 'i' (see <named argument specification>)
+    - match: \b(?i:flags|pattern)\b(?=\s*=>)
+      scope: meta.column-name.sql
+    - match: =>
+      scope: keyword.operator.assignment.sql
+
+  regexp-strings:
+    # string ~ E'pattern' (see <posix regex match>)
+    - meta_prepend: true
+    - include: pgsql-regexp-dollar-strings
+    - include: pgsql-regexp-escape-strings
+    - match: '{{single_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: [inside-regexp-string, pgsql-maybe-regexp-prefix]
+
   regexp-content:
     - meta_prepend: true
-    - include: pgsql-regexp-escapes
-
-  inside-regexp-set:
-    - meta_prepend: true
-    - include: pgsql-regexp-escapes
-
-  pgsql-regexp-escapes:
-    # advanced regular expressions: <director>, word boundaries, <constraint escape>,
-    # <class-shorthand escape>, <back reference> and <character-entry escape>
-    # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-SYNTAX-DETAILS
-    - match: \*\*\*[:=]
-      scope: storage.modifier.mode.regexp.sql
+    # word boundaries, which are no sets
+    # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-BRACKET-EXPRESSIONS
     - match: \[\[:[<>]:\]\]
       scope: keyword.control.anchor.regexp.sql
-    - include: pgsql-regexp-shorthand-escapes
-    - match: '{{backslash}}[1-9]\d*'
-      scope: keyword.other.backref-and-recursion.regexp.sql
-    - match: '{{backslash}}(?:c[^'']|x\h+|u\h{4}|U\h{8}|0[0-7]*|[^''\n])'
+
+  pgsql-maybe-regexp-prefix:
+    # what only the start of a <regular expression> takes
+    # <regular expression> ::= [ <director> ] [ ( ? <embedded option> ... ) ] <character> ...
+    # <director> ::= ***: | ***=
+    # <embedded option> ::= b | c | e | i | m | n | p | q | s | t | w | x
+    # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-METASYNTAX
+    - meta_include_prototype: false
+    - include: pgsql-regexp-directors
+    - match: (?={{regexp_literal_prefix}})
+      set: [pgsql-regexp-literal, pgsql-regexp-prefix]
+    - match: (?={{regexp_expanded_prefix}})
+      set: [pgsql-expanded-regexp, pgsql-regexp-prefix]
+    - include: immediately-pop
+
+  pgsql-expanded-regexp:
+    # option x: # starts a comment
+    - meta_include_prototype: false
+    - include: pop-before-pattern-end
+    - include: string-prototype
+    - include: pgsql-expanded-regexp-content
+
+  pgsql-expanded-regexp-content:
+    - match: \#
+      scope: punctuation.definition.comment.regexp.sql
+      push: pgsql-inside-regexp-comment
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - pgsql-inside-expanded-regexp-group
+        - maybe-regexp-group-kind
+    - include: regexp-content
+
+  pgsql-inside-expanded-regexp-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pop-before-pattern-end
+    - include: string-prototype
+    - include: pgsql-expanded-regexp-content
+
+  pgsql-inside-regexp-comment:
+    - meta_include_prototype: false
+    - meta_scope: comment.line.number-sign.regexp.sql
+    - match: \n
+      pop: 1
+    - include: pop-before-pattern-end
+    - include: string-prototype
+
+  pgsql-regexp-literal:
+    # ***= or option q: no character is special
+    - meta_include_prototype: false
+    - include: pop-before-pattern-end
+    - include: string-prototype
+
+  pgsql-regexp-dollar-strings:
+    # <regular expression> given as <dollar-quoted string constant>
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
+    - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: [pgsql-inside-regexp-dollar-string, pgsql-maybe-dollar-string-regexp-prefix]
+
+  pgsql-inside-regexp-dollar-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.regexp.sql string.quoted.dollar.sql
+    - match: '{{dollar_quote}}(\1){{dollar_quote}}'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - include: string-prototype
+    - include: pgsql-regexp-dollar-string-content
+
+  pgsql-maybe-dollar-string-regexp-prefix:
+    # see <regular expression>
+    - meta_include_prototype: false
+    - include: pgsql-regexp-directors
+    - match: (?={{regexp_literal_prefix}})
+      set: [pgsql-dollar-string-regexp-literal, pgsql-regexp-prefix]
+    - match: (?={{regexp_expanded_prefix}})
+      set: [pgsql-dollar-string-expanded-regexp, pgsql-regexp-prefix]
+    - include: immediately-pop
+
+  pgsql-dollar-string-expanded-regexp:
+    - meta_include_prototype: false
+    - include: pgsql-pop-before-dollar-quote
+    - include: string-prototype
+    - include: pgsql-dollar-string-expanded-regexp-content
+
+  pgsql-dollar-string-expanded-regexp-content:
+    - match: \#
+      scope: punctuation.definition.comment.regexp.sql
+      push: pgsql-inside-dollar-string-regexp-comment
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - pgsql-inside-dollar-string-expanded-regexp-group
+        - maybe-regexp-group-kind
+    - include: pgsql-regexp-dollar-string-content
+
+  pgsql-inside-dollar-string-expanded-regexp-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pgsql-pop-before-dollar-quote
+    - include: string-prototype
+    - include: pgsql-dollar-string-expanded-regexp-content
+
+  pgsql-inside-dollar-string-regexp-comment:
+    - meta_include_prototype: false
+    - meta_scope: comment.line.number-sign.regexp.sql
+    - match: \n
+      pop: 1
+    - include: pgsql-pop-before-dollar-quote
+    - include: string-prototype
+
+  pgsql-regexp-dollar-string-content:
+    - include: pgsql-dollar-string-pattern-escapes
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - pgsql-inside-regexp-dollar-string-group
+        - maybe-regexp-group-kind
+    - include: pgsql-regexp-dollar-string-sets
+    - include: regexp-content
+
+  pgsql-inside-regexp-dollar-string-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: pgsql-pop-before-dollar-quote
+    - include: string-prototype
+    - include: pgsql-regexp-dollar-string-content
+
+  pgsql-regexp-dollar-string-sets:
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: pgsql-inside-regexp-dollar-string-set
+
+  pgsql-inside-regexp-dollar-string-set:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: regexp-set-end
+    - include: pgsql-pop-before-dollar-quote
+    - include: string-prototype
+    - include: pgsql-dollar-string-pattern-escapes
+    - include: regexp-set-escapes
+    - include: regexp-set-content
+
+  pgsql-dollar-string-pattern-escapes:
+    # (the backslash never escapes the quote which ends the string; ' is no quote)
+    - match: '{{backslash}}(?:(?={{dollar_quote}}{{dollar_quote_tag}}{{dollar_quote}})|{{single_quote}})'
       scope: constant.character.escape.sql
 
-  pgsql-regexp-shorthand-escapes:
-    # (also in SIMILAR TO patterns)
-    - match: '{{backslash}}[AmMyYZ]'
-      scope: keyword.control.anchor.regexp.sql
-    - match: '{{backslash}}[dswDSW]'
-      scope: keyword.control.character-class.regexp.sql
+  pgsql-dollar-string-regexp-literal:
+    - meta_include_prototype: false
+    - include: pgsql-pop-before-dollar-quote
+    - include: string-prototype
+
+  pgsql-pop-before-dollar-quote:
+    # groups and sets of a pattern end with the string constant, at the latest
+    - match: (?={{dollar_quote}}{{dollar_quote_tag}}{{dollar_quote}})
+      pop: 1
 
   pgsql-regexp-escape-strings:
     # <regular expression> given as <escape string constant>
@@ -4963,39 +5269,37 @@ contexts:
       captures:
         1: storage.type.string.sql
         2: punctuation.definition.string.begin.sql
-      set: pgsql-inside-regexp-escape-string
+      set: [inside-regexp-escape-string, pgsql-maybe-escape-string-regexp-prefix]
 
-  pgsql-inside-regexp-escape-string:
+  pgsql-maybe-escape-string-regexp-prefix:
+    # see <regular expression> (no expanded syntax)
     - meta_include_prototype: false
-    - meta_scope: meta.string.regexp.psql string.quoted.single.psql
-    - include: single-quoted-string-escapes
-    - include: single-quoted-pattern-end
-    - include: string-prototype
-    - include: pgsql-regexp-escape-string-content
+    - include: pgsql-regexp-directors
+    - match: (?={{regexp_literal_prefix}})
+      set: [pgsql-escape-string-regexp-literal, pgsql-regexp-prefix]
+    - include: immediately-pop
 
-  pgsql-regexp-escape-string-content:
-    # E'\\d+': string escapes apply first, then those of the regular expression
-    - match: (?:{{backslash}}){2}[1-9]\d*
-      scope: keyword.other.backref-and-recursion.regexp.sql
-    - include: pgsql-similar-escape-string-escapes
+  pgsql-escape-string-regexp-literal:
+    - meta_include_prototype: false
+    - include: pop-before-pattern-end
+    - include: string-prototype
+    - include: pgsql-escape-sequences
+
+  pgsql-regexp-directors:
+    # (before options)
+    - match: '\*\*\*:'
+      scope: storage.modifier.mode.regexp.sql
+
+  pgsql-regexp-prefix:
+    # (chosen by a lookahead)
+    - meta_include_prototype: false
+    - match: \*\*\*=
+      scope: storage.modifier.mode.regexp.sql
+      pop: 1
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
-      push:
-        - pgsql-inside-regexp-escape-string-group
-        - maybe-regexp-group-kind
-    - match: (\[)(\^)?\]?
-      captures:
-        1: punctuation.definition.set.begin.regexp.sql
-        2: keyword.operator.logical.regexp.sql
-      push: pgsql-inside-regexp-set-escape-string
-    - include: regexp-content
-
-  pgsql-inside-regexp-escape-string-group:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.regexp.sql
-    - include: regexp-group-end
-    - include: string-prototype
-    - include: pgsql-regexp-escape-string-content
+      set: [inside-regexp-group, maybe-regexp-group-kind]
+    - include: immediately-pop
 
 ###[ LITERAL STRINGS ]#########################################################
 
@@ -5185,24 +5489,7 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - match: '!?~\*?'
       scope: keyword.operator.comparison.sql
-      push: pgsql-maybe-regexp
-
-  pgsql-maybe-regexp:
-    # string ~ 'pattern' (see <posix regex match>)
-    - include: pgsql-regexp-strings
-    - include: else-pop
-
-  pgsql-regexp-strings:
-    # a string literal holding a POSIX regular expression
-    - include: pgsql-regexp-escape-strings
-    - match: '{{single_quote}}'
-      scope: punctuation.definition.string.begin.sql
-      set: pgsql-inside-regexp-string
-
-  pgsql-inside-regexp-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.regexp.psql string.quoted.single.psql
-    - include: inside-regexp-string
+      push: maybe-regexp-string
 
   maybe-operator:
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
@@ -5226,6 +5513,22 @@ contexts:
 ###############################################################################
 
 variables:
+
+###[ LITERAL REGULAR EXPRESSIONS ]#############################################
+
+  # the letters after the backslash of advanced regular expressions
+  # https://www.postgresql.org/docs/current/functions-matching.html#POSIX-ESCAPE-SEQUENCES
+  regexp_anchor_escapes: '[AmMyYZ]'
+  regexp_backref_escapes: '[1-9]\d*'
+  regexp_character_escapes: (?:c[^'\n]|x\h+|u\h{4}|U\h{8}|[0-7]{1,3}|[^'\n])
+  regexp_class_escapes: '[dswDSW]'
+  # see pgsql-maybe-regexp-prefix
+  regexp_flags: '[bcegimnpqstwx]'
+  regexp_third_flags_functions: (?i:regexp_(?:like|match(?:es)?|split_to_(?:array|table)))
+  regexp_expanded_prefix: \(\?[a-z]*x[a-z]*\)
+  regexp_literal_prefix: \*\*\*=|\(\?[a-z]*q[a-z]*\)
+  # (no character class subtraction)
+  regexp_subtracted_class: (?!x)x
 
 ###[ ACCESS CONTROL ]##########################################################
 
@@ -5293,8 +5596,6 @@ variables:
 
 ###[ FUNCTIONS ]###############################################################
 
-  regexp_functions: |-
-    (?xi: regexp_(?:count|instr|like|matches|match|replace|split_to_array|split_to_table|substr) )
   set_returning_functions: |-
     (?xi: generate_series | generate_subscripts | regexp_matches | regexp_split_to_table
     | string_to_table | jsonb?_each(?:_text)? | jsonb?_array_elements(?:_text)?

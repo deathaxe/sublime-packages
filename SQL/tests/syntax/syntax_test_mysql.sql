@@ -24203,6 +24203,23 @@ SELECT a REGEXP '(\\d[^\\s])', b REGEXP "(\\d[^\\s])";
 --                                            ^ keyword.operator.logical.regexp.sql
 --                                             ^^^ keyword.control.character-class.regexp.sql
 
+-- <regexp predicate> with string escapes after an escaped backslash, and with \\b and \\1 in a set
+SELECT a REGEXP 'x\\\ny[\\b\\1\\d]', b REGEXP "x\\\ny[\\b\\1\\d]" FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set
+--                     ^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql string.quoted.single.sql meta.set.regexp.sql
+--                                ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set
+--                                                   ^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql string.quoted.double.sql meta.set.regexp.sql
+--                                                              ^^^^^^^^ meta.statement.select.sql - meta.set
+--                                                                      ^ - meta.statement
+--                ^^^^ constant.character.escape.sql
+--                    ^ meta.string.regexp.sql string.quoted.single.sql - constant
+--                      ^^^^^^ constant.character.escape.sql
+--                            ^^^ keyword.control.character-class.regexp.sql
+--                                              ^^^^ constant.character.escape.sql
+--                                                    ^^^^^^ constant.character.escape.sql
+--                                                          ^^^ keyword.control.character-class.regexp.sql
+
 -- REGEXP_LIKE ( <expression> , <pattern> [ , <match type> ] )
 SELECT REGEXP_LIKE(a, '^x+', 'ci'), regexp_like(lower(b), "y|z", "m") FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

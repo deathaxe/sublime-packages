@@ -686,14 +686,38 @@ SELECT a ~ '{x}({y}|[{z}])', b ~ E'{v}({w}[{u}])' FROM t;
 --                                             ^ meta.statement.select.sql meta.group.regexp.sql - meta.set.regexp
 --                                              ^^^^^^^^ meta.statement.select.sql - meta.group.regexp
 --                                                      ^ - meta.statement
---         ^^^^^^^^^^^^^^^^ meta.string.regexp.psql
+--         ^^^^^^^^^^^^^^^^ meta.string.regexp.sql
 --          ^^^ constant.other.placeholder.test
 --              ^^^ constant.other.placeholder.test
 --                   ^^^ constant.other.placeholder.test
---                               ^^^^^^^^^^^^^^^^ meta.string.regexp.psql
+--                               ^^^^^^^^^^^^^^^^ meta.string.regexp.sql
 --                                 ^^^ constant.other.placeholder.test
 --                                     ^^^ constant.other.placeholder.test
 --                                         ^^^ constant.other.placeholder.test
+
+-- <posix regex match> with placeholders after options, in comments and in dollar-quoted patterns
+SELECT a ~ '(?x){x}(?:{y}#{z}', b ~ '***={v}', c ~ E'***={w}' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                  ^ - meta.statement
+--              ^^^ constant.other.placeholder.test
+--                    ^^^ constant.other.placeholder.test
+--                        ^^^ comment.line.number-sign.regexp.sql constant.other.placeholder.test
+--                                       ^^^ constant.other.placeholder.test
+--                                                       ^^^ constant.other.placeholder.test
+SELECT a ~ $$(?x){x}(?:{y}#{z}$$, b ~ $$***={v}$$, c ~ $$[{w}](b{u}){p}$$, d SIMILAR TO $${s}(e{t})$$ FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                          ^ - meta.statement
+--               ^^^ constant.other.placeholder.test
+--                     ^^^ constant.other.placeholder.test
+--                         ^^^ comment.line.number-sign.regexp.sql constant.other.placeholder.test
+--                                          ^^^ constant.other.placeholder.test
+--                                                        ^^^ meta.set.regexp.sql constant.other.placeholder.test
+--                                                              ^^^ meta.group.regexp.sql constant.other.placeholder.test
+--                                                                  ^^^ meta.string.regexp.sql string.quoted.dollar.sql constant.other.placeholder.test - meta.group.regexp
+--                                                                                        ^^^ constant.other.placeholder.test
+--                                                                                             ^^^ meta.group.regexp.sql constant.other.placeholder.test
 
 -- <like predicate> with placeholders in Unicode and dollar-quoted <pattern>s
 SELECT a LIKE U&'--/*''{x}%', b LIKE $$--/*{y}%$$ FROM t;

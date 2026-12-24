@@ -61,7 +61,7 @@ SELECT a FROM t WHERE b ~ \'it\'\'s\' AND c;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                         ^ punctuation.terminator.statement.sql - meta.statement
 --                        ^^ punctuation.definition.string.begin.sql
---                            ^^^^ meta.string.regexp.psql string.quoted.single.psql constant.character.escape.sql
+--                            ^^^^ meta.string.regexp.sql string.quoted.single.sql constant.character.escape.sql
 --                                 ^^ punctuation.definition.string.end.sql
 --                                    ^^^ keyword.operator.logical.sql - meta.string
 

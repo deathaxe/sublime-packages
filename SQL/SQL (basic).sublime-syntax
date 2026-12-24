@@ -5854,6 +5854,71 @@ contexts:
       pop: 1
     - include: else-pop
 
+  maybe-special-function-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-special-function-argument-list
+    - include: else-pop
+
+  inside-special-function-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - match: \b{{special_function_argument_keywords}}\b
+      scope: keyword.other.sql
+    - include: char-length-units-clauses
+    - include: expressions-or-column-names
+    - include: reserved-words
+
+  char-length-units-clauses:
+    # <char length units clause> ::= USING <char length units>
+    # USING <char length units>
+    # <char length units> ::= CHARACTERS | OCTETS
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#char-length-units
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: maybe-char-length-units
+
+  maybe-char-length-units:
+    - match: \b(?i:characters|octets)\b
+      scope: keyword.other.unit.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-transcoding-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-transcoding-argument-list
+    - include: else-pop
+
+  inside-transcoding-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: maybe-other-name
+    - include: expressions-or-column-names
+    - include: reserved-words
+
+  regexp-function-calls:
+    # used by MySQL, PostgreSQL and T-SQL (<regexp function>)
+    # (the functions differ in the position of their flags)
+    - match: \b{{regexp_third_flags_functions}}\b(?=\s*\()
+      scope: support.function.sql
+      push: maybe-regexp-flags-third-argument-list
+    - match: \b{{regexp_fourth_flags_functions}}\b(?=\s*\()
+      scope: support.function.sql
+      push: maybe-regexp-flags-fourth-argument-list
+    - match: \b{{regexp_fifth_flags_functions}}\b(?=\s*\()
+      scope: support.function.sql
+      push: maybe-regexp-flags-fifth-argument-list
+    - match: \b{{regexp_sixth_flags_functions}}\b(?=\s*\()
+      scope: support.function.sql
+      push: maybe-regexp-flags-sixth-argument-list
+
   maybe-regexp-flags-fifth-argument-list:
     # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
     - meta_scope: meta.function-call.sql
@@ -5940,55 +6005,6 @@ contexts:
       scope: punctuation.separator.arguments.sql
       pop: 1
     - include: else-pop
-
-  maybe-special-function-argument-list:
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-special-function-argument-list
-    - include: else-pop
-
-  inside-special-function-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-argument-list-end
-    - include: function-call-argument-separators
-    - match: \b{{special_function_argument_keywords}}\b
-      scope: keyword.other.sql
-    - include: char-length-units-clauses
-    - include: expressions-or-column-names
-    - include: reserved-words
-
-  char-length-units-clauses:
-    # <char length units clause> ::= USING <char length units>
-    # USING <char length units>
-    # <char length units> ::= CHARACTERS | OCTETS
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#char-length-units
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      push: maybe-char-length-units
-
-  maybe-char-length-units:
-    - match: \b(?i:characters|octets)\b
-      scope: keyword.other.unit.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-transcoding-argument-list:
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-transcoding-argument-list
-    - include: else-pop
-
-  inside-transcoding-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-argument-list-end
-    - include: function-call-argument-separators
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      push: maybe-other-name
-    - include: expressions-or-column-names
-    - include: reserved-words
 
   built-in-user-function-calls:
     - match: \b{{builtin_user_functions}}\b
@@ -7529,6 +7545,7 @@ contexts:
     - include: else-pop
 
   maybe-like-escape-keyword:
+    - include: pattern-operators
     - match: \b(?i:escape)\b
       scope: keyword.operator.comparison.sql
       pop: 1
@@ -7540,12 +7557,12 @@ contexts:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
-        - maybe-like-escape-clause
         - maybe-like-escape-fail
         - inside-like-single-quoted-string-without-escape
     - include: maybe-pattern-expression
 
   maybe-like-escape-fail:
+    - include: pattern-operators
     - match: (?=\b(?i:escape)\b)
       fail: like-predicates
     - include: else-pop
@@ -7621,6 +7638,13 @@ contexts:
     - include: string-prototype
     - include: like-wildcards
 
+  like-double-backslash-escapes:
+    # used by MySQL and PostgreSQL
+    # the string literal reads \\ as a backslash, which escapes a following wildcard;
+    # \\\\ is an escaped backslash of the pattern
+    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[%_]
+      scope: constant.character.escape.sql
+
   like-wildcards:
     # <like predicate> wildcards
     - include: percent-wildcards
@@ -7637,12 +7661,7 @@ contexts:
   maybe-like-escape-clause:
     # see <like predicate>: [ ESCAPE <escape character> ], after patterns whose
     # escapes do not depend on it (no branches)
-    # (the <pattern> may go on with an operator: 'a%' || b, 'a%' + b, 'a%' COLLATE c)
-    - match: (?=\|\||\+)
-      push:
-        - maybe-pattern-operand
-        - expression-operator
-    - include: collate-clauses
+    - include: pattern-operators
     - match: \b(?i:escape)\b
       scope: keyword.operator.comparison.sql
       # (nothing to retry below the pop: 2 of the backslash check)
@@ -7690,6 +7709,14 @@ contexts:
     - match: \b(?i:n)(?={{single_quote}})
       scope: meta.string.escape.sql storage.type.string.sql
 
+  pattern-operators:
+    # (the <pattern> may go on with an operator: 'a%' || b, 'a%' + b, 'a%' COLLATE c)
+    - match: (?=\|\||\+)
+      push:
+        - maybe-pattern-operand
+        - expression-operator
+    - include: collate-clauses
+
   maybe-pattern-operand:
     - include: pop-before-next-item
     # (without a <pattern>)
@@ -7702,6 +7729,7 @@ contexts:
     # one operand of a <pattern>
     # (groups and names are set, as their pushed contexts pop before the next token, which
     # would be taken as another operand)
+    - include: pop-before-next-item
     - include: group
     - include: expressions
     - match: '{{name_begin}}'
@@ -7712,7 +7740,7 @@ contexts:
     - include: immediately-pop
 
   maybe-pattern-operator:
-    # (see maybe-like-escape-clause)
+    # (see pattern-operators)
     - match: (?=\+)
       pop: 1
     - include: maybe-operator
@@ -7769,7 +7797,7 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - match: '\^{{double_quote}}'
       scope: punctuation.separator.capture.regexp.sql
-    - include: like-caret-escapes
+    - include: similar-caret-escapes
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
       push: inside-similar-group-caret-escape
@@ -7783,14 +7811,18 @@ contexts:
   inside-regexp-set-caret-escape:
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
-    - include: like-caret-escapes
+    - include: similar-caret-escapes
     - include: inside-regexp-set
 
   inside-similar-group-caret-escape:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
     - include: regexp-group-end
+    - include: pop-before-pattern-end
     - include: inside-similar-single-quoted-string-caret-escape
+
+  similar-caret-escapes:
+    - include: like-caret-escapes
 
   maybe-similar-string-followed-by-escape-exclamation:
     - include: like-pattern-prefixes
@@ -7808,7 +7840,7 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - match: '!{{double_quote}}'
       scope: punctuation.separator.capture.regexp.sql
-    - include: like-exclamation-escapes
+    - include: similar-exclamation-escapes
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
       push: inside-similar-group-exclamation-escape
@@ -7822,14 +7854,18 @@ contexts:
   inside-regexp-set-exclamation-escape:
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
-    - include: like-exclamation-escapes
+    - include: similar-exclamation-escapes
     - include: inside-regexp-set
 
   inside-similar-group-exclamation-escape:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
     - include: regexp-group-end
+    - include: pop-before-pattern-end
     - include: inside-similar-single-quoted-string-exclamation-escape
+
+  similar-exclamation-escapes:
+    - include: like-exclamation-escapes
 
   maybe-similar-string-followed-by-escape-hash:
     - include: like-pattern-prefixes
@@ -7847,7 +7883,7 @@ contexts:
     - meta_scope: meta.string.like.sql string.quoted.single.sql
     - match: '#{{double_quote}}'
       scope: punctuation.separator.capture.regexp.sql
-    - include: like-hash-escapes
+    - include: similar-hash-escapes
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
       push: inside-similar-group-hash-escape
@@ -7861,14 +7897,18 @@ contexts:
   inside-regexp-set-hash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
-    - include: like-hash-escapes
+    - include: similar-hash-escapes
     - include: inside-regexp-set
 
   inside-similar-group-hash-escape:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
     - include: regexp-group-end
+    - include: pop-before-pattern-end
     - include: inside-similar-single-quoted-string-hash-escape
+
+  similar-hash-escapes:
+    - include: like-hash-escapes
 
   maybe-similar-string-followed-by-escape-slash:
     - include: like-pattern-prefixes
@@ -7900,7 +7940,6 @@ contexts:
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set:
-        - maybe-like-escape-clause
         - maybe-similar-escape-fail
         - inside-similar-single-quoted-string
     - include: maybe-pattern-expression
@@ -7931,6 +7970,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
     - include: regexp-group-end
+    - include: pop-before-pattern-end
     - include: inside-similar-single-quoted-string-backslash-escape
 
   inside-similar-single-quoted-string:
@@ -7969,6 +8009,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
     - include: regexp-group-end
+    - include: pop-before-pattern-end
     - include: string-prototype
     - include: similar-regexp-content
 
@@ -7976,13 +8017,13 @@ contexts:
     - match: \)
       scope: punctuation.section.group.end.regexp.sql
       pop: 1
-    - include: pop-before-pattern-end
 
   similar-backslash-escapes:
     - include: like-backslash-escapes
     - include: like-backslash-escape-before-quote-symbol
 
   maybe-similar-escape-fail:
+    - include: pattern-operators
     - match: (?=\b(?i:escape)\b)
       fail: similar-patterns
     - include: else-pop
@@ -9757,6 +9798,65 @@ contexts:
 
 ###[ LITERAL REGULAR EXPRESSIONS ]#############################################
 
+  inside-regexp-escape-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.regexp.sql string.quoted.single.sql
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: regexp-escape-string-content
+
+  regexp-escape-string-content:
+    # used by MySQL and PostgreSQL
+    # '\\d+': string escapes apply first, then those of the regular expression
+    - include: regexp-double-backslash-escapes
+    - match: \(
+      scope: punctuation.section.group.begin.regexp.sql
+      push:
+        - inside-regexp-escape-string-group
+        - maybe-regexp-group-kind
+    - include: regexp-escape-string-sets
+    - include: regexp-content
+
+  inside-regexp-escape-string-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.group.regexp.sql
+    - include: regexp-group-end
+    - include: string-prototype
+    # (before the end of the pattern, which reads \\ as a string escape)
+    - include: regexp-escape-string-content
+    - include: pop-before-pattern-end
+
+  regexp-double-backslash-escapes:
+    # used by MySQL and PostgreSQL
+    # '\\d': the string literal reads \\ as the backslash of the regular expression
+    - match: (?:{{backslash}}){2}{{regexp_anchor_escapes}}
+      scope: keyword.control.anchor.regexp.sql
+    - match: (?:{{backslash}}){2}{{regexp_backref_escapes}}
+      scope: keyword.other.backref-and-recursion.regexp.sql
+    - include: regexp-set-double-backslash-escapes
+
+  regexp-escape-string-sets:
+    - match: (\[)(\^)?\]?
+      captures:
+        1: punctuation.definition.set.begin.regexp.sql
+        2: keyword.operator.logical.regexp.sql
+      push: inside-regexp-escape-string-set
+
+  inside-regexp-escape-string-set:
+    - meta_include_prototype: false
+    - meta_scope: meta.set.regexp.sql
+    - include: regexp-set-double-backslash-escapes
+    - include: inside-regexp-set
+
+  regexp-set-double-backslash-escapes:
+    - match: (?:{{backslash}}){2}{{regexp_class_escapes}}
+      scope: keyword.control.character-class.regexp.sql
+    # (a following string escape is a token of its own: '\\\n')
+    - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}(?!{{backslash}}){{regexp_character_escapes}}
+      scope: constant.character.escape.sql
+    - include: string-escapes
+
   maybe-regexp-flags:
     # the flags of a regular expression function
     - match: '{{single_quote}}'
@@ -9800,7 +9900,7 @@ contexts:
   regexp-content:
     # what the regular expressions of dialects and functions have in common
     # (SIMILAR TO patterns: similar-regexp-content)
-    - include: xquery-regexp-escapes
+    - include: regexp-escapes
     - match: '[\^$]'
       scope: keyword.control.anchor.regexp.sql
     - match: \.
@@ -9815,6 +9915,14 @@ contexts:
     - match: \|
       scope: keyword.operator.alternation.regexp.sql
 
+  regexp-escapes:
+    # (dialects define the escapes by variables)
+    - match: '{{backslash}}{{regexp_anchor_escapes}}'
+      scope: keyword.control.anchor.regexp.sql
+    - match: '{{backslash}}{{regexp_backref_escapes}}'
+      scope: keyword.other.backref-and-recursion.regexp.sql
+    - include: regexp-set-escapes
+
   regexp-groups:
     - match: \(
       scope: punctuation.section.group.begin.regexp.sql
@@ -9826,6 +9934,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.group.regexp.sql
     - include: regexp-group-end
+    - include: pop-before-pattern-end
     - include: string-prototype
     - include: regexp-content
 
@@ -9876,13 +9985,11 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regular-character-set
     - meta_include_prototype: false
     - meta_scope: meta.set.regexp.sql
-    - match: \]
-      scope: punctuation.definition.set.end.regexp.sql
-      pop: 1
+    - include: regexp-set-end
     - include: pop-before-pattern-end
     - include: string-prototype
     - include: regexp-set-content
-    - include: xquery-regexp-escapes
+    - include: regexp-set-escapes
 
   regexp-set-content:
     # see <character enumeration>
@@ -9905,15 +10012,16 @@ contexts:
       captures:
         1: punctuation.separator.sequence.regexp.sql
 
-  xquery-regexp-escapes:
-    # <multi-character escape>, <category escape>, <back reference> and
-    # <single character escape> of XQuery patterns (dialects prepend their own)
-    # https://www.w3.org/TR/xpath-functions-31/#regex-syntax
-    - match: '{{backslash}}(?:[pP]\{[\w-]+\}|[sSiIcCdDwW])'
+  regexp-set-end:
+    - match: \]
+      scope: punctuation.definition.set.end.regexp.sql
+      pop: 1
+
+  regexp-set-escapes:
+    # (sets take neither anchors nor back references)
+    - match: '{{backslash}}{{regexp_class_escapes}}'
       scope: keyword.control.character-class.regexp.sql
-    - match: '{{backslash}}[1-9]\d*'
-      scope: keyword.other.backref-and-recursion.regexp.sql
-    - match: '{{backslash}}[^''\n]'
+    - match: '{{backslash}}{{regexp_character_escapes}}'
       scope: constant.character.escape.sql
 
 ###[ LITERAL STRINGS ]#########################################################
@@ -10698,7 +10806,19 @@ variables:
   rank_function_types: (?i:rank|dense_rank|percent_rank|cume_dist)
   regex_function_keywords: (?i:in|with|from|occurrence|group|all)
   regex_functions: (?i:substring_regex|occurrences_regex|position_regex|translate_regex)
+  # the characters after the backslash of XQuery patterns: <single character escape>,
+  # <multi-character escape>, <category escape> and <back reference>
+  # https://www.w3.org/TR/xpath-functions-31/#regex-syntax
+  regexp_anchor_escapes: (?!x)x
+  regexp_backref_escapes: '[1-9]\d*'
+  regexp_character_escapes: '[^''\n]'
+  regexp_class_escapes: (?:[pP]\{[\w-]+\}|[sSiIcCdDwW])
   regexp_flags: '[imqsx]'
+  # see regexp-function-calls
+  regexp_third_flags_functions: (?i:regexp_like)
+  regexp_fourth_flags_functions: (?i:regexp_count)
+  regexp_fifth_flags_functions: (?i:regexp_substr)
+  regexp_sixth_flags_functions: (?i:regexp_instr)
   # the rest of a subtracted character class after its '[', ending the class
   regexp_subtracted_class: '(?:{{backslash}}[^'']|[^]''\\])+\]\]'
   # REPEAT ( <expression> , <count> ): a bracket not starting a query

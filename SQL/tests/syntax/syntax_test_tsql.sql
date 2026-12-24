@@ -26368,6 +26368,19 @@ SELECT * FROM t WHERE a LIKE b.[c] + '%' ESCAPE '!';
 --                                       ^^^^^^ keyword.operator.comparison.sql
 --                                               ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
 
+-- <column name> LIKE <string literal> + <variable name> + <string literal> ESCAPE '<escape character>'
+SELECT * FROM t WHERE a LIKE '%!_' + @p + '%' ESCAPE '!' AND b LIKE '[c]\_' + @q;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                              ^ - meta.statement
+--                             ^^ meta.string.like.sql string.quoted.single.sql constant.character.escape.sql
+--                                 ^ keyword.operator.arithmetic.sql
+--                                            ^^^^^^ keyword.operator.comparison.sql
+--                                                    ^ meta.string.escape.sql string.quoted.single.sql constant.character.escape.sql
+--                                                                   ^^^ meta.set.like.sql
+--                                                                       ^ constant.other.wildcard.underscore.sql
+--                                                                            ^^ variable.other.sql
+
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<pattern>' ESCAPE
 --   '<escape character>'
 SELECT columns FROM table WHERE
@@ -30517,6 +30530,25 @@ SELECT REGEXP_LIKE(a, '^(?P<n>x)\d\p{L}\b\.[\]a]$', 'is'), REGEXP_LIKE(a, '--/*(
 --                                          ^^ constant.character.escape.sql
 --                                                   ^^ storage.modifier.mode.regexp.sql
 --                                                                        ^^^^^^^^^^ meta.string.regexp.sql - comment
+
+-- REGEXP_LIKE with sets: no word boundaries or character class subtraction
+SELECT REGEXP_LIKE(a, '[\b\d-z][a-z-[bc]d]') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set
+--                     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql string.quoted.single.sql meta.set.regexp.sql - meta.set.regexp meta.set.regexp
+--                                      ^^^^^^^^^^^ meta.statement.select.sql - meta.set
+--                                                 ^ - meta.statement
+--                      ^^ constant.character.escape.sql - keyword.control.anchor
+--                        ^^ keyword.control.character-class.regexp.sql
+
+-- REGEXP_LIKE with sets: no character class subtraction
+SELECT REGEXP_LIKE(a, '[a-z-[bc]]+') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set
+--                     ^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql string.quoted.single.sql meta.set.regexp.sql - meta.set.regexp meta.set.regexp
+--                              ^^^^^^^^^^^ meta.statement.select.sql - meta.set
+--                                         ^ - meta.statement
+--                               ^ keyword.operator.quantifier.regexp.sql
 
 -- regexp functions with <flags> as fourth, fifth and sixth argument
 SELECT REGEXP_COUNT(a, N'x+', 1, 'c'), REGEXP_SUBSTR(a, 'y+', 1, 2, 'i', 0) FROM t;
