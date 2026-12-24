@@ -11130,7 +11130,8 @@ variables:
     | (?: binary | bit | char(?:acter)? | national\s+char(?:acter)? | nchar ) \s+ (?: varying | large )
     | national \s+ char(?:acter)?
     | time(?:stamp)? \s+ with(?:out)?
-    | interval \s+ (?: year | month | day | hour | minute | second ) )
+    | interval \s+ (?: year | month | day | hour | minute | second )
+    | setof )
   simple_types: |-
     (?xi: bigint | smallint | integer | int | real | double\s+precision
     | boolean | date | xml | json

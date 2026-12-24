@@ -7812,8 +7812,8 @@ CREATE FUNCTION f(IN a int, OUT b int, c text DEFAULT 'x') RETURNS SETOF int AS 
 --                                                    ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.string.sql
 --                                                       ^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.string
 --                                                        ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group - meta.string
---                                                         ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.string
---                                                                       ^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.body - meta.string
+--                                                         ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.string
+--                                                                           ^^^ meta.statement.create.sql meta.function.sql - meta.function.body - meta.string
 --                                                                              ^^^^^ meta.statement.create.sql meta.function.body.sql meta.string.sql
 --                                                                                   ^^ meta.statement.create.sql meta.function.body.sql - meta.string
 --                                                                                     ^^^^^ meta.statement.create.sql meta.function.body.sql meta.string.sql
@@ -7840,7 +7840,7 @@ CREATE FUNCTION f(IN a int, OUT b int, c text DEFAULT 'x') RETURNS SETOF int AS 
 --                                                      ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                       ^ punctuation.section.group.end.sql
 --                                                         ^^^^^^^ keyword.other.sql
---                                                                 ^^^^^ support.type.sql
+--                                                                 ^^^^^ storage.modifier.psql
 --                                                                       ^^^ storage.type.sql
 --                                                                           ^^ keyword.operator.assignment.as.sql
 --                                                                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -7889,8 +7889,8 @@ CREATE FUNCTION f() RETURNS SETOF int LANGUAGE sql AS $$ (SELECT 1) UNION (SELEC
 --              ^ meta.statement.create.sql meta.function.identifier.sql - meta.block - meta.function.parameters - meta.group
 --               ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.block
 --                 ^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.parameters - meta.group
---                  ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.block
---                                ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
+--                  ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.block
+--                                    ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body
 --                                                    ^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql - meta.statement.select - meta.group
 --                                                       ^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql meta.group.sql
 --                                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.statement.select.sql meta.group.sql meta.statement.select.sql
@@ -7908,7 +7908,7 @@ CREATE FUNCTION f() RETURNS SETOF int LANGUAGE sql AS $$ (SELECT 1) UNION (SELEC
 --               ^ punctuation.section.group.begin.sql
 --                ^ punctuation.section.group.end.sql
 --                  ^^^^^^^ keyword.other.sql
---                          ^^^^^ support.type.sql
+--                          ^^^^^ storage.modifier.psql
 --                                ^^^ storage.type.sql
 --                                    ^^^^^^^^ variable.parameter.sql
 --                                             ^^^ constant.other.sql
@@ -9317,6 +9317,39 @@ CREATE FUNCTION f(double precision, INOUT double double precision,
 --                    ^^^ support.type.sql
 ) RETURNS int;
 -- <- meta.statement.create.sql meta.function.parameters.sql meta.group.sql punctuation.section.group.end.sql
+
+-- CREATE FUNCTION <function name> ( <parameter name> <table name> . <column name> %TYPE , SETOF <data type> )
+--   RETURNS SETOF <user-defined type name> LANGUAGE sql
+CREATE FUNCTION f(a s.t.c%TYPE, SETOF int) RETURNS SETOF s.ty LANGUAGE sql;
+--^^^^^ - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                         ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.group
+--                                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
+--                ^ variable.parameter.sql
+--                  ^^^^^ support.type.sql
+--                       ^ punctuation.accessor.percent.psql
+--                        ^^^^ storage.modifier.psql
+--                              ^^^^^ storage.modifier.psql
+--                                    ^^^ storage.type.sql
+--                                                 ^^^^^ storage.modifier.psql
+--                                                       ^^^^ support.type.sql
+--                                                            ^^^^^^^^ variable.parameter.sql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS SETOF <table name> . <column name> %TYPE LANGUAGE sql
+CREATE FUNCTION f() RETURNS SETOF t.c%TYPE LANGUAGE sql;
+--                  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                         ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
+--                          ^^^^^ storage.modifier.psql
+--                                ^^^ support.type.sql
+--                                   ^ punctuation.accessor.percent.psql
+--                                    ^^^^ storage.modifier.psql
+
+-- CREATE FUNCTION <function name> ( ) RETURNS SETOF (incomplete)
+CREATE FUNCTION f() RETURNS SETOF;
+--                          ^^^^^ storage.modifier.psql
+--                               ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
@@ -14741,6 +14774,30 @@ DO $$ BEGIN << ; << lbl; END $$;
 --               ^^^^^^ entity.name.label.sql
 --                     ^ punctuation.terminator.statement.sql - entity
 --                       ^^^ keyword.control.flow.end.sql - entity
+
+-- DECLARE <variable name> <table name> . <column name> %TYPE ; <variable name> <table name> %ROWTYPE ;
+--   <variable name> CONSTANT <variable name> %TYPE [ ] := <expression> ; ... BEGIN <variable name> := <expression> ; END
+DO $$ DECLARE a s.t.c%TYPE; b t%ROWTYPE; c CONSTANT a%TYPE[] := x; BEGIN b := 5 :: int % type; END $$;
+--            ^ variable.other.sql
+--              ^^^^^ support.type.sql
+--                   ^ punctuation.accessor.percent.psql
+--                    ^^^^ storage.modifier.psql
+--                        ^ punctuation.terminator.statement.sql
+--                          ^ variable.other.sql
+--                            ^ support.type.sql
+--                             ^ punctuation.accessor.percent.psql
+--                              ^^^^^^^ storage.modifier.psql
+--                                       ^ variable.other.sql
+--                                         ^^^^^^^^ storage.modifier.psql
+--                                                  ^ support.type.sql
+--                                                   ^ punctuation.accessor.percent.psql
+--                                                    ^^^^ storage.modifier.psql
+--                                                        ^ punctuation.section.brackets.begin.sql
+--                                                         ^ punctuation.section.brackets.end.sql
+--                                                           ^^ keyword.operator.assignment.sql
+--                                                                                 ^^^ storage.type.sql
+--                                                                                     ^ meta.statement.assignment.sql - punctuation
+--                                                                                       ^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements

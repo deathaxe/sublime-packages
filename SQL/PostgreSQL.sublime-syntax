@@ -5634,11 +5634,27 @@ contexts:
 
 ###[ TYPES ]###################################################################
 
+  expect-type:
+    # <set type> ::= SETOF <data type> (RETURNS SETOF, operands of CREATE OPERATOR)
+    # https://www.postgresql.org/docs/current/sql-createfunction.html
+    - meta_prepend: true
+    - match: \b(?i:setof)\b
+      scope: storage.modifier.psql
+
   maybe-after-type:
     # <array type> ::= <data type> { '[' [ <size> ] ']' }...
     #   | <data type> ARRAY [ '[' [ <size> ] ']' ]
     # https://www.postgresql.org/docs/current/arrays.html#ARRAYS-DECLARATION
     - meta_prepend: true
+    # <column type reference> ::= <table name> . <column name> %TYPE | <variable name> %TYPE
+    # <row type reference> ::= <table name> %ROWTYPE
+    # (without blanks, else a modulo operator behind a type cast: a :: int % type)
+    # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-TYPE
+    # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-ROWTYPES
+    - match: (%)((?i:type|rowtype))\b
+      captures:
+        1: punctuation.accessor.percent.psql
+        2: storage.modifier.psql
     - match: \[
       scope: punctuation.section.brackets.begin.sql
       push: pgsql-maybe-inside-array-type-bound
