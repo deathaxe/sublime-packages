@@ -5929,6 +5929,22 @@ CREATE CAST (bigint AS int4) WITH FUNCTION int4(bigint) AS ASSIGNMENT;
 --                                                         ^^^^^^^^^^ storage.modifier.sql
 --                                                                   ^ punctuation.terminator.statement.sql
 
+-- CREATE CAST ( <data type> AS <data type> ) WITHOUT FUNCTION AS IMPLICIT
+CREATE CAST (int AS s.t) WITHOUT FUNCTION AS IMPLICIT;
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql - meta.clause
+--                       ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.without.sql
+--                       ^^^^^^^ keyword.other.sql
+--                               ^^^^^^^^ keyword.other.noun.sql
+--                                        ^^ keyword.operator.assignment.as.sql - meta.clause.without
+--                                           ^^^^^^^^ storage.modifier.sql
+--                                                   ^ punctuation.terminator.statement.sql - meta.statement
+
+-- CREATE CAST ( <data type> AS <data type> ) WITHOUT (incomplete)
+CREATE CAST (int AS s.t) WITHOUT AS ASSIGNMENT;
+--                       ^^^^^^^ meta.clause.without.sql keyword.other.sql
+--                               ^^ keyword.operator.assignment.as.sql
+--                                  ^^^^^^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE CHARACTER SET statements
 -- ----------------------------------------------------------------------------

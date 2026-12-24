@@ -8420,7 +8420,7 @@ contexts:
       scope: keyword.other.sql
       push:
         - without-clause-meta
-        - inside-cast-with-clause
+        - inside-cast-without-clause
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
@@ -8434,7 +8434,7 @@ contexts:
     # <routine type> ::= ROUTINE | FUNCTION | PROCEDURE
     #   | [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD
     # <cast function clause> ::= WITH FUNCTION <function name> [ ( <data type> [ , ... ] ) ]
-    #   | WITHOUT FUNCTION | WITH INOUT
+    #   | <cast without clause> | WITH INOUT
     # (WITHOUT FUNCTION and WITH INOUT are PostgreSQL extensions, not ISO)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#specific-routine-designator
@@ -8471,6 +8471,14 @@ contexts:
     - include: pop-before-statement-end
     - include: comma-separators
     - include: expect-types
+
+  inside-cast-without-clause:
+    # <cast without clause> ::= WITHOUT FUNCTION
+    # https://www.postgresql.org/docs/current/sql-createcast.html
+    - match: \b(?i:function)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - include: else-pop
 
   maybe-cast-data-type-list:
     - match: \(
