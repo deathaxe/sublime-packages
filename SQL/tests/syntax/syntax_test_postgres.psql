@@ -24727,6 +24727,26 @@ SET TRANSACTION SNAPSHOT '0000-1';
 --                       ^^^^^^^^ string.quoted.single.sql
 --                               ^ punctuation.terminator.statement.sql - meta.statement
 
+-- SET XML OPTION { DOCUMENT | CONTENT }
+SET XML OPTION DOCUMENT;
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                     ^ punctuation.terminator.statement.sql - meta.statement
+--^ keyword.other.verb.sql
+--  ^^^ variable.parameter.sql
+--      ^^^^^^ variable.parameter.sql
+--             ^^^^^^^^ constant.language.psql
+
+-- SET [ SESSION | LOCAL ] XML OPTION { DOCUMENT | CONTENT }
+SET LOCAL XML OPTION CONTENT;
+--        ^^^ variable.parameter.sql
+--            ^^^^^^ variable.parameter.sql
+--                   ^^^^^^^ constant.language.psql
+
+-- SET XML (incomplete)
+SET XML;
+--  ^^^ variable.parameter.sql
+--     ^ punctuation.terminator.statement.sql - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SHOW statements
 -- ----------------------------------------------------------------------------

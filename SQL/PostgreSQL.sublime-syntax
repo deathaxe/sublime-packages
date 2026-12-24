@@ -3643,6 +3643,11 @@ contexts:
       push: inside-set-session-clause
     - match: '{{configuration_parameter_begin}}'
       set: [pgsql-set-value, variable-name-meta, single-identifier]
+    # <set xml option statement> ::= SET [ SESSION | LOCAL ] XML OPTION { DOCUMENT | CONTENT }
+    # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
+    - match: \b(?i:xml)\b
+      scope: variable.parameter.sql
+      set: pgsql-maybe-xml-option
 
   inside-set-session-clause:
     # <set session clause> ::= SESSION AUTHORIZATION { <user name> | DEFAULT }
@@ -3659,6 +3664,14 @@ contexts:
     - meta_include_prototype: false
     - include: default-constant
     - include: expect-role-name
+
+  pgsql-maybe-xml-option:
+    - match: \b(?i:option)\b
+      scope: variable.parameter.sql
+    - match: \b(?i:document|content)\b
+      scope: constant.language.psql
+      pop: 1
+    - include: else-pop
 
   pgsql-set-value:
     # see <set statement>: { TO | = } { <expression> [ , ... ] | DEFAULT } | FROM CURRENT
