@@ -519,15 +519,6 @@ contexts:
     - include: mysql-partition-options
     - include: mysql-table-options
 
-  create-query-expression:
-    # <query expression> ::= SELECT ... | TABLE <table name> ... | VALUES <row constructor list> ...
-    # https://dev.mysql.com/doc/refman/26.10/en/create-table-select.html
-    - meta_prepend: true
-    - match: (?=\b(?i:values)\b)
-      set:
-        - maybe-create-query-option-list
-        - maybe-query-statement
-
   mysql-create-table-group:
     # <create table group> ::= ( <table element> [ , ... ] ) | ( <query expression> )
     #   | ( <partition definition> [ , ... ] )

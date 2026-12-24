@@ -754,7 +754,7 @@ contexts:
         - inside-select-statement
         - maybe-select-list
         - maybe-select-modifier-list
-    - match: (?=\b(?i:table)\b)
+    - match: (?=\b(?i:table|values)\b)
       set:
         - maybe-create-query-option-list
         - maybe-query-statement
