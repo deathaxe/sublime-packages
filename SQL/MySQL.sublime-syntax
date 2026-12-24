@@ -29,6 +29,7 @@ contexts:
     - include: mysql-replication-statement
     - include: mysql-show-statement
     - include: mysql-table-maintenance-statement
+    - include: mysql-xa-statement
     - include: deallocate-statement
     - include: get-statement
     - include: prepare-statement
@@ -3673,6 +3674,35 @@ contexts:
       pop: 1
     - include: else-pop
 
+  mysql-xa-statement:
+    # <xa statement> ::= XA { START | BEGIN } <xid> [ JOIN | RESUME ]
+    #   | XA END <xid> [ SUSPEND [ FOR MIGRATE ] ] | XA PREPARE <xid>
+    #   | XA COMMIT <xid> [ ONE PHASE ] | XA ROLLBACK <xid> | XA RECOVER [ CONVERT XID ]
+    # <xid> ::= <gtrid> [ , <bqual> [ , <format id> ] ]
+    # <gtrid>, <bqual> ::= <string literal>
+    # <format id> ::= <unsigned integer>
+    # https://dev.mysql.com/doc/refman/26.10/en/xa-statements.html
+    - match: \b(?i:xa)\b
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-inside-xa-statement
+        - mysql-maybe-xa-action
+
+  mysql-inside-xa-statement:
+    # see <xa statement>
+    - meta_scope: meta.statement.transaction.sql
+    - match: \b{{xa_options}}\b
+      scope: storage.modifier.mysql
+    - include: comma-separators
+    - include: pop-before-statement-end
+    - include: literals-and-variables
+
+  mysql-maybe-xa-action:
+    - match: \b(?i:start|begin|end|prepare|commit|rollback|recover)\b
+      scope: keyword.other.verb.sql
+      pop: 1
+    - include: else-pop
+
 ###[ EXPRESSIONS ]#############################################################
 
   expressions:
@@ -5951,3 +5981,4 @@ variables:
   additional_condition_information_items: (?i:mysql_errno)
   lock_types: (?i:read|write|low_priority)
   variable_scope_modifiers: (?i:global|session|local|persist|persist_only)
+  xa_options: (?i:join|resume|suspend|for|migrate|one|phase|convert|xid)

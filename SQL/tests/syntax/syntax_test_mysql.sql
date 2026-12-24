@@ -25552,3 +25552,70 @@ SELECT a FROM t USE INDEX (i);
 -- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.use - meta.group
 --                        ^^^ meta.statement.select.sql meta.group.sql
 --                           ^ - meta.statement - meta.group
+
+-- ----------------------------------------------------------------------------
+-- XA statements
+-- ----------------------------------------------------------------------------
+
+-- XA { START | BEGIN } <xid> [ JOIN | RESUME ]
+XA START 'g', 'b', 1 JOIN;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                       ^ - meta.statement
+-- ^^^^^ keyword.other.verb.sql
+--          ^ punctuation.separator.sequence.sql
+--                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                   ^^^^ storage.modifier.mysql
+XA BEGIN
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.transaction.sql keyword.other.verb.sql
+    'x' RESUME;
+-- <- meta.statement.transaction.sql
+-- ^^^^^^^^^^^ meta.statement.transaction.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
+--      ^^^^^^ storage.modifier.mysql
+
+-- XA END <xid> [ SUSPEND [ FOR MIGRATE ] ] ; XA PREPARE <xid> ; XA COMMIT <xid> [ ONE PHASE ]
+XA END 'x' SUSPEND FOR MIGRATE;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                            ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--         ^^^^^^^ storage.modifier.mysql
+--                 ^^^ storage.modifier.mysql
+--                     ^^^^^^^ storage.modifier.mysql
+XA PREPARE 'x';
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^ meta.statement.transaction.sql
+--            ^ - meta.statement
+-- ^^^^^^^ keyword.other.verb.sql
+XA COMMIT 'x' ONE PHASE;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                     ^ - meta.statement
+-- ^^^^^^ keyword.other.verb.sql
+--            ^^^ storage.modifier.mysql
+--                ^^^^^ storage.modifier.mysql
+
+-- XA ROLLBACK <xid> ; XA RECOVER [ CONVERT XID ]
+XA ROLLBACK 0x12, @b;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                  ^ - meta.statement
+-- ^^^^^^^^ keyword.other.verb.sql
+--                ^ variable.other.sql punctuation.definition.variable.sql
+XA RECOVER CONVERT XID;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                    ^ - meta.statement
+-- ^^^^^^^ keyword.other.verb.sql
+--         ^^^^^^^ storage.modifier.mysql
+--                 ^^^ storage.modifier.mysql
+
+-- XA (incomplete)
+XA;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
