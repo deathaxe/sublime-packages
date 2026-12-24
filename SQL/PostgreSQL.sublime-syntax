@@ -4458,9 +4458,10 @@ contexts:
       set: pgsql-inside-maintenance-option-list
 
   pgsql-inside-maintenance-option-list:
+    # (options may be named like a statement: TRUNCATE)
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: pop-before-statement-end
+    - include: pop-before-terminator
     - include: comma-separators
     - include: onoff-constants
     - include: literals-and-variables
