@@ -8604,6 +8604,17 @@ POLICY
 x;
 -- <- meta.statement.create.sql meta.policy.sql
 
+-- CREATE MASKING POLICY <policy name> ( <reserved word> )
+CREATE MASKING POLICY p(WHERE) RETURNS 'a';
+-- <- meta.statement.create.sql - meta.policy
+-- ^^^^ meta.statement.create.sql - meta.policy
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.group - meta.function.parameters
+--                     ^^^^^^^ meta.statement.create.sql meta.policy.sql meta.function.parameters.sql meta.group.sql
+--                            ^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.group - meta.string - meta.function.parameters
+--                                     ^^^ meta.statement.create.sql meta.policy.sql meta.string.sql
+--                                        ^ - meta.statement - meta.policy - meta.string
+--                      ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE MEMBER statements
 -- ----------------------------------------------------------------------------
@@ -20449,6 +20460,15 @@ UNLOCK INSTANCE INSTANCE;
 --                      ^ punctuation.terminator.statement.sql - meta.statement
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^ - keyword - storage - constant - variable.parameter
+
+-- LOCK TABLES <reserved word> , <table name> <reserved word> (incomplete)
+LOCK TABLES WHERE, t WHERE;
+-- <- meta.statement.lock.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
+--                        ^ - meta.statement
+--          ^^^^^ keyword.other.sql
+--                 ^ meta.table-name.sql
+--                   ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- OPEN statements

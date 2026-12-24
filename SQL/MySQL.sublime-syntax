@@ -334,6 +334,7 @@ contexts:
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: group-end
     - include: pop-before-terminator
+    - include: reserved-words
     - match: (?=\S)
       push: expect-parameter-name
 
@@ -3212,6 +3213,7 @@ contexts:
     - meta_include_prototype: false
     - include: comma-separators
     - include: pop-before-statement-end
+    - include: reserved-words
     - match: (?=\S)
       push:
         - mysql-maybe-lock-type

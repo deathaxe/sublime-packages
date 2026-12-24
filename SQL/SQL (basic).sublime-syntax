@@ -1512,6 +1512,7 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
+    - include: reserved-words
     - match: (?=\S)
       push: function-signature-item
 
@@ -4523,6 +4524,7 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
+    - include: reserved-words
     - match: (?=\S)
       push:
         - maybe-type-modifier
@@ -6756,6 +6758,7 @@ contexts:
     - include: group-end
     - include: pop-before-terminator
     - include: comma-separators
+    - include: reserved-words
     - match: (?=\S)
       push:
         - maybe-type-modifier
@@ -6838,6 +6841,7 @@ contexts:
     # <parameter type> ::= <data type> [ <locator indication> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-type
+    - include: reserved-words
     - match: (?=\S)
       push:
         - maybe-default-value
@@ -8653,6 +8657,7 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
+    - include: reserved-words
     - include: expect-types
 
   inside-cast-without-clause:
@@ -8675,6 +8680,7 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - include: assignment-as-operators
+    - include: reserved-words
     - include: expect-types
 
 ###[ CHARACTER SET CLAUSES ]###################################################

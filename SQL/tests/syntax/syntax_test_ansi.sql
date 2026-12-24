@@ -2633,6 +2633,21 @@ CREATE CAST (t1 AS t2) WITH STATIC METHOD meth FOR me AS ASSIGNMENT;
 --                                                       ^^^^^^^^^^ storage.modifier.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
+-- CREATE CAST ( <reserved word> AS <reserved word> ) (incomplete)
+CREATE CAST (WHERE AS FROM) WITH FUNCTION f(ON);
+-- <- meta.statement.create.sql - meta.cast
+--^^^^^ meta.statement.create.sql - meta.cast
+--     ^^^^^ meta.statement.create.sql meta.cast.sql - meta.group
+--          ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.group.sql
+--                         ^ meta.statement.create.sql meta.cast.sql - meta.group - meta.clause.with
+--                          ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql - meta.group
+--                                         ^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql meta.group.sql
+--                                             ^ - meta.statement - meta.cast - meta.group - meta.clause.with
+--           ^^^^^ keyword.other.sql
+--                 ^^ keyword.operator.assignment.as.sql
+--                    ^^^^ keyword.other.sql
+--                                          ^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE CHARACTER SET statements
 -- ----------------------------------------------------------------------------
@@ -3457,6 +3472,26 @@ CREATE FUNCTION f(DOUBLE PRECISION, IN INTEGER DEFAULT 1, x TIME WITH TIME ZONE,
 --                                                                         ^^^^ storage.modifier.sql
 --                                                                               ^^^^^^^^ storage.type.sql
 --                                                                                        ^^^^ storage.type.sql
+
+-- CREATE FUNCTION <name> ( <reserved word> ... , <parameter name> <data type> <reserved word> ... ) RETURNS TABLE ( <reserved word> ... )
+CREATE FUNCTION f(WHERE x int, a int FROM b int) RETURNS TABLE (WHERE c int, d int ON);
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                                              ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                               ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.group
+--                                                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql meta.group.sql
+--                                                                                    ^ - meta.statement - meta.group - meta.function.return-value
+--                ^^^^^ keyword.other.sql
+--                      ^ variable.parameter.sql
+--                        ^^^ storage.type.sql
+--                                   ^^^^ keyword.other.sql
+--                                        ^ variable.parameter.sql
+--                                                              ^^^^^ keyword.other.sql
+--                                                                    ^ variable.other.member.declaration.sql
+--                                                                                 ^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
@@ -10281,6 +10316,17 @@ DROP FUNCTION f - a;
 --              ^ keyword.operator.arithmetic.sql
 --                ^ meta.column-name.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- DROP FUNCTION <name> ( <reserved word> , <data type> )
+DROP FUNCTION f(WHERE, int);
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--             ^^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                         ^ - meta.statement - meta.group - meta.function.parameters
+--              ^^^^^ keyword.other.sql
+--                     ^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP METHOD statements

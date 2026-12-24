@@ -16338,6 +16338,23 @@ DO $$ DECLARE a int := (f(1)).c; b int DEFAULT (f(1)).d; BEGIN NULL; END; $$;
 --                                                  ^^^ - variable.other
 --                                                   ^ meta.column-name.sql punctuation.accessor.dot.sql
 
+-- DECLARE <cursor name> CURSOR ( <reserved word> , <parameter name> <data type> <reserved word> ) FOR ...
+DO $$ DECLARE c CURSOR (WHERE, a int ON) FOR SELECT 1; BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql - meta.statement.declare
+--    ^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.group
+--                     ^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql
+--                                      ^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.group - meta.statement.select
+--                                           ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.statement.select.sql
+--                                                   ^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.statement.select
+--                                                     ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
+--                                                                    ^^^^ meta.statement.do.sql meta.block.psql
+--                                                                        ^ - meta.statement - meta.block
+--                      ^^^^^ keyword.other.sql
+--                             ^ variable.parameter.sql
+--                                   ^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
 -- ----------------------------------------------------------------------------
@@ -16435,6 +16452,19 @@ DROP AGGREGATE cnt (*), pct (bigint ORDER BY bigint);
 --                                           ^^^^^^ storage.type.sql
 --                                                 ^ punctuation.section.group.end.sql
 --                                                  ^ punctuation.terminator.statement.sql
+
+-- DROP AGGREGATE <name> ( <reserved word> <data type> )
+DROP AGGREGATE a (ON text, WHERE);
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--             ^ meta.statement.drop.sql meta.function.identifier.sql
+--              ^ meta.statement.drop.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--               ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
+--                               ^ - meta.statement - meta.group - meta.function.parameters
+--                ^^ keyword.other.sql
+--                   ^^^^ storage.type.sql
+--                         ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP CAST statements
@@ -17181,6 +17211,16 @@ FAMILY
 --^^^^ meta.statement.drop.sql meta.operator.sql
 x;
 -- <- meta.statement.drop.sql meta.operator.sql
+
+-- DROP OPERATOR <operator name> ( <reserved word> , <data type> )
+DROP OPERATOR + (WHERE, int);
+-- <- meta.statement.drop.sql - meta.operator
+--^^^ meta.statement.drop.sql - meta.operator
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.operator.sql - meta.group
+--              ^^^^^^^^^^^^ meta.statement.drop.sql meta.operator.sql meta.group.sql
+--                          ^ - meta.statement - meta.operator - meta.group
+--               ^^^^^ keyword.other.sql
+--                      ^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ORDERING statements
