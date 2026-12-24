@@ -8454,6 +8454,24 @@ CREATE TABLE a AS TABLE b WITH NO DATA;
 --                      ^ meta.table-name.sql
 --                        ^^^^ keyword.other.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> DEFAULT ( <expression> ) . <field name> CHECK ( <expression> ) )
+CREATE TABLE t (a u DEFAULT (f(1)).b CHECK (c));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                          ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call
+--                           ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql
+--                            ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                               ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call
+--                                ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                         ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                            ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                             ^ - meta.statement - meta.table - meta.group
+--                                ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                 ^ meta.column-name.sql - variable.other.member
+--                                   ^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------

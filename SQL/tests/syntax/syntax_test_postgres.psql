@@ -673,6 +673,20 @@ ALTER DOMAIN d SET DEFAULT 1 + f(2);
 --                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^ keyword.operator.arithmetic.sql
 
+-- ALTER DOMAIN <domain name> SET DEFAULT ( <expression> ) . <field name>
+ALTER DOMAIN d SET DEFAULT (f(1)).b;
+-- <- meta.statement.alter.sql - meta.domain
+--^^^^ meta.statement.alter.sql - meta.domain
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.group
+--                         ^ meta.statement.alter.sql meta.domain.sql meta.group.sql - meta.function-call
+--                          ^ meta.statement.alter.sql meta.domain.sql meta.group.sql meta.function-call.sql
+--                           ^^^ meta.statement.alter.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                              ^ meta.statement.alter.sql meta.domain.sql meta.group.sql - meta.function-call
+--                               ^^ meta.statement.alter.sql meta.domain.sql - meta.group
+--                                 ^ - meta.statement - meta.domain
+--                               ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER EVENT TRIGGER statements
 -- ----------------------------------------------------------------------------
@@ -10019,6 +10033,31 @@ CREATE FUNCTION f(name[], anycompatiblearray) RETURNS macaddr8 LANGUAGE c;
 --                                                    ^^^^^^^^ storage.type.sql
 --                                                             ^^^^^^^^ variable.parameter.sql
 
+-- CREATE FUNCTION <name> ( <parameter name> <data type> DEFAULT ( <expression> ) . <field name> , ... )
+CREATE FUNCTION f(a int DEFAULT ('x'::p).c, b int = (g(1)).d) RETURNS int;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--               ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier - meta.group meta.group
+--                              ^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.group.sql - meta.string
+--                               ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.group.sql meta.string.sql
+--                                  ^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.group.sql - meta.string
+--                                      ^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.group meta.group
+--                                                  ^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.group.sql - meta.function-call
+--                                                   ^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.group.sql meta.function-call.sql
+--                                                    ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                       ^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.group.sql - meta.function-call
+--                                                        ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.group meta.group
+--                                                           ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                                            ^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                                                       ^ - meta.statement - meta.function.return-value
+--                                      ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                       ^ meta.column-name.sql - support.type
+--                                          ^ variable.parameter.sql
+--                                                        ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                         ^ meta.column-name.sql - support.type
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
@@ -13651,6 +13690,43 @@ CREATE TABLE t AS VALUES (1), (2) WITH NO DATA;
 --                                     ^^ storage.modifier.sql
 --                                        ^^^^ storage.modifier.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> DEFAULT ( <expression> ) . <field name> NOT NULL , ... )
+CREATE TABLE t (a int DEFAULT ('x'::p).c NOT NULL, b int DEFAULT (f(1)).d.e + 1);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                            ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.string
+--                             ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.string.sql
+--                                ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.string
+--                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                               ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call
+--                                                                ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql
+--                                                                 ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                    ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call
+--                                                                     ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                              ^ - meta.statement - meta.table - meta.group
+--                                    ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                     ^ meta.column-name.sql - variable.other.member
+--                                       ^^^ keyword.operator.logical.sql
+--                                                                     ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                      ^ meta.column-name.sql - variable.other.member
+--                                                                       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                        ^ meta.column-name.sql - variable.other.member
+--                                                                          ^ keyword.operator.arithmetic.sql
+
+-- ... DEFAULT ( <expression> ) . (incomplete)
+CREATE TABLE t (a int DEFAULT (b)., c int);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                            ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                               ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                        ^ - meta.statement - meta.table - meta.group
+--                               ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                  ^ variable.other.member.declaration.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -16236,6 +16312,31 @@ DO $$ DECLARE a ALIAS FOR /* c */ $1; BEGIN NULL; END; $$;
 --                        ^^ comment.block.sql
 --                                ^^ variable.parameter.sql
 --                                    ^^^^^ keyword.control.flow.begin.sql
+
+-- DECLARE <variable name> <data type> := ( <expression> ) . <field name> ; ... DEFAULT ( <expression> ) . <field name> ;
+DO $$ DECLARE a int := (f(1)).c; b int DEFAULT (f(1)).d; BEGIN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql - meta.statement.declare
+--    ^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.group
+--                     ^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql - meta.function-call
+--                      ^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql meta.function-call.sql
+--                       ^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                          ^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql - meta.function-call
+--                           ^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.group
+--                                             ^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql - meta.function-call
+--                                              ^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql meta.function-call.sql
+--                                               ^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                  ^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql - meta.function-call
+--                                                   ^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.group
+--                                                       ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
+--                                                                      ^^^^ meta.statement.do.sql meta.block.psql
+--                                                                          ^ - meta.statement - meta.block
+--                          ^^^ - variable.other
+--                           ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                               ^ variable.other.sql
+--                                                  ^^^ - variable.other
+--                                                   ^ meta.column-name.sql punctuation.accessor.dot.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements

@@ -9378,6 +9378,7 @@ contexts:
     - include: pop-before-next-item
     - include: pop-before-reserved-word
     - include: expressions
+    - include: field-references
     - include: else-pop
 
   maybe-time-zone:
@@ -9399,6 +9400,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-name
     - match: '{{name_begin}}'
       push: [maybe-operator, column-name-meta, single-identifier]
+    - include: field-references
+
+  field-references:
     # <field reference> ::= <expression> . <field name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#field-reference
     - match: (?=\.)
