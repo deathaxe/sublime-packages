@@ -4116,10 +4116,6 @@ contexts:
     - match: \b(?i:query)\b
       scope: keyword.control.flow.return.sql
       set: maybe-query-expression-group
-    # <trigger record variable> ::= NEW | OLD
-    # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
-    - match: \b(?i:new|old)\b
-      scope: variable.language.transition.sql
 
   maybe-loop-body-keyword:
     # <while statement> ::= [ << <label name> >> ] WHILE <expression>
@@ -4875,9 +4871,12 @@ contexts:
 
   expressions:
     - meta_prepend: true
-    # <trigger record variable> . <column name> (NEW, OLD of trigger functions and rules)
+    # <trigger record variable> ::= NEW | OLD (a row or, followed by a dot, one of its columns)
     # https://www.postgresql.org/docs/current/plpgsql-trigger.html#PLPGSQL-DML-TRIGGER
+    # https://www.postgresql.org/docs/current/dml-returning.html
     - include: transition-variables
+    - match: \b(?i:new|old)\b(?!\s*\()
+      scope: variable.language.transition.sql
     - include: time-zone-expressions
     # EXCLUDED . <column name> (ON CONFLICT DO UPDATE)
     # https://www.postgresql.org/docs/current/sql-insert.html#SQL-ON-CONFLICT
@@ -5372,7 +5371,7 @@ contexts:
     - include: sql-fragments
 
   pgsql-assignment-target:
-    - match: \b(?i:new|old)\b(?=\s*\.)
+    - match: \b(?i:new|old)\b
       scope: variable.language.transition.sql
       set: pgsql-maybe-assignment-member
     - match: (?=\S)

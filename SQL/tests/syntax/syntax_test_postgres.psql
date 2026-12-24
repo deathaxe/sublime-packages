@@ -16007,6 +16007,33 @@ DO $$ DECLARE a ALIAS; b ALIAS FOR; r integer; BEGIN NULL; END; $$;
 --                                ^ punctuation.terminator.statement.sql
 --                                  ^ variable.other.sql
 
+-- NEW and OLD as rows
+DO $$ BEGIN NEW := OLD; IF NEW IS DISTINCT FROM OLD THEN PERFORM f(NEW, (OLD).a); END IF; RETURN NEW; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment
+--          ^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.assignment.sql
+--                    ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment - meta.statement.conditional.if
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.if.sql
+--                                                      ^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.perform - meta.statement.conditional.if
+--                                                       ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.perform.sql - meta.function-call
+--                                                               ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.perform.sql meta.function-call.sql - meta.group
+--                                                                ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.perform.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                      ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.perform.sql meta.function-call.sql meta.group.sql meta.group.sql
+--                                                                           ^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.perform.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.function-call - meta.group - meta.statement.perform
+--                                                                                                       ^^^^ meta.statement.do.sql meta.block.psql
+--                                                                                                           ^ - meta.statement - meta.block
+--          ^^^ variable.language.transition.sql
+--              ^^ keyword.operator.assignment.sql
+--                 ^^^ variable.language.transition.sql
+--                         ^^^ variable.language.transition.sql
+--                                              ^^^ variable.language.transition.sql
+--                                                                 ^^^ variable.language.transition.sql
+--                                                                       ^^^ variable.language.transition.sql
+--                                                                                               ^^^ variable.language.transition.sql
+
 -- # <compile option> <value> ... <block>
 DO $$ #variable_conflict use_column
 -- <- meta.statement.do.sql - meta.block
@@ -25877,6 +25904,18 @@ SELECT x IS DOCUMENT a FROM t;
 --          ^^^^^^^^ constant.language.document.sql
 --                   ^ meta.column-name.sql
 --                     ^^^^ keyword.other.sql
+
+-- SELECT <expression> , ... (names spelled like NEW and OLD)
+SELECT t.new, new(1), a AS old FROM new;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^ meta.statement.select.sql meta.function-call.sql support.function.sql - meta.group
+--               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                  ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                     ^ - meta.statement
+--     ^^^^^ meta.column-name.sql - variable.language
+--                         ^^^ meta.alias.column.sql - variable.language
+--                                  ^^^ meta.table-name.sql - variable.language
 
 -- ----------------------------------------------------------------------------
 -- SET statements
