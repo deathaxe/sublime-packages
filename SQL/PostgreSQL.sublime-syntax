@@ -3858,6 +3858,42 @@ contexts:
         - pgsql-assignment
         - pgsql-maybe-assignment-operator
         - pgsql-assignment-target
+    - include: pgsql-exception-section
+
+  pgsql-exception-section:
+    # <exception section> ::= EXCEPTION <exception handler> ...
+    # <exception handler> ::= WHEN <handler condition> [ OR <handler condition> ... ]
+    #   THEN <statement list>
+    # <handler condition> ::= <condition name> | SQLSTATE <sqlstate> | OTHERS
+    # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-ERROR-TRAPPING
+    - match: \b(?i:exception)\b
+      scope: keyword.control.exception.catch.psql
+      set: pgsql-exception-handler-list
+
+  pgsql-exception-handler-list:
+    # (up to END of the block: WHEN starts a handler, not a branch of a CASE statement)
+    - include: pop-before-compound-statement-end
+    - include: statement-terminators
+    - match: \b(?i:when)\b
+      scope: keyword.control.conditional.when.sql
+      push:
+        - when-statement-meta
+        - pgsql-handler-condition-list
+    - match: (?=\S)
+      push: [compound-statement-list-item, maybe-query-expression-group]
+
+  pgsql-handler-condition-list:
+    - match: \b(?i:or)\b
+      scope: keyword.operator.logical.sql
+    - match: \b(?i:others)\b
+      scope: constant.language.condition.psql
+    - match: \b(?i:sqlstate)\b
+      scope: keyword.other.sql
+      push: maybe-single-string
+    - include: then-keyword
+    - match: '{{simple_identifier_begin}}'
+      push: [pgsql-condition-name-meta, inside-unquoted-identifier-part]
+    - include: else-pop
 
   pgsql-statement-labels:
     # see <block>, <loop statement>: << <label name> >>

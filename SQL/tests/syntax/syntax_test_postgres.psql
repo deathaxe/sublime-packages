@@ -15838,6 +15838,115 @@ DO $$ DECLARE c CURSOR (k integer; r integer; BEGIN NULL; END $$;
 --                               ^ punctuation.terminator.statement.sql
 --                                 ^ variable.other.sql
 
+-- DO $$ BEGIN <statement list> EXCEPTION WHEN <condition name> OR SQLSTATE <sqlstate> THEN <statement list> WHEN OTHERS THEN <statement list> END $$
+DO $$ BEGIN NULL; EXCEPTION WHEN division_by_zero OR SQLSTATE '22012' THEN x := 1; WHEN OTHERS THEN NULL; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.conditional.when
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.when.sql - meta.string
+--                                                            ^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.when.sql meta.string.sql string.quoted.single.sql
+--                                                                   ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.when.sql - meta.string
+--                                                                        ^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment - meta.statement.conditional.when
+--                                                                         ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.assignment.sql
+--                                                                               ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment - meta.statement.conditional.when
+--                                                                                 ^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.when.sql
+--                                                                                                 ^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.conditional.when
+--                                                                                                           ^^^^ meta.statement.do.sql meta.block.psql
+--                                                                                                               ^ - meta.statement - meta.block
+--                ^^^^^^^^^ keyword.control.exception.catch.psql
+--                          ^^^^ keyword.control.conditional.when.sql
+--                               ^^^^^^^^^^^^^^^^ constant.other.sql
+--                                                ^^ keyword.operator.logical.sql
+--                                                   ^^^^^^^^ keyword.other.sql
+--                                                                    ^^^^ keyword.control.conditional.then.sql
+--                                                                         ^ variable.other.sql
+--                                                                           ^^ keyword.operator.assignment.sql
+--                                                                                 ^^^^ keyword.control.conditional.when.sql
+--                                                                                      ^^^^^^ constant.language.condition.psql
+--                                                                                             ^^^^ keyword.control.conditional.then.sql
+--                                                                                                  ^^^^ constant.language.null.sql
+--                                                                                                        ^^^ keyword.control.flow.end.sql
+
+-- BEGIN <statement list> EXCEPTION WHEN <condition name> THEN <statement list> END (nested blocks, split over lines)
+DO $$
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^ meta.statement.do.sql meta.block.psql
+BEGIN
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql
+--^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+  BEGIN
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.block.sql meta.block.sql
+--^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql
+    NULL;
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql
+--^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql
+  EXCEPTION
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql
+--^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql keyword.control.exception.catch.psql
+    WHEN unique_violation
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql - meta.statement.conditional.when
+--^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql - meta.statement.conditional.when
+--  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql meta.statement.conditional.when.sql
+--  ^^^^ keyword.control.conditional.when.sql
+--       ^^^^^^^^^^^^^^^^ constant.other.sql
+    THEN RAISE;
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql meta.statement.conditional.when.sql
+--^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql meta.statement.conditional.when.sql
+--      ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql - meta.statement.raise - meta.statement.conditional.when
+--       ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql meta.statement.raise.sql keyword.control.flow.raise.psql
+--            ^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql - meta.statement.raise
+--  ^^^^ keyword.control.conditional.then.sql
+  END;
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql
+--^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.block.sql keyword.control.flow.end.sql
+--   ^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.block.sql meta.block.sql
+  CASE a WHEN b THEN NULL; END CASE;
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.conditional.case
+--^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.case.sql - meta.statement.conditional.when
+--       ^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.when.sql - meta.statement.conditional.case
+--                  ^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.conditional.when
+--^^^^ keyword.control.conditional.case.sql
+--            ^ meta.column-name.sql
+END;
+-- <- meta.statement.do.sql meta.block.psql meta.block.sql keyword.control.flow.end.sql
+--^ meta.statement.do.sql meta.block.psql meta.block.sql
+-- ^ meta.statement.do.sql meta.block.psql
+$$;
+-- <- meta.statement.do.sql meta.block.psql
+--^ - meta.statement - meta.block
+
+-- EXCEPTION WHEN (incomplete)
+DO $$ BEGIN NULL; EXCEPTION WHEN; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.conditional.when
+--                          ^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.conditional.when.sql keyword.control.conditional.when.sql
+--                              ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.conditional.when
+--                                   ^^^^ meta.statement.do.sql meta.block.psql
+--                                       ^ - meta.statement - meta.block
+--                ^^^^^^^^^ keyword.control.exception.catch.psql
+--                              ^ punctuation.terminator.statement.sql
+--                                ^^^ keyword.control.flow.end.sql
+
+-- <variable name> := <expression> (named like the section)
+DO $$ BEGIN exception := 1; x := 2; END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment
+--          ^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.assignment.sql
+--                        ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment
+--                          ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.assignment.sql
+--                                ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment
+--                                     ^^^^ meta.statement.do.sql meta.block.psql
+--                                         ^ - meta.statement - meta.block
+--          ^^^^^^^^^ variable.other.sql
+--                          ^ variable.other.sql
+--                                  ^^^ keyword.control.flow.end.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
 -- ----------------------------------------------------------------------------
