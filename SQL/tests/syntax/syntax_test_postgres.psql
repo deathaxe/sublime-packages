@@ -25960,6 +25960,19 @@ WITH x AS (SELECT 1), y AS ((SELECT 2)) SELECT ((SELECT 3));
 --                           ^^^^^^ keyword.other.verb.sql
 --                                               ^^^^^^ keyword.other.verb.sql
 
+-- SELECT ... JOIN <table name> ON <search condition> FOR UPDATE OF <table name> SKIP LOCKED
+SELECT * FROM a JOIN b ON b.x = a.x FOR UPDATE OF a SKIP LOCKED;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                             ^ - meta.statement
+--                              ^^^ meta.column-name.sql
+--                                  ^^^ keyword.other.sql
+--                                      ^^^^^^ keyword.other.sql
+--                                             ^^ keyword.other.sql
+--                                                ^ meta.table-name.sql
+--                                                  ^^^^ storage.modifier.sql
+--                                                       ^^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

@@ -3251,6 +3251,8 @@ contexts:
     # <search condition> ::= <boolean value expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#search-condition
     - include: pop-before-comma
+    # (FOR is reserved: a locking clause)
+    - include: pop-before-for
     - include: pop-before-reserved-word
     - include: expressions-or-column-names
 
