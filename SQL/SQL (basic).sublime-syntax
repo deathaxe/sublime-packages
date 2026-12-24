@@ -336,8 +336,75 @@ contexts:
     - include: immediately-pop
 
   inside-create-domain-statement:
+    - include: domain-check-constraints
     - include: column-modifiers
     - include: inside-create-common-statement
+
+  domain-check-constraints:
+    # see <check constraint definition>
+    # (the <search condition> of a domain refers to its value as VALUE, see
+    # <general value specification>; elsewhere this is a name)
+    - match: \b(?i:check)\b
+      scope: keyword.other.verb.sql
+      push: maybe-domain-check-group
+
+  maybe-domain-check-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-domain-check-group
+    - include: else-pop
+
+  inside-domain-check-group:
+    - meta_scope: meta.group.sql
+    - include: domain-check-operands
+    - include: inside-group
+
+  domain-check-operands:
+    - match: \b(?i:value)\b
+      scope: constant.language.sql
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - maybe-after-group
+        - inside-domain-check-group
+        - maybe-group-statement
+    # see <case expression>
+    - match: \b(?i:case)\b
+      scope: keyword.control.conditional.case.sql
+      push: inside-domain-check-case-expression
+    - include: expressions-except-calls
+    - match: \b(?!(?i:substring)\b)(?:{{special_argument_functions}}|(?i:cast|treat))(?=\s*\()
+      scope: support.function.sql
+      push: maybe-domain-check-argument-list
+    # (functions with clauses or patterns keep their own argument lists)
+    - include: built-in-scalar-function-calls
+    # see <routine invocation>
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*\()
+      push: [maybe-domain-check-argument-list, routine-name-meta, inside-unquoted-identifier-part]
+    - match: (?={{identifier_for_lookahead}}\s*\()
+      push:
+        - maybe-domain-check-argument-list
+        - function-call-name-meta
+        - single-identifier
+
+  inside-domain-check-case-expression:
+    - include: domain-check-operands
+    - include: inside-case-expression
+
+  maybe-domain-check-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-domain-check-argument-list
+    - include: else-pop
+
+  inside-domain-check-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: as-data-type-clauses
+    - match: \b{{special_function_argument_keywords}}\b
+      scope: keyword.other.sql
+    - include: domain-check-operands
+    - include: inside-special-function-argument-list
 
 ###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
 
@@ -1769,7 +1836,10 @@ contexts:
 
   inside-alter-domain-add-action:
     # <alter domain add action> ::= <add domain constraint definition>
-    - include: add-constraint-clause
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.noun.sql
+      push: expect-constraint-name
+    - include: domain-check-constraints
     - include: maybe-column-modifier
 
   inside-alter-domain-set-action:
@@ -4922,6 +4992,15 @@ contexts:
     # (one context for value, boolean and row value expressions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#value-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predicate
+    - include: expressions-except-calls
+    - include: function-calls
+    - include: host-parameters
+    - include: dynamic-parameters
+    - include: illegal-stray-brackets
+    - include: illegal-stray-parens
+
+  expressions-except-calls:
+    # (what precedes the names of functions)
     - include: groups
     - include: comma-separators
     - include: operators
@@ -4939,11 +5018,6 @@ contexts:
     - include: order-by-keywords
     - include: window-function-clauses
     - include: within-group-clauses
-    - include: function-calls
-    - include: host-parameters
-    - include: dynamic-parameters
-    - include: illegal-stray-brackets
-    - include: illegal-stray-parens
 
   case-expressions:
     # <case expression> ::= <case abbreviation> | <case specification>
@@ -5063,6 +5137,34 @@ contexts:
       set: maybe-other-name
     - include: else-pop
 
+  within-group-clauses:
+    # <within group clause> ::= <within group specification>
+    # <within group specification> ::= WITHIN GROUP ( ORDER BY <sort specification list> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#within-group-specification
+    - match: \b(?i:within)\b
+      scope: keyword.other.sql
+      push: maybe-within-group-keyword
+
+  maybe-within-group-keyword:
+    - match: \b(?i:group)\b
+      scope: keyword.other.sql
+      set: maybe-within-group-specification-group
+    - include: else-pop
+
+  maybe-within-group-specification-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-within-group-specification-group
+    - include: else-pop
+
+  inside-within-group-specification-group:
+    # ( ORDER BY <sort specification list> )
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: sort-order-keywords
+    - include: expressions-or-column-names
+    - include: reserved-words
+
   static-method-invocations:
     # used by ANSI SQL and T-SQL
     # <static method invocation> ::= <user-defined type name> :: <method name>
@@ -5108,34 +5210,6 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: maybe-time-zone
-
-  within-group-clauses:
-    # <within group clause> ::= <within group specification>
-    # <within group specification> ::= WITHIN GROUP ( ORDER BY <sort specification list> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#within-group-specification
-    - match: \b(?i:within)\b
-      scope: keyword.other.sql
-      push: maybe-within-group-keyword
-
-  maybe-within-group-keyword:
-    - match: \b(?i:group)\b
-      scope: keyword.other.sql
-      set: maybe-within-group-specification-group
-    - include: else-pop
-
-  maybe-within-group-specification-group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-within-group-specification-group
-    - include: else-pop
-
-  inside-within-group-specification-group:
-    # ( ORDER BY <sort specification list> )
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: sort-order-keywords
-    - include: expressions-or-column-names
-    - include: reserved-words
 
 ###[ ACCESS CONTROL EXPRESSIONS ]##############################################
 

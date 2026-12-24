@@ -850,7 +850,7 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE > 0);
 --                            ^ meta.constraint-name.sql
 --                              ^^^^^ keyword.other.verb.sql
 --                                    ^ punctuation.section.group.begin.sql
---                                     ^^^^^ meta.column-name.sql
+--                                     ^^^^^ constant.language.sql - meta.column-name
 --                                           ^ keyword.operator.comparison.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^ punctuation.section.group.end.sql
@@ -927,6 +927,23 @@ ALTER DOMAIN d SET DEFAULT - 1;
 --                 ^^^^^^^ keyword.other.sql
 --                         ^ keyword.operator.arithmetic.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+
+-- ALTER DOMAIN <domain name> ADD CONSTRAINT <constraint name> CHECK ( VALUE ... )
+ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE * 2 > f(VALUE));
+-- <- meta.statement.alter.sql - meta.domain
+--^^^^ meta.statement.alter.sql - meta.domain
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.group
+--                                    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                 ^ meta.statement.alter.sql meta.domain.sql meta.group.sql meta.function-call.sql
+--                                                  ^^^^^^^ meta.statement.alter.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                         ^ meta.statement.alter.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                          ^ - meta.statement - meta.domain - meta.group
+--                 ^^^^^^^^^^ keyword.other.noun.sql
+--                            ^ meta.constraint-name.sql
+--                              ^^^^^ keyword.other.verb.sql
+--                                     ^^^^^ constant.language.sql - meta.column-name
+--                                           ^ keyword.operator.arithmetic.sql
+--                                                   ^^^^^ constant.language.sql - meta.column-name
 
 -- ----------------------------------------------------------------------------
 -- ALTER FUNCTION statements
@@ -2761,7 +2778,7 @@ CREATE DOMAIN d AS integer CHECK (VALUE > 0);
 --                 ^^^^^^^ storage.type.sql
 --                         ^^^^^ keyword.other.verb.sql
 --                               ^ punctuation.section.group.begin.sql
---                                ^^^^^ meta.column-name.sql
+--                                ^^^^^ constant.language.sql - meta.column-name
 --                                      ^ keyword.operator.comparison.sql
 --                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                         ^ punctuation.section.group.end.sql
@@ -2824,7 +2841,7 @@ CREATE DOMAIN d AS VARCHAR(10) CONSTRAINT c CHECK (VALUE <> '');
 --                                        ^ meta.constraint-name.sql
 --                                          ^^^^^ keyword.other.verb.sql
 --                                                ^ punctuation.section.group.begin.sql
---                                                 ^^^^^ meta.column-name.sql
+--                                                 ^^^^^ constant.language.sql - meta.column-name
 --                                                       ^^ keyword.operator.comparison.sql
 --                                                          ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                           ^ string.quoted.single.sql punctuation.definition.string.end.sql
@@ -2845,7 +2862,7 @@ CREATE DOMAIN d INTEGER DEFAULT 0 CHECK (VALUE > 0);
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                ^^^^^ keyword.other.verb.sql
 --                                      ^ punctuation.section.group.begin.sql
---                                       ^^^^^ meta.column-name.sql
+--                                       ^^^^^ constant.language.sql - meta.column-name
 --                                             ^ keyword.operator.comparison.sql
 --                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^ punctuation.section.group.end.sql
@@ -2863,6 +2880,195 @@ CREATE DOMAIN d AS s.t CHECK (VALUE > 0);
 --                  ^ support.type.sql punctuation.accessor.dot.sql
 --                   ^ support.type.sql
 --                     ^^^^^ keyword.other.verb.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( VALUE ... <function name> ( VALUE , ... ) ... ( VALUE IN ( ... ) ) )
+CREATE DOMAIN d AS integer CHECK (VALUE > 0 AND f(VALUE, a) < 5 OR NOT (VALUE IN (1, 2)));
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                               ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                              ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql support.function.sql
+--                                               ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                         ^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call - meta.group meta.group
+--                                                                     ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql
+--                                                                               ^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                                     ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql
+--                                                                                      ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
+--                                                                                       ^ - meta.statement - meta.domain - meta.group
+--                                ^^^^^ constant.language.sql - meta.column-name
+--                                      ^ keyword.operator.comparison.sql
+--                                          ^^^ keyword.operator.logical.sql
+--                                                ^^^^^ constant.language.sql - meta.column-name
+--                                                       ^ meta.column-name.sql
+--                                                              ^^ keyword.operator.logical.sql
+--                                                                 ^^^ keyword.operator.logical.sql
+--                                                                      ^^^^^ constant.language.sql - meta.column-name
+--                                                                            ^^ keyword.operator.comparison.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( CHAR_LENGTH ( VALUE ) ... POSITION ( ... IN VALUE ) ... CAST ( VALUE AS <data type> ) )
+CREATE DOMAIN d AS integer CHECK (CHAR_LENGTH(VALUE) < 5 AND POSITION('a' IN VALUE) = 0 AND CAST(VALUE AS u) * 2 > 1);
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                               ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql support.function.sql
+--                                           ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                  ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                           ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql support.function.sql
+--                                                                   ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                    ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                       ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                 ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                                                          ^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql support.function.sql
+--                                                                                              ^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                                                          ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                                                                                   ^ - meta.statement - meta.domain - meta.group
+--                                            ^^^^^ constant.language.sql - meta.column-name
+--                                                                        ^^ keyword.other.sql
+--                                                                           ^^^^^ constant.language.sql - meta.column-name
+--                                                                                               ^^^^^ constant.language.sql - meta.column-name
+--                                                                                                     ^^ keyword.operator.assignment.as.sql
+--                                                                                                        ^ support.type.sql
+--                                                                                                           ^ keyword.operator.arithmetic.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( CASE WHEN VALUE ... THEN VALUE ... END ... <schema name> . <function name> ( VALUE ) )
+CREATE DOMAIN d AS integer CHECK (CASE WHEN VALUE * 2 > 1 THEN VALUE < 9 END AND s.f(VALUE) AND "g"(VALUE));
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                                               ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
+--                                                                                  ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                                         ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                                                              ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
+--                                                                                                 ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                                                        ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                                                                         ^ - meta.statement - meta.domain - meta.group
+--                                ^^^^ keyword.control.conditional.case.sql
+--                                          ^^^^^ constant.language.sql - meta.column-name
+--                                                ^ keyword.operator.arithmetic.sql
+--                                                             ^^^^^ constant.language.sql - meta.column-name
+--                                                                       ^^^ keyword.control.conditional.end.sql
+--                                                                                   ^^^^^ constant.language.sql - meta.column-name
+--                                                                                                  ^^^^^ constant.language.sql - meta.column-name
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( VALUE IN ( <query expression> ) )
+CREATE DOMAIN d AS integer CHECK (VALUE IN (SELECT a FROM t)) DEFAULT 1;
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                               ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
+--                                         ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql - meta.statement.select
+--                                          ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                                                         ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql - meta.statement.select
+--                                                          ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
+--                                                           ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                                                                     ^ - meta.statement - meta.domain
+--                                ^^^^^ constant.language.sql - meta.column-name
+--                                          ^^^^^^ keyword.other.verb.sql
+--                                                 ^ meta.column-name.sql
+--                                                        ^ meta.table-name.sql
+--                                                            ^^^^^^^ keyword.other.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK (incomplete)
+CREATE DOMAIN d AS integer CHECK;
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql
+--                              ^ - meta.statement - meta.domain
+--                         ^^^^^ keyword.other.verb.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( <function name> ( VALUE (incomplete)
+CREATE DOMAIN d AS integer CHECK (f(VALUE;
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                               ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
+--                                 ^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                       ^ - meta.statement - meta.domain - meta.group - meta.function-call
+--                                  ^^^^^ constant.language.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( CASE VALUE (incomplete)
+CREATE DOMAIN d AS integer CHECK (CASE VALUE;
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                               ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql
+--                                          ^ - meta.statement - meta.domain - meta.group
+--                                     ^^^^^ constant.language.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( <reserved word> (incomplete)
+CREATE DOMAIN d AS integer CHECK (WHERE f(WHERE VALUE));
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                               ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                      ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
+--                                       ^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                    ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                     ^ - meta.statement - meta.domain - meta.group
+--                                ^^^^^ keyword.other.sql
+--                                        ^^^^^ keyword.other.sql
+--                                              ^^^^^ constant.language.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( ( VALUE ... ) <interval qualifier> ... CURRENT_TIMESTAMP ( <precision> ) )
+CREATE DOMAIN d AS u CHECK ((VALUE - a) DAY > b AND VALUE < CURRENT_TIMESTAMP(3));
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                         ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
+--                          ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql
+--                                     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call - meta.group meta.group
+--                                                          ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql support.function.scalar.sql
+--                                                                           ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                              ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                                               ^ - meta.statement - meta.domain - meta.group
+--                          ^ punctuation.section.group.begin.sql
+--                           ^^^^^ constant.language.sql - meta.column-name
+--                                      ^^^ keyword.other.unit.sql
+--                                                  ^^^^^ constant.language.sql - meta.column-name
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( <schema name> . <function name> ( VALUE ) ... <schema name> . <reserved word> ( VALUE ) )
+CREATE DOMAIN d AS u CHECK (s.f(VALUE) AND s.WHERE (VALUE));
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                         ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                          ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
+--                             ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                    ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                         ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
+--                                                 ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                        ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                         ^ - meta.statement - meta.domain - meta.group
+--                            ^ variable.function.sql
+--                              ^^^^^ constant.language.sql - meta.column-name
+--                                           ^^^^^ support.function.sql
+--                                                  ^^^^^ constant.language.sql - meta.column-name
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( VALUE = ANY ( ... ) ... VALUE LIKE ( ... ) ... EXISTS ( ... ) )
+CREATE DOMAIN d AS u CHECK (VALUE = ANY (a) OR VALUE LIKE ('a%') OR EXISTS (SELECT 1));
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                         ^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
+--                                      ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql
+--                                         ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
+--                                                        ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql - meta.string
+--                                                         ^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                                                             ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql - meta.string
+--                                                              ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
+--                                                                         ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql - meta.statement.select
+--                                                                          ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                                                                                  ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql - meta.statement.select
+--                                                                                   ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
+--                                                                                    ^ - meta.statement - meta.domain - meta.group
+--                                  ^^^ keyword.operator.comparison.sql
+--                                             ^^^^^ constant.language.sql - meta.column-name
+--                                                   ^^^^ keyword.operator.comparison.sql
+--                                                                  ^^^^^^ support.function.sql
+--                                                                          ^^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements
@@ -8506,6 +8712,17 @@ CREATE TABLE t (a u DEFAULT (f(1)).b CHECK (c));
 --                                ^ meta.column-name.sql punctuation.accessor.dot.sql
 --                                 ^ meta.column-name.sql - variable.other.member
 --                                   ^^^^^ keyword.other.verb.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> CHECK ( <column name> ... ) ) (named like the VALUE of domains)
+CREATE TABLE t (value int CHECK (value > 0));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                              ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                         ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                          ^ - meta.statement - meta.table - meta.group
+--                               ^^^^^ meta.column-name.sql - constant
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
