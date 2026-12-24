@@ -2225,14 +2225,7 @@ contexts:
     - match: \b{{enable_disable_actions}}\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-enable-action
-    # <reset clause> ::= RESET { <configuration parameter> | ALL }
-    #   | RESET ( <parameter name> [ , ... ] ) (ALTER DATABASE | ROLE | SYSTEM,
-    #   ALTER TABLE | INDEX | VIEW | TABLESPACE)
-    # <configuration parameter> ::= <variable name>
-    # https://www.postgresql.org/docs/current/sql-alterdatabase.html
-    - match: \b(?i:reset)\b
-      scope: keyword.other.verb.sql
-      push: pgsql-inside-alter-reset-action
+    - include: pgsql-reset-clauses
 
   pgsql-inside-alter-enable-action:
     - match: \b(?i:replica|always)\b
@@ -2272,12 +2265,6 @@ contexts:
       set: expect-role-name
     - include: else-pop
 
-  pgsql-inside-alter-reset-action:
-    # <alter reset action> ::= <reset clause>
-    - meta_include_prototype: false
-    - include: pgsql-parameter-group
-    - include: pgsql-expect-setting-name
-
   pgsql-inside-alter-set-action:
     - meta_include_prototype: false
     # <alter set action> ::= <set schema clause> | <alter table set action>
@@ -2285,7 +2272,7 @@ contexts:
     # <set schema clause> ::= SET SCHEMA <schema name>
     # <alter table set action> ::= SET TABLESPACE <tablespace name> | SET { LOGGED | UNLOGGED }
     #   | SET ACCESS METHOD { <access method name> | DEFAULT }
-    #   | SET WITHOUT { OIDS | CLUSTER } | ...
+    #   | SET WITHOUT { OIDS | CLUSTER } | SET ( <storage parameter> [ = <expression> ] [ , ... ] )
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - match: \b(?i:schema)\b
       scope: keyword.other.noun.sql
@@ -2353,6 +2340,22 @@ contexts:
   pgsql-inside-alter-validate-action:
     - include: alter-constraint-clause
     - include: else-pop
+
+  pgsql-reset-clauses:
+    # <reset clause> ::= RESET { <configuration parameter> | ALL }
+    #   | RESET ( <parameter name> [ , ... ] ) (ALTER DATABASE | ROLE | SYSTEM,
+    #   ALTER TABLE | INDEX | VIEW | TABLESPACE)
+    # <configuration parameter> ::= <variable name>
+    # https://www.postgresql.org/docs/current/sql-alterdatabase.html
+    - match: \b(?i:reset)\b
+      scope: keyword.other.verb.sql
+      push: pgsql-inside-alter-reset-action
+
+  pgsql-inside-alter-reset-action:
+    # <alter reset action> ::= <reset clause>
+    - meta_include_prototype: false
+    - include: pgsql-parameter-group
+    - include: pgsql-expect-setting-name
 
   pgsql-refresh-version-clauses:
     # <refresh version clause> ::= REFRESH VERSION (ALTER COLLATION)
@@ -2919,8 +2922,9 @@ contexts:
     #   | { SET | DROP } NOT NULL | SET STATISTICS { <unsigned integer> | DEFAULT }
     #   | SET STORAGE { PLAIN | EXTERNAL | EXTENDED | MAIN | DEFAULT }
     #   | SET COMPRESSION <compression method>
+    #   | SET ( <attribute option> = <expression> [ , ... ] ) | <reset clause>
     #   | ADD <identity column specification> | ...
-    # <compression method> ::= <identifier>
+    # <compression method>, <attribute option> ::= <identifier>
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
     - match: \b(?i:type)\b
@@ -2931,10 +2935,12 @@ contexts:
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-column-add-action
+    - include: pgsql-reset-clauses
 
   inside-alter-column-action:
-    # see <alter column action>: SET { STATISTICS | STORAGE | COMPRESSION } ...
+    # see <alter column action>: SET { STATISTICS | STORAGE | COMPRESSION } ... | SET ( ... )
     - meta_prepend: true
+    - include: pgsql-parameter-group
     - match: \b(?i:statistics)\b
       scope: keyword.other.sql
       pop: 1
