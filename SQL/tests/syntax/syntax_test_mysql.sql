@@ -20425,6 +20425,34 @@ UNLOCK INSTANCE INSTANCE;
 --              ^^^^^^^^ - keyword - storage - constant - variable.parameter
 
 -- ----------------------------------------------------------------------------
+-- OPEN statements
+-- ----------------------------------------------------------------------------
+
+-- OPEN <cursor name>
+OPEN c;
+--^^^^ meta.statement.cursor.sql
+--    ^ punctuation.terminator.statement.sql - meta.statement
+--^^ keyword.other.verb.sql
+--   ^ meta.cursor-name.sql
+
+-- OPEN <cursor name> ( <expression> , ... )
+OPEN c(1, 'x');
+--^^^^ meta.statement.cursor.sql - meta.group
+--    ^^^^^^^^ meta.statement.cursor.sql meta.group.sql
+--            ^ punctuation.terminator.statement.sql - meta.statement
+--   ^ meta.cursor-name.sql
+--    ^ punctuation.section.group.begin.sql
+--     ^ constant.numeric.value.sql
+--      ^ punctuation.separator.sequence.sql
+--        ^^^ string.quoted.single.sql
+--           ^ punctuation.section.group.end.sql
+
+-- OPEN <cursor name> (followed by a comment)
+OPEN c/* c */;
+--   ^ meta.statement.cursor.sql meta.cursor-name.sql
+--    ^^ comment.block.sql - meta.statement
+
+-- ----------------------------------------------------------------------------
 -- OPTIMIZE statements
 -- ----------------------------------------------------------------------------
 

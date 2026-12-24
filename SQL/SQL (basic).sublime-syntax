@@ -4285,7 +4285,7 @@ contexts:
       scope: keyword.other.verb.sql
       set:
         - cursor-meta
-        - pop-before-next-token
+        - maybe-cursor-clause
         - expect-cursor-name
     - match: \b{{fetch_keywords}}\b
       scope: keyword.other.verb.sql
@@ -4299,6 +4299,28 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.cursor.sql
     - include: immediately-pop
+
+  maybe-cursor-clause:
+    # hook for clauses behind the name (cursor arguments, FOR <query expression>)
+    - meta_include_prototype: false
+    - include: else-pop
+
+  cursor-argument-list:
+    # used by MySQL and PostgreSQL
+    # <cursor argument list> ::= ( <cursor argument> [ , ... ] )
+    # <cursor argument> ::= [ <parameter name> { := | => } ] <expression>
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/programmatic-compound-statements-cursors/open
+    # https://www.postgresql.org/docs/current/plpgsql-cursors.html#PLPGSQL-OPEN-BOUND-CURSOR
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-cursor-argument-list
+
+  inside-cursor-argument-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-terminator
+    - include: named-arguments
+    - include: expressions-or-column-names
 
   maybe-fetch-into:
     # <fetch target list> ::= <target specification> [ { , <target specification> }... ]

@@ -4173,6 +4173,23 @@ contexts:
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
+  maybe-cursor-clause:
+    # <open statement> ::= OPEN <cursor name> [ <cursor argument list> ]
+    #   | OPEN <cursor name> [ [ NO ] SCROLL ] FOR { <query expression> | <execute statement> }
+    # https://www.postgresql.org/docs/current/plpgsql-cursors.html#PLPGSQL-CURSOR-OPENING
+    - meta_prepend: true
+    - include: comments
+    - include: cursor-argument-list
+    - match: \b(?i:no|scroll)\b
+      scope: storage.modifier.sql
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: pgsql-maybe-cursor-query
+
+  pgsql-maybe-cursor-query:
+    - include: execute-statement
+    - include: maybe-query-statement
+
   maybe-fetch-orientation:
     # <close statement> ::= CLOSE { <cursor name> | ALL }
     # <fetch statement> ::= FETCH [ <fetch orientation> ] [ FROM | IN ] <cursor name>

@@ -2835,6 +2835,14 @@ contexts:
     - include: while-statement
     - include: psm-control-statement
 
+###[ CURSOR STATEMENTS ]#######################################################
+
+  maybe-cursor-clause:
+    # <open statement> ::= OPEN <cursor name> [ <cursor argument list> ] (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/programmatic-compound-statements-cursors/open
+    - meta_prepend: true
+    - include: cursor-argument-list
+
 ###[ DECLARE STATEMENTS ]######################################################
 
   inside-declaration:

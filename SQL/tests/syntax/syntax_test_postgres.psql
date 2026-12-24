@@ -18571,6 +18571,68 @@ MOVE LAST FROM;
 --            ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
+-- OPEN statements
+-- ----------------------------------------------------------------------------
+
+-- OPEN <cursor name> FOR <query expression>
+OPEN c FOR SELECT a FROM t WHERE b = 1;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.loop
+--                                    ^ punctuation.terminator.statement.sql - meta.statement
+--^^ keyword.other.verb.sql
+--   ^ meta.cursor-name.sql
+--     ^^^ keyword.other.sql
+--         ^^^^^^ keyword.other.verb.sql
+--                ^ meta.column-name.sql
+--                  ^^^^ keyword.other.sql
+--                       ^ meta.table-name.sql
+
+-- OPEN <cursor name> [ NO ] SCROLL FOR EXECUTE <expression> USING <expression> , ...
+OPEN c NO SCROLL FOR EXECUTE 'SELECT 1' USING a, 2;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                                                ^ punctuation.terminator.statement.sql - meta.statement
+--   ^ meta.cursor-name.sql
+--     ^^ storage.modifier.sql
+--        ^^^^^^ storage.modifier.sql
+--               ^^^ keyword.other.sql
+--                   ^^^^^^^ keyword.other.verb.sql
+--                           ^^^^^^^^^^ string.quoted.single.sql
+--                                      ^^^^^ keyword.other.sql
+--                                             ^ punctuation.separator.sequence.sql
+
+-- OPEN <cursor name> ( <parameter name> { := | => } <expression> , ... )
+OPEN c(k := 1, v => a, 3);
+--^^^^ meta.statement.cursor.sql - meta.group
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql meta.group.sql - meta.function-call
+--                       ^ punctuation.terminator.statement.sql - meta.statement
+--   ^ meta.cursor-name.sql
+--    ^ punctuation.section.group.begin.sql
+--     ^ variable.parameter.sql
+--       ^^ keyword.operator.assignment.sql
+--          ^ constant.numeric.value.sql
+--           ^ punctuation.separator.sequence.sql
+--             ^ variable.parameter.sql
+--               ^^ keyword.operator.assignment.sql
+--                  ^ meta.column-name.sql
+--                     ^ constant.numeric.value.sql
+--                      ^ punctuation.section.group.end.sql
+
+-- OPEN <cursor name> ( <expression> (missing parenthesis)
+OPEN c(1; CLOSE c;
+--     ^ meta.group.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql - meta.statement - meta.group
+--        ^^^^^ meta.statement.cursor.sql keyword.other.verb.sql - meta.group
+
+-- OPEN <cursor name> FOR (incomplete)
+OPEN c FOR;
+--     ^^^ meta.statement.cursor.sql keyword.other.sql
+--        ^ punctuation.terminator.statement.sql - meta.statement
+
+-- OPEN <cursor name> FOR <query expression> (with comments)
+OPEN c /* a */ (1);
+--     ^^ meta.statement.cursor.sql comment.block.sql
+--             ^ meta.group.sql punctuation.section.group.begin.sql
+
+-- ----------------------------------------------------------------------------
 -- PERFORM statements
 -- ----------------------------------------------------------------------------
 
