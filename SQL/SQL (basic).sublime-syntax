@@ -8355,13 +8355,6 @@ contexts:
       set: inside-data-type-list
     - include: else-pop
 
-  data-type-lists:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push:
-        - inside-data-type-list
-        - none-constant
-
   inside-data-type-list:
     # used by PostgreSQL
     # <data type list> ::= ( [ <data type> [ { , <data type> }... ] ] )
@@ -8477,11 +8470,6 @@ contexts:
     - match: \b(?i:into)\b
       scope: keyword.other.sql
       push: inside-into-clause
-
-  into-clause:
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-      set: inside-into-clause
 
   inside-into-clause:
     - include: descriptor-clause
@@ -8893,11 +8881,6 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: inside-using-clause
-
-  using-clause:
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      set: inside-using-clause
 
   inside-using-clause:
     - include: descriptor-clause
