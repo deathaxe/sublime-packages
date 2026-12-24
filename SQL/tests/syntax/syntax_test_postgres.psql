@@ -17871,6 +17871,20 @@ INSERT INTO t TABLE u ON CONFLICT DO NOTHING RETURNING a;
 --                                   ^^^^^^^ keyword.other.psql
 --                                           ^^^^^^^^^ keyword.other.sql
 --                                                     ^ meta.column-name.sql
+-- INSERT INTO <table name> AS <table alias> ( <column name> ) <query expression>
+INSERT INTO t AS x (a) SELECT 1;
+--          ^ meta.table-name.sql
+--            ^^ keyword.operator.assignment.as.sql
+--               ^ meta.alias.table.sql
+--                  ^ meta.group.sql meta.column-name.sql
+--                     ^^^^^^ meta.statement.select.sql keyword.other.verb.sql
+
+-- INSERT INTO <table name> AS <table alias> <query expression group>
+INSERT INTO t AS x (SELECT 1);
+--               ^ meta.alias.table.sql
+--                  ^^^^^^ meta.group.sql meta.statement.select.sql keyword.other.verb.sql
+--                           ^ punctuation.terminator.statement.sql - meta.statement
+
 
 -- ----------------------------------------------------------------------------
 -- LISTEN statements

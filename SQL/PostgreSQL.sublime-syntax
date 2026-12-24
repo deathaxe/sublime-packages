@@ -3565,6 +3565,14 @@ contexts:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
       push: pgsql-inside-on-conflict-clause
+  maybe-insert-column-group:
+    # INSERT INTO <table name> [ AS <table alias> ]
+    # https://www.postgresql.org/docs/current/sql-insert.html
+    - meta_prepend: true
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: [table-alias-name-meta, single-identifier]
+
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
