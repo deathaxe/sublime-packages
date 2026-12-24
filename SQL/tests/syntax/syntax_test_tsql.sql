@@ -4756,6 +4756,8 @@ ALTER SEQUENCE dbo.s RESTART WITH 1;
 
 -- ALTER SEQUENCE <sequence name> RESTART MINVALUE <constant> CACHE <constant> NO CYCLE
 ALTER SEQUENCE s RESTART MINVALUE -5 CACHE 10 NO CYCLE;
+-- <- meta.statement.alter.sql - meta.sequence
+--^^^^ meta.statement.alter.sql - meta.sequence
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
 --                                                    ^ - meta.statement - meta.sequence
 --               ^^^^^^^ variable.parameter.sql
@@ -15766,8 +15768,11 @@ CREATE TABLE t (a INT PRIMARY KEY ON fg, CONSTRAINT c UNIQUE (a) ON ps(a), INDEX
 -- CREATE TABLE <table name> ( <column name> <data type> , ... )
 --   (non-reserved words of constraints and options as column names)
 CREATE TABLE t (enforced int, generated int, connection int, sparse int SPARSE);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
---                                                                             ^ - meta.statement
+--                                                                             ^ - meta.statement - meta.table - meta.group
 --              ^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                            ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                           ^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
@@ -15776,6 +15781,11 @@ CREATE TABLE t (enforced int, generated int, connection int, sparse int SPARSE);
 
 -- CREATE TABLE <table name> ( <column name> <user-defined type name> , ... ) (delimited type names)
 CREATE TABLE t (a [T], b dbo.[T] NOT NULL, c "s"."T" NULL);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                        ^ - meta.statement - meta.table - meta.group
 --                ^^^ support.type.sql - meta.column-name
 --                ^ punctuation.definition.identifier.begin.sql
 --                  ^ punctuation.definition.identifier.end.sql
@@ -19857,6 +19867,10 @@ x;
 
 -- DROP ROLE <role name> (followed by a comment)
 DROP ROLE a/* c */;
+-- <- meta.statement.drop.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
+--                ^ - meta.statement - meta.role
 --        ^ meta.role-name.sql
 --         ^^ comment.block.sql - meta.role-name
 
@@ -31721,7 +31735,9 @@ SELECT REGEXP_INSTR(a, b, 1, 1, 0, 'i'), REGEXP_LIKE(a, 'y') FROM t;
 
 -- SELECT <expression> <bitwise operator> <expression> , ...
 SELECT a & b | c ^ ~d, e << 1 >> 2;
---^ meta.statement.select.sql
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                ^ punctuation.terminator.statement.sql - meta.statement
 --       ^ keyword.operator.bitwise.sql
 --           ^ keyword.operator.bitwise.sql
 --               ^ keyword.operator.bitwise.sql
@@ -31729,7 +31745,6 @@ SELECT a & b | c ^ ~d, e << 1 >> 2;
 --                  ^ meta.column-name.sql
 --                       ^^ keyword.operator.bitwise.sql
 --                            ^^ keyword.operator.bitwise.sql
---                                ^ punctuation.terminator.statement.sql - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- SEND statements

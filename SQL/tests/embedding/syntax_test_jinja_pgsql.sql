@@ -1364,6 +1364,7 @@ CALL
 
 -- outputs as names of labelled objects
 SECURITY LABEL FOR {{ p }} ON TABLE {{ t }} IS NULL;
+-- <- meta.statement.security-label.sql - meta.interpolation
 --^^^^^^^^^^^^^^^^^ meta.statement.security-label.sql - meta.interpolation
 --                 ^^^^^^^ meta.statement.security-label.sql meta.other-name.sql meta.interpolation.test
 --                        ^^^^^^^^^^ meta.statement.security-label.sql - meta.interpolation
@@ -1374,77 +1375,169 @@ SECURITY LABEL FOR {{ p }} ON TABLE {{ t }} IS NULL;
 
 -- (outputs as names of attributes)
 ALTER TYPE t RENAME {{ a }} TO {{ b }};
---    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+-- <- meta.statement.alter.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.interpolation
+--                  ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.column-name.sql meta.interpolation.test
+--                         ^^^^ meta.statement.alter.sql meta.type.sql - meta.interpolation
+--                             ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.column-name.sql variable.other.member.declaration.sql meta.interpolation.test
+--                                    ^ - meta.statement - meta.type - meta.interpolation
 --           ^^^^^^ keyword.other.verb.sql
---                  ^^^^^^^ meta.column-name.sql meta.interpolation.test
 --                          ^^ keyword.other.sql
---                             ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql meta.interpolation.test
 ALTER TYPE t ALTER ATTRIBUTE {{ a }} TYPE {{ b }};
+-- <- meta.statement.alter.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql - meta.interpolation
+--                           ^^^^^^^ meta.statement.alter.sql meta.type.sql meta.column-name.sql meta.interpolation.test
+--                                  ^^^^^^ meta.statement.alter.sql meta.type.sql - meta.interpolation
+--                                        ^^^^^^^ meta.statement.alter.sql meta.type.sql support.type.sql meta.interpolation.test
+--                                               ^ - meta.statement - meta.type - meta.interpolation
 --           ^^^^^ keyword.other.verb.sql
 --                 ^^^^^^^^^ keyword.other.noun.sql
---                           ^^^^^^^ meta.column-name.sql meta.interpolation.test
 --                                   ^^^^ keyword.other.sql
---                                        ^^^^^^^ support.type.sql meta.interpolation.test
 
 -- (outputs as values of database options)
 CREATE DATABASE {{ d }} ENCODING /* c */ u{{ e }}/* c */ LOCALE_PROVIDER {{ p }} TEMPLATE = {{ t }};
---              ^^^^^^^ entity.name.struct.database.sql meta.interpolation.test
+-- <- meta.statement.create.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.interpolation
+--              ^^^^^^^ meta.statement.create.sql meta.schema.sql entity.name.struct.database.sql meta.interpolation.test
+--                     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.interpolation
+--                                        ^^^^^^^ meta.statement.create.sql meta.schema.sql constant.other.sql meta.interpolation.test
+--                                               ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.interpolation
+--                                                                       ^^^^^^^ meta.statement.create.sql meta.schema.sql constant.other.sql meta.interpolation.test
+--                                                                              ^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.interpolation
+--                                                                                          ^^^^^^^ meta.statement.create.sql meta.schema.sql meta.database-name.sql meta.interpolation.test
+--                                                                                                 ^ - meta.statement - meta.schema - meta.interpolation
 --                               ^^^^^^^ comment.block.sql
 --                                       ^ constant.other.sql
---                                        ^^^^^^^ constant.other.sql meta.interpolation.test
 --                                               ^^^^^^^ comment.block.sql - constant
---                                                                       ^^^^^^^ constant.other.sql meta.interpolation.test
---                                                                                          ^^^^^^^ meta.database-name.sql meta.interpolation.test
 
 -- (outputs as index, tablespace, column and constraint names of table constraints)
 ALTER TABLE {{ t }} ADD PRIMARY KEY USING INDEX /* c */ u{{ e }}/* c */, ADD CONSTRAINT {{ c }} NOT NULL {{ d }};
---          ^^^^^^^ meta.table-name.sql meta.interpolation.test
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--          ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.table-name.sql meta.interpolation.test
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                       ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.index-name.sql meta.interpolation.test
+--                                                              ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                                                      ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.constraint-name.sql meta.interpolation.test
+--                                                                                             ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                                                                       ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.column-name.sql meta.interpolation.test
+--                                                                                                              ^ - meta.statement - meta.table - meta.interpolation
 --                                              ^^^^^^^ comment.block.sql
 --                                                      ^ meta.index-name.sql
---                                                       ^^^^^^^ meta.index-name.sql meta.interpolation.test
 --                                                              ^^^^^^^ comment.block.sql - meta.index-name
---                                                                                      ^^^^^^^ meta.constraint-name.sql meta.interpolation.test
---                                                                                                       ^^^^^^^ meta.column-name.sql meta.interpolation.test
 ALTER TABLE {{ t }} ADD PRIMARY KEY USING INDEX {{ i }};
---                                              ^^^^^^^ meta.index-name.sql meta.interpolation.test
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--          ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                              ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.index-name.sql meta.interpolation.test
+--                                                     ^ - meta.statement - meta.table - meta.interpolation
 
 -- (outputs as names of prepared statements, parent and partitioned tables)
 CREATE TABLE {{ t }} AS EXECUTE u{{ q }}/* c */(1)/* c */ WITH DATA;
---           ^^^^^^^ entity.name.struct.table.sql meta.interpolation.test
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation
+--           ^^^^^^^ meta.statement.create.sql meta.table.sql entity.name.struct.table.sql meta.interpolation.test
+--                  ^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation - meta.statement.execute
+--                      ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.execute.sql - meta.interpolation
+--                               ^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.execute.sql meta.other-name.sql meta.interpolation.test
+--                                      ^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.execute.sql comment.block.sql - meta.interpolation - meta.group - meta.other-name
+--                                             ^^^ meta.statement.create.sql meta.table.sql meta.statement.execute.sql meta.group.sql
+--                                                ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group - meta.statement.execute - meta.clause.with
+--                                                        ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--                                                                 ^ - meta.statement - meta.table - meta.clause.with
 --                              ^ meta.other-name.sql
---                               ^^^^^^^ meta.other-name.sql meta.interpolation.test
---                                      ^^^^^^^ comment.block.sql - meta.other-name
---                                                ^^^^^^^ comment.block.sql - meta.statement.execute
+--                                                ^^^^^^^ comment.block.sql
 CREATE TABLE {{ t }} () INHERITS ({{ p }}, u{{ q }});
---                                ^^^^^^^ meta.table-name.sql meta.interpolation.test
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation
+--           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.interpolation.test
+--                  ^ meta.statement.create.sql meta.table.sql - meta.interpolation - meta.group
+--                   ^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                     ^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                               ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.table-name.sql meta.interpolation.test
+--                                       ^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                          ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.table-name.sql meta.interpolation.test
+--                                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                  ^ - meta.statement - meta.table - meta.group
 --                                         ^ meta.table-name.sql
---                                          ^^^^^^^ meta.table-name.sql meta.interpolation.test
 CREATE TABLE {{ t }} PARTITION OF {{ p }} ({{ c }} WITH OPTIONS NOT NULL) DEFAULT;
---                                ^^^^^^^ meta.table-name.sql meta.interpolation.test
---                                         ^^^^^^^ meta.column-name.sql meta.interpolation.test
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation
+--           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.interpolation.test
+--                  ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation
+--                                ^^^^^^^ meta.statement.create.sql meta.table.sql meta.table-name.sql meta.interpolation.test
+--                                       ^ meta.statement.create.sql meta.table.sql - meta.interpolation - meta.group
+--                                        ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                         ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql meta.interpolation.test
+--                                                ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.clause.with
+--                                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                                             ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                                                       ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                                                                               ^ - meta.statement - meta.table
 
 -- CREATE AGGREGATE <aggregate name> ( <data type> , <user-defined type name> ) (interpolated type names)
 CREATE AGGREGATE a ({{ t }}, u{{ e }}/* c */) (sfunc = f);
---                  ^^ meta.function.parameters.sql support.type.sql
---                           ^ meta.function.parameters.sql support.type.sql
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                 ^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.interpolation
+--                  ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.interpolation.test
+--                         ^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.interpolation
+--                            ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql meta.interpolation.test
+--                                   ^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.interpolation
+--                                           ^ meta.statement.create.sql - meta.group - meta.function.parameters
+--                                            ^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
+--                                                       ^ - meta.statement - meta.group
+--                  ^^ support.type.sql
+--                           ^ support.type.sql
 --                            ^^ support.type.sql
 --                                   ^^ comment.block.sql - support
 --                                             ^^^^^ variable.parameter.sql
 
 -- CREATE USER MAPPING FOR <role name> SERVER <server name> (interpolated role name)
 CREATE USER MAPPING FOR {{ u }} SERVER s;
---                      ^^ meta.user-mapping.sql meta.role-name.sql
+-- <- meta.statement.create.sql - meta.user-mapping
+--^^^^^ meta.statement.create.sql - meta.user-mapping
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql - meta.interpolation
+--                      ^^^^^^^ meta.statement.create.sql meta.user-mapping.sql meta.interpolation.test
+--                             ^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql - meta.interpolation
+--                                      ^ - meta.statement - meta.user-mapping
+--                      ^^ meta.role-name.sql
 --                              ^^^^^^ keyword.other.noun.sql - meta.role-name
 --                                     ^ meta.other-name.sql
 
 -- SELECT <select list> INTO TEMP <table name> (interpolated table name)
 SELECT a INTO TEMP {{ t }} FROM u;
+-- <- meta.statement.select.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                 ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                        ^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                               ^ - meta.statement
 --            ^^^^ storage.modifier.sql
 --                 ^^ meta.table-name.sql
 --                         ^^^^ keyword.other.sql
 
 -- SELECT <select list> INTO <variable name> , ... (interpolated variable names)
 SELECT a INTO {{ x }}, u{{ e }}/* c */ FROM t;
+-- <- meta.statement.select.sql - meta.interpolation
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--            ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                   ^^^ meta.statement.select.sql - meta.interpolation
+--                      ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                             ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                                           ^ - meta.statement
 --            ^^ variable.other.sql
 --                     ^ variable.other.sql
 --                      ^^ variable.other.sql
@@ -1453,7 +1546,21 @@ SELECT a INTO {{ x }}, u{{ e }}/* c */ FROM t;
 
 -- SELECT * FROM <function call> AS ( <column name> <data type> , ... ) (interpolated names)
 SELECT * FROM f() AS ({{ a }} int, b{{ e }}/* c */ {{ t }}) WHERE c;
---                    ^^ meta.group.sql meta.column-name.sql
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--             ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--               ^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                   ^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                    ^^^^^^^ meta.statement.select.sql meta.group.sql meta.interpolation.test
+--                           ^^^^^^^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                                  ^^^^^^^ meta.statement.select.sql meta.group.sql meta.interpolation.test
+--                                         ^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                                                 ^^^^^^^ meta.statement.select.sql meta.group.sql meta.interpolation.test
+--                                                        ^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                                                         ^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                 ^ - meta.statement
+--                    ^^ meta.column-name.sql
 --                            ^^^ storage.type.sql
 --                                 ^ meta.column-name.sql
 --                                  ^^ meta.column-name.sql
@@ -1463,64 +1570,161 @@ SELECT * FROM f() AS ({{ a }} int, b{{ e }}/* c */ {{ t }}) WHERE c;
 
 -- SELECT * FROM ROWS FROM ( <function call> , ... ) (interpolated function names)
 SELECT * FROM ROWS FROM ({{ f }}(1), g{{ e }}(2)) x;
---                       ^^ meta.group.sql meta.function-call.sql support.function.sql
---                                   ^ meta.group.sql meta.function-call.sql support.function.sql
---                                    ^^ meta.function-call.sql support.function.sql
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                      ^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.interpolation
+--                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.interpolation.test
+--                              ^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                 ^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                   ^ meta.statement.select.sql meta.group.sql meta.function-call.sql support.function.sql - meta.interpolation
+--                                    ^^^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.interpolation.test
+--                                           ^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                              ^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                               ^^ meta.statement.select.sql - meta.group
+--                                                 ^ - meta.statement
+--                       ^^ support.function.sql
+--                                    ^^ support.function.sql
 --                                                ^ meta.alias.table.sql
 
 -- <insert statement> AS <table alias> ... RETURNING WITH ( OLD AS <table alias> ) (interpolated names)
 INSERT INTO t AS {{ x }} (a) VALUES (1) RETURNING WITH (OLD AS {{ o }}) a;
+-- <- meta.statement.insert.sql - meta.interpolation
+--^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.interpolation
+--               ^^^^^^^ meta.statement.insert.sql meta.interpolation.test
+--                      ^ meta.statement.insert.sql - meta.interpolation - meta.group
+--                       ^^^ meta.statement.insert.sql meta.group.sql
+--                          ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                  ^^^ meta.statement.insert.sql meta.group.sql
+--                                     ^^^^^^^^^^^ meta.statement.insert.sql - meta.group - meta.clause.with
+--                                                ^^^^^ meta.statement.insert.sql meta.clause.with.sql - meta.group
+--                                                     ^^^^^^^^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql - meta.interpolation
+--                                                             ^^^^^^^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql meta.interpolation.test
+--                                                                    ^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql - meta.interpolation
+--                                                                     ^^ meta.statement.insert.sql - meta.group - meta.clause.with
+--                                                                       ^ - meta.statement
 --               ^^ meta.alias.table.sql
---                       ^ meta.group.sql punctuation.section.group.begin.sql
---                                                             ^^ meta.clause.with.sql meta.group.sql meta.alias.table.sql
+--                       ^ punctuation.section.group.begin.sql
+--                                                             ^^ meta.alias.table.sql
 
 -- MERGE INTO ONLY <table name> ... (interpolated table name)
 MERGE INTO ONLY {{ t }} USING u ON a = b WHEN MATCHED THEN DO NOTHING;
+-- <- meta.statement.merge.sql - meta.interpolation
+--^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.interpolation
+--              ^^^^^^^ meta.statement.merge.sql meta.interpolation.test
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.interpolation
+--                                                                   ^ - meta.statement
 --         ^^^^ storage.modifier.sql
 --              ^^ meta.table-name.sql
 --                      ^^^^^ keyword.other.sql
 
 -- TABLE <table name> (interpolated names)
 TABLE {{ t }} ORDER BY a;
--- <- meta.statement.table.sql keyword.other.verb.sql
---    ^^ meta.statement.table.sql meta.table-name.sql
+-- <- meta.statement.table.sql keyword.other.verb.sql - meta.interpolation
+--^^^^ meta.statement.table.sql - meta.interpolation
+--    ^^^^^^^ meta.statement.table.sql meta.interpolation.test
+--           ^^^^^^^^^^^ meta.statement.table.sql - meta.interpolation
+--                      ^ - meta.statement
+--    ^^ meta.table-name.sql
 --            ^^^^^ keyword.other.sql
 
 -- SELECT XMLELEMENT ( NAME <element name> ) (interpolated names)
 SELECT XMLELEMENT(NAME {{ n }}, a), XMLPI(NAME p{{ e }}/* c */);
---                     ^^ meta.function-call.sql meta.group.sql meta.other-name.sql
---                                             ^ meta.function-call.sql meta.group.sql meta.other-name.sql
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                     ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
+--                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                  ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                       ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                              ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
+--                                                     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                                             ^ - meta.statement - meta.function-call - meta.group
+--                     ^^ meta.other-name.sql
+--                                             ^ meta.other-name.sql
 --                                              ^^ meta.other-name.sql
 --                                                     ^^ comment.block.sql - meta.other-name
 
 -- PREPARE <statement name> AS <statement> (interpolated name)
 PREPARE {{ p }} AS SELECT 1;
---      ^^ meta.statement.prepare.sql meta.other-name.sql
+-- <- meta.statement.prepare.sql - meta.interpolation
+--^^^^^^ meta.statement.prepare.sql - meta.interpolation
+--      ^^^^^^^ meta.statement.prepare.sql meta.interpolation.test
+--             ^^^^ meta.statement.prepare.sql - meta.interpolation - meta.statement.select
+--                 ^^^^^^^^ meta.statement.prepare.sql meta.statement.select.sql
+--                         ^ - meta.statement
+--      ^^ meta.other-name.sql
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^ keyword.other.verb.sql
 
 -- IMPORT FOREIGN SCHEMA <schema name> LIMIT TO ( <table name> ) FROM SERVER <server name> INTO <schema name> (interpolated names)
 IMPORT FOREIGN SCHEMA {{ s }} LIMIT TO ({{ t }}) FROM SERVER {{ v }} INTO {{ x }};
---                    ^^ meta.statement.import.sql meta.database-name.sql
---                                      ^^ meta.group.sql meta.table-name.sql
+-- <- meta.statement.import.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.import.sql - meta.interpolation
+--                    ^^^^^^^ meta.statement.import.sql meta.interpolation.test
+--                           ^^^^^^^^^^ meta.statement.import.sql - meta.interpolation - meta.group
+--                                     ^ meta.statement.import.sql meta.group.sql - meta.interpolation
+--                                      ^^^^^^^ meta.statement.import.sql meta.group.sql meta.interpolation.test
+--                                             ^ meta.statement.import.sql meta.group.sql - meta.interpolation
+--                                              ^^^^^^^^^^^^^ meta.statement.import.sql - meta.group - meta.interpolation
+--                                                           ^^^^^^^ meta.statement.import.sql meta.interpolation.test
+--                                                                  ^^^^^^ meta.statement.import.sql - meta.interpolation
+--                                                                        ^^^^^^^ meta.statement.import.sql meta.interpolation.test
+--                                                                               ^ - meta.statement - meta.interpolation
+--                    ^^ meta.database-name.sql
+--                                      ^^ meta.table-name.sql
 --                                                           ^^ meta.other-name.sql
 --                                                                        ^^ meta.database-name.sql
 
 -- REASSIGN OWNED BY <role name> TO <role name> (interpolated names)
 REASSIGN OWNED BY {{ a }} TO {{ b }};
+-- <- meta.statement.reassign.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^ meta.statement.reassign.sql - meta.interpolation
+--                ^^^^^^^ meta.statement.reassign.sql meta.interpolation.test
+--                       ^^^^ meta.statement.reassign.sql - meta.interpolation
+--                           ^^^^^^^ meta.statement.reassign.sql meta.interpolation.test
+--                                  ^ - meta.statement - meta.interpolation
 --                ^^ meta.role-name.sql
 --                           ^^ meta.role-name.sql
 
 -- COPY <table name> TO STDOUT FORCE QUOTE <column name> , ... (interpolated names)
 COPY {{ t }} TO STDOUT CSV FORCE QUOTE {{ a }}, {{ b }};
---   ^^ meta.statement.copy.sql meta.table-name.sql
+-- <- meta.statement.copy.sql - meta.interpolation
+--^^^ meta.statement.copy.sql - meta.interpolation
+--   ^^^^^^^ meta.statement.copy.sql meta.interpolation.test
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql - meta.interpolation
+--                                     ^^^^^^^ meta.statement.copy.sql meta.interpolation.test
+--                                            ^^ meta.statement.copy.sql - meta.interpolation
+--                                              ^^^^^^^ meta.statement.copy.sql meta.interpolation.test
+--                                                     ^ - meta.statement - meta.interpolation
+--   ^^ meta.table-name.sql
 --                                     ^^ meta.column-name.sql
 --                                              ^^ meta.column-name.sql
 
 -- DECLARE <cursor name> CURSOR ( <parameter name> <data type> , ... ) FOR <query expression> (interpolated names)
 DO $$ DECLARE {{ c }} CURSOR ({{ k }} integer, {{ v }} {{ t }}) FOR SELECT 1; BEGIN NULL; END $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql - meta.statement.declare
+--    ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.interpolation
+--            ^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.interpolation.test
+--                   ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.interpolation - meta.group
+--                           ^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql - meta.interpolation
+--                            ^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql meta.interpolation.test
+--                                   ^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql - meta.interpolation
+--                                             ^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql meta.interpolation.test
+--                                                    ^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql - meta.interpolation
+--                                                     ^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql meta.interpolation.test
+--                                                            ^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.group.sql - meta.interpolation
+--                                                             ^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.group - meta.statement.select
+--                                                                  ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql meta.statement.select.sql
+--                                                                          ^^ meta.statement.do.sql meta.block.psql meta.statement.declare.sql - meta.statement.select
+--                                                                            ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.declare
+--                                                                                           ^^^ meta.statement.do.sql meta.block.psql
+--                                                                                              ^ - meta.statement - meta.block
 --            ^^ variable.other.sql
---                            ^^ meta.group.sql variable.parameter.sql
---                                             ^^ meta.group.sql variable.parameter.sql
---                                                     ^^ meta.group.sql support.type.sql
---                                                              ^^^ keyword.other.sql - meta.group
+--                            ^^ variable.parameter.sql
+--                                             ^^ variable.parameter.sql
+--                                                     ^^ support.type.sql
+--                                                              ^^^ keyword.other.sql

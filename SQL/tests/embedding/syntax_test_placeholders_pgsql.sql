@@ -841,6 +841,9 @@ DO $$ BEGIN <<l_{x}>> LOOP EXIT; END LOOP; <<"a {y}">> LOOP EXIT; END LOOP; END 
 
 -- (placeholders end operators)
 SELECT * FROM t WHERE a=%s AND b<{c} AND d @>%s AND e <->{f};
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                          ^ - meta.statement
 --                     ^ keyword.operator.comparison.sql
 --                      ^^ constant.other.placeholder.test
 --                              ^ keyword.operator.comparison.sql
