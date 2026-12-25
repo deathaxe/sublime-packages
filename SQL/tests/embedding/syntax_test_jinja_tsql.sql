@@ -184,22 +184,26 @@ SELECT {% for c in cols %}{{ c }}{% if not loop.last %}, {% endif %}{% endfor %}
 
 -- outputs as <column name>s, <length> and <data type>
 CREATE TABLE {{ t }} ({{ a }} INT DEFAULT 1, {{ b }} CHAR(1) NOT NULL, c VARCHAR({{ n }}), d_{{ i }} {{ type }} NOT NULL);
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
---^^^^^ meta.statement.create.sql - meta.table
---     ^^^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation
---           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.interpolation.test
---                  ^ meta.statement.create.sql meta.table.sql - meta.group - meta.interpolation
---                   ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
---                    ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
---                           ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
---                                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
---                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
---                                                                               ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
---                                                                                      ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
---                                                                                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
---                                                                                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
---                                                                                                   ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
---                                                                                                             ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table - meta.parens
+--^^^^^ meta.statement.create.sql - meta.table - meta.parens
+--     ^^^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation - meta.parens
+--           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.interpolation.test - meta.parens
+--                  ^ meta.statement.create.sql meta.table.sql - meta.group - meta.interpolation - meta.parens
+--                   ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.parens
+--                    ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test - meta.parens
+--                           ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.parens
+--                                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test - meta.parens
+--                                                  ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.parens
+--                                                       ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.interpolation
+--                                                          ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.parens
+--                                                                              ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.interpolation
+--                                                                               ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql meta.interpolation.test
+--                                                                                      ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.interpolation
+--                                                                                       ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.parens
+--                                                                                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test - meta.parens
+--                                                                                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.parens
+--                                                                                                   ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test - meta.parens
+--                                                                                                             ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.parens
 --                                                                                                                       ^ - meta.statement - meta.group - meta.table
 --           ^^^^^^^ entity.name.struct.table.sql
 --                   ^ punctuation.section.group.begin.sql
@@ -208,7 +212,7 @@ CREATE TABLE {{ t }} ({{ a }} INT DEFAULT 1, {{ b }} CHAR(1) NOT NULL, c VARCHAR
 --                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                   ^^^^ storage.type.sql
 --                                                                               ^^^^^^^ storage.type.sql
---                                                                                      ^ storage.type.sql punctuation.section.group.end.sql
+--                                                                                      ^ storage.type.sql punctuation.definition.parens.end.sql
 --                                                                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                                   ^^^^^^^^^^ support.type.sql
 --                                                                                                              ^^^ keyword.operator.logical.sql
@@ -503,18 +507,19 @@ ALTER TABLE t DROP /* c */ {{ a }}, /* c */ {{ b }}, COLUMN {{ c }}, /* c */ {{ 
 
 -- outputs as <local variable>s, <data type> and value
 DECLARE @{{ a }} {{ type }} = {{ x }}, @b_{{ i }} VARCHAR({{ n }});
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.interpolation
---^^^^^^^ meta.statement.declare.sql - meta.interpolation
---       ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
---              ^ meta.statement.declare.sql - meta.interpolation
---               ^^^^^^^^^^ meta.statement.declare.sql meta.interpolation.test
---                         ^^^ meta.statement.declare.sql - meta.interpolation
---                            ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
---                                   ^^^^^ meta.statement.declare.sql - meta.interpolation
---                                        ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
---                                               ^^^^^^^^^ meta.statement.declare.sql - meta.interpolation
---                                                        ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
---                                                               ^ meta.statement.declare.sql - meta.interpolation
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.interpolation - meta.parens
+--^^^^^^^ meta.statement.declare.sql - meta.interpolation - meta.parens
+--       ^^^^^^^ meta.statement.declare.sql meta.interpolation.test - meta.parens
+--              ^ meta.statement.declare.sql - meta.interpolation - meta.parens
+--               ^^^^^^^^^^ meta.statement.declare.sql meta.interpolation.test - meta.parens
+--                         ^^^ meta.statement.declare.sql - meta.interpolation - meta.parens
+--                            ^^^^^^^ meta.statement.declare.sql meta.interpolation.test - meta.parens
+--                                   ^^^^^ meta.statement.declare.sql - meta.interpolation - meta.parens
+--                                        ^^^^^^^ meta.statement.declare.sql meta.interpolation.test - meta.parens
+--                                               ^^^^^^^^ meta.statement.declare.sql - meta.interpolation - meta.parens
+--                                                       ^ meta.statement.declare.sql meta.parens.sql - meta.interpolation
+--                                                        ^^^^^^^ meta.statement.declare.sql meta.parens.sql meta.interpolation.test
+--                                                               ^ meta.statement.declare.sql meta.parens.sql - meta.interpolation
 --                                                                ^ - meta.statement
 --       ^^^^^^^ variable.other.declaration.sql
 --               ^^^^^^^^^^ support.type.sql
@@ -523,7 +528,7 @@ DECLARE @{{ a }} {{ type }} = {{ x }}, @b_{{ i }} VARCHAR({{ n }});
 --                                        ^^^^^^^ variable.other.declaration.sql
 --                                                ^^^^^^^ storage.type.sql
 --                                                        ^^^^^^^ storage.type.sql
---                                                               ^ storage.type.sql punctuation.section.group.end.sql
+--                                                               ^ storage.type.sql punctuation.definition.parens.end.sql
 
 -- SELECT TOP (<placeholder>) a FROM t WHERE a = @<placeholder>;
 SELECT TOP ({{ n }}) a FROM t WHERE a = @{{ b }};
