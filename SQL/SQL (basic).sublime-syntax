@@ -5546,12 +5546,6 @@ contexts:
         - maybe-primary-key-keyword
     - match: \b(?i:key)\b
       scope: keyword.other.sql
-    # <referential triggered action> ::= ON UPDATE <referential action>
-    #   | ON DELETE <referential action>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-triggered-action
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-      push: maybe-referential-triggered-action
     # <default clause> ::= DEFAULT <default option>
     # <default option> ::= <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#default-clause
@@ -5576,6 +5570,7 @@ contexts:
     - include: logical-operators
     - include: constants
     - include: column-reference-definitions
+    - include: referential-triggered-actions
 
   column-reference-definitions:
     # <references specification> ::= REFERENCES <table name> [ ( <column name list> ) ]
@@ -5711,6 +5706,33 @@ contexts:
       pop: 1
     - include: else-pop
 
+  maybe-unique-null-treatment:
+    - include: unique-null-treatments
+    - include: else-pop
+
+  unique-null-treatments:
+    # SQL:2023 (F292): <unique specification> ::= UNIQUE [ <unique null treatment> ] | PRIMARY KEY
+    # <unique null treatment> ::= NULLS [ NOT ] DISTINCT
+    # https://www.postgresql.org/docs/current/sql-createtable.html
+    - match: \b(?i:nulls)\b
+      scope: storage.modifier.sql
+      push: maybe-nulls-distinct-keyword
+
+  maybe-nulls-distinct-keyword:
+    - include: not-operators
+    - match: \b(?i:distinct)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  referential-triggered-actions:
+    # <referential triggered action> ::= ON UPDATE <referential action>
+    #   | ON DELETE <referential action>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referential-triggered-action
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+      push: maybe-referential-triggered-action
+
   maybe-referential-triggered-action:
     - meta_include_prototype: false
     - include: comments
@@ -5748,25 +5770,6 @@ contexts:
         1: constant.language.null.sql
         2: constant.language.default.sql
       set: maybe-column-name-list
-    - include: else-pop
-
-  maybe-unique-null-treatment:
-    - include: unique-null-treatments
-    - include: else-pop
-
-  unique-null-treatments:
-    # SQL:2023 (F292): <unique specification> ::= UNIQUE [ <unique null treatment> ] | PRIMARY KEY
-    # <unique null treatment> ::= NULLS [ NOT ] DISTINCT
-    # https://www.postgresql.org/docs/current/sql-createtable.html
-    - match: \b(?i:nulls)\b
-      scope: storage.modifier.sql
-      push: maybe-nulls-distinct-keyword
-
-  maybe-nulls-distinct-keyword:
-    - include: not-operators
-    - match: \b(?i:distinct)\b
-      scope: storage.modifier.sql
-      pop: 1
     - include: else-pop
 
   like-clauses:

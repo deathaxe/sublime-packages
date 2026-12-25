@@ -8060,16 +8060,16 @@ contexts:
     - meta_prepend: true
     - include: tsql-clustered-modifiers
 
+  maybe-unique-null-treatment:
+    # see <column constraint>
+    - meta_prepend: true
+    - include: tsql-clustered-modifiers
+
   maybe-referential-triggered-action:
     # see <on filegroup clause> (of constraints and indexes in column lists)
     - meta_prepend: true
     - match: '{{name_begin}}'
       set: [tsql-filegroup-name-meta, single-identifier]
-
-  maybe-unique-null-treatment:
-    # see <column constraint>
-    - meta_prepend: true
-    - include: tsql-clustered-modifiers
 
   tsql-column-options:
     # see <column definition>, <alter column clause>

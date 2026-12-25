@@ -5209,6 +5209,98 @@ SELECT 1;
 -- ^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
 
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> FOREIGN KEY ( <column name> ) REFERENCES <table name> ( <column name> )
+--   ON DELETE RESTRICT ON UPDATE SET NULL , ADD COLUMN <column name> <data type> REFERENCES <table name> ON DELETE CASCADE , DROP COLUMN <column name> ;
+ALTER TABLE t ADD CONSTRAINT c FOREIGN KEY (a) REFERENCES u (b) ON DELETE RESTRICT ON UPDATE SET NULL, ADD COLUMN d INT REFERENCES v ON DELETE CASCADE, DROP COLUMN x;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                         ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                            ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                          ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                                                                                                   ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^^^^^^ keyword.other.sql
+--                           ^ meta.constraint-name.sql
+--                             ^^^^^^^ keyword.other.sql
+--                                     ^^^ keyword.other.sql
+--                                         ^ punctuation.section.group.begin.sql
+--                                          ^ meta.column-name.sql
+--                                           ^ punctuation.section.group.end.sql
+--                                             ^^^^^^^^^^ keyword.other.sql
+--                                                        ^ meta.table-name.sql
+--                                                          ^ punctuation.section.group.begin.sql
+--                                                           ^ meta.column-name.sql
+--                                                            ^ punctuation.section.group.end.sql
+--                                                              ^^ keyword.other.sql
+--                                                                 ^^^^^^ keyword.other.verb.sql
+--                                                                        ^^^^^^^^ keyword.other.sql
+--                                                                                 ^^ keyword.other.sql
+--                                                                                    ^^^^^^ keyword.other.verb.sql
+--                                                                                           ^^^ keyword.other.verb.sql
+--                                                                                               ^^^^ constant.language.null.sql
+--                                                                                                   ^ punctuation.separator.sequence.sql
+--                                                                                                     ^^^ keyword.other.verb.sql
+--                                                                                                         ^^^^^^ keyword.other.noun.sql
+--                                                                                                                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                                  ^^^ storage.type.sql
+--                                                                                                                      ^^^^^^^^^^ keyword.other.sql
+--                                                                                                                                 ^ meta.table-name.sql
+--                                                                                                                                   ^^ keyword.other.sql
+--                                                                                                                                      ^^^^^^ keyword.other.verb.sql
+--                                                                                                                                             ^^^^^^^ keyword.other.sql
+--                                                                                                                                                    ^ punctuation.separator.sequence.sql
+--                                                                                                                                                      ^^^^ keyword.other.verb.sql
+--                                                                                                                                                           ^^^^^^ keyword.other.noun.sql
+--                                                                                                                                                                  ^ meta.column-name.sql
+--                                                                                                                                                                   ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD FOREIGN KEY <index name> ( <column name> ) REFERENCES <table name> ( <column name> )
+--   MATCH FULL ON DELETE NO ACTION ON UPDATE SET DEFAULT , RENAME TO <table name> ;
+ALTER TABLE t ADD FOREIGN KEY i (a) REFERENCES u (b) MATCH FULL ON DELETE NO ACTION ON UPDATE SET DEFAULT, RENAME TO y;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                              ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                 ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                               ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                                                    ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^^^ keyword.other.sql
+--                            ^ meta.index-name.sql
+--                              ^ punctuation.section.group.begin.sql
+--                               ^ meta.column-name.sql
+--                                ^ punctuation.section.group.end.sql
+--                                  ^^^^^^^^^^ keyword.other.sql
+--                                             ^ meta.table-name.sql
+--                                               ^ punctuation.section.group.begin.sql
+--                                                ^ meta.column-name.sql
+--                                                 ^ punctuation.section.group.end.sql
+--                                                   ^^^^^ keyword.other.sql
+--                                                         ^^^^ storage.modifier.sql
+--                                                              ^^ keyword.other.sql
+--                                                                 ^^^^^^ keyword.other.verb.sql
+--                                                                        ^^ keyword.other.sql
+--                                                                           ^^^^^^ keyword.other.sql
+--                                                                                  ^^ keyword.other.sql
+--                                                                                     ^^^^^^ keyword.other.verb.sql
+--                                                                                            ^^^ keyword.other.verb.sql
+--                                                                                                ^^^^^^^ constant.language.default.sql
+--                                                                                                       ^ punctuation.separator.sequence.sql
+--                                                                                                         ^^^^^^ keyword.other.verb.sql
+--                                                                                                                ^^ keyword.other.sql
+--                                                                                                                   ^ meta.table-name.sql
+--                                                                                                                    ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------

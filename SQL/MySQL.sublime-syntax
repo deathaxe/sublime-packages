@@ -1314,6 +1314,7 @@ contexts:
   mysql-inside-alter-table-add-index-action:
     - include: mysql-key-part-lists
     - include: column-reference-definitions
+    - include: referential-triggered-actions
     - include: mysql-comment-keywords
     - include: mysql-index-clustering-options
     - include: mysql-index-parser-options
