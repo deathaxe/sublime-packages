@@ -6571,6 +6571,11 @@ contexts:
 
   json-function-arguments:
     - include: named-arguments
+    # see <JSON API common syntax>, <JSON argument>
+    # (path names and the variables of paths are no column aliases)
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: maybe-other-name
     # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
     #   [ <JSON input clause> ] [ <JSON output clause> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query

@@ -15770,7 +15770,7 @@ SELECT JSON_OBJECT(KEY 'a' VALUE 1, 'b' : 2 ABSENT ON NULL RETURNING VARCHAR(100
 --                                                                                                                                                                                                                                                                                                                           ^^^^^^^ keyword.other.sql
 --                                                                                                                                                                                                                                                                                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                                                                                                                                                                                                                                     ^^ keyword.operator.assignment.as.sql
---                                                                                                                                                                                                                                                                                                                                        ^ meta.column-name.sql
+--                                                                                                                                                                                                                                                                                                                                        ^ meta.other-name.sql
 --                                                                                                                                                                                                                                                                                                                                         ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                                                                                                                                                                                                           ^^^^ keyword.other.sql
 --                                                                                                                                                                                                                                                                                                                                                ^ meta.table-name.sql
@@ -22188,6 +22188,42 @@ SELECT * FROM JSON_TABLE(j, '$' AS p COLUMNS (a INT) PLAN (p, JOIN)) AS jt;
 --                                                                        ^ - meta.statement
 --                                                         ^ meta.other-name.sql
 --                                                            ^^^^ keyword.other.sql - meta.other-name
+
+-- <JSON API common syntax> ... [ AS <path name> ] [ <JSON passing clause> ]
+SELECT JSON_QUERY(j, 'lax $' AS p PASSING 1 AS x, b AS "Y") FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--               ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                   ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                         ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^ support.function.sql
+--               ^ punctuation.section.arguments.begin.sql
+--                ^ meta.column-name.sql
+--                 ^ punctuation.separator.arguments.sql
+--                   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                    ^^^ string.quoted.single.sql
+--                        ^ string.quoted.single.sql
+--                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                           ^^ keyword.operator.assignment.as.sql
+--                              ^ meta.other-name.sql
+--                                ^^^^^^^ keyword.other.sql
+--                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                          ^^ keyword.operator.assignment.as.sql
+--                                             ^ meta.other-name.sql
+--                                              ^ punctuation.separator.arguments.sql
+--                                                ^ meta.column-name.sql
+--                                                  ^^ keyword.operator.assignment.as.sql
+--                                                     ^ meta.other-name.sql punctuation.definition.identifier.begin.sql
+--                                                      ^ meta.other-name.sql
+--                                                       ^ meta.other-name.sql punctuation.definition.identifier.end.sql
+--                                                        ^ punctuation.section.arguments.end.sql
+--                                                          ^^^^ keyword.other.sql
+--                                                               ^ meta.table-name.sql
+--                                                                ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM JSON_TABLE ( <JSON API common syntax> COLUMNS ( ... ) <JSON table default plan> ) AS jt
 --   <JSON table default plan> ::= PLAN DEFAULT ( { INNER | OUTER } [ , { UNION | CROSS } ] )
