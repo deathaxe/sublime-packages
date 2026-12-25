@@ -6291,13 +6291,17 @@ contexts:
     - match: \b{{type_position_types}}\b(?!\s*[.(])
       scope: storage.type.sql
       set: maybe-after-type
+    # see <column type reference>
+    - match: (?={{identifier_part_for_lookahead}}\.{{identifier_for_lookahead}}%(?i:type)\b)
+      set: [maybe-after-type, column-name-meta, table-qualified-identifier]
 
   maybe-after-type:
     # <array type> ::= <data type> { '[' [ <size> ] ']' }...
     #   | <data type> ARRAY [ '[' [ <size> ] ']' ]
     # https://www.postgresql.org/docs/current/arrays.html#ARRAYS-DECLARATION
     - meta_prepend: true
-    # <column type reference> ::= <table name> . <column name> %TYPE | <variable name> %TYPE
+    # <column type reference> ::= [ <schema name> . ] <table name> . <column name> %TYPE
+    # <variable type reference> ::= <variable name> %TYPE
     # <row type reference> ::= <table name> %ROWTYPE
     # (without blanks, else a modulo operator behind a type cast: a :: int % type)
     # https://www.postgresql.org/docs/current/plpgsql-declarations.html#PLPGSQL-DECLARATION-TYPE
