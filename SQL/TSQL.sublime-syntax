@@ -11,11 +11,10 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 contexts:
 
   sql-fragments:
-    # (the statements come first: FOR of other statements, words followed by :: or :)
+    # (the statements come first: FOR of other statements, words followed by :)
     - meta_prepend: true
     - include: tsql-pivot-clauses
     - include: tsql-for-clauses
-    - include: static-method-invocations
     - include: tsql-label-definitions
 
   dml-statement:
@@ -7119,7 +7118,7 @@ contexts:
   tsql-label-definitions:
     # <label definition> ::= <label name> :
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}:)
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}:(?!:))
       push:
         - maybe-label-separator
         - label-definition-name-meta
@@ -7899,6 +7898,7 @@ contexts:
 
   expressions-except-names:
     - meta_prepend: true
+    - include: static-method-invocations
     - include: tsql-with-table-options
     - include: tsql-graph-match-predicates
     # <output clause> ::= OUTPUT <column specifier> [ , ... ]

@@ -17073,6 +17073,25 @@ CREATE TABLE c.s.t (a s.ty);
 --                     ^ punctuation.accessor.dot.sql - support.type - meta.database-name
 --                      ^^ support.type.sql - meta.database-name
 
+-- CREATE TABLE <table name> ( <column name> <data type> DEFAULT <static method invocation> )
+CREATE TABLE t (a geography DEFAULT geography::Parse('x'));
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                             ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql
+--                                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                   ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                      ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                       ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                        ^ - meta.statement - meta.table - meta.group
+--                ^^^^^^^^^ support.type.sql
+--                          ^^^^^^^ keyword.other.sql
+--                                  ^^^^^^^^^ support.type.sql
+--                                           ^^ punctuation.accessor.double-colon.sql
+--                                             ^^^^^ support.function.sql
+--                                                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -24624,6 +24643,21 @@ IF dbo.f(1).x = 1 SELECT 1;
 --                        ^ - meta.statement
 --          ^ meta.column-name.sql
 --            ^ keyword.operator.comparison.sql
+
+-- IF <static method invocation> <comp op> <expression> <statement>
+IF hierarchyid::GetRoot() = @h SELECT 1;
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.function-call
+--^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.function-call
+--              ^^^^^^^ meta.statement.conditional.if.sql meta.function-call.sql - meta.group
+--                     ^^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql
+--                       ^^^^^^ meta.statement.conditional.if.sql - meta.function-call - meta.group - meta.statement.select
+--                             ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional.if
+--                                     ^ - meta.statement
+-- ^^^^^^^^^^^ support.type.sql
+--            ^^ punctuation.accessor.double-colon.sql
+--              ^^^^^^^ support.function.sql
+--                             ^^^^^^ keyword.other.verb.sql
+--                                     ^ punctuation.terminator.statement.sql
 
 -- ELSEIF | ELSIF (no T-SQL keywords, T-SQL writes ELSE IF)
 ELSEIF
@@ -33271,6 +33305,39 @@ SELECT STRING_AGG(a, ',')
 --  ^^^^ keyword.other.sql
 --       ^ meta.table-name.sql
 --        ^ punctuation.terminator.statement.sql
+
+-- <static method invocation> ::= <type name> :: <method name> ( <expression> , ... ) (in arguments, CASE expressions and predicates)
+SELECT f(geography::Parse(@a)), CASE WHEN b = hierarchyid::GetRoot() THEN 1 END FROM t WHERE c BETWEEN xs::Min(1) AND 9;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--      ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                  ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
+--                       ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                         ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                         ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                               ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                                     ^ - meta.statement
+--     ^ support.function.sql
+--       ^^^^^^^^^ support.type.sql
+--                ^^ punctuation.accessor.double-colon.sql
+--                  ^^^^^ support.function.sql
+--                        ^ variable.other.sql punctuation.definition.variable.sql
+--                                            ^^^^^^^^^^^ support.type.sql
+--                                                       ^^ punctuation.accessor.double-colon.sql
+--                                                         ^^^^^^^ support.function.sql
+--                                                                   ^^^^ keyword.control.conditional.then.sql
+--                                                                                                     ^^ support.type.sql
+--                                                                                                       ^^ punctuation.accessor.double-colon.sql
+--                                                                                                         ^^^ support.function.sql
+--                                                                                                                ^^^ keyword.operator.comparison.sql
+--                                                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                     ^ punctuation.terminator.statement.sql
 
 -- SELECT <input date> AT TIME ZONE <time zone value> FROM <table name>
 SELECT d AT TIME
