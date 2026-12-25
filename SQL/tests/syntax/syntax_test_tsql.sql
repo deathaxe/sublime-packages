@@ -6572,6 +6572,171 @@ DECLARE @x xml (/* c */ CONTENT /* d */ dbo.sc);
 --                                            ^ punctuation.definition.parens.end.sql
 --                                             ^ punctuation.terminator.statement.sql
 
+-- <data type synonyms> ::= BINARY VARYING | CHAR VARYING | CHARACTER [ VARYING ] | DEC | DOUBLE PRECISION | INTEGER | NATIONAL ...
+DECLARE @a binary varying(10), @b char varying(5), @c character varying, @d national char varying(2), @e national character(3), @f double precision;
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--                       ^^^^ meta.statement.declare.sql meta.parens.sql
+--                           ^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--                                            ^^^ meta.statement.declare.sql meta.parens.sql
+--                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--                                                                                               ^^^ meta.statement.declare.sql meta.parens.sql
+--                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--                                                                                                                         ^^^ meta.statement.declare.sql meta.parens.sql
+--                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--                                                                                                                                                 ^ - meta.statement
+--^^^^^ keyword.declaration.variable.sql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
+--         ^^^^^^ storage.type.sql
+--                ^^^^^^^ storage.type.sql - support.function
+--                       ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                        ^^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^ storage.type.sql punctuation.definition.parens.end.sql
+--                           ^ punctuation.separator.sequence.tsql
+--                             ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                              ^ variable.other.declaration.sql
+--                                ^^^^ storage.type.sql
+--                                     ^^^^^^^ storage.type.sql
+--                                            ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                                             ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                              ^ storage.type.sql punctuation.definition.parens.end.sql
+--                                               ^ punctuation.separator.sequence.tsql
+--                                                 ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                  ^ variable.other.declaration.sql
+--                                                    ^^^^^^^^^ storage.type.sql
+--                                                              ^^^^^^^ storage.type.sql
+--                                                                     ^ punctuation.separator.sequence.tsql
+--                                                                       ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                                        ^ variable.other.declaration.sql
+--                                                                          ^^^^^^^^ storage.type.sql
+--                                                                                   ^^^^ storage.type.sql
+--                                                                                        ^^^^^^^ storage.type.sql
+--                                                                                               ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                                                                                                ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                 ^ storage.type.sql punctuation.definition.parens.end.sql
+--                                                                                                  ^ punctuation.separator.sequence.tsql
+--                                                                                                    ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                                                                     ^ variable.other.declaration.sql
+--                                                                                                       ^^^^^^^^ storage.type.sql
+--                                                                                                                ^^^^^^^^^ storage.type.sql
+--                                                                                                                         ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                                                                                                                          ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                           ^ storage.type.sql punctuation.definition.parens.end.sql
+--                                                                                                                            ^ punctuation.separator.sequence.tsql
+--                                                                                                                              ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                                                                                               ^ variable.other.declaration.sql
+--                                                                                                                                 ^^^^^^ storage.type.sql
+--                                                                                                                                        ^^^^^^^^^ storage.type.sql
+--                                                                                                                                                 ^ punctuation.terminator.statement.sql
+
+-- <data type synonyms> (continued)
+DECLARE @g dec(10, 2), @i national text, @k integer, @l character(2), @m char(max);
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+--^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--            ^^^^^^^ meta.statement.declare.sql meta.parens.sql
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--                                                               ^^^ meta.statement.declare.sql meta.parens.sql
+--                                                                  ^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--                                                                           ^^^^^ meta.statement.declare.sql meta.parens.sql
+--                                                                                ^ - meta.statement - meta.parens
+--^^^^^ keyword.declaration.variable.sql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
+--         ^^^ storage.type.sql - support
+--            ^ storage.type.sql punctuation.definition.parens.begin.sql
+--             ^^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--               ^ storage.type.sql punctuation.separator.sequence.sql
+--                 ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                  ^ storage.type.sql punctuation.definition.parens.end.sql
+--                   ^ punctuation.separator.sequence.tsql
+--                     ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                      ^ variable.other.declaration.sql
+--                        ^^^^^^^^ storage.type.sql
+--                                 ^^^^ storage.type.sql
+--                                     ^ punctuation.separator.sequence.tsql
+--                                       ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                        ^ variable.other.declaration.sql
+--                                          ^^^^^^^ storage.type.sql
+--                                                 ^ punctuation.separator.sequence.tsql
+--                                                   ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                    ^ variable.other.declaration.sql
+--                                                      ^^^^^^^^^ storage.type.sql
+--                                                               ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                                                                ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                 ^ storage.type.sql punctuation.definition.parens.end.sql
+--                                                                  ^ punctuation.separator.sequence.tsql
+--                                                                    ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                                     ^ variable.other.declaration.sql
+--                                                                       ^^^^ storage.type.sql
+--                                                                           ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                                                                            ^^^ storage.type.sql constant.language.max.sql
+--                                                                               ^ storage.type.sql punctuation.definition.parens.end.sql
+--                                                                                ^ punctuation.terminator.statement.sql
+
+-- <data type> (spatial, monetary, vector and json types)
+DECLARE @a geography, @b smallmoney, @c timestamp, @d money, @e json, @f vector(3), @g [geography];
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--                                                                             ^^^ meta.statement.declare.sql meta.parens.sql
+--                                                                                ^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--                                                                                                ^ - meta.statement
+--^^^^^ keyword.declaration.variable.sql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
+--         ^^^^^^^^^ storage.type.sql - support.type
+--                  ^ punctuation.separator.sequence.tsql
+--                    ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                     ^ variable.other.declaration.sql
+--                       ^^^^^^^^^^ storage.type.sql - support.type
+--                                 ^ punctuation.separator.sequence.tsql
+--                                   ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                    ^ variable.other.declaration.sql
+--                                      ^^^^^^^^^ storage.type.sql - support.type
+--                                               ^ punctuation.separator.sequence.tsql
+--                                                 ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                  ^ variable.other.declaration.sql
+--                                                    ^^^^^ storage.type.sql
+--                                                         ^ punctuation.separator.sequence.tsql
+--                                                           ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                            ^ variable.other.declaration.sql
+--                                                              ^^^^ storage.type.sql - support.type
+--                                                                  ^ punctuation.separator.sequence.tsql
+--                                                                    ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                                     ^ variable.other.declaration.sql
+--                                                                       ^^^^^^ storage.type.sql - support.type
+--                                                                             ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                                                                              ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                               ^ storage.type.sql punctuation.definition.parens.end.sql
+--                                                                                ^ punctuation.separator.sequence.tsql
+--                                                                                  ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--                                                                                   ^ variable.other.declaration.sql
+--                                                                                     ^ storage.type.sql punctuation.definition.identifier.begin.tsql
+--                                                                                      ^^^^^^^^^ storage.type.sql
+--                                                                                               ^ storage.type.sql punctuation.definition.identifier.end.tsql
+--                                                                                                ^ punctuation.terminator.statement.sql
+
+-- <data type synonyms> (common column names in expressions)
+SELECT character, dec, geography, json, timestamp, vector FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                              ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^ meta.column-name.sql
+--              ^ punctuation.separator.sequence.sql
+--                ^^^ meta.column-name.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^^^^^^^^^ meta.column-name.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^^^^ meta.column-name.sql
+--                                    ^ punctuation.separator.sequence.sql
+--                                      ^^^^^^^^^ meta.column-name.sql
+--                                               ^ punctuation.separator.sequence.sql
+--                                                 ^^^^^^ meta.column-name.sql
+--                                                        ^^^^ keyword.other.sql
+--                                                             ^ meta.table-name.sql
+--                                                              ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ALTER COLUMN <column name> <data type> <encrypted with clause>
 --   NOT NULL ;
 ALTER TABLE t ALTER COLUMN encrypted varchar(9) COLLATE x ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = k) NOT NULL;
@@ -18669,7 +18834,7 @@ CREATE TABLE t (a geography DEFAULT geography::Parse('x'));
 --                                                      ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
 --                                                       ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
 --                                                        ^ - meta.statement - meta.table - meta.group
---                ^^^^^^^^^ support.type.sql
+--                ^^^^^^^^^ storage.type.sql
 --                          ^^^^^^^ keyword.other.sql
 --                                  ^^^^^^^^^ support.type.sql
 --                                           ^^ punctuation.accessor.double-colon.sql
@@ -20734,7 +20899,7 @@ DECLARE @g geography;
 --^^^^^ keyword.declaration.variable.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
---         ^^^^^^^^^ support.type.sql
+--         ^^^^^^^^^ storage.type.sql
 --                  ^ punctuation.terminator.statement.sql
 
 -- SET <local variable> = <scope resolution>: <type name> :: <static member> ( <expression> , ... )

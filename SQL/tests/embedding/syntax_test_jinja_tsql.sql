@@ -406,7 +406,7 @@ ALTER TABLE {{ t }} ADD {{ a }} INTEGER;
 --          ^^^^^^^ meta.table-name.sql
 --                  ^^^ keyword.other.verb.sql
 --                      ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
---                              ^^^^^^^ support.type.sql
+--                              ^^^^^^^ storage.type.sql
 
 -- ALTER TABLE t DROP COLUMN <placeholder>;
 ALTER TABLE t DROP COLUMN {{ a }};

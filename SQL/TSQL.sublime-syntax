@@ -9335,7 +9335,7 @@ contexts:
     - match: |-
         (?xi)
         ({{enclosed_identifier_start}})
-        {{simple_types}}
+        (?: {{declaration_types}} | {{simple_types}} )
         ({{enclosed_identifier_end}})
       scope: storage.type.sql
       captures:
@@ -9352,7 +9352,10 @@ contexts:
         1: punctuation.definition.identifier.begin.tsql
         2: punctuation.definition.identifier.end.tsql
       set: maybe-type-length-group
-    - match: '{{types_with_optional_number}}'
+    - match: \b{{types_with_optional_number}}\b
+      scope: storage.type.sql
+      set: maybe-type-length-group
+    - match: \b{{declaration_types}}\b(?!\s*\.)
       scope: storage.type.sql
       set: maybe-type-length-group
     # <table type definition> ::= TABLE ( { <column definition> | <table constraint>
@@ -9774,15 +9777,24 @@ variables:
 
 ###[ DATA TYPES ]##############################################################
 
+  # <data type synonyms>: binary varying, char varying, character, dec,
+  # double precision, integer, national ..., rowversion
+  # https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-type-synonyms-transact-sql
   simple_types: |-
-    (?xi: bigint | bit | date | datetime | datetime2 | datetimeoffset | float
-    | geometry | hierarchyid | image | int | n?text | real | rowversion
-    | smalldatetime | smallint | sql_variant | sysname | time | tinyint
+    (?xi: bigint | bit | date | datetime | datetime2 | datetimeoffset
+    | double\s+precision | float | geometry | hierarchyid | image | int
+    | integer | national\s+text | n?text | real | rowversion | smalldatetime
+    | smallint | smallmoney | sql_variant | sysname | time | tinyint
     | uniqueidentifier | xml )
+  # types whose names are common column names, known in declarations only
+  declaration_types: |-
+    (?xi: character | dec | geography | json | timestamp | vector )
   table_constraint_begin: |-
     (?xi: check | default | foreign | primary | unique )
   types_with_optional_number: |-
-    (?xi: binary | decimal | money | numeric | n?(?:var)?char | varbinary )
+    (?xi: binary(?:\s+varying)? | char(?:acter)?\s+varying | decimal | money
+    | national\s+char(?:acter)?(?:\s+varying)? | numeric | n?(?:var)?char
+    | varbinary )
 
 ###[ EXPRESSIONS ]#############################################################
 
