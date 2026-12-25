@@ -9613,6 +9613,21 @@ contexts:
 
   numbers:
     - meta_prepend: true
+    # <money constant> ::= <currency symbol> <digit> ... [ . <digit> ... ]
+    # <currency symbol> ::= $ | £ | € | ¥ | ... (any currency character)
+    # https://learn.microsoft.com/en-us/sql/t-sql/data-types/constants-transact-sql
+    - match: (\p{Sc})(\d*(\.)\d+|\d+(\.))
+      scope: meta.number.float.decimal.tsql
+      captures:
+        1: constant.numeric.base.tsql
+        2: constant.numeric.value.tsql
+        3: punctuation.separator.decimal.tsql
+        4: punctuation.separator.decimal.tsql
+    - match: (\p{Sc})(\d+)
+      scope: meta.number.integer.decimal.tsql
+      captures:
+        1: constant.numeric.base.tsql
+        2: constant.numeric.value.tsql
     # <binary constant> ::= 0x [ <hexit> ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/data-types/constants-transact-sql
     - match: (0x)(\h+)

@@ -6842,6 +6842,40 @@ SELECT @b -= 2, @c /= 1 FROM t; UPDATE t SET d ||= 'x', e %= 2;
 --                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                            ^ punctuation.terminator.statement.sql
 
+-- <money constant> ::= <currency symbol> <digit> ... [ . <digit> ... ]
+SELECT $5.5, -$1, £3., €.50, ¥1 FROM t WHERE a > $0;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                 ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.number.float.decimal.tsql constant.numeric.base.tsql
+--      ^ meta.number.float.decimal.tsql constant.numeric.value.tsql
+--       ^ meta.number.float.decimal.tsql constant.numeric.value.tsql punctuation.separator.decimal.tsql
+--        ^ meta.number.float.decimal.tsql constant.numeric.value.tsql
+--         ^ punctuation.separator.sequence.sql
+--           ^ keyword.operator.arithmetic.sql
+--            ^ meta.number.integer.decimal.tsql constant.numeric.base.tsql
+--             ^ meta.number.integer.decimal.tsql constant.numeric.value.tsql
+--              ^ punctuation.separator.sequence.sql
+--                ^ meta.number.float.decimal.tsql constant.numeric.base.tsql
+--                 ^ meta.number.float.decimal.tsql constant.numeric.value.tsql
+--                  ^ meta.number.float.decimal.tsql constant.numeric.value.tsql punctuation.separator.decimal.tsql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^ meta.number.float.decimal.tsql constant.numeric.base.tsql
+--                      ^ meta.number.float.decimal.tsql constant.numeric.value.tsql punctuation.separator.decimal.tsql
+--                       ^^ meta.number.float.decimal.tsql constant.numeric.value.tsql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^ meta.number.integer.decimal.tsql constant.numeric.base.tsql
+--                            ^ meta.number.integer.decimal.tsql constant.numeric.value.tsql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.table-name.sql
+--                                     ^^^^^ keyword.other.sql
+--                                           ^ meta.column-name.sql
+--                                             ^ keyword.operator.comparison.sql
+--                                               ^ meta.number.integer.decimal.tsql constant.numeric.base.tsql
+--                                                ^ meta.number.integer.decimal.tsql constant.numeric.value.tsql
+--                                                 ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ALTER COLUMN <column name> <data type> <encrypted with clause>
 --   NOT NULL ;
 ALTER TABLE t ALTER COLUMN encrypted varchar(9) COLLATE x ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = k) NOT NULL;
