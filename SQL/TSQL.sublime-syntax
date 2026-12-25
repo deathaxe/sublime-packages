@@ -8007,11 +8007,7 @@ contexts:
     - meta_prepend: true
     # <column definition> ::= <column name> <data type> ... [ ROWGUIDCOL ]
     #   [ <column constraint> ... ] [ <column index> ]
-    # <column constraint> ::= [ CONSTRAINT <constraint name> ] { PRIMARY KEY | UNIQUE }
-    #   [ CLUSTERED | NONCLUSTERED ] ... | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b(?i:clustered|nonclustered)\b
-      scope: storage.modifier.tsql
     - include: tsql-column-options
     # <table index> ::= INDEX <index name> [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ]
     #   { ( <column name> [ ASC | DESC ] [ , ... ] ) | COLUMNSTORE [ ( <column name> [ , ... ] ) ] }
@@ -8057,11 +8053,23 @@ contexts:
       scope: storage.modifier.tsql
       set: maybe-row-start-end-keyword
 
+  maybe-primary-key-column-list:
+    # <column constraint> ::= [ CONSTRAINT <constraint name> ] { PRIMARY KEY | UNIQUE }
+    #   [ CLUSTERED | NONCLUSTERED | NONCLUSTERED HASH ] ... | ...
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - meta_prepend: true
+    - include: tsql-clustered-modifiers
+
   maybe-referential-triggered-action:
     # see <on filegroup clause> (of constraints and indexes in column lists)
     - meta_prepend: true
     - match: '{{name_begin}}'
       set: [tsql-filegroup-name-meta, single-identifier]
+
+  maybe-unique-null-treatment:
+    # see <column constraint>
+    - meta_prepend: true
+    - include: tsql-clustered-modifiers
 
   tsql-column-options:
     # see <column definition>, <alter column clause>
@@ -8129,9 +8137,16 @@ contexts:
 
   tsql-maybe-table-index-modifier:
     # see <table index>: [ CLUSTERED | NONCLUSTERED ] COLUMNSTORE
-    - match: \b(?i:clustered|columnstore|nonclustered)\b
+    - include: tsql-clustered-modifiers
+    - match: \b(?i:columnstore)\b
       scope: storage.modifier.tsql
     - include: else-pop
+
+  tsql-clustered-modifiers:
+    # of <column constraint>, <table index> and <column index>
+    # (HASH: memory-optimized tables)
+    - match: \b(?i:clustered|hash|nonclustered)\b
+      scope: storage.modifier.tsql
 
   maybe-after-column-declaration-list:
     # see <create table statement>: ( <column definition> [ , ... ] ) [ <on filegroup clause> ]

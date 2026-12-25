@@ -5987,14 +5987,19 @@ ALTER TABLE t DROP COLUMN IF EXISTS a, b;
 ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80) ON [PRIMARY];
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table - meta.clause.with
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.function-call - meta.clause.with
---                                          ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.function-call.sql - meta.group - meta.clause.with
---                                                    ^^^ meta.statement.alter.sql meta.table.sql meta.function-call.sql meta.group.sql - meta.clause.with
---                                                       ^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.function-call - meta.group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
+--                                                    ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                                       ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
 --                                                        ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
 --                                                             ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
 --                                                                              ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.group
 --                                                                                           ^ - meta.statement - meta.table
+--                              ^^^^^^^ keyword.other.sql
+--                                      ^^^ keyword.other.sql
+--                                          ^^^^^^^^^ storage.modifier.tsql
+--                                                    ^ punctuation.section.group.begin.sql
+--                                                     ^ meta.column-name.sql
+--                                                      ^ punctuation.section.group.end.sql
 --                                                        ^^^^ keyword.other.sql
 --                                                             ^ punctuation.section.group.begin.sql
 --                                                              ^^^^^^^^^^ variable.parameter.sql
@@ -6004,6 +6009,33 @@ ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80)
 --                                                                                   ^^^^^^^ meta.filegroup-name.tsql
 --                                                                                          ^ meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
 --                                                                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> UNIQUE NONCLUSTERED
+--   ( <column name> DESC ) ;
+ALTER TABLE t ADD CONSTRAINT uq UNIQUE NONCLUSTERED (a DESC);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.function-call
+--                                                  ^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                          ^ - meta.statement - meta.table - meta.group
+--                              ^^^^^^ keyword.other.sql
+--                                     ^^^^^^^^^^^^ storage.modifier.tsql
+--                                                  ^ punctuation.section.group.begin.sql
+--                                                   ^ meta.column-name.sql
+--                                                     ^^^^ keyword.other.sql
+--                                                         ^ punctuation.section.group.end.sql
+--                                                          ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD PRIMARY KEY CLUSTERED ; (incomplete)
+ALTER TABLE t ADD PRIMARY KEY CLUSTERED;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                     ^ - meta.statement - meta.table
+--                ^^^^^^^ keyword.other.sql
+--                        ^^^ keyword.other.sql
+--                            ^^^^^^^^^ storage.modifier.tsql - meta.column-name
+--                                     ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CHECK NOT FOR REPLICATION
 --   ( <search condition> ) ;
@@ -17054,6 +17086,39 @@ CREATE TABLE t (a uniqueidentifier PRIMARY KEY WITH (FILLFACTOR = 80) ROWGUIDCOL
 --                                                                    ^^^^^^^^^^ storage.modifier.tsql - meta.column-name
 --                                                                               ^^^ keyword.operator.logical.sql
 --                                                                                   ^^^^ constant.language.null.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> PRIMARY KEY NONCLUSTERED HASH
+--   WITH ( BUCKET_COUNT = <bucket count> ) , INDEX <index name> [ NONCLUSTERED ] HASH
+--   ( <column name> ) WITH ( BUCKET_COUNT = <bucket count> ) , <column name> <data type> ) ;
+CREATE TABLE t (a int PRIMARY KEY NONCLUSTERED HASH WITH (BUCKET_COUNT = 9), INDEX ix HASH (a) WITH (BUCKET_COUNT = 9), INDEX iy NONCLUSTERED HASH (a), hash int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                                  ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                                                                         ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group - meta.function-call
+--                                                                                         ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                            ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group
+--                                                                                             ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                                                                                  ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group - meta.function-call
+--                                                                                                                                                 ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                                                                                    ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                                                                                               ^ - meta.statement - meta.table - meta.group
+--                                ^^^^^^^^^^^^ storage.modifier.tsql
+--                                             ^^^^ storage.modifier.tsql - meta.column-name
+--                                                  ^^^^ keyword.other.sql
+--                                                        ^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                 ^^ meta.index-name.sql
+--                                                                                    ^^^^ storage.modifier.tsql
+--                                                                                         ^ punctuation.section.group.begin.sql
+--                                                                                          ^ meta.column-name.sql - variable.other.member
+--                                                                                             ^^^^ keyword.other.sql
+--                                                                                                                            ^^ meta.index-name.sql
+--                                                                                                                               ^^^^^^^^^^^^ storage.modifier.tsql
+--                                                                                                                                            ^^^^ storage.modifier.tsql
+--                                                                                                                                                      ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 
 -- CREATE TABLE <table name> ( <column name> <data type> IDENTITY ( <seed> , <increment> )
 --   NOT NULL , <column name> <data type> ROWGUIDCOL ) ;
