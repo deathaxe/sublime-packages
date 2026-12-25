@@ -7580,6 +7580,132 @@ ALTER TABLE t DROP CONSTRAINT c WITH (MOVE TO ps (col), MAXDOP = 2), CONSTRAINT 
 --                                                                                                       ^ punctuation.section.group.end.sql
 --                                                                                                        ^ punctuation.terminator.statement.sql
 
+-- <remote data archive option> ::= REMOTE_DATA_ARCHIVE = { ON | OFF | OFF_WITHOUT_DATA_RECOVERY } [ ( MIGRATION_STATE = { PAUSED | INBOUND | OUTBOUND } ) ]
+ALTER TABLE t SET (REMOTE_DATA_ARCHIVE = OFF_WITHOUT_DATA_RECOVERY (MIGRATION_STATE = PAUSED));
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                           ^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                            ^ - meta.statement - meta.group - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                     ^ keyword.operator.assignment.sql
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^^ constant.language.tsql - support.function
+--                                                                 ^ punctuation.section.group.begin.sql
+--                                                                  ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                  ^ keyword.operator.assignment.sql
+--                                                                                    ^^^^^^ constant.language.tsql
+--                                                                                          ^ punctuation.section.group.end.sql
+--                                                                                           ^ punctuation.section.group.end.sql
+--                                                                                            ^ punctuation.terminator.statement.sql
+
+-- <remote data archive option> (directions)
+ALTER TABLE t SET (REMOTE_DATA_ARCHIVE = ON (MIGRATION_STATE = OUTBOUND), REMOTE_DATA_ARCHIVE = OFF (MIGRATION_STATE = INBOUND));
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                                                             ^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                                                              ^ - meta.statement - meta.group - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                     ^ keyword.operator.assignment.sql
+--                                       ^^ constant.language.boolean.true.sql
+--                                          ^ punctuation.section.group.begin.sql
+--                                           ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                           ^ keyword.operator.assignment.sql
+--                                                             ^^^^^^^^ constant.language.tsql
+--                                                                     ^ punctuation.section.group.end.sql
+--                                                                      ^ punctuation.separator.sequence.sql
+--                                                                        ^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                            ^ keyword.operator.assignment.sql
+--                                                                                              ^^^ constant.language.boolean.false.sql
+--                                                                                                  ^ punctuation.section.group.begin.sql
+--                                                                                                   ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                   ^ keyword.operator.assignment.sql
+--                                                                                                                     ^^^^^^^ constant.language.tsql
+--                                                                                                                            ^ punctuation.section.group.end.sql
+--                                                                                                                             ^ punctuation.section.group.end.sql
+--                                                                                                                              ^ punctuation.terminator.statement.sql
+
+-- <retention period> ::= { INFINITE | <number> { DAY | DAYS | WEEK | WEEKS | MONTH | MONTHS | YEAR | YEARS } }
+ALTER TABLE t SET (DATA_DELETION = ON (RETENTION_PERIOD = INFINITE, a = 1 DAY, b = 2 DAYS, c = 1 WEEK, d = 2 WEEKS, e = 1 MONTH, f = 6 MONTHS, g = 1 YEAR, h = 2 YEARS));
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                                                                                                     ^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                                                                                                      ^ - meta.statement - meta.group - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ punctuation.section.group.begin.sql
+--                 ^^^^^^^^^^^^^ variable.parameter.sql
+--                               ^ keyword.operator.assignment.sql
+--                                 ^^ constant.language.boolean.true.sql
+--                                    ^ punctuation.section.group.begin.sql
+--                                     ^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                      ^ keyword.operator.assignment.sql
+--                                                        ^^^^^^^^ constant.language.tsql
+--                                                                ^ punctuation.separator.sequence.sql
+--                                                                  ^ variable.parameter.sql
+--                                                                    ^ keyword.operator.assignment.sql
+--                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                        ^^^ constant.language.tsql
+--                                                                           ^ punctuation.separator.sequence.sql
+--                                                                             ^ variable.parameter.sql
+--                                                                               ^ keyword.operator.assignment.sql
+--                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                   ^^^^ constant.language.tsql
+--                                                                                       ^ punctuation.separator.sequence.sql
+--                                                                                         ^ variable.parameter.sql
+--                                                                                           ^ keyword.operator.assignment.sql
+--                                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                               ^^^^ constant.language.tsql
+--                                                                                                   ^ punctuation.separator.sequence.sql
+--                                                                                                     ^ variable.parameter.sql
+--                                                                                                       ^ keyword.operator.assignment.sql
+--                                                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                           ^^^^^ constant.language.tsql
+--                                                                                                                ^ punctuation.separator.sequence.sql
+--                                                                                                                  ^ variable.parameter.sql
+--                                                                                                                    ^ keyword.operator.assignment.sql
+--                                                                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                        ^^^^^ constant.language.tsql
+--                                                                                                                             ^ punctuation.separator.sequence.sql
+--                                                                                                                               ^ variable.parameter.sql
+--                                                                                                                                 ^ keyword.operator.assignment.sql
+--                                                                                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                     ^^^^^^ constant.language.tsql
+--                                                                                                                                           ^ punctuation.separator.sequence.sql
+--                                                                                                                                             ^ variable.parameter.sql
+--                                                                                                                                               ^ keyword.operator.assignment.sql
+--                                                                                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                                   ^^^^ constant.language.tsql
+--                                                                                                                                                       ^ punctuation.separator.sequence.sql
+--                                                                                                                                                         ^ variable.parameter.sql
+--                                                                                                                                                           ^ keyword.operator.assignment.sql
+--                                                                                                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                                               ^^^^^ constant.language.tsql
+--                                                                                                                                                                    ^ punctuation.section.group.end.sql
+--                                                                                                                                                                     ^ punctuation.section.group.end.sql
+--                                                                                                                                                                      ^ punctuation.terminator.statement.sql
+
 -- <alter index clause> (over lines, with comments)
 ALTER TABLE t ALTER /* c */
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table

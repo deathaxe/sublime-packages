@@ -8953,6 +8953,11 @@ contexts:
 
   tsql-maybe-with-group-assignment:
     - include: tsql-with-group
+    # <remote data archive option> ::= REMOTE_DATA_ARCHIVE = { ON | OFF |
+    #   OFF_WITHOUT_DATA_RECOVERY } [ ( <option> [ , ... ] ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
+    - match: \b(?i:off_without_data_recovery)\b
+      scope: constant.language.tsql
     - include: tsql-on-partitions-clauses
     - include: onoff-constants
     - include: else-pop
@@ -9919,13 +9924,14 @@ variables:
   option_values: |-
     (?xi: above_normal | aes_(?: 128 | 192 | 256 )
     | allow_(?: multiple | single )_event_loss | auto | automatic | blockers
-    | bulk_logged | certificate | columnstore(?:_archive)? | copy_only | days
+    | bulk_logged | certificate | columnstore(?:_archive)? | copy_only | days?
     | delimitedtext | deterministic | disabled | dynamic | embeddings | enabled
-    | full | hadoop | high | java | [kmgt]b | linux | local | low | manual
-    | medium | minutes | page | parquet | per_(?: cpu | node ) | randomized
-    | read_only | read_write | replicated | row | safe | seconds | self
-    | simple | snapshot | supported | system | triple_des_3key | unlimited
-    | value | when_supported | windows )
+    | full | hadoop | high | inbound | infinite | java | [kmgt]b | linux
+    | local | low | manual | medium | minutes | months? | outbound | page
+    | parquet | paused | per_(?: cpu | node ) | randomized | read_only
+    | read_write | replicated | row | safe | seconds | self | simple | snapshot
+    | supported | system | triple_des_3key | unlimited | value | weeks?
+    | when_supported | windows | years? )
   # options without a value (table hints, BACKUP | RESTORE, routine options)
   option_flags: |-
     (?xi: {{legacy_table_hints}} | copy_only | dependents | drop_existing
