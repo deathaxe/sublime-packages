@@ -16990,6 +16990,27 @@ CREATE TABLE t (a INT CONSTRAINT pk PRIMARY KEY NONCLUSTERED, b INT NOT NULL UNI
 --                                                                                           ^ punctuation.section.group.end.sql
 --                                                                                            ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> , PRIMARY KEY ( <column name> DESC ) ,
+--   UNIQUE ( <column name> ASC , <column name> ) ) ;
+CREATE TABLE t (a int, PRIMARY KEY (a DESC), UNIQUE (a ASC, b));
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                 ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                         ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                  ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                            ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                             ^ - meta.statement - meta.table - meta.group
+--                     ^^^^^^^ keyword.other.sql
+--                             ^^^ keyword.other.sql
+--                                  ^ meta.column-name.sql
+--                                    ^^^^ keyword.other.sql - meta.column-name
+--                                           ^^^^^^ keyword.other.sql
+--                                                   ^ meta.column-name.sql
+--                                                     ^^^ keyword.other.sql - meta.column-name
+--                                                          ^ meta.column-name.sql
+
 -- CREATE TABLE <table name> ( <column definition> ,
 --   CONSTRAINT <constraint name> UNIQUE NONCLUSTERED ( <column name> ) ) ;
 CREATE TABLE t (a INT, CONSTRAINT uq UNIQUE NONCLUSTERED (a));
