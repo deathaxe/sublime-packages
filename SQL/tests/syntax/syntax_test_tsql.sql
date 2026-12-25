@@ -24227,6 +24227,44 @@ ELSE
 --                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- (operators behind a column continue the condition)
+IF a + 1 < 3 AND b IN (1, 2) OR s.t.c * f(x) IS NULL SELECT 1;
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.group - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.group - meta.function-call
+--                    ^^^^^^ meta.statement.conditional.if.sql meta.group.sql
+--                          ^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.group - meta.function-call
+--                                      ^ meta.statement.conditional.if.sql meta.function-call.sql - meta.group
+--                                       ^^^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql
+--                                          ^^^^^^^^^ meta.statement.conditional.if.sql - meta.function-call - meta.group - meta.statement.select
+--                                                   ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                                                           ^ - meta.statement
+-- ^ meta.column-name.sql
+--   ^ keyword.operator.arithmetic.sql
+--       ^ keyword.operator.comparison.sql
+--           ^^^ keyword.operator.logical.sql
+--               ^ meta.column-name.sql
+--                 ^^ keyword.operator.comparison.sql
+--                    ^ punctuation.section.group.begin.sql
+--                         ^ punctuation.section.group.end.sql
+--                           ^^ keyword.operator.logical.sql
+--                                    ^ keyword.operator.arithmetic.sql
+--                                      ^ support.function.sql
+--                                           ^^ keyword.operator.comparison.sql
+--                                              ^^^^ constant.language.null.sql
+--                                                   ^^^^^^ keyword.other.verb.sql
+
+-- (a member of a function's result)
+IF dbo.f(1).x = 1 SELECT 1;
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.function-call
+--^ meta.statement.conditional.if.sql - meta.function-call
+-- ^^^^^ meta.statement.conditional.if.sql meta.function-call.sql - meta.group
+--      ^^^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql
+--         ^^^^^^^ meta.statement.conditional.if.sql - meta.function-call - meta.group - meta.statement.select
+--                ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--                        ^ - meta.statement
+--          ^ meta.column-name.sql
+--            ^ keyword.operator.comparison.sql
+
 -- ELSEIF | ELSIF (no T-SQL keywords, T-SQL writes ELSE IF)
 ELSEIF
 -- <- meta.column-name.sql - meta.statement - keyword.control
@@ -35889,6 +35927,20 @@ WHILE @i < 10
 --^^^^^^^^^^^ meta.statement.loop.while.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement.loop
+
+-- (operators behind a column continue the condition)
+WHILE x - 1 >= y
+-- <- meta.statement.loop.while.sql keyword.control.loop.sql
+--^^^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.statement.set
+--    ^ meta.column-name.sql
+--      ^ keyword.operator.arithmetic.sql
+--          ^^ keyword.operator.comparison.sql
+--             ^ meta.column-name.sql
+  SET @a = 1;
+-- <- meta.statement.loop.while.sql - meta.statement.set
+--^^^^^^^^^^ meta.statement.set.sql - meta.statement.loop.while
+--          ^ - meta.statement
+--^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- WITH statements
