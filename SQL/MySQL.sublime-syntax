@@ -2036,7 +2036,7 @@ contexts:
     # <select item> ::= * | <expression> [ [ AS ] <column alias> ]
     # https://dev.mysql.com/doc/refman/26.10/en/select.html
     # after an operand: a quoted string is a <column alias>; after separators, operators and
-    # prefixes of literals mysql-maybe-select-operand-list takes it as <string literal>
+    # prefixes of literals mysql-maybe-select-operand takes it as <string literal>
     - meta_prepend: true
     - match: (?={{single_quote}}|{{double_quote}})
       push: expect-column-alias-name
@@ -2046,30 +2046,29 @@ contexts:
       pop: 1
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push: mysql-maybe-select-operand-list
+      push: mysql-maybe-select-operand
     # see <json column path>
     - match: ->>?
       scope: punctuation.accessor.arrow.mysql
       push: mysql-maybe-json-path-string
     - match: (?={{select_operator_begin}})
       push:
-        - mysql-maybe-select-operand-list
+        - mysql-maybe-select-operand
         - expression-operator
     # <date and time literal> ::= { DATE | TIME | TIMESTAMP } <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-literals.html
     # (BINARY <expression>: cast operator; date.x is a column name)
     - match: \b(?i:binary|date|time(?:stamp)?)\b(?!\s*[(.])
       scope: storage.type.sql
-      push: mysql-maybe-select-operand-list
+      push: mysql-maybe-select-operand
     - match: '{{character_set_introducer}}'
       scope: storage.modifier.charset.sql
-      push: mysql-maybe-select-operand-list
+      push: mysql-maybe-select-operand
     # (operators behind names are matched above)
     - include: expression-operands
 
-  mysql-maybe-select-operand-list:
-    # adjacent strings are one literal
-    - include: mysql-select-operands
+  mysql-maybe-select-operand:
+    - include: mysql-select-operand
     - include: else-pop
 
   maybe-select-modifier-list:
@@ -2079,16 +2078,21 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/select.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/select
     - meta_prepend: true
-    - include: all-quantifiers
-    - match: \b(?i:distinct(?:row)?)\b
+    - match: \b(?i:distinctrow)\b
       scope: keyword.other.sql
     - match: \b{{select_modifiers}}\b
       scope: storage.modifier.mysql
-    - include: mysql-select-operands
+    - include: mysql-select-operand
 
-  mysql-select-operands:
-    - include: wildcard-identifiers
+  mysql-select-operand:
+    - include: wildcard-identifier
+    - match: (?={{single_quote}}|{{double_quote}})
+      set: mysql-maybe-adjacent-string-list
+
+  mysql-maybe-adjacent-string-list:
+    # adjacent strings are one literal
     - include: strings
+    - include: else-pop
 
 ###[ DML SET STATEMENTS ]######################################################
 

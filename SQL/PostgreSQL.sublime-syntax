@@ -3016,6 +3016,7 @@ contexts:
     #   | DETACH PARTITION <partition name> [ CONCURRENTLY | FINALIZE ] }
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
+    - include: wildcard-identifiers
     - match: \b(?i:rename)\b
       scope: keyword.other.verb.sql
       push: pgsql-inside-alter-table-rename-action
@@ -3483,7 +3484,7 @@ contexts:
   pgsql-maybe-on-keyword:
     - match: \b(?i:on)\b
       scope: keyword.other.sql
-      pop: 1
+      set: maybe-group
     - include: else-pop
 
 ###[ DML EXPLAIN STATEMENTS ]##################################################
@@ -3647,6 +3648,14 @@ contexts:
     - match: (?=\S)
       push: [column-name-meta, table-qualified-identifier]
 
+###[ DML TABLE STATEMENTS ]####################################################
+
+  inside-table-statement:
+    # <table statement> ::= TABLE [ ONLY ] <table name> [ * ] ...
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-TABLE
+    - meta_prepend: true
+    - include: wildcard-identifiers
+
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
   inside-truncate-statement:
@@ -3654,6 +3663,7 @@ contexts:
     #   [ RESTART IDENTITY | CONTINUE IDENTITY ] [ CASCADE | RESTRICT ]
     # https://www.postgresql.org/docs/current/sql-truncate.html
     - meta_prepend: true
+    - include: wildcard-identifiers
     - include: table-name-separators
     - include: behaviors
 
@@ -3666,7 +3676,9 @@ contexts:
     # see <returning with clause>
     - match: \b(?i:returning)\b
       scope: keyword.other.sql
-      push: pgsql-maybe-returning-with-clause
+      push:
+        - maybe-wildcard-identifier
+        - pgsql-maybe-returning-with-clause
 
   distinct-quantifiers:
     # <distinct clause> ::= DISTINCT [ ON ( <expression> [ , ... ] ) ]
@@ -4402,6 +4414,7 @@ contexts:
       push: pgsql-maybe-lock-mode
     - match: \b(?i:nowait)\b
       scope: storage.modifier.psql
+    - include: wildcard-identifiers
     - include: comma-separators
     - include: pop-before-reserved-word
     - include: pop-before-statement-end
@@ -4510,6 +4523,7 @@ contexts:
         - maybe-column-name-list
         - table-name-meta
         - schema-qualified-identifier
+    - include: wildcard-identifiers
     - include: expressions
 
   pgsql-inside-maintenance-using-clause:
@@ -4609,6 +4623,7 @@ contexts:
   pgsql-inside-notify-statement:
     - meta_scope: meta.statement.notify.sql
     - include: pop-before-statement-end
+    - include: wildcard-identifiers
     - include: expressions
 
 ###[ PERFORM STATEMENTS ]######################################################
@@ -5616,6 +5631,11 @@ contexts:
     - include: comma-separators
     - match: '{{name_begin}}'
       push: maybe-table-or-subquery
+
+  maybe-table-alias:
+    # see <from item>: <table name> [ * ]
+    - meta_prepend: true
+    - include: wildcard-identifiers
 
   pgsql-inside-column-definition-list:
     - meta_include_prototype: false

@@ -13878,6 +13878,128 @@ SELECT 5., -1_000. FROM t WHERE a = 6.;
 --                                   ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
 --                                    ^ punctuation.terminator.statement.sql
 
+-- SELECT <integer> * <integer> , <string> * <column name> , ( <column name> ) * <integer> , NULL * <integer> , CASE ... END * <integer> ,
+--   COUNT ( <comment> * ) * <integer> , <comment> * FROM <table name> WHERE <column name> = <integer> * <column name> ;
+SELECT 2 * 3, 'a' * b, (c) * 2, NULL * 1, CASE WHEN d THEN 1 END * 2, COUNT(/* c */ *) * 2, /* c */ * FROM t WHERE a = 2 * b;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^ meta.statement.select.sql meta.string.sql
+--               ^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                     ^^^ meta.statement.select.sql meta.group.sql
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                    ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                                          ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--       ^ keyword.operator.arithmetic.sql
+--         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--          ^ punctuation.separator.sequence.sql
+--            ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--             ^ string.quoted.single.sql
+--              ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                ^ keyword.operator.arithmetic.sql
+--                  ^ meta.column-name.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^ punctuation.section.group.begin.sql
+--                      ^ meta.column-name.sql
+--                       ^ punctuation.section.group.end.sql
+--                         ^ keyword.operator.arithmetic.sql
+--                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^^^^ constant.language.null.sql
+--                                   ^ keyword.operator.arithmetic.sql
+--                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                        ^^^^ keyword.control.conditional.case.sql
+--                                             ^^^^ keyword.control.conditional.when.sql
+--                                                  ^ meta.column-name.sql
+--                                                    ^^^^ keyword.control.conditional.then.sql
+--                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                           ^^^ keyword.control.conditional.end.sql
+--                                                               ^ keyword.operator.arithmetic.sql
+--                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                  ^ punctuation.separator.sequence.sql
+--                                                                    ^^^^^ support.function.aggregate.sql
+--                                                                         ^ punctuation.section.arguments.begin.sql
+--                                                                          ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                                             ^ comment.block.sql
+--                                                                               ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                                                  ^ constant.other.wildcard.asterisk.sql
+--                                                                                   ^ punctuation.section.arguments.end.sql
+--                                                                                     ^ keyword.operator.arithmetic.sql
+--                                                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                        ^ punctuation.separator.sequence.sql
+--                                                                                          ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                                                             ^ comment.block.sql
+--                                                                                               ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                                                                  ^ constant.other.wildcard.asterisk.sql
+--                                                                                                    ^^^^ keyword.other.sql
+--                                                                                                         ^ meta.table-name.sql
+--                                                                                                           ^^^^^ keyword.other.sql
+--                                                                                                                 ^ meta.column-name.sql
+--                                                                                                                   ^ keyword.operator.comparison.sql
+--                                                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                       ^ keyword.operator.arithmetic.sql
+--                                                                                                                         ^ meta.column-name.sql
+--                                                                                                                          ^ punctuation.terminator.statement.sql
+
+-- UPDATE <table name> SET <column name> = <integer> * <function call> , <column name> = ( <column name> ) * <integer> ;
+UPDATE t SET a = 2 * f(3 * b, 4 * c), d = (e) * 5;
+-- <- meta.statement.update.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.function-call
+--                   ^ meta.statement.update.sql meta.function-call.sql - meta.group
+--                    ^^^^^^^^^^^^^^ meta.statement.update.sql meta.function-call.sql meta.group.sql
+--                                  ^^^^^^ meta.statement.update.sql - meta.function-call - meta.group
+--                                        ^^^ meta.statement.update.sql meta.group.sql
+--                                           ^^^^ meta.statement.update.sql - meta.group
+--                                               ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.table-name.sql
+--       ^^^ keyword.other.verb.sql
+--           ^ meta.column-name.sql
+--             ^ keyword.operator.assignment.sql
+--               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ keyword.operator.arithmetic.sql
+--                   ^ support.function.sql
+--                    ^ punctuation.section.arguments.begin.sql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^ keyword.operator.arithmetic.sql
+--                         ^ meta.column-name.sql
+--                          ^ punctuation.separator.arguments.sql
+--                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^ keyword.operator.arithmetic.sql
+--                                ^ meta.column-name.sql
+--                                 ^ punctuation.section.arguments.end.sql
+--                                  ^ punctuation.separator.sequence.sql
+--                                    ^ meta.column-name.sql
+--                                      ^ keyword.operator.assignment.sql
+--                                        ^ punctuation.section.group.begin.sql
+--                                         ^ meta.column-name.sql
+--                                          ^ punctuation.section.group.end.sql
+--                                            ^ keyword.operator.arithmetic.sql
+--                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                               ^ punctuation.terminator.statement.sql
+
+-- SELECT DISTINCT * FROM <table name> UNION SELECT ALL * FROM <table name> ;
+SELECT DISTINCT * FROM t UNION SELECT ALL * FROM u;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^ keyword.other.sql
+--              ^ constant.other.wildcard.asterisk.sql
+--                ^^^^ keyword.other.sql
+--                     ^ meta.table-name.sql
+--                       ^^^^^ keyword.other.sql
+--                             ^^^^^^ keyword.other.verb.sql
+--                                    ^^^ keyword.other.sql
+--                                        ^ constant.other.wildcard.asterisk.sql
+--                                          ^^^^ keyword.other.sql
+--                                               ^ meta.table-name.sql
+--                                                ^ punctuation.terminator.statement.sql
+
 -- <concatenation> ::= <character value expression> || <character factor> , <comp op>
 SELECT a || b, a <> b, a <= b, a <=> b;
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -20518,7 +20640,7 @@ SELECT ((a + 1) * 2) FROM t;
 --         ^ keyword.operator.arithmetic.sql
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.section.group.end.sql
---              ^ constant.other.wildcard.asterisk.sql
+--              ^ keyword.operator.arithmetic.sql
 --                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                 ^ punctuation.section.group.end.sql
 --                   ^^^^ keyword.other.sql

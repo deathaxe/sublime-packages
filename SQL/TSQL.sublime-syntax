@@ -6255,6 +6255,10 @@ contexts:
     - meta_prepend: true
     - include: tsql-pop-before-label-definition
 
+  maybe-select-modifier-list:
+    - meta_prepend: true
+    - include: tsql-top-clauses
+
 ###[ DML SET STATEMENTS ]######################################################
 
   maybe-set-target:
@@ -6369,7 +6373,6 @@ contexts:
       scope: keyword.other.sql
       push: tsql-maybe-with-group
     - include: merge-on-conditions
-    - include: tsql-top-clauses
 
   further-table-references:
     - meta_prepend: true
@@ -6393,20 +6396,6 @@ contexts:
     - meta_prepend: true
     - include: tsql-top-clauses
 
-  tsql-top-clauses:
-    # <top clause> ::= TOP ( <expression> ) [ PERCENT ] [ WITH TIES ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql
-    - match: \b(?i:top)\b
-      scope: keyword.other.tsql
-      push: tsql-maybe-top-value
-
-  tsql-maybe-top-value:
-    - include: groups
-    - include: numbers
-    - match: \b(?i:percent)\b
-      scope: keyword.other.sql
-    - include: maybe-row-limiting-with-clause
-
   set-clause-target-variable:
     # <set clause> ::= ... | <local variable> = <expression>
     #   | <local variable> = <column name> = <expression>
@@ -6424,6 +6413,24 @@ contexts:
       scope: keyword.operator.assignment.sql
       set: expect-column-name
     - include: else-pop
+
+  tsql-maybe-top-clause:
+    - include: tsql-top-clauses
+    - include: else-pop
+
+  tsql-top-clauses:
+    # <top clause> ::= TOP ( <expression> ) [ PERCENT ] [ WITH TIES ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql
+    - match: \b(?i:top)\b
+      scope: keyword.other.tsql
+      push: tsql-maybe-top-value
+
+  tsql-maybe-top-value:
+    - include: groups
+    - include: numbers
+    - match: \b(?i:percent)\b
+      scope: keyword.other.sql
+    - include: maybe-row-limiting-with-clause
 
   tsql-maybe-update-statistics-with-clause:
     - match: \(
@@ -7494,6 +7501,8 @@ contexts:
       set:
         - tsql-receive-meta
         - tsql-inside-receive-statement
+        - maybe-select-list
+        - tsql-maybe-top-clause
     # see <get conversation group statement>
     - include: get-statement
     # <begin dialog statement> ::= BEGIN DIALOG [ CONVERSATION ] <local variable>
@@ -7554,7 +7563,6 @@ contexts:
 
   tsql-inside-receive-statement:
     # see <receive statement>
-    - include: tsql-top-clauses
     - include: tsql-queue-from-clauses
     - match: \b(?i:into|where)\b
       scope: keyword.other.sql

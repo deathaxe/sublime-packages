@@ -17528,6 +17528,22 @@ DELETE FROM t1, t2 USING t1 JOIN t2 ON t1.id = t2.id;
 --                                                ^^ meta.column-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
+-- DELETE FROM <table name> WHERE <column name> = <integer> RETURNING * ;
+DELETE FROM t WHERE a = 1 RETURNING *;
+-- <- meta.statement.delete.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                                   ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^ keyword.other.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.sql
+--                  ^ meta.column-name.sql
+--                    ^ keyword.operator.comparison.sql
+--                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                        ^^^^^^^^^ keyword.other.sql
+--                                  ^ constant.other.wildcard.asterisk.sql
+--                                   ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DELIMITER statements
 -- ----------------------------------------------------------------------------
@@ -25255,6 +25271,60 @@ SELECT * FROM t FOR SYSTEM_TIME AS OF NOW() - INTERVAL 1 DAY, u FOR SYSTEM_TIME 
 --                                                                                                   ^ punctuation.separator.sequence.sql
 --                                                                                                     ^ meta.table-name.sql
 --                                                                                                      ^ punctuation.terminator.statement.sql
+
+-- SELECT DISTINCTROW <string> <string> * <integer> , * , <string> * <column name> FROM <table name> WHERE <column name> = <integer> * <column name> ;
+SELECT DISTINCTROW 'a' 'b' * 2, *, "c" * d FROM t WHERE e = 2 * f;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.string.sql
+--                    ^ meta.statement.select.sql - meta.string
+--                     ^^^ meta.statement.select.sql meta.string.sql
+--                        ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                 ^^^ meta.statement.select.sql meta.string.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                               ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^ keyword.other.sql
+--                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                  ^ string.quoted.single.sql
+--                   ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                      ^ string.quoted.single.sql
+--                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                         ^ keyword.operator.arithmetic.sql
+--                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^ constant.other.wildcard.asterisk.sql
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^ string.quoted.double.sql punctuation.definition.string.begin.sql
+--                                  ^ string.quoted.double.sql
+--                                   ^ string.quoted.double.sql punctuation.definition.string.end.sql
+--                                     ^ keyword.operator.arithmetic.sql
+--                                       ^ meta.column-name.sql
+--                                         ^^^^ keyword.other.sql
+--                                              ^ meta.table-name.sql
+--                                                ^^^^^ keyword.other.sql
+--                                                      ^ meta.column-name.sql
+--                                                        ^ keyword.operator.comparison.sql
+--                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                            ^ keyword.operator.arithmetic.sql
+--                                                              ^ meta.column-name.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- SELECT DISTINCT <string> <column alias> ;
+SELECT DISTINCT 'a' b;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^ meta.statement.select.sql meta.string.sql
+--                 ^^ meta.statement.select.sql - meta.string
+--                   ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^ keyword.other.sql
+--              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--               ^ string.quoted.single.sql
+--                ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                  ^ meta.column-name.sql
+--                   ^ punctuation.terminator.statement.sql
 
 -- SELECT ... FROM <table name> FOR SHARE NOWAIT
 SELECT * FROM t FOR SHARE NOWAIT;

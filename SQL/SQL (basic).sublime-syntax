@@ -2601,6 +2601,7 @@ contexts:
       push:
         - maybe-select-list
         - maybe-select-modifier-list
+    # (GROUP BY ALL)
     - include: all-quantifiers
     - include: inside-query-expression
 
@@ -2620,10 +2621,13 @@ contexts:
   maybe-select-list:
     # hook: dialects prepend rules which need to know the operands of a <select list>
     # (its other parts are left to the enclosing statement)
+    - include: wildcard-identifier
     - include: else-pop
 
   maybe-select-modifier-list:
     # the modifiers right after SELECT (dialects prepend theirs)
+    - include: distinct-quantifiers
+    - include: all-quantifiers
     - include: else-pop
 
 ###[ DML SET STATEMENTS ]######################################################
@@ -3034,6 +3038,7 @@ contexts:
     # https://www.postgresql.org/docs/current/dml-returning.html
     - match: \b(?i:returning)\b
       scope: keyword.other.sql
+      push: maybe-wildcard-identifier
     # (a WITH no rule of the host took)
     - include: with-clause
 
@@ -5106,7 +5111,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predicate
     # (the last include of a context: reserved words, which no rule of it took and which don't
     # end it, stay keywords)
-    - include: wildcard-identifiers
+    # (an asterisk is a wildcard only at the beginning of a list or its items)
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-wildcard-identifier
     - include: expressions-except-names
     - include: column-names-or-function-calls
     - include: reserved-words
@@ -6561,7 +6569,7 @@ contexts:
     - meta_scope: meta.function-call.sql
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-function-call-argument-list
+      set: [inside-function-call-argument-list, maybe-wildcard-identifier]
     # comments between the routine name and its arguments stay outside
     # meta.function-call (a niladic function may be followed by any comment)
     - match: (?={{comment_begin}})
@@ -6572,7 +6580,7 @@ contexts:
     # (comments via prototype)
     - match: \(
       scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-function-call-argument-list
+      set: [inside-function-call-argument-list, maybe-wildcard-identifier]
     - include: else-pop
 
   inside-function-call-argument-list:
@@ -6597,6 +6605,7 @@ contexts:
   function-call-argument-separators:
     - match: ','
       scope: punctuation.separator.arguments.sql
+      push: maybe-wildcard-identifier
 
   named-arguments:
     # <named argument specification> ::= <parameter name> => <named argument SQL argument>
@@ -11507,6 +11516,12 @@ contexts:
     - meta_include_prototype: false
     - include: host-parameter
     - include: maybe-other-name
+
+  maybe-wildcard-identifier:
+    - meta_include_prototype: false
+    - include: comments
+    - include: wildcard-identifier
+    - include: else-pop
 
   percent-wildcards:
     # LIKE patterns, SQL/PGQ label expressions

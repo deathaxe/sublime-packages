@@ -35111,6 +35111,74 @@ SELECT * FROM srv.db.s.t, srv.db..t, db . . t;
 --                                        ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
 --                                          ^ meta.table-name.sql - meta.database-name
 
+-- SELECT DISTINCT TOP ( <expression> * <expression> ) PERCENT WITH TIES * FROM <table name> WHERE <column name> = <integer> * <integer> ;
+SELECT DISTINCT TOP (2 * 5) PERCENT WITH TIES * FROM t WHERE a = 2 * 3;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                  ^^^^^^^ meta.statement.select.sql meta.group.sql
+--                         ^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.group
+--                                  ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                                                    ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^ keyword.other.sql
+--              ^^^ keyword.other.tsql
+--                  ^ punctuation.section.group.begin.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^ keyword.operator.arithmetic.sql
+--                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                        ^ punctuation.section.group.end.sql
+--                          ^^^^^^^ keyword.other.sql
+--                                  ^^^^ keyword.other.sql
+--                                       ^^^^ storage.modifier.sql
+--                                            ^ constant.other.wildcard.asterisk.sql
+--                                              ^^^^ keyword.other.sql
+--                                                   ^ meta.table-name.sql
+--                                                     ^^^^^ keyword.other.sql
+--                                                           ^ meta.column-name.sql
+--                                                             ^ keyword.operator.comparison.sql
+--                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                 ^ keyword.operator.arithmetic.sql
+--                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                    ^ punctuation.terminator.statement.sql
+
+-- RECEIVE TOP ( <n> ) * FROM <queue name> INTO <variable name> ;
+RECEIVE TOP (1) * FROM q INTO @t;
+-- <- meta.statement.receive.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^ meta.statement.receive.sql - meta.group
+--          ^^^ meta.statement.receive.sql meta.group.sql
+--             ^^^^^^^^^^^^^^^^^ meta.statement.receive.sql - meta.group
+--                              ^ - meta.statement
+--^^^^^ keyword.other.verb.sql
+--      ^^^ keyword.other.tsql
+--          ^ punctuation.section.group.begin.sql
+--           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--            ^ punctuation.section.group.end.sql
+--              ^ constant.other.wildcard.asterisk.sql
+--                ^^^^ keyword.other.sql
+--                     ^ meta.other-name.sql
+--                       ^^^^ keyword.other.sql
+--                            ^ variable.other.sql punctuation.definition.variable.sql
+--                             ^ variable.other.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- RECEIVE <column name> , <integer> * <column name> , * FROM <queue name> ;
+RECEIVE a, 2 * b, * FROM q;
+-- <- meta.statement.receive.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.receive.sql
+--                        ^ - meta.statement
+--^^^^^ keyword.other.verb.sql
+--      ^ meta.column-name.sql
+--       ^ punctuation.separator.sequence.sql
+--         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--           ^ keyword.operator.arithmetic.sql
+--             ^ meta.column-name.sql
+--              ^ punctuation.separator.sequence.sql
+--                ^ constant.other.wildcard.asterisk.sql
+--                  ^^^^ keyword.other.sql
+--                       ^ meta.other-name.sql
+--                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------

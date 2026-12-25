@@ -5324,3 +5324,28 @@ UPDATE t SET a = {1, 2; SELECT b FROM t;
 --                                     ^ - meta.statement
 --                    ^ punctuation.terminator.statement.sql
 --                      ^^^^^^ keyword.other.verb.sql
+
+-- UPDATE <table name> SET <column name> = <integer> * <integer> WHERE <column name> = ( <integer> ) * <integer> ;
+UPDATE t SET a = 2 * 3 WHERE b = (4) * 5;
+-- <- meta.statement.update.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.group
+--                               ^^^ meta.statement.update.sql meta.group.sql
+--                                  ^^^^ meta.statement.update.sql - meta.group
+--                                      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.table-name.sql
+--       ^^^ keyword.other.verb.sql
+--           ^ meta.column-name.sql
+--             ^ keyword.operator.assignment.sql
+--               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ keyword.operator.arithmetic.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^^^^^ keyword.other.sql
+--                           ^ meta.column-name.sql
+--                             ^ keyword.operator.comparison.sql
+--                               ^ punctuation.section.group.begin.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                 ^ punctuation.section.group.end.sql
+--                                   ^ keyword.operator.arithmetic.sql
+--                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^ punctuation.terminator.statement.sql
