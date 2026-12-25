@@ -296,6 +296,16 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ DDL DROP FUNCTION STATEMENTS ]############################################
+
+  inside-function-signature:
+    # <arguments signature> ::= <data type> [ , ... ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#drop-function-statement
+    # (the reserved word SET starts no statement if followed by the element type of a set)
+    - meta_prepend: true
+    - match: (?=\b(?i:set)\s*<)
+      push: function-signature-item
+
 ###[ DDL ALTER STATEMENTS ]####################################################
 
   maybe-alter-target:

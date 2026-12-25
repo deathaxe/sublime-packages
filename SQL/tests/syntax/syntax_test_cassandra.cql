@@ -1039,6 +1039,34 @@ CREATE AGGREGATE a (int) SFUNC s STYPE int;
 --                                     ^^^ storage.type.sql
 --                                        ^ punctuation.terminator.statement.sql
 
+-- CREATE AGGREGATE <function name> ( <data type> ) SFUNC <function name> STYPE <data type>
+CREATE AGGREGATE a (set<int>) SFUNC s STYPE set<int>;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group
+--                 ^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                           ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                                  ^ - meta.statement - meta.function
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^ keyword.other.noun.sql
+--               ^ entity.name.function.sql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^^^ storage.type.cql
+--                     ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                      ^^^ meta.generic.cql storage.type.sql
+--                         ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                          ^ punctuation.section.group.end.sql
+--                            ^^^^^ keyword.other.cql
+--                                  ^ meta.procedure-name.sql
+--                                    ^^^^^ keyword.other.cql
+--                                          ^^^ storage.type.cql
+--                                             ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                                              ^^^ meta.generic.cql storage.type.sql
+--                                                 ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                                  ^ punctuation.terminator.statement.sql
+
 -- CREATE OR REPLACE AGGREGATE IF NOT EXISTS <function name> ( <arguments signature> )
 --   SFUNC <function name> STYPE <cql type> FINALFUNC <function name> INITCOND <term>
 CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
@@ -3318,6 +3346,43 @@ DROP FUNCTION f (int, text);
 --                        ^ punctuation.section.group.end.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- DROP FUNCTION <function name> ( <data type> [ , ... ] )
+DROP FUNCTION f(set<int>, map<text, frozen<set<text>>>, SET <int>);
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                                                                ^ - meta.statement - meta.function.parameters - meta.group
+--^^ keyword.other.verb.sql
+--   ^^^^^^^^ keyword.other.noun.sql
+--            ^ meta.procedure-name.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^^^ storage.type.cql
+--                 ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                  ^^^ meta.generic.cql storage.type.sql
+--                     ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                      ^ punctuation.separator.sequence.sql
+--                        ^^^ storage.type.cql
+--                           ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                            ^^^^ meta.generic.cql storage.type.sql
+--                                ^ meta.generic.cql punctuation.separator.sequence.cql
+--                                  ^^^^^^ meta.generic.cql storage.type.cql
+--                                        ^ meta.generic.cql meta.generic.cql punctuation.definition.generic.begin.cql
+--                                         ^^^ meta.generic.cql meta.generic.cql storage.type.cql
+--                                            ^ meta.generic.cql meta.generic.cql meta.generic.cql punctuation.definition.generic.begin.cql
+--                                             ^^^^ meta.generic.cql meta.generic.cql meta.generic.cql storage.type.sql
+--                                                 ^ meta.generic.cql meta.generic.cql meta.generic.cql punctuation.definition.generic.end.cql
+--                                                  ^ meta.generic.cql meta.generic.cql punctuation.definition.generic.end.cql
+--                                                   ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^^^ storage.type.cql
+--                                                          ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                                                           ^^^ meta.generic.cql storage.type.sql
+--                                                              ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                                               ^ punctuation.section.group.end.sql
+--                                                                ^ punctuation.terminator.statement.sql
+
 -- DROP FUNCTION <function name> ( <arguments signature> )
 DROP FUNCTION f
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
@@ -3793,6 +3858,32 @@ GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 --                                  ^^ keyword.other.sql
 --                                     ^ meta.role-name.sql
 --                                      ^ punctuation.terminator.statement.sql
+
+-- GRANT EXECUTE ON FUNCTION <function name> ( <data type> [ , ... ] ) TO <role name>
+GRANT EXECUTE ON FUNCTION f(int, set<int>) TO r;
+-- <- meta.statement.grant.sql keyword.other.verb.sql - meta.function
+--^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
+--               ^^^^^^^^^ meta.statement.grant.sql meta.function.sql - meta.function.identifier
+--                        ^ meta.statement.grant.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--                         ^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                                        ^^^^^ meta.statement.grant.sql - meta.function - meta.group
+--                                             ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^ keyword.other.verb.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^^ keyword.other.noun.sql
+--                        ^ meta.procedure-name.sql
+--                         ^ punctuation.section.group.begin.sql
+--                          ^^^ storage.type.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^^^ storage.type.cql
+--                                  ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                                   ^^^ meta.generic.cql storage.type.sql
+--                                      ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                       ^ punctuation.section.group.end.sql
+--                                         ^^ keyword.other.sql
+--                                            ^ meta.role-name.sql
+--                                             ^ punctuation.terminator.statement.sql
 
 -- GRANT DESCRIBE ON ROLE <role name> TO <role name> (quoted names)
 GRANT DESCRIBE ON ROLE 'r1' TO 'r2';
