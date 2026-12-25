@@ -14282,6 +14282,53 @@ SELECT CAST(a AS character varying(10)), a IS NOT DISTINCT FROM b;
 --                                                              ^ meta.column-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
+-- <datetime type> ::= TIMESTAMP [ ( <timestamp precision> ) ] [ <with or without time zone> ]
+SELECT CAST(a AS TIMESTAMP(3) WITH TIME ZONE) AS b, TIME WITH TIME ZONE '10:00' AS c, x FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--         ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
+--                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with - meta.parens
+--                            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.clause.with.sql
+--                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with
+--                                           ^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.function-call - meta.group
+--                                                       ^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--                                                                     ^ meta.statement.select.sql - meta.clause.with - meta.string
+--                                                                      ^^^^^^^ meta.statement.select.sql meta.string.sql
+--                                                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                            ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^ support.function.sql
+--         ^ punctuation.section.arguments.begin.sql
+--          ^ meta.column-name.sql
+--            ^^ keyword.operator.assignment.as.sql
+--               ^^^^^^^^^ storage.type.sql
+--                        ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                         ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^ storage.type.sql punctuation.definition.parens.end.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^^^^ storage.modifier.sql
+--                                      ^^^^ storage.modifier.sql
+--                                          ^ punctuation.section.arguments.end.sql
+--                                            ^^ keyword.operator.assignment.as.sql
+--                                               ^ meta.column-name.sql
+--                                                ^ punctuation.separator.sequence.sql
+--                                                  ^^^^ storage.type.sql
+--                                                       ^^^^ keyword.other.sql
+--                                                            ^^^^ storage.modifier.sql
+--                                                                 ^^^^ storage.modifier.sql
+--                                                                      ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                       ^^^^^ string.quoted.single.sql
+--                                                                            ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                              ^^ keyword.operator.assignment.as.sql
+--                                                                                 ^ meta.column-name.sql
+--                                                                                  ^ punctuation.separator.sequence.sql
+--                                                                                    ^ meta.column-name.sql
+--                                                                                      ^^^^ keyword.other.sql
+--                                                                                           ^ meta.table-name.sql
+--                                                                                            ^ punctuation.terminator.statement.sql
+
 -- <datetime value function> ::= LOCALTIMESTAMP | CURRENT_DATE
 SELECT LOCALTIMESTAMP, CURRENT_DATE;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

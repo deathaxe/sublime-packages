@@ -12613,7 +12613,7 @@ create table fancy_table (
 --                                                   ^ punctuation.section.arguments.begin
 --                                                    ^ punctuation.section.arguments.end
 --                                                     ^ punctuation.separator.sequence
-    mytime2 timestamp(3) without  time  zone DEFAULT '2008-01-18 00:00:00'::timestamp(3) without time zone, -- TODO: seems like :: is a postgresql cast operator
+    mytime2 timestamp(3) without  time  zone DEFAULT '2008-01-18 00:00:00',
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.clause.without - meta.string
 -- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.clause.without - meta.string
 --                   ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.clause.without - meta.string
@@ -12621,11 +12621,7 @@ create table fancy_table (
 --                       ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.without.sql - meta.string
 --                                          ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.string - meta.clause.without
 --                                                   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.string.sql - meta.clause.without
---                                                                        ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.string - meta.group meta.group - meta.clause.without
---                                                                                   ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.clause.without - meta.string
---                                                                                      ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.without - meta.group meta.group - meta.string
---                                                                                       ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.without.sql - meta.string
---                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.without - meta.string
+--                                                                        ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.string
 --  ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --          ^^^^^^^^^ storage.type.sql
 --                   ^ storage.type.sql punctuation.definition.parens.begin.sql
@@ -12639,15 +12635,7 @@ create table fancy_table (
 --                                                    ^^^^^^^^^^ string.quoted.single.sql
 --                                                               ^^^^^^^^ string.quoted.single.sql
 --                                                                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                                                         ^ variable.parameter.sql punctuation.definition.variable.sql
---                                                                          ^^^^^^^^^ variable.parameter.sql
---                                                                                   ^ punctuation.section.group.begin.sql
---                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                     ^ punctuation.section.group.end.sql
---                                                                                       ^^^^^^^ keyword.other.sql
---                                                                                               ^^^^ storage.modifier.sql
---                                                                                                    ^^^^ storage.modifier.sql
---                                                                                                        ^ punctuation.separator.sequence.sql
+--                                                                        ^ punctuation.separator.sequence.sql
     fullname varchar(101) GENERATED ALWAYS AS (CONCAT(first_name,' ',last_name)),
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.string
 -- ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.string

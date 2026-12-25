@@ -9572,7 +9572,9 @@ contexts:
     # (no qualifier of a column name, e.g. date.year)
     - match: \b{{builtin_type_names}}\b(?!\s*\.)(?={{type_length_args}}|(?!\s*\())
       scope: storage.type.sql
-      push: maybe-type-length-group
+      push:
+        - maybe-time-zone-clause
+        - maybe-type-length-group
     - include: type-modifier-keywords
 
   built-in-type:
@@ -9598,12 +9600,33 @@ contexts:
       scope: storage.type.sql
       set:
         - maybe-after-type
+        - maybe-time-zone-clause
         - maybe-type-length-group
 
   maybe-interval-type-qualifier:
     - match: \b{{interval_qualifier}}
       scope: storage.modifier.sql
       pop: 1
+    - include: else-pop
+
+  maybe-time-zone-clause:
+    # <with or without time zone> ::= WITH TIME ZONE | WITHOUT TIME ZONE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-time-zone
+    # (TIME tells the clause from others following a type cast, e.g. WITH CHECK OPTION)
+    - match: \b(?i:(with)\s+(time))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+      set:
+        - with-clause-meta
+        - maybe-time-zone-keyword
+    - match: \b(?i:(without)\s+(time))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+      set:
+        - without-clause-meta
+        - maybe-time-zone-keyword
     - include: else-pop
 
   maybe-type-length-group:
@@ -9661,22 +9684,6 @@ contexts:
     - include: else-pop
 
   type-modifier-keywords:
-    # <with or without time zone> ::= WITH TIME ZONE | WITHOUT TIME ZONE
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#with-or-without-time-zone
-    - match: \b(?i:(with)\s+(time))\b
-      captures:
-        1: keyword.other.sql
-        2: storage.modifier.sql
-      push:
-        - with-clause-meta
-        - maybe-time-zone-keyword
-    - match: \b(?i:(without)\s+(time))\b
-      captures:
-        1: keyword.other.sql
-        2: storage.modifier.sql
-      push:
-        - without-clause-meta
-        - maybe-time-zone-keyword
     - match: \b{{type_modifiers}}\b
       scope: storage.modifier.sql
 

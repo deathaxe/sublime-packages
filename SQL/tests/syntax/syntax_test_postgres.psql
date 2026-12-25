@@ -14365,6 +14365,77 @@ CREATE TABLE t (a "T"[] NOT NULL, b s."T"(3), c "s".t DEFAULT 'x'::"T");
 --                                                               ^^ keyword.operator.cast.psql
 --                                                                 ^^^ support.type.sql - meta.column-name
 
+-- <column definition> ::= <column name> { time | timestamp } [ ( <precision> ) ] [ { WITH | WITHOUT } TIME ZONE ]
+CREATE TABLE t (a time(3) with time zone NOT NULL, b timestamp with time /* c */ zone[], c timestamp without time zone DEFAULT '2008-01-18'::timestamp(3) without time zone, d int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql
+--                       ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.parens
+--                        ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                                             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql - meta.brackets
+--                                                                                   ^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.brackets.sql - meta.clause.with
+--                                                                                     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.brackets - meta.clause.without
+--                                                                                                   ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.without.sql
+--                                                                                                                    ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.without - meta.string
+--                                                                                                                             ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.string.sql
+--                                                                                                                                         ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.string
+--                                                                                                                                                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql
+--                                                                                                                                                       ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.without - meta.parens
+--                                                                                                                                                        ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.without.sql
+--                                                                                                                                                                         ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.without
+--                                                                                                                                                                                 ^ - meta.statement - meta.group - meta.table
+--^^^^ keyword.other.verb.sql
+--     ^^^^^ keyword.other.noun.sql
+--           ^ entity.name.struct.table.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^^ storage.type.sql
+--                    ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                     ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                      ^ storage.type.sql punctuation.definition.parens.end.sql
+--                        ^^^^ keyword.other.sql
+--                             ^^^^ storage.modifier.sql - storage.type
+--                                  ^^^^ storage.modifier.sql
+--                                       ^^^ keyword.operator.logical.sql
+--                                           ^^^^ constant.language.null.sql
+--                                               ^ punctuation.separator.sequence.sql
+--                                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                   ^^^^^^^^^ storage.type.sql
+--                                                             ^^^^ keyword.other.sql
+--                                                                  ^^^^ storage.modifier.sql
+--                                                                       ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                                          ^ comment.block.sql
+--                                                                            ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                                               ^^^^ storage.modifier.sql
+--                                                                                   ^ punctuation.section.brackets.begin.sql
+--                                                                                    ^ punctuation.section.brackets.end.sql
+--                                                                                     ^ punctuation.separator.sequence.sql
+--                                                                                       ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                         ^^^^^^^^^ storage.type.sql
+--                                                                                                   ^^^^^^^ keyword.other.sql
+--                                                                                                           ^^^^ storage.modifier.sql
+--                                                                                                                ^^^^ storage.modifier.sql
+--                                                                                                                     ^^^^^^^ keyword.other.sql
+--                                                                                                                             ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                                              ^^^^^^^^^^ string.quoted.single.sql
+--                                                                                                                                        ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                                                         ^^ keyword.operator.cast.psql
+--                                                                                                                                           ^^^^^^^^^ storage.type.sql
+--                                                                                                                                                    ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                                                                                                                                                     ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                                      ^ storage.type.sql punctuation.definition.parens.end.sql
+--                                                                                                                                                        ^^^^^^^ keyword.other.sql
+--                                                                                                                                                                ^^^^ storage.modifier.sql - storage.type
+--                                                                                                                                                                     ^^^^ storage.modifier.sql
+--                                                                                                                                                                         ^ punctuation.separator.sequence.sql
+--                                                                                                                                                                           ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                                                                                             ^^^ storage.type.sql
+--                                                                                                                                                                                ^ punctuation.section.group.end.sql
+--                                                                                                                                                                                 ^ punctuation.terminator.statement.sql
+
 -- CREATE TABLE <table name> ( <column definition> ) WITH ( <storage parameter> = { ON | OFF } , ... )
 CREATE TABLE t (a int) WITH (b = on, c.d = off, e = f);
 -- <- meta.statement.create.sql - meta.table
@@ -28715,6 +28786,55 @@ SELECT a::float, b::dec(4, 2), c::nchar(3), d::national character varying(5), e:
 --                                ^^^^^ storage.type.sql
 --                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^ storage.type.sql
 --                                                                               ^^^^^^ storage.type.sql
+
+-- <type cast> ::= <expression> :: { time | timestamp } [ ( <precision> ) ] [ { WITH | WITHOUT } TIME ZONE ]
+SELECT a::timestamp(3) with time zone, b::time without time zone[] AS c, timestamp with time zone '2001-01-01' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.parens
+--^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.parens
+--                 ^^^ meta.statement.select.sql meta.parens.sql
+--                    ^ meta.statement.select.sql - meta.clause.with - meta.parens
+--                     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--                                   ^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.clause.without
+--                                             ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.without.sql - meta.brackets
+--                                                              ^^ meta.statement.select.sql meta.brackets.sql - meta.clause.without
+--                                                                ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.brackets - meta.clause.with
+--                                                                                 ^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--                                                                                               ^ meta.statement.select.sql - meta.clause.with - meta.string
+--                                                                                                ^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql
+--                                                                                                            ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                   ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--      ^^ keyword.operator.cast.psql
+--        ^^^^^^^^^ storage.type.sql
+--                 ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                  ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                   ^ storage.type.sql punctuation.definition.parens.end.sql
+--                     ^^^^ keyword.other.sql
+--                          ^^^^ storage.modifier.sql
+--                               ^^^^ storage.modifier.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                     ^ meta.column-name.sql
+--                                      ^^ keyword.operator.cast.psql
+--                                        ^^^^ storage.type.sql
+--                                             ^^^^^^^ keyword.other.sql
+--                                                     ^^^^ storage.modifier.sql
+--                                                          ^^^^ storage.modifier.sql
+--                                                              ^ punctuation.section.brackets.begin.sql
+--                                                               ^ punctuation.section.brackets.end.sql
+--                                                                 ^^ keyword.operator.assignment.as.sql
+--                                                                    ^ meta.column-name.sql
+--                                                                     ^ punctuation.separator.sequence.sql
+--                                                                       ^^^^^^^^^ storage.type.sql
+--                                                                                 ^^^^ keyword.other.sql
+--                                                                                      ^^^^ storage.modifier.sql
+--                                                                                           ^^^^ storage.modifier.sql
+--                                                                                                ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                                 ^^^^^^^^^^ string.quoted.single.sql
+--                                                                                                           ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                             ^^^^ keyword.other.sql
+--                                                                                                                  ^ meta.table-name.sql
+--                                                                                                                   ^ punctuation.terminator.statement.sql
 
 -- SELECT <column name> , ... (no types)
 SELECT times, timestamps FROM t;
