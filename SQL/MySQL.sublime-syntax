@@ -5616,8 +5616,7 @@ contexts:
 
   role-names:
     - meta_prepend: true
-    - match: (?={{single_quote}})
-      push: [role-name-meta, user-identifier]
+    - include: single-quoted-role-names
 
   role-name-meta:
     - meta_prepend: true

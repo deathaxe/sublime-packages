@@ -686,6 +686,29 @@ ALTER USER IF EXISTS u NOSUPERUSER;
 --                     ^^^^^^^^^^^ storage.modifier.cql
 --                                ^ punctuation.terminator.statement.sql
 
+-- ALTER USER <role name> WITH HASHED PASSWORD <string> SUPERUSER (quoted name)
+ALTER USER 'u' WITH HASHED PASSWORD 'x' SUPERUSER;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.role - meta.clause.with
+--    ^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+--             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql - meta.string
+--                                  ^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql meta.string.sql
+--                                     ^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.string - meta.clause.with
+--                                               ^ - meta.statement - meta.role
+--^^^ keyword.other.verb.sql
+--    ^^^^ keyword.other.noun.sql
+--         ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--          ^ meta.role-name.sql
+--           ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--             ^^^^ keyword.other.sql
+--                  ^^^^^^ variable.parameter.sql
+--                         ^^^^^^^^ variable.parameter.sql
+--                                  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^ string.quoted.single.sql
+--                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                      ^^^^^^^^^ storage.modifier.cql
+--                                               ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- BATCH statements
 -- ----------------------------------------------------------------------------
@@ -1916,6 +1939,19 @@ CREATE ROLE r;
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
 --           ^ punctuation.terminator.statement.sql
+
+-- CREATE ROLE <role name> (quoted)
+CREATE ROLE 'r';
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^ meta.statement.create.sql meta.role.sql
+--             ^ - meta.statement - meta.role
+--^^^^ keyword.other.verb.sql
+--     ^^^^ keyword.other.noun.sql
+--          ^ entity.name.role.sql punctuation.definition.identifier.begin.sql
+--           ^ entity.name.role.sql
+--            ^ entity.name.role.sql punctuation.definition.identifier.end.sql
+--             ^ punctuation.terminator.statement.sql
 
 -- CREATE ROLE <role name> WITH PASSWORD = <string> AND LOGIN = <boolean>
 CREATE ROLE r WITH PASSWORD = 'x' AND LOGIN = true;
@@ -3758,6 +3794,24 @@ GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 --                                     ^ meta.role-name.sql
 --                                      ^ punctuation.terminator.statement.sql
 
+-- GRANT DESCRIBE ON ROLE <role name> TO <role name> (quoted names)
+GRANT DESCRIBE ON ROLE 'r1' TO 'r2';
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                 ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^ keyword.other.verb.sql
+--             ^^ keyword.other.sql
+--                ^^^^ keyword.other.noun.sql
+--                     ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                      ^^ meta.role-name.sql
+--                        ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--                          ^^ keyword.other.sql
+--                             ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                              ^^ meta.role-name.sql
+--                                ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--                                 ^ punctuation.terminator.statement.sql
+
 -- GRANT ALL PERMISSIONS ON ALL KEYSPACES TO <role name>
 GRANT ALL
 -- <- meta.statement.grant.sql keyword.other.verb.sql
@@ -4158,6 +4212,20 @@ LIST ROLES OF r NORECURSIVE;
 --              ^^^^^^^^^^^ storage.modifier.cql
 --                         ^ punctuation.terminator.statement.sql
 
+-- LIST ROLES OF <role name> NORECURSIVE (quoted name)
+LIST ROLES OF 'r' NORECURSIVE;
+-- <- meta.statement.list.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.list.sql
+--                           ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^^^ keyword.other.noun.sql
+--         ^^ keyword.other.sql
+--            ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--             ^ meta.role-name.sql
+--              ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--                ^^^^^^^^^^^ storage.modifier.cql
+--                           ^ punctuation.terminator.statement.sql
+
 -- LIST USERS
 LIST USERS;
 -- <- meta.statement.list.sql keyword.other.verb.sql
@@ -4192,6 +4260,24 @@ LIST SELECT ON t OF r NORECURSIVE;
 --                  ^ meta.role-name.sql
 --                    ^^^^^^^^^^^ storage.modifier.cql
 --                               ^ punctuation.terminator.statement.sql
+
+-- LIST ALL PERMISSIONS ON ROLE <role name> OF <role name> NORECURSIVE
+LIST ALL PERMISSIONS ON ROLE r1 OF 'r2' NORECURSIVE;
+-- <- meta.statement.list.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.list.sql
+--                                                 ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^ keyword.other.sql
+--       ^^^^^^^^^^^ keyword.other.sql
+--                   ^^ keyword.other.sql
+--                      ^^^^ keyword.other.noun.sql
+--                           ^^ meta.role-name.sql
+--                              ^^ keyword.other.sql
+--                                 ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                                  ^^ meta.role-name.sql
+--                                    ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--                                      ^^^^^^^^^^^ storage.modifier.cql
+--                                                 ^ punctuation.terminator.statement.sql
 
 -- LIST ALL PERMISSIONS
 LIST ALL
@@ -4267,6 +4353,21 @@ REVOKE AUTHORIZE ON ROLE r1 FROM r2;
 --                          ^^^^ keyword.other.sql
 --                               ^^ meta.role-name.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- REVOKE <role name> FROM <role name> (quoted names)
+REVOKE 'r1' FROM 'r2';
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+--                   ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--      ^^ meta.role-name.sql
+--        ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--          ^^^^ keyword.other.sql
+--               ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
+--                ^^ meta.role-name.sql
+--                  ^ meta.role-name.sql punctuation.definition.identifier.end.sql
+--                   ^ punctuation.terminator.statement.sql
 
 -- REVOKE EXECUTE ON ALL MBEANS FROM <role name>
 REVOKE EXECUTE ON ALL MBEANS FROM r;

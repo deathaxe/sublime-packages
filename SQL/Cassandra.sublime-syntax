@@ -669,10 +669,9 @@ contexts:
       scope: keyword.other.sql
       set: cql-inside-grant-on-all-clause
     - include: cql-keyspace-resource
-    # (the role name: role-names of inside-access-control-statement)
     - match: \b(?i:role)\b
       scope: keyword.other.noun.sql
-      pop: 1
+      set: expect-role-name
     - match: \b(?i:mbeans?)\b
       scope: keyword.other.noun.sql
       set: maybe-single-string
@@ -956,6 +955,18 @@ contexts:
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
       pop: 1
     - include: expect-type
+
+###[ OBJECTS ]#################################################################
+
+  role-names:
+    # <role name> ::= <identifier> | <string literal>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-role-statement
+    - meta_prepend: true
+    - include: single-quoted-role-names
+
+  user-identifier:
+    - meta_prepend: true
+    - include: single-quoted-identifier-part
 
 ###[ IDENTIFIERS ]#############################################################
 

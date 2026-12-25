@@ -10247,13 +10247,18 @@ contexts:
     - match: '{{name_begin}}'
       push: [role-name-meta, user-identifier]
 
+  single-quoted-role-names:
+    # used by Cassandra and MySQL
+    - match: (?={{single_quote}})
+      push: [role-name-meta, user-identifier]
+
   role-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.role-name.sql
     - include: maybe-further-identifier
 
   user-identifier:
-    # hook for quoted account names (e.g. MySQL 'user'@host)
+    # hook for quoted account names (e.g. Cassandra 'user', MySQL 'user'@host)
     - meta_include_prototype: false
     - include: single-identifier
 
@@ -10298,7 +10303,7 @@ contexts:
     - include: else-pop
 
   single-quoted-identifier-part:
-    # used by MySQL and T-SQL
+    # used by Cassandra, MySQL and T-SQL
     - match: '{{single_quote}}'
       scope: punctuation.definition.identifier.begin.sql
       set: inside-single-quoted-identifier-part
