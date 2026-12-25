@@ -6716,6 +6716,44 @@ DECLARE @a geography, @b smallmoney, @c timestamp, @d money, @e json, @f vector(
 --                                                                                               ^ storage.type.sql punctuation.definition.identifier.end.tsql
 --                                                                                                ^ punctuation.terminator.statement.sql
 
+-- <repeat clause> ::= REPEATABLE ( <repeat seed> )
+SELECT * FROM t TABLESAMPLE SYSTEM (10 PERCENT) REPEATABLE (5), u TABLESAMPLE (100 ROWS) WHERE a = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.tablesample
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.tablesample
+--                                 ^^^^^^^^^^^^ meta.statement.select.sql meta.group.tablesample.sql
+--                                             ^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                         ^^^ meta.statement.select.sql meta.group.sql
+--                                                            ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                            ^^^^^^^^^^ meta.statement.select.sql meta.group.tablesample.sql
+--                                                                                      ^^^^^^^^^^^^ meta.statement.select.sql - meta.group.tablesample
+--                                                                                                  ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^^^^^^^ keyword.other.sql
+--                          ^^^^^^ keyword.other.sql
+--                                 ^ punctuation.section.group.begin.sql
+--                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                     ^^^^^^^ constant.language.sql
+--                                            ^ punctuation.section.group.end.sql
+--                                              ^^^^^^^^^^ keyword.other.sql - constant
+--                                                         ^ punctuation.section.group.begin.sql
+--                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                           ^ punctuation.section.group.end.sql
+--                                                            ^ punctuation.separator.sequence.sql
+--                                                              ^ meta.table-name.sql
+--                                                                ^^^^^^^^^^^ keyword.other.sql - support.function
+--                                                                            ^ punctuation.section.group.begin.sql
+--                                                                             ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                 ^^^^ constant.language.sql
+--                                                                                     ^ punctuation.section.group.end.sql
+--                                                                                       ^^^^^ keyword.other.sql
+--                                                                                             ^ meta.column-name.sql
+--                                                                                               ^ keyword.operator.comparison.sql
+--                                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                  ^ punctuation.terminator.statement.sql
+
 -- <data type synonyms> (common column names in expressions)
 SELECT character, dec, geography, json, timestamp, vector FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -32690,7 +32728,7 @@ FROM   Person.Person AS p TABLESAMPLE (10 PERCENT) REPEATABLE (123)
 --                                     ^^ meta.number.integer.decimal constant.numeric.value
 --                                        ^^^^^^^ constant.language
 --                                               ^ punctuation.section.group.end
---                                                 ^^^^^^^^^^ constant.language
+--                                                 ^^^^^^^^^^ keyword.other.sql
 --                                                            ^ punctuation.section.group.begin
 --                                                             ^^^ meta.number.integer.decimal constant.numeric.value
 --                                                                ^ punctuation.section.group.end

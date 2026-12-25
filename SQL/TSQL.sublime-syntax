@@ -8780,9 +8780,11 @@ contexts:
         3: punctuation.section.group.end.sql
 
   tsql-maybe-after-tablesample-group:
+    # <repeat clause> ::= REPEATABLE ( <repeat seed> )
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
     - match: \b(?i:repeatable)\b
-      scope: constant.language.sql
-      pop: 1
+      scope: keyword.other.sql
+      set: maybe-group
     - include: else-pop
 
   tsql-maybe-table-sample-group:
