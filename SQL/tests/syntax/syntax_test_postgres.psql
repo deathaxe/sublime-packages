@@ -25581,6 +25581,87 @@ SELECT regexp_instr(string=>'A+', pattern=>'(c.)', start=>1, "N"=>1, endoption=>
 --                                                                                                                         ^^^^^^^ meta.column-name.sql
 --                                                                                                                                  ^^^^^ meta.column-name.sql
 
+-- regexp_* functions with <named argument specification>s in any order
+SELECT regexp_like(string => a, flags => 'i', pattern => 'b+'), regexp_like(pattern := 'c+', string := 'd+'), regexp_replace(e, replacement => '\1', flags => 'g', pattern => '(f)') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                          ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                       ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
+--                                                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                            ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                         ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
+--                                                                                         ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                          ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                                                          ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                                             ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                                                                                 ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                                                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                                                                                               ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                                                                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                                                                                                                                                                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql meta.group.regexp.sql
+--                                                                                                                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                                                                                                                                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                                                                                  ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                                                                                                         ^ - meta.statement
+--                 ^^^^^^ variable.parameter.sql
+--                              ^^^^^ variable.parameter.sql
+--                                    ^^ keyword.operator.assignment.sql
+--                                        ^ string.quoted.single.sql storage.modifier.mode.regexp.sql
+--                                          ^ punctuation.separator.arguments.sql
+--                                            ^^^^^^^ variable.parameter.sql
+--                                                    ^^ keyword.operator.assignment.sql
+--                                                         ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                                          ^^^^^^^ variable.parameter.sql
+--                                                                                  ^^ keyword.operator.assignment.sql
+--                                                                                       ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                                                           ^^^^^^ variable.parameter.sql
+--                                                                                                     ^^^^ string.quoted.single.sql - keyword
+--                                                                                                                              ^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                          ^^ keyword.operator.assignment.sql
+--                                                                                                                                              ^^ string.quoted.single.sql keyword.other.backref-and-recursion.regexp.sql
+--                                                                                                                                                   ^^^^^ variable.parameter.sql
+--                                                                                                                                                         ^^ keyword.operator.assignment.sql
+--                                                                                                                                                             ^ string.quoted.single.sql storage.modifier.mode.regexp.sql
+--                                                                                                                                                                 ^^^^^^^ variable.parameter.sql
+--                                                                                                                                                                             ^ string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+
+-- regexp_* functions with more <named argument specification>s, and another function
+SELECT regexp_substr(subexpr => 1, "N" => 1, start => 1, string => a, flags => 'i', pattern => 'b+'), f(pattern => 'c+', flags => 'i') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                             ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
+--                                                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                  ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                    ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                                     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                 ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                                                     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                                    ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                                                           ^ - meta.statement
+--                   ^^^^^^^ variable.parameter.sql
+--                                 ^^^ variable.parameter.sql
+--                                                                    ^^^^^ variable.parameter.sql
+--                                                                              ^ string.quoted.single.sql storage.modifier.mode.regexp.sql
+--                                                                                  ^^^^^^^ variable.parameter.sql
+--                                                                                               ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                                                                      ^^^^^^^ variable.parameter.sql
+--                                                                                                                 ^^^^ string.quoted.single.sql - keyword
+--                                                                                                                                ^^^ string.quoted.single.sql - storage
+
 -- regexp_replace (incomplete)
 SELECT regexp_replace(a), regexp_replace(a, 'b', ), regexp_replace(a, 'b+' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

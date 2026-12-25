@@ -6378,7 +6378,7 @@ contexts:
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
-        - inside-function-call-argument-list
+        - inside-regexp-function-argument-list
         - maybe-regexp-flags
         - maybe-function-call-argument-separator
         - inside-function-call-argument
@@ -6397,7 +6397,7 @@ contexts:
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
-        - inside-function-call-argument-list
+        - inside-regexp-function-argument-list
         - maybe-regexp-flags
         - maybe-function-call-argument-separator
         - inside-function-call-argument
@@ -6415,7 +6415,7 @@ contexts:
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
-        - inside-function-call-argument-list
+        - inside-regexp-function-argument-list
         - maybe-regexp-flags
         - maybe-function-call-argument-separator
         - inside-function-call-argument
@@ -6437,7 +6437,7 @@ contexts:
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
-        - inside-function-call-argument-list
+        - inside-regexp-function-argument-list
         - maybe-regexp-flags
         - maybe-function-call-argument-separator
         - inside-function-call-argument
@@ -6453,6 +6453,12 @@ contexts:
     - include: named-arguments
     - include: expressions-or-column-names
     - include: reserved-words
+
+  inside-regexp-function-argument-list:
+    # the arguments behind those with a meaning of their own
+    # (PostgreSQL adds named arguments)
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: inside-function-call-argument-list
 
   maybe-function-call-argument-separator:
     # , before the next argument of a function with special arguments

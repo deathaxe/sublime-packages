@@ -5119,7 +5119,7 @@ contexts:
     - match: \(
       scope: meta.group.sql punctuation.section.arguments.begin.sql
       set:
-        - inside-function-call-argument-list
+        - inside-regexp-function-argument-list
         - maybe-regexp-flags
         - maybe-function-call-argument-separator
         - inside-function-call-argument
@@ -5257,6 +5257,33 @@ contexts:
       scope: keyword.other.sql
       set: maybe-other-name
     - include: else-pop
+
+  inside-function-call-argument:
+    - meta_prepend: true
+    - include: pgsql-regexp-named-arguments
+
+  inside-regexp-function-argument-list:
+    - meta_prepend: true
+    - include: pgsql-regexp-named-arguments
+
+  pgsql-regexp-named-arguments:
+    # regexp_like(string => a, flags => 'i', pattern => 'b+'): named arguments take any order
+    # (see <named argument specification>; the contexts of positions leave names alone)
+    - match: \b(?i:flags)\b(?=\s*{{named_argument_operator}})
+      scope: variable.parameter.sql
+      push:
+        - maybe-regexp-flags
+        - maybe-named-argument-operator
+    - match: \b(?i:pattern)\b(?=\s*{{named_argument_operator}})
+      scope: variable.parameter.sql
+      push:
+        - maybe-regexp-string
+        - maybe-named-argument-operator
+    - match: \b(?i:replacement)\b(?=\s*{{named_argument_operator}})
+      scope: variable.parameter.sql
+      push:
+        - maybe-regexp-replacement-string
+        - maybe-named-argument-operator
 
   inside-function-call-argument-list:
     # <function call> ::= <function name> ( [ <argument> , ... ] [ VARIADIC <argument> ] ... )
@@ -6358,14 +6385,9 @@ contexts:
     - meta_append: true
     - include: pgsql-escape-sequences
 
-  maybe-regexp-flags:
-    - meta_prepend: true
-    - include: pgsql-regexp-argument-names
-
   maybe-regexp-replacement-string:
     # see <regexp function>: E'\\1', $$\1$$
     - meta_prepend: true
-    - include: pgsql-regexp-argument-names
     - match: \b((?i:E))({{single_quote}})
       captures:
         1: meta.string.sql storage.type.string.sql
@@ -6393,7 +6415,6 @@ contexts:
 
   maybe-regexp-string:
     - meta_prepend: true
-    - include: pgsql-regexp-argument-names
     # ~ ANY (ARRAY['^a', 'b$']) (see <array comparison>)
     - match: \b{{quantifiers}}\b
       scope: keyword.operator.comparison.sql
@@ -6425,13 +6446,6 @@ contexts:
       push: maybe-regexp-string
     - include: pgsql-regexp-arrays
     - include: expressions-or-column-names
-
-  pgsql-regexp-argument-names:
-    # pattern => 'x', flags := 'i' (see <named argument specification>)
-    - match: \b(?i:flags|pattern|replacement)\b(?=\s*{{named_argument_operator}})
-      scope: variable.parameter.sql
-    - match: '{{named_argument_operator}}'
-      scope: keyword.operator.assignment.sql
 
   regexp-strings:
     # string ~ E'pattern' (see <posix regex match>)
