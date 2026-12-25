@@ -467,6 +467,28 @@ DECLARE @x xml (/* c */ {{ c }});
 --                             ^ punctuation.definition.parens.end.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- <default constraint> ::= DEFAULT <expression> FOR <column name>
+ALTER TABLE t ADD DEFAULT 0 FOR /* c */ {{ a }};
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                      ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                             ^ - meta.statement - meta.interpolation - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^^^ keyword.other.sql
+--                              ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                 ^ comment.block.sql
+--                                   ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                      ^^ meta.column-name.sql punctuation.section.interpolation.begin.test
+--                                         ^ meta.column-name.sql
+--                                           ^^ meta.column-name.sql punctuation.section.interpolation.end.test
+--                                             ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE t DROP <placeholder> , <placeholder>, COLUMN <placeholder> , <placeholder> , INDEX <placeholder> , <placeholder> ; (comments before names)
 ALTER TABLE t DROP /* c */ {{ a }}, /* c */ {{ b }}, COLUMN {{ c }}, /* c */ {{ d }}, INDEX {{ e }}, /* c */ {{ f }};
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table

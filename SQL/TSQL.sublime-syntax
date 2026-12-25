@@ -6113,6 +6113,12 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - meta_prepend: true
     - include: further-add-actions
+    # see <default constraint>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-column-constraint-transact-sql
+    - match: \b(?i:(with)\s+(values))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
     # see <index option clause>
     - include: tsql-with-table-options
 
@@ -8187,7 +8193,22 @@ contexts:
       scope: storage.modifier.tsql
       push: tsql-maybe-column-option-with-clause
     # NOT FOR REPLICATION of the identity property, check and foreign key constraints
-    - include: tsql-for-replication-clauses
+    # <default constraint> ::= DEFAULT <expression> FOR <column name> [ WITH VALUES ]
+    #   (of ALTER TABLE ... ADD)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-column-constraint-transact-sql
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      push: tsql-inside-column-for-clause
+
+  tsql-inside-column-for-clause:
+    # <column for clause> ::= FOR REPLICATION | FOR <column name>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-column-constraint-transact-sql
+    - meta_include_prototype: false
+    - include: comments
+    - include: tsql-replication-modifier
+    - match: (?={{name_begin}})
+      set: expect-column-name
+    - include: else-pop
 
   tsql-maybe-column-option-with-clause:
     - match: \b(?i:with)\b
@@ -9658,6 +9679,8 @@ variables:
     | geometry | hierarchyid | image | int | n?text | real | rowversion
     | smalldatetime | smallint | sql_variant | sysname | time | tinyint
     | uniqueidentifier | xml )
+  table_constraint_begin: |-
+    (?xi: check | default | foreign | primary | unique )
   types_with_optional_number: |-
     (?xi: binary | decimal | money | numeric | n?(?:var)?char | varbinary )
 

@@ -6270,6 +6270,91 @@ ALTER TABLE t ADD CONSTRAINT df DEFAULT 0 FOR a;
 --                                            ^ meta.column-name.sql
 --                                             ^ punctuation.terminator.statement.sql
 
+-- <table constraint> ::= [ CONSTRAINT <constraint name> ] DEFAULT <constant expression> FOR <column name> [ WITH VALUES ]
+ALTER TABLE t ADD CONSTRAINT df DEFAULT 1 FOR b WITH VALUES, DEFAULT (getdate()) FOR c, a int DEFAULT 2 WITH VALUES, d int;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                   ^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                    ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.function-call.sql
+--                                                                           ^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                             ^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                                                        ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^^^^^^ keyword.other.noun.sql
+--                           ^^ meta.constraint-name.sql
+--                              ^^^^^^^ keyword.other.sql
+--                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                        ^^^ keyword.other.sql
+--                                            ^ meta.column-name.sql - variable.other.member.declaration
+--                                              ^^^^ keyword.other.sql
+--                                                   ^^^^^^ keyword.other.sql
+--                                                         ^ punctuation.separator.sequence.sql
+--                                                           ^^^^^^^ keyword.other.sql
+--                                                                   ^ punctuation.section.group.begin.sql
+--                                                                    ^^^^^^^ support.function.scalar.sql
+--                                                                           ^ punctuation.section.arguments.begin.sql
+--                                                                            ^ punctuation.section.arguments.end.sql
+--                                                                             ^ punctuation.section.group.end.sql
+--                                                                               ^^^ keyword.other.sql
+--                                                                                   ^ meta.column-name.sql
+--                                                                                    ^ punctuation.separator.sequence.sql
+--                                                                                      ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                        ^^^ storage.type.sql
+--                                                                                            ^^^^^^^ keyword.other.sql
+--                                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                      ^^^^ keyword.other.sql
+--                                                                                                           ^^^^^^ keyword.other.sql
+--                                                                                                                 ^ punctuation.separator.sequence.sql
+--                                                                                                                   ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                                     ^^^ storage.type.sql
+--                                                                                                                        ^ punctuation.terminator.statement.sql
+
+-- <table constraint> (without name)
+ALTER TABLE t ADD DEFAULT 0 FOR a;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                               ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^^^ keyword.other.sql
+--                              ^ meta.column-name.sql - variable.other.member.declaration
+--                               ^ punctuation.terminator.statement.sql
+
+-- <column for clause> (with comments, incomplete)
+ALTER TABLE t ADD DEFAULT 0 FOR /* c */ a, b int DEFAULT 1 FOR ;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                             ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^^^ keyword.other.sql
+--                              ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                 ^ comment.block.sql
+--                                   ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                      ^ meta.column-name.sql
+--                                       ^ punctuation.separator.sequence.sql
+--                                         ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                           ^^^ storage.type.sql
+--                                               ^^^^^^^ keyword.other.sql
+--                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                         ^^^ keyword.other.sql
+--                                                             ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ADD <column name> <data type> NOT NULL ;
 ALTER TABLE schema.table
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
