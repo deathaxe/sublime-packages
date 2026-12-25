@@ -36773,6 +36773,89 @@ TRUNCATE TABLE t WITH (PARTITIONS (1, 3 TO 5));
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- <compression option> ::= { DATA | XML }_COMPRESSION = <value> [ ON PARTITIONS ( <partition number> | <range> [ , ... ] ) ]
+ALTER TABLE t REBUILD WITH (DATA_COMPRESSION = PAGE ON PARTITIONS (1, 3 TO 5), XML_COMPRESSION = ON ON PARTITIONS (2), a = b);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                    ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                                ^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                ^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                                                                                                   ^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                           ^ - meta.statement - meta.clause.with - meta.group - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^ keyword.other.sql
+--                         ^ punctuation.section.group.begin.sql
+--                          ^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                           ^ keyword.operator.assignment.sql
+--                                             ^^^^ constant.language.tsql
+--                                                  ^^ keyword.other.sql
+--                                                     ^^^^^^^^^^ variable.parameter.sql
+--                                                                ^ punctuation.section.group.begin.sql
+--                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                  ^ punctuation.separator.sequence.sql
+--                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                      ^^ keyword.other.sql
+--                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                          ^ punctuation.section.group.end.sql
+--                                                                           ^ punctuation.separator.sequence.sql
+--                                                                             ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                             ^ keyword.operator.assignment.sql
+--                                                                                               ^^ constant.language.boolean.true.sql
+--                                                                                                  ^^ keyword.other.sql - constant
+--                                                                                                     ^^^^^^^^^^ variable.parameter.sql - support
+--                                                                                                                ^ punctuation.section.group.begin.sql
+--                                                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                  ^ punctuation.section.group.end.sql
+--                                                                                                                   ^ punctuation.separator.sequence.sql
+--                                                                                                                     ^ variable.parameter.sql
+--                                                                                                                       ^ keyword.operator.assignment.sql
+--                                                                                                                         ^ constant.other.sql
+--                                                                                                                          ^ punctuation.section.group.end.sql
+--                                                                                                                           ^ punctuation.terminator.statement.sql
+
+-- <on partitions clause> (with comments, over lines, incomplete)
+ALTER TABLE t REBUILD WITH (XML_COMPRESSION = ON /* c */ ON PARTITIONS
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                    ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^ keyword.other.sql
+--                         ^ punctuation.section.group.begin.sql
+--                          ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                          ^ keyword.operator.assignment.sql
+--                                            ^^ constant.language.boolean.true.sql
+--                                               ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                  ^ comment.block.sql
+--                                                    ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                       ^^ keyword.other.sql
+--                                                          ^^^^^^^^^^ variable.parameter.sql
+  (1), DATA_COMPRESSION = ROW ON PARTITIONS ;
+-- <- meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                          ^ - meta.statement - meta.clause.with - meta.group - meta.table
+--^ punctuation.section.group.begin.sql
+-- ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--  ^ punctuation.section.group.end.sql
+--   ^ punctuation.separator.sequence.sql
+--     ^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                      ^ keyword.operator.assignment.sql
+--                        ^^^ constant.language.tsql
+--                            ^^ keyword.other.sql
+--                               ^^^^^^^^^^ variable.parameter.sql
+--                                          ^ punctuation.terminator.statement.sql
+
 -- TRUNCATE TABLE <table name> WITH ( PARTITIONS ( <partition number expression> ) )  (line breaks)
 TRUNCATE TABLE t WITH
 -- <- meta.statement.truncate.sql keyword.other.verb.sql - meta.clause.with

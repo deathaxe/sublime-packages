@@ -8867,6 +8867,7 @@ contexts:
   tsql-with-simple-option-list:
     - include: pop-before-terminator
     - include: tsql-pop-before-options-end
+    - include: tsql-on-partitions-clauses
     # the first word of an option is its name (or a flag), a following one its value;
     # leading words of multi-word names take none
     - match: \b{{option_name_heads}}\b
@@ -8902,6 +8903,7 @@ contexts:
 
   tsql-maybe-with-group-assignment:
     - include: tsql-with-group
+    - include: tsql-on-partitions-clauses
     - include: onoff-constants
     - include: else-pop
 
@@ -9082,6 +9084,23 @@ contexts:
     - include: comma-separators
     - include: column-names
 
+  tsql-option-groups:
+    # ( <option> [ , ... ] ) of <filespec>, <edition options>, option values and
+    # <option name> ( <option> [ , ... ] )
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: tsql-inside-with-group
+
+  tsql-on-partitions-clauses:
+    # <on partitions clause> ::= ON PARTITIONS ( <partition number> [ , ... ] )
+    #   (of compression options, with ranges)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-index-transact-sql
+    - match: \b(?i:(on)\s+(partitions))\b
+      captures:
+        1: keyword.other.sql
+        2: variable.parameter.sql
+      push: tsql-maybe-partitions-group
+
   tsql-maybe-partitions-group:
     # ( <range> [ , ... ] ) of TRUNCATE TABLE ... PARTITIONS, UPDATE STATISTICS ... RESAMPLE
     # ON PARTITIONS and resource pool AFFINITY
@@ -9095,13 +9114,6 @@ contexts:
     - include: group-end
     - include: tsql-to-keywords
     - include: expressions-except-column-names
-
-  tsql-option-groups:
-    # ( <option> [ , ... ] ) of <filespec>, <edition options>, option values and
-    # <option name> ( <option> [ , ... ] )
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      push: tsql-inside-with-group
 
   tsql-with-other-assignment:
     - include: pop-before-next-item
