@@ -29179,6 +29179,28 @@ SELECT a::int4, b::float8[], bool 't', c::regclass, d::int4multirange, e::pg_lsn
 --                                                                                   ^^^^ storage.type.sql
 --                                                                                            ^^^ storage.type.sql
 
+-- <collation for expression> ::= COLLATION FOR ( <expression> )
+SELECT COLLATION FOR (description) AS c, collation FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                   ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                       ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^ support.function.psql
+--               ^^^ support.function.psql
+--                   ^ punctuation.section.arguments.begin.sql
+--                    ^^^^^^^^^^^ meta.column-name.sql
+--                               ^ punctuation.section.arguments.end.sql
+--                                 ^^ keyword.operator.assignment.as.sql
+--                                    ^ meta.column-name.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^^^^^^^^^ meta.column-name.sql
+--                                                 ^^^^ keyword.other.sql
+--                                                      ^ meta.table-name.sql
+--                                                       ^ punctuation.terminator.statement.sql
+
 -- SELECT <column name> , ... (named like built-in types)
 SELECT name, oid, record, t.name, name(a), internal FROM t WHERE name = 'x';
 -- <- meta.statement.select.sql - meta.function-call

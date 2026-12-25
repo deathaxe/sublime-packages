@@ -5148,6 +5148,13 @@ contexts:
   built-in-scalar-function-calls:
     - meta_prepend: true
     - include: pgsql-xml-function-calls
+    # <collation for expression> ::= COLLATION FOR ( <expression> )
+    # https://www.postgresql.org/docs/current/functions-info.html#FUNCTIONS-INFO-CATALOG-TABLE
+    - match: \b(?i:(collation)\s+(for))(?=\s*\()
+      captures:
+        1: support.function.psql
+        2: support.function.psql
+      push: maybe-function-call-argument-list
     # <substring function> ::=
     #     SUBSTRING ( <expression> { FROM | , } <pattern> [ { FOR | , } <escape character> ] )
     #   | SUBSTRING ( <expression> SIMILAR <pattern> ESCAPE <escape character> ) | ...
