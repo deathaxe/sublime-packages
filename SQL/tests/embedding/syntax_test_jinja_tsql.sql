@@ -1173,7 +1173,7 @@ DROP PROCEDURE p1, /* c */ {{ s }}.p2;
 --^^^ meta.statement.drop.sql - meta.function
 --   ^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
 --             ^^ meta.statement.drop.sql meta.function.identifier.sql
---               ^^^^^^^^^^ meta.statement.drop.sql - meta.function - meta.function.identifier - meta.interpolation
+--               ^^^^^^^^^^ meta.statement.drop.sql - meta.function - meta.interpolation
 --                         ^^^^^^^ meta.statement.drop.sql meta.function.identifier.sql meta.interpolation.test
 --                                ^^^ meta.statement.drop.sql meta.function.identifier.sql - meta.interpolation
 --                                   ^ - meta.statement - meta.function.identifier

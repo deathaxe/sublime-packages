@@ -35325,7 +35325,7 @@ SELECT a FROM t TABLESAMPLE (10 PERCENT; SELECT 1;
 -- <- meta.statement.select.sql - meta.group.tablesample
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.tablesample
 --                          ^^^^^^^^^^^ meta.statement.select.sql meta.group.tablesample.sql
---                                     ^^ - meta.statement - meta.group.tablesample - meta.group
+--                                     ^^ - meta.statement - meta.group
 --                                       ^^^^^^^^ meta.statement.select.sql - meta.group
 --                                               ^ - meta.statement
 --                                     ^ punctuation.terminator.statement.sql
@@ -37492,7 +37492,7 @@ AS
 -- <- meta.clause.with.sql meta.group punctuation.section.group.begin - meta.statement
     SELECT SalesPersonID, SUM(TotalDue) AS TotalSales, YEAR(OrderDate) AS SalesYear
 -- <- meta.clause.with.sql meta.group.sql - meta.statement
---^^ meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement
+--^^ meta.clause.with.sql meta.group.sql - meta.statement
 --  ^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.function-call - meta.statement.select meta.clause.with meta.group meta.statement.select
 --                        ^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.function-call.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.function-call
 --                           ^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.function-call meta.group
@@ -37579,7 +37579,7 @@ AS
 -- <- meta.clause.with.sql meta.group punctuation.section.group.begin - meta.statement
        SELECT BusinessEntityID, SUM(SalesQuota)AS SalesQuota, YEAR(QuotaDate) AS SalesQuotaYear
 -- <- meta.clause.with.sql meta.group.sql - meta.statement
---^^^^^ meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement
+--^^^^^ meta.clause.with.sql meta.group.sql - meta.statement
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.function-call - meta.statement.select meta.clause.with meta.group meta.statement.select
 --                              ^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.function-call.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.function-call
 --                                 ^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.select meta.clause.with meta.group meta.statement.select meta.function-call meta.group
@@ -38081,7 +38081,7 @@ SELECT cte_table.* FROM cte_table
 --  ^ punctuation.section.group.begin.sql
         SELECT
 -- <- meta.clause.with.sql meta.group.sql - meta.statement
---^^^^^^ meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement
+--^^^^^^ meta.clause.with.sql meta.group.sql - meta.statement
 --      ^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.group meta.statement.select
 --      ^^^^^^ keyword.other.verb.sql
             FooID,
@@ -38198,8 +38198,8 @@ SELECT cte_table.* FROM cte_table
 --  ^ meta.clause.with.sql meta.group.sql - meta.statement
 --  ^ punctuation.section.group.end.sql
     SELECT
--- <- meta.clause.with.sql - meta.statement.select - meta.statement
---^^ meta.clause.with.sql - meta.statement.select - meta.statement
+-- <- meta.clause.with.sql - meta.statement
+--^^ meta.clause.with.sql - meta.statement
 --  ^^^^^^ meta.statement.select.sql - meta.clause.with
 --  ^^^^^^ keyword.other.verb.sql
         *

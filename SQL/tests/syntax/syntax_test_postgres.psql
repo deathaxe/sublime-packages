@@ -14085,7 +14085,7 @@ CREATE TABLE t (UNIQUE (a) INCLUDE (b) WITH (fillfactor = 70) USING INDEX TABLES
 --                                    ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group
 --                                     ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql - meta.group meta.group
 --                                          ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
---                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group - meta.clause
+--                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group - meta.clause
 --                                                                                                        ^ - meta.statement - meta.table - meta.group
 --              ^^^^^^ keyword.other.sql
 --                         ^^^^^^^ keyword.other.sql
@@ -14134,9 +14134,9 @@ CREATE TABLE t PARTITION OF p (a WITH OPTIONS NOT NULL, b DEFAULT 1, CHECK (a > 
 -- <- meta.statement.create.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
---                            ^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.clause
+--                            ^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause
 --                               ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
---                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group - meta.clause
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group - meta.clause
 --                                                                         ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
 --                                                                                ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                                                                 ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
@@ -20721,7 +20721,7 @@ INSERT INTO t VALUES (1) RETURNING WITH (OLD AS o, NEW AS n) o.a, n.b;
 --                      ^^^^^^^^^^^ meta.statement.insert.sql - meta.group - meta.clause.with
 --                                 ^^^^^ meta.statement.insert.sql meta.clause.with.sql - meta.group
 --                                      ^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql
---                                                          ^^^^^^^^^ meta.statement.insert.sql - meta.group - meta.clause.with - meta.clause
+--                                                          ^^^^^^^^^ meta.statement.insert.sql - meta.group - meta.clause
 --                                                                   ^ - meta.statement
 --                       ^^^^^^^^^ keyword.other.sql
 --                                 ^^^^ keyword.other.sql

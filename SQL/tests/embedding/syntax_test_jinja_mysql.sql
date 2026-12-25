@@ -1233,7 +1233,7 @@ CREATE TABLE t (a int) PARTITION BY HASH(a) (PARTITION /* c */ {{ p0 }} ENGINE=M
 --             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                    ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                      ^^^ meta.statement.create.sql meta.table.sql meta.group.sql
---                                         ^ meta.statement.create.sql meta.table.sql - meta.group.partitions - meta.group
+--                                         ^ meta.statement.create.sql meta.table.sql - meta.group
 --                                          ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql - meta.interpolation
 --                                                             ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql meta.interpolation.test
 --                                                                     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.partitions.sql - meta.interpolation

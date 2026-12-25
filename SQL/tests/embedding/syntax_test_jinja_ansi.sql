@@ -533,7 +533,7 @@ DROP FUNCTION f ({{ a }}, {{ b }}) CASCADE;
 --                      ^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.interpolation
 --                        ^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql meta.interpolation.test
 --                               ^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.interpolation
---                                ^^^^^^^^ meta.statement.drop.sql - meta.function - meta.function.parameters - meta.group
+--                                ^^^^^^^^ meta.statement.drop.sql - meta.function - meta.group
 --                                        ^ - meta.statement
 --               ^^^^^^^ support.type.sql
 --                      ^ punctuation.separator.sequence.sql

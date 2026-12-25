@@ -1160,7 +1160,7 @@ CREATE AGGREGATE a (int) ({# c #} "sfunc" = f, STYPE = int);
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group
 --                 ^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
---                      ^ meta.statement.create.sql - meta.function - meta.function.parameters - meta.group
+--                      ^ meta.statement.create.sql - meta.function - meta.group
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.function
 --                                                         ^ - meta.statement - meta.group
 --                        ^^^^^^^ comment.block.test
