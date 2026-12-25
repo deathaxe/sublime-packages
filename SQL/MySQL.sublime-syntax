@@ -2459,6 +2459,13 @@ contexts:
       scope: keyword.other.sql
       pop: 1
 
+  with-list-element:
+    - meta_prepend: true
+    # <cycle clause> ::= CYCLE <column name list> RESTRICT
+    # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/common-table-expressions/with
+    - match: \b(?i:restrict)\b
+      scope: keyword.other.sql
+
 ###[ ACCESS CONTROL STATEMENTS ]###############################################
 
   inside-revoke-statement:

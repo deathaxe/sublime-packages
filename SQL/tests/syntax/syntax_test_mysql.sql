@@ -30151,6 +30151,46 @@ WITH x AS (TABLE t) TABLE x;
 --                        ^ meta.table-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- WITH RECURSIVE <query name> AS ( <query expression> ) CYCLE <column name> , <column name> RESTRICT , <query name> AS ( <query expression> ) SELECT * FROM <table name> ;
+WITH RECURSIVE r AS (SELECT 1) CYCLE a, b RESTRICT, q AS (SELECT 2) SELECT * FROM r;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
+-- ^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                  ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                   ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                           ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                                                       ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                                                        ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                                                                ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                                                                 ^ meta.clause.with.sql - meta.statement - meta.group
+--                                                                  ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                                                                 ^ - meta.statement
+-- ^ keyword.other.sql
+--   ^^^^^^^^^ storage.modifier.sql
+--             ^ meta.cte-table-name.sql
+--               ^^ keyword.operator.assignment.as.sql
+--                  ^ punctuation.section.group.begin.sql
+--                   ^^^^^^ keyword.other.verb.sql
+--                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^ punctuation.section.group.end.sql
+--                             ^^^^^ keyword.other.sql
+--                                   ^ meta.column-name.sql
+--                                    ^ punctuation.separator.sequence.sql
+--                                      ^ meta.column-name.sql
+--                                        ^^^^^^^^ keyword.other.sql
+--                                                ^ punctuation.separator.sequence.cte.sql
+--                                                  ^ meta.cte-table-name.sql
+--                                                    ^^ keyword.operator.assignment.as.sql
+--                                                       ^ punctuation.section.group.begin.sql
+--                                                        ^^^^^^ keyword.other.verb.sql
+--                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                ^ punctuation.section.group.end.sql
+--                                                                  ^^^^^^ keyword.other.verb.sql
+--                                                                         ^ constant.other.wildcard.asterisk.sql
+--                                                                           ^^^^ keyword.other.sql
+--                                                                                ^ meta.table-name.sql
+--                                                                                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- XA statements
 -- ----------------------------------------------------------------------------

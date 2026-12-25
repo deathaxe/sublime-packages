@@ -25120,6 +25120,127 @@ WITH RECURSIVE r (id) AS (SELECT 1) CYCLE id SET c TO 'Y' DEFAULT 'N' USING p SE
 --                                                                                          ^ meta.table-name.sql
 --                                                                                           ^ punctuation.terminator.statement.sql
 
+-- WITH RECURSIVE <query name> AS ( <query expression> ) SEARCH DEPTH FIRST BY <column name> , <column name> SET <sequence column>
+--   CYCLE <column name> , <column name> SET <cycle mark column> USING <path column> , <query name> AS ( <query expression> ) SELECT * FROM <table name> ;
+WITH RECURSIVE r AS (SELECT 1) SEARCH DEPTH FIRST BY a, b SET o CYCLE c, d SET e USING p, q AS (SELECT 2) SELECT * FROM r;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
+--^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                  ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                   ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                           ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                                                                                             ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                                                                                              ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                                                                                                      ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                                                                                                       ^ meta.clause.with.sql - meta.statement - meta.group
+--                                                                                                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                                                                                                       ^ - meta.statement
+--^^ keyword.other.sql
+--   ^^^^^^^^^ storage.modifier.sql
+--             ^ meta.cte-table-name.sql
+--               ^^ keyword.operator.assignment.as.sql
+--                  ^ punctuation.section.group.begin.sql
+--                   ^^^^^^ keyword.other.verb.sql
+--                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^ punctuation.section.group.end.sql
+--                             ^^^^^^ keyword.other.sql
+--                                    ^^^^^ keyword.other.sql
+--                                          ^^^^^ keyword.other.sql
+--                                                ^^ keyword.other.sql
+--                                                   ^ meta.column-name.sql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^ meta.column-name.sql
+--                                                        ^^^ keyword.other.verb.sql
+--                                                            ^ meta.column-name.sql
+--                                                              ^^^^^ keyword.other.sql
+--                                                                    ^ meta.column-name.sql
+--                                                                     ^ punctuation.separator.sequence.sql
+--                                                                       ^ meta.column-name.sql
+--                                                                         ^^^ keyword.other.verb.sql
+--                                                                             ^ meta.column-name.sql
+--                                                                               ^^^^^ keyword.other.sql
+--                                                                                     ^ meta.column-name.sql
+--                                                                                      ^ punctuation.separator.sequence.cte.sql
+--                                                                                        ^ meta.cte-table-name.sql
+--                                                                                          ^^ keyword.operator.assignment.as.sql
+--                                                                                             ^ punctuation.section.group.begin.sql
+--                                                                                              ^^^^^^ keyword.other.verb.sql
+--                                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                      ^ punctuation.section.group.end.sql
+--                                                                                                        ^^^^^^ keyword.other.verb.sql
+--                                                                                                               ^ constant.other.wildcard.asterisk.sql
+--                                                                                                                 ^^^^ keyword.other.sql
+--                                                                                                                      ^ meta.table-name.sql
+--                                                                                                                       ^ punctuation.terminator.statement.sql
+
+-- WITH <query name> AS ( <query expression> ) SEARCH DEPTH SELECT * FROM <table name> ; (missing column name)
+WITH q AS (SELECT 1) SEARCH DEPTH SELECT * FROM q;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                  ^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                                ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                               ^ - meta.statement
+--^^ keyword.other.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^^ keyword.other.sql
+--                          ^^^^^ keyword.other.sql
+--                                ^^^^^^ keyword.other.verb.sql
+--                                       ^ constant.other.wildcard.asterisk.sql
+--                                         ^^^^ keyword.other.sql
+--                                              ^ meta.table-name.sql
+--                                               ^ punctuation.terminator.statement.sql
+
+-- WITH <query name> AS ( <query expression> ) SEARCH ; (missing search order)
+WITH q AS (SELECT 1) SEARCH;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                  ^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                         ^ - meta.statement - meta.clause.with
+--^^ keyword.other.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^^ keyword.other.sql
+--                         ^ punctuation.terminator.statement.sql
+
+-- WITH <query name> AS ( <query expression> ) CYCLE SELECT * FROM <table name> ; (missing column name)
+WITH q AS (SELECT 1) CYCLE SELECT * FROM q;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                  ^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--                         ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                        ^ - meta.statement
+--^^ keyword.other.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ punctuation.section.group.end.sql
+--                   ^^^^^ keyword.other.sql
+--                         ^^^^^^ keyword.other.verb.sql
+--                                ^ constant.other.wildcard.asterisk.sql
+--                                  ^^^^ keyword.other.sql
+--                                       ^ meta.table-name.sql
+--                                        ^ punctuation.terminator.statement.sql
+
 -- WITH <query name> AS <table subquery> <insert statement>
 WITH c AS (SELECT 1 AS a) INSERT INTO t SELECT a FROM c;
 -- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group

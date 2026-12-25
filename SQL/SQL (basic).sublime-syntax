@@ -1139,12 +1139,6 @@ contexts:
         - expect-column-name
     - include: else-pop
 
-  maybe-column-name-sequence:
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-column-name
-    - include: else-pop
-
   triggered-action:
     # <triggered when clause> ::= WHEN ( <search condition> )
     # <triggered SQL statement> ::= <statement>
@@ -3732,7 +3726,12 @@ contexts:
       push: inside-cte-search-clause
     - match: \b(?i:set)\b
       scope: keyword.other.verb.sql
-    - match: \b(?i:cycle|default|to|using)\b
+    - match: \b(?i:cycle)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-column-name-sequence
+        - expect-column-name
+    - match: \b(?i:default|to|using)\b
       scope: keyword.other.sql
       push: maybe-group
     # any other bracket starts the query following the <with clause>
@@ -3754,7 +3753,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#recursive-search-order
     - match: \b(?i:breadth|depth|first)\b
       scope: keyword.other.sql
-    - include: maybe-by-keyword
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-column-name-sequence
+        - expect-column-name
+    - include: else-pop
 
   maybe-cte-query-group:
     # AS <query expression group> (see <with list element>)
@@ -9773,18 +9777,6 @@ contexts:
     - meta_content_scope: meta.column-name.sql variable.other.member.declaration.sql
     - include: maybe-further-identifier
 
-  expect-column-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [column-name-meta, table-qualified-identifier]
-
-  column-name-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.column-name.sql
-    - include: maybe-further-identifier
-
   expect-constraint-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
@@ -10068,6 +10060,24 @@ contexts:
   index-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.index-name.sql
+    - include: maybe-further-identifier
+
+  maybe-column-name-sequence:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: expect-column-name
+    - include: else-pop
+
+  expect-column-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set: [column-name-meta, table-qualified-identifier]
+
+  column-name-meta:
+    - meta_include_prototype: false
+    - meta_content_scope: meta.column-name.sql
     - include: maybe-further-identifier
 
   maybe-database-name-list:
