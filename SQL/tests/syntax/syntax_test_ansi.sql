@@ -17605,6 +17605,27 @@ SELECT a SIMILAR TO CONCAT('b\+', c) ESCAPE '\', d SIMILAR TO UPPER('e^*') ESCAP
 --                                                                                                              ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
 --                                                                                                                  ^^^^^^ keyword.operator.comparison.sql
 
+-- <similar predicate> with adjacent string literals, which are one <pattern>
+SELECT a SIMILAR TO 'b+' 'c*' = '%', d SIMILAR TO e || 'f?' 'g_' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                  ^^^^ meta.statement.select.sql meta.string.like.sql
+--                      ^ meta.statement.select.sql - meta.string
+--                       ^^^^ meta.statement.select.sql meta.string.like.sql
+--                           ^^^ meta.statement.select.sql - meta.string
+--                              ^^^ meta.statement.select.sql meta.string.sql
+--                                 ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                     ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                         ^ meta.statement.select.sql - meta.string
+--                                                          ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                              ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                     ^ - meta.statement
+--                    ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                         ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                            ^ keyword.operator.comparison.sql
+--                              ^^^ string.quoted.single.sql - constant
+--                                                            ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+
 -- (other operators end the <pattern>)
 SELECT a SIMILAR TO 'x%' = b || '%', a SIMILAR TO ('x%') = b || '%', c FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
@@ -22818,6 +22839,54 @@ SELECT a LIKE CONCAT(), b LIKE CONCAT AND '%', c LIKE CONCAT('%', d;
 --                                                            ^ string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                                                ^ meta.column-name.sql
 --                                                                 ^ punctuation.terminator.statement.sql
+
+-- <like predicate>s and <regex like predicate> with adjacent string literals, which are one <pattern>
+SELECT a LIKE 'b%' 'c_' N'd%', e LIKE_REGEX 'f+' 'g*', h LIKE i || 'j%' 'k_' = '%', l LIKE 'm%' || '_' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^ meta.statement.select.sql meta.string.like.sql
+--                ^ meta.statement.select.sql - meta.string
+--                 ^^^^ meta.statement.select.sql meta.string.like.sql
+--                     ^ meta.statement.select.sql - meta.string
+--                      ^^^^^ meta.statement.select.sql meta.string.sql
+--                           ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                          ^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                              ^ meta.statement.select.sql - meta.string
+--                                               ^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                                   ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                 ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                     ^ meta.statement.select.sql - meta.string
+--                                                                      ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                          ^^^ meta.statement.select.sql - meta.string
+--                                                                             ^^^ meta.statement.select.sql meta.string.sql
+--                                                                                ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                         ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                             ^^^^ meta.statement.select.sql - meta.string
+--                                                                                                 ^^^ meta.statement.select.sql meta.string.like.sql
+--                                                                                                    ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                           ^ - meta.statement
+--              ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                   ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                            ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                 ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                                        ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                                                           ^ keyword.operator.comparison.sql
+--                                                                             ^^^ string.quoted.single.sql - constant
+
+-- <like predicate> with a <character string literal> continued on the next line
+SELECT a LIKE '%b'
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^ meta.statement.select.sql meta.string.like.sql
+--             ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+    'c_' FROM t;
+-- <- meta.statement.select.sql - meta.string
+--^^ meta.statement.select.sql - meta.string
+--  ^^^^ meta.statement.select.sql meta.string.like.sql
+--      ^^^^^^^ meta.statement.select.sql - meta.string
+--             ^ - meta.statement
+--    ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--       ^^^^ keyword.other.sql
 
 -- SELECT * FROM <table name> JOIN <table name> USING (incomplete) ; SELECT <column name> FROM <table name>
 SELECT * FROM a JOIN b USING; SELECT c FROM d;

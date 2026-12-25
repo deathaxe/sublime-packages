@@ -26966,6 +26966,26 @@ SELECT a LIKE concat('%', VARIADIC b), c ILIKE lower(E'D\\_%'), e ~ concat('^', 
 --                                                                                                        ^ meta.column-name.sql
 --                                                                                                             ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
 
+-- <posix regex match> with a <string constant> continued on the next line
+SELECT a ~ '^(b|c)'
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^ meta.statement.select.sql - meta.string
+--         ^^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--           ^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.group.regexp.sql
+--                ^ meta.statement.select.sql meta.string.regexp.sql - meta.group.regexp
+--          ^ string.quoted.single.sql keyword.control.anchor.regexp.sql
+--             ^ string.quoted.single.sql keyword.operator.alternation.regexp.sql
+    'd+$', e FROM t;
+-- <- meta.statement.select.sql - meta.string
+--^^ meta.statement.select.sql - meta.string
+--  ^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--       ^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                 ^ - meta.statement
+--    ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--     ^ string.quoted.single.sql keyword.control.anchor.regexp.sql
+--       ^ punctuation.separator.sequence.sql
+--         ^ meta.column-name.sql
+
 -- <similar predicate> with a <type cast> or <concatenation> as <pattern>
 SELECT * FROM t WHERE a SIMILAR TO p::text ESCAPE '!' AND b SIMILAR TO 'x\d' || c ESCAPE '#';
 -- <- meta.statement.select.sql keyword.other.verb.sql

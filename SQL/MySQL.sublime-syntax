@@ -5834,10 +5834,14 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/regexp.html#regexp-syntax
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set: inside-regexp-escape-string
+      set:
+        - maybe-adjacent-regexp-string
+        - inside-regexp-escape-string
     - match: '{{double_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set: mysql-inside-double-quoted-regexp-string
+      set:
+        - maybe-adjacent-regexp-string
+        - mysql-inside-double-quoted-regexp-string
 
   mysql-inside-double-quoted-regexp-string:
     - meta_include_prototype: false
@@ -6309,6 +6313,8 @@ variables:
 
 ###[ LITERALS ]################################################################
 
+  # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html
+  adjacent_string_begin: '{{pattern_string_begin}}'
   # _<character set name> before a string literal
   # https://dev.mysql.com/doc/refman/26.10/en/charset-introducer.html
   # (a list, as _<name> may be a column name before an alias)

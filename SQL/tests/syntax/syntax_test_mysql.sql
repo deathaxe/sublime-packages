@@ -22841,6 +22841,27 @@ SELECT a LIKE LOWER('b%'), c LIKE UPPER('d\_') ESCAPE '\\', e LIKE LOWER("f%") E
 --                                                                 ^^^^^ support.function.string.sql
 --                                                                         ^ string.quoted.double.sql constant.other.wildcard.percent.sql
 
+-- <like predicate> with adjacent string literals, which are one <pattern>, and a <column alias>
+SELECT a LIKE 'b%' "c_" 'd%' AS e, f LIKE "g%" 'h_', i LIKE j 'k' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^ meta.statement.select.sql meta.string.like.sql
+--                ^ meta.statement.select.sql - meta.string
+--                 ^^^^ meta.statement.select.sql meta.string.like.sql
+--                     ^ meta.statement.select.sql - meta.string
+--                      ^^^^ meta.statement.select.sql meta.string.like.sql
+--                          ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                        ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                            ^ meta.statement.select.sql - meta.string
+--                                             ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                      ^ - meta.statement
+--                   ^ string.quoted.double.sql constant.other.wildcard.underscore.sql
+--                        ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                              ^ meta.alias.column.sql
+--                                               ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                                            ^^^ meta.alias.column.sql - string
+
 -- <like predicate> with a double-quoted <pattern> and an <escape character> other than the backslash
 SELECT a LIKE "#x!_\\_\n" ESCAPE '!', b LIKE "it\"s ""5|%" ESCAPE "|", c LIKE 'it\'s 5$%' ESCAPE "$", d LIKE "e!_" ESCAPE '#' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -25876,12 +25897,14 @@ SELECT a + 'b' + c 'd', a = 'e', a REGEXP 'f', a RLIKE 'g', a XOR 'h', a AND NOT
 --                                                                                          ^^^ string.quoted.single.sql - meta.alias
 --                                                                                                    ^^^ string.quoted.double.sql - meta.alias
 
--- SELECT <predicate> <string quoted column alias> , ...
+-- SELECT <predicate> <string quoted column alias> , ... (adjacent strings are one literal)
 SELECT a LIKE 'b' 'c', a SOUNDS LIKE 'd', a IN ('e') 'f', a BETWEEN 'g' AND 'h', a IS NULL 'i', a DIV 'j', a->'$.k' 'l';
 -- <- meta.statement.select.sql - meta.string - meta.group
 -- ^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.group
 --            ^^^ meta.statement.select.sql meta.string.like.sql - meta.group
---               ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.group
+--               ^ meta.statement.select.sql - meta.string - meta.group
+--                ^^^ meta.statement.select.sql meta.string.like.sql - meta.group
+--                   ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.group
 --                                   ^^^ meta.statement.select.sql meta.string.sql - meta.group
 --                                      ^^^^^^^ meta.statement.select.sql - meta.string - meta.group
 --                                             ^ meta.statement.select.sql meta.group.sql - meta.string
@@ -25898,7 +25921,7 @@ SELECT a LIKE 'b' 'c', a SOUNDS LIKE 'd', a IN ('e') 'f', a BETWEEN 'g' AND 'h',
 --                                                                                                                 ^^^^ meta.statement.select.sql - meta.string
 --                                                                                                                     ^ - meta.statement
 --            ^^^ string.quoted.single.sql
---                ^^^ meta.alias.column.sql - string
+--                ^^^ string.quoted.single.sql - meta.alias
 --                       ^^^^^^ keyword.operator.comparison.sql
 --                                   ^^^ string.quoted.single.sql - meta.alias
 --                                              ^^^ string.quoted.single.sql - meta.alias
@@ -26593,6 +26616,26 @@ SELECT a REGEXP CONCAT('^', b, LOWER('C+')) 'd', e RLIKE f 'g', REGEXP_LIKE(h, C
 --                                                                             ^^^^^^ support.function.sql
 --                                                                                         ^ string.quoted.single.sql keyword.control.anchor.regexp.sql
 --                                                                                               ^ string.quoted.single.sql storage.modifier.mode.regexp.sql
+
+-- <regexp predicate> with adjacent string literals, which are one <pattern>
+SELECT a REGEXP 'b+' "c+" 'd+' AS e, f RLIKE "g+" 'h+' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--              ^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                  ^ meta.statement.select.sql - meta.string
+--                   ^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                       ^ meta.statement.select.sql - meta.string
+--                        ^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                            ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                           ^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                               ^ meta.statement.select.sql - meta.string
+--                                                ^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                                    ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                           ^ - meta.statement
+--                     ^ string.quoted.double.sql keyword.operator.quantifier.regexp.sql
+--                          ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                ^ meta.alias.column.sql
+--                                                  ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
 
 -- REGEXP_LIKE ( <expression> , <pattern> [ , <match type> ] )
 SELECT REGEXP_LIKE(a, '^x+', 'ci'), regexp_like(lower(b), "y|z", "m") FROM t;

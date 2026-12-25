@@ -6396,7 +6396,7 @@ contexts:
     - include: pgsql-regexp-escape-strings
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set: [inside-regexp-string, pgsql-maybe-regexp-prefix]
+      set: [maybe-adjacent-regexp-string, inside-regexp-string, pgsql-maybe-regexp-prefix]
 
   regexp-content:
     - meta_prepend: true

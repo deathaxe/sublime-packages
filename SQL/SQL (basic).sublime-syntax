@@ -8195,6 +8195,7 @@ contexts:
     - match: (?={{pattern_string_begin}})
       push:
         - maybe-pattern-concatenation
+        - maybe-adjacent-pattern-string
         - maybe-like-string
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -8238,6 +8239,14 @@ contexts:
         2: support.function.string.sql
         3: meta.group.sql punctuation.section.arguments.begin.sql
       push: inside-like-function-argument-list
+
+  maybe-adjacent-pattern-string:
+    # 'x%' 'y_': adjacent string literals are one (pop: 2 drops maybe-pattern-concatenation,
+    # too: the <pattern> goes on)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-string-literal
+    - match: (?={{adjacent_string_begin}})
+      pop: 2
+    - include: else-pop
 
   maybe-like-string:
     # a string literal holding a <like predicate> pattern, without ESCAPE clause
@@ -8661,6 +8670,7 @@ contexts:
     - match: (?={{pattern_string_begin}})
       push:
         - maybe-pattern-concatenation
+        - maybe-adjacent-pattern-string
         - maybe-similar-string
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -10710,7 +10720,9 @@ contexts:
       scope: meta.string.regexp.sql storage.type.string.sql
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
-      set: inside-regexp-string
+      set:
+        - maybe-adjacent-regexp-string
+        - inside-regexp-string
 
   inside-regexp-string:
     # the content of a string literal holding a regular expression, in which a
@@ -10848,6 +10860,12 @@ contexts:
         2: punctuation.definition.set.begin.regexp.sql
         3: keyword.operator.logical.regexp.sql
       push: inside-regexp-set
+
+  maybe-adjacent-regexp-string:
+    # 'x+' 'y+' (see maybe-adjacent-pattern-string)
+    - match: (?={{adjacent_string_begin}})
+      set: maybe-regexp-string
+    - include: else-pop
 
 ###[ LITERAL STRINGS ]#########################################################
 
@@ -11765,6 +11783,8 @@ variables:
 
 ###[ LITERALS ]################################################################
 
+  # what goes on with the string literal before it
+  adjacent_string_begin: '{{single_quote}}'
   # numeric literals (SQL:2023 non-decimal integers, underscores between digits)
   binary_digits: (?:_?[01])+
   binary_integer_prefix: 0[bB]
