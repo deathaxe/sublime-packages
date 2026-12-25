@@ -26,11 +26,13 @@ SELECT a FROM {{ s }}.{{ t }}_v2 WHERE 1;
 SELECT a FROM {% if x %} t {% endif %};
 -- <- meta.statement.select.sql - meta.tag
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.tag
---            ^^^^^^^^^^ meta.statement.select.sql meta.tag.test - meta.table-name
+--            ^^^^^^^^^^ meta.statement.select.sql meta.tag.test
 --                      ^^^ meta.statement.select.sql - meta.tag
---                         ^^^^^^^^^^^ meta.statement.select.sql meta.tag.test - meta.table-name - meta.alias
+--                         ^^^^^^^^^^^ meta.statement.select.sql meta.tag.test
 --                                    ^ - meta.statement - meta.tag
+--            ^^^^^^^^^^ - meta.table-name
 --                       ^ meta.table-name.sql
+--                         ^^^^^^^^^^^ - meta.table-name - meta.alias
 
 -- tags around a LIKE pattern
 SELECT a FROM t WHERE b LIKE {% if x %} 'a!%' {% endif %} ESCAPE '!';
@@ -207,27 +209,31 @@ CREATE TABLE {{ t }} ({{ a }} INT DEFAULT 1, {{ b }} CHAR(1) NOT NULL, c VARCHAR
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^ meta.statement.create.sql meta.table.sql - meta.interpolation
 --           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.interpolation.test
---                  ^ meta.statement.create.sql meta.table.sql - meta.group - meta.interpolation
+--                  ^ meta.statement.create.sql meta.table.sql - meta.interpolation - meta.group
 --                   ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
 --                    ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
 --                           ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
 --                                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
---                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
---                                                                               ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
---                                                                                      ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                  ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.parens
+--                                                       ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.interpolation
+--                                                          ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.interpolation
+--                                                                              ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.interpolation
+--                                                                               ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql meta.interpolation.test
+--                                                                                      ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.interpolation
+--                                                                                       ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.interpolation
 --                                                                                           ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
 --                                                                                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
 --                                                                                                   ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
 --                                                                                                             ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
---                                                                                                                       ^ - meta.statement - meta.group - meta.table
+--                                                                                                                       ^ - meta.statement - meta.table - meta.group
 --           ^^^^^^^ entity.name.struct.table.sql
 --                   ^ punctuation.section.group.begin.sql
 --                    ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                            ^^^ storage.type.sql
 --                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                   ^^^^ storage.type.sql
---                                                                               ^^^^^^^ storage.type.sql meta.parens.sql
---                                                                                      ^ storage.type.sql meta.parens.sql punctuation.definition.parens.end.sql
+--                                                                               ^^^^^^^ storage.type.sql
+--                                                                                      ^ storage.type.sql punctuation.definition.parens.end.sql
 --                                                                                           ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                                   ^^^^^^^^^^ support.type.sql
 --                                                                                                              ^^^ keyword.operator.logical.sql
@@ -628,13 +634,15 @@ SELECT * FROM GRAPH_TABLE (g MATCH (a) ONE ROW PER VERTEX (/* c */ {{ v }}) COLU
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
+--                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
 --                                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.interpolation
 --                                                                 ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.interpolation.test
 --                                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.interpolation
---                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
 --                                                                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
 --                                                                                         ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                              ^ - meta.statement
 --                                                                 ^^^^^^^ variable.other.graph.sql
@@ -982,31 +990,32 @@ CREATE /* c */ TABLE /* c */ {{ t }} /* c */ OF /* c */ {{ u }} ({{ a }} /* c */
 
 -- CREATE CAST (<placeholder> AS <placeholder>) WITH FUNCTION <placeholder> (<placeholder>) AS ASSIGNMENT; (comments before names)
 CREATE CAST (/* c */ {{ t1 }} AS /* c */ {{ t2 }}) WITH FUNCTION /* c */ {{ f }} (/* c */ {{ t1 }}) AS ASSIGNMENT;
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.group
---^^^^^^^^^^ meta.statement.create.sql - meta.group
---          ^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.interpolation
---                   ^^^^^^^^ meta.statement.create.sql meta.group.sql meta.interpolation.test
---                           ^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.interpolation
---                                       ^^^^^^^^ meta.statement.create.sql meta.group.sql meta.interpolation.test
---                                               ^ meta.statement.create.sql meta.group.sql - meta.interpolation
---                                                ^ meta.statement.create.sql - meta.clause.with - meta.group
---                                                 ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql - meta.interpolation
---                                                                       ^^^^^^^ meta.statement.create.sql meta.clause.with.sql meta.interpolation.test
---                                                                              ^ meta.statement.create.sql meta.clause.with.sql - meta.group - meta.interpolation
---                                                                               ^^^^^^^^^ meta.statement.create.sql meta.clause.with.sql meta.group.sql - meta.interpolation
---                                                                                        ^^^^^^^^ meta.statement.create.sql meta.clause.with.sql meta.group.sql meta.interpolation.test
---                                                                                                ^ meta.statement.create.sql meta.clause.with.sql meta.group.sql - meta.interpolation
---                                                                                                 ^ meta.statement.create.sql meta.clause.with.sql - meta.group
---                                                                                                  ^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with
---                                                                                                               ^ - meta.statement
---                   ^^^^^^^^ meta.cast.sql support.type.sql
---                            ^^ meta.cast.sql keyword.operator.assignment.as.sql
---                                       ^^^^^^^^ meta.cast.sql support.type.sql
---                                               ^ meta.cast.sql punctuation.section.group.end.sql
---                                                                       ^^^^^^^ meta.cast.sql meta.procedure-name.sql
---                                                                               ^ meta.cast.sql punctuation.section.group.begin.sql
---                                                                                        ^^^^^^^^ meta.cast.sql support.type.sql
---                                                                                                ^ meta.cast.sql punctuation.section.group.end.sql
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.cast - meta.group
+--^^^^^ meta.statement.create.sql - meta.cast - meta.group
+--     ^^^^^ meta.statement.create.sql meta.cast.sql - meta.group
+--          ^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.group.sql - meta.interpolation
+--                   ^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.group.sql meta.interpolation.test
+--                           ^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.group.sql - meta.interpolation
+--                                       ^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.group.sql meta.interpolation.test
+--                                               ^ meta.statement.create.sql meta.cast.sql meta.group.sql - meta.interpolation
+--                                                ^ meta.statement.create.sql meta.cast.sql - meta.group - meta.clause.with
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql - meta.interpolation
+--                                                                       ^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql meta.interpolation.test
+--                                                                              ^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql - meta.interpolation - meta.group
+--                                                                               ^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql meta.group.sql - meta.interpolation
+--                                                                                        ^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql meta.group.sql meta.interpolation.test
+--                                                                                                ^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql meta.group.sql - meta.interpolation
+--                                                                                                 ^ meta.statement.create.sql meta.cast.sql meta.clause.with.sql - meta.group
+--                                                                                                  ^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql - meta.clause.with
+--                                                                                                               ^ - meta.statement - meta.cast
+--                   ^^^^^^^^ support.type.sql
+--                            ^^ keyword.operator.assignment.as.sql
+--                                       ^^^^^^^^ support.type.sql
+--                                               ^ punctuation.section.group.end.sql
+--                                                                       ^^^^^^^ meta.procedure-name.sql
+--                                                                               ^ punctuation.section.group.begin.sql
+--                                                                                        ^^^^^^^^ support.type.sql
+--                                                                                                ^ punctuation.section.group.end.sql
 
 -- CREATE FUNCTION f () RETURNS TABLE ( <placeholder> INT) RETURN TABLE ( SELECT 1); (comments before names)
 CREATE FUNCTION f ( ) RETURNS TABLE ( /* c */ {{ a }} INT ) RETURN TABLE ( SELECT 1 ) ;
@@ -1064,33 +1073,35 @@ CREATE PROCEDURE p (OUT /* c */ {{ a }} INTEGER) SET a = 1;
 
 -- CREATE PROPERTY GRAPH <placeholder> VERTEX TABLES (<placeholder> KEY LABEL <placeholder>); (comments before names)
 CREATE PROPERTY GRAPH /* c */ {{ g }} VERTEX TABLES (/* c */ {{ a }} KEY LABEL /* c */ {{ l }});
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.interpolation
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.interpolation
---                            ^^^^^^^ meta.statement.create.sql meta.interpolation.test
---                                   ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.group - meta.interpolation
---                                                  ^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.interpolation
---                                                           ^^^^^^^ meta.statement.create.sql meta.group.sql meta.interpolation.test
---                                                                  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.interpolation
---                                                                                     ^^^^^^^ meta.statement.create.sql meta.group.sql meta.interpolation.test
---                                                                                            ^ meta.statement.create.sql meta.group.sql - meta.interpolation
---                                                                                             ^ - meta.statement - meta.group
---                            ^^^^^^^ meta.graph.sql entity.name.struct.other.sql
---                                    ^^^^^^ meta.graph.sql keyword.other.noun.sql
---                                                           ^^^^^^^ meta.graph.sql meta.table-name.sql
---                                                                   ^^^ meta.graph.sql keyword.other.sql
---                                                                                     ^^^^^^^ meta.graph.sql entity.name.label.sql
---                                                                                            ^ meta.graph.sql punctuation.section.group.end.sql
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.graph - meta.interpolation
+--^^^^^ meta.statement.create.sql - meta.graph - meta.interpolation
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.interpolation
+--                            ^^^^^^^ meta.statement.create.sql meta.graph.sql meta.interpolation.test
+--                                   ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.interpolation - meta.group
+--                                                  ^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql - meta.interpolation
+--                                                           ^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql meta.interpolation.test
+--                                                                  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql - meta.interpolation
+--                                                                                     ^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql meta.interpolation.test
+--                                                                                            ^ meta.statement.create.sql meta.graph.sql meta.group.sql - meta.interpolation
+--                                                                                             ^ - meta.statement - meta.graph - meta.group
+--                            ^^^^^^^ entity.name.struct.other.sql
+--                                    ^^^^^^ keyword.other.noun.sql
+--                                                           ^^^^^^^ meta.table-name.sql
+--                                                                   ^^^ keyword.other.sql
+--                                                                                     ^^^^^^^ entity.name.label.sql
+--                                                                                            ^ punctuation.section.group.end.sql
 
 -- CREATE PROPERTY GRAPH g EDGE TABLES (e SOURCE KEY REFERENCES a DESTINATION <placeholder>); (comments before names)
 CREATE PROPERTY GRAPH g EDGE TABLES (e SOURCE KEY REFERENCES a DESTINATION /* c */ {{ b }});
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.group
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.group
---                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql - meta.interpolation
---                                                                                 ^^^^^^^ meta.statement.create.sql meta.group.sql meta.interpolation.test
---                                                                                        ^ meta.statement.create.sql meta.group.sql - meta.interpolation
---                                                                                         ^ - meta.statement - meta.group
---                                                                                 ^^^^^^^ meta.graph.sql meta.table-name.sql
---                                                                                        ^ meta.graph.sql punctuation.section.group.end.sql
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.graph - meta.group
+--^^^^^ meta.statement.create.sql - meta.graph - meta.group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql - meta.interpolation
+--                                                                                 ^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql meta.interpolation.test
+--                                                                                        ^ meta.statement.create.sql meta.graph.sql meta.group.sql - meta.interpolation
+--                                                                                         ^ - meta.statement - meta.graph - meta.group
+--                                                                                 ^^^^^^^ meta.table-name.sql
+--                                                                                        ^ punctuation.section.group.end.sql
 
 -- CREATE TABLE t (s DATE, e DATE, PERIOD FOR <placeholder> (s, e)); (comments before names)
 CREATE TABLE t (s DATE, e DATE, PERIOD FOR /* c */ {{ p }} (s, e));
@@ -1124,25 +1135,27 @@ CREATE TABLE t OF u (/* c */ {{ a }} WITH OPTIONS, CONSTRAINT c CHECK (a > 0));
 
 -- CREATE TRANSLATION t FOR a TO b FROM <placeholder>; (comments before names)
 CREATE TRANSLATION t FOR a TO b FROM /* c */ {{ f }};
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.interpolation
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.interpolation
---                                           ^^^^^^^ meta.statement.create.sql meta.interpolation.test
---                                                  ^ - meta.statement - meta.interpolation
---                                           ^^^^^^^ meta.translation.sql meta.other-name.sql
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.translation - meta.interpolation
+--^^^^^ meta.statement.create.sql - meta.translation - meta.interpolation
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.translation.sql - meta.interpolation
+--                                           ^^^^^^^ meta.statement.create.sql meta.translation.sql meta.interpolation.test
+--                                                  ^ - meta.statement - meta.translation - meta.interpolation
+--                                           ^^^^^^^ meta.other-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- CREATE TRIGGER tr BEFORE DELETE ON t REFERENCING OLD <placeholder> FOR EACH ROW WHEN (o.a > 0) SET o.a = 0; (comments before names)
 CREATE TRIGGER tr BEFORE DELETE ON t REFERENCING OLD /* c */ {{ o }} FOR EACH ROW WHEN (o.a > 0) SET o.a = 0;
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.interpolation
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.interpolation
---                                                           ^^^^^^^ meta.statement.create.sql meta.interpolation.test
---                                                                  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.group - meta.interpolation
---                                                                                     ^^^^^^^^^ meta.statement.create.sql meta.group.sql
---                                                                                              ^ meta.statement.create.sql - meta.statement.set - meta.group
---                                                                                               ^^^^^^^^^^^ meta.statement.create.sql meta.statement.set.sql
---                                                                                                          ^ - meta.statement
---                                                           ^^^^^^^ meta.trigger.sql variable.other.sql
---                                                                   ^^^ meta.trigger.sql keyword.other.sql
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.trigger - meta.interpolation
+--^^^^^ meta.statement.create.sql - meta.trigger - meta.interpolation
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.interpolation
+--                                                           ^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.interpolation.test
+--                                                                  ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.interpolation - meta.group
+--                                                                                     ^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.group.sql
+--                                                                                              ^ meta.statement.create.sql meta.trigger.sql - meta.group - meta.statement.set
+--                                                                                               ^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.set.sql
+--                                                                                                          ^ - meta.statement - meta.trigger
+--                                                           ^^^^^^^ variable.other.sql
+--                                                                   ^^^ keyword.other.sql
 
 -- DEALLOCATE PREPARE <placeholder>; (comments before names)
 DEALLOCATE PREPARE /* c */ {{ s }} ;
@@ -1197,13 +1210,15 @@ DISCONNECT /* c */ {{ c1 }} ;
 
 -- DROP TRANSFORMS <placeholder> FOR t1 RESTRICT; (comments before names)
 DROP TRANSFORMS /* c */ {{ g }} FOR t1 RESTRICT;
--- <- meta.statement.drop.sql keyword.other.verb.sql - meta.interpolation
---^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.interpolation
---                      ^^^^^^^ meta.statement.drop.sql meta.interpolation.test
---                             ^^^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.interpolation
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.transform - meta.interpolation
+--^^^ meta.statement.drop.sql - meta.transform - meta.interpolation
+--   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.transform.sql - meta.interpolation
+--                      ^^^^^^^ meta.statement.drop.sql meta.transform.sql meta.interpolation.test
+--                             ^^^^^^^^ meta.statement.drop.sql meta.transform.sql - meta.interpolation
+--                                     ^^^^^^^^ meta.statement.drop.sql - meta.transform - meta.interpolation
 --                                             ^ - meta.statement
---                      ^^^^^^^ meta.transform.sql meta.group-name.sql
---                              ^^^ meta.transform.sql keyword.other.sql
+--                      ^^^^^^^ meta.group-name.sql
+--                              ^^^ keyword.other.sql
 
 -- EXECUTE <placeholder> USING CURRENT_TRANSFORM_GROUP_FOR_TYPE <placeholder>.b, c; (comments before names)
 EXECUTE /* c */ {{ s }} USING CURRENT_TRANSFORM_GROUP_FOR_TYPE /* c */ {{ a }}.b, c;
@@ -1320,29 +1335,36 @@ SELECT * FROM GRAPH_TABLE (g MATCH (/* c */ {{ a }} IS "Person") COLUMNS (a.id))
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
---                                          ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
---                                                 ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.interpolation
+--                                 ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.interpolation
+--                                          ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql meta.interpolation.test
+--                                                 ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.interpolation
+--                                                              ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.group meta.group - meta.interpolation
 --                                                                       ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
 --                                                                              ^ - meta.statement - meta.function-call - meta.group
---                                          ^^^^^^^ meta.graph.vertex.sql variable.other.graph.sql
---                                                  ^^ meta.graph.vertex.sql keyword.operator.comparison.sql
+--                                          ^^^^^^^ variable.other.graph.sql
+--                                                  ^^ keyword.operator.comparison.sql
 
 -- SELECT * FROM GRAPH_TABLE (g MATCH ALL SHORTEST (a)-[<placeholder>]->+(b) COLUMNS (a.id)) AS gt; (comments before names)
 SELECT * FROM GRAPH_TABLE (g MATCH ALL SHORTEST (a)-[/* c */ {{ e }}]->+(b) COLUMNS (a.id)) AS gt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
---                                                           ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
---                                                                  ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.interpolation
+--                                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge - meta.interpolation
+--                                                 ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.interpolation - meta.graph.vertex
+--                                                           ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql meta.interpolation.test
+--                                                                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.interpolation
+--                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex - meta.interpolation
+--                                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.interpolation
+--                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.group meta.group - meta.interpolation
 --                                                                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
 --                                                                                         ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                               ^ - meta.statement
---                                                           ^^^^^^^ meta.graph.edge.sql variable.other.graph.sql
---                                                                  ^ meta.graph.edge.sql punctuation.section.brackets.end.sql
+--                                                           ^^^^^^^ variable.other.graph.sql
+--                                                                  ^ punctuation.section.brackets.end.sql
 
 -- SELECT * FROM t MATCH_RECOGNIZE (PATTERN (<placeholder>) SUBSET where = (a) DEFINE where AS b > 1); (comments before names)
 SELECT * FROM t MATCH_RECOGNIZE (PATTERN (/* c */ {{ a }}) SUBSET where = (a) DEFINE where AS b > 1);
@@ -1466,21 +1488,23 @@ CREATE PROCEDURE p ({# c #} OUT a INTEGER) SET a = 1;
 
 -- CREATE PROPERTY GRAPH g EDGE TABLES (e SOURCE KEY REFERENCES a DESTINATION b); (template comment)
 CREATE PROPERTY GRAPH g EDGE TABLES (e SOURCE {# c #} KEY REFERENCES a DESTINATION b);
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.group
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.group
---                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.group.sql
---                                                                                   ^ - meta.statement - meta.group
---                                            ^^^^^^^ meta.graph.sql comment.block.test
---                                                    ^^^ meta.graph.sql keyword.other.sql
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.graph - meta.group
+--^^^^^ meta.statement.create.sql - meta.graph - meta.group
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql
+--                                                                                   ^ - meta.statement - meta.graph - meta.group
+--                                            ^^^^^^^ comment.block.test
+--                                                    ^^^ keyword.other.sql
 
 -- CREATE TRIGGER tr AFTER DELETE ON t REFERENCING OLD TABLE o FOR EACH STATEMENT DELETE FROM u; (template comment)
 CREATE TRIGGER tr AFTER DELETE ON t REFERENCING OLD {# c #} TABLE o FOR EACH STATEMENT DELETE FROM u;
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.statement.delete
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.delete
---                                                                                     ^^^^^^^^^^^^^ meta.statement.create.sql meta.statement.delete.sql
---                                                                                                  ^ - meta.statement
---                                                  ^^^^^^^ meta.trigger.sql comment.block.test
---                                                          ^^^^^ meta.trigger.sql keyword.other.noun.sql
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.trigger - meta.statement.delete
+--^^^^^ meta.statement.create.sql - meta.trigger - meta.statement.delete
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.statement.delete
+--                                                                                     ^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.delete.sql
+--                                                                                                  ^ - meta.statement - meta.trigger
+--                                                  ^^^^^^^ comment.block.test
+--                                                          ^^^^^ keyword.other.noun.sql
 
 -- FETCH c INTO v; (template comment)
 FETCH c INTO v {# c #};
@@ -1503,37 +1527,48 @@ SELECT * FROM GRAPH_TABLE (g MATCH (a)-[{# c #} e]->(b) COLUMNS (a.id)) AS h;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
+--                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                    ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
+--                                                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                                     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
 --                                                              ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
 --                                                                     ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                          ^ - meta.statement
---                                      ^^^^^^^ meta.graph.edge.sql comment.block.test
---                                              ^ meta.graph.edge.sql variable.other.graph.sql
+--                                      ^^^^^^^ comment.block.test
+--                                              ^ variable.other.graph.sql
 
 -- SELECT * FROM GRAPH_TABLE (g MATCH (a IS b) COLUMNS (a.id)) AS h; (template comment)
 SELECT * FROM GRAPH_TABLE (g MATCH ({# c #} a IS b) COLUMNS (a.id)) AS h;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
+--                                 ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
+--                                                 ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
 --                                                          ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
 --                                                                 ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                      ^ - meta.statement
---                                  ^^^^^^^ meta.graph.vertex.sql comment.block.test
---                                          ^ meta.graph.vertex.sql variable.other.graph.sql
+--                                  ^^^^^^^ comment.block.test
+--                                          ^ variable.other.graph.sql
 
 -- SELECT * FROM GRAPH_TABLE (g MATCH ANY 2 (a)-[e]->{2}(b) ONE ROW PER STEP (a, e, b) COLUMNS (a.id)) AS h; (template comment)
 SELECT * FROM GRAPH_TABLE (g MATCH ANY 2 (a)-[e]->{2}(b) ONE ROW PER STEP ({# c #} a, e, b) COLUMNS (a.id)) AS h;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
+--                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                          ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
+--                                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
+--                                                      ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
 --                                                                        ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
 --                                                                                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
 --                                                                                                         ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                              ^ - meta.statement
 --                                                                         ^^^^^^^ comment.block.test
@@ -1631,8 +1666,8 @@ VIEW
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.drop.sql meta.view.sql meta.other-name.sql meta.interpolation.test
---^^^^^ meta.statement.drop.sql meta.view.sql
---     ^ - meta.statement - meta.view
+--^^^^^ meta.statement.drop.sql meta.view.sql meta.interpolation.test
+--     ^ - meta.statement - meta.view - meta.interpolation
 
 -- DROP TRIGGER <placeholder>; (words on several lines)
 DROP
@@ -1643,8 +1678,8 @@ TRIGGER
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.drop.sql meta.trigger.sql meta.other-name.sql meta.interpolation.test
---^^^^^ meta.statement.drop.sql meta.trigger.sql
---     ^ - meta.statement - meta.trigger
+--^^^^^ meta.statement.drop.sql meta.trigger.sql meta.interpolation.test
+--     ^ - meta.statement - meta.trigger - meta.interpolation
 
 -- DROP TYPE <placeholder>; (words on several lines)
 DROP
@@ -1655,8 +1690,8 @@ TYPE
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.drop.sql meta.type.sql meta.other-name.sql meta.interpolation.test
---^^^^^ meta.statement.drop.sql meta.type.sql
---     ^ - meta.statement - meta.type
+--^^^^^ meta.statement.drop.sql meta.type.sql meta.interpolation.test
+--     ^ - meta.statement - meta.type - meta.interpolation
 
 -- DROP SEQUENCE <placeholder>; (words on several lines)
 DROP
@@ -1667,8 +1702,8 @@ SEQUENCE
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.drop.sql meta.sequence.sql meta.other-name.sql meta.interpolation.test
---^^^^^ meta.statement.drop.sql meta.sequence.sql
---     ^ - meta.statement - meta.sequence
+--^^^^^ meta.statement.drop.sql meta.sequence.sql meta.interpolation.test
+--     ^ - meta.statement - meta.sequence - meta.interpolation
 
 -- CREATE SCHEMA <placeholder>; (words on several lines)
 CREATE
@@ -1679,8 +1714,8 @@ SCHEMA
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.create.sql meta.schema.sql entity.name.struct.database.sql meta.interpolation.test
---^^^^^ meta.statement.create.sql meta.schema.sql
---     ^ - meta.statement - meta.schema
+--^^^^^ meta.statement.create.sql meta.schema.sql meta.interpolation.test
+--     ^ - meta.statement - meta.schema - meta.interpolation
 
 -- CREATE INDEX <placeholder> ON t (a); (words on several lines)
 CREATE
@@ -1691,7 +1726,8 @@ INDEX
 -- ^^^^ comment.block.sql
 {{ t }} ON t (a);
 -- <- meta.statement.create.sql meta.index.sql entity.name.struct.index.sql meta.interpolation.test - meta.group
---^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--^^^^^ meta.statement.create.sql meta.index.sql meta.interpolation.test - meta.group
+--     ^^^^^^ meta.statement.create.sql meta.index.sql - meta.interpolation - meta.group
 --           ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --              ^ - meta.statement - meta.index - meta.group
 
@@ -1704,8 +1740,8 @@ INDEX
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.drop.sql meta.index.sql meta.index-name.sql meta.interpolation.test
---^^^^^ meta.statement.drop.sql meta.index.sql
---     ^ - meta.statement - meta.index
+--^^^^^ meta.statement.drop.sql meta.index.sql meta.interpolation.test
+--     ^ - meta.statement - meta.index - meta.interpolation
 
 -- GRANT SELECT ON <placeholder> TO u; (words on several lines)
 GRANT
@@ -1717,7 +1753,8 @@ ON
 -- ^^^^ comment.block.sql
 {{ t }} TO u;
 -- <- meta.statement.grant.sql meta.table-name.sql meta.interpolation.test
---^^^^^^^^^^ meta.statement.grant.sql
+--^^^^^ meta.statement.grant.sql meta.interpolation.test
+--     ^^^^^ meta.statement.grant.sql - meta.interpolation
 --          ^ - meta.statement
 
 -- GRANT SELECT ON t TO <placeholder>; (words on several lines)
@@ -1732,8 +1769,8 @@ TO
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.grant.sql meta.role-name.sql meta.interpolation.test
---^^^^^ meta.statement.grant.sql
---     ^ - meta.statement
+--^^^^^ meta.statement.grant.sql meta.interpolation.test
+--     ^ - meta.statement - meta.interpolation
 
 -- SET ROLE <placeholder>; (words on several lines)
 SET
@@ -1744,8 +1781,8 @@ ROLE
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.set.sql meta.role-name.sql meta.interpolation.test
---^^^^^ meta.statement.set.sql
---     ^ - meta.statement
+--^^^^^ meta.statement.set.sql meta.interpolation.test
+--     ^ - meta.statement - meta.interpolation
 
 -- DESCRIBE <placeholder>; (words on several lines)
 DESCRIBE
@@ -1755,8 +1792,8 @@ DESCRIBE
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.describe.sql meta.other-name.sql meta.interpolation.test
---^^^^^ meta.statement.describe.sql
---     ^ - meta.statement
+--^^^^^ meta.statement.describe.sql meta.interpolation.test
+--     ^ - meta.statement - meta.interpolation
 
 -- CALL <placeholder>(1); (words on several lines)
 CALL
@@ -1766,6 +1803,6 @@ CALL
 -- ^^^^ comment.block.sql
 {{ t }}(1);
 -- <- meta.statement.call.sql meta.function-call.sql support.function.sql meta.interpolation.test - meta.group
---^^^^^ meta.statement.call.sql meta.function-call.sql - meta.group
---     ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--^^^^^ meta.statement.call.sql meta.function-call.sql meta.interpolation.test - meta.group
+--     ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql - meta.interpolation
 --        ^ - meta.statement - meta.function-call - meta.group

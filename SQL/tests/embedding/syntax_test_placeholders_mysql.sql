@@ -99,15 +99,15 @@ SELECT a FROM t WHERE b = {v};
 
 -- <like predicate> with placeholders in a double quoted <pattern>
 SELECT a FROM t WHERE b LIKE "%s{v}%";
--- <- meta.statement.select.sql
+-- <- meta.statement.select.sql - meta.string
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                           ^^^^^^^^ meta.statement.select.sql meta.string.like.sql
---                                   ^ - meta.statement
---                                   ^ punctuation.terminator.statement.sql - meta.statement
+--                                   ^ - meta.statement - meta.string
 --                           ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                            ^^^^^ constant.other.placeholder.test - constant.other.wildcard
 --                                 ^ string.quoted.double.sql constant.other.wildcard.percent.sql
 --                                  ^ string.quoted.double.sql punctuation.definition.string.end.sql
+--                                   ^ punctuation.terminator.statement.sql
 
 -- DELETE <placeholder> (without FROM)
 DELETE {t};
@@ -138,13 +138,15 @@ DELETE /* c */ {t};
 DELETE
 /* c */
 -- <- meta.statement.delete.sql
--- ^^^^ meta.statement.delete.sql comment.block.sql
+-- ^^^^ meta.statement.delete.sql
+-- ^^^^ comment.block.sql
 FROM
 -- <- meta.statement.delete.sql keyword.other.sql
 -- ^ meta.statement.delete.sql
 /* d */
 -- <- meta.statement.delete.sql
--- ^^^^ meta.statement.delete.sql comment.block.sql
+-- ^^^^ meta.statement.delete.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.delete.sql meta.table-name.sql constant.other.placeholder.test
 -- ^ - meta.statement
@@ -153,7 +155,8 @@ FROM
 UPDATE
 /* c */
 -- <- meta.statement.update.sql
--- ^^^^ meta.statement.update.sql comment.block.sql
+-- ^^^^ meta.statement.update.sql
+-- ^^^^ comment.block.sql
 {t} SET a = 1;
 -- <- meta.statement.update.sql meta.table-name.sql constant.other.placeholder.test
 -- ^^^^^^^^^^ meta.statement.update.sql
@@ -163,13 +166,15 @@ UPDATE
 DROP TABLE
 /* c */
 -- <- meta.statement.drop.sql meta.table.sql
--- ^^^^ meta.statement.drop.sql meta.table.sql comment.block.sql
+-- ^^^^ meta.statement.drop.sql meta.table.sql
+-- ^^^^ comment.block.sql
 IF EXISTS
 -- <- meta.statement.drop.sql meta.table.sql keyword.control.conditional.if.sql
 -- ^^^^^^ meta.statement.drop.sql meta.table.sql
 /* d */
 -- <- meta.statement.drop.sql meta.table.sql
--- ^^^^ meta.statement.drop.sql meta.table.sql comment.block.sql
+-- ^^^^ meta.statement.drop.sql meta.table.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.drop.sql meta.table.sql meta.table-name.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.table
@@ -424,8 +429,9 @@ GRANT SELECT ON t TO /* c */ {t};
 ALTER USER {t} IDENTIFIED BY 'x';
 -- <- meta.statement.alter.sql - meta.role
 -- ^^^ meta.statement.alter.sql - meta.role
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
---                              ^ - meta.statement - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.string
+--                           ^^^ meta.statement.alter.sql meta.role.sql meta.string.sql
+--                              ^ - meta.statement - meta.role - meta.string
 --         ^^^ meta.role-name.sql constant.other.placeholder.test
 --             ^^^^^^^^^^ keyword.other.sql
 
@@ -478,25 +484,28 @@ LOCK TABLE /* c */ {t};
 CALL {t}(1);
 -- <- meta.statement.call.sql - meta.function-call
 -- ^^ meta.statement.call.sql - meta.function-call
---   ^^^ meta.statement.call.sql meta.function-call.sql support.function.sql constant.other.placeholder.test - meta.group
+--   ^^^ meta.statement.call.sql meta.function-call.sql - meta.group
 --      ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
 --         ^ - meta.statement - meta.function-call - meta.group
+--   ^^^ support.function.sql constant.other.placeholder.test
 
 -- CALL <placeholder>(1); (comment before the name)
 CALL /* c */ {t}(1);
 -- <- meta.statement.call.sql - meta.function-call
 -- ^^^^^^^^^^ meta.statement.call.sql - meta.function-call
---           ^^^ meta.statement.call.sql meta.function-call.sql support.function.sql constant.other.placeholder.test - meta.group
+--           ^^^ meta.statement.call.sql meta.function-call.sql - meta.group
 --              ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
 --                 ^ - meta.statement - meta.function-call - meta.group
 --   ^^^^^^^ comment.block.sql
+--           ^^^ support.function.sql constant.other.placeholder.test
 
 -- DROP VIEW <placeholder>; (words on several lines)
 DROP
 VIEW
 /* c */
 -- <- meta.statement.drop.sql meta.view.sql
--- ^^^^ meta.statement.drop.sql meta.view.sql comment.block.sql
+-- ^^^^ meta.statement.drop.sql meta.view.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.drop.sql meta.view.sql meta.other-name.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.view
@@ -506,7 +515,8 @@ DROP
 TRIGGER
 /* c */
 -- <- meta.statement.drop.sql meta.trigger.sql
--- ^^^^ meta.statement.drop.sql meta.trigger.sql comment.block.sql
+-- ^^^^ meta.statement.drop.sql meta.trigger.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.drop.sql meta.trigger.sql meta.other-name.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.trigger
@@ -516,7 +526,8 @@ DROP
 SEQUENCE
 /* c */
 -- <- meta.statement.drop.sql meta.sequence.sql
--- ^^^^ meta.statement.drop.sql meta.sequence.sql comment.block.sql
+-- ^^^^ meta.statement.drop.sql meta.sequence.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.drop.sql meta.sequence.sql meta.other-name.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.sequence
@@ -526,7 +537,8 @@ ALTER
 VIEW
 /* c */
 -- <- meta.statement.alter.sql meta.view.sql
--- ^^^^ meta.statement.alter.sql meta.view.sql comment.block.sql
+-- ^^^^ meta.statement.alter.sql meta.view.sql
+-- ^^^^ comment.block.sql
 {t} AS SELECT 1;
 -- <- meta.statement.alter.sql meta.view.sql meta.other-name.sql constant.other.placeholder.test - meta.statement.select
 -- ^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
@@ -538,7 +550,8 @@ CREATE
 SCHEMA
 /* c */
 -- <- meta.statement.create.sql meta.schema.sql
--- ^^^^ meta.statement.create.sql meta.schema.sql comment.block.sql
+-- ^^^^ meta.statement.create.sql meta.schema.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.create.sql meta.schema.sql entity.name.struct.database.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.schema
@@ -548,7 +561,8 @@ CREATE
 DATABASE
 /* c */
 -- <- meta.statement.create.sql meta.schema.sql
--- ^^^^ meta.statement.create.sql meta.schema.sql comment.block.sql
+-- ^^^^ meta.statement.create.sql meta.schema.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.create.sql meta.schema.sql entity.name.struct.database.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.schema
@@ -558,7 +572,8 @@ ALTER
 DATABASE
 /* c */
 -- <- meta.statement.alter.sql meta.schema.sql
--- ^^^^ meta.statement.alter.sql meta.schema.sql comment.block.sql
+-- ^^^^ meta.statement.alter.sql meta.schema.sql
+-- ^^^^ comment.block.sql
 {t} SET x = 1;
 -- <- meta.statement.alter.sql meta.schema.sql meta.database-name.sql constant.other.placeholder.test
 -- ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
@@ -568,7 +583,8 @@ DATABASE
 USE
 /* c */
 -- <- meta.statement.use.sql
--- ^^^^ meta.statement.use.sql comment.block.sql
+-- ^^^^ meta.statement.use.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.use.sql meta.database-name.sql constant.other.placeholder.test
 -- ^ - meta.statement
@@ -578,7 +594,8 @@ CREATE
 INDEX
 /* c */
 -- <- meta.statement.create.sql meta.index.sql
--- ^^^^ meta.statement.create.sql meta.index.sql comment.block.sql
+-- ^^^^ meta.statement.create.sql meta.index.sql
+-- ^^^^ comment.block.sql
 {t} ON t (a);
 -- <- meta.statement.create.sql meta.index.sql entity.name.struct.index.sql constant.other.placeholder.test - meta.group
 -- ^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
@@ -590,7 +607,8 @@ DROP
 INDEX
 /* c */
 -- <- meta.statement.drop.sql meta.index.sql
--- ^^^^ meta.statement.drop.sql meta.index.sql comment.block.sql
+-- ^^^^ meta.statement.drop.sql meta.index.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.drop.sql meta.index.sql meta.index-name.sql constant.other.placeholder.test
 -- ^ - meta.statement - meta.index
@@ -601,7 +619,8 @@ SELECT
 ON
 /* c */
 -- <- meta.statement.grant.sql
--- ^^^^ meta.statement.grant.sql comment.block.sql
+-- ^^^^ meta.statement.grant.sql
+-- ^^^^ comment.block.sql
 {t} TO u;
 -- <- meta.statement.grant.sql meta.table-name.sql constant.other.placeholder.test
 -- ^^^^^ meta.statement.grant.sql
@@ -615,7 +634,8 @@ t
 TO
 /* c */
 -- <- meta.statement.grant.sql
--- ^^^^ meta.statement.grant.sql comment.block.sql
+-- ^^^^ meta.statement.grant.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.grant.sql meta.role-name.sql constant.other.placeholder.test
 -- ^ - meta.statement
@@ -625,7 +645,8 @@ SET
 ROLE
 /* c */
 -- <- meta.statement.set.sql
--- ^^^^ meta.statement.set.sql comment.block.sql
+-- ^^^^ meta.statement.set.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.set.sql meta.role-name.sql constant.other.placeholder.test
 -- ^ - meta.statement
@@ -634,7 +655,8 @@ ROLE
 DESCRIBE
 /* c */
 -- <- meta.statement.explain.sql
--- ^^^^ meta.statement.explain.sql comment.block.sql
+-- ^^^^ meta.statement.explain.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.explain.sql meta.table-name.sql constant.other.placeholder.test
 -- ^ - meta.statement
@@ -644,7 +666,8 @@ LOCK
 TABLE
 /* c */
 -- <- meta.statement.lock.sql
--- ^^^^ meta.statement.lock.sql comment.block.sql
+-- ^^^^ meta.statement.lock.sql
+-- ^^^^ comment.block.sql
 {t};
 -- <- meta.statement.lock.sql meta.table-name.sql constant.other.placeholder.test
 -- ^ - meta.statement
@@ -653,7 +676,8 @@ TABLE
 CALL
 /* c */
 -- <- meta.statement.call.sql
--- ^^^^ meta.statement.call.sql comment.block.sql
+-- ^^^^ meta.statement.call.sql
+-- ^^^^ comment.block.sql
 {t}(1);
 -- <- meta.statement.call.sql meta.function-call.sql support.function.sql constant.other.placeholder.test - meta.group
 -- ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
@@ -711,10 +735,18 @@ SELECT REGEXP_LIKE(a, 'x', '{f}'), REGEXP_LIKE(a, 'y', "{g}") FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 -- ^^^^ meta.statement.select.sql - meta.function-call
 --     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
+--                       ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                         ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                               ^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                 ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                            ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
+--                                                   ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                  ^ - meta.statement
 --                          ^^^ constant.other.placeholder.test
@@ -735,7 +767,11 @@ GRANT SELECT ON `db_{x}`.* TO '{u}'@'%{h}', "{v}"@"{i}", `{w}`@`{j}`;
 CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE = ('{d}%', "{e}");
 -- <- meta.statement.change.sql keyword.other.verb.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql - meta.group
---                                                  ^^^^^^^^^^^^^^^ meta.statement.change.sql meta.group.sql
+--                                                  ^ meta.statement.change.sql meta.group.sql - meta.string
+--                                                   ^^^^^^ meta.statement.change.sql meta.group.sql meta.string.like.sql
+--                                                         ^^ meta.statement.change.sql meta.group.sql - meta.string
+--                                                           ^^^^^ meta.statement.change.sql meta.group.sql meta.string.like.sql
+--                                                                ^ meta.statement.change.sql meta.group.sql - meta.string
 --                                                                 ^ - meta.statement - meta.group
 --                                                    ^^^ constant.other.placeholder.test
 --                                                            ^^^ constant.other.placeholder.test

@@ -26,11 +26,13 @@ SELECT a FROM {{ s }}.{{ t }}_v2 WHERE 1;
 SELECT a FROM {% if x %} t {% endif %};
 -- <- meta.statement.select.sql - meta.tag
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.tag
---            ^^^^^^^^^^ meta.statement.select.sql meta.tag.test - meta.table-name
+--            ^^^^^^^^^^ meta.statement.select.sql meta.tag.test
 --                      ^^^ meta.statement.select.sql - meta.tag
---                         ^^^^^^^^^^^ meta.statement.select.sql meta.tag.test - meta.table-name - meta.alias
+--                         ^^^^^^^^^^^ meta.statement.select.sql meta.tag.test
 --                                    ^ - meta.statement - meta.tag
+--            ^^^^^^^^^^ - meta.table-name
 --                       ^ meta.table-name.sql
+--                         ^^^^^^^^^^^ - meta.table-name - meta.alias
 
 -- template comment before a table name
 DELETE FROM {# c #} {{ t }};
@@ -413,8 +415,8 @@ VIEW
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.drop.sql meta.view.sql meta.other-name.sql meta.interpolation.test
---^^^^^ meta.statement.drop.sql meta.view.sql
---     ^ - meta.statement - meta.view
+--^^^^^ meta.statement.drop.sql meta.view.sql meta.interpolation.test
+--     ^ - meta.statement - meta.view - meta.interpolation
 
 -- DROP TRIGGER <placeholder>; (words on several lines)
 DROP
@@ -425,8 +427,8 @@ TRIGGER
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.drop.sql meta.trigger.sql meta.other-name.sql meta.interpolation.test
---^^^^^ meta.statement.drop.sql meta.trigger.sql
---     ^ - meta.statement - meta.trigger
+--^^^^^ meta.statement.drop.sql meta.trigger.sql meta.interpolation.test
+--     ^ - meta.statement - meta.trigger - meta.interpolation
 
 -- DROP TYPE <placeholder>; (words on several lines)
 DROP
@@ -437,8 +439,8 @@ TYPE
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.drop.sql meta.type.sql meta.other-name.sql meta.interpolation.test
---^^^^^ meta.statement.drop.sql meta.type.sql
---     ^ - meta.statement - meta.type
+--^^^^^ meta.statement.drop.sql meta.type.sql meta.interpolation.test
+--     ^ - meta.statement - meta.type - meta.interpolation
 
 -- CREATE KEYSPACE <placeholder>; (words on several lines)
 CREATE
@@ -449,8 +451,8 @@ KEYSPACE
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.create.sql meta.schema.sql entity.name.struct.database.sql meta.interpolation.test
---^^^^^ meta.statement.create.sql meta.schema.sql
---     ^ - meta.statement - meta.schema
+--^^^^^ meta.statement.create.sql meta.schema.sql meta.interpolation.test
+--     ^ - meta.statement - meta.schema - meta.interpolation
 
 -- USE <placeholder>; (words on several lines)
 USE
@@ -460,8 +462,8 @@ USE
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.use.sql meta.database-name.sql meta.interpolation.test
---^^^^^ meta.statement.use.sql
---     ^ - meta.statement
+--^^^^^ meta.statement.use.sql meta.interpolation.test
+--     ^ - meta.statement - meta.interpolation
 
 -- CREATE INDEX <placeholder> ON t (a); (words on several lines)
 CREATE
@@ -472,7 +474,8 @@ INDEX
 -- ^^^^ comment.block.sql
 {{ t }} ON t (a);
 -- <- meta.statement.create.sql meta.index.sql entity.name.struct.index.sql meta.interpolation.test - meta.group
---^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--^^^^^ meta.statement.create.sql meta.index.sql meta.interpolation.test - meta.group
+--     ^^^^^^ meta.statement.create.sql meta.index.sql - meta.interpolation - meta.group
 --           ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --              ^ - meta.statement - meta.index - meta.group
 
@@ -485,5 +488,5 @@ INDEX
 -- ^^^^ comment.block.sql
 {{ t }};
 -- <- meta.statement.drop.sql meta.index.sql meta.index-name.sql meta.interpolation.test
---^^^^^ meta.statement.drop.sql meta.index.sql
---     ^ - meta.statement - meta.index
+--^^^^^ meta.statement.drop.sql meta.index.sql meta.interpolation.test
+--     ^ - meta.statement - meta.index - meta.interpolation
