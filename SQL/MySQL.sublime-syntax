@@ -5442,10 +5442,15 @@ contexts:
     # LIKE _utf8mb4'A%' (see <character set introducer>)
     # https://dev.mysql.com/doc/refman/26.10/en/charset-introducer.html
     - meta_prepend: true
-    - match: \b(?i:binary)\b
-      scope: storage.type.sql
+    - include: mysql-binary-operators
     - match: '{{character_set_introducer}}(?=\s*(?:{{single_quote}}|{{double_quote}}|$))'
       scope: meta.string.like.sql storage.modifier.charset.sql
+
+  mysql-binary-operators:
+    # <binary expression> ::= BINARY <expression> (before a <pattern>)
+    # https://dev.mysql.com/doc/refman/26.10/en/cast-functions.html#operator_binary
+    - match: \b(?i:binary)\b
+      scope: storage.type.sql
 
   mysql-inside-like-double-quoted-string-without-escape:
     # see <like predicate>
@@ -5827,7 +5832,14 @@ contexts:
     # <pattern> given as string literal
     # https://dev.mysql.com/doc/refman/26.10/en/regexp.html
     - meta_prepend: true
+    - include: mysql-regexp-pattern-prefixes
     - include: mysql-regexp-strings
+
+  mysql-regexp-pattern-prefixes:
+    # REGEXP BINARY 'y+', REGEXP _utf8mb4'y+' (see like-pattern-prefixes)
+    - include: mysql-binary-operators
+    - match: '{{character_set_introducer}}(?=\s*(?:{{single_quote}}|{{double_quote}}|$))'
+      scope: meta.string.regexp.sql storage.modifier.charset.sql
 
   mysql-regexp-strings:
     # ICU regular expressions, to which string escapes apply first

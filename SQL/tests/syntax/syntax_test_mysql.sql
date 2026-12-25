@@ -26637,6 +26637,29 @@ SELECT a REGEXP 'b+' "c+" 'd+' AS e, f RLIKE "g+" 'h+' FROM t;
 --                                ^ meta.alias.column.sql
 --                                                  ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
 
+-- <regexp predicate> with BINARY and <character set introducer>s before the <pattern>
+SELECT a REGEXP BINARY 'b+', c RLIKE _utf8mb4'd+', e REGEXP _latin1 "f+", g REGEXP BINARY h 'i' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                     ^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                         ^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                   ^^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                               ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                          ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                                                 ^ meta.statement.select.sql - meta.string
+--                                                                  ^^^^ meta.statement.select.sql meta.string.regexp.sql
+--                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                    ^ - meta.statement
+--              ^^^^^^ storage.type.sql
+--                       ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                   ^^^^^^^^ storage.modifier.charset.sql
+--                                             ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                          ^^^^^^^ storage.modifier.charset.sql
+--                                                                    ^ string.quoted.double.sql keyword.operator.quantifier.regexp.sql
+--                                                                                 ^^^^^^ storage.type.sql
+--                                                                                        ^ meta.column-name.sql
+--                                                                                          ^^^ meta.alias.column.sql - string
+
 -- REGEXP_LIKE ( <expression> , <pattern> [ , <match type> ] )
 SELECT REGEXP_LIKE(a, '^x+', 'ci'), regexp_like(lower(b), "y|z", "m") FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
