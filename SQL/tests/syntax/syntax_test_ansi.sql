@@ -9330,6 +9330,41 @@ CREATE TABLE t OF u (a WITH OPTIONS, CONSTRAINT c CHECK (a > 0));
 --                                   ^^^^^^^^^^ keyword.other.sql - meta.column-name
 --                                              ^ meta.constraint-name.sql
 
+-- CREATE TABLE <table name> OF <type name> ( <column name> WITH OPTIONS ( <expression> , <expression> ) , <column options> ) (stray group)
+CREATE TABLE t OF u (a WITH OPTIONS (c, d), b WITH OPTIONS DEFAULT 1);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                  ^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group
+--                                  ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                        ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group
+--                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                                        ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                                                   ^ - meta.statement - meta.table - meta.group
+--                  ^ punctuation.section.group.begin.sql
+--                          ^^^^^^^ keyword.other.sql
+--                                    ^ punctuation.separator.sequence.sql
+--                                                 ^^^^^^^ keyword.other.sql
+--                                                         ^^^^^^^ keyword.other.sql
+--                                                                   ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> OF <type name> ( <column name> WITH OPTIONS (incomplete)
+CREATE TABLE t OF u (a WITH OPTIONS; SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                  ^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                 ^^ - meta.statement - meta.table - meta.group - meta.clause.with
+--                                   ^^^^^^^^ meta.statement.select.sql
+--                                           ^ - meta.statement
+--                          ^^^^^^^ keyword.other.sql
+--                                 ^ punctuation.terminator.statement.sql
+--                                   ^^^^^^ keyword.other.verb.sql
+--                                           ^ punctuation.terminator.statement.sql
+
 -- CREATE TABLE <table name> OF <path-resolved user-defined type name>
 --   ( <table constraint definition> , <table constraint definition> )
 CREATE TABLE t OF person ( CHECK ( a > 0 ) , FOREIGN KEY ( a ) REFERENCES u ( b ) ) ;
