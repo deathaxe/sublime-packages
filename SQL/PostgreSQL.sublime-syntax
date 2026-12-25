@@ -227,12 +227,31 @@ contexts:
     - match: \b{{definition_type_options}}\b
       scope: variable.parameter.sql
       set: pgsql-maybe-definition-type
+    - match: \b{{definition_constant_options}}\b
+      scope: variable.parameter.sql
+      set: pgsql-maybe-definition-constant
     - match: '{{identifier_begin}}'
       set:
         - pgsql-maybe-definition-value
         - parameter-name-meta
         - identifier-part
     - include: else-pop
+
+  pgsql-maybe-definition-constant:
+    - match: '='
+      scope: keyword.operator.assignment.sql
+      set: pgsql-inside-definition-constant
+    - include: else-pop
+
+  pgsql-inside-definition-constant:
+    # <definition value> of options with fixed values (PARALLEL = SAFE,
+    #   STORAGE = extended, PROVIDER = icu, ...)
+    # https://www.postgresql.org/docs/current/sql-createaggregate.html
+    # https://www.postgresql.org/docs/current/sql-createcollation.html
+    # https://www.postgresql.org/docs/current/sql-createtype.html
+    - match: \b{{definition_constants}}\b
+      scope: constant.language.psql
+    - include: pgsql-inside-definition-value
 
   pgsql-maybe-definition-type:
     - match: '='
@@ -6993,6 +7012,13 @@ variables:
     | connection_limit | encoding | icu_locale | icu_rules | is_template
     | lc_collate | lc_ctype | locale(?:_provider)? | oid | strategy )
   # <option name>s of a <definition> with a data type as value
+  definition_constant_options: |-
+    (?xi: alignment | finalfunc_modify | internallength | mfinalfunc_modify
+    | parallel | provider | storage )
+  definition_constants: |-
+    (?xi: builtin | double | extended | external | icu | libc | main | plain
+    | read_only | read_write | restricted | safe | shareable | unsafe
+    | variable )
   definition_type_options: |-
     (?xi: basetype | element | leftarg | like | mstype | rightarg | stype
     | subtype )
@@ -7010,8 +7036,9 @@ variables:
     (?xi: check | exclude (?= \s* (?: \( | using\b | $ ) ) | foreign | primary
     | unique )
   parameter_values: |-
-    (?xi: auto | binary | cascaded | csv | ignore | local | match | silent
-    | stop | stored | text | verbose | virtual )
+    (?xi: auto | binary | cascaded | csv | extended | external | ignore | local
+    | main | match | plain | silent | stop | stored | text | verbose
+    | virtual )
 
 ###[ DATA MANIPULATION ]#######################################################
 
