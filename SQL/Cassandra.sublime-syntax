@@ -1188,7 +1188,7 @@ variables:
 
   # CQL has no correlation names: words following a table name in a SELECT statement
   table_alias_end: |-
-    (?xi: allow | per | using )
+    (?xi: allow | per | primary | using )
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 

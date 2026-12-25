@@ -1885,6 +1885,36 @@ CREATE MATERIALIZED VIEW mv AS SELECT * FROM t WHERE a IS NOT NULL AND b IS NOT 
 --                                                                                                    ^ punctuation.section.group.end.sql
 --                                                                                                     ^ punctuation.terminator.statement.sql
 
+-- CREATE MATERIALIZED VIEW <view name> AS SELECT <column name> FROM <table name> PRIMARY KEY ( <column name> ) WITH COMPACT STORAGE
+CREATE MATERIALIZED VIEW mv AS SELECT a FROM t PRIMARY KEY (a) WITH COMPACT STORAGE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view - meta.statement.select
+--^^^^^ meta.statement.create.sql - meta.view - meta.statement.select
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                             ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select - meta.group.partition-key
+--                                                         ^^^ meta.statement.create.sql meta.view.sql meta.group.partition-key.cql
+--                                                            ^ meta.statement.create.sql meta.view.sql - meta.group.partition-key - meta.clause.with
+--                                                             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql
+--                                                                                 ^ - meta.statement - meta.view - meta.clause.with
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^^ keyword.other.noun.sql
+--                  ^^^^ keyword.other.noun.sql
+--                       ^^ entity.name.struct.other.sql
+--                          ^^ keyword.operator.assignment.as.sql
+--                             ^^^^^^ keyword.other.verb.sql
+--                                    ^ meta.column-name.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^ meta.table-name.sql
+--                                             ^^^^^^^ keyword.other.sql
+--                                                     ^^^ keyword.other.sql
+--                                                         ^ punctuation.section.group.begin.cql
+--                                                          ^ meta.column-name.sql
+--                                                           ^ punctuation.section.group.end.cql
+--                                                             ^^^^ keyword.other.sql
+--                                                                  ^^^^^^^ storage.modifier.cql
+--                                                                          ^^^^^^^ storage.modifier.cql
+--                                                                                 ^ punctuation.terminator.statement.sql
+
 -- CREATE MATERIALIZED VIEW <view name> AS <select statement> PRIMARY KEY ( <primary key> )
 --   WITH CLUSTERING ORDER BY ( <column name> DESC ) AND <option>
 CREATE MATERIALIZED VIEW mv AS SELECT a, b FROM t WHERE a IS NOT NULL AND b IS NOT NULL PRIMARY KEY (b, a)
