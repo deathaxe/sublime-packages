@@ -1067,6 +1067,30 @@ CREATE AGGREGATE a (set<int>) SFUNC s STYPE set<int>;
 --                                                 ^ meta.generic.cql punctuation.definition.generic.end.cql
 --                                                  ^ punctuation.terminator.statement.sql
 
+-- CREATE AGGREGATE <function name> ( LIST < <data type> ) (missing >)
+CREATE AGGREGATE a (list<int) SFUNC s STYPE int;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.parameters - meta.group
+--                 ^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                           ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
+--                                             ^ - meta.statement - meta.function
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^ keyword.other.noun.sql
+--               ^ entity.name.function.sql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^^^^ storage.type.cql
+--                      ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                       ^^^ meta.generic.cql storage.type.sql
+--                          ^ punctuation.section.group.end.sql
+--                            ^^^^^ keyword.other.cql
+--                                  ^ meta.procedure-name.sql
+--                                    ^^^^^ keyword.other.cql
+--                                          ^^^ storage.type.sql
+--                                             ^ punctuation.terminator.statement.sql
+
 -- CREATE OR REPLACE AGGREGATE IF NOT EXISTS <function name> ( <arguments signature> )
 --   SFUNC <function name> STYPE <cql type> FINALFUNC <function name> INITCOND <term>
 CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
@@ -3382,6 +3406,64 @@ DROP FUNCTION f(set<int>, map<text, frozen<set<text>>>, SET <int>);
 --                                                              ^ meta.generic.cql punctuation.definition.generic.end.cql
 --                                                               ^ punctuation.section.group.end.sql
 --                                                                ^ punctuation.terminator.statement.sql
+
+-- DROP FUNCTION <function name> ( MAP < <data type> (unterminated, followed by a statement)
+DROP FUNCTION f(map<text
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--             ^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--^^ keyword.other.verb.sql
+--   ^^^^^^^^ keyword.other.noun.sql
+--            ^ meta.procedure-name.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^^^ storage.type.cql
+--                 ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                  ^^^^ meta.generic.cql storage.type.sql
+DROP INDEX i;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^ meta.statement.drop.sql meta.index.sql
+--          ^ - meta.statement - meta.index
+--^^ keyword.other.verb.sql
+--   ^^^^^ keyword.other.noun.sql
+--         ^ meta.index-name.sql
+--          ^ punctuation.terminator.statement.sql
+
+-- DROP FUNCTION <function name> ( MAP < <data type> , (unterminated)
+DROP FUNCTION f(map<text,;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--             ^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                       ^ - meta.statement - meta.function.parameters - meta.group
+--^^ keyword.other.verb.sql
+--   ^^^^^^^^ keyword.other.noun.sql
+--            ^ meta.procedure-name.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^^^ storage.type.cql
+--                 ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                  ^^^^ meta.generic.cql storage.type.sql
+--                      ^ meta.generic.cql punctuation.separator.sequence.cql
+--                       ^ punctuation.terminator.statement.sql
+
+-- DROP FUNCTION <function name> ( SET < (unterminated)
+DROP FUNCTION f(set<;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql - meta.function.parameters - meta.group
+--             ^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ - meta.statement - meta.function.parameters - meta.group
+--^^ keyword.other.verb.sql
+--   ^^^^^^^^ keyword.other.noun.sql
+--            ^ meta.procedure-name.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^^^ storage.type.cql
+--                 ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                  ^ punctuation.terminator.statement.sql
 
 -- DROP FUNCTION <function name> ( <arguments signature> )
 DROP FUNCTION f

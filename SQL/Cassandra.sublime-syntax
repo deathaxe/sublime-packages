@@ -954,6 +954,7 @@ contexts:
     - match: \>
       scope: punctuation.definition.generic.end.cql
       pop: 1
+    - include: pop-before-statement-end
     - match: ','
       scope: punctuation.separator.sequence.cql
       push: cql-expect-generic-type
