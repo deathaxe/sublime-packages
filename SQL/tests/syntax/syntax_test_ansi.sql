@@ -17466,6 +17466,145 @@ SELECT * FROM t WHERE a SIMILAR TO '\%' || (SELECT '\%' FROM u) ESCAPE '\' AND b
 --                                                                                                                                  ^^^ keyword.operator.logical.sql
 --                                                                                                                                      ^ meta.column-name.sql
 
+-- <similar predicate> with functions composing the <pattern> of their arguments
+SELECT a SIMILAR TO CONCAT('(b|c)%', d, N'e+', ('f*' || g), LOWER('H_')) || 'i?', j SIMILAR TO f('%') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                  ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp
+--                          ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
+--                               ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp
+--                                 ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                      ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                           ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
+--                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                              ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                        ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                          ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
+--                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                      ^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                                                          ^^^^ meta.statement.select.sql meta.string.like.sql - meta.function-call
+--                                                                              ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
+--                                                                                             ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                   ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                          ^ - meta.statement
+--                  ^^^^^^ support.function.sql
+--                          ^ string.quoted.single.sql punctuation.section.group.begin.regexp.sql
+--                            ^ string.quoted.single.sql keyword.operator.alternation.regexp.sql
+--                               ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                 ^ punctuation.separator.arguments.sql
+--                                   ^ meta.column-name.sql
+--                                      ^ storage.type.string.sql
+--                                         ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                   ^^ keyword.operator.concatenation.sql
+--                                                      ^ meta.column-name.sql
+--                                                          ^^^^^ support.function.sql
+--                                                                  ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                                                            ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                                                               ^^^ string.quoted.single.sql - constant
+
+-- <like predicate> and <similar predicate> with groups and <subquery>s in functions composing the <pattern>
+SELECT a SIMILAR TO CONCAT(('b+' || c), (SELECT 'd+')), e LIKE CONCAT(('f%' || g), (SELECT 'h%')) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                  ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                          ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                              ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                    ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
+--                                       ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                              ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                    ^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                             ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                                                                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                                               ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
+--                                                                                  ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                                                         ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                                                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                                               ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                      ^ - meta.statement
+--                  ^^^^^^ support.function.sql
+--                         ^ punctuation.section.group.begin.sql
+--                            ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                      ^ punctuation.section.group.begin.sql
+--                                       ^^^^^^ keyword.other.verb.sql
+--                                                             ^^^^^^ support.function.sql
+--                                                                    ^ punctuation.section.group.begin.sql
+--                                                                       ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                                                 ^ punctuation.section.group.begin.sql
+--                                                                                  ^^^^^^ keyword.other.verb.sql
+
+-- <similar predicate> with a function composing the <pattern> (incomplete, the operator behind it is missing)
+SELECT a SIMILAR TO LOWER('b+') 'c+' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                  ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                        ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                             ^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                              ^^^^ meta.statement.select.sql meta.string.sql
+--                                  ^^^^^^^ meta.statement.select.sql - meta.string
+--                                         ^ - meta.statement
+--                  ^^^^^ support.function.sql
+--                          ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                              ^^^^ string.quoted.single.sql
+
+-- <similar predicate> with functions composing the <pattern>, and an ESCAPE clause
+SELECT a SIMILAR TO CONCAT('b\+', c) ESCAPE '\', d SIMILAR TO UPPER('e^*') ESCAPE '^', f SIMILAR TO CONCAT(g, 'h+') ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                  ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                         ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                              ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                  ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                          ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
+--                                                            ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                  ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                        ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                                                                ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
+--                                                                                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                                        ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                 ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                                                                                                         ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                                                            ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                                   ^ - meta.statement
+--                  ^^^^^^ support.function.sql
+--                           ^^ string.quoted.single.sql constant.character.escape.sql
+--                                   ^^^^^^ keyword.operator.comparison.sql
+--                                                            ^^^^^ support.function.sql
+--                                                                    ^^ string.quoted.single.sql constant.character.escape.sql
+--                                                                         ^^^^^^ keyword.operator.comparison.sql
+--                                                                                                  ^^^^^^ support.function.sql
+--                                                                                                         ^ meta.column-name.sql
+--                                                                                                              ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
+--                                                                                                                  ^^^^^^ keyword.operator.comparison.sql
+
 -- (other operators end the <pattern>)
 SELECT a SIMILAR TO 'x%' = b || '%', a SIMILAR TO ('x%') = b || '%', c FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group - meta.string
@@ -22548,6 +22687,137 @@ SELECT * FROM t WHERE a LIKE '%#_' || b ESCAPE '#' OR c SIMILAR TO '(\d!()_' || 
 --                                                                                                       ^ string.quoted.single.sql - constant
 --                                                                                                        ^ constant.other.wildcard.underscore.sql
 --                                                                                                              ^ meta.column-name.sql
+
+-- <like predicate> with functions composing the <pattern> of their arguments
+SELECT a LIKE COALESCE(b, N'c%') || 'd_', e LIKE CONCAT('%', ('f_' || g), UPPER('h%')), i LIKE concat_ws('_', lower(j), 'k%') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                    ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                        ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                              ^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                  ^^^^ meta.statement.select.sql meta.string.like.sql - meta.function-call
+--                                      ^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
+--                                               ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
+--                                                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                                                                ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                                      ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                        ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql - meta.group meta.group
+--                                                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                              ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                    ^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                                                                          ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                            ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
+--                                                                                                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                                                                    ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                                                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                                                  ^ - meta.statement
+--            ^^^^^^^^ support.function.sql
+--                    ^ punctuation.section.arguments.begin.sql
+--                     ^ meta.column-name.sql
+--                      ^ punctuation.separator.arguments.sql
+--                        ^ storage.type.string.sql
+--                           ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                             ^ punctuation.section.arguments.end.sql
+--                               ^^ keyword.operator.concatenation.sql
+--                                    ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                               ^^^^^^ support.function.sql
+--                                                       ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                           ^ punctuation.section.group.begin.sql
+--                                                              ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                                                    ^ meta.column-name.sql
+--                                                                     ^ punctuation.section.group.end.sql
+--                                                                        ^^^^^ support.function.sql
+--                                                                                ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                                                             ^^^^^^^^^ support.function.sql
+--                                                                                                        ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                                                                                            ^^^^^ support.function.sql
+--                                                                                                                  ^ meta.column-name.sql
+--                                                                                                                        ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                                                                                            ^^^^ keyword.other.sql
+
+-- <like predicate> with functions composing the <pattern>, and an ESCAPE clause
+SELECT a LIKE CONCAT('\%_', b) ESCAPE '\', c LIKE UPPER('d_') ESCAPE '!', e LIKE CONCAT('%', REPLACE(f, '%', '!%')) ESCAPE '!' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                   ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                        ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                            ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                    ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                       ^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
+--                                                ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                           ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                                                   ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                      ^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
+--                                                                               ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                                                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                           ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
+--                                                                                                  ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                           ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                                 ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                                                                                                         ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                                                            ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                                                                   ^ - meta.statement
+--            ^^^^^^ support.function.sql
+--                    ^^ string.quoted.single.sql constant.character.escape.sql
+--                      ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                             ^^^^^^ keyword.operator.comparison.sql
+--                                                ^^^^^ support.function.sql
+--                                                        ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                                            ^^^^^^ keyword.operator.comparison.sql
+--                                                                               ^^^^^^ support.function.sql
+--                                                                                       ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                                                           ^^^^^^^ support.function.sql
+--                                                                                                      ^^^ string.quoted.single.sql - constant
+--                                                                                                           ^^^^ string.quoted.single.sql - constant
+--                                                                                                                  ^^^^^^ keyword.operator.comparison.sql
+
+-- <like predicate> with functions composing the <pattern> (incomplete)
+SELECT a LIKE CONCAT(), b LIKE CONCAT AND '%', c LIKE CONCAT('%', d;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                  ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                        ^^^ meta.statement.select.sql meta.string.sql - meta.function-call
+--                                           ^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
+--                                                    ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
+--                                                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                 ^ - meta.statement - meta.function-call - meta.group
+--                   ^ punctuation.section.arguments.end.sql
+--                    ^ punctuation.separator.sequence.sql
+--                                    ^^^ keyword.operator.logical.sql
+--                                        ^^^ string.quoted.single.sql - constant
+--                                           ^ punctuation.separator.sequence.sql
+--                                                            ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                                                ^ meta.column-name.sql
+--                                                                 ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM <table name> JOIN <table name> USING (incomplete) ; SELECT <column name> FROM <table name>
 SELECT * FROM a JOIN b USING; SELECT c FROM d;

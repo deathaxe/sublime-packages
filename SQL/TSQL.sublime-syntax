@@ -9477,6 +9477,9 @@ variables:
   datepart_names: |-
     (?xi: DAY | DAYOFYEAR | HOUR | MICROSECOND | MILLISECOND | MINUTE | MONTH
     | NANOSECOND | QUARTER | SECOND | WEEK | YEAR )
+  # https://learn.microsoft.com/en-us/sql/t-sql/functions/isnull-transact-sql
+  pattern_functions: |-
+    (?xi: coalesce | concat(?:_ws)? | isnull | lower | upper )
   table_valued_functions: |-
     (?xi: ai_generate_chunks | changetable | containstable | freetexttable
     | generate_series | openquery | string_split | vector_search )

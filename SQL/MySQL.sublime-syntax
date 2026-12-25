@@ -6282,6 +6282,12 @@ variables:
     (?xi: bit_(?: and | or | xor ) | std | stddev | variance )
   builtin_user_functions: |-
     (?xi: (?: current | session | system )_(?: role | user ) )
+  # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html
+  # https://dev.mysql.com/doc/refman/26.10/en/flow-control-functions.html#function_ifnull
+  pattern_functions: |-
+    (?xi: coalesce | concat(?:_ws)? | ifnull | lcase | ucase )
+  pattern_string_functions: |-
+    (?xi: lower | upper )
 
 ###[ IDENTIFIERS ]#############################################################
 
@@ -6387,11 +6393,11 @@ variables:
   select_list_end: |-
     (?xi: except | for | from | having | intersect | into | procedure | union
     | where | with )
-  # what expression-operator consumes
+  # what expression-operator consumes (REGEXP and RLIKE take their <pattern> themselves)
   select_operator_begin: |-
     (?xi: := | [-+*/%=<>!&|^~]
     | \b (?: {{logical_operator_keywords}} | between | div | in | mod(?!\()
-      | regexp | rlike | sounds \s+ like ) \b
+      | sounds \s+ like ) \b
     | {{sounds_before_line_end}} )
   # SOUNDS whose LIKE may follow on a later line
   sounds_before_line_end: \b(?i:sounds)\b(?=\s*(?:$|{{comment_begin}}))

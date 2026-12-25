@@ -8026,6 +8026,11 @@ contexts:
         - inside-like-pattern-slash-escape
 
   inside-like-pattern-slash-escape:
+    - include: like-pattern-parts-slash-escape
+    - include: pattern-operands
+
+  like-pattern-parts-slash-escape:
+    # see like-pattern-parts
     - include: like-pattern-prefixes
     - match: (?={{pattern_string_begin}})
       push: maybe-like-string-slash-escape
@@ -8035,7 +8040,18 @@ contexts:
         - inside-group
         - maybe-group-statement
         - inside-like-pattern-slash-escape
-    - include: pattern-operands
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        2: support.function.string.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      push: inside-like-function-argument-list-slash-escape
+
+  inside-like-function-argument-list-slash-escape:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: like-pattern-parts-slash-escape
+    - include: inside-function-call-argument-list
 
   maybe-like-string-slash-escape:
     - match: '{{single_quote}}'
@@ -8090,6 +8106,11 @@ contexts:
         - inside-like-pattern-unknown-escape
 
   inside-like-pattern-unknown-escape:
+    - include: like-pattern-parts-unknown-escape
+    - include: pattern-operands
+
+  like-pattern-parts-unknown-escape:
+    # see like-pattern-parts
     - include: like-pattern-prefixes
     - match: (?={{pattern_string_begin}})
       push: maybe-like-string-unknown-escape
@@ -8099,7 +8120,18 @@ contexts:
         - inside-group
         - maybe-group-statement
         - inside-like-pattern-unknown-escape
-    - include: pattern-operands
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        2: support.function.string.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      push: inside-like-function-argument-list-unknown-escape
+
+  inside-like-function-argument-list-unknown-escape:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: like-pattern-parts-unknown-escape
+    - include: inside-function-call-argument-list
 
   maybe-like-string-unknown-escape:
     # the <pattern> without its escapes (dialects add other string literals)
@@ -8171,7 +8203,41 @@ contexts:
         - inside-group
         - maybe-group-statement
         - inside-like-pattern
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        2: support.function.string.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      push:
+        - maybe-pattern-concatenation
+        - inside-like-function-argument-list
     - include: pattern-operands
+
+  inside-like-function-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: like-pattern-parts
+    - include: inside-function-call-argument-list
+
+  like-pattern-parts:
+    # string literals and groups holding a part of the <pattern>, and calls of functions which
+    # compose it: CONCAT('%', b, '_')
+    - include: like-pattern-prefixes
+    - match: (?={{pattern_string_begin}})
+      push: maybe-like-string
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - inside-group
+        - maybe-group-statement
+        - inside-like-pattern
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        2: support.function.string.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      push: inside-like-function-argument-list
 
   maybe-like-string:
     # a string literal holding a <like predicate> pattern, without ESCAPE clause
@@ -8417,6 +8483,11 @@ contexts:
         - inside-similar-pattern-caret-escape
 
   inside-similar-pattern-caret-escape:
+    - include: similar-pattern-parts-caret-escape
+    - include: pattern-operands
+
+  similar-pattern-parts-caret-escape:
+    # see similar-pattern-parts
     - include: like-pattern-prefixes
     - match: (?={{pattern_string_begin}})
       push: maybe-similar-string-caret-escape
@@ -8426,7 +8497,17 @@ contexts:
         - inside-group
         - maybe-group-statement
         - inside-similar-pattern-caret-escape
-    - include: pattern-operands
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      push: inside-similar-function-argument-list-caret-escape
+
+  inside-similar-function-argument-list-caret-escape:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: similar-pattern-parts-caret-escape
+    - include: inside-function-call-argument-list
 
   maybe-similar-string-caret-escape:
     - match: '{{single_quote}}'
@@ -8488,6 +8569,11 @@ contexts:
         - inside-similar-pattern-slash-escape
 
   inside-similar-pattern-slash-escape:
+    - include: similar-pattern-parts-slash-escape
+    - include: pattern-operands
+
+  similar-pattern-parts-slash-escape:
+    # see similar-pattern-parts
     - include: like-pattern-prefixes
     - match: (?={{pattern_string_begin}})
       push: maybe-similar-string-slash-escape
@@ -8497,7 +8583,17 @@ contexts:
         - inside-group
         - maybe-group-statement
         - inside-similar-pattern-slash-escape
-    - include: pattern-operands
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      push: inside-similar-function-argument-list-slash-escape
+
+  inside-similar-function-argument-list-slash-escape:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: similar-pattern-parts-slash-escape
+    - include: inside-function-call-argument-list
 
   maybe-similar-string-slash-escape:
     - match: '{{single_quote}}'
@@ -8519,6 +8615,11 @@ contexts:
         - inside-similar-pattern-unknown-escape
 
   inside-similar-pattern-unknown-escape:
+    - include: similar-pattern-parts-unknown-escape
+    - include: pattern-operands
+
+  similar-pattern-parts-unknown-escape:
+    # see similar-pattern-parts
     - include: like-pattern-prefixes
     - match: (?={{pattern_string_begin}})
       push: maybe-similar-string-unknown-escape
@@ -8528,7 +8629,17 @@ contexts:
         - inside-group
         - maybe-group-statement
         - inside-similar-pattern-unknown-escape
-    - include: pattern-operands
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      push: inside-similar-function-argument-list-unknown-escape
+
+  inside-similar-function-argument-list-unknown-escape:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: similar-pattern-parts-unknown-escape
+    - include: inside-function-call-argument-list
 
   maybe-similar-string-unknown-escape:
     # the <pattern> without its escapes (dialects add other string literals)
@@ -8558,7 +8669,38 @@ contexts:
         - inside-group
         - maybe-group-statement
         - inside-similar-pattern
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      push:
+        - maybe-pattern-concatenation
+        - inside-similar-function-argument-list
     - include: pattern-operands
+
+  inside-similar-function-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: similar-pattern-parts
+    - include: inside-function-call-argument-list
+
+  similar-pattern-parts:
+    # see like-pattern-parts
+    - include: like-pattern-prefixes
+    - match: (?={{pattern_string_begin}})
+      push: maybe-similar-string
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push:
+        - inside-group
+        - maybe-group-statement
+        - inside-similar-pattern
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      push: inside-similar-function-argument-list
 
   maybe-similar-string:
     # the <pattern> with its default escapes (dialects add other string literals)
@@ -10542,7 +10684,25 @@ contexts:
 
   maybe-regexp-string:
     - include: regexp-strings
+    # REGEXP CONCAT('^', b, '$') (see like-pattern-parts)
+    - match: '{{pattern_function_call_begin}}'
+      scope: meta.function-call.sql
+      captures:
+        1: support.function.sql
+        2: support.function.string.sql
+        3: meta.group.sql punctuation.section.arguments.begin.sql
+      set:
+        - inside-regexp-pattern-function-argument-list
+        - maybe-regexp-string
     - include: else-pop
+
+  inside-regexp-pattern-function-argument-list:
+    # used by MySQL, PostgreSQL and T-SQL
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - match: ','
+      scope: punctuation.separator.arguments.sql
+      push: maybe-regexp-string
+    - include: inside-function-call-argument-list
 
   regexp-strings:
     # string literals holding a regular expression
@@ -11529,6 +11689,16 @@ variables:
   named_argument_begin: (?={{identifier_part_for_lookahead}}\s*{{named_argument_operator}})
   # between the name and the value of a named argument
   named_argument_operator: '=>'
+  # calls of functions returning a <pattern>, whose string literals are parts of it
+  pattern_function_call_begin: |-
+    (?x: \b
+      (?: ({{pattern_functions}}) | ({{pattern_string_functions}}) )
+      \s* (\() )
+  # (they return their arguments, joined, in another letter case or the first one with a value)
+  pattern_functions: |-
+    (?xi: coalesce | concat(?:_ws)? | lower | upper )
+  # (those which are support.function.string)
+  pattern_string_functions: (?!x)x
   posix_classes: |-
     (?xi: alnum | alpha | ascii | blank | cntrl | digit | graph | lower | print
     | punct | space | upper | whitespace | word | xdigit )
