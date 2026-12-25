@@ -7033,16 +7033,6 @@ contexts:
 
 ###[ GRAPH PATTERN EXPRESSIONS ]###############################################
 
-  graph-table-function:
-    # SQL/PGQ: <graph table> ::= GRAPH_TABLE ( <property graph reference>
-    #   MATCH <graph pattern> [ <graph table rows clause> ] <graph table columns clause> )
-    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph_table-operator.html
-    - match: \b(?i:graph_table)(?=\s*\()
-      scope: support.function.sql
-      set:
-        - maybe-table-alias
-        - maybe-graph-table-argument-list
-
   maybe-graph-table-argument-list:
     - meta_scope: meta.function-call.sql
     - match: \(
@@ -7412,6 +7402,7 @@ contexts:
     #   { <table name> | ONLY ( <table name> ) | <query expression group> | <table function call>
     #   | ... } [ <table alias> ]
     # <table function call> ::= <function call>
+    # (dialects prepend their built-in table functions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
     - meta_include_prototype: false
     - include: comments
@@ -7427,18 +7418,25 @@ contexts:
         - maybe-after-table-name
         - maybe-table-alias
         - inside-only-table-name-clause
-    - include: graph-table-function
-    - include: table-function
-    - include: table-subquery
-    - include: table-name-or-function-call
-
-  # built-in table-valued functions in FROM (dialects prepend their own; UNNEST ( ... ) and
-  # TABLE ( ... ) are calls of `table-name-or-function-call`)
-  table-function: []
-
-  table-name-or-function-call:
+    # SQL/PGQ: <graph table> ::= GRAPH_TABLE ( <property graph reference>
+    #   MATCH <graph pattern> [ <graph table rows clause> ] <graph table columns clause> )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph_table-operator.html
+    - match: \b(?i:graph_table)(?=\s*\()
+      scope: support.function.sql
+      set:
+        - maybe-table-alias
+        - maybe-graph-table-argument-list
+    # <derived table> ::= <query expression group>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-table
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-table-alias
+        - inside-group
+        - maybe-group-statement
+    # (UNNEST ( ... ) and TABLE ( ... ) are function calls, too)
     - match: (?=\S)
-      pop: 1 # pop `table-or-subquery` before evaluating branches
+      pop: 1 # pop `maybe-table-or-subquery` before evaluating branches
       branch_point: table-name-or-function-call
       branch:
         - table-name-not-function-call
@@ -7472,16 +7470,6 @@ contexts:
         - maybe-function-call-argument-list
         - routine-name-meta
         - namespace-qualified-identifier
-
-  table-subquery:
-    # <derived table> ::= <query expression group>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-table
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - maybe-table-alias
-        - inside-group
-        - maybe-group-statement
 
   maybe-table-alias:
     # <correlation or recognition> ::= [ AS ] <table alias>

@@ -8400,7 +8400,7 @@ contexts:
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
-  table-function:
+  maybe-table-or-subquery:
     - meta_prepend: true
     # <openxml function> ::= OPENXML ( <document handle> , <XPath pattern> [ , <flags> ] )
     #   [ WITH ( <schema declaration> | <table name> ) ]
@@ -8467,59 +8467,15 @@ contexts:
       set:
         - maybe-table-alias
         - tsql-maybe-table-function-argument-list
-
-  tsql-maybe-table-function-argument-list:
-    - meta_include_prototype: false
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: tsql-inside-table-function-argument-list
-    - include: else-pop
-
-  tsql-inside-table-function-argument-list:
-    # see <changetable function>: CHANGES | VERSION ... FORCESEEK
-    # see <containstable function>: LANGUAGE <language term>
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - match: \b(?i:changes|version)\b
-      scope: keyword.other.sql
-    - match: \b(?i:forceseek)\b
-      scope: storage.modifier.tsql
-    - match: \b(?i:language)\b
-      scope: variable.parameter.sql
-    - include: tsql-named-arguments
-    - include: inside-function-call-argument-list
-
-  tsql-maybe-with-column-definition:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - maybe-column-declaration-list
-    - include: else-pop
-
-  table-name-or-function-call:
-    - meta_prepend: true
+    # see <openrowset function>
+    - match: \b(?i:openrowset)(?=\s*\()
+      scope: support.function.tsql
+      set: tsql-maybe-openrowset-argument-list
     - include: tsql-temporary-table-name
 
   maybe-table-name-fail-if-function-call:
     - meta_prepend: true
     - include: tsql-legacy-table-hints
-
-  tsql-temporary-table-name:
-    - match: \#{1,2}
-      scope: punctuation.definition.variable.tsql
-      set: tsql-inside-temporary-table-name
-
-  tsql-inside-temporary-table-name:
-    - meta_include_prototype: false
-    - meta_scope: meta.table-name.sql
-    - include: inside-unquoted-identifier-part
-
-  table-subquery:
-    - meta_append: true
-    - match: \b(?i:openrowset)(?=\s*\()
-      scope: support.function.tsql
-      set: tsql-maybe-openrowset-argument-list
 
   maybe-table-alias:
     - meta_prepend: true
@@ -8634,6 +8590,27 @@ contexts:
     - include: tsql-named-arguments
     - include: inside-function-call-argument-list
 
+  tsql-maybe-table-function-argument-list:
+    - meta_include_prototype: false
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: tsql-inside-table-function-argument-list
+    - include: else-pop
+
+  tsql-inside-table-function-argument-list:
+    # see <changetable function>: CHANGES | VERSION ... FORCESEEK
+    # see <containstable function>: LANGUAGE <language term>
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - match: \b(?i:changes|version)\b
+      scope: keyword.other.sql
+    - match: \b(?i:forceseek)\b
+      scope: storage.modifier.tsql
+    - match: \b(?i:language)\b
+      scope: variable.parameter.sql
+    - include: tsql-named-arguments
+    - include: inside-function-call-argument-list
+
   tsql-named-arguments:
     # see <ai generate chunks function>, <bulk option>, <predict function>, <vector search
     # function>: SOURCE = <expression>
@@ -8643,6 +8620,24 @@ contexts:
         - maybe-equals-assignment-operator
         - variable-parameter
         - identifier-part
+
+  tsql-maybe-with-column-definition:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - maybe-column-declaration-list
+    - include: else-pop
+
+  tsql-temporary-table-name:
+    - match: \#{1,2}
+      scope: punctuation.definition.variable.tsql
+      set: tsql-inside-temporary-table-name
+
+  tsql-inside-temporary-table-name:
+    - meta_include_prototype: false
+    - meta_scope: meta.table-name.sql
+    - include: inside-unquoted-identifier-part
 
   tsql-temporary-table-creation-name:
     - match: \#{1,2}

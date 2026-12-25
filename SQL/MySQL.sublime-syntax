@@ -5195,18 +5195,7 @@ contexts:
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
-  maybe-after-table-name:
-    # <table factor> ::=
-    #     <table name> [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <table alias> ]
-    #     [ <index hint list> ]
-    #   | [ LATERAL ] <query expression group> [ AS ] <table alias> [ ( <column name> [ , ... ] ) ]
-    #   | ( <table or subquery> )
-    # https://dev.mysql.com/doc/refman/26.10/en/join.html
-    # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
-    - meta_prepend: true
-    - include: mysql-index-hint-lists
-
-  table-subquery:
+  maybe-table-or-subquery:
     # <escaped table reference> ::= <table or subquery> | { OJ <table or subquery> }
     # https://dev.mysql.com/doc/refman/26.10/en/join.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
@@ -5228,11 +5217,6 @@ contexts:
       set:
         - maybe-table-alias
         - maybe-function-call-argument-list
-
-  maybe-table-alias:
-    # see <table factor>
-    - meta_prepend: true
-    - include: mysql-insert-partition-clauses
 
   mysql-maybe-oj-keyword:
     # see <escaped table reference>
@@ -5274,6 +5258,22 @@ contexts:
       push:
         - maybe-join-condition
         - maybe-table-or-subquery
+
+  maybe-after-table-name:
+    # <table factor> ::=
+    #     <table name> [ PARTITION ( <partition name> [ , ... ] ) ] [ [ AS ] <table alias> ]
+    #     [ <index hint list> ]
+    #   | [ LATERAL ] <query expression group> [ AS ] <table alias> [ ( <column name> [ , ... ] ) ]
+    #   | ( <table or subquery> )
+    # https://dev.mysql.com/doc/refman/26.10/en/join.html
+    # https://dev.mysql.com/doc/refman/26.10/en/index-hints.html
+    - meta_prepend: true
+    - include: mysql-index-hint-lists
+
+  maybe-table-alias:
+    # see <table factor>
+    - meta_prepend: true
+    - include: mysql-insert-partition-clauses
 
   mysql-multiple-table-targets:
     # <table name> [ , <table name> ] ... of multiple table DELETE and UPDATE statements

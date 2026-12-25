@@ -5555,9 +5555,6 @@ contexts:
     # https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-LATERAL
     - meta_prepend: true
     - include: json-table-function
-
-  table-function:
-    - meta_prepend: true
     # set returning functions:
     # <function from item> ::= <function call>
     #   [ WITH ORDINALITY ] [ [ AS ] <table alias> [ ( <column alias> [ , ... ] ) ] ]
