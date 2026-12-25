@@ -1025,7 +1025,7 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  expressions:
+  expressions-except-names:
     - meta_prepend: true
     - include: new-specifications
     - include: static-method-invocations

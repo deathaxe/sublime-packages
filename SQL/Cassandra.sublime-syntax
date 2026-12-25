@@ -592,7 +592,7 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  expressions:
+  expressions-except-names:
     - meta_append: true
     - include: cql-arrays
     - include: cql-dicts-or-sets

@@ -7790,7 +7790,7 @@ BEGIN
 --                                                                              ^ variable.other.sql punctuation.definition.variable.sql
 --                                                                               ^^^^ variable.other.sql
 --                                                                                   ^ punctuation.section.arguments.end.sql
---                                                                                     ^ constant.other.wildcard.asterisk.sql
+--                                                                                     ^ keyword.operator.arithmetic.sql
 --                                                                                       ^^^^^^ support.function.sql
 --                                                                                             ^ punctuation.section.arguments.begin.sql
 --                                                                                              ^ variable.other.sql punctuation.definition.variable.sql
@@ -7839,7 +7839,7 @@ BEGIN
 --                             ^ variable.other.sql punctuation.definition.variable.sql
 --                              ^^^^ variable.other.sql
 --                                  ^ punctuation.section.arguments.end.sql
---                                   ^ constant.other.wildcard.asterisk.sql
+--                                   ^ keyword.operator.arithmetic.sql
 --                                    ^^^^^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                              ^ punctuation.section.arguments.end.sql
 --                                               ^ punctuation.terminator.statement.sql

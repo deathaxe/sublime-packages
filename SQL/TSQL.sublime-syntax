@@ -7066,10 +7066,8 @@ contexts:
   tsql-condition-operand:
     # one operand (nested contexts pop before the next token: a reserved word or a bracket
     # there follows the operand)
-    - include: expressions
     # (operators behind names are left to tsql-maybe-condition-operator)
-    - match: '{{name_begin}}'
-      push: [column-name-meta, single-identifier]
+    - include: expression-operands
     - include: field-references
     - include: immediately-pop
 
@@ -7878,7 +7876,7 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  expressions:
+  expressions-except-names:
     - meta_prepend: true
     - include: tsql-with-table-options
     - include: tsql-graph-match-predicates

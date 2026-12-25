@@ -2070,10 +2070,8 @@ contexts:
     - match: '{{character_set_introducer}}'
       scope: storage.modifier.charset.sql
       push: mysql-maybe-select-operand-list
-    - include: expressions
-    # (operators after names are matched above)
-    - match: '{{name_begin}}'
-      push: [column-name-meta, single-identifier]
+    # (operators behind names are matched above)
+    - include: expression-operands
 
   mysql-maybe-select-operand-list:
     # adjacent strings are one literal
@@ -3847,7 +3845,7 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  expressions:
+  expressions-except-names:
     - meta_prepend: true
     # trigger bodies: NEW.<column name> / OLD.<column name> (also outside of triggers, where NEW
     # and OLD may be row aliases: INSERT ... AS new ON DUPLICATE KEY UPDATE a = new.a)

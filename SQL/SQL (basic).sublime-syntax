@@ -5032,8 +5032,20 @@ contexts:
     # (one context for value, boolean and row value expressions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#value-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predicate
+    - include: expressions-except-names
+    - include: user-defined-function-calls
+
+  expression-operands:
+    # used by MySQL and T-SQL
+    # (for contexts which handle the operators behind names on their own)
+    - include: expressions-except-names
+    - match: '{{name_begin}}'
+      push: column-name-or-function-call
+
+  expressions-except-names:
+    # (all but the names of columns and user-defined functions; dialects add their expressions)
     - include: expressions-except-calls
-    - include: function-calls
+    - include: built-in-function-calls
     - include: host-parameters
     - include: dynamic-parameters
     - include: illegal-stray-brackets
@@ -5098,8 +5110,8 @@ contexts:
 
   expressions-or-column-names:
     - include: wildcard-identifiers
-    - include: expressions
-    - include: column-names
+    - include: expressions-except-names
+    - include: column-names-or-function-calls
 
   collection-constructors:
     - match: \b(?i:array|multiset)\b
@@ -5874,14 +5886,27 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
+  function-call-names:
+    # see user-defined-function-calls
+    - match: (?={{simple_identifier}}\s*\()
+      set: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
+    - match: (?={{identifier_for_lookahead}}\s*\()
+      set:
+        - maybe-function-call-argument-list
+        - function-call-name-meta
+        - single-identifier
+
   function-calls:
     # <function call> ::= <aggregate function> | <routine invocation> | ...
     # (the built-in functions document their own productions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nonparenthesized-value-expression-primary
+    - include: built-in-function-calls
+    - include: user-defined-function-calls
+
+  built-in-function-calls:
     - include: built-in-aggregate-function-calls
     - include: built-in-scalar-function-calls
     - include: built-in-user-function-calls
-    - include: user-defined-function-calls
 
   built-in-aggregate-function-calls:
     # <aggregate function> ::= COUNT ( * ) [ <aggregate filter clause> ]
@@ -6499,6 +6524,51 @@ contexts:
     - meta_content_scope: variable.function.sql
     - include: immediately-pop
 
+  json-table-function:
+    # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
+    #   [ <JSON table plan clause> ] [ <JSON table error behavior> ON ERROR ] )
+    # <JSON table error behavior> ::= ERROR | EMPTY
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table
+    - match: \b(?i:json_table)(?=\s*\()
+      scope: support.function.sql
+      set:
+        - maybe-table-alias
+        - maybe-json-function-argument-list
+
+  maybe-json-function-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-json-function-argument-list
+    - include: else-pop
+
+  inside-json-function-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - include: json-function-arguments
+    - include: reserved-words
+
+  json-function-arguments:
+    - include: named-arguments
+    # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
+    #   [ <JSON input clause> ] [ <JSON output clause> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
+    - include: select-statements
+    # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <expression>
+    #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
+    #   [ <JSON output clause> ] )
+    # <JSON array aggregate order by clause> ::= ORDER BY <sort specification list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
+    - include: sort-order-keywords
+    - include: json-clauses
+    - include: expressions-or-column-names
+
+  reserved-function-calls:
+    # (a reserved word is no name, but may be the one of a function)
+    - match: (?=\b{{reserved}}\s*\()
+      push: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
+
   maybe-function-call-argument-list:
     - meta_include_prototype: false
     - meta_scope: meta.function-call.sql
@@ -6532,31 +6602,6 @@ contexts:
     - include: expressions-or-column-names
     - include: reserved-words
 
-  json-table-function:
-    # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
-    #   [ <JSON table plan clause> ] [ <JSON table error behavior> ON ERROR ] )
-    # <JSON table error behavior> ::= ERROR | EMPTY
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table
-    - match: \b(?i:json_table)(?=\s*\()
-      scope: support.function.sql
-      set:
-        - maybe-table-alias
-        - maybe-json-function-argument-list
-
-  maybe-json-function-argument-list:
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-json-function-argument-list
-    - include: else-pop
-
-  inside-json-function-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-argument-list-end
-    - include: function-call-argument-separators
-    - include: json-function-arguments
-    - include: reserved-words
-
   function-call-argument-list-end:
     - match: \)
       scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
@@ -6566,21 +6611,6 @@ contexts:
   function-call-argument-separators:
     - match: ','
       scope: punctuation.separator.arguments.sql
-
-  json-function-arguments:
-    - include: named-arguments
-    # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
-    #   [ <JSON input clause> ] [ <JSON output clause> ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
-    - include: select-statements
-    # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <expression>
-    #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
-    #   [ <JSON output clause> ] )
-    # <JSON array aggregate order by clause> ::= ORDER BY <sort specification list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
-    - include: sort-order-keywords
-    - include: json-clauses
-    - include: expressions-or-column-names
 
   named-arguments:
     # <named argument specification> ::= <parameter name> => <named argument SQL argument>
@@ -9713,6 +9743,27 @@ contexts:
     - match: '{{name_begin}}'
       push: [maybe-operator, column-name-meta, single-identifier]
     - include: field-references
+
+  column-names-or-function-calls:
+    # (names are told apart behind the gate, as each lookahead in an expression is tried
+    # at all of its tokens)
+    - include: reserved-function-calls
+    - match: '{{name_begin}}'
+      push: [maybe-operator, column-name-or-function-call]
+    - include: field-references
+
+  column-name-or-function-call:
+    - meta_include_prototype: false
+    - match: (?={{identifier_part_for_lookahead}}\s*[.(])
+      set: qualified-column-name-or-function-call
+    - match: (?=\S)
+      set: [column-name-meta, identifier-part]
+
+  qualified-column-name-or-function-call:
+    - meta_include_prototype: false
+    - include: function-call-names
+    - match: (?=\S)
+      set: [column-name-meta, single-identifier]
 
   field-references:
     # <field reference> ::= <expression> . <field name>
