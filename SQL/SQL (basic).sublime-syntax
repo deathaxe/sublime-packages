@@ -8343,7 +8343,7 @@ contexts:
       pop: 1
 
   like-double-backslash-escapes:
-    # used by MySQL and PostgreSQL
+    # used by AnsiSQL, MySQL and PostgreSQL
     # the string literal reads \\ as a backslash, which escapes a following wildcard;
     # \\\\ is an escaped backslash of the pattern
     - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[%_]

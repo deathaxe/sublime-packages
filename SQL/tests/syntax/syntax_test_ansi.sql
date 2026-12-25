@@ -22888,6 +22888,45 @@ SELECT a LIKE '%b'
 --    ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
 --       ^^^^ keyword.other.sql
 
+-- <like predicate> with a <Unicode character string literal> and the <escape character> '\'
+-- (the string literal reads \\ as a backslash)
+SELECT a LIKE U&'b\\_%\\\\_\0041' ESCAPE '\', c LIKE U&'d?\_' UESCAPE '?' ESCAPE '\' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                               ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                       ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                          ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                   ^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                                                           ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                    ^^^ meta.statement.select.sql meta.string.sql
+--                                                                       ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                               ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                                                                  ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                                         ^ - meta.statement
+--            ^^ storage.type.string.sql
+--                ^^^ string.quoted.single.sql constant.character.escape.sql
+--                   ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                    ^^^^ string.quoted.single.sql constant.character.escape.sql
+--                        ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                         ^^^^^ string.quoted.single.sql constant.character.escape.sql
+--                                                            ^^^^^^^ keyword.other.sql
+
+-- <like predicate> with comment markers in a <Unicode character string literal>, and the <escape character> '\'
+SELECT a LIKE U&'--/*b\\_' ESCAPE '\' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
+--                        ^^^^^^^^ meta.statement.select.sql - meta.string
+--                                ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                   ^^^^^^^ meta.statement.select.sql - meta.string
+--                                          ^ - meta.statement
+--            ^^ string.quoted.single.sql storage.type.string.sql
+--              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--               ^^^^^ string.quoted.single.sql - comment
+--                    ^^^ string.quoted.single.sql constant.character.escape.sql
+--                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
+
 -- SELECT * FROM <table name> JOIN <table name> USING (incomplete) ; SELECT <column name> FROM <table name>
 SELECT * FROM a JOIN b USING; SELECT c FROM d;
 -- <- meta.statement.select.sql

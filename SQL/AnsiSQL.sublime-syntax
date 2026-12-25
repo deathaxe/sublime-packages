@@ -1191,6 +1191,23 @@ contexts:
     - meta_prepend: true
     - include: like-custom-escape-unicode-strings
 
+  maybe-like-string-slash-escape:
+    # U&'a\\_' ESCAPE '\' (see <like predicate> and <Unicode character string literal>)
+    - meta_prepend: true
+    - match: \b((?i:U&))({{single_quote}})
+      captures:
+        1: storage.type.string.sql
+        2: punctuation.definition.string.begin.sql
+      set:
+        - maybe-unicode-escape-specifier
+        - inside-like-unicode-string-slash-escape
+
+  inside-like-unicode-string-slash-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: like-double-backslash-escapes
+    - include: inside-like-unicode-string
+
   maybe-like-string-unknown-escape:
     - meta_prepend: true
     - include: like-unknown-escape-unicode-strings
