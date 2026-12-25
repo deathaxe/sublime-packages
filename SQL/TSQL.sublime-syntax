@@ -8908,6 +8908,16 @@ contexts:
     - include: pop-before-terminator
     - include: tsql-pop-before-options-end
     - include: tsql-on-partitions-clauses
+    # <drop clustered constraint option> ::= ... | MOVE TO {
+    #   <partition scheme name> ( <column name> ) | <filegroup> | "default" }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
+    - match: \b(?i:(move)\s+(to))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      push:
+        - tsql-maybe-partition-column-group
+        - tsql-expect-filegroup-name
     # the first word of an option is its name (or a flag), a following one its value;
     # leading words of multi-word names take none
     - match: \b{{option_name_heads}}\b

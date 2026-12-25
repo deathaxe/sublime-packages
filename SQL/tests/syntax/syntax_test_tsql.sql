@@ -7535,6 +7535,51 @@ CREATE INDEX i ON t (a) WITH STATISTICS_NORECOMPUTE;
 --                           ^^^^^^^^^^^^^^^^^^^^^^ storage.modifier.tsql
 --                                                 ^ punctuation.terminator.statement.sql
 
+-- <drop clustered constraint option> ::= MOVE TO { <partition scheme name> ( <column name> ) | <filegroup> | "default" }
+ALTER TABLE t DROP CONSTRAINT c WITH (MOVE TO ps (col), MAXDOP = 2), CONSTRAINT d WITH (MOVE TO "default");
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                              ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                   ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                               ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                                                    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                                 ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.group
+--                                                                                ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                                                                     ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                                                                        ^ - meta.statement - meta.clause.with - meta.group - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.verb.sql
+--                 ^^^^^^^^^^ keyword.other.noun.sql
+--                            ^ meta.constraint-name.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ punctuation.section.group.begin.sql
+--                                    ^^^^ keyword.other.sql
+--                                         ^^ keyword.other.sql
+--                                            ^^ meta.filegroup-name.tsql
+--                                               ^ punctuation.section.group.begin.sql
+--                                                ^^^ meta.column-name.sql
+--                                                   ^ punctuation.section.group.end.sql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^^^^^^ variable.parameter.sql
+--                                                             ^ keyword.operator.assignment.sql
+--                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                ^ punctuation.section.group.end.sql
+--                                                                 ^ punctuation.separator.sequence.sql
+--                                                                   ^^^^^^^^^^ keyword.other.noun.sql
+--                                                                              ^ meta.constraint-name.sql
+--                                                                                ^^^^ keyword.other.sql
+--                                                                                     ^ punctuation.section.group.begin.sql
+--                                                                                      ^^^^ keyword.other.sql
+--                                                                                           ^^ keyword.other.sql
+--                                                                                              ^ meta.filegroup-name.tsql punctuation.definition.identifier.begin.sql
+--                                                                                               ^^^^^^^ meta.filegroup-name.tsql
+--                                                                                                      ^ meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
+--                                                                                                       ^ punctuation.section.group.end.sql
+--                                                                                                        ^ punctuation.terminator.statement.sql
+
 -- <alter index clause> (over lines, with comments)
 ALTER TABLE t ALTER /* c */
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
