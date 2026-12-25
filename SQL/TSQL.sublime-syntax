@@ -6436,7 +6436,6 @@ contexts:
       set: tsql-maybe-deadlock-priority
     - include: onoff-constants
     - include: tsql-variables
-    - include: tsql-augmented-assignment-operators
     - match: =(?!=)
       scope: keyword.operator.assignment.sql
     - include: comma-separators
@@ -9629,13 +9628,14 @@ contexts:
     # <modulo operation> ::= <dividend> % <divisor>
     # <dividend>, <divisor> ::= <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/modulo-transact-sql
+    - include: tsql-augmented-assignment-operators
     - include: modulo-operators
     - include: bitwise-operators
 
   tsql-augmented-assignment-operators:
-    # <compound assignment operator> ::= += | -= | *= | /= | %= | &= | ^= | |=
+    # <compound assignment operator> ::= += | -= | *= | /= | %= | &= | ^= | '|=' | '||='
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/compound-operators-transact-sql
-    - match: '[-+/*%&^|]='
+    - match: '(?:\|\||[-+/*%&^|])='
       scope: keyword.operator.assignment.sql
 
   tsql-to-keywords:

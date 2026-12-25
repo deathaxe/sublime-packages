@@ -6775,6 +6775,73 @@ SELECT character, dec, geography, json, timestamp, vector FROM t;
 --                                                             ^ meta.table-name.sql
 --                                                              ^ punctuation.terminator.statement.sql
 
+-- <compound assignment operator> ::= += | -= | *= | /= | %= | &= | ^= | '|=' | '||='
+SET @a ||= 'x', @b *= 2, @c ^= 1, @d += 1;
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^ meta.statement.set.sql - meta.string
+--         ^^^ meta.statement.set.sql meta.string.sql
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.string
+--                                       ^ - meta.statement
+--^ keyword.other.verb.sql
+--  ^ variable.other.sql punctuation.definition.variable.sql
+--   ^ variable.other.sql
+--     ^^^ keyword.operator.assignment.sql
+--         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--          ^ string.quoted.single.sql
+--           ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--            ^ punctuation.separator.sequence.sql
+--              ^ variable.other.sql punctuation.definition.variable.sql
+--               ^ variable.other.sql
+--                 ^^ keyword.operator.assignment.sql
+--                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^ variable.other.sql punctuation.definition.variable.sql
+--                        ^ variable.other.sql
+--                          ^^ keyword.operator.assignment.sql
+--                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^ variable.other.sql punctuation.definition.variable.sql
+--                                 ^ variable.other.sql
+--                                   ^^ keyword.operator.assignment.sql
+--                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- <compound assignment operator> (in select lists and UPDATE)
+SELECT @b -= 2, @c /= 1 FROM t; UPDATE t SET d ||= 'x', e %= 2;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                            ^^ - meta.statement
+--                              ^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.string
+--                                                 ^^^ meta.statement.update.sql meta.string.sql
+--                                                    ^^^^^^^^ meta.statement.update.sql - meta.string
+--                                                            ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ variable.other.sql punctuation.definition.variable.sql
+--      ^ variable.other.sql
+--        ^^ keyword.operator.assignment.sql
+--           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--            ^ punctuation.separator.sequence.sql
+--              ^ variable.other.sql punctuation.definition.variable.sql
+--               ^ variable.other.sql
+--                 ^^ keyword.operator.assignment.sql
+--                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                      ^^^^ keyword.other.sql
+--                           ^ meta.table-name.sql
+--                            ^ punctuation.terminator.statement.sql
+--                              ^^^^^^ keyword.other.verb.sql
+--                                     ^ meta.table-name.sql
+--                                       ^^^ keyword.other.verb.sql
+--                                           ^ meta.column-name.sql
+--                                             ^^^ keyword.operator.assignment.sql
+--                                                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                  ^ string.quoted.single.sql
+--                                                   ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^ meta.column-name.sql
+--                                                        ^^ keyword.operator.assignment.sql
+--                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ALTER COLUMN <column name> <data type> <encrypted with clause>
 --   NOT NULL ;
 ALTER TABLE t ALTER COLUMN encrypted varchar(9) COLLATE x ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = k) NOT NULL;
