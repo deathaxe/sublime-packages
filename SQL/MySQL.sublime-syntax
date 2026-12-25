@@ -1778,7 +1778,7 @@ contexts:
     - include: merge-statement
     - include: values-clause
     - include: with-clause
-    - include: query-or-expression-group
+    - include: query-expression-group
     - match: (?=\S)
       set:
         - mysql-describe-column

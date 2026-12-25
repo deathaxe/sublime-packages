@@ -7280,15 +7280,14 @@ END CATCH;
 BEGIN (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END;
 -- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement - meta.group
 --^^^^ meta.block.sql - meta.statement - meta.group
---    ^ meta.block.sql meta.statement.select.sql meta.group.sql
---     ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                    ^ meta.block.sql meta.statement.select.sql meta.group.sql
---                     ^^^^^^^ meta.block.sql meta.statement.select.sql - meta.group
---                            ^ meta.block.sql meta.statement.select.sql meta.group.sql
---                             ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                                            ^ meta.block.sql meta.statement.select.sql meta.group.sql
---                                             ^^^^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.group
---                                                        ^^^^^ meta.block.sql - meta.statement
+--    ^ meta.block.sql meta.group.sql - meta.statement
+--     ^^^^^^^^^^^^^^^ meta.block.sql meta.group.sql meta.statement.select.sql
+--                    ^ meta.block.sql meta.group.sql - meta.statement
+--                     ^^^^^^^ meta.block.sql - meta.statement - meta.group
+--                            ^ meta.block.sql meta.group.sql - meta.statement
+--                             ^^^^^^^^^^^^^^^ meta.block.sql meta.group.sql meta.statement.select.sql
+--                                            ^ meta.block.sql meta.group.sql - meta.statement
+--                                             ^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement - meta.group
 --                                                             ^ - meta.statement - meta.block
 --^^^ keyword.control.flow.begin.sql
 --    ^ punctuation.section.group.begin.sql
@@ -7316,15 +7315,14 @@ BEGIN (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END;
 BEGIN TRY (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END TRY BEGIN CATCH END CATCH;
 -- <- meta.block.sql keyword.control.exception.sql - meta.statement - meta.group
 --^^^^^^^^ meta.block.sql - meta.statement - meta.group
---        ^ meta.block.sql meta.statement.select.sql meta.group.sql
---         ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                        ^ meta.block.sql meta.statement.select.sql meta.group.sql
---                         ^^^^^^^ meta.block.sql meta.statement.select.sql - meta.group
---                                ^ meta.block.sql meta.statement.select.sql meta.group.sql
---                                 ^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                                                ^ meta.block.sql meta.statement.select.sql meta.group.sql
---                                                 ^^^^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.group
---                                                            ^^^^^^^^^ meta.block.sql - meta.statement
+--        ^ meta.block.sql meta.group.sql - meta.statement
+--         ^^^^^^^^^^^^^^^ meta.block.sql meta.group.sql meta.statement.select.sql
+--                        ^ meta.block.sql meta.group.sql - meta.statement
+--                         ^^^^^^^ meta.block.sql - meta.statement - meta.group
+--                                ^ meta.block.sql meta.group.sql - meta.statement
+--                                 ^^^^^^^^^^^^^^^ meta.block.sql meta.group.sql meta.statement.select.sql
+--                                                ^ meta.block.sql meta.group.sql - meta.statement
+--                                                 ^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement - meta.group
 --                                                                     ^ - meta.statement - meta.block
 --                                                                      ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                                                                                           ^ - meta.statement - meta.block
@@ -7603,9 +7601,9 @@ END TRY
 END TRY (SELECT 1);
 -- <- keyword.control.exception.sql - meta.statement - meta.group - meta.block
 --^^^^^^ - meta.statement - meta.group - meta.block
---      ^ meta.statement.select.sql meta.group.sql
---       ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
---               ^ meta.statement.select.sql meta.group.sql
+--      ^ meta.group.sql - meta.statement
+--       ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--               ^ meta.group.sql - meta.statement
 --                ^ - meta.statement - meta.group
 --^ keyword.control.exception.sql
 --  ^^^ keyword.control.exception.tsql
@@ -13581,17 +13579,17 @@ x;
 CREATE PROCEDURE p AS (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
---     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
 --               ^ meta.statement.create.sql meta.function.identifier.sql
---                ^^^^ meta.statement.create.sql meta.function.sql - meta.statement.select - meta.function.body - meta.group
---                    ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
---                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                                    ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
---                                     ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.group
---                                            ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
---                                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                                                            ^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql meta.group.sql
---                                                             ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.group
+--                ^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.body
+--                    ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--                     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
+--                                    ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--                                     ^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.group
+--                                            ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--                                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
+--                                                            ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--                                                             ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
 --               ^ entity.name.function.sql
@@ -24801,16 +24799,16 @@ IF NOT (SELECT a FROM t) > 0 PRINT 'x';
 IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select - meta.statement.conditional.else
 --^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select - meta.statement.conditional.else
---        ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
---                 ^^^^ meta.statement.conditional.else.sql - meta.statement.select - meta.statement.conditional.if
+--        ^^^^^^^^^ meta.statement.select.sql - meta.statement.conditional.if - meta.statement.conditional.else
+--                 ^^^^ meta.statement.conditional.else.sql - meta.statement.select
 --                     ^ - meta.statement - meta.group
---                      ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.statement.conditional
---                       ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
---                               ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.statement.conditional
---                                ^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.conditional
---                                       ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.statement.conditional
---                                        ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
---                                                ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select - meta.statement.conditional
+--                      ^ meta.group.sql - meta.statement
+--                       ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                               ^ meta.group.sql - meta.statement
+--                                ^^^^^^^ - meta.statement - meta.group
+--                                       ^ meta.group.sql - meta.statement
+--                                        ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                                                ^ meta.group.sql - meta.statement
 --                                                 ^ - meta.statement - meta.group
 -- ^ variable.other.sql punctuation.definition.variable.sql
 --  ^ variable.other.sql
@@ -24834,13 +24832,13 @@ IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
 IF @a > 0 (SELECT 1) UNION (SELECT 2);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.group - meta.statement.select
 --^^^^^^^^ meta.statement.conditional.if.sql - meta.group - meta.statement.select
---        ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
---         ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
---                 ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
---                  ^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.conditional
---                         ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
---                          ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
---                                  ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--        ^ meta.group.sql - meta.statement
+--         ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                 ^ meta.group.sql - meta.statement
+--                  ^^^^^^^ - meta.statement - meta.group
+--                         ^ meta.group.sql - meta.statement
+--                          ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                                  ^ meta.group.sql - meta.statement
 --                                   ^ - meta.statement - meta.group
 --        ^ punctuation.section.group.begin.sql
 --                   ^^^^^ keyword.other.sql
@@ -24849,15 +24847,14 @@ IF @a > 0 (SELECT 1) UNION (SELECT 2);
 IF EXISTS (SELECT 1 FROM t) (SELECT 1) ORDER BY 1;
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.group - meta.statement.select
 --^^^^^^^^ meta.statement.conditional.if.sql - meta.group - meta.statement.select
---        ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select - meta.statement.select meta.group
---         ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.group
---                        ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select - meta.statement.select meta.group
---                         ^ meta.statement.conditional.if.sql - meta.group - meta.statement.select
---                          ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
---                           ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
---                                   ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
---                                    ^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.conditional
---                                               ^ - meta.statement
+--        ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select
+--         ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql
+--                        ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select
+--                         ^ meta.statement.conditional.if.sql - meta.group
+--                          ^ meta.group.sql - meta.statement
+--                           ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                                   ^ meta.group.sql - meta.statement
+--                                    ^^^^^^^^^^^^ - meta.statement - meta.group
 -- ^^^^^^ support.function.sql
 --                                     ^^^^^ keyword.other.sql
 
@@ -24865,13 +24862,13 @@ IF EXISTS (SELECT 1 FROM t) (SELECT 1) ORDER BY 1;
 IF @a IN (SELECT a FROM t) (SELECT 1);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.group - meta.statement.select
 --^^^^^^^ meta.statement.conditional.if.sql - meta.group - meta.statement.select
---       ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select - meta.statement.select meta.group
---        ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.group
---                       ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select - meta.statement.select meta.group
---                        ^ meta.statement.conditional.if.sql - meta.group - meta.statement.select
---                         ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
---                          ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
---                                  ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--       ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select
+--        ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql
+--                       ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select
+--                        ^ meta.statement.conditional.if.sql - meta.group
+--                         ^ meta.group.sql - meta.statement
+--                          ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                                  ^ meta.group.sql - meta.statement
 --                                   ^ - meta.statement - meta.group
 --    ^^ keyword.operator.comparison.sql
 
@@ -24879,9 +24876,9 @@ IF @a IN (SELECT a FROM t) (SELECT 1);
 IF @a IS NOT NULL (SELECT 1);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.group - meta.statement.select
 --^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.group - meta.statement.select
---                ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
---                 ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
---                         ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--                ^ meta.group.sql - meta.statement
+--                 ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                         ^ meta.group.sql - meta.statement
 --                          ^ - meta.statement - meta.group
 --           ^^^^ constant.language.null.sql
 
@@ -24905,46 +24902,46 @@ IF @a LIKE @p AND @b LIKE @q ESCAPE '!' SELECT 1;
 IF OBJECT_ID('t') = 1 AND @b BETWEEN 1 AND 2 AND @c LIKE 'x%' (SELECT 1);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.function-call - meta.statement.select
 --^ meta.statement.conditional.if.sql - meta.function-call - meta.statement.select
--- ^^^^^^^^^ meta.statement.conditional.if.sql meta.function-call.sql - meta.group - meta.statement.select
---          ^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql - meta.string - meta.statement.select
---           ^^^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.statement.select
---              ^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql - meta.string - meta.statement.select
---               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.function-call - meta.group - meta.string - meta.statement.select
---                                                       ^^^^ meta.statement.conditional.if.sql meta.string.like.sql - meta.statement.select - meta.function-call - meta.group
---                                                           ^ meta.statement.conditional.if.sql - meta.string - meta.group - meta.statement.select - meta.function-call
---                                                            ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
---                                                             ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
---                                                                     ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+-- ^^^^^^^^^ meta.statement.conditional.if.sql meta.function-call.sql - meta.group
+--          ^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql - meta.string
+--           ^^^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql meta.string.sql
+--              ^ meta.statement.conditional.if.sql meta.function-call.sql meta.group.sql - meta.string
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql - meta.function-call - meta.group - meta.string
+--                                                       ^^^^ meta.statement.conditional.if.sql meta.string.like.sql
+--                                                           ^ meta.statement.conditional.if.sql - meta.string - meta.group
+--                                                            ^ meta.group.sql - meta.statement
+--                                                             ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                                                                     ^ meta.group.sql - meta.statement
 --                                                                      ^ - meta.statement - meta.group
 -- ^^^^^^^^^ support.function.sql
 
 -- IF ( ( <query expression> ) EXCEPT ( <query expression> ) ) IS NULL ( <query expression> )
 IF ((SELECT a FROM t) EXCEPT (SELECT b FROM u)) IS NULL (SELECT 1);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.group - meta.statement.select
---^ meta.statement.conditional.if.sql - meta.group
--- ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select - meta.statement.select meta.group meta.statement.select meta.group
---  ^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.group meta.statement.select meta.group
---   ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.group meta.statement.select meta.group
---                  ^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.group meta.statement.select meta.group
---                   ^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.group meta.statement.select meta.group
---                           ^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.group meta.statement.select meta.group
---                            ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.group meta.statement.select meta.group
---                                           ^ meta.statement.conditional.if.sql meta.group.sql meta.statement.select.sql meta.group.sql - meta.statement.select meta.group meta.statement.select meta.group
---                                            ^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.select - meta.statement.select meta.group meta.statement.select meta.group
---                                             ^^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select - meta.group
---                                                      ^ meta.statement.select.sql meta.group.sql - meta.group meta.statement.select meta.group - meta.statement.conditional
---                                                       ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.group meta.statement.select meta.group - meta.statement.conditional
---                                                               ^ meta.statement.select.sql meta.group.sql - meta.group meta.statement.select meta.group - meta.statement.conditional
---                                                                ^ - meta.statement.select - meta.group - meta.statement.conditional - meta.statement.loop
+--^ meta.statement.conditional.if.sql - meta.group - meta.statement.select
+-- ^ meta.statement.conditional.if.sql meta.group.sql - meta.group meta.group
+--  ^ meta.statement.conditional.if.sql meta.group.sql meta.group.sql - meta.statement.select
+--   ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                  ^ meta.statement.conditional.if.sql meta.group.sql meta.group.sql - meta.statement.select
+--                   ^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql - meta.group meta.group
+--                           ^ meta.statement.conditional.if.sql meta.group.sql meta.group.sql - meta.statement.select
+--                            ^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                                           ^ meta.statement.conditional.if.sql meta.group.sql meta.group.sql - meta.statement.select
+--                                            ^ meta.statement.conditional.if.sql meta.group.sql - meta.group meta.group
+--                                             ^^^^^^^^^ meta.statement.conditional.if.sql - meta.group
+--                                                      ^ meta.group.sql - meta.statement
+--                                                       ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                                                               ^ meta.group.sql - meta.statement
+--                                                                ^ - meta.statement - meta.group
 --                    ^^^^^^ keyword.other.sql
 
 -- IF - <value> > <value> ( <query expression> )
 IF - 1 > 0 (SELECT 1);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.group - meta.statement.select
 --^^^^^^^^^ meta.statement.conditional.if.sql - meta.group - meta.statement.select
---         ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
---          ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.conditional
---                  ^ meta.statement.select.sql meta.group.sql - meta.statement.conditional
+--         ^ meta.group.sql - meta.statement
+--          ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                  ^ meta.group.sql - meta.statement
 --                   ^ - meta.statement - meta.group
 -- ^ keyword.operator.arithmetic.sql
 
@@ -25155,9 +25152,9 @@ IF @a = 1 GO (SELECT 1);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
 --^^^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
 --        ^^^ - meta.statement - meta.group
---           ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
---            ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
---                    ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
+--           ^ meta.group.sql - meta.statement
+--            ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                    ^ meta.group.sql - meta.statement
 --                     ^ - meta.statement - meta.group
 -- ^ variable.other.sql punctuation.definition.variable.sql
 --  ^ variable.other.sql
@@ -36333,13 +36330,13 @@ WHILE (SELECT a FROM t) > 0 BREAK;
 WHILE @i < 10 (SELECT 1) UNION (SELECT 2);
 -- <- meta.statement.loop.while.sql keyword.control.loop.sql - meta.group - meta.statement.select
 --^^^^^^^^^^^^ meta.statement.loop.while.sql - meta.group - meta.statement.select
---            ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
---             ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.loop
---                     ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
---                      ^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.loop
---                             ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
---                              ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.statement.loop
---                                      ^ meta.statement.select.sql meta.group.sql - meta.statement.loop
+--            ^ meta.group.sql - meta.statement
+--             ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                     ^ meta.group.sql - meta.statement
+--                      ^^^^^^^ - meta.statement - meta.group
+--                             ^ meta.group.sql - meta.statement
+--                              ^^^^^^^^ meta.group.sql meta.statement.select.sql
+--                                      ^ meta.group.sql - meta.statement
 --                                       ^ - meta.statement - meta.group
 --            ^ punctuation.section.group.begin.sql
 --                       ^^^^^ keyword.other.sql

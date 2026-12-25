@@ -833,17 +833,10 @@ contexts:
         - inside-select-statement
         - maybe-select-list
         - maybe-select-modifier-list
-    - match: (?=\b(?i:table|values)\b)
+    - match: (?=\(|\b(?i:table|values)\b)
       set:
         - maybe-create-query-option-list
         - maybe-query-statement
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - maybe-create-query-option-list
-        - maybe-query-tail
-        - inside-group
-        - maybe-group-statement
     - match: (?=\S)
       set: inside-create-common-statement
 
@@ -2641,6 +2634,8 @@ contexts:
     # trailing clauses of views)
     - match: (?=[;)]|\b(?:{{select_statement_end}}|{{additional_select_statement_end}}|{{create_query_trailing_clauses}})\b)
       pop: 1
+    # (behind a bracketed query; SELECT statements take the next SELECT themselves)
+    - include: select-statements
     - include: dml-clauses
     - include: sql-fragments
 
@@ -7333,67 +7328,30 @@ contexts:
 ###[ QUERY EXPRESSION GROUPS ]#################################################
 
   maybe-query-expression-group:
-    # <query expression group> ::= ( <query expression> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subquery
-    - include: query-or-expression-group
+    - include: query-expression-group
     - include: else-pop
 
-  query-or-expression-group:
+  query-expression-group:
+    # <query expression group> ::= ( <query expression> )
     # <query primary> ::= <simple table> | ( <query expression body> [ <order by clause> ]
     #   [ <result offset clause> ] [ <fetch first clause> ] )
     # <simple table> ::= <select statement> | <table value constructor> | <explicit table>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subquery
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-primary
-    # (pushed where a statement or a group begins: a bracket there opens a query expression
-    # if it holds a query, set operators, ORDER BY, OFFSET, FETCH FIRST and LIMIT may follow
-    # it; any other bracket is a group)
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      pop: 1
-      branch_point: query-expression-group
-      branch:
-        - inside-query-expression-group-start
-        - inside-group-start
-
-  inside-group-start:
-    # any other bracket is a group, its first word may start a statement
-    - meta_include_prototype: false
-    - meta_scope: meta.group.sql
-    - match: ''
-      set:
-        - inside-group
-        - maybe-group-statement
-
-  inside-query-expression-group-start:
-    # a query or a bracket holding one (the query continues after the bracket)
-    - meta_scope: meta.statement.select.sql meta.group.sql
-    - match: (?=\b{{subquery_begin}}\b)
-      set:
-        - maybe-query-expression-tail
-        - inside-group
-        - maybe-group-statement
+    # (a group where a statement or a group begins, a query may continue behind it)
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
-        - maybe-query-expression-tail
+        - maybe-query-tail
         - inside-group
-        - inside-query-expression-group-start
-    - match: (?=\S)
-      fail: query-expression-group
-
-  maybe-query-expression-tail:
-    - meta_scope: meta.statement.select.sql
-    - include: maybe-query-tail
+        - maybe-group-statement
 
   maybe-query-tail:
-    # set operators and trailing clauses of the query before
+    # set operators and trailing clauses of the bracketed query before, which are part of no
+    # SELECT statement
     - match: (?=\b(?i:except|fetch|intersect|limit|offset|order|union)\b)
-      set: inside-query-expression-tail
+      set: inside-query-expression
     - include: else-pop
-
-  inside-query-expression-tail:
-    # a SELECT after a set operator is part of the same query
-    - meta_scope: meta.statement.select.sql
-    - include: inside-select-statement
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 
