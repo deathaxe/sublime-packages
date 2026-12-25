@@ -5596,8 +5596,7 @@ contexts:
     # <xmltable> ::= XMLTABLE (
     #   [ XMLNAMESPACES ( <namespace uri> AS <namespace name> [ , ... ] ) , ]
     #   <expression> PASSING [ BY { REF | VALUE } ] <expression> [ BY { REF | VALUE } ]
-    #   COLUMNS <column name> { <data type> [ PATH <expression> ] [ DEFAULT <expression> ]
-    #   [ NOT NULL | NULL ] | FOR ORDINALITY } [ , ... ] )
+    #   COLUMNS <xmltable column list> )
     # <namespace name> ::= <identifier>
     # <namespace uri> ::= <string literal>
     # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-PROCESSING-XMLTABLE
@@ -5648,6 +5647,12 @@ contexts:
         - expect-type
         - column-name-meta
         - identifier-part
+
+  pgsql-inside-xmltable-column-list:
+    - meta_include_prototype: false
+    - include: pop-before-group-end
+    - include: pop-before-terminator
+    - include: json-table-column-definitions
 
 ###[ IF EXISTS PREDICATES ]####################################################
 
@@ -6298,6 +6303,18 @@ contexts:
     # ( { <left type> | NONE } , <right type> ) (operator signatures)
     - meta_prepend: true
     - include: none-constants
+
+###[ JSON CLAUSES ]############################################################
+
+  maybe-json-table-columns-clause:
+    # <xmltable column list> ::= <column name> { <data type> [ PATH <expression> ]
+    #   [ DEFAULT <expression> ] [ NOT NULL | NULL ] | FOR ORDINALITY } [ , ... ]
+    # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-PROCESSING-XMLTABLE
+    - meta_prepend: true
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?={{name_begin}})
+      set: pgsql-inside-xmltable-column-list
 
 ###[ TYPES ]###################################################################
 

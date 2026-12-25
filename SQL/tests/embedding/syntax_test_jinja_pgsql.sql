@@ -1691,6 +1691,52 @@ SELECT * FROM ROWS FROM ({{ f }}(1), g{{ e }}(2)) x;
 --                                    ^^ support.function.sql
 --                                                ^ meta.table-name.sql
 
+-- <xmltable column list> ::= <column name> <data type> [ , ... ]
+SELECT * FROM XMLTABLE('/a' PASSING d COLUMNS /* d */ {{ a }} int, /* c */ {{ b }} text) AS x;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation - meta.string
+--                                                    ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
+--                                                           ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                                                         ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
+--                                                                                ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                                                                      ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                           ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^^^^^^^^ support.function.psql
+--                    ^ punctuation.section.arguments.begin.sql
+--                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                      ^ string.quoted.single.sql
+--                       ^ string.quoted.single.sql
+--                        ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                          ^^^^^^^ keyword.other.sql
+--                                  ^ meta.column-name.sql
+--                                    ^^^^^^^ keyword.other.sql
+--                                            ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                               ^ comment.block.sql
+--                                                 ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                    ^^ meta.column-name.sql variable.other.member.declaration.sql punctuation.section.interpolation.begin.test
+--                                                       ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                         ^^ meta.column-name.sql variable.other.member.declaration.sql punctuation.section.interpolation.end.test
+--                                                            ^^^ storage.type.sql
+--                                                               ^ punctuation.separator.sequence.sql
+--                                                                 ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                                    ^ comment.block.sql
+--                                                                      ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                                         ^^ meta.column-name.sql variable.other.member.declaration.sql punctuation.section.interpolation.begin.test
+--                                                                            ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                              ^^ meta.column-name.sql variable.other.member.declaration.sql punctuation.section.interpolation.end.test
+--                                                                                 ^^^^ storage.type.sql
+--                                                                                     ^ punctuation.section.arguments.end.sql
+--                                                                                       ^^ keyword.operator.assignment.as.sql
+--                                                                                          ^ meta.table-name.sql
+--                                                                                           ^ punctuation.terminator.statement.sql
+
 -- <insert statement> AS <table alias> ... RETURNING WITH ( OLD AS <table alias> ) (interpolated names)
 INSERT INTO t AS {{ x }} (a) VALUES (1) RETURNING WITH (OLD AS {{ o }}) a;
 -- <- meta.statement.insert.sql - meta.interpolation

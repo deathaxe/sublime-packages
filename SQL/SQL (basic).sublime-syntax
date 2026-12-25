@@ -9250,12 +9250,28 @@ contexts:
     - meta_scope: meta.group.sql
     - include: comments
     - include: group-end
-    - include: comma-separators
     # see <JSON table nested columns>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table-nested-columns
     - match: \b(?i:nested)\b
       scope: keyword.other.sql
       push: inside-json-table-nested-clause
+    - include: json-table-column-definitions
+
+  inside-json-table-nested-clause:
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: maybe-other-name
+    - match: \b(?i:columns)\b
+      scope: keyword.other.sql
+      set: maybe-json-table-columns-clause
+    - match: \b(?i:path)\b
+      scope: keyword.other.sql
+    - include: strings
+    - include: else-pop
+
+  json-table-column-definitions:
+    # see <JSON table column definition>
+    - include: comma-separators
     - match: (?=\S)
       push:
         - inside-json-table-column-definition
@@ -9286,18 +9302,6 @@ contexts:
     - include: pop-before-next-item
     - include: json-clauses
     - include: expressions-except-column-names
-
-  inside-json-table-nested-clause:
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: maybe-other-name
-    - match: \b(?i:columns)\b
-      scope: keyword.other.sql
-      set: maybe-json-table-columns-clause
-    - match: \b(?i:path)\b
-      scope: keyword.other.sql
-    - include: strings
-    - include: else-pop
 
   maybe-json-table-plan-clause:
     - match: \b(?i:default)\b
