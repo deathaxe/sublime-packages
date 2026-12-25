@@ -19664,6 +19664,41 @@ SELECT * FROM h FOR SYSTEM_TIME FROM TIMESTAMP '2024-01-01' TO TIMESTAMP '2025-0
 --                                                                                  ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                   ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM <table name> FOR SYSTEM_TIME AS OF <point in time> , <table name> FOR SYSTEM_TIME FROM <point in time 1> TO <point in time 2> , <table name> ;
+SELECT * FROM t FOR SYSTEM_TIME AS OF CURRENT_TIMESTAMP, u FOR SYSTEM_TIME FROM DATE '2024-01-01' TO CURRENT_DATE, v;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                    ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
+--                                                                                   ^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql
+--                                                                                               ^^^^ meta.statement.select.sql - meta.function-call - meta.string
+--                                                                                                   ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                                                                                               ^^^ meta.statement.select.sql - meta.function-call
+--                                                                                                                  ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^ keyword.other.sql
+--                  ^^^^^^^^^^^ keyword.other.sql
+--                              ^^ keyword.operator.assignment.as.sql
+--                                 ^^ keyword.operator.comparison.sql
+--                                    ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+--                                                     ^ punctuation.separator.sequence.sql
+--                                                       ^ meta.table-name.sql
+--                                                         ^^^ keyword.other.sql
+--                                                             ^^^^^^^^^^^ keyword.other.sql
+--                                                                         ^^^^ keyword.operator.comparison.sql
+--                                                                              ^^^^ storage.type.sql
+--                                                                                   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                                    ^^^^^^^^^^ string.quoted.single.sql
+--                                                                                              ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                                ^^ keyword.operator.comparison.sql
+--                                                                                                   ^^^^^^^^^^^^ support.function.scalar.sql
+--                                                                                                               ^ punctuation.separator.sequence.sql
+--                                                                                                                 ^ meta.table-name.sql
+--                                                                                                                  ^ punctuation.terminator.statement.sql
+
 -- <row pattern recognition clause> ::= MATCH_RECOGNIZE ( ALL ROWS PER MATCH
 --   AFTER MATCH SKIP TO NEXT ROW PATTERN ( <row pattern> ) DEFINE <row pattern definition> )
 SELECT * FROM t MATCH_RECOGNIZE (ALL ROWS PER MATCH AFTER MATCH SKIP TO NEXT ROW

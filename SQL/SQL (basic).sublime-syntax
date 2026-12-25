@@ -7671,11 +7671,21 @@ contexts:
     - match: \b(?i:and|between|from|of|to)\b
       scope: keyword.operator.comparison.sql
       push:
+        - maybe-table-timespec-operator
         - table-timespec-expression
         - maybe-table-timespec-type
     - match: \b(?i:all)\b
       scope: constant.other.sql
       pop: 1
+    - include: else-pop
+
+  maybe-table-timespec-operator:
+    # (not ISO: MariaDB takes any expression, but AND belongs to BETWEEN)
+    - match: '{{arithmetic_operators}}'
+      scope: keyword.operator.arithmetic.sql
+      push:
+        - table-timespec-expression
+        - else-pop
     - include: else-pop
 
   maybe-table-timespec-type:
@@ -7685,6 +7695,7 @@ contexts:
     - include: else-pop
 
   table-timespec-expression:
+    - include: pop-before-next-item
     - include: expressions-except-column-names
     - include: immediately-pop
 

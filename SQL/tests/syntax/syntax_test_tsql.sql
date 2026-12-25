@@ -32748,6 +32748,35 @@ SELECT * FROM t FOR SYSTEM_TIME BETWEEN '2020-01-01' AND '2021-01-01' AS h;
 --                                                                       ^ meta.table-name.sql
 --                                                                        ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM <table name> FOR SYSTEM_TIME AS OF <variable> , <table name> FOR SYSTEM_TIME BETWEEN <variable> AND <variable> , <table name> ;
+SELECT * FROM t FOR SYSTEM_TIME AS OF @a, u FOR SYSTEM_TIME BETWEEN @a AND @b, v;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                              ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^ keyword.other.sql
+--                  ^^^^^^^^^^^ keyword.other.sql
+--                              ^^ keyword.operator.assignment.as.sql
+--                                 ^^ keyword.operator.comparison.sql
+--                                    ^ variable.other.sql punctuation.definition.variable.sql
+--                                     ^ variable.other.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                        ^ meta.table-name.sql
+--                                          ^^^ keyword.other.sql
+--                                              ^^^^^^^^^^^ keyword.other.sql
+--                                                          ^^^^^^^ keyword.operator.comparison.sql
+--                                                                  ^ variable.other.sql punctuation.definition.variable.sql
+--                                                                   ^ variable.other.sql
+--                                                                     ^^^ keyword.operator.comparison.sql
+--                                                                         ^ variable.other.sql punctuation.definition.variable.sql
+--                                                                          ^ variable.other.sql
+--                                                                           ^ punctuation.separator.sequence.sql
+--                                                                             ^ meta.table-name.sql
+--                                                                              ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM <table name> WITH ( FORCESEEK ) ;
 SELECT * FROM t WITH (FORCESEEK);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause.with

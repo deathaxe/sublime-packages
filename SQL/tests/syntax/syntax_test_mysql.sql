@@ -25220,6 +25220,42 @@ SELECT * FROM t FOR UPDATE;
 --                  ^^^^^^ keyword.other.sql
 --                        ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM <table name> FOR SYSTEM_TIME AS OF <expression> - INTERVAL <integer> <time unit> , <table name> FOR SYSTEM_TIME AS OF TRANSACTION <integer> <table alias> , <table name> ;
+SELECT * FROM t FOR SYSTEM_TIME AS OF NOW() - INTERVAL 1 DAY, u FOR SYSTEM_TIME AS OF TRANSACTION 5 x, v;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                    ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                       ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^ keyword.other.sql
+--                  ^^^^^^^^^^^ keyword.other.sql
+--                              ^^ keyword.operator.assignment.as.sql
+--                                 ^^ keyword.operator.comparison.sql
+--                                    ^^^ support.function.sql
+--                                       ^ punctuation.section.arguments.begin.sql
+--                                        ^ punctuation.section.arguments.end.sql
+--                                          ^ keyword.operator.arithmetic.sql
+--                                            ^^^^^^^^ storage.type.interval.sql
+--                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                       ^^^ keyword.other.unit.sql
+--                                                          ^ punctuation.separator.sequence.sql
+--                                                            ^ meta.table-name.sql
+--                                                              ^^^ keyword.other.sql
+--                                                                  ^^^^^^^^^^^ keyword.other.sql
+--                                                                              ^^ keyword.operator.assignment.as.sql
+--                                                                                 ^^ keyword.operator.comparison.sql
+--                                                                                    ^^^^^^^^^^^ storage.type.sql
+--                                                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                  ^ meta.table-name.sql
+--                                                                                                   ^ punctuation.separator.sequence.sql
+--                                                                                                     ^ meta.table-name.sql
+--                                                                                                      ^ punctuation.terminator.statement.sql
+
 -- SELECT ... FROM <table name> FOR SHARE NOWAIT
 SELECT * FROM t FOR SHARE NOWAIT;
 -- <- meta.statement.select.sql keyword.other.verb.sql
