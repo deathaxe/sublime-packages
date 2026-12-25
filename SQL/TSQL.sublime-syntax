@@ -9200,6 +9200,18 @@ contexts:
     #   [ ( <precision> [ , <scale> ] | MAX ) ] (optionally enclosed in brackets)
     # https://learn.microsoft.com/en-us/sql/t-sql/data-types/data-types-transact-sql
     - meta_prepend: true
+    # <xml type> ::= XML [ ( [ CONTENT | DOCUMENT ]
+    #   [ <schema name> . ] <schema collection name> ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/data-types/xml-transact-sql
+    - match: \b(?i:xml)\b
+      scope: storage.type.sql
+      set: tsql-maybe-xml-schema-group
+    - match: (\[)((?i:xml))(\])
+      scope: storage.type.sql
+      captures:
+        1: punctuation.definition.identifier.begin.tsql
+        3: punctuation.definition.identifier.end.tsql
+      set: tsql-maybe-xml-schema-group
     - match: |-
         (?xi)
         ({{enclosed_identifier_start}})
@@ -9239,6 +9251,26 @@ contexts:
     - match: \b(?i:table)\b
       scope: keyword.other.noun.sql
       set: maybe-column-declaration-list
+
+  tsql-maybe-xml-schema-group:
+    # see <xml type>
+    - match: \(
+      scope: punctuation.definition.parens.begin.sql
+      set: tsql-inside-xml-schema-group
+    - include: else-pop
+
+  tsql-inside-xml-schema-group:
+    - meta_include_prototype: false
+    - meta_scope: meta.parens.sql
+    - include: comments
+    - match: \)
+      scope: punctuation.definition.parens.end.sql
+      pop: 1
+    - include: pop-before-terminator
+    - match: \b(?i:content|document)\b
+      scope: storage.modifier.tsql
+    - match: '{{name_begin}}'
+      push: [other-name-meta, schema-qualified-identifier]
 
   inside-type-length-group:
     # see <data type>: ( MAX )

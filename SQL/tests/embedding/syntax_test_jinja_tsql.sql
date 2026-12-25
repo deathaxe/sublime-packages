@@ -445,6 +445,28 @@ ALTER TABLE t ALTER COLUMN {{ a }} /* c */ {{ type }} NULL;
 --                                                    ^^^^ constant.language.null.sql
 --                                                        ^ punctuation.terminator.statement.sql
 
+-- <xml type> ::= XML [ ( [ CONTENT | DOCUMENT ] <schema collection name> ) ]
+DECLARE @x xml (/* c */ {{ c }});
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+--^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--             ^^^^^^^^^ meta.statement.declare.sql meta.parens.sql - meta.interpolation
+--                      ^^^^^^^ meta.statement.declare.sql meta.parens.sql meta.interpolation.test
+--                             ^ meta.statement.declare.sql meta.parens.sql - meta.interpolation
+--                              ^ - meta.statement - meta.parens
+--^^^^^ keyword.declaration.variable.sql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
+--         ^^^ storage.type.sql
+--             ^ punctuation.definition.parens.begin.sql
+--              ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                 ^ comment.block.sql
+--                   ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                      ^^ meta.other-name.sql punctuation.section.interpolation.begin.test
+--                         ^ meta.other-name.sql
+--                           ^^ meta.other-name.sql punctuation.section.interpolation.end.test
+--                             ^ punctuation.definition.parens.end.sql
+--                              ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE t DROP <placeholder> , <placeholder>, COLUMN <placeholder> , <placeholder> , INDEX <placeholder> , <placeholder> ; (comments before names)
 ALTER TABLE t DROP /* c */ {{ a }}, /* c */ {{ b }}, COLUMN {{ c }}, /* c */ {{ d }}, INDEX {{ e }}, /* c */ {{ f }};
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table

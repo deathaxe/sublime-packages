@@ -6412,6 +6412,81 @@ ALTER TABLE t ALTER COLUMN a /* c */ int, ALTER COLUMN b;
 --                                                     ^ meta.column-name.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
+-- <xml type> ::= XML [ ( [ CONTENT | DOCUMENT ] <xml schema collection name> ) ]
+ALTER TABLE t ADD x xml (DOCUMENT s.xsc), y [xml](CONTENT sc) NULL, z XML;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.parens
+--                      ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.parens.sql
+--                                      ^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.parens
+--                                               ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.parens.sql
+--                                                           ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.parens
+--                                                                       ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^ storage.type.sql
+--                      ^ punctuation.definition.parens.begin.sql
+--                       ^^^^^^^^ storage.modifier.tsql
+--                                ^ meta.database-name.sql
+--                                 ^ punctuation.accessor.dot.sql
+--                                  ^^^ meta.other-name.sql
+--                                     ^ punctuation.definition.parens.end.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                        ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                          ^ storage.type.sql punctuation.definition.identifier.begin.tsql
+--                                           ^^^ storage.type.sql
+--                                              ^ storage.type.sql punctuation.definition.identifier.end.tsql
+--                                               ^ punctuation.definition.parens.begin.sql
+--                                                ^^^^^^^ storage.modifier.tsql
+--                                                        ^^ meta.other-name.sql
+--                                                          ^ punctuation.definition.parens.end.sql
+--                                                            ^^^^ constant.language.null.sql
+--                                                                ^ punctuation.separator.sequence.sql
+--                                                                  ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                    ^^^ storage.type.sql
+--                                                                       ^ punctuation.terminator.statement.sql
+
+-- <xml type> (incomplete)
+DECLARE @x xml (CONTENT ;
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+--^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--             ^^^^^^^^^ meta.statement.declare.sql meta.parens.sql
+--                      ^ - meta.statement - meta.parens
+--^^^^^ keyword.declaration.variable.sql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
+--         ^^^ storage.type.sql
+--             ^ punctuation.definition.parens.begin.sql
+--              ^^^^^^^ storage.modifier.tsql
+--                      ^ punctuation.terminator.statement.sql
+
+-- <xml type> (with comments)
+DECLARE @x xml (/* c */ CONTENT /* d */ dbo.sc);
+-- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+--^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.parens.sql
+--                                             ^ - meta.statement - meta.parens
+--^^^^^ keyword.declaration.variable.sql
+--      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
+--       ^ variable.other.declaration.sql
+--         ^^^ storage.type.sql
+--             ^ punctuation.definition.parens.begin.sql
+--              ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                 ^ comment.block.sql
+--                   ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                      ^^^^^^^ storage.modifier.tsql
+--                              ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                 ^ comment.block.sql
+--                                   ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                      ^^^ meta.database-name.sql
+--                                         ^ punctuation.accessor.dot.sql
+--                                          ^^ meta.other-name.sql
+--                                            ^ punctuation.definition.parens.end.sql
+--                                             ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ALTER COLUMN <column name> <data type> <encrypted with clause>
 --   NOT NULL ;
 ALTER TABLE t ALTER COLUMN encrypted varchar(9) COLLATE x ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = k) NOT NULL;
