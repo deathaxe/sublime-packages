@@ -5995,6 +5995,13 @@ contexts:
     - match: \b(?i:rebuild)\b
       scope: keyword.other.verb.sql
       push: tsql-maybe-rebuild-partition
+    # <split or merge action> ::= { SPLIT | MERGE } RANGE ( <boundary value> )
+    #   (of dedicated SQL pools)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
+    - match: \b(?i:(merge|split)\s+(range))\b
+      captures:
+        1: keyword.other.verb.sql
+        2: keyword.other.sql
     # <set action> ::= SET ( <table option> [ , ... ] )
     # <table option> ::= <option>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql

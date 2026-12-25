@@ -7330,6 +7330,63 @@ ALTER TABLE t ADD INDEX i (a), b int INDEX j HASH WITH (BUCKET_COUNT = 8), INDEX
 --                                                                                                                                                                        ^^^ storage.type.sql
 --                                                                                                                                                                           ^ punctuation.terminator.statement.sql
 
+-- <split or merge action> ::= { SPLIT | MERGE } RANGE ( <boundary value> )
+ALTER TABLE t SPLIT RANGE (100);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                        ^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                             ^ - meta.statement - meta.group - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^ keyword.other.sql - support.function
+--                        ^ punctuation.section.group.begin.sql
+--                         ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                            ^ punctuation.section.group.end.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- <split or merge action> (MERGE, followed by MERGE statement)
+ALTER TABLE t MERGE RANGE (10) WITH (TRUNCATE_TARGET = ON) MERGE t USING s ON a = b WHEN MATCHED THEN DELETE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                        ^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                            ^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.group
+--                             ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                        ^ meta.statement.alter.sql meta.table.sql - meta.statement.merge - meta.clause.with - meta.group
+--                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql - meta.table - meta.statement.alter
+--                                                                                                          ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^ keyword.other.sql
+--                        ^ punctuation.section.group.begin.sql
+--                         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^ punctuation.section.group.end.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^ punctuation.section.group.begin.sql
+--                                   ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                   ^ keyword.operator.assignment.sql
+--                                                     ^^ constant.language.boolean.true.sql
+--                                                       ^ punctuation.section.group.end.sql
+--                                                         ^^^^^ keyword.other.verb.sql
+--                                                               ^ meta.table-name.sql
+--                                                                 ^^^^^ keyword.other.sql
+--                                                                       ^ meta.table-name.sql
+--                                                                         ^^ keyword.control.conditional.sql
+--                                                                            ^ meta.column-name.sql
+--                                                                              ^ keyword.operator.comparison.sql
+--                                                                                ^ meta.column-name.sql
+--                                                                                  ^^^^ keyword.control.conditional.sql
+--                                                                                       ^^^^^^^ keyword.control.conditional.sql
+--                                                                                               ^^^^ keyword.control.conditional.sql
+--                                                                                                    ^^^^^^ keyword.other.verb.sql
+--                                                                                                          ^ punctuation.terminator.statement.sql
+
 -- <computed column definition> ::= <column name> AS <expression> [ PERSISTED [ NOT NULL ] ] [ <column constraint> ... ]
 ALTER TABLE t ADD c AS a PERSISTED NOT NULL CHECK (c > 0), d AS a UNIQUE, e AS a PRIMARY KEY, f AS a FOREIGN KEY REFERENCES r (x), g AS a REFERENCES r (x);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
