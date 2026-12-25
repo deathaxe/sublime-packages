@@ -1336,7 +1336,7 @@ contexts:
     - include: without-overlap-specifications
     # (before functions: a function call is only valid as ( <expression> ))
     - include: column-names
-    - include: expressions
+    - include: expressions-except-column-names
     - include: reserved-words
 
   mysql-alter-table-add-partition:
@@ -1869,7 +1869,7 @@ contexts:
     - meta_scope: meta.statement.load.sql
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   mysql-maybe-load-target:
     - match: \b(?i:data|xml)\b
@@ -2005,7 +2005,7 @@ contexts:
     - match: (?=\b{{subquery_begin}}\b)
       push: maybe-statement
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   mysql-replace-columns-and-source:
     - meta_content_scope: meta.statement.replace.sql
@@ -2172,7 +2172,7 @@ contexts:
     - include: mysql-on-off-constants
     - include: pop-before-reserved-word
     - include: default-constants
-    - include: expressions
+    - include: expressions-except-column-names
 
   mysql-on-off-constants:
     # see <set variable value> (no variable if assigned to)
@@ -2656,7 +2656,7 @@ contexts:
         2: meta.number.integer.decimal.sql constant.numeric.value.sql
     - include: assignment-operators
     - include: pop-before-statement-end
-    - include: expressions
+    - include: expressions-except-column-names
 
   mysql-inside-help-statement:
     # see <help statement>
@@ -2690,7 +2690,7 @@ contexts:
     # see <kill statement>
     - meta_scope: meta.statement.kill.sql
     - include: pop-before-statement-end
-    - include: expressions
+    - include: expressions-except-column-names
 
   mysql-inside-uninstall-statement:
     - meta_scope: meta.statement.uninstall.sql
@@ -2705,7 +2705,7 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/plugin-sql-statements/uninstall-soname
     # https://dev.mysql.com/doc/refman/26.10/en/import-table.html
     - include: pop-before-statement-end
-    - include: expressions
+    - include: expressions-except-column-names
 
   mysql-maybe-cache-index-keyword:
     - match: \b(?i:index)\b
@@ -2897,7 +2897,7 @@ contexts:
   mysql-inside-condition-declaration-value:
     - include: pop-before-reserved-word
     - include: mysql-sqlstate-keywords
-    - include: expressions
+    - include: expressions-except-column-names
 
   mysql-sqlstate-keywords:
     # see <condition value>
@@ -3087,7 +3087,7 @@ contexts:
     # see <handler statement>
     - meta_scope: meta.statement.handler.sql
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   mysql-maybe-handler-operation:
     - match: \b(?i:open)\b
@@ -3362,7 +3362,7 @@ contexts:
       scope: storage.modifier.mysql
     - include: pop-before-statement-end
     - include: mysql-replication-option-assignments
-    - include: expressions
+    - include: expressions-except-column-names
 
   mysql-channel-options:
     # <channel option> ::= FOR CHANNEL <channel name>
@@ -3424,7 +3424,7 @@ contexts:
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: maybe-like-string
-    - include: expressions
+    - include: expressions-except-column-names
 
   mysql-maybe-reset-target:
     # RESET PERSIST [ [ IF EXISTS ] <variable name> ] | RESET BINARY LOGS AND GTIDS
@@ -3462,7 +3462,7 @@ contexts:
     - include: mysql-channel-options
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   mysql-maybe-show-target:
     # <show target> ::= [ FULL ] PROCESSLIST | ENGINE <engine name> { STATUS | MUTEX }
@@ -3702,7 +3702,7 @@ contexts:
     - match: \b(?i:buckets|data|on|using|with)\b
       scope: keyword.other.sql
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   mysql-maybe-auto-update-keyword:
     - match: \b(?i:update)\b
@@ -4455,7 +4455,7 @@ contexts:
     - match: \b(?i:every)\b
       scope: keyword.other.sql
       push: mysql-maybe-interval-value
-    - include: expressions
+    - include: expressions-except-column-names
 
   mysql-odbc-escapes:
     # <odbc escape> ::= { <identifier> <expression> }, among them { d | t | ts <string literal> }
@@ -4471,7 +4471,7 @@ contexts:
   mysql-inside-odbc-escape:
     - meta_scope: meta.braces.mysql
     - include: braces-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   mysql-maybe-odbc-escape-identifier:
     - match: \b(?i:d|t|ts)\b
@@ -4582,7 +4582,7 @@ contexts:
       push:
         - with-clause-meta
         - mysql-inside-against-with-clause
-    - include: expressions-or-column-names
+    - include: expressions
 
   mysql-inside-against-with-clause:
     - match: \b(?i:query)\b
@@ -4638,7 +4638,7 @@ contexts:
         - with-clause-meta
         - mysql-maybe-json-duality-annotation-list
     - include: key-value-separators
-    - include: expressions-or-column-names
+    - include: expressions
 
   mysql-maybe-json-duality-annotation-list:
     - match: \(
@@ -4950,7 +4950,7 @@ contexts:
     - include: mysql-partition-declaration-lists
     - include: mysql-comment-keywords
     - include: mysql-tablespaces
-    - include: expressions
+    - include: expressions-except-column-names
 
   mysql-inside-partition-less-than-clause:
     - match: \b(?i:than)\b
@@ -5624,7 +5624,7 @@ contexts:
     # (no unit follows the INTERVAL of CAST ( ... AT TIME ZONE INTERVAL <string> AS ... ))
     - include: pop-before-as
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
     - include: else-pop
 
 ###[ OBJECTS ]#################################################################

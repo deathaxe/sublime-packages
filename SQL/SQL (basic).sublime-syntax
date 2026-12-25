@@ -27,7 +27,7 @@ contexts:
     - include: statement
     - include: control-statement
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-dml-statement:
     # a query or data change statement a bracket begins with or which follows a keyword (views,
@@ -234,7 +234,7 @@ contexts:
     - include: else-pop
 
   inside-create-common-statement:
-    - include: expressions
+    - include: expressions-except-column-names
     - include: pop-before-reserved-word
 
 ###[ DDL CREATE CAST STATEMENTS ]##############################################
@@ -953,7 +953,7 @@ contexts:
         - inside-column-options-with-clause
     - include: scope-clauses
     - include: column-modifiers
-    - include: expressions
+    - include: expressions-except-column-names
 
   inside-column-options-with-clause:
     - match: \b(?i:options)\b
@@ -1174,7 +1174,7 @@ contexts:
     - include: group-end
     - include: pop-before-reserved-word
     - include: transition-variables
-    - include: expressions-or-column-names
+    - include: expressions
 
   trigger-meta:
     - meta_include_prototype: false
@@ -1895,7 +1895,7 @@ contexts:
     # used by T-SQL
     - include: alter-common
     - include: pop-before-reserved-word
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-alter-index-if-exists-clause:
     - meta_include_prototype: false
@@ -1999,7 +1999,7 @@ contexts:
     - include: alter-common
     - include: constraint-characteristics
     - include: pop-before-reserved-word
-    - include: expressions-or-column-names
+    - include: expressions
 
   alter-columns:
     # see <add column definition>
@@ -2067,7 +2067,7 @@ contexts:
     - include: behaviors
     - include: pop-before-comma
     - include: pop-before-reserved-word
-    - include: expressions
+    - include: expressions-except-column-names
 
   inside-alter-column-action:
     # <set column default clause> ::= SET <default clause>
@@ -2340,7 +2340,7 @@ contexts:
     - include: pop-before-dml-statement-end
     - include: current-of-clauses
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   delete-using-clauses:
     # <delete using clause> ::= USING <table or subquery> [ , ... ]
@@ -2416,14 +2416,14 @@ contexts:
       scope: keyword.other.noun.sql
       push: expect-table-name
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   inside-insert-columns-and-source:
     # a query after VALUES starts a new statement
     - include: pop-before-query
     - include: insert-statement-end
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   insert-statement-end:
     - include: pop-before-dml-statement-end
@@ -2487,7 +2487,7 @@ contexts:
       scope: keyword.control.conditional.sql
     - include: merge-operations
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-merge-when-matched-keyword:
     # see <merge when clause>: [ NOT ] MATCHED [ BY { SOURCE | TARGET } ]
@@ -2613,7 +2613,7 @@ contexts:
     # (behind a bracketed query; SELECT statements take the next SELECT themselves)
     - include: select-statements
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-select-list:
     # hook: dialects prepend rules which need to know the operands of a <select list>
@@ -2651,7 +2651,7 @@ contexts:
       push: expect-variable-name
     - match: ':?=(?!=)'
       scope: keyword.operator.assignment.sql
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-set-target:
     - meta_include_prototype: false
@@ -2909,7 +2909,7 @@ contexts:
     - match: (?=\b(?i:with)\b)
       pop: 1
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
@@ -2934,7 +2934,7 @@ contexts:
       scope: storage.modifier.sql
       push: maybe-identity-restart-keyword
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-identity-restart-keyword:
     - match: \b(?i:identity)\b
@@ -2980,7 +2980,7 @@ contexts:
     - include: pop-before-dml-statement-end
     - include: current-of-clauses
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ DML CLAUSES ]#############################################################
 
@@ -3274,7 +3274,7 @@ contexts:
     - include: pop-before-comma
     - include: set-clause-list-end
     - include: default-constants
-    - include: expressions-or-column-names
+    - include: expressions
 
   set-clause-list-end:
     - include: pop-before-reserved-word
@@ -3329,7 +3329,7 @@ contexts:
     # (FOR is reserved: a locking clause)
     - include: pop-before-for
     - include: pop-before-reserved-word
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
@@ -3406,7 +3406,7 @@ contexts:
       scope: keyword.other.sql
       set: maybe-fetch-first-clause
     - include: pop-before-reserved-word
-    - include: expressions
+    - include: expressions-except-column-names
     - include: else-pop
 
   maybe-fetch-first-clause:
@@ -3432,7 +3432,7 @@ contexts:
     - match: (?=\b(?i:rows?)\b)
       pop: 1
     - include: pop-before-reserved-word
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-fetch-first-orientation-keyword:
     # FIRST | NEXT
@@ -3603,7 +3603,7 @@ contexts:
     - match: \b(?i:exclude)\b
       scope: keyword.other.sql
       push: maybe-window-frame-exclusion-keyword
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-current-row-keyword:
     - match: \b(?i:row)\b
@@ -3722,7 +3722,7 @@ contexts:
       push:
         - maybe-column-name-list
         - expect-query-name
-    - include: expressions
+    - include: expressions-except-column-names
     - include: column-names
 
   inside-cte-search-clause:
@@ -3877,7 +3877,7 @@ contexts:
     - meta_scope: meta.statement.call.sql
     - include: pop-before-statement-end
     - include: with-clause
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-call-routine-name:
     # see <routine invocation>: <routine name> (MySQL also without <SQL argument list>)
@@ -3957,7 +3957,7 @@ contexts:
     # (of a simple CASE statement; none before WHEN of a searched one)
     - include: pop-before-when
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   case-statement-meta:
     - meta_include_prototype: false
@@ -4004,7 +4004,7 @@ contexts:
     - include: pop-before-terminator
     - include: control-statement
     - include: statement
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-begin-atomic-keyword:
     # see <compound statement>: [ [ NOT ] ATOMIC ]
@@ -4189,7 +4189,7 @@ contexts:
     - include: pop-before-statement-end
     - include: pop-before-statement-list-end
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   signal-statement:
     # used by AnsiSQL and MySQL
@@ -4319,7 +4319,7 @@ contexts:
     - include: pop-before-do
     - include: pop-before-end
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   while-statement-meta:
     - meta_include_prototype: false
@@ -4399,7 +4399,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: named-arguments
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-fetch-into:
     # <fetch target list> ::= <target specification> [ { , <target specification> }... ]
@@ -4695,7 +4695,7 @@ contexts:
     - match: ':?='
       scope: keyword.operator.assignment.sql
     - include: host-parameters
-    - include: expressions
+    - include: expressions-except-column-names
     - include: variable-names
 
   maybe-diagnostics-keyword:
@@ -4708,7 +4708,7 @@ contexts:
 
   inside-other-get-statement:
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ DYNAMIC STATEMENTS ]######################################################
 
@@ -4757,7 +4757,7 @@ contexts:
     - include: using-clauses
     - include: into-clauses
     - include: host-parameters
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-sql-statement-name:
     # <execute immediate statement> ::= EXECUTE IMMEDIATE <SQL statement variable>
@@ -4790,7 +4790,7 @@ contexts:
       scope: keyword.other.sql
     - include: pop-before-statement-end
     - include: host-parameters
-    - include: expressions
+    - include: expressions-except-column-names
     - include: else-pop
 
   maybe-prepare-target:
@@ -4978,28 +4978,18 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  expressions:
-    # <expression> ::= <literal> | <column name> | <variable name> | <function call>
-    #   | <case expression> | <query expression group> | ( <expression> [ , ... ] )
-    #   | <unary operator> <expression> | <expression> <binary operator> <expression>
-    #   | <predicate> | ...
-    # <unary operator> ::= + | - | NOT
-    # <binary operator> ::= + | - | * | / | || | AND | OR | <comp op> | ...
-    # <predicate> ::= <expression> <comp op> <expression> | <between predicate> | <in predicate>
-    #   | <like predicate> | <similar predicate> | <null predicate> | <exists predicate>
-    #   | <unique predicate> | <distinct predicate> | <is predicate> | <JSON predicate> | ...
-    # (one context for value, boolean and row value expressions)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#value-expression
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predicate
-    - include: expressions-except-names
-    - include: user-defined-function-calls
-
   expression-operands:
     # used by MySQL and T-SQL
     # (for contexts which handle the operators behind names on their own)
     - include: expressions-except-names
     - match: '{{name_begin}}'
       push: column-name-or-function-call
+
+  expressions-except-column-names:
+    # see <expression>
+    # (values and options, where a name is none of a column; hosts add rules for their names)
+    - include: expressions-except-names
+    - include: user-defined-function-calls
 
   expressions-except-names:
     # (all but the names of columns and user-defined functions; dialects add their expressions)
@@ -5052,7 +5042,7 @@ contexts:
     - include: case-clause-keywords
     # (a CASE missing its END ends with its statement)
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   case-clause-keywords:
     # <simple when clause> ::= WHEN <when operand list> THEN <result>
@@ -5067,7 +5057,19 @@ contexts:
     - include: then-keywords
     - include: else-keywords
 
-  expressions-or-column-names:
+  expressions:
+    # <expression> ::= <literal> | <column name> | <variable name> | <function call>
+    #   | <case expression> | <query expression group> | ( <expression> [ , ... ] )
+    #   | <unary operator> <expression> | <expression> <binary operator> <expression>
+    #   | <predicate> | ...
+    # <unary operator> ::= + | - | NOT
+    # <binary operator> ::= + | - | * | / | || | AND | OR | <comp op> | ...
+    # <predicate> ::= <expression> <comp op> <expression> | <between predicate> | <in predicate>
+    #   | <like predicate> | <similar predicate> | <null predicate> | <exists predicate>
+    #   | <unique predicate> | <distinct predicate> | <is predicate> | <JSON predicate> | ...
+    # (one context for value, boolean and row value expressions)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#value-expression
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predicate
     # (the last include of a context: reserved words, which no rule of it took and which don't
     # end it, stay keywords)
     - include: wildcard-identifiers
@@ -5105,14 +5107,14 @@ contexts:
   inside-collection-element-list:
     - meta_scope: meta.brackets.sql
     - include: brackets-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   inside-collection-element-list-trigraph:
     - meta_scope: meta.brackets.sql
     - match: \?\?\)
       scope: punctuation.section.brackets.end.sql
       pop: 1
-    - include: expressions-or-column-names
+    - include: expressions
 
   column-alias-clauses:
     # <column alias clause> ::= [ AS ] <column name>
@@ -5172,7 +5174,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: sort-order-keywords
-    - include: expressions-or-column-names
+    - include: expressions
 
   static-method-invocations:
     # used by ANSI SQL and T-SQL
@@ -5382,7 +5384,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referencing-period-specification
     - match: \b(?i:period)\b(?=\s*{{identifier_begin}})
       scope: storage.modifier.sql
-    - include: expressions-or-column-names
+    - include: expressions
 
   without-overlap-specifications:
     # used by MySQL
@@ -5446,7 +5448,7 @@ contexts:
       push: table-period-definition
     - include: like-clauses
     - include: column-modifiers
-    - include: expressions
+    - include: expressions-except-column-names
     - include: reserved-words
     - include: column-declarations
 
@@ -5665,7 +5667,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: sequence-options
-    - include: expressions
+    - include: expressions-except-column-names
 
   maybe-row-start-end-keyword:
     - match: \b(?i:end|start)\b
@@ -5838,7 +5840,7 @@ contexts:
   inside-aggregate-filter:
     - meta_scope: meta.aggregate-filter.sql meta.group.sql
     - include: group-end
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
@@ -5929,7 +5931,7 @@ contexts:
       push: maybe-listagg-overflow-keyword
     - include: distinct-quantifiers
     - include: all-quantifiers
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-listagg-overflow-keyword:
     - match: \b(?i:overflow)\b
@@ -6146,7 +6148,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: as-data-type-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-extract-argument-list:
     # <extract field> ::= <primary datetime field> | <time zone field>
@@ -6166,7 +6168,7 @@ contexts:
       scope: keyword.other.unit.sql
     - match: \b(?i:from)\b
       scope: keyword.other.sql
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-from-first-or-last:
     # (FROM FIRST | LAST is no FROM clause: FIRST and LAST are reserved)
@@ -6238,7 +6240,7 @@ contexts:
     - match: ','
       scope: punctuation.separator.arguments.sql
       push: maybe-normal-form
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-normal-form:
     - match: \b{{normal_forms}}\b
@@ -6269,7 +6271,7 @@ contexts:
     - match: \b(?i:all|from|group|in|occurrence)\b
       scope: keyword.other.sql
     - include: char-length-units-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-regex-position-start-or-after:
     # <regex position start or after> ::= START | AFTER
@@ -6294,7 +6296,7 @@ contexts:
     - match: \b{{special_function_argument_keywords}}\b
       scope: keyword.other.sql
     - include: char-length-units-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   char-length-units-clauses:
     # <char length units clause> ::= USING <char length units>
@@ -6326,7 +6328,7 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: maybe-other-name
-    - include: expressions-or-column-names
+    - include: expressions
 
   regexp-function-calls:
     # used by MySQL, PostgreSQL and T-SQL (<regexp function>)
@@ -6423,7 +6425,7 @@ contexts:
     - include: pop-before-next-item
     - include: pop-before-terminator
     - include: named-arguments
-    - include: expressions-or-column-names
+    - include: expressions
 
   inside-regexp-function-argument-list:
     # the arguments behind those with a meaning of their own
@@ -6507,7 +6509,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
     - include: sort-order-keywords
     - include: json-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   reserved-function-calls:
     # (a reserved word is no name, but may be the one of a function)
@@ -6544,7 +6546,7 @@ contexts:
     - include: sort-order-keywords
     - include: distinct-quantifiers
     - include: all-quantifiers
-    - include: expressions-or-column-names
+    - include: expressions
 
   function-call-argument-list-end:
     - match: \)
@@ -7225,7 +7227,7 @@ contexts:
   inside-graph-table-column-list:
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ GROUPS EXPRESSIONS ]######################################################
 
@@ -7266,7 +7268,7 @@ contexts:
     # (index and key column lists of the dialects, not ISO)
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - include: sort-order-keywords
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-after-group:
     # hook: dialects prepend group suffixes (ANSI interval qualifiers)
@@ -7432,7 +7434,7 @@ contexts:
         - inside-match-recognize-with-clause
     - include: row-pattern-clauses
     - include: sort-order-keywords
-    - include: expressions-or-column-names
+    - include: expressions
 
   inside-match-recognize-with-clause:
     # <match recognize with clause> ::= WITH UNMATCHED ROWS
@@ -7614,7 +7616,7 @@ contexts:
     - include: else-pop
 
   table-timespec-expression:
-    - include: expressions
+    - include: expressions-except-column-names
     - include: immediately-pop
 
   with-ordinality-clauses:
@@ -8306,7 +8308,7 @@ contexts:
     # (literals stay here)
     - match: (?=\|\||[]+]|\b{{pattern_operand_end}}\b)
       pop: 1
-    - include: expressions
+    - include: expressions-except-column-names
     - match: '{{name_begin}}'
       set:
         - maybe-pattern-operator
@@ -9181,7 +9183,7 @@ contexts:
     - include: pop-before-terminator
     - include: pop-before-next-item
     - include: json-clauses
-    - include: expressions
+    - include: expressions-except-column-names
 
   inside-json-table-nested-clause:
     - match: \b(?i:as)\b
@@ -9608,7 +9610,7 @@ contexts:
       pop: 1
     - include: pop-before-next-item
     - include: pop-before-reserved-word
-    - include: expressions
+    - include: expressions-except-column-names
     - include: field-references
     - include: else-pop
 
@@ -11294,7 +11296,7 @@ contexts:
       pop: 1
     # (a BETWEEN missing its AND ends with its statement)
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-match-predicate-keyword:
     - match: \b(?i:full|partial|simple|unique)\b

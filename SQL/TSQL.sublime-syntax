@@ -768,7 +768,7 @@ contexts:
       scope: storage.type.tsql
       push: tsql-maybe-string-assignment-value
     - include: tsql-encryption-clauses
-    - include: expressions
+    - include: expressions-except-column-names
 
 ###[ DDL CREATE CONTRACT STATEMENTS ]##########################################
 
@@ -6023,7 +6023,7 @@ contexts:
     - match: \b(?i:to)\b
       scope: keyword.other.sql
       push: tsql-maybe-switch-target
-    - include: expressions
+    - include: expressions-except-column-names
 
   tsql-maybe-switch-target:
     - meta_include_prototype: false
@@ -6769,7 +6769,7 @@ contexts:
       push:
         - with-clause-meta
         - tsql-inside-admin-with-clause
-    - include: expressions
+    - include: expressions-except-column-names
 
   tsql-inside-admin-with-clause:
     # <admin with clause> ::= WITH <option name> [ = <expression> ] [ , ... ]
@@ -6786,7 +6786,7 @@ contexts:
       push:
         - with-clause-meta
         - tsql-inside-kill-with-clause
-    - include: expressions
+    - include: expressions-except-column-names
 
   tsql-inside-kill-with-clause:
     # <kill with clause> ::= WITH { STATUSONLY | COMMIT | ROLLBACK }
@@ -6911,7 +6911,7 @@ contexts:
         - tsql-inside-backup-with-clause
     - include: tsql-encryption-clauses
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-inside-backup-with-clause:
     # <backup with clause> ::= WITH { DIFFERENTIAL | <option> [ , ... ] }
@@ -7257,7 +7257,7 @@ contexts:
     - include: pop-before-comma
     - include: pop-before-statement-end
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-maybe-next-declaration:
     - match: ','
@@ -7334,7 +7334,7 @@ contexts:
     - include: pop-before-statement-end
     # see <execute statement>: <parameter name> = <expression>
     - include: assignment-operators
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-inside-execute-with-clause:
     # <execute with clause> ::= WITH <execute option> [ , ... ]
@@ -7418,7 +7418,7 @@ contexts:
   tsql-inside-print-statement:
     - meta_scope: meta.statement.print.sql
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ RAISERROR STATEMENTS ]####################################################
 
@@ -7458,7 +7458,7 @@ contexts:
       scope: keyword.other.noun.sql
     - include: tsql-queue-from-clauses
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-service-broker-statement:
     # <send statement> ::= SEND ON CONVERSATION { <conversation handle>
@@ -7535,13 +7535,13 @@ contexts:
     # see <end conversation statement>
     - include: tsql-conversation-with-clauses
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-inside-move-conversation-statement:
     # see <move conversation statement>
     - include: tsql-to-keywords
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-inside-receive-statement:
     # see <receive statement>
@@ -7550,7 +7550,7 @@ contexts:
     - match: \b(?i:into|where)\b
       scope: keyword.other.sql
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-queue-from-clauses:
     # <queue from clause> ::= FROM <queue name>
@@ -7569,7 +7569,7 @@ contexts:
       scope: keyword.other.noun.sql
       push: maybe-other-name
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-maybe-begin-conversation-keyword:
     - match: \b(?i:dialog)\b
@@ -7596,7 +7596,7 @@ contexts:
       push: tsql-maybe-broker-service-name
     - include: tsql-conversation-with-clauses
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-conversation-with-clauses:
     # WITH <option> [ [ , ] ... ] of BEGIN DIALOG, END CONVERSATION
@@ -7618,7 +7618,7 @@ contexts:
       scope: variable.parameter.sql
       push: maybe-equals-assignment-operator
     - include: onoff-constants
-    - include: expressions
+    - include: expressions-except-column-names
     - include: else-pop
 
   tsql-maybe-broker-service-name:
@@ -7632,7 +7632,7 @@ contexts:
     # <conversation timer statement> ::= <begin conversation timer statement>
     # see <begin conversation timer statement>: TIMEOUT = <timeout>
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-maybe-timeout-keyword:
     # TIMEOUT [ = ] <timeout> of WAITFOR, BEGIN CONVERSATION TIMER
@@ -7713,7 +7713,7 @@ contexts:
         - with-clause-meta
         - tsql-maybe-log-keyword
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-maybe-log-keyword:
     # see <writetext statement>: WITH LOG
@@ -8161,7 +8161,7 @@ contexts:
     - meta_content_scope: meta.function-call.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
-    - include: expressions-or-column-names
+    - include: expressions
 
   tsql-maybe-patindex-argument-list:
     # see <patindex function>
@@ -8550,7 +8550,7 @@ contexts:
     - include: group-end
     - match: \b(?i:percent|rows)\b
       scope: constant.language.sql
-    - include: expressions
+    - include: expressions-except-column-names
 
   tsql-maybe-tablesample-system:
     - match: \b(?i:system)\b
@@ -8812,7 +8812,7 @@ contexts:
     - include: group-end
     - match: \b(?i:unknown)\b
       scope: keyword.other.sql
-    - include: expressions
+    - include: expressions-except-column-names
 
   tsql-maybe-database-names-group:
     - match: \(
@@ -8909,7 +8909,7 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: tsql-to-keywords
-    - include: expressions
+    - include: expressions-except-column-names
 
   tsql-option-groups:
     # ( <option> [ , ... ] ) of <filespec>, <edition options>, option values and
@@ -8929,7 +8929,7 @@ contexts:
     - match: \b{{option_values}}\b
       scope: constant.language.tsql
       pop: 1
-    - include: expressions
+    - include: expressions-except-column-names
     - include: tsql-delimited-option-values
     - match: '{{simple_identifier_begin}}'
       set: tsql-inside-unquoted-option-value
@@ -9161,7 +9161,7 @@ contexts:
     - match: \b(?i:persisted)\b
       scope: storage.modifier.tsql
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-default-value:
     # see <procedure parameter>: [ = <default> ] [ OUT | OUTPUT | READONLY ]

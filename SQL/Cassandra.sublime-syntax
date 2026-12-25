@@ -287,7 +287,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
     - include: cql-option-list-with-clauses
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   cql-maybe-copy-direction:
     # see <copy statement>: { FROM | TO } <file name>
@@ -421,7 +421,7 @@ contexts:
     # (it ends at FROM only)
     - match: (?=\b(?i:from)\b)
       pop: 1
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ DML INSERT STATEMENTS ]###################################################
 
@@ -587,7 +587,7 @@ contexts:
     # see <source statement>
     - meta_scope: meta.statement.source.sql
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ EXPRESSIONS ]#############################################################
 
@@ -606,7 +606,7 @@ contexts:
   cql-inside-array:
     - meta_scope: meta.brackets.cql
     - include: brackets-end
-    - include: expressions
+    - include: expressions-except-column-names
 
   cql-dicts-or-sets:
     # <map literal> ::= '{' [ <term> : <term> [ , <term> : <term> ... ] ] '}'
@@ -628,7 +628,7 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: maybe-host-parameter
     - include: key-value-separators
-    - include: expressions
+    - include: expressions-except-column-names
     # <udt literal> field names are identifiers
     - match: '{{simple_identifier_begin}}'
       push: cql-inside-unquoted-mapping-key
@@ -848,7 +848,7 @@ contexts:
 
   cql-with-option-list:
     - include: cql-with-option-items
-    - include: expressions
+    - include: expressions-except-column-names
 
   cql-with-option-items:
     # <options> ::= <option> [ AND <option> ... ]

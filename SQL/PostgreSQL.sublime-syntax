@@ -107,7 +107,7 @@ contexts:
       push: expect-database-name
     - include: pgsql-extension-attributes
     - include: pop-before-terminator
-    - include: expressions
+    - include: expressions-except-column-names
 
   pgsql-create-target-prefixes:
     - match: (?=\b(?i:foreign)\b)
@@ -317,7 +317,7 @@ contexts:
         - pgsql-inside-parameter-value
         - parameter-name-meta
         - namespace-qualified-identifier
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-inside-parameter-value:
     # [ = ] <expression> of a parameter
@@ -328,7 +328,7 @@ contexts:
       scope: constant.language.psql
     - include: onoff-constants
     # (reserved words are valid, too: def_arg of the PostgreSQL grammar)
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ DDL CREATE ACCESS METHOD STATEMENTS ]#####################################
 
@@ -1030,7 +1030,7 @@ contexts:
     - include: pop-before-terminator
     - include: dml-statement
     - include: pgsql-notify-statement
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-rule-event:
     - match: \b(?i:delete|insert|select|update)\b
@@ -1239,7 +1239,7 @@ contexts:
     # (up to FROM)
     # https://www.postgresql.org/docs/current/sql-createstatistics.html
     - include: pop-before-reserved-word
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-statistics-kind-list:
     # ( <statistics kind> [ , ... ] ), kinds NDISTINCT | DEPENDENCIES | MCV
@@ -1461,7 +1461,7 @@ contexts:
       scope: variable.parameter.sql
     - match: \b(?i:maxvalue|minvalue)\b
       scope: constant.language.psql
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-partition-strategy:
     - match: \b(?i:hash|list|range)\b
@@ -3445,7 +3445,7 @@ contexts:
   pgsql-inside-comment-statement:
     - meta_scope: meta.statement.comment.sql
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-comment-target:
     # <comment target> ::= <object designator> | COLUMN <table name> . <column name>
@@ -3734,7 +3734,7 @@ contexts:
     - match: \b(?i:where)\b
       scope: keyword.other.sql
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-conflict-action:
     # <conflict action> ::= DO NOTHING
@@ -3890,7 +3890,7 @@ contexts:
   pgsql-inside-assert-statement:
     - meta_scope: meta.statement.assert.sql
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-exit-statement:
     # <exit statement> ::= EXIT [ <label name> ] [ WHEN <expression> ]
@@ -3955,7 +3955,7 @@ contexts:
     - match: \b(?i:by)\b
       scope: keyword.other.sql
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-foreach-statement:
     # <foreach statement> ::= [ << <label name> >> ] FOREACH <variable name> [ , ... ]
@@ -4015,7 +4015,7 @@ contexts:
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: pgsql-raise-using-option-list
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-raise-using-option-list:
     # <raise option> ::= MESSAGE | DETAIL | HINT | ERRCODE | COLUMN | CONSTRAINT | DATATYPE | TABLE
@@ -4025,7 +4025,7 @@ contexts:
     - match: \b{{raise_options}}\b
       scope: variable.parameter.sql
     - include: assignment-operators
-    - include: expressions
+    - include: expressions-except-column-names
 
   pgsql-maybe-raise-level:
     # see <raise statement>
@@ -4099,7 +4099,7 @@ contexts:
         - pgsql-maybe-copy-source
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-copy-option-list:
     # <copy options> ::= [ WITH ] ( <copy option> [ , ... ] ) | [ WITH ] <legacy copy option> ...
@@ -4291,7 +4291,7 @@ contexts:
     # see <execute statement>: <expression> [ , ... ]
     - include: select-into-clauses
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   inside-prepare-statement:
     - meta_prepend: true
@@ -4510,7 +4510,7 @@ contexts:
         - maybe-column-name-list
         - table-name-meta
         - schema-qualified-identifier
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-inside-maintenance-using-clause:
     - meta_include_prototype: false
@@ -4609,7 +4609,7 @@ contexts:
   pgsql-inside-notify-statement:
     - meta_scope: meta.statement.notify.sql
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ PERFORM STATEMENTS ]######################################################
 
@@ -4624,7 +4624,7 @@ contexts:
     - meta_scope: meta.statement.perform.sql
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ REASSIGN STATEMENTS ]#####################################################
 
@@ -4691,7 +4691,7 @@ contexts:
   pgsql-inside-security-label-statement:
     - meta_scope: meta.statement.security-label.sql
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-label-keyword:
     - match: \b(?i:label)\b
@@ -4801,7 +4801,7 @@ contexts:
     - meta_scope: meta.statement.wait.sql
     - include: pgsql-with-parameter-group-clauses
     - include: pop-before-statement-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-wait-for-lsn-keyword:
     - match: \b(?i:for)\b
@@ -5058,7 +5058,7 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-maybe-exclusion-operator
     - include: sort-order-keywords
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-exclusion-operator:
     # <exclusion operator> ::= <operator name> | OPERATOR ( <operator name> )
@@ -5228,7 +5228,7 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-maybe-whitespace-keyword
     - include: pgsql-xml-passing-mechanisms
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-whitespace-keyword:
     - match: \b(?i:whitespace)\b
@@ -5327,7 +5327,7 @@ contexts:
     - meta_scope: meta.statement.assignment.sql
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-assignment-target:
     - match: \b(?i:new|old)\b
@@ -5387,7 +5387,7 @@ contexts:
   pgsql-assignment-subscript:
     - include: brackets-end
     - include: pop-before-reserved-word-except-call
-    - include: expressions-or-column-names
+    - include: expressions
 
   inside-function-call-argument-list:
     # <function call> ::= <function name> ( [ <argument> , ... ] [ VARIADIC <argument> ] ... )
@@ -5893,7 +5893,7 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: pgsql-maybe-like-array-element
     - include: pgsql-like-arrays
-    - include: expressions-or-column-names
+    - include: expressions
 
   pgsql-maybe-like-array-element:
     # (nested arrays are left to pgsql-like-arrays)
@@ -5928,7 +5928,7 @@ contexts:
     - meta_scope: meta.brackets.sql
     - include: brackets-end
     - include: pgsql-range-operators
-    - include: expressions-or-column-names
+    - include: expressions
 
 ###[ SIMILAR PREDICATES ]######################################################
 
@@ -6466,7 +6466,7 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: maybe-regexp-string
     - include: pgsql-regexp-arrays
-    - include: expressions-or-column-names
+    - include: expressions
 
   regexp-strings:
     # string ~ E'pattern' (see <posix regex match>)

@@ -299,7 +299,7 @@ contexts:
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/create-property-graph.html
     - meta_scope: meta.group.sql
     - include: group-end
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-default-label-keyword:
     - match: \b(?i:label)\b
@@ -1125,7 +1125,7 @@ contexts:
     - include: sort-order-keywords
     - include: pop-before-reserved-word-except-call
     - include: partition-or-order-keywords
-    - include: expressions-or-column-names
+    - include: expressions
 
   maybe-when-empty-keyword:
     - match: \b(?i:when)\b
