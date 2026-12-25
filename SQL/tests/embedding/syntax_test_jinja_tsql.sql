@@ -414,6 +414,66 @@ ALTER TABLE t DROP COLUMN {{ a }};
 --                        ^^^^^^^ meta.column-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE t DROP <placeholder> , <placeholder>, COLUMN <placeholder> , <placeholder> , INDEX <placeholder> , <placeholder> ; (comments before names)
+ALTER TABLE t DROP /* c */ {{ a }}, /* c */ {{ b }}, COLUMN {{ c }}, /* c */ {{ d }}, INDEX {{ e }}, /* c */ {{ f }};
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                         ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                          ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                 ^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                          ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                                 ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                                           ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                                                  ^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                                                          ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                                                                 ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                                                                           ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                                                                                  ^ - meta.statement - meta.interpolation - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.verb.sql
+--                 ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                    ^ comment.block.sql
+--                      ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                         ^^ meta.constraint-name.sql punctuation.section.interpolation.begin.test
+--                            ^ meta.constraint-name.sql
+--                              ^^ meta.constraint-name.sql punctuation.section.interpolation.end.test
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                     ^ comment.block.sql
+--                                       ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                          ^^ meta.constraint-name.sql punctuation.section.interpolation.begin.test
+--                                             ^ meta.constraint-name.sql
+--                                               ^^ meta.constraint-name.sql punctuation.section.interpolation.end.test
+--                                                 ^ punctuation.separator.sequence.sql
+--                                                   ^^^^^^ keyword.other.noun.sql
+--                                                          ^^ meta.column-name.sql punctuation.section.interpolation.begin.test
+--                                                             ^ meta.column-name.sql
+--                                                               ^^ meta.column-name.sql punctuation.section.interpolation.end.test
+--                                                                 ^ punctuation.separator.sequence.sql
+--                                                                   ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                                      ^ comment.block.sql
+--                                                                        ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                                           ^^ meta.column-name.sql punctuation.section.interpolation.begin.test
+--                                                                              ^ meta.column-name.sql
+--                                                                                ^^ meta.column-name.sql punctuation.section.interpolation.end.test
+--                                                                                  ^ punctuation.separator.sequence.sql
+--                                                                                    ^^^^^ keyword.other.noun.sql
+--                                                                                          ^^ meta.index-name.sql punctuation.section.interpolation.begin.test
+--                                                                                             ^ meta.index-name.sql
+--                                                                                               ^^ meta.index-name.sql punctuation.section.interpolation.end.test
+--                                                                                                 ^ punctuation.separator.sequence.sql
+--                                                                                                   ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                                                                      ^ comment.block.sql
+--                                                                                                        ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                                                                           ^^ meta.index-name.sql punctuation.section.interpolation.begin.test
+--                                                                                                              ^ meta.index-name.sql
+--                                                                                                                ^^ meta.index-name.sql punctuation.section.interpolation.end.test
+--                                                                                                                  ^ punctuation.terminator.statement.sql
+
 -- outputs as <local variable>s, <data type> and value
 DECLARE @{{ a }} {{ type }} = {{ x }}, @b_{{ i }} VARCHAR({{ n }});
 -- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.interpolation

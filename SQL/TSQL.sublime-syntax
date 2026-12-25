@@ -6014,6 +6014,88 @@ contexts:
     - meta_prepend: true
     - include: tsql-column-options
 
+  inside-alter-table-drop-action:
+    # <drop action> ::= DROP <drop action item> [ , ... ]
+    # <drop action item> ::= [ CONSTRAINT ] [ IF EXISTS ] <constraint name>
+    #     [ WITH ( <option> [ , ... ] ) ] [ , ... ]
+    #   | COLUMN [ IF EXISTS ] <column name> [ , ... ]
+    #   | INDEX [ IF EXISTS ] <index name> [ , ... ] | PERIOD FOR SYSTEM_TIME
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
+    # (replaces the base context: names without keyword are constraints)
+    - meta_include_prototype: false
+    - include: comments
+    - include: tsql-drop-action-items
+    - match: (?=\S)
+      set:
+        - tsql-maybe-further-drop-constraint-list
+        - expect-constraint-name
+        - maybe-if-exists-clause
+
+  tsql-drop-action-items:
+    # see <drop action item>
+    - match: \b(?i:column)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-maybe-further-drop-column-list
+        - expect-column-name
+        - maybe-if-exists-clause
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-maybe-further-drop-constraint-list
+        - expect-constraint-name
+        - maybe-if-exists-clause
+    # (a leading DROP INDEX starts a statement)
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      set:
+        - tsql-maybe-further-drop-index-list
+        - expect-index-name
+        - maybe-if-exists-clause
+    - match: (?=\b{{table_period_begin}}\b)
+      set:
+        - tsql-maybe-further-drop-constraint-list
+        - maybe-other-name
+        - maybe-table-period-keyword
+
+  tsql-maybe-further-drop-column-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      set: tsql-expect-further-drop-column
+    - include: else-pop
+
+  tsql-expect-further-drop-column:
+    - meta_include_prototype: false
+    - include: comments
+    - include: tsql-drop-action-items
+    - match: (?=\S)
+      set:
+        - tsql-maybe-further-drop-column-list
+        - expect-column-name
+
+  tsql-maybe-further-drop-index-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      set: tsql-expect-further-drop-index
+    - include: else-pop
+
+  tsql-expect-further-drop-index:
+    - meta_include_prototype: false
+    - include: comments
+    - include: tsql-drop-action-items
+    - match: (?=\S)
+      set:
+        - tsql-maybe-further-drop-index-list
+        - expect-index-name
+
+  tsql-maybe-further-drop-constraint-list:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      set: inside-alter-table-drop-action
+    # see <index option clause>
+    - include: tsql-with-table-options
+    - include: else-pop
+
   maybe-further-add-action-list:
     # <add action> ::= ADD { <column definition> | <table constraint> } [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql

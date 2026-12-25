@@ -5982,6 +5982,186 @@ ALTER TABLE t DROP COLUMN IF EXISTS a, b;
 --                                     ^ meta.column-name.sql
 --                                      ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> DROP CONSTRAINT <constraint name> , <constraint name> WITH ( <option> [ , ... ] ) , COLUMN IF EXISTS <column name> , <column name> , CONSTRAINT IF EXISTS <constraint name> ;
+ALTER TABLE t DROP CONSTRAINT c, d WITH (MAXDOP = 1, ONLINE = ON), COLUMN IF EXISTS e, f, CONSTRAINT IF EXISTS g;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                 ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.group
+--                                                                                                              ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.verb.sql
+--                 ^^^^^^^^^^ keyword.other.noun.sql
+--                            ^ meta.constraint-name.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^ meta.constraint-name.sql
+--                                 ^^^^ keyword.other.sql
+--                                      ^ punctuation.section.group.begin.sql
+--                                       ^^^^^^ variable.parameter.sql
+--                                              ^ keyword.operator.assignment.sql
+--                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                 ^ punctuation.separator.sequence.sql
+--                                                   ^^^^^^ variable.parameter.sql
+--                                                          ^ keyword.operator.assignment.sql
+--                                                            ^^ constant.language.boolean.true.sql
+--                                                              ^ punctuation.section.group.end.sql
+--                                                               ^ punctuation.separator.sequence.sql
+--                                                                 ^^^^^^ keyword.other.noun.sql
+--                                                                        ^^ keyword.control.conditional.if.sql
+--                                                                           ^^^^^^ support.function.sql
+--                                                                                  ^ meta.column-name.sql
+--                                                                                   ^ punctuation.separator.sequence.sql
+--                                                                                     ^ meta.column-name.sql
+--                                                                                      ^ punctuation.separator.sequence.sql
+--                                                                                        ^^^^^^^^^^ keyword.other.noun.sql
+--                                                                                                   ^^ keyword.control.conditional.if.sql
+--                                                                                                      ^^^^^^ support.function.sql
+--                                                                                                             ^ meta.constraint-name.sql
+--                                                                                                              ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP PERIOD FOR SYSTEM_TIME , COLUMN <column name> , <column name> , PERIOD FOR SYSTEM_TIME , <constraint name> ;
+ALTER TABLE t DROP PERIOD FOR SYSTEM_TIME, COLUMN a, b, PERIOD FOR SYSTEM_TIME, c;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                                               ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.verb.sql
+--                 ^^^^^^ storage.modifier.sql
+--                        ^^^ storage.modifier.sql
+--                            ^^^^^^^^^^^ meta.other-name.sql
+--                                       ^ punctuation.separator.sequence.sql
+--                                         ^^^^^^ keyword.other.noun.sql
+--                                                ^ meta.column-name.sql
+--                                                 ^ punctuation.separator.sequence.sql
+--                                                   ^ meta.column-name.sql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^^^^^^ storage.modifier.sql
+--                                                             ^^^ storage.modifier.sql
+--                                                                 ^^^^^^^^^^^ meta.other-name.sql
+--                                                                            ^ punctuation.separator.sequence.sql
+--                                                                              ^ meta.constraint-name.sql
+--                                                                               ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP <constraint name> , (unterminated)
+ALTER TABLE t DROP c,;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                   ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.verb.sql
+--                 ^ meta.constraint-name.sql
+--                  ^ punctuation.separator.sequence.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP IF EXISTS <constraint name> , <constraint name> ;
+ALTER TABLE t DROP IF EXISTS c, IF EXISTS d;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                         ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.verb.sql
+--                 ^^ keyword.control.conditional.if.sql
+--                    ^^^^^^ support.function.sql
+--                           ^ meta.constraint-name.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^^ keyword.control.conditional.if.sql
+--                                 ^^^^^^ support.function.sql
+--                                        ^ meta.constraint-name.sql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP CONSTRAINT <constraint name> , COLUMN <column name> , COLUMN <column name> , INDEX <index name> , INDEX <index name> ; (comments before keywords)
+ALTER TABLE t DROP /* c */ CONSTRAINT x, COLUMN a, /* c */ COLUMN b, INDEX ix, /* c */ INDEX iy;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                                                             ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.verb.sql
+--                 ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                    ^ comment.block.sql
+--                      ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                         ^^^^^^^^^^ keyword.other.noun.sql
+--                                    ^ meta.constraint-name.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^^^^^^ keyword.other.noun.sql
+--                                              ^ meta.column-name.sql
+--                                               ^ punctuation.separator.sequence.sql
+--                                                 ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                    ^ comment.block.sql
+--                                                      ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                         ^^^^^^ keyword.other.noun.sql
+--                                                                ^ meta.column-name.sql
+--                                                                 ^ punctuation.separator.sequence.sql
+--                                                                   ^^^^^ keyword.other.noun.sql
+--                                                                         ^^ meta.index-name.sql
+--                                                                           ^ punctuation.separator.sequence.sql
+--                                                                             ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                                                ^ comment.block.sql
+--                                                                                  ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                                                     ^^^^^ keyword.other.noun.sql
+--                                                                                           ^^ meta.index-name.sql
+--                                                                                             ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP CONSTRAINT <constraint name> , INDEX IF EXISTS <index name> , <index name> , COLUMN <column name> , INDEX <index name> ;
+ALTER TABLE t DROP CONSTRAINT c, INDEX IF EXISTS ix, iy, COLUMN a, INDEX iz;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                                         ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.verb.sql
+--                 ^^^^^^^^^^ keyword.other.noun.sql
+--                            ^ meta.constraint-name.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^^^^^ keyword.other.noun.sql
+--                                     ^^ keyword.control.conditional.if.sql
+--                                        ^^^^^^ support.function.sql
+--                                               ^^ meta.index-name.sql
+--                                                 ^ punctuation.separator.sequence.sql
+--                                                   ^^ meta.index-name.sql
+--                                                     ^ punctuation.separator.sequence.sql
+--                                                       ^^^^^^ keyword.other.noun.sql
+--                                                              ^ meta.column-name.sql
+--                                                               ^ punctuation.separator.sequence.sql
+--                                                                 ^^^^^ keyword.other.noun.sql
+--                                                                       ^^ meta.index-name.sql
+--                                                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> DROP COLUMN <column name> , INDEX <index name> , (unterminated)
+ALTER TABLE t DROP COLUMN a, INDEX ix,;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                    ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.verb.sql
+--                 ^^^^^^ keyword.other.noun.sql
+--                        ^ meta.column-name.sql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^^^^ keyword.other.noun.sql
+--                                 ^^ meta.index-name.sql
+--                                   ^ punctuation.separator.sequence.sql
+--                                    ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> PRIMARY KEY CLUSTERED
 --   ( <column name> ) WITH ( <index option> ) ON <filegroup> ;
 ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80) ON [PRIMARY];
@@ -6302,23 +6482,23 @@ ALTER TABLE t DROP configuration;
 --            ^^^^ keyword.other.verb.sql
 --                 ^^^^^^^^^^^^^ - keyword - constant
 
--- ALTER TABLE <table name> DROP <column name> (a column named application)
+-- ALTER TABLE <table name> DROP <constraint name> (a constraint named application)
 ALTER TABLE t DROP application;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.role
 --                            ^ - meta.statement - meta.table
 --            ^^^^ keyword.other.verb.sql
---                 ^^^^^^^^^^^ meta.column-name.sql
+--                 ^^^^^^^^^^^ meta.constraint-name.sql
 
--- ALTER TABLE <table name> DROP <column name> (a column named server)
+-- ALTER TABLE <table name> DROP <constraint name> (a constraint named server)
 ALTER TABLE t DROP server;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.role
 --                       ^ - meta.statement - meta.table
 --            ^^^^ keyword.other.verb.sql
---                 ^^^^^^ meta.column-name.sql
+--                 ^^^^^^ meta.constraint-name.sql
 
 -- ALTER TABLE <table name> DROP COLUMN <column name> (a column named master)
 ALTER TABLE t DROP COLUMN master;
@@ -6341,35 +6521,35 @@ ALTER TABLE t ALTER COLUMN encryption INT;
 --                         ^^^^^^^^^^ meta.column-name.sql
 --                                    ^^^ storage.type.sql
 
--- ALTER TABLE <table name> DROP <column name> (columns named like privilege target words)
+-- ALTER TABLE <table name> DROP <constraint name> (named like privilege target words)
 ALTER TABLE t DROP master, encryption, policy, security;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                                     ^ - meta.statement - meta.table
 --            ^^^^ keyword.other.verb.sql
---                 ^^^^^^ meta.column-name.sql
---                         ^^^^^^^^^^ meta.column-name.sql
---                                     ^^^^^^ meta.column-name.sql
---                                             ^^^^^^^^ meta.column-name.sql
+--                 ^^^^^^ meta.constraint-name.sql
+--                         ^^^^^^^^^^ meta.constraint-name.sql
+--                                     ^^^^^^ meta.constraint-name.sql
+--                                             ^^^^^^^^ meta.constraint-name.sql
 
--- ALTER TABLE <table name> DROP <column name> (a column named workload)
+-- ALTER TABLE <table name> DROP <constraint name> (a constraint named workload)
 ALTER TABLE t DROP workload;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.workload-group - meta.workload-classifier
 --                         ^ - meta.statement - meta.table
 --            ^^^^ keyword.other.verb.sql
---                 ^^^^^^^^ meta.column-name.sql
+--                 ^^^^^^^^ meta.constraint-name.sql
 
--- ALTER TABLE <table name> DROP <column name> (a column named resource)
+-- ALTER TABLE <table name> DROP <constraint name> (a constraint named resource)
 ALTER TABLE t DROP resource;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.resource-pool - meta.resource-governor
 --                         ^ - meta.statement - meta.table
 --            ^^^^ keyword.other.verb.sql
---                 ^^^^^^^^ meta.column-name.sql
+--                 ^^^^^^^^ meta.constraint-name.sql
 
 -- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CONNECTION ( <node table> TO <node table> ) ON DELETE NO ACTION ;
 ALTER TABLE bought ADD CONSTRAINT ec CONNECTION (Customer TO Product) ON DELETE NO ACTION;
