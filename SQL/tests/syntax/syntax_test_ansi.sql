@@ -15834,7 +15834,7 @@ SELECT * FROM JSON_TABLE(doc, '$.items[*]' COLUMNS (id FOR ORDINALITY, name VARC
 --                                                 ^ punctuation.section.group.begin.sql
 --                                                  ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                     ^^^ keyword.other.sql
---                                                         ^^^^^^^^^^ keyword.other.sql
+--                                                         ^^^^^^^^^^ storage.modifier.sql
 --                                                                   ^ punctuation.separator.sequence.sql
 --                                                                     ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                          ^^^^^^^ storage.type.sql

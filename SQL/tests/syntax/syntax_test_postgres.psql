@@ -23911,7 +23911,7 @@ SELECT * FROM XMLTABLE(XMLNAMESPACES('u' AS x), '/x:a' PASSING d COLUMNS id int 
 --                                                                                                                                           ^ punctuation.separator.sequence.sql
 --                                                                                                                                             ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                                                                               ^^^ keyword.other.sql
---                                                                                                                                                   ^^^^^^^^^^ keyword.other.sql
+--                                                                                                                                                   ^^^^^^^^^^ storage.modifier.sql
 --                                                                                                                                                             ^ punctuation.section.arguments.end.sql
 --                                                                                                                                                               ^^ keyword.operator.assignment.as.sql
 --                                                                                                                                                                  ^ meta.table-name.sql

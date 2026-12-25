@@ -9220,8 +9220,12 @@ contexts:
     - include: else-pop
 
   maybe-json-clause-keyword:
-    - match: \b(?i:array|object|ordinality)\b
+    - match: \b(?i:array|object)\b
       scope: keyword.other.sql
+      pop: 1
+    # (a flag of the column, as in WITH ORDINALITY)
+    - match: \b(?i:ordinality)\b
+      scope: storage.modifier.sql
       pop: 1
     - include: else-pop
 
