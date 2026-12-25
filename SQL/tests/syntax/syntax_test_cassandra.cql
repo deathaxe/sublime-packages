@@ -5349,3 +5349,36 @@ UPDATE t SET a = 2 * 3 WHERE b = (4) * 5;
 --                                   ^ keyword.operator.arithmetic.sql
 --                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                      ^ punctuation.terminator.statement.sql
+
+-- UPDATE <table name> SET <column name> = <integer> % <integer> , <column name> = <column name> % <function call> WHERE <column name> = <integer> ;
+UPDATE t SET a = 7 % 3, b = c % f(2 % 1) WHERE d = 1;
+-- <- meta.statement.update.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.function-call
+--                              ^ meta.statement.update.sql meta.function-call.sql - meta.group
+--                               ^^^^^^^ meta.statement.update.sql meta.function-call.sql meta.group.sql
+--                                      ^^^^^^^^^^^^ meta.statement.update.sql - meta.function-call - meta.group
+--                                                  ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.table-name.sql
+--       ^^^ keyword.other.verb.sql
+--           ^ meta.column-name.sql
+--             ^ keyword.operator.assignment.sql
+--               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                 ^ keyword.operator.arithmetic.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                    ^ punctuation.separator.sequence.sql
+--                      ^ meta.column-name.sql
+--                        ^ keyword.operator.assignment.sql
+--                          ^ meta.column-name.sql
+--                            ^ keyword.operator.arithmetic.sql
+--                              ^ support.function.sql
+--                               ^ punctuation.section.arguments.begin.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                  ^ keyword.operator.arithmetic.sql
+--                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                     ^ punctuation.section.arguments.end.sql
+--                                       ^^^^^ keyword.other.sql
+--                                             ^ meta.column-name.sql
+--                                               ^ keyword.operator.comparison.sql
+--                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                  ^ punctuation.terminator.statement.sql

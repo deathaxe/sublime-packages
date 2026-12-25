@@ -1052,6 +1052,11 @@ variables:
     | TIMEUUID | TINYINT | UUID | VARCHAR | VARINT )
   types_with_optional_number: (?!x)x
 
+###[ OPERATORS ]###############################################################
+
+  # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/operators.html
+  arithmetic_operators: '[-+/*%]'
+
 ###[ FUNCTIONS ]###############################################################
 
   # (CQL has no functions like CURRENT_USER, these words are names)
