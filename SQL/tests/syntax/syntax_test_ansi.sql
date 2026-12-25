@@ -3927,6 +3927,28 @@ CREATE FUNCTION f ( a INT AS LOCATOR , b INT RESULT , c INT DEFAULT 1 ) RETURNS 
 --                                                                                                                                             ^^^^^^^ constant.language.sql
 --                                                                                                                                                     ^^^^^^ keyword.control.flow.return.sql
 
+-- CREATE FUNCTION <function name> ( ) RETURNS <data type> CAST FROM <data type> LANGUAGE C ;
+CREATE FUNCTION f () RETURNS INT CAST FROM TIMESTAMP WITH TIME ZONE LANGUAGE C;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.clause.with
+--                                                   ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql meta.clause.with.sql
+--                                                                 ^ meta.statement.create.sql meta.function.return-value.sql - meta.clause.with
+--                                                                  ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
+--                                                                            ^ - meta.statement - meta.function
+--                               ^^^^ keyword.other.sql
+--                                    ^^^^ keyword.other.sql
+--                                         ^^^^^^^^^ storage.type.sql
+--                                                   ^^^^ keyword.other.sql
+--                                                        ^^^^ storage.modifier.sql
+--                                                             ^^^^ storage.modifier.sql
+--                                                                  ^^^^^^^^ variable.parameter.sql
+
 -- CREATE FUNCTION <routine name> ( ) RETURNS <data type> AS LOCATOR <SQL routine body>
 CREATE FUNCTION f ( ) RETURNS BLOB AS LOCATOR RETURN NULL ;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
@@ -10909,6 +10931,22 @@ DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ON COMMIT PRESERVE ROWS ;
 --                                                 ^^^^^^ keyword.other.verb.sql
 --                                                        ^^^^^^^^ storage.modifier.sql
 --                                                                 ^^^^ storage.modifier.sql
+
+-- <SQL variable declaration> ::= DECLARE <SQL variable name> <data type> DEFAULT <default option>
+DECLARE a TIMESTAMP WITH TIME ZONE DEFAULT NULL;
+-- <- meta.statement.declare.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.clause.with
+--                  ^^^^^^^^^^^^^^ meta.statement.declare.sql meta.clause.with.sql
+--                                ^^^^^^^^^^^^^ meta.statement.declare.sql - meta.clause.with
+--                                             ^ - meta.statement
+--      ^ variable.other.sql
+--        ^^^^^^^^^ storage.type.sql
+--                  ^^^^ keyword.other.sql
+--                       ^^^^ storage.modifier.sql
+--                            ^^^^ storage.modifier.sql
+--                                 ^^^^^^^ keyword.other.sql
+--                                         ^^^^ constant.language.null.sql
+--                                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DELETE statements
@@ -18661,6 +18699,23 @@ SELECT JSON_VALUE(doc, '$.a' NULL ON EMPTY DEFAULT 0 ON ERROR) FROM t;
 --                                                                  ^ meta.table-name.sql
 --                                                                   ^ punctuation.terminator.statement.sql
 
+-- <JSON value function> ::= JSON_VALUE ( <JSON API common syntax> RETURNING
+--   <schema-resolved user-defined type name> ERROR ON ERROR )
+SELECT JSON_VALUE(doc, '$.a' RETURNING s.mytype ERROR ON ERROR) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                             ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                    ^ - meta.statement
+--                           ^^^^^^^^^ keyword.other.sql
+--                                     ^ meta.database-name.sql - meta.table-name
+--                                       ^^^^^^ support.type.sql - meta.column-name
+--                                              ^^^^^ keyword.other.sql
+--                                                              ^^^^ keyword.other.sql
+
 -- <JSON query> ::= JSON_QUERY ( <JSON API common syntax> RETURNING <data type>
 --   FORMAT JSON ENCODING UTF8 WITH UNCONDITIONAL WRAPPER OMIT QUOTES ON SCALAR STRING )
 SELECT JSON_QUERY(doc, '$.a' RETURNING VARCHAR(100) FORMAT JSON ENCODING UTF8
@@ -18827,6 +18882,35 @@ SELECT * FROM JSON_TABLE(doc, '$' COLUMNS (a INTEGER PATH '$.a') ERROR ON ERROR)
 --                                                                               ^^ keyword.operator.assignment.as.sql
 --                                                                                  ^^ meta.table-name.sql
 --                                                                                    ^ punctuation.terminator.statement.sql
+
+-- <JSON table regular column definition> ::= <column name> <data type>
+--   PATH <JSON path specification>
+SELECT * FROM JSON_TABLE(d, '$' COLUMNS (a TIMESTAMP WITH TIME ZONE PATH '$.a', b INT ARRAY PATH '$.b'));
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
+--                                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.clause.with
+--                                                   ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.clause.with.sql
+--                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string - meta.clause.with
+--                                                                       ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                            ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                               ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                                                                      ^ - meta.statement - meta.function-call - meta.group
+--                                       ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                         ^^^^^^^^^ storage.type.sql
+--                                                   ^^^^ keyword.other.sql
+--                                                        ^^^^ storage.modifier.sql
+--                                                             ^^^^ storage.modifier.sql
+--                                                                  ^^^^ keyword.other.sql
+--                                                                              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                ^^^ storage.type.sql
+--                                                                                    ^^^^^ storage.type.sql
+--                                                                                          ^^^^ keyword.other.sql
 
 -- <JSON table formatted column definition> ::= <column name> <data type> FORMAT JSON
 --   PATH <JSON table column path specification>
