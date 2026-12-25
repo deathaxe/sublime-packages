@@ -4592,7 +4592,7 @@ contexts:
     # (IS: MariaDB, PL/pgSQL)
     - match: (?i:for|is)\b
       scope: keyword.other.sql
-      set: maybe-dml-statement
+      set: maybe-cursor-query
     - include: else-pop
 
   inside-cursor-parameter-list:
@@ -4614,6 +4614,10 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  maybe-cursor-query:
+    # hook: dialects prepend other statements returning rows
+    - include: maybe-dml-statement
 
   expect-variable-type:
     - match: (?=\S)

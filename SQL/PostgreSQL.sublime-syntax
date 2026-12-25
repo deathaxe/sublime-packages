@@ -3542,6 +3542,13 @@ contexts:
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
+  inside-merge-statement:
+    # see <query for loop>: FOR ... IN MERGE ... RETURNING ... LOOP
+    # (inline: THEN, which ends other statements, belongs to its WHEN clauses)
+    - meta_prepend: true
+    - match: (?=\b{{loop_keywords}}\b)
+      pop: 1
+
   merge-operations:
     # <merge operation specification> ::= ... | DO NOTHING
     # https://www.postgresql.org/docs/current/sql-merge.html
@@ -3914,7 +3921,8 @@ contexts:
     # <integer for loop> ::= [ << <label name> >> ] FOR <variable name> IN [ REVERSE ] <expression>
     #   .. <expression> [ BY <expression> ] LOOP <statement list> END LOOP [ <label name> ]
     # <query for loop> ::= [ << <label name> >> ] FOR <variable name> [ , ... ]
-    #   IN <query expression> LOOP <statement list> END LOOP [ <label name> ]
+    #   IN { <query expression> | <dml statement> | <explain statement> }
+    #   LOOP <statement list> END LOOP [ <label name> ]
     # <execute for loop> ::= [ << <label name> >> ] FOR <variable name> [ , ... ]
     #   IN EXECUTE <expression> [ USING <expression> [ , ... ] ]
     #   LOOP <statement list> END LOOP [ <label name> ]
@@ -3936,10 +3944,10 @@ contexts:
 
   pgsql-for-loop-source:
     # see <query for loop>, <execute for loop>, <integer for loop>
+    # (any command returning rows: data change statements with RETURNING, EXPLAIN)
+    - include: dml-statement
     - include: execute-statement
-    - include: select-statement
-    - include: values-clause
-    - include: with-clause
+    - include: pgsql-explain-statement
     - match: (?=\S)
       set: pgsql-for-loop-range
 
@@ -4162,7 +4170,8 @@ contexts:
 
   maybe-cursor-clause:
     # <open statement> ::= OPEN <cursor name> [ <cursor argument list> ]
-    #   | OPEN <cursor name> [ [ NO ] SCROLL ] FOR { <query expression> | <execute statement> }
+    #   | OPEN <cursor name> [ [ NO ] SCROLL ] FOR
+    #   { <query expression> | <execute statement> | <explain statement> }
     # https://www.postgresql.org/docs/current/plpgsql-cursors.html#PLPGSQL-CURSOR-OPENING
     - meta_prepend: true
     - include: comments
@@ -4171,11 +4180,7 @@ contexts:
       scope: storage.modifier.sql
     - match: \b(?i:for)\b
       scope: keyword.other.sql
-      set: pgsql-maybe-cursor-query
-
-  pgsql-maybe-cursor-query:
-    - include: execute-statement
-    - include: maybe-dml-statement
+      set: maybe-cursor-query
 
   maybe-fetch-orientation:
     # <close statement> ::= CLOSE { <cursor name> | ALL }
@@ -4219,6 +4224,13 @@ contexts:
     - match: (?i:alias)\b
       scope: keyword.other.noun.sql
       set: pgsql-maybe-alias-target
+
+  maybe-cursor-query:
+    # (a SELECT, or something else that returns rows, such as EXPLAIN)
+    # https://www.postgresql.org/docs/current/plpgsql-cursors.html#PLPGSQL-CURSOR-OPENING-OPEN-FOR-QUERY
+    - meta_prepend: true
+    - include: execute-statement
+    - include: pgsql-explain-statement
 
   pgsql-maybe-alias-target:
     - match: \b(?i:for)\b
