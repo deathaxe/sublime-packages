@@ -10029,6 +10029,19 @@ SPECIFICATION
 x;
 -- <- meta.statement.create.sql meta.audit.sql
 
+-- <audit action specification> ::= <action> ON <class type> :: <role name> BY <principal>
+CREATE DATABASE AUDIT SPECIFICATION s FOR SERVER AUDIT a ADD (SELECT ON ROLE::r BY public);
+-- <- meta.statement.create.sql - meta.audit
+--^^^^^ meta.statement.create.sql - meta.audit
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql - meta.group
+--                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql meta.group.sql
+--                                                                                        ^ - meta.statement - meta.audit - meta.group
+--                                                                      ^^^^ keyword.other.noun.sql
+--                                                                          ^^ punctuation.accessor.double-colon.tsql - meta.role-name
+--                                                                            ^ meta.role-name.sql - constant
+--                                                                              ^^ keyword.other.sql
+--                                                                                 ^^^^^^ constant.language.public.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE ENCRYPTION KEY statements
 -- ----------------------------------------------------------------------------

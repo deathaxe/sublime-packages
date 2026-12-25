@@ -6358,7 +6358,7 @@ contexts:
   pgsql-extension-declaration-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.namespace.psql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   pgsql-expect-extension-name:
     # <extension name> ::= <identifier>
@@ -6371,7 +6371,7 @@ contexts:
   pgsql-extension-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.extension-name.psql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
 ###[ IDENTIFIERS ]#############################################################
 

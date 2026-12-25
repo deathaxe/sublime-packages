@@ -12600,6 +12600,17 @@ GRANT EXECUTE ON FUNCTION s.f ( INT , VARCHAR(10) ) TO u ;
 --                              ^^^ storage.type.sql
 --                                    ^^^^^^^ storage.type.sql
 
+-- <role name> ::= <identifier>  (an invalid qualifier does not end the clause)
+GRANT r.a TO b;
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^^^ meta.statement.grant.sql
+--            ^ - meta.statement
+--    ^ meta.role-name.sql
+--     ^ punctuation.accessor.dot.sql - meta.role-name
+--      ^ meta.role-name.sql
+--        ^^ keyword.other.sql
+--           ^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- HOLD statements
 -- ----------------------------------------------------------------------------
@@ -23409,6 +23420,20 @@ SELECT * FROM t, s.t, c . s . t, "s"."t";
 --                                   ^^^ meta.table-name.sql - meta.database-name
 --                                      ^ punctuation.terminator.statement.sql
 
+-- <column alias>, <table alias> ::= <identifier>  (an invalid qualifier does not end the clause)
+SELECT a AS b.c, d FROM t AS u.v WHERE 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                      ^ - meta.statement
+--          ^ meta.alias.column.sql
+--           ^ punctuation.accessor.dot.sql - meta.alias.column
+--            ^ meta.alias.column.sql
+--             ^ punctuation.separator.sequence.sql
+--                           ^ meta.alias.table.sql
+--                            ^ punctuation.accessor.dot.sql - meta.alias.table
+--                             ^ meta.alias.table.sql
+--                               ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -24883,3 +24908,19 @@ WITH x AS (TABLE t) TABLE x;
 --                  ^^^^^ keyword.other.verb.sql
 --                        ^ meta.table-name.sql
 --                         ^ punctuation.terminator.statement.sql
+
+-- <query name> ::= <identifier>  (an invalid qualifier does not end the clause)
+WITH s.cte AS (SELECT 1) SELECT 1;
+-- <- meta.clause.with.sql - meta.statement - meta.group
+--^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--            ^ meta.clause.with.sql meta.group.sql - meta.statement
+--             ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                     ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                      ^ meta.clause.with.sql - meta.statement - meta.group
+--                       ^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                               ^ - meta.statement
+--   ^ meta.cte-table-name.sql
+--    ^ punctuation.accessor.dot.sql - meta.cte-table-name
+--     ^^^ meta.cte-table-name.sql
+--         ^^ keyword.operator.assignment.as.sql
+--                               ^ punctuation.terminator.statement.sql

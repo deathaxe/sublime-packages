@@ -6643,9 +6643,7 @@ contexts:
       captures:
         1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
-      set:
-        - role-name-meta
-        - single-identifier
+      set: expect-role-name
     - match: \b(?i:(object))\s*(::)
       captures:
         1: keyword.other.noun.sql
@@ -7823,7 +7821,7 @@ contexts:
     # <transaction name> ::= <identifier>
     - meta_include_prototype: false
     - meta_content_scope: meta.transaction-name.tsql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   tsql-maybe-transaction-with-clause:
     - include: tsql-transaction-with-clause
@@ -9269,7 +9267,7 @@ contexts:
   tsql-filegroup-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.filegroup-name.tsql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   tsql-maybe-namespace-qualified-name:
     # objects of packages of extended events, methods of classes of assemblies

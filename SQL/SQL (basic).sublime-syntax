@@ -547,7 +547,7 @@ contexts:
   label-definition-name-meta:
     - meta_include_prototype: false
     - meta_scope: entity.name.label.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
 
@@ -3550,7 +3550,7 @@ contexts:
   window-definition-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.window.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   window-function-clauses:
     # <window function clause> ::= [ <null treatment> ] OVER <window name or specification>
@@ -3931,7 +3931,7 @@ contexts:
   routine-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: support.function.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
 ###[ CONNECTION STATEMENTS ]###################################################
 
@@ -4172,7 +4172,7 @@ contexts:
   label-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.label-name.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   until-statement-meta:
     - meta_include_prototype: false
@@ -4309,7 +4309,7 @@ contexts:
     # labels precede BEGIN, LOOP, WHILE, REPEAT and FOR statements
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#beginning-label
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#statement-label
-    - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*:\s*{{psm_labeled_statements}}\b)'
+    - match: '(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*:\s*{{psm_labeled_statements}}\b)'
       push:
         - maybe-label-separator
         - label-definition-name-meta
@@ -4908,7 +4908,7 @@ contexts:
   savepoint-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.savepoint-name.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   maybe-savepoint-keyword:
     - meta_include_prototype: false
@@ -5227,7 +5227,7 @@ contexts:
   user-defined-type-name-meta:
     - meta_include_prototype: false
     - meta_scope: support.type.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   time-zone-expressions:
     # used by ANSI SQL, PostgreSQL and T-SQL
@@ -5809,7 +5809,7 @@ contexts:
   period-definition-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.period.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   maybe-table-period-keyword:
     # PERIOD FOR
@@ -6508,7 +6508,7 @@ contexts:
   function-call-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: variable.function.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   json-table-function:
     # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
@@ -6636,7 +6636,7 @@ contexts:
     - match: |-
         (?x)(?=
           \b{{routine_body_begin}}\b
-        | {{identifier_for_lookahead}} \s* : \s* {{psm_labeled_statements}}\b
+        | {{identifier_part_for_lookahead}} \s* : \s* {{psm_labeled_statements}}\b
         )
       set: [function-body-meta, routine-body]
     - include: routine-characteristics
@@ -6740,7 +6740,7 @@ contexts:
   language-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: constant.other.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   maybe-external-body-keyword:
     # <external routine name> ::= <identifier> | <character string literal>
@@ -6986,7 +6986,7 @@ contexts:
     # used by Cassandra, PostgreSQL and T-SQL
     - meta_include_prototype: false
     - meta_scope: variable.parameter.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   unnamed-parameters:
     # used by ANSI SQL and PostgreSQL
@@ -6999,7 +6999,7 @@ contexts:
   variable-parameter:
     - meta_include_prototype: false
     - meta_content_scope: variable.parameter.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   maybe-locator-indication:
     # <locator indication> ::= AS LOCATOR
@@ -7093,7 +7093,7 @@ contexts:
     #   | <abbreviated edge pattern> | <parenthesized path pattern expression> }
     #   [ <graph pattern quantifier> ] ...
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph-pattern.html
-    - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*=)'
+    - match: '(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*=)'
       push:
         - maybe-equals-assignment-operator
         - graph-variable-meta
@@ -7220,7 +7220,7 @@ contexts:
   graph-label-meta:
     - meta_include_prototype: false
     - meta_content_scope: storage.type.label.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   inside-graph-label-group:
     - meta_scope: meta.group.sql
@@ -7266,7 +7266,7 @@ contexts:
   graph-variable-meta:
     - meta_include_prototype: false
     - meta_content_scope: variable.other.graph.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   maybe-graph-table-column-list:
     - match: \(
@@ -7563,13 +7563,13 @@ contexts:
     #   <row pattern variable name> AS <search condition>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-subset-item
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-pattern-definition
-    - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*=\s*\()'
+    - match: '(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*=\s*\()'
       push:
         - maybe-row-pattern-variable-list
         - maybe-equals-assignment-operator
         - row-pattern-variable-meta
         - single-identifier
-    - match: '(?={{non_reserved_begin}}{{identifier_for_lookahead}}\s+(?i:as)\b)'
+    - match: '(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s+(?i:as)\b)'
       push:
         - maybe-assignment-as
         - row-pattern-variable-meta
@@ -7643,7 +7643,7 @@ contexts:
   row-pattern-variable-meta:
     - meta_include_prototype: false
     - meta_content_scope: variable.other.pattern.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   sample-clauses:
     # <sample clause> ::= TABLESAMPLE { BERNOULLI | SYSTEM } ( <sample percentage> )
@@ -9782,7 +9782,7 @@ contexts:
   character-set-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: constant.other.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-collation-name:
     # <collation name> ::= <identifier chain>
@@ -9795,7 +9795,7 @@ contexts:
   collation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: constant.other.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-column-alias-name:
     # <column alias> ::= <identifier>
@@ -9808,7 +9808,7 @@ contexts:
   column-alias-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.alias.column.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   expect-column-declaration-name:
     # prevent prototypes from inheriting syntaxes
@@ -9820,7 +9820,7 @@ contexts:
   column-declaration-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.column-name.sql variable.other.member.declaration.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   expect-column-name:
     # prevent prototypes from inheriting syntaxes
@@ -9832,7 +9832,7 @@ contexts:
   column-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.column-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-constraint-name:
     # prevent prototypes from inheriting syntaxes
@@ -9846,7 +9846,7 @@ contexts:
   constraint-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.constraint-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-cursor-name:
     # <cursor name> ::= [ { MODULE | <statement label> } . ] <identifier>
@@ -9861,7 +9861,7 @@ contexts:
   cursor-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.cursor-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-database-creation-name:
     # prevent prototypes from inheriting syntaxes
@@ -9873,7 +9873,7 @@ contexts:
   database-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.database.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-event-creation-name:
     # used by MySQL
@@ -9886,7 +9886,7 @@ contexts:
   event-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.event.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-event-name:
     # used by MySQL
@@ -9900,7 +9900,7 @@ contexts:
   event-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.event-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-function-creation-name:
     # prevent prototypes from inheriting syntaxes
@@ -9915,7 +9915,7 @@ contexts:
     - clear_scopes: 1
     - meta_scope: meta.function.identifier.sql
     - meta_content_scope: entity.name.function.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-function-name:
     # <function name>, <procedure name> ::= <identifier chain>
@@ -9929,7 +9929,7 @@ contexts:
   function-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.procedure-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-function-signature-name:
     # see <member name>
@@ -9945,10 +9945,10 @@ contexts:
     - clear_scopes: 1
     - meta_scope: meta.function.identifier.sql
     - meta_content_scope: meta.procedure-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-group-name:
-    # <group name> ::= <identifier chain>
+    # <group name> ::= <identifier>
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
@@ -9958,7 +9958,7 @@ contexts:
   group-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.group-name.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   expect-index-creation-name:
     # prevent prototypes from inheriting syntaxes
@@ -9970,7 +9970,7 @@ contexts:
   index-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.index.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-other-creation-name:
     # prevent prototypes from inheriting syntaxes
@@ -9982,7 +9982,7 @@ contexts:
   other-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.other.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-partition-creation-name:
     # used by MySQL
@@ -9995,7 +9995,7 @@ contexts:
   partition-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.partition.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   expect-partition-name:
     # used by MySQL
@@ -10017,7 +10017,7 @@ contexts:
   query-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.cte-table-name.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   expect-role-name-declaration:
     # prevent prototypes from inheriting syntaxes
@@ -10029,7 +10029,7 @@ contexts:
   role-name-declaration:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.role.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   expect-table-alias-name:
     # <table alias> ::= <identifier>
@@ -10051,7 +10051,7 @@ contexts:
   table-alias-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.alias.table.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   expect-table-creation-name:
     # prevent prototypes from inheriting syntaxes
@@ -10063,7 +10063,7 @@ contexts:
   table-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.struct.table.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-type-creation-name:
     # used by MySQL
@@ -10076,7 +10076,7 @@ contexts:
   type-creation-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: entity.name.type.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   expect-variable-name:
     # prevent prototypes from inheriting syntaxes
@@ -10097,7 +10097,7 @@ contexts:
   window-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.window-name.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   index-name-separators:
     # used by PostgreSQL and T-SQL
@@ -10122,7 +10122,7 @@ contexts:
   index-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.index-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   maybe-database-name-list:
     # used by ANSI SQL, PostgreSQL and T-SQL
@@ -10142,7 +10142,7 @@ contexts:
   database-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.database-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   maybe-other-name-list:
     - include: other-name-separators
@@ -10221,21 +10221,21 @@ contexts:
   other-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.other-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   partition-names:
     # used by MySQL
-    # <partition name> ::= <identifier chain>
+    # <partition name> ::= <identifier>
     - match: '{{name_begin}}'
       push: [partition-name-meta, single-identifier]
 
   partition-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.partition-name.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   role-names:
-    # <role name>, <user name> ::= <identifier chain>
+    # <role name>, <user name> ::= <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-name
     - match: '{{name_begin}}'
       push: [role-name-meta, user-identifier]
@@ -10243,20 +10243,12 @@ contexts:
   role-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.role-name.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   user-identifier:
+    # hook for quoted account names (e.g. MySQL 'user'@host)
     - meta_include_prototype: false
-    - include: pop-before-reserved-word
-    - match: ''
-      set:
-        - user-identifier-accessor
-        - identifier-part
-
-  user-identifier-accessor:
-    # hook for parts of account names (e.g. MySQL user@host)
-    - meta_include_prototype: false
-    - include: maybe-identifier-accessor
+    - include: single-identifier
 
   table-names:
     # <table name> ::= <identifier chain>
@@ -10267,7 +10259,7 @@ contexts:
   table-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.table-name.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   variable-names:
     # <variable name> ::= <identifier chain>
@@ -10277,13 +10269,13 @@ contexts:
   variable-name-meta:
     - meta_include_prototype: false
     - meta_scope: variable.other.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
 ###[ IDENTIFIERS ]#############################################################
 
-  maybe-identifier-after-placeholder:
-    # `. <identifier>` behind a qualifier, whose end the lookaheads of names don't find
-    # (it ends with a placeholder injected by an embedding syntax)
+  maybe-further-identifier:
+    # `. <identifier>` behind a name, which the lookaheads for dots don't take as qualifier:
+    # it ends with a placeholder (injected by an embedding syntax) or must not be qualified
     - match: (?={{identifier_accessor}})
       push: [field-identifier, qualifier-accessor]
     - include: immediately-pop
@@ -10314,7 +10306,8 @@ contexts:
     - include: identifier-prototype
 
   namespace-qualified-identifier:
-    # see <routine name>, <direct invocation>
+    # <identifier chain> ::= <identifier> [ { . <identifier> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identifier-chain
     # (qualifiers may be anything: the schema of a function, the table, column or variable of a
     # method, the component of a setting, ...; see table-qualified-identifier)
     - meta_include_prototype: false
@@ -10337,29 +10330,6 @@ contexts:
       push: [schema-qualifier, identifier-part]
     - include: field-identifier
 
-  single-identifier:
-    # <identifier chain> ::= <identifier> [ { . <identifier> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#identifier-chain
-    - meta_include_prototype: false
-    - include: pop-before-reserved-word
-    - match: ''
-      set:
-        - maybe-identifier-accessor
-        - identifier-part
-
-  maybe-identifier-accessor:
-    - meta_include_prototype: false
-    - match: \s*(\.)\s*(\*)
-      captures:
-        1: punctuation.accessor.dot.sql
-        2: constant.other.wildcard.asterisk.sql
-      pop: 1
-    - match: \s*(\.)
-      captures:
-        1: punctuation.accessor.dot.sql
-      set: single-identifier
-    - include: immediately-pop
-
   table-qualified-identifier:
     # <basic identifier chain> ::= [ [ <schema name> . ] <table name> . ] <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-reference
@@ -10376,6 +10346,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#qualified-asterisk
     - meta_include_prototype: false
     - include: wildcard-identifier
+    - include: single-identifier
+
+  single-identifier:
+    # see <identifier>
+    # (names which can't be qualified: aliases, labels, partitions, roles, ...)
+    - meta_include_prototype: false
     # (an incomplete name ends before reserved words: SELECT t. FROM t)
     - include: pop-before-reserved-word
     - include: identifier-part

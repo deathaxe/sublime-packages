@@ -2182,7 +2182,7 @@ contexts:
   mysql-variable-member:
     - meta_include_prototype: false
     - meta_content_scope: variable.other.member.sql
-    - include: maybe-identifier-after-placeholder
+    - include: maybe-further-identifier
 
   mysql-set-names-target:
     # <set names statement> ::= SET NAMES { <character set name> [ COLLATE <collation name> ]
@@ -4831,7 +4831,7 @@ contexts:
   mysql-library-alias-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.alias.library.sql
-    - include: immediately-pop
+    - include: maybe-further-identifier
 
   mysql-soname-keywords:
     # <create loadable function statement> ::= CREATE [ AGGREGATE ] FUNCTION [ IF NOT EXISTS ]
@@ -5645,6 +5645,10 @@ contexts:
     - match: (?={{single_quote}})
       set: [column-alias-name-meta, maybe-single-quoted-identifier-part]
 
+  role-name-declaration:
+    - meta_prepend: true
+    - include: mysql-host-name-accessors
+
   expect-variable-name:
     # see <user variable> of mysql-variables
     - meta_prepend: true
@@ -5657,21 +5661,23 @@ contexts:
     - match: (?={{single_quote}})
       push: [role-name-meta, user-identifier]
 
-  user-identifier:
+  role-name-meta:
     - meta_prepend: true
-    - match: (?={{single_quote}})
-      set: [user-identifier-accessor, maybe-single-quoted-identifier-part]
+    - include: mysql-host-name-accessors
 
-  user-identifier-accessor:
+  mysql-host-name-accessors:
     # <role name> ::= <identifier> [ @ <host name> ]
     # <host name> ::= <identifier> | %
     # https://dev.mysql.com/doc/refman/26.10/en/account-names.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant#account-names
-    - meta_prepend: true
     - match: \s*(@)
       captures:
         1: punctuation.accessor.at.sql
-      set: mysql-identifier-host-part
+      push: mysql-identifier-host-part
+
+  user-identifier:
+    - meta_prepend: true
+    - include: single-quoted-identifier-part
 
 ###[ IDENTIFIERS ]#############################################################
 
