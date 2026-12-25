@@ -25618,6 +25618,21 @@ IF @a > 0 SELECT 1 ELSE (SELECT 3) UNION (SELECT 4);
 --                                                ^ punctuation.section.group.end.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
+-- <query primary> ::= <table value constructor> (operand of set operators)
+SELECT 1 UNION VALUES (2);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                    ^^^ meta.statement.select.sql meta.group.sql
+--                       ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--       ^^^^^ keyword.other.sql
+--             ^^^^^^ keyword.other.verb.sql - support.function
+--                    ^ punctuation.section.group.begin.sql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                      ^ punctuation.section.group.end.sql
+--                       ^ punctuation.terminator.statement.sql
+
 -- IF <variable> > <value> ( <query expression> ) UNION ( <query expression> )
 IF @a > 0 (SELECT 1) UNION (SELECT 2);
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.group - meta.statement.select

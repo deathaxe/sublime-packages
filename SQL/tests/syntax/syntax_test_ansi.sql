@@ -14032,6 +14032,43 @@ SELECT DISTINCT * FROM t UNION SELECT ALL * FROM u;
 --                                               ^ meta.table-name.sql
 --                                                ^ punctuation.terminator.statement.sql
 
+-- <query primary> ::= <table value constructor> (operand of set operators)
+SELECT 1 UNION VALUES (2) INTERSECT ALL VALUES (3), (4) EXCEPT DISTINCT VALUES (5);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                    ^^^ meta.statement.select.sql meta.group.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                             ^^^ meta.statement.select.sql meta.group.sql
+--                                                ^^ meta.statement.select.sql - meta.group
+--                                                  ^^^ meta.statement.select.sql meta.group.sql
+--                                                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                             ^^^ meta.statement.select.sql meta.group.sql
+--                                                                                ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--       ^^^^^ keyword.other.sql
+--             ^^^^^^ keyword.other.verb.sql - support.function
+--                    ^ punctuation.section.group.begin.sql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                      ^ punctuation.section.group.end.sql
+--                        ^^^^^^^^^ keyword.other.sql
+--                                  ^^^ keyword.other.sql
+--                                      ^^^^^^ keyword.other.verb.sql - support.function
+--                                             ^ punctuation.section.group.begin.sql
+--                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                               ^ punctuation.section.group.end.sql
+--                                                ^ punctuation.separator.sequence.sql
+--                                                  ^ punctuation.section.group.begin.sql
+--                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                    ^ punctuation.section.group.end.sql
+--                                                      ^^^^^^ keyword.other.sql
+--                                                             ^^^^^^^^ keyword.other.sql
+--                                                                      ^^^^^^ keyword.other.verb.sql - support.function
+--                                                                             ^ punctuation.section.group.begin.sql
+--                                                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                               ^ punctuation.section.group.end.sql
+--                                                                                ^ punctuation.terminator.statement.sql
+
 -- <concatenation> ::= <character value expression> || <character factor> , <comp op>
 SELECT a || b, a <> b, a <= b, a <=> b;
 -- <- meta.statement.select.sql keyword.other.verb.sql

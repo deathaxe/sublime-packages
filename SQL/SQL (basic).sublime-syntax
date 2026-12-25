@@ -3013,7 +3013,7 @@ contexts:
     - match: \b(?i:except|intersect|union)\b
       scope: keyword.other.sql
       push:
-        - maybe-table-name-clause
+        - maybe-set-operand
         - maybe-corresponding-clause
         - maybe-set-quantifier-keyword
     - include: distinct-quantifiers
@@ -3760,9 +3760,12 @@ contexts:
       push:
         - maybe-column-name-sequence
         - expect-column-name
-    - match: \b(?i:default|to|using)\b
+    - match: \b(?i:default|to)\b
       scope: keyword.other.sql
       push: maybe-group
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: expect-column-name
     # any other bracket starts the query following the <with clause>
     - match: (?=\(|\b(?i:table)\b)
       pop: 1
@@ -9434,8 +9437,18 @@ contexts:
 
 ###[ TABLE CLAUSES ]###########################################################
 
+  maybe-set-operand:
+    # the <explicit table> or <table value constructor> operand of a set operator
+    # (other operands are matched by the enclosing statement)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-primary
+    - include: table-name-clause
+    - match: \b(?i:values)\b
+      scope: keyword.other.verb.sql
+      pop: 1
+    - include: else-pop
+
   maybe-table-name-clause:
-    # the <explicit table> operand of a set operator, MySQL IMPORT TABLE
+    # used by MySQL (IMPORT TABLE)
     - include: table-name-clause
     - include: else-pop
 

@@ -25994,6 +25994,31 @@ SELECT a FROM t1 UNION SELECT a FROM t2;
 --                                   ^^ meta.table-name.sql
 --                                     ^ punctuation.terminator.statement.sql
 
+-- <query primary> ::= <table value constructor> (operand of set operators)
+SELECT 1 UNION VALUES ROW(2) EXCEPT ALL VALUES ROW(3);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                       ^^^ meta.statement.select.sql meta.group.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                ^^^ meta.statement.select.sql meta.group.sql
+--                                                   ^ - meta.statement - meta.group
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--       ^^^^^ keyword.other.sql
+--             ^^^^^^ keyword.other.verb.sql
+--                    ^^^ keyword.other.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^ punctuation.section.group.end.sql
+--                           ^^^^^^ keyword.other.sql
+--                                  ^^^ keyword.other.sql
+--                                      ^^^^^^ keyword.other.verb.sql
+--                                             ^^^ keyword.other.sql
+--                                                ^ punctuation.section.group.begin.sql
+--                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                  ^ punctuation.section.group.end.sql
+--                                                   ^ punctuation.terminator.statement.sql
+
 -- <query term> UNION DISTINCT <query term> EXCEPT <query term> INTERSECT <query term>
 SELECT a FROM t1 UNION DISTINCT SELECT a FROM t2 EXCEPT SELECT a FROM t3 INTERSECT SELECT a FROM t4;
 -- <- meta.statement.select.sql keyword.other.verb.sql
