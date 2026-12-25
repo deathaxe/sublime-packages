@@ -478,7 +478,7 @@ contexts:
     # <select statement> ::= SELECT [ JSON | DISTINCT ]
     #   { <expression> [ AS <column alias> ] [ , ... ] | * }
     #   FROM <table name> [ WHERE <where clause> ] [ GROUP BY <group by clause> ]
-    #   [ ORDER BY <column name> [ <ordering specification> ] [ , ... ] ]
+    #   [ ORDER BY <ordering clause> ]
     #   [ PER PARTITION LIMIT { <unsigned integer> | <bind marker> } ]
     #   [ LIMIT { <unsigned integer> | <bind marker> } ] [ ALLOW FILTERING ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#select-statement
@@ -500,6 +500,22 @@ contexts:
     - include: cql-update-parameter-clauses
 
 ###[ DML CLAUSES ]#############################################################
+
+  sort-order-keywords:
+    # <ordering clause> ::= <column name> [ ASC | DESC ] [ , ... ]
+    #   | <column name> ANN OF <list literal>
+    # https://cassandra.apache.org/doc/latest/cassandra/vector-search/vector-search-working-with.html
+    # (ANN is no reserved word)
+    - meta_prepend: true
+    - match: \b(?i:ann)\b(?=\s+(?i:of)\b)
+      scope: keyword.other.cql
+      push: cql-maybe-ann-of-keyword
+
+  cql-maybe-ann-of-keyword:
+    - match: \b(?i:of)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   cql-maybe-allow-filtering-keyword:
     - match: \b(?i:filtering)\b

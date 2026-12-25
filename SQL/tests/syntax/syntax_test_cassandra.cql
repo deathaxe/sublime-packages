@@ -5119,6 +5119,51 @@ SELECT a FROM t PER PARTITION LIMIT 2 LIMIT ?;
 --                                          ^ variable.parameter.sql
 --                                           ^ punctuation.terminator.statement.sql
 
+-- SELECT <column name> FROM <table name> ORDER BY <column name> ANN OF <vector literal> LIMIT <integer>
+SELECT ann FROM t ORDER BY ann ANN OF [0.1, 0.2] LIMIT 3;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.brackets
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.brackets
+--                                    ^^^^^^^^^^ meta.statement.select.sql meta.brackets.cql
+--                                              ^^^^^^^^ meta.statement.select.sql - meta.brackets
+--                                                      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^ meta.column-name.sql
+--         ^^^^ keyword.other.sql
+--              ^ meta.table-name.sql
+--                ^^^^^ keyword.other.sql
+--                      ^^ keyword.other.sql
+--                         ^^^ meta.column-name.sql
+--                             ^^^ keyword.other.cql
+--                                 ^^ keyword.other.sql
+--                                    ^ punctuation.section.brackets.begin.sql
+--                                     ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                      ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                                       ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                           ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                                            ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                             ^ punctuation.section.brackets.end.sql
+--                                               ^^^^^ keyword.other.sql
+--                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
+-- SELECT <column name> FROM <table name> ORDER BY <column name> ANN OF (unterminated)
+SELECT a FROM t ORDER BY b ANN OF;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                               ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^^ keyword.other.sql
+--                       ^ meta.column-name.sql
+--                         ^^^ keyword.other.cql
+--                             ^^ keyword.other.sql
+--                               ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM <table name> WHERE <column name> = <bind marker> ALLOW FILTERING
 SELECT * FROM t WHERE a = ? ALLOW FILTERING;
 -- <- meta.statement.select.sql keyword.other.verb.sql
