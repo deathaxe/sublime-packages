@@ -5390,6 +5390,42 @@ ALTER TABLE t ADD PERIOD FOR p (s, e), ADD PERIOD IF NOT EXISTS FOR q (s, e), DR
 --                                                                                                                                                 ^^^ storage.type.sql
 --                                                                                                                                                    ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table> ADD FOREIGN KEY ( <column> ) REFERENCES ..., DROP CONSTRAINT <name>, RENAME COLUMN <a> TO <b>
+ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES p (id), DROP CONSTRAINT c, RENAME COLUMN a TO b;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                            ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                               ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                             ^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                          ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^^^ keyword.other.sql
+--                            ^ punctuation.section.group.begin.sql
+--                             ^ meta.column-name.sql
+--                              ^ punctuation.section.group.end.sql
+--                                ^^^^^^^^^^ keyword.other.sql
+--                                           ^ meta.table-name.sql
+--                                             ^ punctuation.section.group.begin.sql
+--                                              ^^ meta.column-name.sql
+--                                                ^ punctuation.section.group.end.sql
+--                                                 ^ punctuation.separator.sequence.sql
+--                                                   ^^^^ keyword.other.verb.sql
+--                                                        ^^^^^^^^^^ keyword.other.noun.sql
+--                                                                   ^ meta.constraint-name.sql
+--                                                                    ^ punctuation.separator.sequence.sql
+--                                                                      ^^^^^^ keyword.other.verb.sql
+--                                                                             ^^^^^^ keyword.other.noun.sql
+--                                                                                    ^ meta.column-name.sql
+--                                                                                      ^^ keyword.other.sql
+--                                                                                         ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -15424,6 +15460,82 @@ CREATE TABLE t (UNIQUE (period, b WITHOUT));
 --                                       ^ punctuation.section.group.end.sql
 --                                         ^ punctuation.terminator.statement.sql
 
+-- <column> <type> REFERENCES <table> ( <column> ) MATCH { FULL | PARTIAL | SIMPLE } [ ON DELETE <action> ] [ ON UPDATE <action> ]
+CREATE TABLE c (
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^ meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^ keyword.other.noun.sql
+--           ^ entity.name.struct.table.sql
+--             ^ punctuation.section.group.begin.sql
+    p int REFERENCES p (id) MATCH FULL ON DELETE CASCADE ON UPDATE SET NULL,
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                     ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--  ^ meta.column-name.sql variable.other.member.declaration.sql
+--    ^^^ storage.type.sql
+--        ^^^^^^^^^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^ punctuation.section.group.begin.sql
+--                      ^^ meta.column-name.sql
+--                        ^ punctuation.section.group.end.sql
+--                          ^^^^^ keyword.other.sql
+--                                ^^^^ storage.modifier.sql
+--                                     ^^ keyword.other.sql
+--                                        ^^^^^^ keyword.other.verb.sql
+--                                               ^^^^^^^ keyword.other.sql
+--                                                       ^^ keyword.other.sql
+--                                                          ^^^^^^ keyword.other.verb.sql
+--                                                                 ^^^ keyword.other.verb.sql
+--                                                                     ^^^^ constant.language.null.sql
+--                                                                         ^ punctuation.separator.sequence.sql
+    q int REFERENCES p (id) MATCH PARTIAL ON DELETE SET DEFAULT ON UPDATE NO ACTION,
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                     ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--  ^ meta.column-name.sql variable.other.member.declaration.sql
+--    ^^^ storage.type.sql
+--        ^^^^^^^^^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^ punctuation.section.group.begin.sql
+--                      ^^ meta.column-name.sql
+--                        ^ punctuation.section.group.end.sql
+--                          ^^^^^ keyword.other.sql
+--                                ^^^^^^^ storage.modifier.sql
+--                                        ^^ keyword.other.sql
+--                                           ^^^^^^ keyword.other.verb.sql
+--                                                  ^^^ keyword.other.verb.sql
+--                                                      ^^^^^^^ constant.language.default.sql
+--                                                              ^^ keyword.other.sql
+--                                                                 ^^^^^^ keyword.other.verb.sql
+--                                                                        ^^ keyword.other.sql
+--                                                                           ^^^^^^ keyword.other.sql
+--                                                                                 ^ punctuation.separator.sequence.sql
+    r int REFERENCES p (id) MATCH SIMPLE ON DELETE RESTRICT
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                     ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--  ^ meta.column-name.sql variable.other.member.declaration.sql
+--    ^^^ storage.type.sql
+--        ^^^^^^^^^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^ punctuation.section.group.begin.sql
+--                      ^^ meta.column-name.sql
+--                        ^ punctuation.section.group.end.sql
+--                          ^^^^^ keyword.other.sql
+--                                ^^^^^^ storage.modifier.sql
+--                                       ^^ keyword.other.sql
+--                                          ^^^^^^ keyword.other.verb.sql
+--                                                 ^^^^^^^^ keyword.other.sql
+);
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.end.sql
+-- ^ - meta.statement - meta.group - meta.table
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -16431,6 +16543,30 @@ CREATE USER a IDENTIFIED BY 'x' AND;
 --                                 ^ - meta.statement - meta.role
 --                              ^^^ keyword.operator.logical.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- CREATE USER <user> IDENTIFIED BY <password> WITH <resource option> ...
+CREATE USER u IDENTIFIED BY 'p' WITH MAX_QUERIES_PER_HOUR 5 MAX_USER_CONNECTIONS 2;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role - meta.string
+-- ^^^^ meta.statement.create.sql - meta.role - meta.string
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
+--                          ^^^ meta.statement.create.sql meta.role.sql meta.string.sql
+--                             ^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+--                                                                                ^ - meta.statement - meta.role - meta.clause.with
+-- ^^^ keyword.other.verb.sql
+--     ^^^^ keyword.other.noun.sql
+--          ^ entity.name.role.sql
+--            ^^^^^^^^^^ keyword.other.sql
+--                       ^^ keyword.other.sql
+--                          ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                           ^ string.quoted.single.sql
+--                            ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                          ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
@@ -18640,6 +18776,28 @@ DROP TABLE t1, t2 CASCADE;
 --                ^^^^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
 
+-- DROP TABLE <table> { CASCADE | RESTRICT }
+DROP TABLE t CASCADE; DROP TABLE t RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table
+-- ^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^^ meta.statement.drop.sql meta.table.sql
+--           ^^^^^^^ meta.statement.drop.sql - meta.table
+--                  ^^ - meta.statement
+--                    ^^^^^ meta.statement.drop.sql - meta.table
+--                         ^^^^^^^^ meta.statement.drop.sql meta.table.sql
+--                                 ^^^^^^^^ meta.statement.drop.sql - meta.table
+--                                         ^ - meta.statement
+-- ^ keyword.other.verb.sql
+--   ^^^^^ keyword.other.noun.sql
+--         ^ meta.table-name.sql
+--           ^^^^^^^ keyword.other.sql
+--                  ^ punctuation.terminator.statement.sql
+--                    ^^^^ keyword.other.verb.sql
+--                         ^^^^^ keyword.other.noun.sql
+--                               ^ meta.table-name.sql
+--                                 ^^^^^^^^ keyword.other.sql
+--                                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -19150,6 +19308,33 @@ EXPLAIN (SELECT a FROM t) UNION (SELECT b FROM u) LIMIT 1;
 --                        ^^^^^ keyword.other.sql
 --                                                ^^^^^ keyword.other.sql
 --                                                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- FETCH statements
+-- ----------------------------------------------------------------------------
+
+-- FETCH [ NEXT ] FROM <cursor> INTO <variable> [ , ... ]
+FETCH NEXT FROM c INTO a; FETCH FROM c INTO a, b;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                      ^^ - meta.statement
+--                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                                              ^ - meta.statement
+-- ^^ keyword.other.verb.sql
+--    ^^^^ keyword.other.sql
+--         ^^^^ keyword.other.sql
+--              ^ meta.cursor-name.sql
+--                ^^^^ keyword.other.sql
+--                     ^ variable.other.sql
+--                      ^ punctuation.terminator.statement.sql
+--                        ^^^^^ keyword.other.verb.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.cursor-name.sql
+--                                     ^^^^ keyword.other.sql
+--                                          ^ variable.other.sql
+--                                           ^ punctuation.separator.sequence.sql
+--                                             ^ variable.other.sql
+--                                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- FLUSH statements
@@ -26018,6 +26203,123 @@ SELECT * FROM t WINDOW w AS (ORDER BY a);
 --                                     ^ punctuation.section.group.end.sql
 --                                      ^ punctuation.terminator.statement.sql
 
+-- SELECT <window function> OVER ( <frame clause> ), ... WINDOW <window definition> [ , ... ]
+SELECT SUM(a) OVER (ORDER BY b ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), AVG(a) OVER w1 FROM t WINDOW w1 AS (PARTITION BY c RANGE UNBOUNDED PRECEDING), w2 AS (w1 ORDER BY d);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--           ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                                              ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                                                                                                                             ^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                                                                                                                     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                                                                                                                                                    ^ - meta.statement - meta.group
+-- ^^^ keyword.other.verb.sql
+--     ^^^ support.function.aggregate.sql
+--        ^ punctuation.section.arguments.begin.sql
+--         ^ meta.column-name.sql
+--          ^ punctuation.section.arguments.end.sql
+--            ^^^^ keyword.other.sql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^^^^^ keyword.other.sql
+--                        ^^ keyword.other.sql
+--                           ^ meta.column-name.sql
+--                             ^^^^ keyword.other.sql
+--                                  ^^^^^^^ keyword.other.sql
+--                                          ^^^^^^^^^ keyword.other.sql
+--                                                    ^^^^^^^^^ keyword.other.sql
+--                                                              ^^^ keyword.operator.logical.sql
+--                                                                  ^^^^^^^ keyword.other.sql
+--                                                                          ^^^ keyword.other.sql
+--                                                                             ^ punctuation.section.group.end.sql
+--                                                                              ^ punctuation.separator.sequence.sql
+--                                                                                ^^^ support.function.aggregate.sql
+--                                                                                   ^ punctuation.section.arguments.begin.sql
+--                                                                                    ^ meta.column-name.sql
+--                                                                                     ^ punctuation.section.arguments.end.sql
+--                                                                                       ^^^^ keyword.other.sql
+--                                                                                            ^^ meta.window-name.sql
+--                                                                                               ^^^^ keyword.other.sql
+--                                                                                                    ^ meta.table-name.sql
+--                                                                                                      ^^^^^^ keyword.other.sql
+--                                                                                                             ^^ entity.name.window.sql
+--                                                                                                                ^^ keyword.operator.assignment.as.sql
+--                                                                                                                   ^ punctuation.section.group.begin.sql
+--                                                                                                                    ^^^^^^^^^ keyword.other.sql
+--                                                                                                                              ^^ keyword.other.sql
+--                                                                                                                                 ^ meta.column-name.sql
+--                                                                                                                                   ^^^^^ keyword.other.sql
+--                                                                                                                                         ^^^^^^^^^ keyword.other.sql
+--                                                                                                                                                   ^^^^^^^^^ keyword.other.sql
+--                                                                                                                                                            ^ punctuation.section.group.end.sql
+--                                                                                                                                                             ^ punctuation.separator.sequence.sql
+--                                                                                                                                                               ^^ entity.name.window.sql
+--                                                                                                                                                                  ^^ keyword.operator.assignment.as.sql
+--                                                                                                                                                                     ^ punctuation.section.group.begin.sql
+--                                                                                                                                                                      ^^ meta.window-name.sql
+--                                                                                                                                                                         ^^^^^ keyword.other.sql
+--                                                                                                                                                                               ^^ keyword.other.sql
+--                                                                                                                                                                                  ^ meta.column-name.sql
+--                                                                                                                                                                                   ^ punctuation.section.group.end.sql
+--                                                                                                                                                                                    ^ punctuation.terminator.statement.sql
+
+-- SELECT NTH_VALUE ( <expr> , N ) [ FROM FIRST ] [ RESPECT NULLS ] OVER <window name>, ...
+SELECT NTH_VALUE(a, 2) FROM FIRST RESPECT NULLS OVER w, DENSE_RANK() OVER w, CUME_DIST() OVER w, PERCENT_RANK() OVER w FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--              ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                      ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                  ^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                           ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                    ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                      ^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                               ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                                           ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                             ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                                           ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^^ support.function.sql
+--              ^ punctuation.section.arguments.begin.sql
+--               ^ meta.column-name.sql
+--                ^ punctuation.separator.arguments.sql
+--                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                   ^ punctuation.section.arguments.end.sql
+--                     ^^^^ keyword.other.sql
+--                          ^^^^^ keyword.other.sql
+--                                ^^^^^^^ storage.modifier.sql
+--                                        ^^^^^ keyword.other.sql
+--                                              ^^^^ keyword.other.sql
+--                                                   ^ meta.window-name.sql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^^^^^^^^^^ support.function.sql
+--                                                                ^ punctuation.section.arguments.begin.sql
+--                                                                 ^ punctuation.section.arguments.end.sql
+--                                                                   ^^^^ keyword.other.sql
+--                                                                        ^ meta.window-name.sql
+--                                                                         ^ punctuation.separator.sequence.sql
+--                                                                           ^^^^^^^^^ support.function.sql
+--                                                                                    ^ punctuation.section.arguments.begin.sql
+--                                                                                     ^ punctuation.section.arguments.end.sql
+--                                                                                       ^^^^ keyword.other.sql
+--                                                                                            ^ meta.window-name.sql
+--                                                                                             ^ punctuation.separator.sequence.sql
+--                                                                                               ^^^^^^^^^^^^ support.function.sql
+--                                                                                                           ^ punctuation.section.arguments.begin.sql
+--                                                                                                            ^ punctuation.section.arguments.end.sql
+--                                                                                                              ^^^^ keyword.other.sql
+--                                                                                                                   ^ meta.window-name.sql
+--                                                                                                                     ^^^^ keyword.other.sql
+--                                                                                                                          ^ meta.table-name.sql
+--                                                                                                                           ^ punctuation.terminator.statement.sql
+
 -- <query expression> ::= <query term> UNION <query term>
 SELECT a FROM t1 UNION SELECT a FROM t2;
 -- <- meta.statement.select.sql keyword.other.verb.sql
@@ -28087,6 +28389,102 @@ SELECT JSON_OBJECT('a', value, 'b', value + 1), JSON_OBJECT(value);
 --                                        ^ keyword.operator.arithmetic.sql
 --                                                          ^^^^^ meta.column-name.sql - keyword
 
+-- SELECT JSON_OBJECTAGG ( <key> , <value> ), JSON_VALUE ( ... RETURNING <type> DEFAULT <value> ON EMPTY ERROR ON ERROR )
+SELECT EXTRACT(YEAR FROM d), JSON_OBJECTAGG(k, v), JSON_VALUE(j, '$.a' RETURNING DECIMAL(10,2) DEFAULT 0 ON EMPTY ERROR ON ERROR) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                         ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                           ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                               ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                 ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                           ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                               ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                    ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens - meta.string
+--                                                                                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
+--                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                                                                                                                               ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                                                      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^ support.function.sql
+--            ^ punctuation.section.arguments.begin.sql
+--             ^^^^ keyword.other.unit.sql
+--                  ^^^^ keyword.other.sql
+--                       ^ meta.column-name.sql
+--                        ^ punctuation.section.arguments.end.sql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^^^^^^^^^^^^^ support.function.aggregate.sql
+--                                         ^ punctuation.section.arguments.begin.sql
+--                                          ^ meta.column-name.sql
+--                                           ^ punctuation.separator.arguments.sql
+--                                             ^ meta.column-name.sql
+--                                              ^ punctuation.section.arguments.end.sql
+--                                               ^ punctuation.separator.sequence.sql
+--                                                 ^^^^^^^^^^ support.function.sql
+--                                                           ^ punctuation.section.arguments.begin.sql
+--                                                            ^ meta.column-name.sql
+--                                                             ^ punctuation.separator.arguments.sql
+--                                                               ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                ^^^ string.quoted.single.sql
+--                                                                   ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                     ^^^^^^^^^ keyword.other.sql
+--                                                                               ^^^^^^^ storage.type.sql
+--                                                                                      ^ storage.type.sql punctuation.definition.parens.begin.sql
+--                                                                                       ^^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                         ^ storage.type.sql punctuation.separator.sequence.sql
+--                                                                                          ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                           ^ storage.type.sql punctuation.definition.parens.end.sql
+--                                                                                             ^^^^^^^ keyword.other.sql
+--                                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                       ^^ keyword.other.sql
+--                                                                                                          ^^^^^ keyword.other.sql
+--                                                                                                                ^^^^^ keyword.other.sql
+--                                                                                                                      ^^ keyword.other.sql
+--                                                                                                                         ^^^^^ keyword.other.sql
+--                                                                                                                              ^ punctuation.section.arguments.end.sql
+--                                                                                                                                ^^^^ keyword.other.sql
+--                                                                                                                                     ^ meta.table-name.sql
+--                                                                                                                                      ^ punctuation.terminator.statement.sql
+
+-- SELECT ? , N'<string>' , _utf8mb4'<string>' , <number> , <boolean> IS UNKNOWN
+SELECT ?, N'x', _utf8mb4'y', .5, 5., 1E10, a IS UNKNOWN FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^ meta.statement.select.sql - meta.string
+--        ^^^^ meta.statement.select.sql meta.string.sql
+--            ^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                      ^^^ meta.statement.select.sql meta.string.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                            ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ variable.parameter.sql
+--      ^ punctuation.separator.sequence.sql
+--        ^ storage.type.string.sql
+--         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--          ^ string.quoted.single.sql
+--           ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--            ^ punctuation.separator.sequence.sql
+--              ^^^^^^^^ storage.modifier.charset.sql
+--                      ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                       ^ string.quoted.single.sql
+--                        ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                            ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                                 ^ punctuation.separator.sequence.sql
+--                                   ^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                       ^ punctuation.separator.sequence.sql
+--                                         ^ meta.column-name.sql
+--                                           ^^ keyword.operator.comparison.sql
+--                                              ^^^^^^^ constant.language.boolean.unknown.sql
+--                                                      ^^^^ keyword.other.sql
+--                                                           ^ meta.table-name.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
 -- SELECT <column name> FROM <table name> WHERE <column name> = ... (not reserved in MySQL)
 SELECT user FROM t WHERE user = 'a';
 -- <- meta.statement.select.sql - meta.string
@@ -28969,6 +29367,17 @@ SET GLOBAL hot_cache.key_buffer_size = 2;
 --                  ^ punctuation.accessor.dot.sql - variable.namespace - variable.other
 --                   ^^^^^^^^^^^^^^^ variable.other.member.sql - variable.namespace
 --                                   ^ keyword.operator.assignment.sql
+
+-- SET TRANSACTION ISOLATION LEVEL SERIALIZABLE
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                          ^ - meta.statement
+--  ^^^^^^^^^^^ keyword.other.sql
+--              ^^^^^^^^^ variable.parameter.sql
+--                        ^^^^^ variable.parameter.sql
+--                              ^^^^^^^^^^^^ constant.language.transaction.sql
+--                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- SHOW statements
