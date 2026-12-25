@@ -9849,18 +9849,19 @@ contexts:
     - include: maybe-identifier-after-placeholder
 
   expect-cursor-name:
-    # <cursor name> ::= <identifier>
+    # <cursor name> ::= [ { MODULE | <statement label> } . ] <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-name
+    # https://www.postgresql.org/docs/current/plpgsql-structure.html
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [cursor-name-meta, single-identifier]
+      set: [cursor-name-meta, namespace-qualified-identifier]
 
   cursor-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.cursor-name.sql
-    - include: immediately-pop
+    - include: maybe-identifier-after-placeholder
 
   expect-database-creation-name:
     # prevent prototypes from inheriting syntaxes

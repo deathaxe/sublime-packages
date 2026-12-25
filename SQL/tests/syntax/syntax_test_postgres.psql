@@ -17188,6 +17188,42 @@ DO $$ DECLARE a t.c%TYPE; b s.t."c"%type[]; c s.t%ROWTYPE; d s.ty; BEGIN END $$;
 --                                                            ^ punctuation.accessor.dot.sql - meta.column-name - support.type - meta.table-name - meta.database-name
 --                                                             ^^ support.type.sql - meta.database-name
 
+-- <cursor name> ::= [ <block label> . ] <identifier>
+DO $$ BEGIN OPEN b.c; FETCH b.c INTO x; MOVE b . "c"; CLOSE b.c; CLOSE b.; END $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.cursor
+--          ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.cursor.sql
+--                  ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.cursor
+--                    ^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.cursor.sql
+--                                    ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.cursor
+--                                      ^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.cursor.sql
+--                                                  ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.cursor
+--                                                    ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.cursor.sql
+--                                                             ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.cursor
+--                                                               ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.cursor.sql
+--                                                                       ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.cursor
+--                                                                            ^^^ meta.statement.do.sql meta.block.psql
+--                                                                               ^ - meta.statement - meta.block
+--               ^ variable.namespace.sql - meta.cursor-name
+--                ^ punctuation.accessor.dot.sql - meta.cursor-name - variable.namespace
+--                 ^ meta.cursor-name.sql - variable.namespace
+--                  ^ punctuation.terminator.statement.sql
+--                          ^ variable.namespace.sql - meta.cursor-name
+--                           ^ punctuation.accessor.dot.sql - meta.cursor-name - variable.namespace
+--                            ^ meta.cursor-name.sql - variable.namespace
+--                              ^^^^ keyword.other.sql
+--                                           ^ variable.namespace.sql - meta.cursor-name
+--                                             ^ punctuation.accessor.dot.sql - meta.cursor-name - variable.namespace
+--                                               ^^^ meta.cursor-name.sql - variable.namespace
+--                                                          ^ variable.namespace.sql - meta.cursor-name
+--                                                           ^ punctuation.accessor.dot.sql - meta.cursor-name - variable.namespace
+--                                                            ^ meta.cursor-name.sql - variable.namespace
+--                                                                     ^ variable.namespace.sql - meta.cursor-name
+--                                                                      ^ punctuation.accessor.dot.sql - meta.cursor-name - variable.namespace
+--                                                                       ^ punctuation.terminator.statement.sql - meta.cursor-name
+
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
 -- ----------------------------------------------------------------------------

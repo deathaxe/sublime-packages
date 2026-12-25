@@ -96,6 +96,16 @@ UPDATE t SET {t}.a = 1, x_{t}.b = 2;
 --                            ^ meta.column-name.sql - meta.table-name - meta.database-name
 --                              ^ keyword.operator.assignment.sql
 
+-- CLOSE <placeholder>.<cursor name>
+CLOSE {b}.c;
+-- <- meta.statement.cursor.sql
+--^^^^^^^^^ meta.statement.cursor.sql
+--         ^ - meta.statement
+--    ^^^ constant.other.placeholder.test
+--       ^ punctuation.accessor.dot.sql - variable.namespace
+--        ^ meta.cursor-name.sql - variable.namespace
+--         ^ punctuation.terminator.statement.sql - meta.cursor-name
+
 -- placeholders as qualifiers of objects (their end is unknown to the lookahead for dots)
 DROP INDEX {s}.i;
 -- <- meta.statement.drop.sql - meta.index
