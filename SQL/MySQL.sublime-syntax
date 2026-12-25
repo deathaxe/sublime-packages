@@ -2908,7 +2908,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/declare-handler.html
     - match: \b(?i:sqlstate)\b
       scope: keyword.other.sql
-      push: maybe-value
+      push: maybe-sqlstate-value-keyword
 
   mysql-maybe-handler-declaration-value:
     # <handler declaration> ::= DECLARE <handler type> HANDLER
@@ -2945,7 +2945,7 @@ contexts:
       scope: keyword.other.sql
       set:
         - maybe-single-string
-        - maybe-value
+        - maybe-sqlstate-value-keyword
     - match: \b(?i:sql(?:exception|warning))\b
       scope: constant.language.condition.sql
       pop: 1

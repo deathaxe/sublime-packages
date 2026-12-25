@@ -17164,7 +17164,7 @@ DEALLOCATE PREPARE stmt ;
 --                    ^^^^^^^^^ storage.type.condition.sql
 --                              ^^^ keyword.other.sql
 --                                  ^^^^^^^^ keyword.other.sql
---                                           ^^^^^ storage.modifier.sql
+--                                           ^^^^^ keyword.other.sql
 --                                                 ^^^^^^ string.quoted.single.sql
 --                                                 ^ punctuation.definition.string.begin.sql
 --                                                      ^ punctuation.definition.string.end.sql
@@ -17239,7 +17239,7 @@ DEALLOCATE PREPARE stmt ;
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^^^ keyword.other.sql
---                                    ^^^^^ storage.modifier.sql
+--                                    ^^^^^ keyword.other.sql
 --                                          ^^^^^^ string.quoted.double.sql
 --                                          ^ punctuation.definition.string.begin.sql
 --                                               ^ punctuation.definition.string.end.sql
@@ -17611,7 +17611,7 @@ DECLARE EXIT HANDLER FOR 1062, SQLSTATE VALUE '23000', dup COMMIT;
 --                       ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^ punctuation.separator.sequence.sql
 --                             ^^^^^^^^ keyword.other.sql
---                                      ^^^^^ storage.modifier.sql
+--                                      ^^^^^ keyword.other.sql
 --                                            ^^^^^^^ string.quoted.single.sql
 --                                                   ^ punctuation.separator.sequence.sql
 --                                                     ^^^ variable.other.sql
