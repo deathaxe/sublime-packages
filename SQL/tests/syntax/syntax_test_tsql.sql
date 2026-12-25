@@ -23101,6 +23101,37 @@ END
 -- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
 --^ meta.block.sql - meta.statement
 
+-- <statement> <label definition> <statement> (statements without terminators end before labels)
+SELECT a FROM t
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+lbl:
+-- <- entity.name.label.sql - meta.statement
+-- ^ punctuation.separator.label.sql
+UPDATE t SET a = 1
+-- <- meta.statement.update.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.update.sql
+  lbl2:
+-- <- meta.statement.update.sql
+--^^^^^ - meta.statement
+--^^^^ entity.name.label.sql
+--    ^ punctuation.separator.label.sql
+SET @a = b lbl3: SELECT a lbl4: DELETE t
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^ meta.statement.set.sql
+--         ^^^^^^ - meta.statement
+--               ^^^^^^^^^ meta.statement.select.sql
+--                        ^^^^^^ - meta.statement
+--                              ^^^^^^^^ meta.statement.delete.sql
+--         ^^^^ entity.name.label.sql
+--             ^ punctuation.separator.label.sql
+--               ^^^^^^ keyword.other.verb.sql
+--                        ^^^^ entity.name.label.sql
+--                              ^^^^^^ keyword.other.verb.sql
+lbl5:
+-- <- entity.name.label.sql - meta.statement
+--  ^ punctuation.separator.label.sql
+
 -- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------
@@ -24542,6 +24573,15 @@ GRANT CONTROL ON OBJECT :: x TO u;
 --                           ^^ keyword.other.sql
 --                              ^ meta.role-name.sql
 --                               ^ punctuation.terminator.statement.sql
+
+-- GRANT SEND ON SERVICE : (incomplete <securable> ::= <class type> :: <securable name>)
+GRANT SEND ON SERVICE: TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                         ^ - meta.statement
+--                     ^^ keyword.other.sql
+--                        ^ meta.role-name.sql
+--                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- IF statements

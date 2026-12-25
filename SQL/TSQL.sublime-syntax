@@ -11,11 +11,10 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 contexts:
 
   sql-fragments:
-    # (the statements come first: FOR of other statements, words followed by :)
+    # (the statements come first: FOR of other statements)
     - meta_prepend: true
     - include: tsql-pivot-clauses
     - include: tsql-for-clauses
-    - include: tsql-label-definitions
 
   dml-statement:
     - meta_append: true
@@ -6247,6 +6246,12 @@ contexts:
     - meta_prepend: true
     - include: tsql-pop-before-go
 
+###[ DML SELECT STATEMENTS ]###################################################
+
+  inside-query-expression:
+    - meta_prepend: true
+    - include: tsql-pop-before-label-definition
+
 ###[ DML SET STATEMENTS ]######################################################
 
   maybe-set-target:
@@ -6959,6 +6964,7 @@ contexts:
 
   control-statement:
     - meta_prepend: true
+    - include: tsql-label-definitions
     # <try catch statement> ::= BEGIN TRY { <statement> | <statement list> } END TRY
     #   BEGIN CATCH [ { <statement> | <statement list> } ] END CATCH
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
@@ -7064,6 +7070,15 @@ contexts:
     - include: tsql-pop-before-go
     - include: procedural-statement-list-item
 
+  tsql-label-definitions:
+    # <label definition> ::= <label name> :
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
+    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}:(?!:))
+      push:
+        - maybe-label-separator
+        - label-definition-name-meta
+        - inside-unquoted-identifier-part
+
   tsql-maybe-condition-operator:
     # after an operand: an operator continues the condition, a bracket starts the statement,
     # anything else ends the condition (the lookahead lists only what operators consumes)
@@ -7114,15 +7129,6 @@ contexts:
       scope: punctuation.separator.sequence.sql
       set: tsql-maybe-timeout-keyword
     - include: else-pop
-
-  tsql-label-definitions:
-    # <label definition> ::= <label name> :
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}:(?!:))
-      push:
-        - maybe-label-separator
-        - label-definition-name-meta
-        - inside-unquoted-identifier-part
 
 ###[ CURSOR STATEMENTS ]#######################################################
 
@@ -9425,6 +9431,21 @@ contexts:
     - include: immediately-pop
 
 ###[ PROTOTYPES ]##############################################################
+
+  pop-before-reserved-word:
+    - meta_prepend: true
+    # (clauses end before labels beginning a line, others may be an incomplete `SERVICE::`)
+    - match: (?=^\s*{{simple_identifier}}:(?!:))
+      pop: 1
+
+  pop-before-dml-statement-end:
+    - meta_prepend: true
+    - include: tsql-pop-before-label-definition
+
+  tsql-pop-before-label-definition:
+    # (statements without terminator end before a label)
+    - match: (?=\b{{simple_identifier}}:(?!:))
+      pop: 1
 
   tsql-pop-before-go:
     - match: (?=^\s*(?i:go)\b)
