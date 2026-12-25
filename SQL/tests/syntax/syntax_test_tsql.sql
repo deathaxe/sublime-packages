@@ -6732,7 +6732,7 @@ SELECT * FROM t TABLESAMPLE SYSTEM (10 PERCENT) REPEATABLE (5), u TABLESAMPLE (1
 --       ^^^^ keyword.other.sql
 --            ^ meta.table-name.sql
 --              ^^^^^^^^^^^ keyword.other.sql
---                          ^^^^^^ keyword.other.sql
+--                          ^^^^^^ constant.other.sql
 --                                 ^ punctuation.section.group.begin.sql
 --                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                     ^^^^^^^ constant.language.sql
@@ -32898,7 +32898,7 @@ FROM   Person.Person AS p TABLESAMPLE (10 PERCENT) REPEATABLE (123)
 --                                        ^^ keyword.operator.assignment.as.sql
 --                                           ^^ meta.table-name.sql
 --                                              ^^^^^^^^^^^ keyword.other.sql
---                                                          ^^^^^^ keyword.other.sql
+--                                                          ^^^^^^ constant.other.sql
 --                                                                 ^ punctuation.section.group.begin.sql
 --                                                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                     ^^^^ constant.language.sql
@@ -35907,7 +35907,7 @@ SELECT a FROM t
     SYSTEM
 -- <- meta.statement.select.sql
 --^^^^^^^^ meta.statement.select.sql
---  ^^^^^^ keyword.other.sql
+--  ^^^^^^ constant.other.sql
     (10 PERCENT);
 -- <- meta.statement.select.sql - meta.group.tablesample
 --^^ meta.statement.select.sql - meta.group.tablesample

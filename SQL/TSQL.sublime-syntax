@@ -8774,7 +8774,7 @@ contexts:
       push:
         - tsql-maybe-after-tablesample-group
         - tsql-maybe-table-sample-group
-        - tsql-maybe-tablesample-system
+        - maybe-table-sample-method
 
   tsql-legacy-table-hints:
     # deprecated: <table name> ( <table hint> ) without WITH
@@ -8806,12 +8806,6 @@ contexts:
     - match: \b(?i:percent|rows)\b
       scope: constant.language.sql
     - include: expressions-except-column-names
-
-  tsql-maybe-tablesample-system:
-    - match: \b(?i:system)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
 
   tsql-maybe-openrowset-argument-list:
     - meta_include_prototype: false
