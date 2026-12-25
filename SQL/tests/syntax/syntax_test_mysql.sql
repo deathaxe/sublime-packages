@@ -11911,6 +11911,46 @@ CREATE SEQUENCE s NOMINVALUE NOCACHE CYCLE;
 --                           ^^^^^^^ storage.modifier.mysql
 --                                   ^^^^^ storage.modifier.sql
 
+-- <previous value expression> ::= PREVIOUS VALUE FOR <sequence name>
+SELECT PREVIOUS VALUE FOR db.s, previous, value FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                    ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^ keyword.other.mysql
+--              ^^^^^ keyword.other.mysql
+--                    ^^^ keyword.other.sql
+--                        ^^ meta.database-name.sql
+--                          ^ punctuation.accessor.dot.sql
+--                           ^ meta.other-name.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^^^^^^^^ meta.column-name.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                        ^^^^^ meta.column-name.sql
+--                                              ^^^^ keyword.other.sql
+--                                                   ^ meta.table-name.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- <next value expression> ::= NEXT VALUE FOR <sequence name>
+SELECT NEXT VALUE FOR db.s, next, value FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                            ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^ keyword.other.sql
+--          ^^^^^ keyword.other.sql
+--                ^^^ keyword.other.sql
+--                    ^^ meta.database-name.sql
+--                      ^ punctuation.accessor.dot.sql
+--                       ^ meta.other-name.sql
+--                        ^ punctuation.separator.sequence.sql
+--                          ^^^^ meta.column-name.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^^^^^ meta.column-name.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^ meta.table-name.sql
+--                                            ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE SERVER statements
 -- ----------------------------------------------------------------------------

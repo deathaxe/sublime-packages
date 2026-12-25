@@ -3874,6 +3874,16 @@ contexts:
       scope: keyword.other.sql
       push: maybe-column-declaration-list
 
+  next-value-expressions:
+    - meta_prepend: true
+    # <previous value expression> ::= PREVIOUS VALUE FOR <sequence name> (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-structure/sequences/sequence-functions/previous-value-for-sequence_name
+    - match: \b(?i:(previous)\s+(value))\b
+      captures:
+        1: keyword.other.mysql
+        2: keyword.other.mysql
+      push: inside-next-value-expression
+
 ###[ ACCESS CONTROL EXPRESSIONS ]##############################################
 
   inside-grant-on-clause:
