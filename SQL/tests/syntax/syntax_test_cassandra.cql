@@ -4000,6 +4000,42 @@ GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE k TO r;
 --                                             ^ meta.role-name.sql
 --                                              ^ punctuation.terminator.statement.sql
 
+-- <resource> ::= ALL TABLES IN KEYSPACE <keyspace name> | TABLE <table name>
+GRANT SELECT ON ALL TABLES IN KEYSPACE ks TO r;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                            ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^^ keyword.other.verb.sql
+--           ^^ keyword.other.sql
+--              ^^^ keyword.other.sql
+--                  ^^^^^^ keyword.other.noun.sql
+--                         ^^ keyword.other.sql
+--                            ^^^^^^^^ keyword.other.noun.sql
+--                                     ^^ meta.other-name.sql
+--                                        ^^ keyword.other.sql
+--                                           ^ meta.role-name.sql
+--                                            ^ punctuation.terminator.statement.sql
+
+-- <list permissions statement> ::= LIST <permissions> ON ALL TABLES IN KEYSPACE <keyspace name> OF <role name>
+LIST ALL PERMISSIONS ON ALL TABLES IN KEYSPACE ks OF r NORECURSIVE;
+-- <- meta.statement.list.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.list.sql
+--                                                                ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^^^ keyword.other.sql
+--       ^^^^^^^^^^^ keyword.other.sql
+--                   ^^ keyword.other.sql
+--                      ^^^ keyword.other.sql
+--                          ^^^^^^ keyword.other.noun.sql
+--                                 ^^ keyword.other.sql
+--                                    ^^^^^^^^ keyword.other.noun.sql
+--                                             ^^ meta.other-name.sql
+--                                                ^^ keyword.other.sql
+--                                                   ^ meta.role-name.sql
+--                                                     ^^^^^^^^^^^ storage.modifier.cql
+--                                                                ^ punctuation.terminator.statement.sql
+
 -- GRANT EXECUTE ON FUNCTION <function name> ( <cql type> ) TO <role name>
 GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 -- <- meta.statement.grant.sql keyword.other.verb.sql - meta.function

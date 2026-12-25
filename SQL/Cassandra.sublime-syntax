@@ -704,7 +704,7 @@ contexts:
     # <grant permission statement> ::= GRANT <permissions> ON <resource> TO <role name>
     # <revoke permission statement> ::= REVOKE <permissions> ON <resource> FROM <role name>
     # <resource> ::= ALL KEYSPACES | KEYSPACE <keyspace name> | [ TABLE ] <table name>
-    #   | ALL ROLES | ROLE <role name> | <grant on all functions clause>
+    #   | ALL ROLES | ROLE <role name> | <grant on all in keyspace clause>
     #   | FUNCTION <function name> ( [ <data type> [ , <data type> ... ] ] )
     #   | ALL MBEANS | { MBEAN | MBEANS } <string literal>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
@@ -726,14 +726,17 @@ contexts:
     - match: \b(?i:keyspaces|mbeans|roles)\b
       scope: keyword.other.noun.sql
       pop: 1
-    - match: \b(?i:functions)\b
+    - match: \b(?i:functions|tables)\b
       scope: keyword.other.noun.sql
-      set: cql-inside-grant-on-all-functions-clause
+      set: cql-inside-grant-on-all-in-keyspace-clause
     - include: else-pop
 
-  cql-inside-grant-on-all-functions-clause:
-    # <grant on all functions clause> ::= ALL FUNCTIONS [ IN KEYSPACE <keyspace name> ]
+  cql-inside-grant-on-all-in-keyspace-clause:
+    # <grant on all in keyspace clause> ::= ALL FUNCTIONS [ IN KEYSPACE <keyspace name> ]
+    #   | ALL TABLES IN KEYSPACE <keyspace name>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#grant-permission-statement
+    # (ALL TABLES of the parser is not documented)
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
     - match: \b(?i:in)\b
       scope: keyword.other.sql
     - include: cql-keyspace-resource
