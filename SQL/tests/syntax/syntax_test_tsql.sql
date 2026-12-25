@@ -18597,8 +18597,8 @@ DECLARE db_cursor CURSOR SCROLL DYNAMIC FOR
 
 -- DECLARE <local variable> <data type>
 DECLARE @blah int
--- <- meta.statement.declare.sql keyword.declaration.variable - meta.cursor-declaration
---^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.cursor-declaration
+-- <- meta.statement.declare.sql keyword.declaration.variable
+--^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^ variable.other.declaration.sql
 --            ^^^ storage.type.sql
@@ -18664,8 +18664,8 @@ DECLARE db_cursor CURSOR FAST_FORWARD READ_ONLY FOR
 
 -- OPEN <cursor name>
 OPEN db_cursor
--- <- meta.statement.cursor.sql - meta.cursor-declaration
---^^^^^^^^^^^^ meta.statement.cursor.sql - meta.cursor-declaration
+-- <- meta.statement.cursor.sql
+--^^^^^^^^^^^^ meta.statement.cursor.sql
 -- ^ keyword.other
 --   ^^^^^^^^^ meta.cursor-name
 
@@ -18882,7 +18882,7 @@ WITH [c] AS (SELECT 1) SELECT * FROM [c];
 -- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
 --^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
 --          ^ meta.clause.with.sql meta.group.sql - meta.statement
---           ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.with - meta.statement.select meta.clause.with
+--           ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with
 --                   ^ meta.clause.with.sql meta.group.sql - meta.statement
 --                    ^ meta.clause.with.sql - meta.statement - meta.group
 --                     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause - meta.statement.select meta.statement.select
@@ -35386,14 +35386,14 @@ TRUNCATE TABLE t WITH (PARTITIONS (1, 3 TO 5));
 TRUNCATE TABLE t WITH
 -- <- meta.statement.truncate.sql keyword.other.verb.sql - meta.clause.with
 --^^^^^^^^^^^^^^^ meta.statement.truncate.sql - meta.clause.with
---               ^^^^^ meta.statement.truncate.sql meta.clause.with.sql - meta.statement.with
+--               ^^^^^ meta.statement.truncate.sql meta.clause.with.sql
 --               ^^^^ keyword.other.sql
     (PARTITIONS (1));
--- <- meta.statement.truncate.sql meta.clause.with.sql - meta.group - meta.statement.with
---^^ meta.statement.truncate.sql meta.clause.with.sql - meta.group - meta.statement.with
---  ^^^^^^^^^^^^ meta.statement.truncate.sql meta.clause.with.sql meta.group.sql - meta.group meta.group - meta.statement.with
---              ^^^ meta.statement.truncate.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.statement.with
---                 ^ meta.statement.truncate.sql meta.clause.with.sql meta.group.sql - meta.group meta.group - meta.statement.with
+-- <- meta.statement.truncate.sql meta.clause.with.sql - meta.group
+--^^ meta.statement.truncate.sql meta.clause.with.sql - meta.group
+--  ^^^^^^^^^^^^ meta.statement.truncate.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
+--              ^^^ meta.statement.truncate.sql meta.clause.with.sql meta.group.sql meta.group.sql
+--                 ^ meta.statement.truncate.sql meta.clause.with.sql meta.group.sql - meta.group meta.group
 --                  ^ - meta.statement - meta.group - meta.clause.with
 --  ^ punctuation.section.group.begin.sql
 --   ^^^^^^^^^^ variable.parameter.sql

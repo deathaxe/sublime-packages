@@ -24812,8 +24812,8 @@ WITH c AS (SELECT 1);
 
 -- WITH <query name> AS <table subquery> <query expression body>  (line breaks)
 WITH c
--- <- meta.clause.with.sql keyword.other.sql - meta.statement.with - meta.statement
---^^^^ meta.clause.with.sql - meta.statement.with - meta.statement
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^ meta.clause.with.sql - meta.statement
 --   ^ meta.cte-table-name.sql
     AS (SELECT 1)
 -- <- meta.clause.with.sql - meta.statement - meta.group

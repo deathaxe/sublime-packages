@@ -1799,7 +1799,7 @@ ALTER DATABASE db_name UPGRADE DATA DIRECTORY NA
 -- ALTER DATABASE <database name> UPGRADE DATA DIRECTORY NAME
 ALTER DATABASE db_name UPGRADE DATA DIRECTORY NAME
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
--- ^^^ meta.statement.alter.sql - meta.database - meta.schema
+-- ^^^ meta.statement.alter.sql - meta.schema
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.noun.sql
@@ -7224,7 +7224,7 @@ CREATE CONVERSION x;
 -- CREATE DATABASE <database name>
 CREATE DATABASE db_name
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
--- ^^^^ meta.statement.create.sql - meta.database - meta.schema
+-- ^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
@@ -7233,7 +7233,7 @@ CREATE DATABASE db_name
 -- CREATE DATABASE IF NOT EXISTS <database name>
 CREATE DATABASE IF NOT EXISTS db_name
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
--- ^^^^ meta.statement.create.sql - meta.database - meta.schema
+-- ^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
@@ -7245,7 +7245,7 @@ CREATE DATABASE IF NOT EXISTS db_name
 -- CREATE OR REPLACE DATABASE <database name>
 CREATE OR REPLACE DATABASE db_name
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
--- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.database - meta.schema
+-- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.schema
 --                ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
@@ -11509,7 +11509,7 @@ SELECT user;
 CREATE ROLE role
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
 -- ^^^^ meta.statement.create.sql - meta.role
---     ^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.user
+--     ^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 -- ^^^ keyword.other.verb.sql
 --    ^ - keyword
 --     ^^^^ keyword.other.noun.sql
@@ -11620,7 +11620,7 @@ CREATE RULE x;
 -- CREATE SCHEMA <database name>
 CREATE SCHEMA schema_name
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
--- ^^^^ meta.statement.create.sql - meta.database - meta.schema
+-- ^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.noun.sql
@@ -11629,7 +11629,7 @@ CREATE SCHEMA schema_name
 -- CREATE SCHEMA IF NOT EXISTS <database name>
 CREATE SCHEMA IF NOT EXISTS schema_name
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
--- ^^^^ meta.statement.create.sql - meta.database - meta.schema
+-- ^^^^ meta.statement.create.sql - meta.schema
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.noun.sql
@@ -11641,7 +11641,7 @@ CREATE SCHEMA IF NOT EXISTS schema_name
 -- CREATE OR REPLACE SCHEMA <database name>
 CREATE OR REPLACE SCHEMA schema_name
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
--- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.database - meta.schema
+-- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.schema
 --                ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 -- ^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
@@ -16050,7 +16050,7 @@ CREATE USER u
 CREATE USER u FAILED_LOGIN_ATTEMPTS 3 PASSWORD_LOCK_TIME UNBOUNDED;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
 -- ^^^^ meta.statement.create.sql - meta.role
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.user
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                                                                ^ - meta.statement - meta.role
 -- ^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
@@ -17908,9 +17908,9 @@ DROP CONSTRAINT x;
 
 -- DROP DATABASE <database name>
 DROP DATABASE db_name ;
--- <- meta.statement.drop.sql keyword.other.verb.sql - meta.schema - meta.database
--- ^^ meta.statement.drop.sql - meta.schema - meta.database
---   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql - meta.database
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.schema
+-- ^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
 --                    ^ - meta.statement - meta.schema
 -- ^ keyword.other.verb.sql
 --  ^ - keyword
@@ -17921,9 +17921,9 @@ DROP DATABASE db_name ;
 
 -- DROP DATABASE IF EXISTS <database name>
 DROP DATABASE IF EXISTS db_name ;
--- <- meta.statement.drop.sql keyword.other.verb.sql - meta.schema - meta.database
--- ^^ meta.statement.drop.sql - meta.schema - meta.database
---   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql - meta.database
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.schema
+-- ^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
 --                              ^ - meta.statement - meta.schema
 -- ^ keyword.other.verb.sql
 --  ^ - keyword
@@ -18222,7 +18222,7 @@ DROP PROCEDURE IF EXISTS p;
 DROP ROLE role ;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.role
 -- ^^ meta.statement.drop.sql - meta.role
---   ^^^^^^^^^^ meta.statement.drop.sql meta.role.sql - meta.user
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
 --             ^ - meta.statement
 -- ^ keyword.other.verb.sql
 --  ^ - keyword
@@ -18462,7 +18462,7 @@ DROP TRIGGER s.tr;
 DROP USER bob@'%' ;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.role
 -- ^^ meta.statement.drop.sql - meta.role
---   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql - meta.user
+--   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
 --                ^ - meta.statement
 -- ^ keyword.other.verb.sql
 --   ^^^^ keyword.other.noun.sql
