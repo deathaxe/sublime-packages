@@ -930,7 +930,6 @@ contexts:
         - maybe-reference-generation
         - expect-column-name
         - maybe-ref-is-keyword
-    - include: constraint-clauses
     - match: (?=\S)
       push:
         - inside-column-options
@@ -5600,6 +5599,7 @@ contexts:
         - maybe-column-name-list
         - maybe-unique-null-treatment
     - include: constraint-characteristics
+    - include: constraint-clauses
     - include: logical-operators
     - include: constants
     - include: column-reference-definitions

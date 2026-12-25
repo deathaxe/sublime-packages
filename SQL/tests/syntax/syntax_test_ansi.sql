@@ -1841,6 +1841,38 @@ ALTER TABLE t ADD c integer DEFAULT 0;
 --                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD <column definition> with <constraint name definition>
+ALTER TABLE t ADD c integer CONSTRAINT n UNIQUE CONSTRAINT m REFERENCES r (a) ON DELETE NO ACTION INITIALLY DEFERRED;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                        ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                                                  ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^^^^^ storage.type.sql
+--                          ^^^^^^^^^^ keyword.other.sql
+--                                     ^ meta.constraint-name.sql
+--                                       ^^^^^^ keyword.other.sql
+--                                              ^^^^^^^^^^ keyword.other.sql
+--                                                         ^ meta.constraint-name.sql
+--                                                           ^^^^^^^^^^ keyword.other.sql
+--                                                                      ^ meta.table-name.sql - support.function
+--                                                                        ^ punctuation.section.group.begin.sql
+--                                                                         ^ meta.column-name.sql
+--                                                                          ^ punctuation.section.group.end.sql
+--                                                                            ^^ keyword.other.sql
+--                                                                               ^^^^^^ keyword.other.verb.sql
+--                                                                                      ^^ keyword.other.sql
+--                                                                                         ^^^^^^ keyword.other.sql
+--                                                                                                ^^^^^^^^^ storage.modifier.sql
+--                                                                                                          ^^^^^^^^ storage.modifier.sql
+--                                                                                                                  ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ALTER <column name> SET NOT NULL
 ALTER TABLE t ALTER a SET NOT NULL;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table

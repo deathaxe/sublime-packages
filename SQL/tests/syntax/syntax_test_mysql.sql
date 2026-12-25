@@ -4178,6 +4178,41 @@ ALTER TABLE t ADD COLUMN c INT INVISIBLE FIRST;
 --                                       ^^^^^ keyword.other.position.sql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD <column definition> with CONSTRAINT <constraint name>
+ALTER TABLE t ADD c INT CONSTRAINT n CHECK (c > 1) INVISIBLE AFTER b, ADD d INT CONSTRAINT m PRIMARY KEY;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                         ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                                      ^ - meta.statement - meta.table
+-- ^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^ storage.type.sql
+--                      ^^^^^^^^^^ keyword.other.sql
+--                                 ^ meta.constraint-name.sql
+--                                   ^^^^^ keyword.other.verb.sql
+--                                         ^ punctuation.section.group.begin.sql
+--                                          ^ meta.column-name.sql
+--                                            ^ keyword.operator.comparison.sql
+--                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                               ^ punctuation.section.group.end.sql
+--                                                 ^^^^^^^^^ storage.modifier.sql
+--                                                           ^^^^^ keyword.other.position.sql
+--                                                                 ^ meta.column-name.sql
+--                                                                  ^ punctuation.separator.sequence.sql
+--                                                                    ^^^ keyword.other.verb.sql
+--                                                                        ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                          ^^^ storage.type.sql
+--                                                                              ^^^^^^^^^^ keyword.other.sql
+--                                                                                         ^ meta.constraint-name.sql
+--                                                                                           ^^^^^^^ keyword.other.sql
+--                                                                                                   ^^^ keyword.other.sql - support.function
+--                                                                                                      ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ADD FULLTEXT INDEX <index name> ( <key part> ) (split over lines)
 ALTER TABLE t ADD
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table

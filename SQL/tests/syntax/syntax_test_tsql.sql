@@ -6449,6 +6449,42 @@ ALTER TABLE t ADD sparse varbinary(max) FILESTREAM SPARSE MASKED WITH (FUNCTION 
 --                                                                                                            ^^^^ constant.language.null.sql
 --                                                                                                                ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD <column definition> with CONSTRAINT <constraint name>
+ALTER TABLE t ADD c int NOT NULL CONSTRAINT n PRIMARY KEY CLUSTERED, d int CONSTRAINT m REFERENCES r (a) ON DELETE CASCADE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                                   ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                                      ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                                                        ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^ storage.type.sql
+--                      ^^^ keyword.operator.logical.sql
+--                          ^^^^ constant.language.null.sql
+--                               ^^^^^^^^^^ keyword.other.sql
+--                                          ^ meta.constraint-name.sql
+--                                            ^^^^^^^ keyword.other.sql
+--                                                    ^^^ keyword.other.sql
+--                                                        ^^^^^^^^^ storage.modifier.tsql
+--                                                                 ^ punctuation.separator.sequence.sql
+--                                                                   ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                     ^^^ storage.type.sql
+--                                                                         ^^^^^^^^^^ keyword.other.sql
+--                                                                                    ^ meta.constraint-name.sql
+--                                                                                      ^^^^^^^^^^ keyword.other.sql
+--                                                                                                 ^ meta.table-name.sql - support.function
+--                                                                                                   ^ punctuation.section.group.begin.sql
+--                                                                                                    ^ meta.column-name.sql
+--                                                                                                     ^ punctuation.section.group.end.sql
+--                                                                                                       ^^ keyword.other.sql
+--                                                                                                          ^^^^^^ keyword.other.verb.sql
+--                                                                                                                 ^^^^^^^ keyword.other.sql
+--                                                                                                                        ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> DROP CONSTRAINT <constraint name> ;
 ALTER TABLE t DROP CONSTRAINT c;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
