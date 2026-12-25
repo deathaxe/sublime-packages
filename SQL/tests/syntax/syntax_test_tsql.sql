@@ -26513,7 +26513,7 @@ IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
 --                                                        ^ meta.statement.conditional.if.sql meta.group.sql - meta.string
 -- ^^^^^^^^ support.function
 --         ^ punctuation.section.arguments.begin.sql
---          ^^^^^^^ meta.column-name.sql
+--          ^^^^^^^ constant.language.tsql
 --                 ^ punctuation.separator.arguments.sql
 --                   ^^^^^^^ support.function.scalar.sql
 --                          ^ punctuation.section.arguments.begin.sql
@@ -34826,6 +34826,112 @@ SELECT DATEADD(mm, 1, d), DATENAME(yy, a), DATETRUNC(qq, a), DATEDIFF_BIG(ms, a,
 --                                                                                            ^^^^ keyword.other.sql
 --                                                                                                 ^ meta.table-name.sql
 --                                                                                                  ^ punctuation.terminator.statement.sql
+
+-- <datepart> ::= WEEKDAY | dw | w | TZOFFSET | tz | ISO_WEEK | isowk | isoww
+SELECT DATENAME(weekday, a), DATEPART(dw, a), DATEADD(w, 1, a), DATENAME(tzoffset, a), DATENAME(tz, a) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--             ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                         ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                           ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                   ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                          ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                   ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                            ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                              ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                   ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                                             ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                    ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                                           ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^ support.function.sql
+--             ^ punctuation.section.arguments.begin.sql
+--              ^^^^^^^ constant.language.tsql
+--                     ^ punctuation.separator.arguments.sql
+--                       ^ meta.column-name.sql
+--                        ^ punctuation.section.arguments.end.sql
+--                         ^ punctuation.separator.sequence.sql
+--                           ^^^^^^^^ support.function.sql
+--                                   ^ punctuation.section.arguments.begin.sql
+--                                    ^^ constant.language.tsql
+--                                      ^ punctuation.separator.arguments.sql
+--                                        ^ meta.column-name.sql
+--                                         ^ punctuation.section.arguments.end.sql
+--                                          ^ punctuation.separator.sequence.sql
+--                                            ^^^^^^^ support.function.sql
+--                                                   ^ punctuation.section.arguments.begin.sql
+--                                                    ^ constant.language.tsql
+--                                                     ^ punctuation.separator.arguments.sql
+--                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                        ^ punctuation.separator.arguments.sql
+--                                                          ^ meta.column-name.sql
+--                                                           ^ punctuation.section.arguments.end.sql
+--                                                            ^ punctuation.separator.sequence.sql
+--                                                              ^^^^^^^^ support.function.sql
+--                                                                      ^ punctuation.section.arguments.begin.sql
+--                                                                       ^^^^^^^^ constant.language.tsql
+--                                                                               ^ punctuation.separator.arguments.sql
+--                                                                                 ^ meta.column-name.sql
+--                                                                                  ^ punctuation.section.arguments.end.sql
+--                                                                                   ^ punctuation.separator.sequence.sql
+--                                                                                     ^^^^^^^^ support.function.sql
+--                                                                                             ^ punctuation.section.arguments.begin.sql
+--                                                                                              ^^ constant.language.tsql
+--                                                                                                ^ punctuation.separator.arguments.sql
+--                                                                                                  ^ meta.column-name.sql
+--                                                                                                   ^ punctuation.section.arguments.end.sql
+--                                                                                                     ^^^^ keyword.other.sql
+--                                                                                                          ^ meta.table-name.sql
+--                                                                                                           ^ punctuation.terminator.statement.sql
+
+-- <datepart> ::= ISO_WEEK | isowk | isoww
+SELECT DATEPART(iso_week, a), DATEPART(isowk, a), DATEPART(isoww, a), weekday, w, tz FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--             ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                          ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                              ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                        ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                  ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                                         ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^ support.function.sql
+--             ^ punctuation.section.arguments.begin.sql
+--              ^^^^^^^^ constant.language.tsql
+--                      ^ punctuation.separator.arguments.sql
+--                        ^ meta.column-name.sql
+--                         ^ punctuation.section.arguments.end.sql
+--                          ^ punctuation.separator.sequence.sql
+--                            ^^^^^^^^ support.function.sql
+--                                    ^ punctuation.section.arguments.begin.sql
+--                                     ^^^^^ constant.language.tsql
+--                                          ^ punctuation.separator.arguments.sql
+--                                            ^ meta.column-name.sql
+--                                             ^ punctuation.section.arguments.end.sql
+--                                              ^ punctuation.separator.sequence.sql
+--                                                ^^^^^^^^ support.function.sql
+--                                                        ^ punctuation.section.arguments.begin.sql
+--                                                         ^^^^^ constant.language.tsql
+--                                                              ^ punctuation.separator.arguments.sql
+--                                                                ^ meta.column-name.sql
+--                                                                 ^ punctuation.section.arguments.end.sql
+--                                                                  ^ punctuation.separator.sequence.sql
+--                                                                    ^^^^^^^ meta.column-name.sql - constant
+--                                                                           ^ punctuation.separator.sequence.sql
+--                                                                             ^ meta.column-name.sql - constant
+--                                                                              ^ punctuation.separator.sequence.sql
+--                                                                                ^^ meta.column-name.sql - constant
+--                                                                                   ^^^^ keyword.other.sql
+--                                                                                        ^ meta.table-name.sql
+--                                                                                         ^ punctuation.terminator.statement.sql
 
 -- SELECT CONVERT ( <data type> ( <length> ) , <expression> , <style> ) ,
 --   TRY_CONVERT ( <data type> , <expression> ) FROM <table name> ;

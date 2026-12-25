@@ -9608,9 +9608,10 @@ contexts:
   tsql-datepart-units:
     # <datepart> ::= YEAR | yy | yyyy | QUARTER | qq | q | MONTH | mm | m | DAYOFYEAR | dy | y
     #   | DAY | dd | d | WEEK | wk | ww | WEEKDAY | dw | w | HOUR | hh | MINUTE | mi | n
-    #   | SECOND | ss | s
-    #   | MILLISECOND | ms | MICROSECOND | mcs | NANOSECOND | ns
-    # https://learn.microsoft.com/en-us/sql/t-sql/functions/datediff-transact-sql?view=sql-server-ver16
+    #   | SECOND | ss | s | MILLISECOND | ms | MICROSECOND | mcs | NANOSECOND | ns
+    #   | TZOFFSET | tz | ISO_WEEK | isowk | isoww
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/datepart-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/dateadd-transact-sql
     - match: \b{{datepart_names}}\b(?!\s*\.)
       scope: constant.language.tsql
     # (not the N prefix of national strings)
@@ -9841,11 +9842,12 @@ variables:
   builtin_user_functions: |-
     (?xi: (?: current_ | session_ | system_ )? user )
   datepart_abbreviations: |-
-    (?xi: D?D | DY | HH | MCS | MI | M?M | MS | N | NS | Q?Q | SS? | WK | WW
-    | YY? | YYYY )
+    (?xi: D?D | DW | DY | HH | ISOW[KW] | MCS | MI | M?M | MS | N | NS | Q?Q
+    | SS? | TZ | W | WK | WW | YY? | YYYY )
   datepart_names: |-
-    (?xi: DAY | DAYOFYEAR | HOUR | MICROSECOND | MILLISECOND | MINUTE | MONTH
-    | NANOSECOND | QUARTER | SECOND | WEEK | YEAR )
+    (?xi: DAY | DAYOFYEAR | HOUR | ISO_WEEK | MICROSECOND | MILLISECOND
+    | MINUTE | MONTH | NANOSECOND | QUARTER | SECOND | TZOFFSET | WEEK
+    | WEEKDAY | YEAR )
   # https://learn.microsoft.com/en-us/sql/t-sql/functions/isnull-transact-sql
   pattern_functions: |-
     (?xi: coalesce | concat(?:_ws)? | isnull | lower | upper )
