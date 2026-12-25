@@ -3325,13 +3325,13 @@ contexts:
     - include: tsql-drop-security-policy
     - include: tsql-drop-sensitivity-classification
     - include: tsql-drop-service
+    - include: tsql-drop-statistics
     - include: tsql-drop-synonym
     - include: tsql-drop-workload
     - include: tsql-drop-xml-schema-collection
     - include: tsql-partition-object
     - include: tsql-master-key
     - include: drop-sequence
-    - include: drop-statistics
     - include: drop-type
 
   tsql-drop-target-prefixes:
@@ -4223,6 +4223,32 @@ contexts:
         - tsql-service-meta
         - inside-drop-common-statement
         - maybe-other-name
+
+###[ DDL DROP STATISTICS STATEMENTS ]##########################################
+
+  tsql-drop-statistics:
+    # <drop statistics statement> ::= DROP STATISTICS
+    #   [ <schema name> . ] <table name> . <statistics name> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-statistics-transact-sql
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.noun.sql
+      set:
+        - statistics-meta
+        - tsql-inside-drop-statistics-statement
+        - tsql-maybe-table-statistics-name
+
+  tsql-inside-drop-statistics-statement:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: tsql-maybe-table-statistics-name
+    - include: else-pop
+
+  tsql-maybe-table-statistics-name:
+    - meta_include_prototype: false
+    - include: comments
+    - match: '{{identifier_begin}}'
+      set: [other-name-meta, table-qualified-identifier]
+    - include: else-pop
 
 ###[ DDL DROP SYNONYM STATEMENTS ]#############################################
 
@@ -9215,6 +9241,14 @@ contexts:
     - match: '@{{simple_identifier_begin}}'
       scope: punctuation.definition.variable.sql
       set: [variable-name-meta, inside-unquoted-identifier-part]
+
+  expect-index-name:
+    # <index name> ::= [ [ <schema name> . ] <table name> . ] <identifier>
+    # (qualified by DROP INDEX only)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/drop-index-transact-sql
+    - meta_prepend: true
+    - match: '{{qualifier_begin}}'
+      set: [index-name-meta, table-qualified-identifier]
 
   expect-table-name:
     - meta_prepend: true

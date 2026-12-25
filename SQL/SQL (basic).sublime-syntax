@@ -1697,19 +1697,6 @@ contexts:
         - maybe-other-name
         - maybe-if-exists-clause
 
-###[ DDL DROP STATISTICS STATEMENTS ]##########################################
-
-  drop-statistics:
-    # used by PostgreSQL and T-SQL
-    # DROP STATISTICS [ IF EXISTS ] <name> [ , ... ]
-    - match: \b(?i:statistics)\b
-      scope: keyword.other.noun.sql
-      set:
-        - statistics-meta
-        - inside-drop-common-statement
-        - maybe-other-name
-        - maybe-if-exists-clause
-
 ###[ DDL DROP TABLE STATEMENTS ]###############################################
 
   drop-table:

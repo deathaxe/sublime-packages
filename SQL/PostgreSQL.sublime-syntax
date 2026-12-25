@@ -1706,6 +1706,7 @@ contexts:
     - include: pgsql-drop-publication
     - include: pgsql-drop-rule
     - include: drop-server
+    - include: pgsql-drop-statistics
     - include: pgsql-drop-subscription
     - include: pgsql-drop-tablespace
     - include: pgsql-drop-text-search
@@ -1714,7 +1715,6 @@ contexts:
     - include: drop-collation
     - include: drop-domain
     - include: drop-sequence
-    - include: drop-statistics
     - include: drop-transform
     - include: drop-type
 
@@ -2073,6 +2073,20 @@ contexts:
   pgsql-maybe-drop-database-option-list:
     - include: pgsql-maintenance-option-list
     - include: else-pop
+
+###[ DDL DROP STATISTICS STATEMENTS ]##########################################
+
+  pgsql-drop-statistics:
+    # <drop statistics statement> ::= DROP STATISTICS [ IF EXISTS ] <statistics name> [ , ... ]
+    #   [ CASCADE | RESTRICT ]
+    # https://www.postgresql.org/docs/current/sql-dropstatistics.html
+    - match: \b(?i:statistics)\b
+      scope: keyword.other.noun.sql
+      set:
+        - statistics-meta
+        - inside-drop-common-statement
+        - maybe-other-name
+        - maybe-if-exists-clause
 
 ###[ DDL DROP SUBSCRIPTION STATEMENTS ]########################################
 

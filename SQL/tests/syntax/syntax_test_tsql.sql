@@ -21012,11 +21012,11 @@ DROP INDEX t.i, u.j;
 --                 ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^ keyword.other.noun.sql
---         ^ meta.database-name.sql
+--         ^ meta.table-name.sql
 --          ^ punctuation.accessor.dot.sql
 --           ^ meta.index-name.sql
 --            ^ punctuation.separator.sequence.sql
---              ^ meta.database-name.sql
+--              ^ meta.table-name.sql
 --               ^ punctuation.accessor.dot.sql
 --                ^ meta.index-name.sql
 --                 ^ punctuation.terminator.statement.sql
@@ -21044,6 +21044,30 @@ INDEX
 --^^^ meta.statement.drop.sql meta.index.sql
 x;
 -- <- meta.statement.drop.sql meta.index.sql
+
+-- DROP INDEX [ [ <schema name> . ] <table name> . ] <index name> [ , ... ]
+DROP INDEX t.a, s.t.b, d..t.c;
+-- <- meta.statement.drop.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--                           ^ - meta.statement - meta.index
+--         ^ meta.table-name.sql - meta.index-name
+--          ^ punctuation.accessor.dot.sql - meta.index-name - meta.table-name - meta.database-name
+--           ^ meta.index-name.sql - meta.table-name - meta.database-name
+--            ^ punctuation.separator.sequence.sql
+--              ^ meta.database-name.sql - meta.index-name
+--               ^ punctuation.accessor.dot.sql - meta.index-name - meta.table-name - meta.database-name
+--                ^ meta.table-name.sql - meta.index-name
+--                 ^ punctuation.accessor.dot.sql - meta.index-name - meta.table-name - meta.database-name
+--                  ^ meta.index-name.sql - meta.table-name - meta.database-name
+--                   ^ punctuation.separator.sequence.sql
+--                     ^ meta.database-name.sql - meta.index-name
+--                      ^ punctuation.accessor.dot.sql - meta.index-name - meta.table-name - meta.database-name
+--                       ^ punctuation.accessor.dot.sql - meta.index-name - meta.table-name - meta.database-name
+--                        ^ meta.table-name.sql - meta.index-name
+--                         ^ punctuation.accessor.dot.sql - meta.index-name - meta.table-name - meta.database-name
+--                          ^ meta.index-name.sql - meta.table-name - meta.database-name
+--                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP LOGIN statements
@@ -21624,10 +21648,47 @@ DROP STATISTICS t.s;
 --   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.statistics.sql
 --                 ^ - meta.statement
 --   ^^^^^^^^^^ keyword.other.noun.sql
---              ^ meta.database-name.sql
+--              ^ meta.table-name.sql
 --               ^ punctuation.accessor.dot.sql
 --                ^ meta.other-name.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- DROP STATISTICS [ <schema name> . ] <table name> . <statistics name> [ , ... ]
+DROP STATISTICS t.a, s.t.b, d..t.c;
+-- <- meta.statement.drop.sql - meta.statistics
+--^^^ meta.statement.drop.sql - meta.statistics
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.statistics.sql
+--                                ^ - meta.statement - meta.statistics
+--              ^ meta.table-name.sql - meta.other-name
+--               ^ punctuation.accessor.dot.sql - meta.other-name - meta.table-name - meta.database-name
+--                ^ meta.other-name.sql - meta.table-name - meta.database-name
+--                 ^ punctuation.separator.sequence.sql
+--                   ^ meta.database-name.sql - meta.other-name
+--                    ^ punctuation.accessor.dot.sql - meta.other-name - meta.table-name - meta.database-name
+--                     ^ meta.table-name.sql - meta.other-name
+--                      ^ punctuation.accessor.dot.sql - meta.other-name - meta.table-name - meta.database-name
+--                       ^ meta.other-name.sql - meta.table-name - meta.database-name
+--                        ^ punctuation.separator.sequence.sql
+--                          ^ meta.database-name.sql - meta.other-name
+--                           ^ punctuation.accessor.dot.sql - meta.other-name - meta.table-name - meta.database-name
+--                            ^ punctuation.accessor.dot.sql - meta.other-name - meta.table-name - meta.database-name
+--                             ^ meta.table-name.sql - meta.other-name
+--                              ^ punctuation.accessor.dot.sql - meta.other-name - meta.table-name - meta.database-name
+--                               ^ meta.other-name.sql - meta.table-name - meta.database-name
+--                                ^ punctuation.terminator.statement.sql
+DROP STATISTICS;
+-- <- meta.statement.drop.sql - meta.statistics
+--^^^ meta.statement.drop.sql - meta.statistics
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.statistics.sql
+--             ^ - meta.statement - meta.statistics
+--             ^ punctuation.terminator.statement.sql
+DROP STATISTICS /* c */ t.a;
+-- <- meta.statement.drop.sql - meta.statistics
+--^^^ meta.statement.drop.sql - meta.statistics
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.statistics.sql
+--                         ^ - meta.statement - meta.statistics
+--              ^^^^^^^ comment.block.sql
+--                      ^ meta.table-name.sql - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- DROP SYMMETRIC KEY statements
