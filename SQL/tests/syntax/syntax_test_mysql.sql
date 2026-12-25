@@ -2456,6 +2456,25 @@ ALTER PROCEDURE p USING (lib1, db.lib2 AS a);
 --                                         ^ punctuation.section.group.end.sql
 --                                          ^ punctuation.terminator.statement.sql
 
+-- <library alias> ::= <identifier>  (an invalid qualifier is none of the alias)
+ALTER PROCEDURE p USING (lib1 AS a.b);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier
+--                      ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.function.body
+--                                   ^ - meta.statement - meta.function - meta.group
+--                ^^^^^ keyword.other.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^^^^ meta.other-name.sql
+--                            ^^ keyword.operator.assignment.as.sql
+--                               ^ meta.other-name.sql - meta.database-name
+--                                ^ punctuation.accessor.dot.sql - meta.other-name
+--                                 ^ meta.other-name.sql
+--                                  ^ punctuation.section.group.end.sql
+--                                   ^ punctuation.terminator.statement.sql
+
 -- ALTER PROCEDURE <procedure name> COMMENT <string literal> USING ( <library reference> ) SQL SECURITY INVOKER
 ALTER PROCEDURE p COMMENT 'x'
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
@@ -21496,6 +21515,20 @@ LOCK TABLES t1 a READ, t2 AS b LOW_PRIORITY WRITE;
 --                                          ^^^^^ constant.language.lock-type.mysql
 --                                               ^ punctuation.terminator.statement.sql
 
+-- <table alias> ::= <identifier>  (an invalid qualifier is none of the alias)
+LOCK TABLES t AS u.v READ;
+-- <- meta.statement.lock.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
+--                       ^ - meta.statement
+--   ^^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^ keyword.operator.assignment.as.sql
+--               ^ meta.table-name.sql - meta.database-name
+--                ^ punctuation.accessor.dot.sql - meta.table-name
+--                 ^ meta.table-name.sql
+--                   ^^^^ constant.language.lock-type.mysql
+--                       ^ punctuation.terminator.statement.sql
+
 -- LOCK INSTANCE FOR BACKUP
 LOCK INSTANCE FOR BACKUP;
 -- <- meta.statement.lock.sql keyword.other.verb.sql
@@ -29907,6 +29940,28 @@ UPDATE t1, t2 SET t1.a = t2.a WHERE t1.id = t2.id;
 --                                            ^ punctuation.accessor.dot.sql
 --                                             ^^ meta.column-name.sql
 --                                               ^ punctuation.terminator.statement.sql
+
+-- UPDATE <table name> AS <alias> , <table name> <alias> SET <assignment list>
+UPDATE t1 AS a, t2 b SET a.x = b.x;
+-- <- meta.statement.update.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^ meta.table-name.sql
+--        ^^ keyword.operator.assignment.as.sql
+--           ^ meta.table-name.sql
+--            ^ punctuation.separator.sequence.sql
+--              ^^ meta.table-name.sql
+--                 ^ meta.table-name.sql
+--                   ^^^ keyword.other.verb.sql
+--                       ^ meta.table-name.sql
+--                        ^ punctuation.accessor.dot.sql
+--                         ^ meta.column-name.sql
+--                           ^ keyword.operator.assignment.sql
+--                             ^ meta.table-name.sql
+--                              ^ punctuation.accessor.dot.sql
+--                               ^ meta.column-name.sql
+--                                ^ punctuation.terminator.statement.sql
 
 -- CREATE TABLE <table name> ( <column name> <data type> FULLTEXT )
 CREATE TABLE t (a text FULLTEXT);

@@ -33602,6 +33602,22 @@ SELECT 1 AS 'e''f';
 --               ^ punctuation.definition.identifier.end.sql
 --                ^ punctuation.terminator.statement.sql
 
+-- SELECT <expression> AS <single quoted column alias>  (comment before the alias)
+SELECT a AS /* c */ 'x' FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                            ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^ keyword.operator.assignment.as.sql
+--          ^^^^^^^ comment.block.sql - meta.column-name
+--                  ^^^ meta.column-name.sql - string
+--                  ^ punctuation.definition.identifier.begin.sql
+--                    ^ punctuation.definition.identifier.end.sql
+--                      ^^^^ keyword.other.sql
+--                           ^ meta.table-name.sql
+--                            ^ punctuation.terminator.statement.sql
+
 -- SELECT <column name> FROM <string literal>  (single quotes delimit only column aliases)
 SELECT a FROM 'x';
 -- <- meta.statement.select.sql - meta.string

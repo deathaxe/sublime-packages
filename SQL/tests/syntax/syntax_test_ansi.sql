@@ -18277,6 +18277,33 @@ SELECT * FROM a RIGHT JOIN b USING (x) NATURAL LEFT JOIN c;
 --                                                       ^ meta.table-name.sql
 --                                                        ^ punctuation.terminator.statement.sql
 
+-- <named columns join> ::= USING ( <join column list> ) AS <join correlation name>
+SELECT * FROM a JOIN b USING (c) AS x WHERE x.c = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                           ^^^ meta.statement.select.sql meta.group.sql
+--                              ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                 ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                     ^^^^^ keyword.other.sql
+--                           ^ punctuation.section.group.begin.sql
+--                            ^ meta.column-name.sql
+--                             ^ punctuation.section.group.end.sql
+--                               ^^ keyword.operator.assignment.as.sql
+--                                  ^ meta.table-name.sql
+--                                    ^^^^^ keyword.other.sql
+--                                          ^ meta.table-name.sql
+--                                           ^ punctuation.accessor.dot.sql
+--                                            ^ meta.column-name.sql
+--                                              ^ keyword.operator.comparison.sql
+--                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                 ^ punctuation.terminator.statement.sql
+
 -- <window frame clause> ::= RANGE BETWEEN <unsigned value specification> PRECEDING
 --   AND <unsigned value specification> FOLLOWING EXCLUDE CURRENT ROW
 SELECT SUM(x) OVER (ORDER BY a RANGE BETWEEN 1 PRECEDING AND 1 FOLLOWING EXCLUDE CURRENT ROW) FROM t;
