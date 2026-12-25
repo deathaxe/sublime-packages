@@ -9246,10 +9246,9 @@ contexts:
     - meta_prepend: true
     # <column name> ::= { DELETED | INSERTED | <table name> } . { * | <column name> } | $action
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/output-clause-transact-sql
-    - match: \b(?i:deleted|inserted)(\.)
+    - match: \b(?i:deleted|inserted)\b(?=\s*\.)
       scope: constant.language.tsql
-      captures:
-        1: punctuation.accessor.dot.tsql
+      pop: 1
     - include: tsql-square-bracketed-identifier-part
 
   tsql-square-bracketed-identifier-part:
@@ -9273,6 +9272,15 @@ contexts:
   inside-unquoted-identifier-part:
     - meta_prepend: true
     - include: tsql-variables
+
+  qualifier-end:
+    # db..t omits the schema
+    - meta_prepend: true
+    - match: \s*(\.)\s*(\.)
+      captures:
+        1: punctuation.accessor.dot.sql
+        2: punctuation.accessor.dot.sql
+      pop: 1
 
 ###[ LITERALS ]################################################################
 
@@ -9373,8 +9381,10 @@ contexts:
     - match: \s*\.(?=\s*\w+\s*\()
       scope: punctuation.accessor.dot.tsql
     # <udt variable> . <property> (SET @g.STSrid = 4326)
-    - match: (?=\s*\.)
-      set: [column-name-meta, maybe-identifier-accessor]
+    - match: \s*(\.)
+      captures:
+        1: punctuation.accessor.dot.sql
+      set: [column-name-meta, field-identifier]
     - include: immediately-pop
 
 ###[ PROTOTYPES ]##############################################################
@@ -9491,6 +9501,8 @@ variables:
   identifier_begin: |-
     (?x: (?= {{enclosed_identifier_start}} | {{double_quote}}
       | {{simple_identifier_start}} | {{interpolation_start}} ) )
+  # (db..t omits the schema)
+  identifier_accessor: \s*\.(?:\s*\.)?
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
     | {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )* {{double_quote}}

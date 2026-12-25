@@ -82,6 +82,20 @@ SELECT x.{b}, col_{n} FROM db_{env}.t;
 --                ^^^ meta.column-name.sql constant.other.placeholder.test
 --                            ^^^^^ meta.table-name.sql constant.other.placeholder.test
 
+-- placeholders as qualifiers of columns (their end is unknown to the lookahead for dots)
+UPDATE t SET {t}.a = 1, x_{t}.b = 2;
+-- <- meta.statement.update.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                 ^ - meta.statement
+--           ^^^ constant.other.placeholder.test
+--              ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--               ^ meta.column-name.sql - meta.table-name - meta.database-name
+--                 ^ keyword.operator.assignment.sql
+--                        ^^^ constant.other.placeholder.test
+--                           ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--                            ^ meta.column-name.sql - meta.table-name - meta.database-name
+--                              ^ keyword.operator.assignment.sql
+
 -- suffix of a placeholder ending in a word character
 SELECT %s_total FROM t;
 -- <- meta.statement.select.sql

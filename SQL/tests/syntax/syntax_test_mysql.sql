@@ -556,17 +556,29 @@ INNER JOIN tbl_name ON (t2.a=t1.a AND t3.b=t1.b AND t4.c=t1.c)
 --                  ^^ keyword.control.conditional.sql
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
 --                     ^ punctuation.section.group.begin.sql
---                      ^^^^ meta.column-name.sql
+--                      ^^ meta.table-name.sql
+--                        ^ punctuation.accessor.dot.sql
+--                         ^ meta.column-name.sql
 --                          ^ keyword.operator.comparison.sql
---                           ^^^^ meta.column-name.sql
+--                           ^^ meta.table-name.sql
+--                             ^ punctuation.accessor.dot.sql
+--                              ^ meta.column-name.sql
 --                                ^^^ keyword.operator.logical.sql
---                                    ^^^^ meta.column-name.sql
+--                                    ^^ meta.table-name.sql
+--                                      ^ punctuation.accessor.dot.sql
+--                                       ^ meta.column-name.sql
 --                                        ^ keyword.operator.comparison.sql
---                                         ^^^^ meta.column-name.sql
+--                                         ^^ meta.table-name.sql
+--                                           ^ punctuation.accessor.dot.sql
+--                                            ^ meta.column-name.sql
 --                                              ^^^ keyword.operator.logical.sql
---                                                  ^^^^ meta.column-name.sql
+--                                                  ^^ meta.table-name.sql
+--                                                    ^ punctuation.accessor.dot.sql
+--                                                     ^ meta.column-name.sql
 --                                                      ^ keyword.operator.comparison.sql
---                                                       ^^^^ meta.column-name.sql
+--                                                       ^^ meta.table-name.sql
+--                                                         ^ punctuation.accessor.dot.sql
+--                                                          ^ meta.column-name.sql
 --                                                           ^ punctuation.section.group.end.sql
 
 -- <joined table> ::= INNER JOIN <table name> USING ( <column name> [ , ... ] )
@@ -1645,6 +1657,56 @@ REPEAT SELECT 1; UNTIL TRUE END REPEAT;
 --                          ^^^^^^^^^^^ - meta.statement
 --               ^^^^^ keyword.control.loop.sql
 --                          ^^^^^^^^^^ keyword.control.loop.end.sql
+
+-- <column reference> ::= [ [ <schema name> . ] <table name> . ] <column name>
+SELECT c, t.c, s.t . c, `s`.`t`.`c`, s.t.*, t.c * 2 FROM t;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                        ^ - meta.statement
+--     ^ meta.column-name.sql - meta.table-name - meta.database-name
+--        ^ meta.table-name.sql - meta.column-name - meta.database-name
+--         ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--          ^ meta.column-name.sql - meta.table-name - meta.database-name
+--             ^ meta.database-name.sql - meta.column-name - meta.table-name
+--              ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--               ^ meta.table-name.sql - meta.column-name - meta.database-name
+--                 ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--                   ^ meta.column-name.sql - meta.table-name - meta.database-name
+--                      ^^^ meta.database-name.sql - meta.column-name - meta.table-name
+--                         ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--                          ^^^ meta.table-name.sql - meta.column-name - meta.database-name
+--                             ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--                              ^^^ meta.column-name.sql - meta.table-name - meta.database-name
+--                                   ^ meta.database-name.sql - meta.column-name - meta.table-name
+--                                    ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--                                     ^ meta.table-name.sql - meta.column-name - meta.database-name
+--                                      ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--                                       ^ meta.column-name.sql constant.other.wildcard.asterisk.sql - meta.table-name
+--                                          ^ meta.table-name.sql - meta.column-name - meta.database-name
+--                                           ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--                                            ^ meta.column-name.sql - meta.table-name - meta.database-name
+--                                              ^ keyword.operator.arithmetic.sql
+--                                                  ^^^^ keyword.other.sql
+
+-- <column reference> of incomplete names (the next clause begins with a reserved word)
+SELECT t. FROM t;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^ meta.statement.select.sql
+--              ^ - meta.statement
+--     ^ meta.table-name.sql - meta.column-name - meta.database-name
+--      ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--        ^^^^ keyword.other.sql
+SELECT s.t.
+-- <- meta.statement.select.sql
+-- ^^^^^^^^ meta.statement.select.sql
+--     ^ meta.database-name.sql - meta.column-name - meta.table-name
+--      ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--       ^ meta.table-name.sql - meta.column-name - meta.database-name
+--        ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+FROM t;
+-- <- meta.statement.select.sql keyword.other.sql
+-- ^^^ meta.statement.select.sql
+--    ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE statements
@@ -8690,16 +8752,16 @@ SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name
 --                                                    ^^^ string.quoted.single.sql
 --                                                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                        ^ punctuation.separator.key-value.sql
---                                                          ^ meta.column-name.sql
---                                                           ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                          ^ meta.table-name.sql
+--                                                           ^ punctuation.accessor.dot.sql
 --                                                            ^^ meta.column-name.sql
 --                                                              ^ punctuation.separator.arguments.sql
 --                                                                ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                                                 ^^^^ string.quoted.single.sql
 --                                                                     ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                      ^ punctuation.separator.key-value.sql
---                                                                        ^ meta.column-name.sql
---                                                                         ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                        ^ meta.table-name.sql
+--                                                                         ^ punctuation.accessor.dot.sql
 --                                                                          ^^^^ meta.column-name.sql
 --                                                                               ^^^^ keyword.other.sql
 --                                                                                    ^ punctuation.section.group.begin.sql
@@ -8736,8 +8798,8 @@ SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name
 --                                                     ^^ string.quoted.single.sql
 --                                                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                        ^ punctuation.separator.key-value.sql
---                                                          ^ meta.column-name.sql
---                                                           ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                          ^ meta.table-name.sql
+--                                                           ^ punctuation.accessor.dot.sql
 --                                                            ^^ meta.column-name.sql
 --                                                              ^ punctuation.section.arguments.end.sql
 --                                                                ^^^^^^ keyword.other.sql
@@ -8748,12 +8810,12 @@ SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name
 --                                                                                     ^^^^^^ meta.table-name.sql
 --                                                                                            ^ meta.alias.table.sql
 --                                                                                              ^^^^^ keyword.other.sql
---                                                                                                    ^ meta.column-name.sql
---                                                                                                     ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                                    ^ meta.table-name.sql
+--                                                                                                     ^ punctuation.accessor.dot.sql
 --                                                                                                      ^^^ meta.column-name.sql
 --                                                                                                          ^ keyword.operator.comparison.sql
---                                                                                                            ^ meta.column-name.sql
---                                                                                                             ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                                                                            ^ meta.table-name.sql
+--                                                                                                             ^ punctuation.accessor.dot.sql
 --                                                                                                              ^^ meta.column-name.sql
 --                                                                                                                ^ punctuation.section.group.end.sql
 --                                                                                                                  ^ punctuation.section.arguments.end.sql
@@ -16890,8 +16952,9 @@ DEALLOCATE PREPARE stmt ;
 --          ^^^ variable.other.sql
 --              ^^^^ keyword.other.sql
 --                   ^^ keyword.other.sql
---                      ^^^^^^^^^^^^ meta.column-name.sql
+--                      ^^^^^ meta.table-name.sql
 --                           ^ punctuation.accessor.dot.sql
+--                            ^^^^^^ meta.column-name.sql
 --                                   ^^^^^^^ keyword.other.sql
 --                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^ punctuation.terminator.statement.sql
@@ -17166,16 +17229,16 @@ DELETE t1, t2 FROM t1 INNER JOIN t2 ON t1.id = t2.id WHERE t1.a = 1;
 --                          ^^^^ keyword.other.sql
 --                               ^^ meta.table-name.sql
 --                                  ^^ keyword.control.conditional.sql
---                                     ^^ meta.column-name.sql
---                                       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                     ^^ meta.table-name.sql
+--                                       ^ punctuation.accessor.dot.sql
 --                                        ^^ meta.column-name.sql
 --                                           ^ keyword.operator.comparison.sql
---                                             ^^ meta.column-name.sql
---                                               ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                             ^^ meta.table-name.sql
+--                                               ^ punctuation.accessor.dot.sql
 --                                                ^^ meta.column-name.sql
 --                                                   ^^^^^ keyword.other.sql
---                                                         ^^ meta.column-name.sql
---                                                           ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                         ^^ meta.table-name.sql
+--                                                           ^ punctuation.accessor.dot.sql
 --                                                            ^ meta.column-name.sql
 --                                                              ^ keyword.operator.comparison.sql
 --                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -17196,12 +17259,12 @@ DELETE FROM t1, t2 USING t1 JOIN t2 ON t1.id = t2.id;
 --                          ^^^^ keyword.other.sql
 --                               ^^ meta.table-name.sql
 --                                  ^^ keyword.control.conditional.sql
---                                     ^^ meta.column-name.sql
---                                       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                     ^^ meta.table-name.sql
+--                                       ^ punctuation.accessor.dot.sql
 --                                        ^^ meta.column-name.sql
 --                                           ^ keyword.operator.comparison.sql
---                                             ^^ meta.column-name.sql
---                                               ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                             ^^ meta.table-name.sql
+--                                               ^ punctuation.accessor.dot.sql
 --                                                ^^ meta.column-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
@@ -18514,12 +18577,12 @@ EXPLAIN ANALYZE SELECT * FROM t1 JOIN t2 ON (t1.c1 = t2.c2);
 --                                    ^^ meta.table-name.sql
 --                                       ^^ keyword.control.conditional.sql
 --                                          ^ punctuation.section.group.begin.sql
---                                           ^^ meta.column-name.sql
---                                             ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                           ^^ meta.table-name.sql
+--                                             ^ punctuation.accessor.dot.sql
 --                                              ^^ meta.column-name.sql
 --                                                 ^ keyword.operator.comparison.sql
---                                                   ^^ meta.column-name.sql
---                                                     ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                   ^^ meta.table-name.sql
+--                                                     ^ punctuation.accessor.dot.sql
 --                                                      ^^ meta.column-name.sql
 --                                                        ^ punctuation.section.group.end.sql
 --                                                         ^ punctuation.terminator.statement.sql
@@ -22357,8 +22420,8 @@ where exists(select * from other_table where id = some_table.id)
 --                                     ^^^^^ keyword.other.sql
 --                                           ^^ meta.column-name.sql
 --                                              ^ keyword.operator.comparison.sql
---                                                ^^^^^^^^^^ meta.column-name.sql
---                                                          ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                ^^^^^^^^^^ meta.table-name.sql
+--                                                          ^ punctuation.accessor.dot.sql
 --                                                           ^^ meta.column-name.sql
 --                                                             ^ punctuation.section.group.end.sql
 
@@ -22455,8 +22518,8 @@ SELECT  *,
         f.id AS database_id
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---      ^ meta.column-name.sql
---       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--      ^ meta.table-name.sql
+--       ^ punctuation.accessor.dot.sql
 --        ^^ meta.column-name.sql
 --           ^^ keyword.operator.assignment.as.sql
 --              ^^^^^^^^^^^ meta.alias.column
@@ -22469,8 +22532,8 @@ WHERE   f.a IS NULL
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^ meta.statement.select.sql
 -- ^^ keyword.other.sql
---      ^ meta.column-name.sql
---       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--      ^ meta.table-name.sql
+--       ^ punctuation.accessor.dot.sql
 --        ^ meta.column-name.sql
 --          ^^ keyword.operator.comparison.sql
 --             ^^^^ constant.language.null.sql
@@ -22478,8 +22541,8 @@ WHERE   f.a IS NULL
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --      ^^^ keyword.operator.logical.sql
---          ^ meta.column-name.sql
---           ^ meta.column-name.sql punctuation.accessor.dot.sql
+--          ^ meta.table-name.sql
+--           ^ punctuation.accessor.dot.sql
 --            ^ meta.column-name.sql
 --              ^^ keyword.operator.comparison.sql
 --                 ^^^ keyword.operator.logical.sql
@@ -23557,22 +23620,22 @@ SELECT
     salesperson.name,
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---  ^^^^^^^^^^^ meta.column-name.sql
---             ^ meta.column-name.sql punctuation.accessor.dot.sql
+--  ^^^^^^^^^^^ meta.table-name.sql
+--             ^ punctuation.accessor.dot.sql
 --              ^^^^ meta.column-name.sql
 --                  ^ punctuation.separator.sequence.sql
     max_sale.amount,
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---  ^^^^^^^^ meta.column-name.sql
---          ^ meta.column-name.sql punctuation.accessor.dot.sql
+--  ^^^^^^^^ meta.table-name.sql
+--          ^ punctuation.accessor.dot.sql
 --           ^^^^^^ meta.column-name.sql
 --                 ^ punctuation.separator.sequence.sql
     max_sale_customer.customer_name
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---  ^^^^^^^^^^^^^^^^^ meta.column-name.sql
---                   ^ meta.column-name.sql punctuation.accessor.dot.sql
+--  ^^^^^^^^^^^^^^^^^ meta.table-name.sql
+--                   ^ punctuation.accessor.dot.sql
 --                    ^^^^^^^^^^^^^ meta.column-name.sql
 FROM
 -- <- meta.statement.select.sql keyword.other.sql
@@ -23614,12 +23677,12 @@ FROM
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
 --                                                   ^ meta.statement.select.sql meta.group.sql
 --    ^^^^^ keyword.other.sql
---          ^^^^^^^^^ meta.column-name.sql
---                   ^ meta.column-name.sql punctuation.accessor.dot.sql
+--          ^^^^^^^^^ meta.table-name.sql
+--                   ^ punctuation.accessor.dot.sql
 --                    ^^^^^^^^^^^^^^ meta.column-name.sql
 --                                   ^ keyword.operator.comparison.sql
---                                     ^^^^^^^^^^^ meta.column-name.sql
---                                                ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                     ^^^^^^^^^^^ meta.table-name.sql
+--                                                ^ punctuation.accessor.dot.sql
 --                                                 ^^ meta.column-name.sql
 --                                                   ^ punctuation.section.group.end.sql
     AS max_sale,
@@ -23650,19 +23713,19 @@ FROM
 -- <- meta.statement.select.sql meta.group.sql meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
 --    ^^^^^ keyword.other.sql
---          ^^^^^^^^^ meta.column-name.sql
---                   ^ meta.column-name.sql punctuation.accessor.dot.sql
+--          ^^^^^^^^^ meta.table-name.sql
+--                   ^ punctuation.accessor.dot.sql
 --                    ^^^^^^^^^^^^^^ meta.column-name.sql
 --                                   ^ keyword.operator.comparison.sql
---                                     ^^^^^^^^^^^ meta.column-name.sql
---                                                ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                     ^^^^^^^^^^^ meta.table-name.sql
+--                                                ^ punctuation.accessor.dot.sql
 --                                                 ^^ meta.column-name.sql
       AND all_sales.amount =
 -- <- meta.statement.select.sql meta.group.sql meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
 --    ^^^ keyword.operator.logical.sql
---        ^^^^^^^^^ meta.column-name.sql
---                 ^ meta.column-name.sql punctuation.accessor.dot.sql
+--        ^^^^^^^^^ meta.table-name.sql
+--                 ^ punctuation.accessor.dot.sql
 --                  ^^^^^^ meta.column-name.sql
 --                         ^ keyword.operator.comparison.sql
           -- the cached maximum size
@@ -23670,8 +23733,8 @@ FROM
 -- <- meta.statement.select.sql meta.group.sql meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
 --                       ^ meta.statement.select.sql meta.group.sql
---        ^^^^^^^^ meta.column-name.sql
---                ^ meta.column-name.sql punctuation.accessor.dot.sql
+--        ^^^^^^^^ meta.table-name.sql
+--                ^ punctuation.accessor.dot.sql
 --                 ^^^^^^ meta.column-name.sql
 --                       ^ punctuation.section.group.end.sql
     AS max_sale_customer;
@@ -23968,8 +24031,9 @@ left join another_table.id = ids.id;
 --        ^^^^^^^^^^^^^^^^ meta.table-name.sql
 --                     ^ punctuation.accessor.dot.sql
 --                         ^ keyword.operator.comparison.sql
---                           ^^^^^^ meta.column-name.sql
+--                           ^^^ meta.table-name.sql
 --                              ^ punctuation.accessor.dot.sql
+--                               ^^ meta.column-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- <JSON table column empty behavior> and error behavior in JSON_TABLE columns
@@ -24481,12 +24545,12 @@ SELECT * FROM t1 LEFT JOIN t2 ON t1.id = t2.id;
 --                    ^^^^ keyword.other.sql
 --                         ^^ meta.table-name.sql
 --                            ^^ keyword.control.conditional.sql
---                               ^^ meta.column-name.sql
---                                 ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                               ^^ meta.table-name.sql
+--                                 ^ punctuation.accessor.dot.sql
 --                                  ^^ meta.column-name.sql
 --                                     ^ keyword.operator.comparison.sql
---                                       ^^ meta.column-name.sql
---                                         ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                       ^^ meta.table-name.sql
+--                                         ^ punctuation.accessor.dot.sql
 --                                          ^^ meta.column-name.sql
 --                                            ^ punctuation.terminator.statement.sql
 
@@ -24594,12 +24658,12 @@ SELECT * FROM t1 AS a, LATERAL (SELECT * FROM t2 WHERE t2.id = a.id) AS b (x, y)
 --                                       ^^^^ keyword.other.sql
 --                                            ^^ meta.table-name.sql
 --                                               ^^^^^ keyword.other.sql
---                                                     ^^ meta.column-name.sql
---                                                       ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                     ^^ meta.table-name.sql
+--                                                       ^ punctuation.accessor.dot.sql
 --                                                        ^^ meta.column-name.sql
 --                                                           ^ keyword.operator.comparison.sql
---                                                             ^ meta.column-name.sql
---                                                              ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                             ^ meta.table-name.sql
+--                                                              ^ punctuation.accessor.dot.sql
 --                                                               ^^ meta.column-name.sql
 --                                                                 ^ punctuation.section.group.end.sql
 --                                                                   ^^ keyword.operator.assignment.as.sql
@@ -24639,7 +24703,9 @@ SELECT * FROM (t1 LEFT JOIN t2 ON t1.a = t2.a);
 --                     ^^^^ keyword.other.sql
 --                          ^^ meta.table-name.sql
 --                             ^^ keyword.control.conditional.sql
---                                ^^^^ meta.column-name.sql
+--                                ^^ meta.table-name.sql
+--                                  ^ punctuation.accessor.dot.sql
+--                                   ^ meta.column-name.sql
 --                                     ^ keyword.operator.comparison.sql
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.terminator.statement.sql
@@ -24685,10 +24751,10 @@ SELECT month.price, date.x, year . y, time.z FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                 ^ - meta.statement
---     ^^^^^ meta.column-name.sql
---                  ^^^^ meta.column-name.sql
---                          ^^^^ meta.column-name.sql
---                                    ^^^^ meta.column-name.sql
+--     ^^^^^ meta.table-name.sql
+--                  ^^^^ meta.table-name.sql
+--                          ^^^^ meta.table-name.sql
+--                                    ^^^^ meta.table-name.sql
 
 -- <index hint> ::= USE INDEX FOR JOIN ( <index name> ) (split over lines)
 SELECT * FROM t AS a USE
@@ -25586,12 +25652,12 @@ SELECT * FROM t1 STRAIGHT_JOIN t2 ON t1.id = t2.id;
 --               ^^^^^^^^^^^^^ keyword.other.sql
 --                             ^^ meta.table-name.sql
 --                                ^^ keyword.control.conditional.sql
---                                   ^^ meta.column-name.sql
---                                     ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                   ^^ meta.table-name.sql
+--                                     ^ punctuation.accessor.dot.sql
 --                                      ^^ meta.column-name.sql
 --                                         ^ keyword.operator.comparison.sql
---                                           ^^ meta.column-name.sql
---                                             ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                           ^^ meta.table-name.sql
+--                                             ^ punctuation.accessor.dot.sql
 --                                              ^^ meta.column-name.sql
 --                                                ^ punctuation.terminator.statement.sql
 
@@ -26167,7 +26233,7 @@ SELECT 1abc, 1db.t.c, 12 FROM 1db.2tbl;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                    ^ - meta.statement
 --     ^^^^ meta.column-name.sql
---           ^ meta.column-name.sql
+--           ^ meta.database-name.sql
 --                    ^^ constant.numeric.value.sql - meta.column-name.sql
 --                            ^ meta.table-name.sql
 --                                ^ meta.table-name.sql
@@ -29554,20 +29620,20 @@ UPDATE t1 INNER JOIN t2 ON t1.id = t2.id SET t1.a = t2.a;
 --              ^^^^ keyword.other.sql
 --                   ^^ meta.table-name.sql
 --                      ^^ keyword.control.conditional.sql
---                         ^^ meta.column-name.sql
---                           ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                         ^^ meta.table-name.sql
+--                           ^ punctuation.accessor.dot.sql
 --                            ^^ meta.column-name.sql
 --                               ^ keyword.operator.comparison.sql
---                                 ^^ meta.column-name.sql
---                                   ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                 ^^ meta.table-name.sql
+--                                   ^ punctuation.accessor.dot.sql
 --                                    ^^ meta.column-name.sql
 --                                       ^^^ keyword.other.verb.sql
---                                           ^^ meta.column-name.sql
---                                             ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                           ^^ meta.table-name.sql
+--                                             ^ punctuation.accessor.dot.sql
 --                                              ^ meta.column-name.sql
 --                                                ^ keyword.operator.assignment.sql
---                                                  ^^ meta.column-name.sql
---                                                    ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                  ^^ meta.table-name.sql
+--                                                    ^ punctuation.accessor.dot.sql
 --                                                     ^ meta.column-name.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
@@ -29596,20 +29662,20 @@ UPDATE t1, t2 SET t1.a = t2.a WHERE t1.id = t2.id;
 --       ^ punctuation.separator.sequence.sql
 --         ^^ meta.table-name.sql
 --            ^^^ keyword.other.verb.sql
---                ^^ meta.column-name.sql
---                  ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                ^^ meta.table-name.sql
+--                  ^ punctuation.accessor.dot.sql
 --                   ^ meta.column-name.sql
 --                     ^ keyword.operator.assignment.sql
---                       ^^ meta.column-name.sql
---                         ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                       ^^ meta.table-name.sql
+--                         ^ punctuation.accessor.dot.sql
 --                          ^ meta.column-name.sql
 --                            ^^^^^ keyword.other.sql
---                                  ^^ meta.column-name.sql
---                                    ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                  ^^ meta.table-name.sql
+--                                    ^ punctuation.accessor.dot.sql
 --                                     ^^ meta.column-name.sql
 --                                        ^ keyword.operator.comparison.sql
---                                          ^^ meta.column-name.sql
---                                            ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                          ^^ meta.table-name.sql
+--                                            ^ punctuation.accessor.dot.sql
 --                                             ^^ meta.column-name.sql
 --                                               ^ punctuation.terminator.statement.sql
 

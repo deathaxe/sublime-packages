@@ -391,7 +391,7 @@ var sql = SQL`"${this.tableName}"."createdAt" <= '${values.length}'`
 /*                    ^^^^^^^^^ meta.property.object.js */
 /*                             ^ punctuation.section.interpolation.end.js */
 /*                              ^ string.quoted.double.sql punctuation.definition.string.end.sql */
-/*                               ^^^^^^^^^^^^ meta.column-name.sql */
+/*                                ^^^^^^^^^^^ meta.column-name.sql */
 /*                               ^ punctuation.accessor.dot.sql */
 /*                                ^ punctuation.definition.identifier.begin.sql */
 /*                                          ^ punctuation.definition.identifier.end.sql */

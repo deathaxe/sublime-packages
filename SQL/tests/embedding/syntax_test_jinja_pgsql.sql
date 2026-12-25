@@ -110,7 +110,7 @@ SELECT a AS {{ b }}, t.{{ c }}, {{ t }}.a, count({{ a }}) AS n_{{ c }} FROM t;
 --                 ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^ meta.column-name.sql
 --                            ^ punctuation.separator.sequence.sql
---                                     ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                     ^ punctuation.accessor.dot.sql
 --                                                      ^ punctuation.section.arguments.end.sql
 --                                                             ^^^^^^^ meta.alias.column.sql
 --                                                                     ^^^^ keyword.other.sql
@@ -1086,8 +1086,8 @@ CREATE TEMPORARY SEQUENCE IF NOT EXISTS s OWNED BY /* c */ {{ t }}.a;
 --                                                         ^^^^^^^ meta.statement.create.sql meta.sequence.sql meta.interpolation.test
 --                                                                ^^ meta.statement.create.sql meta.sequence.sql - meta.interpolation
 --                                                                  ^ - meta.statement - meta.sequence
---                                                         ^^^^^^^ meta.column-name.sql
---                                                                ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                                         ^^^^^^^ meta.table-name.sql
+--                                                                ^ punctuation.accessor.dot.sql
 
 -- REINDEX (VERBOSE) TABLE CONCURRENTLY <placeholder>; (comments before names)
 REINDEX (VERBOSE) /* c */ TABLE /* c */ CONCURRENTLY /* c */ {{ t }};

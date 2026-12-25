@@ -131,7 +131,7 @@ SELECT a AS {{ b }}, t.{{ c }}, {{ t }}.a, count({{ a }}) AS n_{{ c }} FROM t;
 --                 ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^ meta.column-name.sql
 --                            ^ punctuation.separator.sequence.sql
---                                     ^ meta.column-name.sql punctuation.accessor.dot.sql
+--                                     ^ punctuation.accessor.dot.sql
 --                                                      ^ punctuation.section.arguments.end.sql
 --                                                             ^^^^^^^ meta.alias.column.sql
 --                                                                     ^^^^ keyword.other.sql

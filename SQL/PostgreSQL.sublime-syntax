@@ -3623,7 +3623,7 @@ contexts:
     - include: comma-separators
     - include: literals-and-variables
     - match: (?=\S)
-      push: [column-name-meta, single-identifier]
+      push: [column-name-meta, table-qualified-identifier]
 
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
@@ -4117,7 +4117,7 @@ contexts:
       set:
         - maybe-column-name-sequence
         - column-name-meta
-        - single-identifier
+        - table-qualified-identifier
     - include: else-pop
 
   pgsql-maybe-copy-force-option:

@@ -6271,7 +6271,7 @@ contexts:
     # (at the beginning of an argument VALUE is no keyword)
     - include: host-parameter
     - match: (?=\b(?i:value)\b)
-      set: [maybe-operator, column-name-meta, single-identifier]
+      set: [maybe-operator, column-name-meta, table-qualified-identifier]
     - include: else-pop
 
   maybe-normalize-argument-list:
@@ -8422,7 +8422,7 @@ contexts:
       set:
         - maybe-pattern-operator
         - column-name-meta
-        - single-identifier
+        - table-qualified-identifier
     - include: else-pop
 
   maybe-pattern-operator:
@@ -9413,7 +9413,7 @@ contexts:
       set:
         - maybe-rename-column-to
         - column-name-meta
-        - single-identifier
+        - table-qualified-identifier
     - include: else-pop
 
   maybe-rename-column-to:
@@ -9741,7 +9741,7 @@ contexts:
     # <column name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-name
     - match: '{{name_begin}}'
-      push: [maybe-operator, column-name-meta, single-identifier]
+      push: [maybe-operator, column-name-meta, table-qualified-identifier]
     - include: field-references
 
   column-names-or-function-calls:
@@ -9763,13 +9763,14 @@ contexts:
     - meta_include_prototype: false
     - include: function-call-names
     - match: (?=\S)
-      set: [column-name-meta, single-identifier]
+      set: [column-name-meta, table-qualified-identifier]
 
   field-references:
     # <field reference> ::= <expression> . <field name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#field-reference
-    - match: (?=\.)
-      push: [maybe-operator, column-name-meta, maybe-identifier-accessor]
+    - match: \.
+      scope: punctuation.accessor.dot.sql
+      push: [maybe-operator, column-name-meta, field-identifier]
 
   constraint-names:
     # <constraint name> ::= <identifier chain>
@@ -9840,12 +9841,12 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [column-name-meta, single-identifier]
+      set: [column-name-meta, table-qualified-identifier]
 
   column-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: meta.column-name.sql
-    - include: immediately-pop
+    - include: maybe-identifier-after-placeholder
 
   expect-constraint-name:
     # prevent prototypes from inheriting syntaxes
@@ -10294,6 +10295,18 @@ contexts:
 
 ###[ IDENTIFIERS ]#############################################################
 
+  maybe-identifier-after-placeholder:
+    # `. <identifier>` behind a qualifier, whose end the lookaheads of names don't find
+    # (it ends with a placeholder injected by an embedding syntax)
+    - match: (?={{identifier_accessor}})
+      push: [field-identifier, qualifier-accessor]
+    - include: immediately-pop
+
+  qualifier-accessor:
+    - meta_include_prototype: false
+    - clear_scopes: 1
+    - include: qualifier-end
+
   maybe-single-quoted-identifier-part:
     # used by MySQL and T-SQL
     - include: single-quoted-identifier-part
@@ -10323,6 +10336,41 @@ contexts:
       set:
         - maybe-identifier-accessor
         - identifier-part
+
+  maybe-identifier-accessor:
+    - meta_include_prototype: false
+    - match: \s*(\.)\s*(\*)
+      captures:
+        1: punctuation.accessor.dot.sql
+        2: constant.other.wildcard.asterisk.sql
+      pop: 1
+    - match: \s*(\.)
+      captures:
+        1: punctuation.accessor.dot.sql
+      set: single-identifier
+    - include: immediately-pop
+
+  table-qualified-identifier:
+    # <basic identifier chain> ::= [ [ <schema name> . ] <table name> . ] <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#column-reference
+    # (pushed above the meta scope of the column, which qualifiers replace by their own)
+    - meta_include_prototype: false
+    - match: '{{qualifiers_begin}}'
+      push: [schema-qualifier, identifier-part]
+    - match: '{{qualifier_begin}}'
+      set: [field-identifier, table-qualifier, identifier-part]
+    - include: field-identifier
+
+  field-identifier:
+    # <qualified asterisk> ::= <identifier> . [ <identifier> . ]... *
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#qualified-asterisk
+    - meta_include_prototype: false
+    - match: \*
+      scope: constant.other.wildcard.asterisk.sql
+      pop: 1
+    # (an incomplete name ends before reserved words: SELECT t. FROM t)
+    - include: pop-before-reserved-word
+    - include: identifier-part
 
   identifier-part:
     # <identifier> ::= <regular identifier> | <delimited identifier>
@@ -10483,17 +10531,25 @@ contexts:
 
   identifier-prototype: []
 
-  maybe-identifier-accessor:
+  schema-qualifier:
+    # schemas, databases, catalogs and servers
     - meta_include_prototype: false
-    - match: \s*(\.)\s*(\*)
-      captures:
-        1: punctuation.accessor.dot.sql
-        2: constant.other.wildcard.asterisk.sql
-      pop: 1
+    - clear_scopes: 1
+    - meta_content_scope: meta.database-name.sql
+    - include: qualifier-end
+
+  table-qualifier:
+    # tables and their aliases
+    - meta_include_prototype: false
+    - clear_scopes: 1
+    - meta_content_scope: meta.table-name.sql
+    - include: qualifier-end
+
+  qualifier-end:
     - match: \s*(\.)
       captures:
         1: punctuation.accessor.dot.sql
-      set: single-identifier
+      pop: 1
     - include: immediately-pop
 
 ###[ LITERALS ]################################################################
@@ -11820,6 +11876,8 @@ variables:
   identifier_for_lookahead: |-
     (?x: (?: {{identifier_part_for_lookahead}} \s* \. \s* )*
       {{identifier_part_for_lookahead}} )
+  # the dot behind a qualifier (`..` is a range)
+  identifier_accessor: \s*\.(?!\.)
   # one part of it: dialects add their delimiters
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
@@ -11835,6 +11893,11 @@ variables:
     (?x: (?! \b{{multi_word_types}}\b )
       {{identifier_part_for_lookahead}} \s+
       (?! \b{{data_type_suffixes}}\b ) {{identifier_begin}} )
+  # the begin of a name with one, and with several qualifiers
+  qualifier_begin: (?={{identifier_part_for_lookahead}}{{identifier_accessor}})
+  qualifiers_begin: |-
+    (?x: (?= {{identifier_part_for_lookahead}} {{identifier_accessor}}
+      \s* {{identifier_part_for_lookahead}} {{identifier_accessor}} ) )
   simple_identifier: (?:{{simple_identifier_start}}{{simple_identifier_char}}*)
   simple_identifier_begin: |-
     (?x: (?= {{simple_identifier_start}} | {{interpolation_start}} ) )
