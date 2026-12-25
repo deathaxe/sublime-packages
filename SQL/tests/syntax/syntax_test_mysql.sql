@@ -23160,7 +23160,7 @@ SELECT a LIKE "b/_%/""/_" ESCAPE "/", c LIKE "@%d_" 'e@_' ESCAPE '@', f LIKE "!_
 -- <like predicate> with a double-quoted <pattern> and an <escape character> other than the backslash
 SELECT a LIKE "#x!_\\_\n" ESCAPE '!', b LIKE "it\"s ""5|%" ESCAPE "|", c LIKE 'it\'s 5$%' ESCAPE "$", d LIKE "e!_" ESCAPE '#' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --            ^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
 --                       ^^^^^^^^ meta.statement.select.sql - meta.string
 --                               ^^^ meta.statement.select.sql meta.string.escape.sql
@@ -23235,7 +23235,7 @@ SELECT a LIKE "b%\_\\%\n\"""" ESCAPE 'x', c LIKE "d!%\_\\_" ESCAPE '!', e LIKE "
 -- <like predicate> with a <json column path> as <pattern>, and without a <pattern> before a <string literal>
 SELECT a LIKE b->'$.x' ESCAPE '|', c LIKE, 'y' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --               ^^^^^ meta.statement.select.sql meta.string.mysql
 --                    ^^^^^^^^ meta.statement.select.sql - meta.string
 --                            ^^^ meta.statement.select.sql meta.string.escape.sql
@@ -26861,7 +26861,7 @@ SELECT a REGEXP '(\\d[^\\s])', b REGEXP "(\\d[^\\s])";
 -- <regexp predicate> with string escapes after an escaped backslash, and with \\b and \\1 in a set
 SELECT a REGEXP 'x\\\ny[\\b\\1\\d]', b REGEXP "x\\\ny[\\b\\1\\d]" FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^ meta.statement.select.sql - meta.set - meta.string
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.set - meta.string
 --              ^^^^^^^ meta.statement.select.sql meta.string.regexp.sql - meta.set
 --                     ^^^^^^^^^^^ meta.statement.select.sql meta.string.regexp.sql meta.set.regexp.sql
 --                                ^ meta.statement.select.sql meta.string.regexp.sql - meta.set
