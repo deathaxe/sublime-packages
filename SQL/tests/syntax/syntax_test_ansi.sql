@@ -14823,6 +14823,104 @@ SELECT a, b, SUM(c) FROM t GROUP BY GROUPING SETS ((a), (b), ()), ROLLUP (a, b),
 --                                                                                      ^ punctuation.section.group.end.sql
 --                                                                                       ^ punctuation.terminator.statement.sql
 
+-- SELECT <column name> FROM <table name> GROUP BY GROUPING SETS ( ROLLUP ( <column name> , ( <column name> , <column name> ) ) , CUBE ( <column name> ) , ( ) , GROUPING SETS ( <column name> ) ) , <column name>
+SELECT a FROM t GROUP BY GROUPING SETS (ROLLUP (a, (b, c)), CUBE (d), (), GROUPING SETS (e)), f;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                     ^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                             ^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                                 ^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                       ^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                                        ^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                               ^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                                                  ^^ meta.statement.select.sql meta.group.sql
+--                                                                    ^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                                                      ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                                                      ^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                                                                         ^ meta.statement.select.sql meta.group.sql
+--                                                                                          ^^^ meta.statement.select.sql - meta.group
+--                                                                                             ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^^ keyword.other.sql
+--                       ^^^^^^^^ keyword.other.sql
+--                                ^^^^ keyword.other.sql
+--                                     ^ punctuation.section.group.begin.sql
+--                                      ^^^^^^ keyword.other.sql
+--                                             ^ punctuation.section.group.begin.sql
+--                                              ^ meta.column-name.sql
+--                                               ^ punctuation.separator.sequence.sql
+--                                                 ^ punctuation.section.group.begin.sql
+--                                                  ^ meta.column-name.sql
+--                                                   ^ punctuation.separator.sequence.sql
+--                                                     ^ meta.column-name.sql
+--                                                      ^ punctuation.section.group.end.sql
+--                                                       ^ punctuation.section.group.end.sql
+--                                                        ^ punctuation.separator.sequence.sql
+--                                                          ^^^^ keyword.other.sql
+--                                                               ^ punctuation.section.group.begin.sql
+--                                                                ^ meta.column-name.sql
+--                                                                 ^ punctuation.section.group.end.sql
+--                                                                  ^ punctuation.separator.sequence.sql
+--                                                                    ^ punctuation.section.group.begin.sql
+--                                                                     ^ punctuation.section.group.end.sql
+--                                                                      ^ punctuation.separator.sequence.sql
+--                                                                        ^^^^^^^^ keyword.other.sql
+--                                                                                 ^^^^ keyword.other.sql
+--                                                                                      ^ punctuation.section.group.begin.sql
+--                                                                                       ^ meta.column-name.sql
+--                                                                                        ^ punctuation.section.group.end.sql
+--                                                                                         ^ punctuation.section.group.end.sql
+--                                                                                          ^ punctuation.separator.sequence.sql
+--                                                                                            ^ meta.column-name.sql
+--                                                                                             ^ punctuation.terminator.statement.sql
+
+-- SELECT <column name> FROM <table name> GROUP BY GROUPING SETS ; (missing list)
+SELECT a FROM t GROUP BY GROUPING SETS;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^^ keyword.other.sql
+--                       ^^^^^^^^ keyword.other.sql
+--                                ^^^^ keyword.other.sql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- SELECT <column name> FROM <table name> GROUP BY GROUPING SETS ( CUBE ( <column name> ) (missing bracket)
+-- SELECT <expression> ;
+SELECT a FROM t GROUP BY GROUPING SETS (CUBE (b)
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                     ^^^^^^ meta.statement.select.sql meta.group.sql
+--                                           ^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^^ keyword.other.sql
+--                       ^^^^^^^^ keyword.other.sql
+--                                ^^^^ keyword.other.sql
+--                                     ^ punctuation.section.group.begin.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^ punctuation.section.group.begin.sql
+--                                            ^ meta.column-name.sql
+--                                             ^ punctuation.section.group.end.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--      ^ punctuation.terminator.statement.sql
+
 -- <datetime literal> ::= <date literal> | <time literal> | <timestamp literal> , <interval literal>
 SELECT DATE '2024-01-01', TIME '12:00:00', TIMESTAMP '2024-01-01 12:00:00', INTERVAL '1' DAY, INTERVAL '1:30' HOUR TO MINUTE;
 -- <- meta.statement.select.sql keyword.other.verb.sql

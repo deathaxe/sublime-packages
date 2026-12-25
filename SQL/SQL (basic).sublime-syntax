@@ -3002,9 +3002,6 @@ contexts:
     - include: distinct-quantifiers
     # <where clause> ::= WHERE <search condition>
     # <group by clause> ::= GROUP BY [ <set quantifier> ] <grouping element list>
-    # <grouping element list> ::= <grouping element> [ , ... ]
-    # <grouping element> ::= <expression> | <rollup list> | <cube list>
-    #   | <grouping sets specification> | ( )
     # <having clause> ::= HAVING <search condition>
     # <order by clause> ::= ORDER BY <sort specification list>
     # <sort specification list> ::= <expression> [ <ordering specification> ] [ <null ordering> ]
@@ -3013,21 +3010,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#group-by-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#having-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#order-by-clause
-    # <grouping sets specification> ::= GROUPING SETS ( <grouping set list> )
-    # <grouping set list> ::= <grouping element list>
-    # <rollup list> ::= ROLLUP ( <ordinary grouping set list> )
-    # <ordinary grouping set list> ::= <expression> [ , ... ]
-    # <cube list> ::= CUBE ( <ordinary grouping set list> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grouping-sets-specification
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rollup-list
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cube-list
-    - match: \b(?i:cube|having|rollup|where)\b
+    - match: \b(?i:having|where)\b
       scope: keyword.other.sql
     - include: order-by-keywords
-    # (GROUPING ( ... ) is a function)
-    - match: \b(?i:grouping)\b(?!\s*\()
-      scope: keyword.other.sql
-      push: maybe-grouping-sets-keyword
+    - include: grouping-elements
     # <from clause> ::= FROM <table reference list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-clause
     - match: \b(?i:from)\b
@@ -3054,6 +3040,45 @@ contexts:
     - match: \b(?i:distinct)\b
       scope: keyword.other.sql
 
+  grouping-elements:
+    # <grouping element list> ::= <grouping element> [ , ... ]
+    # <grouping element> ::= <expression> | <rollup list> | <cube list>
+    #   | <grouping sets specification> | ( )
+    # <rollup list> ::= ROLLUP ( <ordinary grouping set list> )
+    # <cube list> ::= CUBE ( <ordinary grouping set list> )
+    # <ordinary grouping set list> ::= <expression> [ , ... ]
+    # <grouping sets specification> ::= GROUPING SETS ( <grouping set list> )
+    # <grouping set list> ::= <grouping element list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rollup-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cube-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grouping-sets-specification
+    - match: \b(?i:cube|rollup)\b
+      scope: keyword.other.sql
+    # (GROUPING ( ... ) is a function)
+    - match: \b(?i:grouping)\b(?!\s*\()
+      scope: keyword.other.sql
+      push: maybe-grouping-sets-keyword
+
+  maybe-grouping-sets-keyword:
+    # see <grouping sets specification>: SETS
+    - match: \b(?i:sets)\b
+      scope: keyword.other.sql
+      set: maybe-grouping-set-list
+    - include: else-pop
+
+  maybe-grouping-set-list:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-grouping-set-list
+    - include: else-pop
+
+  inside-grouping-set-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: grouping-elements
+    - include: expressions
+
   maybe-corresponding-clause:
     # <corresponding specification> ::= CORRESPONDING [ BY ( <column name list> ) ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#corresponding-spec
@@ -3066,13 +3091,6 @@ contexts:
     - match: \b(?i:by)\b
       scope: keyword.other.sql
       set: maybe-column-name-list
-    - include: else-pop
-
-  maybe-grouping-sets-keyword:
-    # see <grouping sets specification>: SETS
-    - match: \b(?i:sets)\b
-      scope: keyword.other.sql
-      pop: 1
     - include: else-pop
 
   maybe-set-quantifier-keyword:
