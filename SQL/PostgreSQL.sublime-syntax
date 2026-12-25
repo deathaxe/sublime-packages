@@ -1005,7 +1005,9 @@ contexts:
       pop: 1
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: pgsql-inside-rule-action-group
+      set:
+        - maybe-query-tail
+        - pgsql-inside-rule-action-group
     # <command> ::= <select statement> | <insert statement> | <update statement>
     #   | <delete statement> | <notify statement>
     # https://www.postgresql.org/docs/current/sql-createrule.html
@@ -3937,19 +3939,14 @@ contexts:
         - fetch-target-list
 
   pgsql-maybe-for-loop-in-clause:
+    # (any command returning rows, as for cursors: data change statements with RETURNING,
+    # EXPLAIN; behind a bracket either the query or the range continues)
     - match: \b(?i:in)\b
       scope: keyword.operator.comparison.sql
-      set: pgsql-for-loop-source
+      set:
+        - pgsql-for-loop-range
+        - maybe-cursor-query
     - include: else-pop
-
-  pgsql-for-loop-source:
-    # see <query for loop>, <execute for loop>, <integer for loop>
-    # (any command returning rows: data change statements with RETURNING, EXPLAIN)
-    - include: dml-statement
-    - include: execute-statement
-    - include: pgsql-explain-statement
-    - match: (?=\S)
-      set: pgsql-for-loop-range
 
   pgsql-for-loop-range:
     # see <integer for loop>: [ REVERSE ] <expression> .. <expression> [ BY <expression> ]

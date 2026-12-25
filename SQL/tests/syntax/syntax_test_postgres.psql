@@ -12176,6 +12176,25 @@ CREATE RULE r AS ON UPDATE TO t DO ALSO (NOTIFY t);
 --                                               ^ punctuation.section.group.end.sql
 --                                                ^ punctuation.terminator.statement.sql
 
+-- CREATE RULE <name> AS ON UPDATE TO <table name> DO ( <query expression> ) UNION ( <query expression> )
+CREATE RULE r AS ON UPDATE TO t DO (SELECT 1) UNION (SELECT 2);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.rule
+--^^^^^ meta.statement.create.sql - meta.rule
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.rule.sql - meta.group
+--                                 ^ meta.statement.create.sql meta.rule.sql meta.group.sql - meta.statement.select
+--                                  ^^^^^^^^ meta.statement.create.sql meta.rule.sql meta.group.sql meta.statement.select.sql
+--                                          ^ meta.statement.create.sql meta.rule.sql meta.group.sql - meta.statement.select
+--                                           ^^^^^^^ meta.statement.create.sql meta.rule.sql - meta.group
+--                                                  ^ meta.statement.create.sql meta.rule.sql meta.group.sql - meta.statement.select
+--                                                   ^^^^^^^^ meta.statement.create.sql meta.rule.sql meta.group.sql meta.statement.select.sql
+--                                                           ^ meta.statement.create.sql meta.rule.sql meta.group.sql - meta.statement.select
+--                                                            ^ - meta.statement - meta.rule - meta.group
+--                              ^^ keyword.other.sql
+--                                  ^^^^^^ keyword.other.verb.sql
+--                                            ^^^^^ keyword.other.sql
+--                                                   ^^^^^^ keyword.other.verb.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
 -- CREATE RULE <name> AS ON UPDATE TO <table name> DO ALSO ( <command> ; <command> )  (incomplete commands)
 CREATE RULE r AS ON UPDATE TO t DO ALSO (del; upd); SELECT 1;
 -- <- meta.statement.create.sql - meta.rule
@@ -19235,6 +19254,60 @@ FOR r IN UPDATE t SET a = 1 RETURNING a LOOP
 END LOOP;
 -- <- keyword.control.loop.end.sql - meta.statement
 --      ^ - meta.statement
+--      ^ punctuation.terminator.statement.sql
+
+-- <query for loop> ::= FOR <variable name> IN ( <query expression> ) UNION ( <query expression> ) LOOP
+FOR r IN (SELECT 1) UNION (SELECT 2) LOOP
+-- <- meta.statement.loop.for.sql keyword.control.loop.sql - meta.group
+--^^^^^^^ meta.statement.loop.for.sql - meta.group
+--       ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select
+--        ^^^^^^^^ meta.statement.loop.for.sql meta.group.sql meta.statement.select.sql
+--                ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select
+--                 ^^^^^^^ meta.statement.loop.for.sql - meta.group
+--                        ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select
+--                         ^^^^^^^^ meta.statement.loop.for.sql meta.group.sql meta.statement.select.sql
+--                                 ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select
+--                                  ^^^^^ meta.statement.loop.for.sql - meta.group
+--                  ^^^^^ keyword.other.sql
+--                         ^^^^^^ keyword.other.verb.sql
+--                                   ^^^^ keyword.control.loop.sql
+END LOOP;
+-- <- keyword.control.loop.end.sql - meta.statement
+--      ^ punctuation.terminator.statement.sql
+
+-- <query for loop> ::= FOR <variable name> IN WITH <query name> AS ( <query expression> ) ( <query expression> ) LIMIT <row count> LOOP
+FOR r IN WITH q AS (SELECT 1) (SELECT 2) LIMIT 1 LOOP
+-- <- meta.statement.loop.for.sql keyword.control.loop.sql - meta.clause.with
+--^^^^^^^ meta.statement.loop.for.sql - meta.clause.with
+--       ^^^^^^^^^^ meta.statement.loop.for.sql meta.clause.with.sql - meta.group
+--                 ^ meta.statement.loop.for.sql meta.clause.with.sql meta.group.sql - meta.statement.select
+--                  ^^^^^^^^ meta.statement.loop.for.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                          ^ meta.statement.loop.for.sql meta.clause.with.sql meta.group.sql - meta.statement.select
+--                           ^ meta.statement.loop.for.sql meta.clause.with.sql - meta.group
+--                            ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select - meta.clause.with
+--                             ^^^^^^^^ meta.statement.loop.for.sql meta.group.sql meta.statement.select.sql
+--                                     ^ meta.statement.loop.for.sql meta.group.sql - meta.statement.select
+--                                      ^^^^^^^^^^^^^ meta.statement.loop.for.sql - meta.group
+--       ^^^^ keyword.other.sql
+--                             ^^^^^^ keyword.other.verb.sql
+--                                       ^^^^^ keyword.other.sql
+--                                               ^^^^ keyword.control.loop.sql
+END LOOP;
+-- <- keyword.control.loop.end.sql - meta.statement
+--      ^ punctuation.terminator.statement.sql
+
+-- <integer for loop> ::= FOR <variable name> IN ( <expression> ) .. <expression> LOOP
+FOR i IN (a + 1)..10 LOOP
+-- <- meta.statement.loop.for.sql keyword.control.loop.sql - meta.group
+--^^^^^^^ meta.statement.loop.for.sql - meta.group
+--       ^^^^^^^ meta.statement.loop.for.sql meta.group.sql
+--              ^^^^^^^^^ meta.statement.loop.for.sql - meta.group
+--        ^ meta.column-name.sql
+--              ^^ keyword.operator.psql
+--                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                   ^^^^ keyword.control.loop.sql
+END LOOP;
+-- <- keyword.control.loop.end.sql - meta.statement
 --      ^ punctuation.terminator.statement.sql
 
 -- <integer for loop> ::= FOR <variable name> IN <expression> .. <expression>
