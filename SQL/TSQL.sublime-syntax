@@ -8374,6 +8374,13 @@ contexts:
     - match: \b(?i:convert)(?=\s*\()
       scope: support.function.scalar.sql
       push: tsql-maybe-convert-argument-list
+    # <date and time function> ::=
+    #   { DATEADD | DATEDIFF | DATEDIFF_BIG | DATENAME | DATEPART | DATETRUNC | DATE_BUCKET }
+    #     ( <datepart> , <expression> [ , ... ] )
+    # https://learn.microsoft.com/en-us/sql/t-sql/functions/date-and-time-data-types-and-functions-transact-sql
+    - match: \b(?i:date(?:_bucket|add|diff(?:_big)?|name|part|trunc))(?=\s*\()
+      scope: support.function.sql
+      push: tsql-maybe-datepart-argument-list
     # <getdate function> ::= GETDATE ( )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/getdate-transact-sql
     - match: \b(?i:getdate)(?=\s*\()
@@ -8399,6 +8406,19 @@ contexts:
     - include: function-call-argument-separators
     - include: expressions
 
+  tsql-maybe-datepart-argument-list:
+    # see <date and time function>
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: [inside-function-call-argument-list, tsql-maybe-datepart]
+    - include: else-pop
+
+  tsql-maybe-datepart:
+    # a datepart is the first argument only: elsewhere its abbreviations are names
+    - include: tsql-datepart-units
+    - include: else-pop
+
   tsql-maybe-patindex-argument-list:
     # see <patindex function>
     - meta_scope: meta.function-call.sql
@@ -8408,10 +8428,6 @@ contexts:
         - inside-function-call-argument-list
         - inside-like-pattern
     - include: else-pop
-
-  inside-function-call-argument-list:
-    - meta_prepend: true
-    - include: tsql-datepart-units
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
