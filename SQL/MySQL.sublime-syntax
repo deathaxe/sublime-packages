@@ -1264,7 +1264,10 @@ contexts:
         - maybe-column
 
   mysql-alter-table-add-index:
-    - include: constraint-clauses
+    # see <add table constraint definition> (the constraint is what is added)
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.noun.sql
+      push: expect-constraint-name
     - include: mysql-alter-table-add-primary-key
     - include: mysql-alter-table-add-index-key
     # see <alter option>: ADD [ CONSTRAINT [ <constraint name> ] ] UNIQUE [ INDEX | KEY ]

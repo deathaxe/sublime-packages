@@ -3151,7 +3151,7 @@ ALTER TABLE tbl_name
 --                                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
 --                                                    ^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
---      ^^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^^ keyword.other.sql
 --                         ^^^ keyword.other.sql
 --                             ^^^^^^^^^^ meta.index-name.sql
@@ -3172,7 +3172,7 @@ ALTER TABLE tbl_name
 --                                                                       ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
 --                                                                                   ^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
---      ^^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^ meta.constraint-name.sql
 --                        ^^^^^^^ keyword.other.sql
 --                                ^^^ keyword.other.sql
@@ -3230,7 +3230,7 @@ ALTER TABLE tbl_name
 --                                          ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
 --                                                            ^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
 --  ^^^ keyword.other.verb.sql
---      ^^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^^ keyword.other.sql
 --                         ^^^ keyword.other.sql
 --                             ^ punctuation.section.group.begin.sql
@@ -3253,7 +3253,7 @@ ALTER TABLE tbl_name
 --                                                 ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
 --                                                                   ^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
 --  ^^^ keyword.other.verb.sql
---      ^^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^ meta.constraint-name.sql
 --                        ^^^^^^^ keyword.other.sql
 --                                ^^^ keyword.other.sql
@@ -3277,7 +3277,7 @@ ALTER TABLE tbl_name
 --                                                             ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
 --                                                                               ^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
 --  ^^^ keyword.other.verb.sql
---      ^^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^ meta.constraint-name.sql
 --                        ^^^^^^^ keyword.other.sql
 --                                ^^^ keyword.other.sql
@@ -3362,7 +3362,7 @@ ALTER TABLE tbl_name
 --                                                                ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
 --                                                                                  ^ meta.statement.alter.sql meta.table.sql - meta.clause.with
 --  ^^^ keyword.other.verb.sql
---      ^^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^ keyword.other.sql
 --                        ^^^ keyword.other.noun.sql
 --                            ^^^^^^^^^^ meta.index-name.sql
@@ -3388,7 +3388,7 @@ ALTER TABLE tbl_name
 --                                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
 --                                                                                         ^ meta.statement.alter.sql meta.table.sql - meta.clause.with
 --  ^^^ keyword.other.verb.sql
---      ^^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^ meta.constraint-name.sql
 --                        ^^^^^^ keyword.other.sql
 --                               ^^^ keyword.other.noun.sql
@@ -4020,7 +4020,7 @@ ALTER TABLE t ADD CONSTRAINT c1 CHECK (a > 0);
 --    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
 --            ^^^ keyword.other.verb.sql
---                ^^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.noun.sql
 --                           ^^ meta.constraint-name.sql
 --                              ^^^^^ keyword.other.verb.sql
 --                                    ^ punctuation.section.group.begin.sql
@@ -5259,7 +5259,7 @@ ALTER TABLE t ADD CONSTRAINT c FOREIGN KEY (a) REFERENCES u (b) ON DELETE RESTRI
 --    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
 --            ^^^ keyword.other.verb.sql
---                ^^^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.noun.sql
 --                           ^ meta.constraint-name.sql
 --                             ^^^^^^^ keyword.other.sql
 --                                     ^^^ keyword.other.sql
