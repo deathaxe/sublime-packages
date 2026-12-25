@@ -27,13 +27,6 @@ contexts:
     - include: statement
     - include: control-statement
     - include: dml-clauses
-    - include: sql-fragments
-
-  sql-fragments:
-    # the remaining words of statements and SQL fragments
-    # (statement list items take it after their statements)
-    # a WITH no rule of the host took
-    - include: with-clause
     - include: expressions-or-column-names
 
   maybe-dml-statement:
@@ -1181,7 +1174,7 @@ contexts:
     - include: group-end
     - include: pop-before-reserved-word
     - include: transition-variables
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   trigger-meta:
     - meta_include_prototype: false
@@ -2347,7 +2340,7 @@ contexts:
     - include: pop-before-dml-statement-end
     - include: current-of-clauses
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   delete-using-clauses:
     # <delete using clause> ::= USING <table or subquery> [ , ... ]
@@ -2423,14 +2416,14 @@ contexts:
       scope: keyword.other.noun.sql
       push: expect-table-name
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   inside-insert-columns-and-source:
     # a query after VALUES starts a new statement
     - include: pop-before-query
     - include: insert-statement-end
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   insert-statement-end:
     - include: pop-before-dml-statement-end
@@ -2494,7 +2487,7 @@ contexts:
       scope: keyword.control.conditional.sql
     - include: merge-operations
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   maybe-merge-when-matched-keyword:
     # see <merge when clause>: [ NOT ] MATCHED [ BY { SOURCE | TARGET } ]
@@ -2620,7 +2613,7 @@ contexts:
     # (behind a bracketed query; SELECT statements take the next SELECT themselves)
     - include: select-statements
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   maybe-select-list:
     # hook: dialects prepend rules which need to know the operands of a <select list>
@@ -2658,7 +2651,7 @@ contexts:
       push: expect-variable-name
     - match: ':?=(?!=)'
       scope: keyword.operator.assignment.sql
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   maybe-set-target:
     - meta_include_prototype: false
@@ -2916,7 +2909,7 @@ contexts:
     - match: (?=\b(?i:with)\b)
       pop: 1
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
@@ -2941,7 +2934,7 @@ contexts:
       scope: storage.modifier.sql
       push: maybe-identity-restart-keyword
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   maybe-identity-restart-keyword:
     - match: \b(?i:identity)\b
@@ -2987,7 +2980,7 @@ contexts:
     - include: pop-before-dml-statement-end
     - include: current-of-clauses
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
 ###[ DML CLAUSES ]#############################################################
 
@@ -3053,6 +3046,8 @@ contexts:
     # https://www.postgresql.org/docs/current/dml-returning.html
     - match: \b(?i:returning)\b
       scope: keyword.other.sql
+    # (a WITH no rule of the host took)
+    - include: with-clause
 
   distinct-quantifiers:
     # see <set quantifier>
@@ -3881,7 +3876,8 @@ contexts:
     # see <routine invocation>
     - meta_scope: meta.statement.call.sql
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: with-clause
+    - include: expressions-or-column-names
 
   maybe-call-routine-name:
     # see <routine invocation>: <routine name> (MySQL also without <SQL argument list>)
@@ -4008,7 +4004,7 @@ contexts:
     - include: pop-before-terminator
     - include: control-statement
     - include: statement
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   maybe-begin-atomic-keyword:
     # see <compound statement>: [ [ NOT ] ATOMIC ]
@@ -4712,7 +4708,7 @@ contexts:
 
   inside-other-get-statement:
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
 ###[ DYNAMIC STATEMENTS ]######################################################
 
@@ -7270,7 +7266,7 @@ contexts:
     # (index and key column lists of the dialects, not ISO)
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - include: sort-order-keywords
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   maybe-after-group:
     # hook: dialects prepend group suffixes (ANSI interval qualifiers)

@@ -287,7 +287,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
     - include: cql-option-list-with-clauses
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   cql-maybe-copy-direction:
     # see <copy statement>: { FROM | TO } <file name>
@@ -587,7 +587,7 @@ contexts:
     # see <source statement>
     - meta_scope: meta.statement.source.sql
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
 ###[ EXPRESSIONS ]#############################################################
 

@@ -1869,7 +1869,7 @@ contexts:
     - meta_scope: meta.statement.load.sql
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   mysql-maybe-load-target:
     - match: \b(?i:data|xml)\b
@@ -2005,7 +2005,7 @@ contexts:
     - match: (?=\b{{subquery_begin}}\b)
       push: maybe-statement
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   mysql-replace-columns-and-source:
     - meta_content_scope: meta.statement.replace.sql
@@ -3087,7 +3087,7 @@ contexts:
     # see <handler statement>
     - meta_scope: meta.statement.handler.sql
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   mysql-maybe-handler-operation:
     - match: \b(?i:open)\b
@@ -3462,7 +3462,7 @@ contexts:
     - include: mysql-channel-options
     - include: pop-before-statement-end
     - include: dml-clauses
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   mysql-maybe-show-target:
     # <show target> ::= [ FULL ] PROCESSLIST | ENGINE <engine name> { STATUS | MUTEX }
@@ -3702,7 +3702,7 @@ contexts:
     - match: \b(?i:buckets|data|on|using|with)\b
       scope: keyword.other.sql
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   mysql-maybe-auto-update-keyword:
     - match: \b(?i:update)\b

@@ -12204,7 +12204,9 @@ CREATE RULE r AS ON UPDATE TO t DO ALSO (del; upd); SELECT 1;
 --                                                ^^ - meta.statement - meta.rule - meta.group
 --                                                  ^^^^^^^^ meta.statement.select.sql - meta.group
 --                                                          ^ - meta.statement - meta.group
+--                                       ^^^ meta.column-name.sql
 --                                          ^ punctuation.terminator.statement.sql
+--                                            ^^^ meta.column-name.sql
 --                                               ^ punctuation.section.group.end.sql
 --                                                ^ punctuation.terminator.statement.sql
 --                                                  ^^^^^^ keyword.other.verb.sql

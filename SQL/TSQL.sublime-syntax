@@ -10,12 +10,6 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
-  sql-fragments:
-    # (the statements come first: FOR of other statements)
-    - meta_prepend: true
-    - include: tsql-pivot-clauses
-    - include: tsql-for-clauses
-
   dml-statement:
     - meta_append: true
     - include: tsql-bulk-insert-statement
@@ -6350,6 +6344,7 @@ contexts:
   dml-clauses:
     - meta_append: true
     - include: join-clauses
+    - include: tsql-pivot-clauses
     # <into clause> ::= INTO <table name> [ ON <filegroup> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-into-clause-transact-sql
     - match: \b(?i:into)\b(?!\s*@)
@@ -6371,6 +6366,18 @@ contexts:
   maybe-table-reference-list:
     - meta_prepend: true
     - include: join-clauses
+
+  tsql-pivot-clauses:
+    # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
+    # <unpivoted table> ::= <table source> UNPIVOT <unpivot clause> [ [ AS ] <table alias> ]
+    # <pivot clause> ::= ( <aggregate function> ( <expression> [ [ , ] ... ] )
+    #   FOR <column name> IN ( <column name list> ) )
+    # <unpivot clause> ::= ( <expression> FOR <column name> IN ( <column name list> ) )
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot
+    - match: \b(?i:pivot|unpivot)\b
+      scope: keyword.other.tsql
+      push: [maybe-table-alias, maybe-group]
 
   maybe-into:
     # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
@@ -6409,12 +6416,6 @@ contexts:
       set: expect-column-name
     - include: else-pop
 
-  tsql-for-clauses:
-    # see <for clause>, <updatability clause> (the base rule needs the next word on the line)
-    - match: \b(?i:for)\b
-      scope: keyword.other.sql
-      push: inside-locking-clause
-
   tsql-maybe-update-statistics-with-clause:
     - match: \(
       scope: punctuation.section.group.begin.sql
@@ -6451,18 +6452,6 @@ contexts:
       scope: variable.parameter.sql
       set: tsql-maybe-partitions-group
     - include: else-pop
-
-  tsql-pivot-clauses:
-    # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
-    # <unpivoted table> ::= <table source> UNPIVOT <unpivot clause> [ [ AS ] <table alias> ]
-    # <pivot clause> ::= ( <aggregate function> ( <expression> [ [ , ] ... ] )
-    #   FOR <column name> IN ( <column name list> ) )
-    # <unpivot clause> ::= ( <expression> FOR <column name> IN ( <column name list> ) )
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot
-    - match: \b(?i:pivot|unpivot)\b
-      scope: keyword.other.tsql
-      push: [maybe-table-alias, maybe-group]
 
 ###[ DML JOIN CLAUSES ]########################################################
 
@@ -6922,7 +6911,7 @@ contexts:
         - tsql-inside-backup-with-clause
     - include: tsql-encryption-clauses
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   tsql-inside-backup-with-clause:
     # <backup with clause> ::= WITH { DIFFERENTIAL | <option> [ , ... ] }
@@ -7345,7 +7334,7 @@ contexts:
     - include: pop-before-statement-end
     # see <execute statement>: <parameter name> = <expression>
     - include: assignment-operators
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   tsql-inside-execute-with-clause:
     # <execute with clause> ::= WITH <execute option> [ , ... ]
@@ -7429,7 +7418,7 @@ contexts:
   tsql-inside-print-statement:
     - meta_scope: meta.statement.print.sql
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
 ###[ RAISERROR STATEMENTS ]####################################################
 
@@ -7469,7 +7458,7 @@ contexts:
       scope: keyword.other.noun.sql
     - include: tsql-queue-from-clauses
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   tsql-service-broker-statement:
     # <send statement> ::= SEND ON CONVERSATION { <conversation handle>
@@ -7546,13 +7535,13 @@ contexts:
     # see <end conversation statement>
     - include: tsql-conversation-with-clauses
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   tsql-inside-move-conversation-statement:
     # see <move conversation statement>
     - include: tsql-to-keywords
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   tsql-inside-receive-statement:
     # see <receive statement>
@@ -7561,7 +7550,7 @@ contexts:
     - match: \b(?i:into|where)\b
       scope: keyword.other.sql
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   tsql-queue-from-clauses:
     # <queue from clause> ::= FROM <queue name>
@@ -7580,7 +7569,7 @@ contexts:
       scope: keyword.other.noun.sql
       push: maybe-other-name
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   tsql-maybe-begin-conversation-keyword:
     - match: \b(?i:dialog)\b
@@ -7607,7 +7596,7 @@ contexts:
       push: tsql-maybe-broker-service-name
     - include: tsql-conversation-with-clauses
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   tsql-conversation-with-clauses:
     # WITH <option> [ [ , ] ... ] of BEGIN DIALOG, END CONVERSATION
@@ -7643,7 +7632,7 @@ contexts:
     # <conversation timer statement> ::= <begin conversation timer statement>
     # see <begin conversation timer statement>: TIMEOUT = <timeout>
     - include: pop-before-statement-end
-    - include: sql-fragments
+    - include: expressions-or-column-names
 
   tsql-maybe-timeout-keyword:
     # TIMEOUT [ = ] <timeout> of WAITFOR, BEGIN CONVERSATION TIMER

@@ -21355,6 +21355,18 @@ SELECT 1;
 -- ^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
 
+-- LOAD DATA FROM S3 <string literal> INTO TABLE <table name>
+LOAD DATA FROM S3 'x' INTO TABLE t;
+-- <- meta.statement.load.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
+--                ^^^ meta.statement.load.sql meta.string.sql
+--                   ^^^^^^^^^^^^^ meta.statement.load.sql - meta.string
+--                                ^ - meta.statement
+--                ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                    ^^^^ keyword.other.sql
+--                               ^ meta.table-name.sql
+--                                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- LOCK statements
 -- ----------------------------------------------------------------------------

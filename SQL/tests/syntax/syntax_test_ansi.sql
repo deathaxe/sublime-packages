@@ -2631,6 +2631,19 @@ CALL p /* c */ (1);
 --              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --               ^ punctuation.section.arguments.end.sql
 
+-- CALL <routine name> ( <expression> ) <operator> <expression> (stray tokens)
+CALL p(1) + 2;
+-- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
+--^^^ meta.statement.call.sql - meta.function-call
+--   ^ meta.statement.call.sql meta.function-call.sql - meta.group
+--    ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--       ^^^^ meta.statement.call.sql - meta.function-call - meta.group
+--           ^ - meta.statement
+--   ^ support.function.sql
+--        ^ keyword.operator.arithmetic.sql
+--          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--           ^ punctuation.terminator.statement.sql
+
 -- CALL <routine name> ( ) (unterminated) WITH <query name> AS ( <query expression> ) <query expression>
 CALL p()
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
