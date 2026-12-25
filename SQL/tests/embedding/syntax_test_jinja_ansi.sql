@@ -32,7 +32,7 @@ SELECT a FROM {% if x %} t {% endif %};
 --                                    ^ - meta.statement - meta.tag
 --            ^^^^^^^^^^ - meta.table-name
 --                       ^ meta.table-name.sql
---                         ^^^^^^^^^^^ - meta.table-name - meta.alias
+--                         ^^^^^^^^^^^ - meta.table-name
 
 -- tags around a LIKE pattern
 SELECT a FROM t WHERE b LIKE {% if x %} 'a!%' {% endif %} ESCAPE '!';
@@ -127,13 +127,13 @@ SELECT a AS {{ b }}, t.{{ c }}, {{ t }}.a, count({{ a }}) AS n_{{ c }} FROM t;
 --                                                             ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                                                    ^^^^^^^ meta.statement.select.sql - meta.interpolation
 --                                                                           ^ - meta.statement
---          ^^^^^^^ meta.alias.column.sql
+--          ^^^^^^^ meta.column-name.sql
 --                 ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^ meta.column-name.sql
 --                            ^ punctuation.separator.sequence.sql
 --                                     ^ punctuation.accessor.dot.sql
 --                                                      ^ punctuation.section.arguments.end.sql
---                                                             ^^^^^^^ meta.alias.column.sql
+--                                                             ^^^^^^^ meta.column-name.sql
 --                                                                     ^^^^ keyword.other.sql
 
 -- outputs as joined tables and values of a <search condition>
@@ -162,7 +162,7 @@ SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN 
 --                   ^ punctuation.accessor.dot.sql
 --                    ^^^^^^^ meta.table-name.sql
 --                            ^^ keyword.operator.assignment.as.sql
---                               ^^^^^^^ meta.alias.table.sql
+--                               ^^^^^^^ meta.table-name.sql
 --                                       ^^^^ keyword.other.sql
 --                                            ^^^^^^^ meta.table-name.sql
 --                                                    ^^ keyword.control.conditional.sql

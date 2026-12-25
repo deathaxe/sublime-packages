@@ -32,7 +32,7 @@ SELECT a FROM {% if x %} t {% endif %};
 --                                    ^ - meta.statement - meta.tag
 --            ^^^^^^^^^^ - meta.table-name
 --                       ^ meta.table-name.sql
---                         ^^^^^^^^^^^ - meta.table-name - meta.alias
+--                         ^^^^^^^^^^^ - meta.table-name
 
 -- template comment before a table name
 DELETE FROM {# c #} {{ t }};
@@ -111,7 +111,7 @@ SELECT {{ a }} AS {{ b }} FROM {{ k }}.{{ t }} WHERE a IN ({{ ids }}) AND b = '{
 --                                                                                            ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                                                                                   ^ - meta.statement - meta.interpolation
 --             ^^ keyword.operator.assignment.as.sql
---                ^^^^^^^ meta.alias.column.sql
+--                ^^^^^^^ meta.column-name.sql
 --                        ^^^^ keyword.other.sql
 --                             ^^^^^^^ meta.database-name.sql
 --                                    ^ punctuation.accessor.dot.sql

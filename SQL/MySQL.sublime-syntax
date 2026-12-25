@@ -3172,7 +3172,7 @@ contexts:
       pop: 1
     - include: assignment-as-operators
     - match: (?=\S)
-      set: [table-alias-name-meta, single-identifier]
+      set: [table-name-meta, single-identifier]
 
   mysql-maybe-lock-type:
     # <lock type> ::= READ [ LOCAL ] | [ LOW_PRIORITY ] WRITE
@@ -4823,13 +4823,8 @@ contexts:
 
   mysql-maybe-library-alias:
     - match: '{{name_begin}}'
-      set: [mysql-library-alias-meta, single-identifier]
+      set: [other-name-meta, single-identifier]
     - include: else-pop
-
-  mysql-library-alias-meta:
-    - meta_include_prototype: false
-    - meta_content_scope: meta.alias.library.sql
-    - include: maybe-further-identifier
 
   mysql-soname-keywords:
     # <create loadable function statement> ::= CREATE [ AGGREGATE ] FUNCTION [ IF NOT EXISTS ]
@@ -5642,7 +5637,7 @@ contexts:
   expect-column-alias-name:
     - meta_prepend: true
     - match: (?={{single_quote}})
-      set: [column-alias-name-meta, maybe-single-quoted-identifier-part]
+      set: [column-name-meta, maybe-single-quoted-identifier-part]
 
   role-name-declaration:
     - meta_prepend: true

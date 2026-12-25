@@ -304,11 +304,11 @@ JOIN (table1 alias, table2 AS alias ON (col1=col2), table3 PARTITION(part1) USE 
 -- ^ keyword.other.sql
 --   ^ punctuation.section.group.begin.sql
 --    ^^^^^^ meta.table-name.sql
---           ^^^^^ meta.alias.table.sql
+--           ^^^^^ meta.table-name.sql
 --                ^ punctuation.separator.sequence.sql
 --                  ^^^^^^ meta.table-name.sql
 --                         ^^ keyword.operator.assignment.as.sql
---                            ^^^^^ meta.alias.table.sql
+--                            ^^^^^ meta.table-name.sql
 --                                  ^^ keyword.control.conditional.sql
 --                                     ^ punctuation.section.group.begin.sql
 --                                      ^^^^ meta.column-name.sql
@@ -367,7 +367,7 @@ JOIN ( ( SELECT * FROM foo JOIN bar IGNORE KEY id ) alias, ( table1, ( SELECT * 
 --                                         ^^^ keyword.other.noun.sql
 --                                             ^^ meta.column-name.sql
 --                                                ^ punctuation.section.group.end.sql
---                                                  ^^^^^ meta.alias.table.sql
+--                                                  ^^^^^ meta.table-name.sql
 --                                                       ^ punctuation.separator.sequence.sql
 --                                                         ^ punctuation.section.group.begin.sql
 --                                                           ^^^^^^ meta.table-name.sql
@@ -379,7 +379,7 @@ JOIN ( ( SELECT * FROM foo JOIN bar IGNORE KEY id ) alias, ( table1, ( SELECT * 
 --                                                                                   ^^^ meta.table-name.sql
 --                                                                                      ^ punctuation.section.group.end.sql
 --                                                                                        ^ punctuation.section.group.end.sql
---                                                                                          ^^^^^ meta.alias.table.sql
+--                                                                                          ^^^^^ meta.table-name.sql
 --                                                                                                ^ punctuation.section.group.end.sql
 
 -- <joined table> ::= INNER JOIN <table name> PARTITION ( <partition name> [ , ... ] )
@@ -404,7 +404,7 @@ INNER JOIN tbl_name alias
 -- ^^ keyword.other.sql
 --    ^^^^ keyword.other.sql
 --         ^^^^^^^^ meta.table-name.sql
---                  ^^^^^ meta.alias.table.sql
+--                  ^^^^^ meta.table-name.sql
 
 -- <joined table> ::= INNER JOIN <table name> AS <alias>
 INNER JOIN tbl_name AS alias
@@ -413,7 +413,7 @@ INNER JOIN tbl_name AS alias
 --    ^^^^ keyword.other.sql
 --         ^^^^^^^^ meta.table-name.sql
 --                  ^^ keyword.operator.assignment.as.sql
---                     ^^^^^ meta.alias.table.sql
+--                     ^^^^^ meta.table-name.sql
 
 -- <joined table> ::= INNER JOIN <table name> PARTITION ( ) <alias>
 INNER JOIN tbl_name PARTITION () alias
@@ -425,7 +425,7 @@ INNER JOIN tbl_name PARTITION () alias
 --                            ^^ meta.group.partitions.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ punctuation.section.group.end.sql
---                               ^^^^^ meta.alias.table.sql
+--                               ^^^^^ meta.table-name.sql
 
 -- <joined table> ::= INNER JOIN <table name> PARTITION ( ) AS <alias>
 INNER JOIN tbl_name PARTITION () AS alias
@@ -438,7 +438,7 @@ INNER JOIN tbl_name PARTITION () AS alias
 --                            ^ punctuation.section.group.begin.sql
 --                             ^ punctuation.section.group.end.sql
 --                               ^^ keyword.operator.assignment.as.sql
---                                  ^^^^^ meta.alias.table.sql
+--                                  ^^^^^ meta.table-name.sql
 
 -- <joined table> ::= INNER JOIN <table name> FOR SYSTEM_TIME ALL <alias>
 INNER JOIN tbl_name FOR SYSTEM_TIME ALL alias
@@ -449,7 +449,7 @@ INNER JOIN tbl_name FOR SYSTEM_TIME ALL alias
 --                  ^^^ keyword.other.sql
 --                      ^^^^^^^^^^^ keyword.other.sql
 --                                  ^^^ constant.other.sql
---                                      ^^^^^ meta.alias.table.sql
+--                                      ^^^^^ meta.table-name.sql
 
 -- <joined table> ::= INNER JOIN <table name> FOR SYSTEM_TIME AS OF <expression> <alias>
 INNER JOIN tbl_name FOR SYSTEM_TIME AS OF 20341 alias
@@ -462,7 +462,7 @@ INNER JOIN tbl_name FOR SYSTEM_TIME AS OF 20341 alias
 --                                  ^^ keyword.operator.assignment.as.sql
 --                                     ^^ keyword.operator.comparison.sql
 --                                        ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                              ^^^^^ meta.alias.table.sql
+--                                              ^^^^^ meta.table-name.sql
 
 -- <joined table> ::= INNER JOIN <table name> FOR SYSTEM_TIME FROM <expression> TO <expression>
 --   <alias>
@@ -477,7 +477,7 @@ INNER JOIN tbl_name FOR SYSTEM_TIME FROM 20341 TO 423204 alias
 --                                       ^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                             ^^ keyword.operator.comparison.sql
 --                                                ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                       ^^^^^ meta.alias.table.sql
+--                                                       ^^^^^ meta.table-name.sql
 
 -- <joined table> ::= INNER JOIN <table subquery> <alias> <index hint>
 INNER JOIN (SELECT * FROM tbl_name) alias USE KEY bar
@@ -495,7 +495,7 @@ INNER JOIN (SELECT * FROM tbl_name) alias USE KEY bar
 --                   ^^^^ keyword.other.sql
 --                        ^^^^^^^^ meta.table-name.sql
 --                                ^ punctuation.section.group.end.sql
---                                  ^^^^^ meta.alias.table.sql
+--                                  ^^^^^ meta.table-name.sql
 --                                        ^^^ keyword.other.sql
 --                                            ^^^ keyword.other.noun.sql
 --                                                ^^^ meta.column-name.sql
@@ -526,7 +526,7 @@ INNER JOIN (SELECT * FROM tbl_name) PARTITION (part1, part2, part3) alias
 --                                                         ^ punctuation.separator.sequence.sql
 --                                                           ^^^^^ meta.partition-name.sql
 --                                                                ^ punctuation.section.group.end.sql
---                                                                  ^^^^^ meta.alias.table.sql
+--                                                                  ^^^^^ meta.table-name.sql
 
 -- <joined table> ::= INNER JOIN <escaped table reference>
 INNER JOIN {OJ tbl_name LEFT OUTER JOIN other1 other2 ON TRUE}
@@ -542,7 +542,7 @@ INNER JOIN {OJ tbl_name LEFT OUTER JOIN other1 other2 ON TRUE}
 --                           ^^^^^ keyword.other.sql
 --                                 ^^^^ keyword.other.sql
 --                                      ^^^^^^ meta.table-name.sql
---                                             ^^^^^^ meta.alias.table.sql
+--                                             ^^^^^^ meta.table-name.sql
 --                                                    ^^ keyword.control.conditional.sql
 --                                                       ^^^^ constant.language.boolean.true.sql
 --                                                           ^ punctuation.section.braces.end.sql
@@ -601,7 +601,7 @@ INNER JOIN tbl_name alias USING (col1, col2)
 -- ^^ keyword.other.sql
 --    ^^^^ keyword.other.sql
 --         ^^^^^^^^ meta.table-name.sql
---                  ^^^^^ meta.alias.table.sql
+--                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
 --                              ^^^^^^^^^^^^ meta.group.sql
 --                              ^ punctuation.section.group.begin.sql
@@ -617,7 +617,7 @@ INNER JOIN tbl_name AS alias USING (col1, col2)
 --    ^^^^ keyword.other.sql
 --         ^^^^^^^^ meta.table-name.sql
 --                  ^^ keyword.operator.assignment.as.sql
---                     ^^^^^ meta.alias.table.sql
+--                     ^^^^^ meta.table-name.sql
 --                           ^^^^^ keyword.other.sql
 --                                 ^^^^^^^^^^^^ meta.group.sql
 --                                 ^ punctuation.section.group.begin.sql
@@ -874,18 +874,18 @@ SELECT INTERVAL '1-2' YEAR_MONTH + d, d - INTERVAL "1:30" MINUTE_SECOND 'x';
 --                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                         ^ - meta.statement
 --     ^^^^^^^^ storage.type.interval.sql
---              ^^^^^ string.quoted.single.sql - meta.alias
+--              ^^^^^ string.quoted.single.sql
 --              ^ punctuation.definition.string.begin.sql
 --                  ^ punctuation.definition.string.end.sql
 --                    ^^^^^^^^^^ keyword.other.unit.sql
 --                               ^ keyword.operator.arithmetic.sql
 --                                 ^ meta.column-name.sql
 --                                        ^^^^^^^^ storage.type.interval.sql
---                                                 ^^^^^^^^^^^^^^^^^^^^ - meta.alias
---                                                 ^ string.quoted.double.sql punctuation.definition.string.begin.sql
---                                                      ^ string.quoted.double.sql punctuation.definition.string.end.sql
+--                                                 ^^^^^^ string.quoted.double.sql
+--                                                 ^ punctuation.definition.string.begin.sql
+--                                                      ^ punctuation.definition.string.end.sql
 --                                                        ^^^^^^^^^^^^^ keyword.other.unit.sql
---                                                                      ^^^ meta.alias.column.sql
+--                                                                      ^^^ meta.column-name.sql
 
 -- <temporal interval> ::= INTERVAL <expression> <unit> (split over lines)
 SELECT DISTINCT INTERVAL
@@ -898,8 +898,8 @@ SELECT DISTINCT INTERVAL
 --  ^^^ meta.statement.select.sql meta.string.sql
 --     ^^^^ meta.statement.select.sql - meta.string
 --         ^ - meta.statement
---  ^^^ - meta.alias
---  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--  ^^^ string.quoted.single.sql
+--  ^ punctuation.definition.string.begin.sql
 --      ^^^ keyword.other.unit.sql
 
 -- <modulo operator> ::= %
@@ -1034,13 +1034,13 @@ SELECT a & '1' 'x', b | 2 'x', ~'3' y, a << c 'z', a && '5', 6 ^ c 'w';
 --                                                      ^^^ meta.statement.select.sql meta.string.sql
 --                                                         ^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                    ^ - meta.statement
---         ^^^ string.quoted.single.sql - meta.alias
---             ^^^ string.quoted.single.sql - meta.alias
---                        ^^^ meta.alias.column.sql
---                              ^^^ string.quoted.single.sql - meta.alias
---                                            ^^^ meta.alias.column.sql
---                                                      ^^^ string.quoted.single.sql - meta.alias
---                                                                 ^^^ meta.alias.column.sql
+--         ^^^ string.quoted.single.sql
+--             ^^^ string.quoted.single.sql
+--                        ^^^ meta.column-name.sql
+--                              ^^^ string.quoted.single.sql
+--                                            ^^^ meta.column-name.sql
+--                                                      ^^^ string.quoted.single.sql
+--                                                                 ^^^ meta.column-name.sql
 
 -- <function call> ::= INSERT ( ... ) | TRUNCATE ( ... ) | MOD ( ... ) | DEFAULT ( <column name> )
 --   (functions named like keywords); INTERVAL ( <n>, ... ) is the <interval function>
@@ -1324,7 +1324,7 @@ SELECT INTERVAL 1, a 'x', DATE_ADD(d, INTERVAL 2) FROM t;
 --                                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                                               ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                      ^ - meta.statement
---                   ^^^ meta.alias.column.sql
+--                   ^^^ meta.column-name.sql
 --                                              ^ punctuation.section.arguments.end.sql
 --                                                ^^^^ keyword.other.sql
 
@@ -1429,8 +1429,8 @@ SELECT CAST(t AT TIME ZONE '+00:00' AS DATETIME), CAST(at AT TIME ZONE INTERVAL 
 --                                                     ^^ meta.column-name.sql - keyword
 --                                                        ^^ keyword.other.sql
 --                                                                     ^^^^^^^^ storage.type.interval.sql
---                                                                                       ^^ keyword.operator.assignment.as.sql - meta.alias
---                                                                                          ^^^^^^^^ storage.type.sql - meta.alias
+--                                                                                       ^^ keyword.operator.assignment.as.sql
+--                                                                                          ^^^^^^^^ storage.type.sql
 
 -- <cast type> ::= CHAR [ ( <length> ) ] [ CHARACTER SET <character set name> | ASCII | UNICODE ]
 SELECT CAST(a AS CHAR ASCII), CAST(b AS CHAR(3) UNICODE) FROM t;
@@ -1499,8 +1499,8 @@ SELECT WEIGHT_STRING(a AS CHAR(4)), WEIGHT_STRING(b AS BINARY(2)) FROM t;
 --                                                                      ^ - meta.statement
 --     ^^^^^^^^^^^^^ support.function.sql
 --                     ^^ keyword.operator.assignment.as.sql
---                        ^^^^ storage.type.sql - meta.alias
---                                                     ^^^^^^ storage.type.sql - meta.alias
+--                        ^^^^ storage.type.sql
+--                                                     ^^^^^^ storage.type.sql
 --                                                                ^^^^ keyword.other.sql
 
 -- <odbc escape> ::= { <identifier> <expression> } (dates and times with d, t and ts)
@@ -2452,7 +2452,7 @@ ALTER PROCEDURE p USING (lib1, db.lib2 AS a);
 --                               ^ punctuation.accessor.dot.sql
 --                                ^^^^ meta.other-name.sql
 --                                     ^^ keyword.operator.assignment.as.sql
---                                        ^ meta.alias.library.sql
+--                                        ^ meta.other-name.sql
 --                                         ^ punctuation.section.group.end.sql
 --                                          ^ punctuation.terminator.statement.sql
 
@@ -2477,7 +2477,7 @@ USING (lib1 b)
 -- ^^ keyword.other.sql
 --    ^ punctuation.section.group.begin.sql
 --     ^^^^ meta.other-name.sql
---          ^ meta.alias.library.sql
+--          ^ meta.other-name.sql
 --           ^ punctuation.section.group.end.sql
 SQL SECURITY INVOKER;
 -- <- meta.statement.alter.sql meta.function.sql variable.parameter.sql - meta.group
@@ -2526,10 +2526,10 @@ ALTER PROCEDURE p USING (lib1 SELECT, lib2 AS FROM, WHERE);
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.statement.select
 --                                                        ^ - meta.statement - meta.function - meta.group
 --                       ^^^^ meta.other-name.sql
---                            ^^^^^^ keyword.other.sql - meta.alias
+--                            ^^^^^^ keyword.other.sql
 --                                    ^^^^ meta.other-name.sql
 --                                         ^^ keyword.operator.assignment.as.sql
---                                            ^^^^ keyword.other.sql - meta.alias
+--                                            ^^^^ keyword.other.sql
 --                                                  ^^^^^ keyword.other.sql - meta.other-name
 
 -- ----------------------------------------------------------------------------
@@ -8096,12 +8096,12 @@ USING (jslib.lib1 AS mylib, jslib.lib2 yourlib, lib3) AS $$ return mylib.f(n) $$
 --          ^ punctuation.accessor.dot.sql
 --           ^^^^ meta.other-name.sql
 --                ^^ keyword.operator.assignment.as.sql
---                   ^^^^^ meta.alias.library.sql
+--                   ^^^^^ meta.other-name.sql
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^^^^ meta.database-name.sql
 --                               ^ punctuation.accessor.dot.sql
 --                                ^^^^ meta.other-name.sql
---                                     ^^^^^^^ meta.alias.library.sql
+--                                     ^^^^^^^ meta.other-name.sql
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^^ meta.other-name.sql
 --                                                  ^ punctuation.section.group.end.sql
@@ -8884,7 +8884,7 @@ SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name
 --                                                                              ^ punctuation.section.arguments.end.sql
 --                                                                                ^^^^ keyword.other.sql
 --                                                                                     ^^^^^^ meta.table-name.sql
---                                                                                            ^ meta.alias.table.sql
+--                                                                                            ^ meta.table-name.sql
 --                                                                                              ^^^^^ keyword.other.sql
 --                                                                                                    ^ meta.table-name.sql
 --                                                                                                     ^ punctuation.accessor.dot.sql
@@ -8902,7 +8902,7 @@ FROM customers AS c;
 -- ^ keyword.other.sql
 --   ^^^^^^^^^ meta.table-name.sql
 --             ^^ keyword.operator.assignment.as.sql
---                ^ meta.alias.table.sql
+--                ^ meta.table-name.sql
 --                 ^ punctuation.terminator.statement.sql
 
 -- CREATE JSON DUALITY (incomplete)
@@ -17251,7 +17251,7 @@ DELETE FROM t AS a PARTITION (p0, p1) WHERE a.x = 1;
 --                           ^^^^^^^^ meta.statement.delete.sql meta.group.partitions.sql
 --                                   ^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.group.partitions
 --                                                 ^ - meta.statement
---               ^ meta.alias.table.sql
+--               ^ meta.table-name.sql
 --                 ^^^^^^^^^ keyword.other.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^ meta.partition-name.sql
@@ -19793,7 +19793,7 @@ HANDLER db.t OPEN AS h;
 --         ^ meta.table-name.sql
 --           ^^^^ keyword.other.verb.sql
 --                ^^ keyword.operator.assignment.as.sql
---                   ^ meta.alias.table.sql
+--                   ^ meta.table-name.sql
 HANDLER t OPEN
 -- <- meta.statement.handler.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^ meta.statement.handler.sql
@@ -19801,7 +19801,7 @@ HANDLER t OPEN
 -- <- meta.statement.handler.sql
 -- ^^ meta.statement.handler.sql
 --   ^ - meta.statement
---  ^ meta.alias.table.sql
+--  ^ meta.table-name.sql
 
 -- HANDLER <table name> READ <index name> { = | <= | >= | < | > } ( <expression> [ , ... ] ) [ WHERE <expression> ] [ LIMIT ... ]
 HANDLER h READ idx >= (1, 'a') WHERE x > 0 LIMIT 1;
@@ -20183,7 +20183,7 @@ INSERT INTO t (a, b) VALUES (1, 2) AS new (x, y) ON DUPLICATE KEY UPDATE a = x;
 --                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                               ^ punctuation.section.group.end.sql
 --                                 ^^ keyword.operator.assignment.as.sql
---                                    ^^^ meta.alias.column.sql
+--                                    ^^^ meta.column-name.sql
 --                                        ^ punctuation.section.group.begin.sql
 --                                         ^ meta.column-name.sql
 --                                          ^ punctuation.separator.sequence.sql
@@ -20216,7 +20216,7 @@ INSERT INTO t VALUES (1, 2) AS new ON DUPLICATE KEY UPDATE a = new.a;
 --                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                        ^ punctuation.section.group.end.sql
 --                          ^^ keyword.operator.assignment.as.sql
---                             ^^^ meta.alias.column.sql
+--                             ^^^ meta.column-name.sql
 --                                 ^^ keyword.other.sql
 --                                    ^^^^^^^^^ keyword.other.sql
 --                                              ^^^ keyword.other.sql
@@ -21455,7 +21455,7 @@ LOCK TABLES `some_table` WRITE;
 SELECT * FROM t
 -- <- meta.statement.select.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.lock
---            ^ meta.table-name.sql - meta.alias
+--            ^ meta.table-name.sql
 LOCK TABLES t READ;
 -- <- meta.statement.lock.sql keyword.other.verb.sql - meta.statement.select
 -- ^^^^^^^^^^^^^^^ meta.statement.lock.sql - meta.statement.select
@@ -21486,12 +21486,12 @@ LOCK TABLES t1 a READ, t2 AS b LOW_PRIORITY WRITE;
 -- ^ keyword.other.verb.sql
 --   ^^^^^^ keyword.other.noun.sql
 --          ^^ meta.table-name.sql
---             ^ meta.alias.table.sql
+--             ^ meta.table-name.sql
 --               ^^^^ constant.language.lock-type.mysql
 --                   ^ punctuation.separator.sequence.sql
 --                     ^^ meta.table-name.sql
 --                        ^^ keyword.operator.assignment.as.sql
---                           ^ meta.alias.table.sql
+--                           ^ meta.table-name.sql
 --                             ^^^^^^^^^^^^ storage.modifier.mysql
 --                                          ^^^^^ constant.language.lock-type.mysql
 --                                               ^ punctuation.terminator.statement.sql
@@ -22661,7 +22661,7 @@ USING a
 -- <- meta.statement.select.sql meta.group.sql punctuation.section.group.end.sql
 -- ^^^^^^^^ meta.statement.select.sql
 -- ^ keyword.operator.assignment.as.sql
---   ^^^^^^ meta.alias.column.sql
+--   ^^^^^^ meta.column-name.sql
 
 -- <bracketed comment> ::= /* <comment character> ... */
 /*
@@ -22704,7 +22704,7 @@ SELECT  *,
 --       ^ punctuation.accessor.dot.sql
 --        ^^ meta.column-name.sql
 --           ^^ keyword.operator.assignment.as.sql
---              ^^^^^^^^^^^ meta.alias.column
+--              ^^^^^^^^^^^ meta.column-name
 FROM    foo
 -- <- meta.statement.select.sql keyword.other.sql
 -- ^^^^^^^^ meta.statement.select.sql
@@ -22944,11 +22944,11 @@ SELECT a LIKE p ESCAPE '!' 'x', b LIKE c 'y', d LIKE CONCAT('%', e) ESCAPE '|' F
 --            ^ meta.column-name.sql
 --              ^^^^^^ keyword.operator.comparison.sql
 --                      ^ string.quoted.single.sql constant.character.escape.sql
---                          ^ meta.alias.column.sql
+--                          ^ meta.column-name.sql
 --                            ^ punctuation.separator.sequence.sql
 --                                ^^^^ keyword.operator.comparison.sql
 --                                     ^ meta.column-name.sql
---                                        ^ meta.alias.column.sql
+--                                        ^ meta.column-name.sql
 --                                                                  ^^^^^^ keyword.operator.comparison.sql
 --                                                                          ^ string.quoted.single.sql constant.character.escape.sql
 --                                                                             ^^^^ keyword.other.sql
@@ -23043,12 +23043,12 @@ SELECT a LIKE CONCAT('%', LCASE('B\_'), UCASE("C%")) 'd', e LIKE IFNULL(f, Lower
 --                                ^^ string.quoted.single.sql constant.character.escape.sql
 --                                      ^^^^^ support.function.sql
 --                                              ^ string.quoted.double.sql constant.other.wildcard.percent.sql
---                                                   ^^^ meta.alias.column.sql - string
+--                                                   ^^^ meta.column-name.sql - string
 --                                                               ^^^^^^ support.function.sql
 --                                                                      ^ meta.column-name.sql
 --                                                                         ^^^^^ support.function.string.sql
 --                                                                                 ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
---                                                                                      ^^^ meta.alias.column.sql - string
+--                                                                                      ^^^ meta.column-name.sql - string
 --                                                                                                  ^^^^^^^^^ support.function.sql
 --                                                                                                             ^ string.quoted.single.sql constant.other.wildcard.percent.sql
 --                                                                                                                 ^^^^^ support.function.string.sql
@@ -23117,9 +23117,9 @@ SELECT a LIKE 'b%' "c_" 'd%' AS e, f LIKE "g%" 'h_', i LIKE j 'k' FROM t;
 --                                                                      ^ - meta.statement
 --                   ^ string.quoted.double.sql constant.other.wildcard.underscore.sql
 --                        ^ string.quoted.single.sql constant.other.wildcard.percent.sql
---                              ^ meta.alias.column.sql
+--                              ^ meta.column-name.sql
 --                                               ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
---                                                            ^^^ meta.alias.column.sql - string
+--                                                            ^^^ meta.column-name.sql - string
 
 -- <like predicate> with double quoted string literals and other <escape character>s than ! # $ ^ | ~
 SELECT a LIKE "b/_%/""/_" ESCAPE "/", c LIKE "@%d_" 'e@_' ESCAPE '@', f LIKE "!_h$%" ESCAPE "!", g LIKE "/%" ESCAPE '=' FROM t;
@@ -23305,9 +23305,9 @@ SELECT a LIKE 'x' ESCAPE "", b FROM t;
 --                         ^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                                   ^ - meta.statement
 --                ^^^^^^ keyword.operator.comparison.sql
---                       ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
---                        ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
---                           ^ meta.column-name.sql - meta.alias
+--                       ^ string.quoted.double.sql punctuation.definition.string.begin.sql
+--                        ^ string.quoted.double.sql punctuation.definition.string.end.sql
+--                           ^ meta.column-name.sql
 --                             ^^^^ keyword.other.sql
 
 -- <similar predicate> keeps the <string literal> escapes of MySQL
@@ -23375,21 +23375,21 @@ SELECT a LIKE "x\_%" AS b, c NOT LIKE "y""z_" FROM t;
 --                                           ^^^^^^^ meta.statement.select.sql - meta.string
 --                                                  ^ - meta.statement
 --       ^^^^ keyword.operator.comparison.sql
---            ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--            ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --             ^ string.quoted.double.sql
 --              ^^ string.quoted.double.sql constant.character.escape.sql
 --                ^ string.quoted.double.sql constant.other.wildcard.percent.sql
---                 ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--                 ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                   ^^ keyword.operator.assignment.as.sql
---                      ^ meta.alias.column.sql
+--                      ^ meta.column-name.sql
 --                           ^^^ keyword.operator.logical.sql
 --                               ^^^^ keyword.operator.comparison.sql
---                                    ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--                                    ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                                     ^ string.quoted.double.sql
 --                                      ^^ string.quoted.double.sql constant.character.escape.sql
 --                                        ^ string.quoted.double.sql
 --                                         ^ string.quoted.double.sql constant.other.wildcard.underscore.sql
---                                          ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--                                          ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                                            ^^^^ keyword.other.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
@@ -23411,29 +23411,29 @@ SELECT a LIKE "x" ESCAPE "!", b LIKE "y" ESCAPE '\\', c LIKE "z" ESCAPE "\\" FRO
 --                                                                          ^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                                 ^ - meta.statement
 --       ^^^^ keyword.operator.comparison.sql
---            ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--            ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --             ^ string.quoted.double.sql
---              ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--              ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                ^^^^^^ keyword.operator.comparison.sql
---                       ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--                       ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                        ^ string.quoted.double.sql constant.character.escape.sql
---                         ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--                         ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                              ^^^^ keyword.operator.comparison.sql
---                                   ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--                                   ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                                    ^ string.quoted.double.sql
---                                     ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--                                     ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                                       ^^^^^^ keyword.operator.comparison.sql
---                                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql - meta.alias
+--                                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                                               ^^ string.quoted.single.sql constant.character.escape.sql
---                                                 ^ string.quoted.single.sql punctuation.definition.string.end.sql - meta.alias
+--                                                 ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                      ^^^^ keyword.operator.comparison.sql
---                                                           ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--                                                           ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                                                            ^ string.quoted.double.sql
---                                                             ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--                                                             ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                                                               ^^^^^^ keyword.operator.comparison.sql
---                                                                      ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--                                                                      ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                                                                       ^^ string.quoted.double.sql constant.character.escape.sql
---                                                                         ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--                                                                         ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                                                                           ^^^^ keyword.other.sql
 --                                                                                 ^ punctuation.terminator.statement.sql
 
@@ -23451,9 +23451,9 @@ SELECT a LIKE 'x!%' ESCAPE "!" FROM t;
 --             ^ string.quoted.single.sql
 --                ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                  ^^^^^^ keyword.operator.comparison.sql
---                         ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--                         ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                          ^ string.quoted.double.sql constant.character.escape.sql
---                           ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--                           ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                             ^^^^ keyword.other.sql
 --                                   ^ punctuation.terminator.statement.sql
 
@@ -23487,7 +23487,7 @@ SELECT a LIKE "x" ESCAPE /* c */ "!" FROM t;
 --                                         ^ - meta.statement
 --                ^^^^^^ keyword.operator.comparison.sql
 --                       ^^^^^^^ comment.block.sql
---                               ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--                               ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                                ^ string.quoted.double.sql constant.character.escape.sql
 --                                 ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                                   ^^^^ keyword.other.sql
@@ -23502,7 +23502,7 @@ SELECT a LIKE "x" ESCAPE "!" "y" FROM t;
 --                          ^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                                     ^ - meta.statement
 --                        ^ string.quoted.double.sql constant.character.escape.sql
---                           ^^^ meta.alias.column.sql
+--                           ^^^ meta.column-name.sql
 --                               ^^^^ keyword.other.sql
 
 -- <like predicate> with <comment> introducers in a double quoted <pattern>
@@ -23672,7 +23672,7 @@ SELECT * FROM (VALUES ROW(1,2,3),ROW(4,5,6),ROW(7,8,9)) AS t
 --                                                   ^ punctuation.section.group.end.sql
 --                                                    ^ punctuation.section.group.end.sql
 --                                                      ^^ keyword.operator.assignment.as.sql
---                                                         ^ meta.alias.table.sql
+--                                                         ^ meta.table-name.sql
     INTO OUTFILE '/tmp/select-values.txt';
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
@@ -23735,7 +23735,7 @@ SELECT * FROM (VALUES ROW(2,4,8)) AS t INTO @x,@y,@z;
 --                             ^ punctuation.section.group.end.sql
 --                              ^ punctuation.section.group.end.sql
 --                                ^^ keyword.operator.assignment.as.sql
---                                   ^ meta.alias.table.sql
+--                                   ^ meta.table-name.sql
 --                                     ^^^^ keyword.other.sql
 --                                          ^^ variable.other.sql
 --                                          ^ punctuation.definition.variable.sql
@@ -23774,7 +23774,7 @@ SELECT * FROM (VALUES ROW(2,4,8)) AS t(a,b,c) INTO @x,@y,@z;
 --                             ^ punctuation.section.group.end.sql
 --                              ^ punctuation.section.group.end.sql
 --                                ^^ keyword.operator.assignment.as.sql
---                                   ^ meta.alias.table.sql
+--                                   ^ meta.table-name.sql
 --                                    ^ punctuation.section.group.begin.sql
 --                                     ^ meta.column-name.sql
 --                                      ^ punctuation.separator.sequence.sql
@@ -23848,7 +23848,7 @@ FROM
 --              ^^^^^^ meta.column-name.sql
 --                    ^ punctuation.section.arguments.end.sql
 --                      ^^ keyword.operator.assignment.as.sql
---                         ^^^^^^ meta.alias.column.sql
+--                         ^^^^^^ meta.column-name.sql
       FROM all_sales
 -- <- meta.statement.select.sql meta.group.sql meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
@@ -23871,7 +23871,7 @@ FROM
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^ meta.statement.select.sql
 --  ^^ keyword.operator.assignment.as.sql
---     ^^^^^^^^ meta.alias.table.sql
+--     ^^^^^^^^ meta.table-name.sql
 --             ^ punctuation.separator.sequence.sql
     -- find customer, reusing cached maximum size
     LATERAL
@@ -23924,7 +23924,7 @@ FROM
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                      ^ - meta.statement
 --  ^^ keyword.operator.assignment.as.sql
---     ^^^^^^^^^^^^^^^^^ meta.alias.table.sql
+--     ^^^^^^^^^^^^^^^^^ meta.table-name.sql
 --                      ^ punctuation.terminator.statement.sql
 
 -- SELECT <select list> FROM <table name> LEFT JOIN LATERAL ( <query expression> ) (with comments)
@@ -24203,7 +24203,7 @@ from
 -- ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --    ^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --   ^ punctuation.section.arguments.end.sql
---     ^^^ meta.alias.table.sql - meta.column-name
+--     ^^^ meta.table-name.sql - meta.column-name
 left join another_table.id = ids.id;
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -24783,7 +24783,7 @@ SELECT * FROM t PARTITION (p1) AS a USE INDEX (i1) FORCE KEY FOR JOIN (i2);
 --                         ^^ meta.partition-name.sql
 --                           ^ punctuation.section.group.end.sql
 --                             ^^ keyword.operator.assignment.as.sql
---                                ^ meta.alias.table.sql
+--                                ^ meta.table-name.sql
 --                                  ^^^ keyword.other.sql
 --                                      ^^^^^ keyword.other.noun.sql
 --                                            ^ punctuation.section.sequence.begin.sql
@@ -24832,7 +24832,7 @@ SELECT * FROM t1 AS a, LATERAL (SELECT * FROM t2 WHERE t2.id = a.id) AS b (x, y)
 --       ^^^^ keyword.other.sql
 --            ^^ meta.table-name.sql
 --               ^^ keyword.operator.assignment.as.sql
---                  ^ meta.alias.table.sql
+--                  ^ meta.table-name.sql
 --                   ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^ keyword.other.sql
 --                             ^ punctuation.section.group.begin.sql
@@ -24850,7 +24850,7 @@ SELECT * FROM t1 AS a, LATERAL (SELECT * FROM t2 WHERE t2.id = a.id) AS b (x, y)
 --                                                               ^^ meta.column-name.sql
 --                                                                 ^ punctuation.section.group.end.sql
 --                                                                   ^^ keyword.operator.assignment.as.sql
---                                                                      ^ meta.alias.table.sql
+--                                                                      ^ meta.table-name.sql
 --                                                                        ^ punctuation.section.group.begin.sql
 --                                                                         ^ meta.column-name.sql
 --                                                                          ^ punctuation.separator.sequence.sql
@@ -25922,7 +25922,7 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (rn FOR ORDINALITY, NESTED PATH '$.b[
 --                                                                                                          ^ punctuation.section.group.end.sql
 --                                                                                                           ^ punctuation.section.arguments.end.sql
 --                                                                                                             ^^ keyword.operator.assignment.as.sql
---                                                                                                                ^^ meta.alias.table.sql - meta.alias.column
+--                                                                                                                ^^ meta.table-name.sql - meta.column-name
 --                                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM JSON_TABLE ( <expression> , <json path> COLUMNS (
@@ -26052,7 +26052,7 @@ SELECT * FROM JSON_TABLE(j, '$[*]' COLUMNS (NESTED PATH '$.c' COLUMNS
 --                  ^ punctuation.section.group.end.sql
 --                   ^ punctuation.section.arguments.end.sql
 --                     ^^ keyword.operator.assignment.as.sql
---                        ^^ meta.alias.table.sql - meta.alias.column
+--                        ^^ meta.table-name.sql - meta.column-name
 --                          ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM JSON_TABLE ( <expression> , <json path> <json table columns clause> ) AS <string literal>  (no table alias)
@@ -26071,7 +26071,7 @@ SELECT * FROM JSON_TABLE(j, '$' COLUMNS (a INT PATH '$')) AS 'jt';
 --                                                           ^^^^ meta.statement.select.sql meta.string.sql
 --                                                               ^ - meta.statement - meta.string
 --                                                        ^^ keyword.operator.assignment.as.sql
---                                                           ^^^^ string.quoted.single.sql - meta.alias - punctuation.definition.identifier
+--                                                           ^^^^ string.quoted.single.sql - punctuation.definition.identifier
 
 -- SELECT <quoted database name> . <quoted function name> ( 1 )
 SELECT `db`.`f`(1);
@@ -26094,7 +26094,7 @@ SELECT `a``b` AS 'x\'y''z' FROM 't';
 --     ^^^^^^ meta.column-name.sql
 --       ^^ constant.character.escape.sql
 --          ^ punctuation.definition.identifier.end.sql
---               ^^^^^^^^^ meta.alias.column.sql
+--               ^^^^^^^^^ meta.column-name.sql
 --               ^ punctuation.definition.identifier.begin.sql
 --                 ^^ constant.character.escape.sql
 --                    ^^ constant.character.escape.sql
@@ -26106,12 +26106,12 @@ SELECT a AS "x\"y""z", b FROM t;
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                             ^ - meta.statement
---          ^^^^^^^^^ meta.alias.column.sql
+--          ^^^^^^^^^ meta.column-name.sql
 --          ^ punctuation.definition.identifier.begin.sql
 --            ^^ constant.character.escape.sql
 --               ^^ constant.character.escape.sql
 --                  ^ punctuation.definition.identifier.end.sql
---                     ^ meta.column-name.sql - meta.alias - string
+--                     ^ meta.column-name.sql - string
 
 -- SELECT <column name> <operator> <column name> , ... , <column name>
 SELECT a REGEXP b, a NOT RLIKE b, a XOR b, a SOUNDS LIKE b, @a := b, sounds;
@@ -26133,14 +26133,14 @@ SELECT b 'y', a.b "q", `c` 'z\'s', d e, f 'g' FROM t WHERE a = 'n';
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                                                             ^^^ meta.statement.select.sql meta.string.sql
 --                                                                ^ - meta.statement
---       ^^^ meta.alias.column.sql - string
---                ^^^ meta.alias.column.sql - string
---                         ^^^^^^ meta.alias.column.sql - string
+--       ^^^ meta.column-name.sql - string
+--                ^^^ meta.column-name.sql - string
+--                         ^^^^^^ meta.column-name.sql - string
 --                           ^^ constant.character.escape.sql
---                                 ^ meta.column-name.sql - meta.alias
+--                                 ^ meta.column-name.sql
 --                                   ^ meta.column-name.sql
---                                        ^^^ meta.alias.column.sql - string
---                                                             ^^^ string.quoted.single.sql - meta.alias
+--                                        ^^^ meta.column-name.sql - string
+--                                                             ^^^ string.quoted.single.sql
 
 -- SELECT <expression> <string quoted column alias> , ...
 SELECT COUNT(*) 'n', 1 'one', (1) 'g', NULL 'nil', @v 'v', CASE a WHEN 'w' THEN 'x' END 'c';
@@ -26156,14 +26156,14 @@ SELECT COUNT(*) 'n', 1 'one', (1) 'g', NULL 'nil', @v 'v', CASE a WHEN 'w' THEN 
 --                                                                              ^^^ meta.statement.select.sql meta.string.sql
 --                                                                                 ^^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                                         ^ - meta.statement
---              ^^^ meta.alias.column.sql - string
---                     ^^^^^ meta.alias.column.sql - string
---                                ^^^ meta.alias.column.sql - string
---                                          ^^^^^ meta.alias.column.sql - string
---                                                    ^^^ meta.alias.column.sql - string
---                                                                     ^^^ string.quoted.single.sql - meta.alias
---                                                                              ^^^ string.quoted.single.sql - meta.alias
---                                                                                      ^^^ meta.alias.column.sql - string
+--              ^^^ meta.column-name.sql - string
+--                     ^^^^^ meta.column-name.sql - string
+--                                ^^^ meta.column-name.sql - string
+--                                          ^^^^^ meta.column-name.sql - string
+--                                                    ^^^ meta.column-name.sql - string
+--                                                                     ^^^ string.quoted.single.sql
+--                                                                              ^^^ string.quoted.single.sql
+--                                                                                      ^^^ meta.column-name.sql - string
 
 -- SELECT <expression> <operator> <string literal> <string quoted column alias> , ...
 SELECT a + 'b' + c 'd', a = 'e', a REGEXP 'f', a RLIKE 'g', a XOR 'h', a AND NOT 'i', @a := 'j', a || "k";
@@ -26185,19 +26185,19 @@ SELECT a + 'b' + c 'd', a = 'e', a REGEXP 'f', a RLIKE 'g', a XOR 'h', a AND NOT
 --                                                                                             ^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                                                    ^^^ meta.statement.select.sql meta.string.sql
 --                                                                                                       ^ - meta.statement
---         ^^^ string.quoted.single.sql - meta.alias
---                 ^^^ meta.alias.column.sql - string
---                          ^^^ string.quoted.single.sql - meta.alias
+--         ^^^ string.quoted.single.sql
+--                 ^^^ meta.column-name.sql - string
+--                          ^^^ string.quoted.single.sql
 --                                 ^^^^^^ keyword.operator.comparison.sql
---                                        ^^^ string.quoted.single.sql - meta.alias
+--                                        ^^^ string.quoted.single.sql
 --                                               ^^^^^ keyword.operator.comparison.sql
---                                                     ^^^ string.quoted.single.sql - meta.alias
+--                                                     ^^^ string.quoted.single.sql
 --                                                            ^^^ keyword.operator.logical.sql
---                                                                ^^^ string.quoted.single.sql - meta.alias
---                                                                               ^^^ string.quoted.single.sql - meta.alias
+--                                                                ^^^ string.quoted.single.sql
+--                                                                               ^^^ string.quoted.single.sql
 --                                                                                       ^^ keyword.operator.assignment.sql
---                                                                                          ^^^ string.quoted.single.sql - meta.alias
---                                                                                                    ^^^ string.quoted.double.sql - meta.alias
+--                                                                                          ^^^ string.quoted.single.sql
+--                                                                                                    ^^^ string.quoted.double.sql
 
 -- SELECT <predicate> <string quoted column alias> , ... (adjacent strings are one literal)
 SELECT a LIKE 'b' 'c', a SOUNDS LIKE 'd', a IN ('e') 'f', a BETWEEN 'g' AND 'h', a IS NULL 'i', a DIV 'j', a->'$.k' 'l';
@@ -26223,24 +26223,24 @@ SELECT a LIKE 'b' 'c', a SOUNDS LIKE 'd', a IN ('e') 'f', a BETWEEN 'g' AND 'h',
 --                                                                                                                 ^^^^ meta.statement.select.sql - meta.string
 --                                                                                                                     ^ - meta.statement
 --            ^^^ string.quoted.single.sql
---                ^^^ string.quoted.single.sql - meta.alias
+--                ^^^ string.quoted.single.sql
 --                       ^^^^^^ keyword.operator.comparison.sql
---                                   ^^^ string.quoted.single.sql - meta.alias
---                                              ^^^ string.quoted.single.sql - meta.alias
+--                                   ^^^ string.quoted.single.sql
+--                                              ^^^ string.quoted.single.sql
 --                                                  ^^^^^^^^^^^^^^^^ - meta.json-accessor
---                                                   ^^^ meta.alias.column.sql - string
---                                                                  ^^^ string.quoted.single.sql - meta.json-accessor - meta.alias
+--                                                   ^^^ meta.column-name.sql - string
+--                                                                  ^^^ string.quoted.single.sql - meta.json-accessor
 --                                                                     ^^^^^ - meta.json-accessor
---                                                                          ^^^ string.quoted.single.sql - meta.json-accessor - meta.alias
+--                                                                          ^^^ string.quoted.single.sql - meta.json-accessor
 --                                                                             ^^^^^^^^^^^^^^^^^^^^^^^ - meta.json-accessor
---                                                                                         ^^^ meta.alias.column.sql - string
---                                                                                                    ^^^ string.quoted.single.sql - meta.json-accessor - meta.alias
+--                                                                                         ^^^ meta.column-name.sql - string
+--                                                                                                    ^^^ string.quoted.single.sql - meta.json-accessor
 --                                                                                                       ^^^^^ - meta.json-accessor
 --                                                                                                            ^ - meta.json-accessor
 --                                                                                                             ^^^ meta.json-accessor.mysql
 --                                                                                                                ^ - meta.json-accessor
 --                                                                                                                 ^^^^ - meta.json-accessor
---                                                                                                                  ^^^ meta.alias.column.sql - string
+--                                                                                                                  ^^^ meta.column-name.sql - string
 
 -- SELECT <string literal> <string literal> , ... (adjacent strings are one literal)
 SELECT 'a' 'b' "c", 'd' 'e', 'f' COLLATE utf8mb4_bin 'g', *;
@@ -26259,12 +26259,12 @@ SELECT 'a' 'b' "c", 'd' 'e', 'f' COLLATE utf8mb4_bin 'g', *;
 --                           ^^^ meta.statement.select.sql meta.string.sql
 --                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                                                         ^ - meta.statement
---     ^^^ string.quoted.single.sql - meta.alias
---         ^^^ string.quoted.single.sql - meta.alias
---             ^^^ string.quoted.double.sql - meta.alias
---                  ^^^ string.quoted.single.sql - meta.alias
---                      ^^^ string.quoted.single.sql - meta.alias
---                                                   ^^^ meta.alias.column.sql - string
+--     ^^^ string.quoted.single.sql
+--         ^^^ string.quoted.single.sql
+--             ^^^ string.quoted.double.sql
+--                  ^^^ string.quoted.single.sql
+--                      ^^^ string.quoted.single.sql
+--                                                   ^^^ meta.column-name.sql - string
 --                                                        ^ constant.other.wildcard.asterisk.sql
 
 -- SELECT <date literal> <string quoted column alias> , <character set introducer> <string literal> , ...
@@ -26286,17 +26286,17 @@ SELECT DATE '2020-01-01' , a, TIME '10:00', BINARY 'b', _utf8mb4 'c', _latin1"d"
 --                                                                                                ^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                                    ^ - meta.statement
 --     ^^^^ storage.type.sql
---          ^^^^^^^^^^^^ string.quoted.single.sql - meta.alias
+--          ^^^^^^^^^^^^ string.quoted.single.sql
 --                            ^^^^ storage.type.sql
---                                 ^^^^^^^ string.quoted.single.sql - meta.alias
---                                                 ^^^ string.quoted.single.sql - meta.alias
+--                                 ^^^^^^^ string.quoted.single.sql
+--                                                 ^^^ string.quoted.single.sql
 --                                                      ^^^^^^^^ storage.modifier.charset.sql
---                                                               ^^^ string.quoted.single.sql - meta.alias
+--                                                               ^^^ string.quoted.single.sql
 --                                                                    ^^^^^^^ storage.modifier.charset.sql
---                                                                           ^^^ string.quoted.double.sql - meta.alias
+--                                                                           ^^^ string.quoted.double.sql
 --                                                                                ^^^ meta.column-name.sql
---                                                                                    ^^^ meta.alias.column.sql - string
---                                                                                                 ^^^ meta.alias.column.sql - string
+--                                                                                    ^^^ meta.column-name.sql - string
+--                                                                                                 ^^^ meta.column-name.sql - string
 
 -- SELECT <select modifier> ... <string literal>
 SELECT DISTINCT 'a';
@@ -26305,7 +26305,7 @@ SELECT DISTINCT 'a';
 --              ^^^ meta.statement.select.sql meta.string.sql
 --                 ^ - meta.statement
 --     ^^^^^^^^ keyword.other.sql
---              ^^^ string.quoted.single.sql - meta.alias
+--              ^^^ string.quoted.single.sql
 SELECT ALL 'a', b;
 -- <- meta.statement.select.sql
 -- ^^^^^^^^ meta.statement.select.sql - meta.string
@@ -26313,7 +26313,7 @@ SELECT ALL 'a', b;
 --            ^^^ meta.statement.select.sql - meta.string
 --               ^ - meta.statement
 --     ^^^ keyword.other.sql
---         ^^^ string.quoted.single.sql - meta.alias
+--         ^^^ string.quoted.single.sql
 SELECT DISTINCTROW HIGH_PRIORITY STRAIGHT_JOIN SQL_NO_CACHE SQL_CALC_FOUND_ROWS 'a';
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
@@ -26324,21 +26324,21 @@ SELECT DISTINCTROW HIGH_PRIORITY STRAIGHT_JOIN SQL_NO_CACHE SQL_CALC_FOUND_ROWS 
 --                               ^^^^^^^^^^^^^ storage.modifier.mysql
 --                                             ^^^^^^^^^^^^ storage.modifier.mysql
 --                                                          ^^^^^^^^^^^^^^^^^^^ storage.modifier.mysql
---                                                                              ^^^ string.quoted.single.sql - meta.alias
+--                                                                              ^^^ string.quoted.single.sql
 
 -- SELECT <expression> <string quoted column alias> UNION SELECT <string literal> , <expression> <string quoted column alias> (split over lines)
 SELECT a
 -- <- meta.statement.select.sql
 -- ^^^^^ meta.statement.select.sql
---     ^ meta.column-name.sql - meta.alias
+--     ^ meta.column-name.sql
   'b',
 -- <- meta.statement.select.sql
 -- ^^^ meta.statement.select.sql
--- ^^ meta.alias.column.sql - string
+-- ^^ meta.column-name.sql - string
   'c'
 -- <- meta.statement.select.sql
 -- ^^ meta.statement.select.sql meta.string.sql
--- ^^ string.quoted.single.sql - meta.alias
+-- ^^ string.quoted.single.sql
 UNION SELECT 'd', (SELECT e 'f') 'g' FOR UPDATE;
 -- <- meta.statement.select.sql - meta.string
 -- ^^^^^^^^^^ meta.statement.select.sql - meta.string
@@ -26349,9 +26349,9 @@ UNION SELECT 'd', (SELECT e 'f') 'g' FOR UPDATE;
 --                             ^ meta.statement.select.sql meta.group.sql - meta.string
 --                              ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
 --                                             ^ - meta.statement
---           ^^^ string.quoted.single.sql - meta.alias
---                          ^^^ meta.alias.column.sql - string
---                               ^^^ meta.alias.column.sql - string
+--           ^^^ string.quoted.single.sql
+--                          ^^^ meta.column-name.sql - string
+--                               ^^^ meta.column-name.sql - string
 --                                   ^^^ keyword.other.sql
 --                                       ^^^^^^ keyword.other
 
@@ -26370,14 +26370,14 @@ SELECT -'a', b * 'c', _cp866 'e', _ucs2 'f', g & 'h';
 --                                               ^^^ meta.statement.select.sql meta.string.sql
 --                                                  ^ - meta.statement
 --     ^ keyword.operator.arithmetic.sql
---      ^^^ string.quoted.single.sql - meta.alias
+--      ^^^ string.quoted.single.sql
 --             ^ keyword.operator.arithmetic.sql - constant
---               ^^^ string.quoted.single.sql - meta.alias
+--               ^^^ string.quoted.single.sql
 --                    ^^^^^^ storage.modifier.charset.sql
---                           ^^^ string.quoted.single.sql - meta.alias
+--                           ^^^ string.quoted.single.sql
 --                                ^^^^^ storage.modifier.charset.sql
---                                      ^^^ string.quoted.single.sql - meta.alias
---                                               ^^^ string.quoted.single.sql - meta.alias
+--                                      ^^^ string.quoted.single.sql
+--                                               ^^^ string.quoted.single.sql
 
 -- CREATE VIEW <view name> AS SELECT <column name> <string quoted column alias>
 CREATE VIEW v AS SELECT a 'b';
@@ -26386,8 +26386,8 @@ CREATE VIEW v AS SELECT a 'b';
 --     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
 --               ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
 --                           ^ - meta.statement - meta.view
---                      ^ meta.column-name.sql - meta.alias
---                        ^^^ meta.alias.column.sql - string
+--                      ^ meta.column-name.sql
+--                        ^^^ meta.column-name.sql - string
 
 -- INSERT INTO <table name> SELECT <column name> <string quoted column alias> ON DUPLICATE KEY UPDATE <assignment list>
 INSERT INTO t SELECT a 'b' ON DUPLICATE KEY UPDATE c = 'd';
@@ -26397,8 +26397,8 @@ INSERT INTO t SELECT a 'b' ON DUPLICATE KEY UPDATE c = 'd';
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.string - meta.statement.select
 --                                                     ^^^ meta.statement.insert.sql meta.string.sql - meta.statement.select
 --                                                        ^ - meta.statement - meta.string
---                     ^^^ meta.alias.column.sql - string
---                                                     ^^^ string.quoted.single.sql - meta.alias
+--                     ^^^ meta.column-name.sql - string
+--                                                     ^^^ string.quoted.single.sql
 
 -- SELECT * FROM <qualified join> , <table name> (the list continues after a join)
 SELECT * FROM a JOIN b ON a.x = b.x, c;
@@ -26442,7 +26442,7 @@ SELECT * FROM t 5;
 -- <- meta.statement.select.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^ meta.statement.select.sql
 --               ^ - meta.statement
---              ^ constant.numeric.value.sql - meta.alias
+--              ^ constant.numeric.value.sql
 SET 5 = 1;
 -- <- meta.statement.set.sql keyword.other.verb.sql
 -- ^^^^^^ meta.statement.set.sql
@@ -26476,7 +26476,7 @@ SELECT a AS b $$
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^ meta.statement.select.sql
 --            ^^^ - meta
---          ^ meta.alias.column.sql
+--          ^ meta.column-name.sql
 --            ^^ punctuation.terminator.mysql
 SELECT * FROM t WHERE a = 1$$
 -- <- meta.statement.select.sql
@@ -26914,9 +26914,9 @@ SELECT a REGEXP CONCAT('^', b, LOWER('C+')) 'd', e RLIKE f 'g', REGEXP_LIKE(h, C
 --                             ^^^^^ support.function.string.sql
 --                                     ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
 --                                        ^ punctuation.section.arguments.end.sql
---                                          ^^^ meta.alias.column.sql - string
+--                                          ^^^ meta.column-name.sql - string
 --                                                       ^ meta.column-name.sql
---                                                         ^^^ meta.alias.column.sql - string
+--                                                         ^^^ meta.column-name.sql - string
 --                                                                             ^^^^^^ support.function.sql
 --                                                                                         ^ string.quoted.single.sql keyword.control.anchor.regexp.sql
 --                                                                                               ^ string.quoted.single.sql storage.modifier.mode.regexp.sql
@@ -26938,7 +26938,7 @@ SELECT a REGEXP 'b+' "c+" 'd+' AS e, f RLIKE "g+" 'h+' FROM t;
 --                                                           ^ - meta.statement
 --                     ^ string.quoted.double.sql keyword.operator.quantifier.regexp.sql
 --                          ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
---                                ^ meta.alias.column.sql
+--                                ^ meta.column-name.sql
 --                                                  ^ string.quoted.single.sql keyword.operator.quantifier.regexp.sql
 
 -- <regexp predicate> with BINARY and <character set introducer>s before the <pattern>
@@ -26962,7 +26962,7 @@ SELECT a REGEXP BINARY 'b+', c RLIKE _utf8mb4'd+', e REGEXP _latin1 "f+", g REGE
 --                                                                    ^ string.quoted.double.sql keyword.operator.quantifier.regexp.sql
 --                                                                                 ^^^^^^ storage.type.sql
 --                                                                                        ^ meta.column-name.sql
---                                                                                          ^^^ meta.alias.column.sql - string
+--                                                                                          ^^^ meta.column-name.sql - string
 
 -- REGEXP_LIKE ( <expression> , <pattern> [ , <match type> ] )
 SELECT REGEXP_LIKE(a, '^x+', 'ci'), regexp_like(lower(b), "y|z", "m") FROM t;
@@ -27429,7 +27429,7 @@ SELECT * FROM JSON_TABLE(j, '$' COLUMNS (NESTED PATH '$.b' COLUMNS)) AS jt; SELE
 --                                                                ^ punctuation.section.group.end.sql
 --                                                                 ^ punctuation.section.arguments.end.sql
 --                                                                   ^^ keyword.operator.assignment.as.sql
---                                                                      ^^ meta.alias.table.sql
+--                                                                      ^^ meta.table-name.sql
 --                                                                        ^ punctuation.terminator.statement.sql
 --                                                                          ^^^^^^ keyword.other.verb.sql
 --                                                                                 ^ meta.column-name.sql
@@ -27448,12 +27448,12 @@ SELECT * FROM t JOIN (SELECT 1, 2) AS x (a, b) ON a = b LEFT JOIN u v (c) ON c =
 --                                                                    ^^^ meta.statement.select.sql meta.group.sql
 --                                                                       ^^^^^^^^^ meta.statement.select.sql - meta.group
 --                                                                                ^ - meta.statement
---                                    ^ meta.alias.table.sql
+--                                    ^ meta.table-name.sql
 --                                       ^ meta.column-name.sql
 --                                          ^ meta.column-name.sql
 --                                             ^^ keyword.control.conditional.sql
 --                                                      ^^^^ keyword.other.sql
---                                                                  ^ meta.alias.table.sql
+--                                                                  ^ meta.table-name.sql
 --                                                                     ^ meta.column-name.sql
 --                                                                        ^^ keyword.control.conditional.sql
 --                                                                                ^ punctuation.terminator.statement.sql
@@ -27472,7 +27472,7 @@ SELECT * FROM (TABLE t) AS x WHERE a IN (TABLE u);
 --                                               ^ - meta.statement - meta.group
 --             ^^^^^ keyword.other.verb.sql
 --                   ^ meta.table-name.sql
---                         ^ meta.alias.table.sql
+--                         ^ meta.table-name.sql
 --                                       ^^^^^ keyword.other.verb.sql
 --                                             ^ meta.table-name.sql
 --                                               ^ punctuation.terminator.statement.sql
@@ -29125,11 +29125,11 @@ SHOW TABLES LIKE "x_%";
 --                    ^ - meta.statement - meta.string
 --   ^^^^^^ keyword.other.noun.sql
 --          ^^^^ keyword.operator.comparison.sql
---               ^ string.quoted.double.sql punctuation.definition.string.begin.sql - meta.alias
+--               ^ string.quoted.double.sql punctuation.definition.string.begin.sql
 --                ^ string.quoted.double.sql
 --                 ^ string.quoted.double.sql constant.other.wildcard.underscore.sql
 --                  ^ string.quoted.double.sql constant.other.wildcard.percent.sql
---                   ^ string.quoted.double.sql punctuation.definition.string.end.sql - meta.alias
+--                   ^ string.quoted.double.sql punctuation.definition.string.end.sql
 --                    ^ punctuation.terminator.statement.sql
 
 -- SHOW DATABASES

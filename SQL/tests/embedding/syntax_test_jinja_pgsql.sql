@@ -32,7 +32,7 @@ SELECT a FROM {% if x %} t {% endif %};
 --                                    ^ - meta.statement - meta.tag
 --            ^^^^^^^^^^ - meta.table-name
 --                       ^ meta.table-name.sql
---                         ^^^^^^^^^^^ - meta.table-name - meta.alias
+--                         ^^^^^^^^^^^ - meta.table-name
 
 -- template comment before a table name
 DELETE FROM {# c #} {{ t }};
@@ -106,13 +106,13 @@ SELECT a AS {{ b }}, t.{{ c }}, {{ t }}.a, count({{ a }}) AS n_{{ c }} FROM t;
 --                                                             ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                                                    ^^^^^^^ meta.statement.select.sql - meta.interpolation
 --                                                                           ^ - meta.statement
---          ^^^^^^^ meta.alias.column.sql
+--          ^^^^^^^ meta.column-name.sql
 --                 ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^ meta.column-name.sql
 --                            ^ punctuation.separator.sequence.sql
 --                                     ^ punctuation.accessor.dot.sql
 --                                                      ^ punctuation.section.arguments.end.sql
---                                                             ^^^^^^^ meta.alias.column.sql
+--                                                             ^^^^^^^ meta.column-name.sql
 --                                                                     ^^^^ keyword.other.sql
 
 -- outputs as joined tables and values of a <search condition>
@@ -141,7 +141,7 @@ SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN 
 --                   ^ punctuation.accessor.dot.sql
 --                    ^^^^^^^ meta.table-name.sql
 --                            ^^ keyword.operator.assignment.as.sql
---                               ^^^^^^^ meta.alias.table.sql
+--                               ^^^^^^^ meta.table-name.sql
 --                                       ^^^^ keyword.other.sql
 --                                            ^^^^^^^ meta.table-name.sql
 --                                                    ^^ keyword.control.conditional.sql
@@ -1657,7 +1657,7 @@ SELECT * FROM ROWS FROM ({{ f }}(1), g{{ e }}(2)) x;
 --                       ^^ support.function.sql
 --                                   ^ support.function.sql
 --                                    ^^ support.function.sql
---                                                ^ meta.alias.table.sql
+--                                                ^ meta.table-name.sql
 
 -- <insert statement> AS <table alias> ... RETURNING WITH ( OLD AS <table alias> ) (interpolated names)
 INSERT INTO t AS {{ x }} (a) VALUES (1) RETURNING WITH (OLD AS {{ o }}) a;
@@ -1675,9 +1675,9 @@ INSERT INTO t AS {{ x }} (a) VALUES (1) RETURNING WITH (OLD AS {{ o }}) a;
 --                                                                    ^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql - meta.interpolation
 --                                                                     ^^ meta.statement.insert.sql - meta.group - meta.clause.with
 --                                                                       ^ - meta.statement
---               ^^ meta.alias.table.sql
+--               ^^ meta.table-name.sql
 --                       ^ punctuation.section.group.begin.sql
---                                                             ^^ meta.alias.table.sql
+--                                                             ^^ meta.table-name.sql
 
 -- MERGE INTO ONLY <table name> ... (interpolated table name)
 MERGE INTO ONLY {{ t }} USING u ON a = b WHEN MATCHED THEN DO NOTHING;

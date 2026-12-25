@@ -9197,7 +9197,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql
     - meta_prepend: true
     - match: (?={{single_quote}})
-      set: [column-alias-name-meta, maybe-single-quoted-identifier-part]
+      set: [column-name-meta, maybe-single-quoted-identifier-part]
 
   expect-cursor-name:
     # see <open statement>: [ GLOBAL ] <cursor name>

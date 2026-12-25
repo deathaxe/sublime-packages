@@ -4740,7 +4740,7 @@ SELECT a, count(*) AS n FROM t WHERE a IN (1, 2) GROUP BY a ORDER BY b ASC LIMIT
 --              ^ constant.other.wildcard.asterisk.sql
 --               ^ punctuation.section.arguments.end.sql
 --                 ^^ keyword.operator.assignment.as.sql
---                    ^ meta.alias.column.sql
+--                    ^ meta.column-name.sql
 --                      ^^^^ keyword.other.sql
 --                           ^ meta.table-name.sql
 --                             ^^^^^ keyword.other.sql

@@ -3540,7 +3540,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      push: [table-alias-name-meta, single-identifier]
+      push: [table-name-meta, single-identifier]
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
