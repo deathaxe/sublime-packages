@@ -3688,10 +3688,6 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-maybe-on-keyword
 
-  further-table-references:
-    - meta_prepend: true
-    - include: join-clauses
-
   pgsql-maybe-returning-with-clause:
     # <returning with clause> ::= RETURNING WITH ( { OLD | NEW } AS <table alias> [ , ... ] )
     # https://www.postgresql.org/docs/current/dml-returning.html
@@ -3724,6 +3720,10 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:using)\b
       scope: keyword.other.sql
+
+  further-table-references:
+    - meta_prepend: true
+    - include: join-clauses
 
   pgsql-inside-on-conflict-clause:
     - match: \b(?i:conflict)\b

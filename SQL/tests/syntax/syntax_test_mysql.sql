@@ -17528,6 +17528,56 @@ DELETE FROM t1, t2 USING t1 JOIN t2 ON t1.id = t2.id;
 --                                                ^^ meta.column-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
+-- DELETE <table name> , <table name> , <table name> FROM <table name> JOIN <table name> JOIN <table name> WHERE <expression> ;
+DELETE t, u, db.v FROM t JOIN u JOIN db.v WHERE a;
+-- <- meta.statement.delete.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                                               ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.table-name.sql
+--      ^ punctuation.separator.sequence.sql
+--        ^ meta.table-name.sql
+--         ^ punctuation.separator.sequence.sql
+--           ^^ meta.database-name.sql
+--             ^ punctuation.accessor.dot.sql
+--              ^ meta.table-name.sql
+--                ^^^^ keyword.other.sql
+--                     ^ meta.table-name.sql
+--                       ^^^^ keyword.other.sql
+--                            ^ meta.table-name.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^^ meta.database-name.sql
+--                                     ^ punctuation.accessor.dot.sql
+--                                      ^ meta.table-name.sql
+--                                        ^^^^^ keyword.other.sql
+--                                              ^ meta.column-name.sql
+--                                               ^ punctuation.terminator.statement.sql
+
+-- DELETE FROM <table name> WHERE <column name> ORDER BY <column name> , <column name> LIMIT <integer> RETURNING <column name> , <integer> * <column name> ;
+DELETE FROM t WHERE a ORDER BY b, c LIMIT 1 RETURNING d, 2 * e;
+-- <- meta.statement.delete.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                                                            ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^ keyword.other.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.sql
+--                  ^ meta.column-name.sql
+--                    ^^^^^ keyword.other.sql
+--                          ^^ keyword.other.sql
+--                             ^ meta.column-name.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^ meta.column-name.sql
+--                                  ^^^^^ keyword.other.sql
+--                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                          ^^^^^^^^^ keyword.other.sql
+--                                                    ^ meta.column-name.sql
+--                                                     ^ punctuation.separator.sequence.sql
+--                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                         ^ keyword.operator.arithmetic.sql
+--                                                           ^ meta.column-name.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
 -- DELETE FROM <table name> WHERE <column name> = <integer> RETURNING * ;
 DELETE FROM t WHERE a = 1 RETURNING *;
 -- <- meta.statement.delete.sql keyword.other.verb.sql
@@ -30318,6 +30368,56 @@ UPDATE t1, t2 SET t1.a = t2.a WHERE t1.id = t2.id;
 --                                            ^ punctuation.accessor.dot.sql
 --                                             ^^ meta.column-name.sql
 --                                               ^ punctuation.terminator.statement.sql
+
+-- UPDATE <table name> JOIN <table name> ON <condition> , ( <query expression> ) <table alias> SET <column name> = <expression> , <column name> = <expression> WHERE <expression> ORDER BY <column name> , <column name> ;
+UPDATE t JOIN u ON t.a = u.a, (SELECT 1 AS b) x SET t.b = x.b, c = 2 WHERE d ORDER BY e, f;
+-- <- meta.statement.update.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.group
+--                            ^ meta.statement.update.sql meta.group.sql - meta.statement.select
+--                             ^^^^^^^^^^^^^ meta.statement.update.sql meta.group.sql meta.statement.select.sql
+--                                          ^ meta.statement.update.sql meta.group.sql - meta.statement.select
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.group
+--                                                                                        ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.table-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^ keyword.control.conditional.sql
+--                 ^ meta.table-name.sql
+--                  ^ punctuation.accessor.dot.sql
+--                   ^ meta.column-name.sql
+--                     ^ keyword.operator.comparison.sql
+--                       ^ meta.table-name.sql
+--                        ^ punctuation.accessor.dot.sql
+--                         ^ meta.column-name.sql
+--                          ^ punctuation.separator.sequence.sql
+--                            ^ punctuation.section.group.begin.sql
+--                             ^^^^^^ keyword.other.verb.sql
+--                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^^ keyword.operator.assignment.as.sql
+--                                         ^ meta.column-name.sql
+--                                          ^ punctuation.section.group.end.sql
+--                                            ^ meta.table-name.sql
+--                                              ^^^ keyword.other.verb.sql
+--                                                  ^ meta.table-name.sql
+--                                                   ^ punctuation.accessor.dot.sql
+--                                                    ^ meta.column-name.sql
+--                                                      ^ keyword.operator.assignment.sql
+--                                                        ^ meta.table-name.sql
+--                                                         ^ punctuation.accessor.dot.sql
+--                                                          ^ meta.column-name.sql
+--                                                           ^ punctuation.separator.sequence.sql
+--                                                             ^ meta.column-name.sql
+--                                                               ^ keyword.operator.assignment.sql
+--                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                   ^^^^^ keyword.other.sql
+--                                                                         ^ meta.column-name.sql
+--                                                                           ^^^^^ keyword.other.sql
+--                                                                                 ^^ keyword.other.sql
+--                                                                                    ^ meta.column-name.sql
+--                                                                                     ^ punctuation.separator.sequence.sql
+--                                                                                       ^ meta.column-name.sql
+--                                                                                        ^ punctuation.terminator.statement.sql
 
 -- UPDATE <table name> AS <alias> , <table name> <alias> SET <assignment list>
 UPDATE t1 AS a, t2 b SET a.x = b.x;

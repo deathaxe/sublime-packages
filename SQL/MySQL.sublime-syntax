@@ -1711,7 +1711,6 @@ contexts:
     #     USING <table or subquery> [ WHERE <expression> ]
     # https://dev.mysql.com/doc/refman/26.10/en/delete.html
     - meta_prepend: true
-    - include: mysql-multiple-table-targets
     - include: delete-using-clauses
     # (after the table alias, unlike in a <table factor>)
     - include: mysql-insert-partition-clauses
@@ -2332,17 +2331,12 @@ contexts:
   dml-update:
     # <update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table or subquery>
     #   SET <assignment list> [ WHERE <expression> ] [ ORDER BY ... ] [ LIMIT <row count> ]
-    # https://dev.mysql.com/doc/refman/26.10/en/update.html
-    - meta_prepend: true
-    - match: \b(?i:ignore|low_priority)\b
-      scope: storage.modifier.mysql
-
-  inside-update-statement:
     # <multiple table update statement> ::= UPDATE [ LOW_PRIORITY ] [ IGNORE ] <table or subquery>
     #   SET <assignment list> [ WHERE <expression> ]
     # https://dev.mysql.com/doc/refman/26.10/en/update.html
     - meta_prepend: true
-    - include: mysql-multiple-table-targets
+    - match: \b(?i:ignore|low_priority)\b
+      scope: storage.modifier.mysql
 
 ###[ DML VALUES STATEMENTS ]###################################################
 
@@ -2372,10 +2366,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/insert.html
     - include: mysql-into-clauses
 
-  further-table-references:
-    - meta_prepend: true
-    - include: join-clauses
-
   mysql-into-clauses:
     # <into clause> ::= <into option> | <values statement>
     # <into option> ::=
@@ -2384,6 +2374,15 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/select-into.html
     - include: select-into-clauses
     - include: mysql-values
+
+  maybe-further-target-list:
+    # see <multiple table delete statement>, <multiple table update statement>
+    - meta_prepend: true
+    - include: further-table-references
+
+  further-table-references:
+    - meta_prepend: true
+    - include: join-clauses
 
   mysql-insert-partition-clauses:
     # <insert partition clause> ::= PARTITION ( <partition name> [ , ... ] )
@@ -5240,14 +5239,6 @@ contexts:
     # see <table factor>
     - meta_prepend: true
     - include: mysql-insert-partition-clauses
-
-  mysql-multiple-table-targets:
-    # <table name> [ , <table name> ] ... of multiple table DELETE and UPDATE statements
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push:
-        - maybe-table-alias
-        - expect-table-name
 
 ###[ INDEX HINTS ]#############################################################
 
