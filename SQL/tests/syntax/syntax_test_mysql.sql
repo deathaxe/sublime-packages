@@ -16906,6 +16906,23 @@ DEALLOCATE PREPARE stmt ;
 --                                                              ^ punctuation.section.group.end.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
+-- <type declaration> ::= DECLARE TYPE <type name> IS TABLE OF <data type> <type modifier> INDEX BY <data type>
+    DECLARE TYPE array_t IS TABLE OF INT UNSIGNED INDEX BY INT;
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                                                            ^ - meta.statement
+--  ^^^^^^^ keyword.declaration.sql
+--          ^^^^ keyword.other.noun.sql
+--               ^^^^^^^ entity.name.type.sql
+--                       ^^ keyword.other.is.sql
+--                          ^^^^^ keyword.other.noun.sql
+--                                ^^ keyword.other.of.sql
+--                                   ^^^ storage.type.sql
+--                                       ^^^^^^^^ storage.modifier.sql
+--                                                ^^^^^ keyword.other.sql
+--                                                      ^^ keyword.other.sql
+--                                                         ^^^ storage.type.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
 -- <type declaration> ::= DECLARE TYPE <type name> IS RECORD ( <column definition> , ... )
     DECLARE TYPE person_t IS RECORD ( first VARCHAR(64), last VARCHAR(64) );
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group

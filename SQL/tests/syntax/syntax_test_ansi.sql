@@ -9510,6 +9510,33 @@ CREATE TABLE t (UNIQUE (period, b WITHOUT));
 --                                       ^ punctuation.section.group.end.sql
 --                                         ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <column definition> <column definition> , ... ) (missing comma)
+CREATE TABLE t (a INTEGER NOT NULL b INTEGER ARRAY, c DATE d s.ty NOT NULL);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table - meta.group
+--^^^^^ meta.statement.create.sql - meta.table - meta.group
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                                                         ^ - meta.statement - meta.table - meta.group
+--     ^^^^^ keyword.other.noun.sql
+--           ^ entity.name.struct.table.sql
+--              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                ^^^^^^^ storage.type.sql
+--                        ^^^ keyword.operator.logical.sql
+--                            ^^^^ constant.language.null.sql
+--                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                   ^^^^^^^ storage.type.sql
+--                                           ^^^^^ storage.type.sql
+--                                                ^ punctuation.separator.sequence.sql
+--                                                  ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                    ^^^^ storage.type.sql
+--                                                         ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                           ^ meta.database-name.sql - meta.column-name
+--                                                            ^ punctuation.accessor.dot.sql
+--                                                             ^^ support.type.sql
+--                                                                ^^^ keyword.operator.logical.sql
+--                                                                    ^^^^ constant.language.null.sql
+--                                                                         ^ punctuation.terminator.statement.sql
+
 -- CREATE TABLE <table name> ( <column name> <data type> PRIMARY (incomplete) )
 CREATE TABLE t (a int PRIMARY);
 -- <- meta.statement.create.sql - meta.table
