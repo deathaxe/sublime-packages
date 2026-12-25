@@ -20931,7 +20931,7 @@ set @test ^= 2
 --        ^^ keyword.operator.assignment
 --           ^ meta.number.integer.decimal constant.numeric.value
 
--- SET <local variable> |= <expression>
+-- SET <local variable> '|=' <expression>
 set @test |= 2
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^ meta.statement.set.sql
