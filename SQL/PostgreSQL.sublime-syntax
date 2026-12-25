@@ -4140,6 +4140,7 @@ contexts:
     # <legacy copy option> ::= BINARY | CSV | FREEZE | HEADER | ENCODING <string literal>
     #   | { DELIMITER | NULL | QUOTE | ESCAPE } [ AS ] <string literal>
     #   | FORCE { QUOTE | NOT NULL | NULL } { <column name> [ , ... ] | * }
+    #   | [ USING ] DELIMITERS <string literal>
     # https://www.postgresql.org/docs/current/sql-copy.html
     - include: pgsql-parameter-group
     - include: pgsql-with-parameter-group-clauses
@@ -4147,11 +4148,14 @@ contexts:
       scope: constant.language.psql
     - match: \b(?i:freeze|header)\b
       scope: variable.parameter.sql
-    - match: \b(?i:delimiter|encoding|escape|null|quote)\b
+    - match: \b(?i:delimiters?|encoding|escape|null|quote)\b
       scope: variable.parameter.sql
       push:
         - maybe-single-string
         - maybe-assignment-as
+    # [ USING ] DELIMITERS (before version 7.3)
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
     - match: \b(?i:force)\b
       scope: variable.parameter.sql
       push:

@@ -6442,6 +6442,61 @@ COPY BINARY t FROM 'f' BINARY WHERE header = quote;
 --                                  ^^^^^^ meta.column-name.sql
 --                                           ^^^^^ meta.column-name.sql
 
+-- <copy statement> ::= COPY [ BINARY ] <table name> { FROM | TO } <copy source> [ [ USING ] DELIMITERS <string literal> ] [ WITH NULL AS <string literal> ]
+COPY BINARY t FROM STDIN USING DELIMITERS ',' WITH NULL AS '';
+-- <- meta.statement.copy.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql - meta.string
+--                                        ^^^ meta.statement.copy.sql meta.string.sql
+--                                           ^ meta.statement.copy.sql - meta.clause.with - meta.string
+--                                            ^^^^^ meta.statement.copy.sql meta.clause.with.sql
+--                                                 ^^^^^^^^ meta.statement.copy.sql - meta.clause.with - meta.string
+--                                                         ^^ meta.statement.copy.sql meta.string.sql
+--                                                           ^ - meta.statement - meta.string
+--^^ keyword.other.verb.sql
+--   ^^^^^^ constant.language.psql
+--          ^ meta.table-name.sql
+--            ^^^^ keyword.other.sql
+--                 ^^^^^ constant.language.psql
+--                       ^^^^^ keyword.other.sql
+--                             ^^^^^^^^^^ variable.parameter.sql
+--                                        ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                         ^ string.quoted.single.sql
+--                                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                            ^^^^ keyword.other.sql
+--                                                 ^^^^ variable.parameter.sql
+--                                                      ^^ keyword.operator.assignment.as.sql
+--                                                         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                           ^ punctuation.terminator.statement.sql
+COPY t TO 'f' DELIMITERS '|' WITH NULL AS 'x';
+-- <- meta.statement.copy.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^ meta.statement.copy.sql - meta.string
+--        ^^^ meta.statement.copy.sql meta.string.sql
+--           ^^^^^^^^^^^^ meta.statement.copy.sql - meta.string
+--                       ^^^ meta.statement.copy.sql meta.string.sql
+--                          ^ meta.statement.copy.sql - meta.clause.with - meta.string
+--                           ^^^^^ meta.statement.copy.sql meta.clause.with.sql
+--                                ^^^^^^^^ meta.statement.copy.sql - meta.clause.with - meta.string
+--                                        ^^^ meta.statement.copy.sql meta.string.sql
+--                                           ^ - meta.statement - meta.string
+--^^ keyword.other.verb.sql
+--   ^ meta.table-name.sql
+--     ^^ keyword.other.sql
+--        ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--         ^ string.quoted.single.sql
+--          ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--            ^^^^^^^^^^ variable.parameter.sql
+--                       ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                        ^ string.quoted.single.sql
+--                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                           ^^^^ keyword.other.sql
+--                                ^^^^ variable.parameter.sql
+--                                     ^^ keyword.operator.assignment.as.sql
+--                                        ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                         ^ string.quoted.single.sql
+--                                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                           ^ punctuation.terminator.statement.sql
+
 -- COPY <table name> FROM STDIN FORCE (incomplete)
 COPY t FROM STDIN FORCE;
 -- <- meta.statement.copy.sql
