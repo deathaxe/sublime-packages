@@ -28,6 +28,7 @@ contexts:
     - meta_prepend: true
     # see <use statement>
     - include: use-statement
+    - include: cql-describe-statement
     - include: cql-list-statement
     - include: cql-source-statement
 
@@ -590,6 +591,84 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
     - meta_prepend: true
     - include: cql-arrays
+
+###[ DESCRIBE STATEMENTS ]#####################################################
+
+  cql-describe-statement:
+    # <describe statement> ::= { DESCRIBE | DESC } <described object> [ WITH INTERNALS ]
+    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#describe
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    # (DESC is also a sort order: it starts a statement only if a word or a name follows)
+    - match: \b(?i:desc\b(?=\s+[\w"])|describe)\b
+      scope: keyword.other.verb.sql
+      set:
+        - cql-describe-meta
+        - cql-maybe-internals-clause
+        - cql-inside-describe-statement
+
+  cql-describe-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.describe.sql
+    - include: immediately-pop
+
+  cql-inside-describe-statement:
+    # <described object> ::= CLUSTER | [ FULL ] SCHEMA | KEYSPACES
+    #   | [ ONLY ] KEYSPACE [ <keyspace name> ] | TABLES | { TABLE | COLUMNFAMILY } <table name>
+    #   | INDEX <index name> | MATERIALIZED VIEW <view name> | TYPES
+    #   | TYPE <user-defined type name>
+    #   | FUNCTIONS | FUNCTION <function name> | AGGREGATES | AGGREGATE <aggregate name>
+    #   | [ <keyspace name> . ] <identifier>
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    - match: \b(?i:full|only)\b
+      scope: storage.modifier.cql
+    - match: \b(?i:aggregates|cluster|functions|keyspaces|schema|tables|types)\b
+      scope: keyword.other.noun.sql
+      pop: 1
+    - match: \b(?i:aggregate|function)\b
+      scope: keyword.other.noun.sql
+      set: expect-function-name
+    - match: \b(?i:columnfamily|table)\b
+      scope: keyword.other.noun.sql
+      set: expect-table-name
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      set: expect-index-name
+    - match: \b(?i:keyspace)\b
+      scope: keyword.other.noun.sql
+      set: cql-maybe-keyspace-name
+    - match: \b(?i:materialized)\b
+      scope: keyword.other.noun.sql
+      set: cql-maybe-described-view
+    - match: \b(?i:type)\b
+      scope: keyword.other.noun.sql
+      set: maybe-other-name
+    - include: maybe-other-name
+
+  cql-maybe-described-view:
+    - match: \b(?i:view)\b
+      scope: keyword.other.noun.sql
+      set: maybe-other-name
+    - include: else-pop
+
+  cql-maybe-keyspace-name:
+    # (a reserved word is no name)
+    - match: (?!\b(?i:with)\b){{identifier_begin}}
+      set: expect-database-name
+    - include: else-pop
+
+  cql-maybe-internals-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - cql-maybe-internals-keyword
+    - include: else-pop
+
+  cql-maybe-internals-keyword:
+    - match: \b(?i:internals)\b
+      scope: storage.modifier.cql
+      pop: 1
+    - include: else-pop
 
 ###[ LIST STATEMENTS ]#########################################################
 
@@ -1223,4 +1302,4 @@ variables:
   # reserved words starting statements, which end unterminated statements
   # (APPLY BATCH ends the last statement of a batch)
   additional_statement_begin: |-
-    (?xi: apply | begin | use )
+    (?xi: apply | begin | describe | use )

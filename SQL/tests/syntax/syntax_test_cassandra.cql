@@ -12,10 +12,6 @@ ALLOCATE DESCRIPTOR d ;
 GET DESCRIPTOR d ;
 -- <- - keyword.other.verb - meta.statement.get
 
--- DESCRIBE <SQL statement name> USING DESCRIPTOR <descriptor name> (ISO SQL only)
-DESCRIBE s USING DESCRIPTOR d ;
--- <- - keyword.other.verb - meta.statement.describe
-
 -- ----------------------------------------------------------------------------
 -- ALTER DOMAIN statements
 -- ----------------------------------------------------------------------------
@@ -3338,6 +3334,286 @@ FROM t WHERE a = 1;
 --             ^ keyword.operator.comparison.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- DESCRIBE statements
+-- ----------------------------------------------------------------------------
+
+-- DESCRIBE KEYSPACE <keyspace name>
+DESCRIBE KEYSPACE ks;
+-- <- meta.statement.describe.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                  ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^ keyword.other.noun.sql
+--                ^^ meta.database-name.sql
+--                  ^ punctuation.terminator.statement.sql
+
+-- DESC ONLY KEYSPACE <keyspace name> WITH INTERNALS
+DESC ONLY KEYSPACE "Ks" WITH INTERNALS;
+-- <- meta.statement.describe.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql - meta.clause.with
+--                      ^^^^^^^^^^^^^^ meta.statement.describe.sql meta.clause.with.sql
+--                                    ^ - meta.statement - meta.clause.with
+--^^ keyword.other.verb.sql
+--   ^^^^ storage.modifier.cql
+--        ^^^^^^^^ keyword.other.noun.sql
+--                 ^ meta.database-name.sql punctuation.definition.identifier.begin.sql
+--                  ^^ meta.database-name.sql
+--                    ^ meta.database-name.sql punctuation.definition.identifier.end.sql
+--                      ^^^^ keyword.other.sql
+--                           ^^^^^^^^^ storage.modifier.cql
+--                                    ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE KEYSPACE WITH INTERNALS
+DESCRIBE KEYSPACE WITH INTERNALS;
+-- <- meta.statement.describe.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^ meta.statement.describe.sql - meta.clause.with
+--                ^^^^^^^^^^^^^^ meta.statement.describe.sql meta.clause.with.sql
+--                              ^ - meta.statement - meta.clause.with
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^ keyword.other.noun.sql
+--                ^^^^ keyword.other.sql
+--                     ^^^^^^^^^ storage.modifier.cql
+--                              ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE [ FULL ] SCHEMA | DESCRIBE CLUSTER | DESCRIBE KEYSPACES
+DESCRIBE SCHEMA; DESCRIBE FULL SCHEMA; DESCRIBE CLUSTER; DESCRIBE KEYSPACES;
+-- <- meta.statement.describe.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.describe.sql
+--             ^^ - meta.statement
+--               ^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                                   ^^ - meta.statement
+--                                     ^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                                                     ^^ - meta.statement
+--                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                                                                         ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^ keyword.other.noun.sql
+--             ^ punctuation.terminator.statement.sql
+--               ^^^^^^^^ keyword.other.verb.sql
+--                        ^^^^ storage.modifier.cql
+--                             ^^^^^^ keyword.other.noun.sql
+--                                   ^ punctuation.terminator.statement.sql
+--                                     ^^^^^^^^ keyword.other.verb.sql
+--                                              ^^^^^^^ keyword.other.noun.sql
+--                                                     ^ punctuation.terminator.statement.sql
+--                                                       ^^^^^^^^ keyword.other.verb.sql
+--                                                                ^^^^^^^^^ keyword.other.noun.sql
+--                                                                         ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE TABLES | DESCRIBE TYPES | DESCRIBE FUNCTIONS | DESCRIBE AGGREGATES
+DESCRIBE TABLES; DESCRIBE TYPES; DESCRIBE FUNCTIONS; DESCRIBE AGGREGATES;
+-- <- meta.statement.describe.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.describe.sql
+--             ^^ - meta.statement
+--               ^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                             ^^ - meta.statement
+--                               ^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                                                 ^^ - meta.statement
+--                                                   ^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                                                                      ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^ keyword.other.noun.sql
+--             ^ punctuation.terminator.statement.sql
+--               ^^^^^^^^ keyword.other.verb.sql
+--                        ^^^^^ keyword.other.noun.sql
+--                             ^ punctuation.terminator.statement.sql
+--                               ^^^^^^^^ keyword.other.verb.sql
+--                                        ^^^^^^^^^ keyword.other.noun.sql
+--                                                 ^ punctuation.terminator.statement.sql
+--                                                   ^^^^^^^^ keyword.other.verb.sql
+--                                                            ^^^^^^^^^^ keyword.other.noun.sql
+--                                                                      ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE { TABLE | COLUMNFAMILY } <table name> | DESCRIBE INDEX <index name>
+DESCRIBE TABLE ks.t; DESCRIBE COLUMNFAMILY t; DESCRIBE INDEX i;
+-- <- meta.statement.describe.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                 ^^ - meta.statement
+--                   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                                          ^^ - meta.statement
+--                                            ^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                                                            ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^ keyword.other.noun.sql
+--             ^^ meta.database-name.sql
+--               ^ punctuation.accessor.dot.sql
+--                ^ meta.table-name.sql
+--                 ^ punctuation.terminator.statement.sql
+--                   ^^^^^^^^ keyword.other.verb.sql
+--                            ^^^^^^^^^^^^ keyword.other.noun.sql
+--                                         ^ meta.table-name.sql
+--                                          ^ punctuation.terminator.statement.sql
+--                                            ^^^^^^^^ keyword.other.verb.sql
+--                                                     ^^^^^ keyword.other.noun.sql
+--                                                           ^ meta.index-name.sql
+--                                                            ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE MATERIALIZED VIEW <view name> | DESCRIBE TYPE <type name>
+DESCRIBE MATERIALIZED VIEW ks.v; DESCRIBE TYPE ks.ty;
+-- <- meta.statement.describe.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                             ^^ - meta.statement
+--                               ^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                                                  ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^^^^^ keyword.other.noun.sql
+--                    ^^^^ keyword.other.noun.sql
+--                         ^^ meta.database-name.sql
+--                           ^ punctuation.accessor.dot.sql
+--                            ^ meta.other-name.sql
+--                             ^ punctuation.terminator.statement.sql
+--                               ^^^^^^^^ keyword.other.verb.sql
+--                                        ^^^^ keyword.other.noun.sql
+--                                             ^^ meta.database-name.sql
+--                                               ^ punctuation.accessor.dot.sql
+--                                                ^^ meta.other-name.sql
+--                                                  ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE FUNCTION <function name> | DESCRIBE AGGREGATE <aggregate name>
+DESCRIBE FUNCTION ks.f; DESCRIBE AGGREGATE a;
+-- <- meta.statement.describe.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                    ^^ - meta.statement
+--                      ^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                                          ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^ keyword.other.noun.sql
+--                ^^ meta.database-name.sql
+--                  ^ punctuation.accessor.dot.sql
+--                   ^ meta.procedure-name.sql
+--                    ^ punctuation.terminator.statement.sql
+--                      ^^^^^^^^ keyword.other.verb.sql
+--                               ^^^^^^^^^ keyword.other.noun.sql
+--                                         ^ meta.procedure-name.sql
+--                                          ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE <name>
+DESCRIBE ks.t WITH INTERNALS;
+-- <- meta.statement.describe.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^^^^ meta.statement.describe.sql - meta.clause.with
+--            ^^^^^^^^^^^^^^ meta.statement.describe.sql meta.clause.with.sql
+--                          ^ - meta.statement - meta.clause.with
+--^^^^^^ keyword.other.verb.sql
+--       ^^ meta.database-name.sql
+--         ^ punctuation.accessor.dot.sql
+--          ^ meta.other-name.sql
+--            ^^^^ keyword.other.sql
+--                 ^^^^^^^^^ storage.modifier.cql
+--                          ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE <described object> split over lines
+DESCRIBE
+-- <- meta.statement.describe.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.describe.sql
+--^^^^^^ keyword.other.verb.sql
+    MATERIALIZED
+-- <- meta.statement.describe.sql
+--^^^^^^^^^^^^^^ meta.statement.describe.sql
+--  ^^^^^^^^^^^^ keyword.other.noun.sql
+    VIEW ks.v
+-- <- meta.statement.describe.sql
+--^^^^^^^^^^^ meta.statement.describe.sql
+--  ^^^^ keyword.other.noun.sql
+--       ^^ meta.database-name.sql
+--         ^ punctuation.accessor.dot.sql
+--          ^ meta.other-name.sql
+    WITH
+-- <- meta.statement.describe.sql - meta.clause.with
+--^^ meta.statement.describe.sql - meta.clause.with
+--  ^^^^ meta.statement.describe.sql meta.clause.with.sql
+--  ^^^^ keyword.other.sql
+    INTERNALS;
+-- <- meta.statement.describe.sql meta.clause.with.sql
+--^^^^^^^^^^^ meta.statement.describe.sql meta.clause.with.sql
+--           ^ - meta.statement - meta.clause.with
+--  ^^^^^^^^^ storage.modifier.cql
+--           ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE MATERIALIZED (incomplete)
+DESCRIBE MATERIALIZED;
+-- <- meta.statement.describe.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                   ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^^^^^ keyword.other.noun.sql
+--                   ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE <name> WITH (incomplete)
+DESCRIBE t WITH;
+-- <- meta.statement.describe.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^ meta.statement.describe.sql - meta.clause.with
+--         ^^^^ meta.statement.describe.sql meta.clause.with.sql
+--             ^ - meta.statement - meta.clause.with
+--^^^^^^ keyword.other.verb.sql
+--       ^ meta.other-name.sql
+--         ^^^^ keyword.other.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- DESCRIBE (incomplete)
+DESCRIBE;
+-- <- meta.statement.describe.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.describe.sql
+--      ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--      ^ punctuation.terminator.statement.sql
+
+-- <select statement> <describe statement> (unterminated)
+SELECT * FROM t DESCRIBE TABLES;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.describe
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.describe
+--              ^^^^^^^^^^^^^^^ meta.statement.describe.sql - meta.statement.select
+--                             ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^^^^ keyword.other.verb.sql
+--                       ^^^^^^ keyword.other.noun.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- <describe statement> <list statement> (unterminated)
+DESCRIBE KEYSPACES LIST ROLES;
+-- <- meta.statement.describe.sql keyword.other.verb.sql - meta.statement.list
+--^^^^^^^^^^^^^^^^^ meta.statement.describe.sql - meta.statement.list
+--                 ^^^^^^^^^^ meta.statement.list.sql - meta.statement.describe
+--                           ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^^ keyword.other.noun.sql
+--                 ^^^^ keyword.other.verb.sql
+--                      ^^^^^ keyword.other.noun.sql
+--                           ^ punctuation.terminator.statement.sql
+
+-- <describe statement> /* comment */ ;
+DESCRIBE t WITH INTERNALS/* c */;
+-- <- meta.statement.describe.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^ meta.statement.describe.sql - meta.clause.with
+--         ^^^^^^^^^^^^^^ meta.statement.describe.sql meta.clause.with.sql
+--                       ^^^^^^^^ - meta.statement - meta.clause.with
+--^^^^^^ keyword.other.verb.sql
+--       ^ meta.other-name.sql
+--         ^^^^ keyword.other.sql
+--              ^^^^^^^^^ storage.modifier.cql
+--                       ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                          ^ comment.block.sql
+--                            ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                              ^ punctuation.terminator.statement.sql
+
+-- <ordering clause> <describe statement> (DESC ending an ordering clause is no statement)
+a DESC, b DESC; DESCRIBE TABLES;
+-- <- meta.column-name.sql - meta.statement
+--^^^^^^^^^^^^^^ - meta.statement
+--              ^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                             ^ - meta.statement
+--^^^^ keyword.other.sql - keyword.other.verb
+--    ^ punctuation.separator.sequence.sql
+--      ^ meta.column-name.sql
+--        ^^^^ keyword.other.sql - keyword.other.verb
+--            ^ punctuation.terminator.statement.sql
+--              ^^^^^^^^ keyword.other.verb.sql
+--                       ^^^^^^ keyword.other.noun.sql
+--                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP AGGREGATE statements
