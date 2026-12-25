@@ -6061,6 +6061,122 @@ ALTER TABLE t ALTER COLUMN c INT NULL;
 --                               ^^^^ constant.language.null.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ALTER COLUMN <column name> <data type> <encrypted with clause>
+--   NOT NULL ;
+ALTER TABLE t ALTER COLUMN encrypted varchar(9) COLLATE x ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = k) NOT NULL;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.parens
+--                                          ^^^ meta.statement.alter.sql meta.table.sql meta.parens.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.parens - meta.clause.with
+--                                                                  ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                                                                  ^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
+--                                                                                                           ^ - meta.statement - meta.table
+--                         ^^^^^^^^^ meta.column-name.sql
+--                                   ^^^^^^^ storage.type.sql
+--                                                        ^^^^^^^^^ storage.modifier.tsql
+--                                                                  ^^^^ keyword.other.sql
+--                                                                        ^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                ^ constant.other.sql
+--                                                                                                   ^^^ keyword.operator.logical.sql
+--                                                                                                       ^^^^ constant.language.null.sql
+--                                                                                                           ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER COLUMN <column name> ADD MASKED WITH ( FUNCTION =
+--   <mask function> ) ;
+ALTER TABLE t ALTER COLUMN masked ADD MASKED WITH (FUNCTION = 'default()');
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                           ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                                ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                            ^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql meta.string.sql
+--                                                                       ^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                                        ^ - meta.statement - meta.table - meta.group - meta.clause.with
+--                         ^^^^^^ meta.column-name.sql
+--                                ^^^ keyword.other.verb.sql
+--                                    ^^^^^^ storage.modifier.tsql
+--                                           ^^^^ keyword.other.sql
+--                                                 ^^^^^^^^ variable.parameter.sql
+--                                                            ^^^^^^^^^^^ string.quoted.single.sql
+--                                                                        ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER COLUMN <column name> DROP MASKED ;
+ALTER TABLE t ALTER COLUMN a DROP MASKED;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                      ^ - meta.statement - meta.table
+--                           ^^^^ keyword.other.verb.sql
+--                                ^^^^^^ storage.modifier.tsql
+--                                      ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER COLUMN <column name> ADD ROWGUIDCOL ;
+ALTER TABLE t ALTER COLUMN a ADD ROWGUIDCOL;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                         ^ - meta.statement - meta.table
+--                         ^ meta.column-name.sql
+--                           ^^^ keyword.other.verb.sql
+--                               ^^^^^^^^^^ storage.modifier.tsql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER COLUMN <column name> DROP PERSISTED ;
+ALTER TABLE t ALTER COLUMN a DROP PERSISTED;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                         ^ - meta.statement - meta.table
+--                         ^ meta.column-name.sql
+--                           ^^^^ keyword.other.verb.sql
+--                                ^^^^^^^^^ storage.modifier.tsql
+--                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER COLUMN <column name> ADD SPARSE ;
+ALTER TABLE t ALTER COLUMN a ADD SPARSE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                     ^ - meta.statement - meta.table
+--                         ^ meta.column-name.sql
+--                           ^^^ keyword.other.verb.sql
+--                               ^^^^^^ storage.modifier.tsql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER COLUMN <column name> ADD HIDDEN ;
+ALTER TABLE t ALTER COLUMN a ADD HIDDEN;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                     ^ - meta.statement - meta.table
+--                         ^ meta.column-name.sql
+--                           ^^^ keyword.other.verb.sql
+--                               ^^^^^^ keyword.other.tsql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD <column name> <data type> <column option> ... ;
+ALTER TABLE t ADD sparse varbinary(max) FILESTREAM SPARSE MASKED WITH (FUNCTION = 'default()') ROWGUIDCOL NOT NULL;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                                               ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                                                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                                                ^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql meta.string.sql
+--                                                                                           ^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                                                            ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
+--                                                                                                                ^ - meta.statement - meta.table
+--                ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                      ^^^^^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                 ^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                        ^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                               ^^^^ keyword.other.sql
+--                                                                                             ^^^^^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                                                                        ^^^ keyword.operator.logical.sql
+--                                                                                                            ^^^^ constant.language.null.sql
+--                                                                                                                ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> DROP CONSTRAINT <constraint name> ;
 ALTER TABLE t DROP CONSTRAINT c;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
@@ -16492,6 +16608,87 @@ CREATE TABLE Customers (
 );
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.end.sql
 
+-- CREATE TABLE <table name> ( <column definition> <encrypted with clause> NOT NULL ,
+--   <column definition> <encrypted with clause> CONSTRAINT <constraint name> UNIQUE ) ;
+CREATE TABLE t (a int ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = k) NOT NULL, b int SPARSE ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = k) CONSTRAINT u UNIQUE);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                              ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group
+--                                                                                                ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group
+--                                                                                                                                                     ^ - meta.statement - meta.table - meta.group
+--                    ^^^^^^^^^ storage.modifier.tsql
+--                              ^^^^ keyword.other.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                               ^^^ keyword.operator.logical.sql - meta.table-name
+--                                                                   ^^^^ constant.language.null.sql
+--                                                                         ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                               ^^^^^^ storage.modifier.tsql
+--                                                                                      ^^^^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                                                                ^^^^ keyword.other.sql
+--                                                                                                                                 ^^^^^^^^^^ keyword.other.sql - meta.table-name
+--                                                                                                                                            ^ meta.constraint-name.sql
+--                                                                                                                                              ^^^^^^ keyword.other.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> <masked with clause> NULL , ... ) ;
+-- <masked with clause> ::= MASKED WITH ( FUNCTION = <mask function> )
+CREATE TABLE t (masked int MASKED WITH (FUNCTION = 'default()') NULL, encrypted int SPARSE MASKED WITH (FUNCTION = 'email()') DEFAULT 1 MASKED);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql - meta.group meta.group
+--                                     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                 ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.string.sql
+--                                                            ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with - meta.group meta.group
+--                                                                                                ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                                                                                     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                                                                                 ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.string.sql
+--                                                                                                                          ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                                                                                           ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                                                                                                                             ^ - meta.statement - meta.table - meta.group
+--              ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                         ^^^^^^ storage.modifier.tsql - meta.column-name
+--                                ^^^^ keyword.other.sql
+--                                      ^^^^^^^^ variable.parameter.sql
+--                                                 ^^^^^^^^^^^ string.quoted.single.sql
+--                                                              ^^^^ constant.language.null.sql
+--                                                                    ^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                  ^^^^^^ storage.modifier.tsql
+--                                                                                         ^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                                                                ^^^^ keyword.other.sql
+--                                                                                                                            ^^^^^^^ keyword.other.sql
+--                                                                                                                                      ^^^^^^ storage.modifier.tsql - meta.column-name
+
+-- CREATE TABLE <table name> ( <column name> <data type> ENCRYPTED , ... ) ; (incomplete)
+CREATE TABLE t (a int ENCRYPTED, b int ENCRYPTED WITH, c int ENCRYPTED NULL, d int MASKED);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                               ^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                                                                        ^ - meta.statement - meta.table - meta.group
+--                    ^^^^^^^^^ storage.modifier.tsql
+--                             ^ punctuation.separator.sequence.sql
+--                               ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                     ^^^^^^^^^ storage.modifier.tsql
+--                                               ^^^^ keyword.other.sql
+--                                                   ^ punctuation.separator.sequence.sql
+--                                                     ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                           ^^^^^^^^^ storage.modifier.tsql
+--                                                                     ^^^^ constant.language.null.sql
+--                                                                           ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                 ^^^^^^ storage.modifier.tsql
+--                                                                                       ^ punctuation.section.group.end.sql
+--                                                                                        ^ punctuation.terminator.statement.sql
+
 -- CREATE TABLE <table name> ( <column name> <data type> CONSTRAINT <constraint name> PRIMARY KEY ,
 --   <column name> <data type> NOT NULL CONSTRAINT <constraint name> UNIQUE , ... ) ;
 CREATE TABLE a.b (
@@ -16743,6 +16940,23 @@ CREATE TABLE t (a INT, CONSTRAINT uq UNIQUE NONCLUSTERED (a));
 --                                                         ^ punctuation.section.group.end.sql
 --                                                          ^ punctuation.section.group.end.sql
 --                                                           ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> PRIMARY KEY WITH ( <index option> )
+--   ROWGUIDCOL NOT NULL ) ;
+CREATE TABLE t (a uniqueidentifier PRIMARY KEY WITH (FILLFACTOR = 80) ROWGUIDCOL NOT NULL);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                             ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
+--                                                  ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                                                                   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                                                                        ^ - meta.statement - meta.table - meta.group
+--                                             ^^^^ keyword.other.sql
+--                                                   ^^^^^^^^^^ variable.parameter.sql
+--                                                                    ^^^^^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                                               ^^^ keyword.operator.logical.sql
+--                                                                                   ^^^^ constant.language.null.sql
 
 -- CREATE TABLE <table name> ( <column name> <data type> IDENTITY ( <seed> , <increment> )
 --   NOT NULL , <column name> <data type> ROWGUIDCOL ) ;

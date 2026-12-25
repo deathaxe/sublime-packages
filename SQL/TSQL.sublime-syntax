@@ -6010,6 +6010,15 @@ contexts:
       scope: storage.modifier.tsql
       push: tsql-edge-constraint
 
+  alter-column-action:
+    # <alter column clause> ::= ALTER COLUMN <column name>
+    #   { <data type> [ <collate clause> ] [ NULL | NOT NULL ] [ SPARSE ]
+    #   | { ADD | DROP } { ROWGUIDCOL | PERSISTED | NOT FOR REPLICATION | SPARSE | HIDDEN }
+    #   | { ADD | DROP } <masked with clause> } [ WITH ( ONLINE = { ON | OFF } ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
+    - meta_prepend: true
+    - include: tsql-column-options
+
   inside-alter-table-add-action:
     # see <edge constraint>: ADD CONNECTION ( ... ) (without CONSTRAINT <constraint name>)
     - meta_prepend: true
@@ -7996,8 +8005,9 @@ contexts:
     # <column constraint> ::= [ CONSTRAINT <constraint name> ] { PRIMARY KEY | UNIQUE }
     #   [ CLUSTERED | NONCLUSTERED ] ... | ...
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b(?i:clustered|filestream|nonclustered|rowguidcol|sparse)\b
+    - match: \b(?i:clustered|nonclustered)\b
       scope: storage.modifier.tsql
+    - include: tsql-column-options
     # <table index> ::= INDEX <index name> [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ]
     #   { ( <column name> [ ASC | DESC ] [ , ... ] ) | COLUMNSTORE [ ( <column name> [ , ... ] ) ] }
     #   [ INCLUDE ( <column name> [ , ... ] ) ] [ <where search condition clause> ]
@@ -8023,6 +8033,7 @@ contexts:
   maybe-column-modifier:
     - meta_prepend: true
     - include: collate-clauses
+    - include: tsql-column-options
     # see <edge constraint> (after CONSTRAINT <constraint name>)
     - match: \b(?i:connection)\b
       scope: storage.modifier.tsql
@@ -8033,11 +8044,6 @@ contexts:
     - match: \b(?i:identity)\b
       scope: storage.modifier.tsql
       push: maybe-group
-    # <generated always clause> ::= GENERATED ALWAYS AS { ROW | TRANSACTION_ID | SEQUENCE_NUMBER }
-    #   { START | END } [ HIDDEN ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b(?i:hidden)\b
-      scope: keyword.other.tsql
 
   inside-generated-as-clause:
     # see <generated always clause>: AS { ROW | TRANSACTION_ID | SEQUENCE_NUMBER } { START | END }
@@ -8051,6 +8057,33 @@ contexts:
     - meta_prepend: true
     - match: '{{name_begin}}'
       set: [tsql-filegroup-name-meta, single-identifier]
+
+  tsql-column-options:
+    # see <column definition>, <alter column clause>
+    - match: \b(?i:filestream|persisted|rowguidcol|sparse)\b
+      scope: storage.modifier.tsql
+    # <generated always clause> ::= GENERATED ALWAYS AS { ROW | TRANSACTION_ID | SEQUENCE_NUMBER }
+    #   { START | END } [ HIDDEN ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - match: \b(?i:hidden)\b
+      scope: keyword.other.tsql
+    # <encrypted with clause> ::= ENCRYPTED WITH ( COLUMN_ENCRYPTION_KEY =
+    #   <column encryption key name>
+    #   , ENCRYPTION_TYPE = { DETERMINISTIC | RANDOMIZED } , ALGORITHM = <algorithm name> )
+    # <masked with clause> ::= MASKED [ WITH ( FUNCTION = <mask function> ) ]
+    # <mask function> ::= <string literal>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - match: \b(?i:encrypted|masked)\b
+      scope: storage.modifier.tsql
+      push: tsql-maybe-column-option-with-clause
+
+  tsql-maybe-column-option-with-clause:
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set:
+        - with-clause-meta
+        - tsql-maybe-with-group
+    - include: else-pop
 
   tsql-edge-constraint:
     # <edge constraint> ::= CONNECTION ( <node table> TO <node table> [ , ... ] )
@@ -8645,15 +8678,6 @@ contexts:
 
 ###[ WITH EXPRESSIONS ]########################################################
 
-  tsql-maybe-encrypted-with:
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      set:
-        - maybe-table-alias
-        - with-clause-meta
-        - tsql-maybe-with-group
-    - include: else-pop
-
   tsql-maybe-with-group:
     - include: tsql-with-group
     - include: else-pop
@@ -9138,13 +9162,6 @@ contexts:
 
   maybe-type-modifier:
     - meta_prepend: true
-    # <encrypted with clause> ::= ENCRYPTED WITH ( COLUMN_ENCRYPTION_KEY =
-    #   <column encryption key name>
-    #   , ENCRYPTION_TYPE = { DETERMINISTIC | RANDOMIZED } , ALGORITHM = <algorithm name> )
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b(?i:encrypted)\b
-      scope: storage.modifier.tsql
-      push: tsql-maybe-encrypted-with
     # see <procedure parameter>: [ VARYING ] [ NULL ] [ = <default> ] [ OUT | OUTPUT | READONLY ]
     - include: tsql-parameter-modifier-keywords
     - include: null-constants
