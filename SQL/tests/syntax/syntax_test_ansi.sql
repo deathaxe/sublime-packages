@@ -2622,7 +2622,7 @@ CALL s.p(1);
 --      ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
 --         ^ - meta.statement - meta.function-call - meta.group
 --^^ keyword.other.verb.sql
---   ^ - meta.column-name - support
+--   ^ variable.namespace.sql
 --    ^ punctuation.accessor.dot.sql
 --     ^ support.function.sql
 --      ^ punctuation.section.arguments.begin.sql
@@ -2710,6 +2710,7 @@ CALL s.;
 --^^^ meta.statement.call.sql - meta.function-call
 --   ^^ meta.statement.call.sql meta.function-call.sql
 --     ^ - meta.statement - meta.function-call
+--   ^ variable.namespace.sql
 --    ^ punctuation.accessor.dot.sql
 --     ^ punctuation.terminator.statement.sql
 
@@ -2720,11 +2721,29 @@ CALL "s"."p"(1);
 --   ^^^^^^^ meta.statement.call.sql meta.function-call.sql - meta.group
 --          ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
 --             ^ - meta.statement - meta.function-call - meta.group
---   ^^^ - support.function
+--   ^^^ variable.namespace.sql
 --      ^ punctuation.accessor.dot.sql
 --       ^^^ support.function.sql
 --       ^ punctuation.definition.identifier.begin.sql
 --          ^ punctuation.section.arguments.begin.sql
+
+-- CALL <catalog name> . <schema name> . <routine name> ( <argument> )
+CALL a.b.c(3);
+-- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
+--^^^ meta.statement.call.sql - meta.function-call
+--   ^^^^^ meta.statement.call.sql meta.function-call.sql - meta.group
+--        ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--           ^ - meta.statement - meta.function-call - meta.group
+--^^ keyword.other.verb.sql
+--   ^ variable.namespace.sql
+--    ^ punctuation.accessor.dot.sql
+--     ^ variable.namespace.sql
+--      ^ punctuation.accessor.dot.sql
+--       ^ support.function.sql
+--        ^ punctuation.section.arguments.begin.sql
+--         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--          ^ punctuation.section.arguments.end.sql
+--           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CLOSE statements

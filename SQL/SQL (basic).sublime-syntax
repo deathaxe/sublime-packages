@@ -3953,12 +3953,17 @@ contexts:
   inside-call-routine-name:
     - meta_include_prototype: false
     - match: '(?={{identifier_part_for_lookahead}}\s*\.)'
-      push: identifier-part
+      push: [call-qualifier-meta, identifier-part]
     - match: \.
       scope: punctuation.accessor.dot.sql
     - match: '{{identifier_begin}}'
       set: [routine-name-meta, identifier-part]
     - include: else-pop
+
+  call-qualifier-meta:
+    # (not namespace-qualifier, which replaces the name scope of the function call)
+    - meta_content_scope: variable.namespace.sql
+    - include: qualifier-end
 
   routine-name-meta:
     - meta_include_prototype: false

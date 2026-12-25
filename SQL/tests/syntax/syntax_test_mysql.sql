@@ -6836,6 +6836,7 @@ CALL db.p(1);
 --       ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
 --          ^ - meta.statement - meta.function-call - meta.group
 -- ^ keyword.other.verb.sql
+--   ^^ variable.namespace.sql
 --     ^ punctuation.accessor.dot.sql
 --      ^ support.function.sql
 --       ^ punctuation.section.arguments.begin.sql
@@ -6867,7 +6868,7 @@ CALL `db`.`p`(1);
 --   ^^^^^^^^ meta.statement.call.sql meta.function-call.sql - meta.group
 --           ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
 --              ^ - meta.statement - meta.function-call - meta.group
---   ^^^^ - support.function
+--   ^^^^ variable.namespace.sql
 --       ^ punctuation.accessor.dot.sql
 --        ^^^ support.function.sql
 --           ^ punctuation.section.arguments.begin.sql
