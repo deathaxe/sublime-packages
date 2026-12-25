@@ -5380,6 +5380,95 @@ SELECT * FROM t WHERE a = NaN AND b < -Infinity AND c = 1d2d3d4d-0000-1111-2222-
 --                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.numeric.uuid.cql
 --                                                                                          ^ punctuation.terminator.statement.sql
 
+-- SELECT ( <collection type> ) <term> , ( <native type> ) <term> (type hints)
+SELECT f((set<int>) {1}, (int) ?), (map <text, int>) :m FROM t WHERE v = (vector<float, 2>) [1, 2];
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--       ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
+--                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.braces
+--                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.braces.cql
+--                     ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.braces
+--                       ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
+--                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                               ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                 ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                                                         ^ meta.statement.select.sql - meta.brackets - meta.group
+--                                                                                          ^^^^^^ meta.statement.select.sql meta.brackets.cql
+--                                                                                                ^ - meta.statement - meta.brackets
+--^^^^ keyword.other.verb.sql
+--     ^ support.function.sql
+--      ^ punctuation.section.arguments.begin.sql
+--       ^ punctuation.section.group.begin.sql
+--        ^^^ storage.type.cql
+--           ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--            ^^^ meta.generic.cql storage.type.sql
+--               ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                ^ punctuation.section.group.end.sql
+--                  ^ punctuation.section.braces.begin.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                    ^ punctuation.section.braces.end.sql
+--                     ^ punctuation.separator.arguments.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^^^ storage.type.sql
+--                           ^ punctuation.section.group.end.sql
+--                             ^ variable.parameter.sql
+--                              ^ punctuation.section.arguments.end.sql
+--                               ^ punctuation.separator.sequence.sql
+--                                 ^ punctuation.section.group.begin.sql
+--                                  ^^^ storage.type.cql
+--                                      ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                                       ^^^^ meta.generic.cql storage.type.sql
+--                                           ^ meta.generic.cql punctuation.separator.sequence.cql
+--                                             ^^^ meta.generic.cql storage.type.sql
+--                                                ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                                 ^ punctuation.section.group.end.sql
+--                                                   ^ variable.parameter.sql punctuation.definition.variable.cql
+--                                                    ^ variable.parameter.sql
+--                                                      ^^^^ keyword.other.sql
+--                                                           ^ meta.table-name.sql
+--                                                             ^^^^^ keyword.other.sql
+--                                                                   ^ meta.column-name.sql
+--                                                                     ^ keyword.operator.comparison.sql
+--                                                                       ^ punctuation.section.group.begin.sql
+--                                                                        ^^^^^^ storage.type.cql
+--                                                                              ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                                                                               ^^^^^ meta.generic.cql storage.type.sql
+--                                                                                    ^ meta.generic.cql punctuation.separator.sequence.cql
+--                                                                                      ^ meta.generic.cql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                       ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                                                                        ^ punctuation.section.group.end.sql
+--                                                                                          ^ punctuation.section.brackets.begin.sql
+--                                                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                            ^ punctuation.separator.sequence.sql
+--                                                                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                               ^ punctuation.section.brackets.end.sql
+--                                                                                                ^ punctuation.terminator.statement.sql
+
+-- SELECT ( <column name> < <term> ) (no type hint)
+SELECT (a < 3), list < 3 FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^ meta.statement.select.sql - meta.group
+--     ^^^^^^^ meta.statement.select.sql meta.group.sql
+--            ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                             ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ punctuation.section.group.begin.sql
+--      ^ meta.column-name.sql
+--        ^ keyword.operator.comparison.sql
+--          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--           ^ punctuation.section.group.end.sql
+--            ^ punctuation.separator.sequence.sql
+--              ^^^^ meta.column-name.sql
+--                   ^ keyword.operator.comparison.sql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^^^^ keyword.other.sql
+--                            ^ meta.table-name.sql
+--                             ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------

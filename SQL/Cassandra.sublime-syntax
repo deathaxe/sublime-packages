@@ -812,6 +812,17 @@ contexts:
     - match: \b(?i:initcond)\b
       scope: keyword.other.cql
 
+###[ GROUPS EXPRESSIONS ]######################################################
+
+  groups:
+    # <type hint> ::= ( <data type> ) <term>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#terms
+    # (names of collection types are no reserved words, but types if followed by an element type)
+    - meta_prepend: true
+    - match: \((?=\s*{{collection_types}}\s*<)
+      scope: punctuation.section.group.begin.sql
+      push: [inside-group, expect-type]
+
 ###[ LIKE PREDICATES ]#########################################################
 
   maybe-like-pattern-not-followed-by-escape:
@@ -936,7 +947,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#collections
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#tuples
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#vectors
-    - match: \b(?i:frozen|list|map|set|tuple|vector)\b
+    - match: \b{{collection_types}}\b
       scope: storage.type.cql
       set: cql-maybe-generic
 
@@ -1085,6 +1096,9 @@ variables:
 
 ###[ DATA TYPES ]##############################################################
 
+  # see <collection type>, <tuple type>, <vector type>
+  collection_types: |-
+    (?xi: frozen | list | map | set | tuple | vector )
   # <native type> ::= ASCII | BIGINT | BLOB | BOOLEAN | COUNTER | DATE | DECIMAL | DOUBLE
   #   | DURATION | FLOAT | INET | INT | SMALLINT | TEXT | TIME | TIMESTAMP
   #   | TIMEUUID | TINYINT | UUID | VARCHAR | VARINT | VECTOR
