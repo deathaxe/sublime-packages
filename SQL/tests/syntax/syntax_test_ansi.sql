@@ -18284,6 +18284,156 @@ SELECT * FROM a PARTITION BY (x, y) LEFT JOIN b AS c PARTITION BY (z) ON a.x = b
 --                                                                 ^ meta.column-name.sql
 --                                                                    ^^ keyword.control.conditional.sql
 
+-- SELECT * FROM ( <table name> LEFT JOIN <table name> ON <search condition> ) JOIN <table name> USING ( <column name> )
+SELECT * FROM (a LEFT JOIN b ON a.x = b.x) JOIN c USING (x);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                        ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                      ^^^ meta.statement.select.sql meta.group.sql
+--                                                         ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.table-name.sql
+--               ^^^^ keyword.other.sql
+--                    ^^^^ keyword.other.sql
+--                         ^ meta.table-name.sql
+--                           ^^ keyword.control.conditional.sql
+--                              ^ meta.table-name.sql
+--                               ^ punctuation.accessor.dot.sql
+--                                ^ meta.column-name.sql
+--                                  ^ keyword.operator.comparison.sql
+--                                    ^ meta.table-name.sql
+--                                     ^ punctuation.accessor.dot.sql
+--                                      ^ meta.column-name.sql
+--                                       ^ punctuation.section.group.end.sql
+--                                         ^^^^ keyword.other.sql
+--                                              ^ meta.table-name.sql
+--                                                ^^^^^ keyword.other.sql
+--                                                      ^ punctuation.section.group.begin.sql
+--                                                       ^ meta.column-name.sql
+--                                                        ^ punctuation.section.group.end.sql
+--                                                         ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( <table name> AS <table alias> ( <column name> ) NATURAL JOIN ( <query expression> ) <table alias> ) <table alias>
+SELECT * FROM (s.a AS x (c) NATURAL JOIN (SELECT 1) y) z;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                      ^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                       ^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                        ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                                                ^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                                 ^^^ meta.statement.select.sql meta.group.sql
+--                                                    ^^ meta.statement.select.sql - meta.group
+--                                                      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.database-name.sql
+--              ^ punctuation.accessor.dot.sql
+--               ^ meta.table-name.sql
+--                 ^^ keyword.operator.assignment.as.sql
+--                    ^ meta.table-name.sql
+--                      ^ punctuation.section.group.begin.sql
+--                       ^ meta.column-name.sql
+--                        ^ punctuation.section.group.end.sql
+--                          ^^^^^^^ keyword.other.sql
+--                                  ^^^^ keyword.other.sql
+--                                       ^ punctuation.section.group.begin.sql
+--                                        ^^^^^^ keyword.other.verb.sql
+--                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                ^ punctuation.section.group.end.sql
+--                                                  ^ meta.table-name.sql
+--                                                   ^ punctuation.section.group.end.sql
+--                                                     ^ meta.table-name.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( ( <table name> CROSS JOIN <table name> ) JOIN <table name> JOIN <table name> ON <search condition> ON <search condition> )
+SELECT * FROM ((a CROSS JOIN b) JOIN c JOIN d ON 1 ON 2);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^ meta.statement.select.sql meta.group.sql
+--             ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                      ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^ meta.table-name.sql
+--                ^^^^^ keyword.other.sql
+--                      ^^^^ keyword.other.sql
+--                           ^ meta.table-name.sql
+--                            ^ punctuation.section.group.end.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.table-name.sql
+--                                     ^^^^ keyword.other.sql
+--                                          ^ meta.table-name.sql
+--                                            ^^ keyword.control.conditional.sql
+--                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                 ^^ keyword.control.conditional.sql
+--                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                     ^ punctuation.section.group.end.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( <table name> JOIN <table name> ON <search condition> ; (missing bracket)
+SELECT * FROM (a JOIN b ON 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                          ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.table-name.sql
+--               ^^^^ keyword.other.sql
+--                    ^ meta.table-name.sql
+--                      ^^ keyword.control.conditional.sql
+--                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( ) <table alias>  (missing table)
+SELECT * FROM () x;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^ meta.statement.select.sql meta.group.sql
+--              ^^ meta.statement.select.sql - meta.group
+--                ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ punctuation.section.group.end.sql
+--               ^ meta.table-name.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( <table name> , <column name> = <expression> ) <table alias>  (missing join)
+SELECT * FROM (a, b = 1) x;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                      ^^ meta.statement.select.sql - meta.group
+--                        ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.table-name.sql
+--              ^ punctuation.separator.sequence.sql
+--                ^ meta.table-name.sql
+--                  ^ keyword.operator.comparison.sql
+--                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                     ^ punctuation.section.group.end.sql
+--                       ^ meta.table-name.sql
+--                        ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM <derived table> AS <table alias> ( <column name list> ) PARTITION BY ( <column name list> ) NATURAL LEFT JOIN <table name>
 SELECT * FROM (SELECT 1) AS s (c) PARTITION BY (x) NATURAL LEFT JOIN b;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group

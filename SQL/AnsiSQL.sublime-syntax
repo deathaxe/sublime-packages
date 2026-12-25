@@ -688,7 +688,7 @@ contexts:
     - include: join-clauses
     - include: select-into-clauses
 
-  maybe-table-reference-list:
+  further-table-references:
     - meta_prepend: true
     - include: join-clauses
 

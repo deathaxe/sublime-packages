@@ -1366,6 +1366,38 @@ SELECT * FROM GRAPH_TABLE (g MATCH ALL SHORTEST (a)-[/* c */ {{ e }}]->+(b) COLU
 --                                                           ^^^^^^^ variable.other.graph.sql
 --                                                                  ^ punctuation.section.brackets.end.sql
 
+-- SELECT * FROM (<placeholder> JOIN <placeholder> ON 1); (comments before names)
+SELECT * FROM (/* c */ {{ t }} JOIN /* c */ {{ u }} ON 1);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                     ^^^^^^^ meta.statement.select.sql meta.group.sql meta.interpolation.test
+--                            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                                          ^^^^^^^ meta.statement.select.sql meta.group.sql meta.interpolation.test
+--                                                 ^^^^^^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                                                       ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                ^ comment.block.sql
+--                  ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                     ^^ meta.table-name.sql punctuation.section.interpolation.begin.test
+--                        ^ meta.table-name.sql
+--                          ^^ meta.table-name.sql punctuation.section.interpolation.end.test
+--                             ^^^^ keyword.other.sql
+--                                  ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                     ^ comment.block.sql
+--                                       ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                          ^^ meta.table-name.sql punctuation.section.interpolation.begin.test
+--                                             ^ meta.table-name.sql
+--                                               ^^ meta.table-name.sql punctuation.section.interpolation.end.test
+--                                                  ^^ keyword.control.conditional.sql
+--                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                      ^ punctuation.section.group.end.sql
+--                                                       ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM t MATCH_RECOGNIZE (PATTERN (<placeholder>) SUBSET where = (a) DEFINE where AS b > 1); (comments before names)
 SELECT * FROM t MATCH_RECOGNIZE (PATTERN (/* c */ {{ a }}) SUBSET where = (a) DEFINE where AS b > 1);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.match-recognize

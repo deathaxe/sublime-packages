@@ -23681,19 +23681,20 @@ SELECT a,b,a+b INTO OUTFILE '/tmp/result.txt'
 SELECT * FROM (VALUES ROW(1,2,3),ROW(4,5,6),ROW(7,8,9)) AS t
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
 -- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
---            ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
---                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
---                              ^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
---                                  ^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
---                                         ^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
---                                             ^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
---                                                    ^ meta.statement.select.sql meta.group.sql - meta.group meta.group
+--            ^ meta.statement.select.sql meta.group.sql - meta.statement.values
+--             ^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql
+--                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql meta.group.sql
+--                              ^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql
+--                                  ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql meta.group.sql
+--                                         ^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql
+--                                             ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql meta.group.sql
+--                                                    ^ meta.statement.select.sql meta.group.sql - meta.statement.values
 --                                                     ^^^^^ meta.statement.select.sql - meta.group
 -- ^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
 --            ^ punctuation.section.group.begin.sql
---             ^^^^^^ keyword.other.sql
+--             ^^^^^^ keyword.other.verb.sql
 --                    ^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -23765,16 +23766,17 @@ SELECT id, data INTO @x, @y FROM test.t1 LIMIT 1;
 SELECT * FROM (VALUES ROW(2,4,8)) AS t INTO @x,@y,@z;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
 -- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
---            ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
---                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
---                              ^ meta.statement.select.sql meta.group.sql - meta.group meta.group
+--            ^ meta.statement.select.sql meta.group.sql - meta.statement.values
+--             ^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql
+--                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql meta.group.sql
+--                              ^ meta.statement.select.sql meta.group.sql - meta.statement.values
 --                               ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --                                                  ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
 --            ^ punctuation.section.group.begin.sql
---             ^^^^^^ keyword.other.sql
+--             ^^^^^^ keyword.other.verb.sql
 --                    ^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -23787,14 +23789,14 @@ SELECT * FROM (VALUES ROW(2,4,8)) AS t INTO @x,@y,@z;
 --                                ^^ keyword.operator.assignment.as.sql
 --                                   ^ meta.table-name.sql
 --                                     ^^^^ keyword.other.sql
---                                          ^^ variable.other.sql
---                                          ^ punctuation.definition.variable.sql
+--                                          ^ variable.other.sql punctuation.definition.variable.sql
+--                                           ^ variable.other.sql
 --                                            ^ punctuation.separator.sequence.sql
---                                             ^^ variable.other.sql
---                                             ^ punctuation.definition.variable.sql
+--                                             ^ variable.other.sql punctuation.definition.variable.sql
+--                                              ^ variable.other.sql
 --                                               ^ punctuation.separator.sequence.sql
---                                                ^^ variable.other.sql
---                                                ^ punctuation.definition.variable.sql
+--                                                ^ variable.other.sql punctuation.definition.variable.sql
+--                                                 ^ variable.other.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM ( <values statement> ) AS <alias> ( <column name> , ... )
@@ -23802,9 +23804,10 @@ SELECT * FROM (VALUES ROW(2,4,8)) AS t INTO @x,@y,@z;
 SELECT * FROM (VALUES ROW(2,4,8)) AS t(a,b,c) INTO @x,@y,@z;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
 -- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
---            ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
---                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
---                              ^ meta.statement.select.sql meta.group.sql - meta.group meta.group
+--            ^ meta.statement.select.sql meta.group.sql - meta.statement.values
+--             ^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql
+--                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.values.sql meta.group.sql
+--                              ^ meta.statement.select.sql meta.group.sql - meta.statement.values
 --                               ^^^^^ meta.statement.select.sql - meta.group
 --                                    ^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                           ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
@@ -23813,7 +23816,7 @@ SELECT * FROM (VALUES ROW(2,4,8)) AS t(a,b,c) INTO @x,@y,@z;
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
 --            ^ punctuation.section.group.begin.sql
---             ^^^^^^ keyword.other.sql
+--             ^^^^^^ keyword.other.verb.sql
 --                    ^^^ keyword.other.sql
 --                       ^ punctuation.section.group.begin.sql
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -23833,14 +23836,14 @@ SELECT * FROM (VALUES ROW(2,4,8)) AS t(a,b,c) INTO @x,@y,@z;
 --                                         ^ meta.column-name.sql
 --                                          ^ punctuation.section.group.end.sql
 --                                            ^^^^ keyword.other.sql
---                                                 ^^ variable.other.sql
---                                                 ^ punctuation.definition.variable.sql
+--                                                 ^ variable.other.sql punctuation.definition.variable.sql
+--                                                  ^ variable.other.sql
 --                                                   ^ punctuation.separator.sequence.sql
---                                                    ^^ variable.other.sql
---                                                    ^ punctuation.definition.variable.sql
+--                                                    ^ variable.other.sql punctuation.definition.variable.sql
+--                                                     ^ variable.other.sql
 --                                                      ^ punctuation.separator.sequence.sql
---                                                       ^^ variable.other.sql
---                                                       ^ punctuation.definition.variable.sql
+--                                                       ^ variable.other.sql punctuation.definition.variable.sql
+--                                                        ^ variable.other.sql
 --                                                         ^ punctuation.terminator.statement.sql
 
 -- SELECT <select list> FROM <table name> , LATERAL <table subquery> AS <alias> , ...
@@ -24942,6 +24945,112 @@ SELECT * FROM (t1 LEFT JOIN t2 ON t1.a = t2.a);
 --                                     ^ keyword.operator.comparison.sql
 --                                           ^ punctuation.section.group.end.sql
 --                                            ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( WITH <query name> AS ( <query expression> ) SELECT * FROM <table name> ) <table alias>
+SELECT * FROM (WITH q AS (SELECT 1) SELECT * FROM q) x;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^ meta.statement.select.sql meta.group.sql - meta.clause.with
+--             ^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.clause.with.sql
+--                       ^ meta.statement.select.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                        ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                                ^ meta.statement.select.sql meta.group.sql meta.clause.with.sql meta.group.sql
+--                                 ^ meta.statement.select.sql meta.group.sql meta.clause.with.sql
+--                                  ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.clause.with
+--                                                 ^ meta.statement.select.sql meta.group.sql
+--                                                  ^^ meta.statement.select.sql - meta.group
+--                                                    ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^^^^ keyword.other.sql
+--                  ^ meta.cte-table-name.sql
+--                    ^^ keyword.operator.assignment.as.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^^^^^^ keyword.other.verb.sql
+--                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                ^ punctuation.section.group.end.sql
+--                                  ^^^^^^ keyword.other.verb.sql
+--                                         ^ constant.other.wildcard.asterisk.sql
+--                                           ^^^^ keyword.other.sql
+--                                                ^ meta.table-name.sql
+--                                                 ^ punctuation.section.group.end.sql
+--                                                   ^ meta.table-name.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( ( <query expression> ) UNION ALL <query expression> ORDER BY <column name> ) <table alias>
+SELECT * FROM ((SELECT 1) UNION ALL SELECT a FROM t ORDER BY a) x;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^ meta.statement.select.sql meta.group.sql
+--             ^ meta.statement.select.sql meta.group.sql meta.group.sql
+--              ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                      ^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                       ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
+--                                                            ^ meta.statement.select.sql meta.group.sql
+--                                                             ^^ meta.statement.select.sql - meta.group
+--                                                               ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ punctuation.section.group.begin.sql
+--              ^^^^^^ keyword.other.verb.sql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                      ^ punctuation.section.group.end.sql
+--                        ^^^^^ keyword.other.sql
+--                              ^^^ keyword.other.sql
+--                                  ^^^^^^ keyword.other.verb.sql
+--                                         ^ meta.column-name.sql
+--                                           ^^^^ keyword.other.sql
+--                                                ^ meta.table-name.sql
+--                                                  ^^^^^ keyword.other.sql
+--                                                        ^^ keyword.other.sql
+--                                                           ^ meta.column-name.sql
+--                                                            ^ punctuation.section.group.end.sql
+--                                                              ^ meta.table-name.sql
+--                                                               ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( <table name> JOIN <table name> JOIN <table name> ON <search condition> ON <search condition> )
+SELECT * FROM (a JOIN b JOIN c ON 1 ON 2);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                       ^ - meta.statement - meta.group
+-- ^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.table-name.sql
+--               ^^^^ keyword.other.sql
+--                    ^ meta.table-name.sql
+--                      ^^^^ keyword.other.sql
+--                           ^ meta.table-name.sql
+--                             ^^ keyword.control.conditional.sql
+--                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                  ^^ keyword.control.conditional.sql
+--                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^ punctuation.section.group.end.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( <table name> JOIN <table name> ON <search condition> ; (missing bracket)
+SELECT * FROM (a JOIN b ON 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                          ^ - meta.statement - meta.group
+-- ^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.table-name.sql
+--               ^^^^ keyword.other.sql
+--                    ^ meta.table-name.sql
+--                      ^^ keyword.control.conditional.sql
+--                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                          ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM ( <table name> , <reserved word> )  (a reserved word is no name)
 SELECT * FROM (t1, ORDER);

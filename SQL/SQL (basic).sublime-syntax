@@ -3083,12 +3083,16 @@ contexts:
     - include: else-pop
 
   maybe-table-reference-list:
+    - include: further-table-references
+    - include: else-pop
+
+  further-table-references:
+    # what continues a list of tables: dialects prepend join clauses
     # <table reference list> ::= <table or subquery> [ { , <table or subquery> }... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
     - match: ','
       scope: punctuation.separator.sequence.sql
       push: maybe-table-or-subquery
-    - include: else-pop
 
   order-by-keywords:
     # GROUP BY, ORDER BY
@@ -7309,7 +7313,7 @@ contexts:
   maybe-query-tail:
     # set operators and trailing clauses of the bracketed query before, which are part of no
     # SELECT statement
-    - match: (?=\b(?i:except|fetch|intersect|limit|offset|order|union)\b)
+    - match: (?=\b{{query_tail_begin}}\b)
       set: inside-query-expression
     - include: maybe-after-group
 
@@ -7345,13 +7349,16 @@ contexts:
         - maybe-table-alias
         - maybe-graph-table-argument-list
     # <derived table> ::= <query expression group>
+    # <parenthesized joined table> ::= ( <table reference list> )
+    # (ISO has one <joined table>, MySQL a list)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-table
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
     - match: \(
       scope: punctuation.section.group.begin.sql
       set:
         - maybe-table-alias
-        - inside-group
-        - maybe-dml-statement
+        - inside-joined-table-group
+        - maybe-query-or-table-reference
     # (UNNEST ( ... ) and TABLE ( ... ) are function calls, too)
     - match: (?=\S)
       pop: 1 # pop `maybe-table-or-subquery` before evaluating branches
@@ -7359,6 +7366,33 @@ contexts:
       branch:
         - table-name-not-function-call
         - table-valued-function-call
+
+  inside-joined-table-group:
+    # see <derived table>, <parenthesized joined table>
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: further-table-references
+    # nested joins: a JOIN b JOIN c ON ... ON ...
+    - match: (?=\b(?i:on|using)\b)
+      push: maybe-join-condition
+    # ( ( <query expression> ) UNION <query expression> )
+    - match: (?=\b{{query_tail_begin}}\b)
+      set:
+        - maybe-group-end
+        - inside-query-expression
+    - include: expressions
+
+  maybe-query-or-table-reference:
+    - meta_include_prototype: false
+    - include: comments
+    # (a bracket may begin with either of them)
+    - match: (?=\()
+      set: maybe-table-or-subquery
+    - include: dml-statement
+    - match: (?=[^\s)])
+      set: maybe-table-or-subquery
+    - include: else-pop
 
   table-name-not-function-call:
     - meta_include_prototype: false
@@ -11913,6 +11947,9 @@ variables:
   # <window partition clause>, <window order clause>, <row pattern recognition clause>
   partition_or_order_keywords: |-
     (?xi: order | partition )
+  # see maybe-query-tail
+  query_tail_begin: |-
+    (?xi: except | fetch | intersect | limit | offset | order | union )
   subquery_begin: |-
     (?xi: select | table | values | with )
   # keywords which can't be table aliases

@@ -6353,7 +6353,6 @@ contexts:
   dml-clauses:
     - meta_append: true
     - include: join-clauses
-    - include: tsql-pivot-clauses
     # <into clause> ::= INTO <table name> [ ON <filegroup> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-into-clause-transact-sql
     - match: \b(?i:into)\b(?!\s*@)
@@ -6372,9 +6371,10 @@ contexts:
     - include: merge-on-conditions
     - include: tsql-top-clauses
 
-  maybe-table-reference-list:
+  further-table-references:
     - meta_prepend: true
     - include: join-clauses
+    - include: tsql-pivot-clauses
 
   tsql-pivot-clauses:
     # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]

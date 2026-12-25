@@ -2367,7 +2367,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/insert.html
     - include: mysql-into-clauses
 
-  maybe-table-reference-list:
+  further-table-references:
     - meta_prepend: true
     - include: join-clauses
 
@@ -5186,9 +5186,6 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/join.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
     - meta_prepend: true
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: mysql-table-subquery-begin
     # ({name} is no braced join: a host's placeholder; template hosts override brace_start)
     - match: '{{brace_start}}(?!\w*{{brace_end}})'
       scope: punctuation.section.braces.begin.sql
@@ -5215,35 +5212,6 @@ contexts:
     - meta_scope: meta.braces.mysql
     - include: braces-end
     - include: join-clauses
-
-  mysql-table-subquery-begin:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.sql
-    - include: comments
-    # table subquery
-    - match: (?=\b(?i:select|table)\b)
-      set:
-        - maybe-table-alias
-        - inside-group
-        - maybe-dml-statement
-    # table reference list
-    - match: (?=\S)
-      set: mysql-inside-table-reference-list
-
-  mysql-inside-table-reference-list:
-    - meta_include_prototype: false
-    - meta_scope: meta.group.sql
-    - match: \)
-      scope: punctuation.section.group.end.sql
-      set: maybe-table-alias
-    - include: comma-separators
-    - include: mysql-values
-    - include: join-clauses
-    - include: reserved-words
-    - match: (?=\S)
-      push:
-        - maybe-join-condition
-        - maybe-table-or-subquery
 
   maybe-after-table-name:
     # <table factor> ::=

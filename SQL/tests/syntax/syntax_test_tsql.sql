@@ -32923,6 +32923,119 @@ SELECT * FROM OPENJSON(@json, '$.a');
 --                                 ^ punctuation.section.arguments.end.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM ( <table name> LEFT JOIN <table name> ON <search condition> ) INNER JOIN <table name> ON <search condition>
+SELECT * FROM (a LEFT JOIN dbo.b ON a.x = b.x) INNER JOIN c ON c.x = a.x;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.table-name.sql
+--               ^^^^ keyword.other.sql
+--                    ^^^^ keyword.other.sql
+--                         ^^^ meta.database-name.sql
+--                            ^ punctuation.accessor.dot.sql
+--                             ^ meta.table-name.sql
+--                               ^^ keyword.control.conditional.sql
+--                                  ^ meta.table-name.sql
+--                                   ^ punctuation.accessor.dot.sql
+--                                    ^ meta.column-name.sql
+--                                      ^ keyword.operator.comparison.sql
+--                                        ^ meta.table-name.sql
+--                                         ^ punctuation.accessor.dot.sql
+--                                          ^ meta.column-name.sql
+--                                           ^ punctuation.section.group.end.sql
+--                                             ^^^^^ keyword.other.sql
+--                                                   ^^^^ keyword.other.sql
+--                                                        ^ meta.table-name.sql
+--                                                          ^^ keyword.control.conditional.sql
+--                                                             ^ meta.table-name.sql
+--                                                              ^ punctuation.accessor.dot.sql
+--                                                               ^ meta.column-name.sql
+--                                                                 ^ keyword.operator.comparison.sql
+--                                                                   ^ meta.table-name.sql
+--                                                                    ^ punctuation.accessor.dot.sql
+--                                                                     ^ meta.column-name.sql
+--                                                                      ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( <table name> PIVOT <pivot clause> AS <table alias> CROSS APPLY <function call> <table alias> )
+SELECT * FROM (t PIVOT (SUM(a) FOR b IN ([1])) AS p CROSS APPLY f(1) x);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                     ^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.function-call
+--                      ^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.function-call.sql
+--                         ^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                            ^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.function-call
+--                                      ^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.group.sql
+--                                           ^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                            ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                                              ^ meta.statement.select.sql meta.group.sql meta.function-call.sql
+--                                                               ^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                  ^^^ meta.statement.select.sql meta.group.sql - meta.function-call
+--                                                                     ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.table-name.sql
+--               ^^^^^ keyword.other.tsql
+--                     ^ punctuation.section.group.begin.sql
+--                      ^^^ support.function.aggregate.sql
+--                         ^ punctuation.section.arguments.begin.sql
+--                          ^ meta.column-name.sql
+--                           ^ punctuation.section.arguments.end.sql
+--                             ^^^ keyword.other.sql
+--                                 ^ meta.column-name.sql
+--                                   ^^ keyword.operator.comparison.sql
+--                                      ^ punctuation.section.group.begin.sql
+--                                       ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--                                        ^ meta.column-name.sql
+--                                         ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                                          ^ punctuation.section.group.end.sql
+--                                           ^ punctuation.section.group.end.sql
+--                                             ^^ keyword.operator.assignment.as.sql
+--                                                ^ meta.table-name.sql
+--                                                  ^^^^^ keyword.other.sql
+--                                                        ^^^^^ keyword.other.sql
+--                                                              ^ support.function.sql
+--                                                               ^ punctuation.section.arguments.begin.sql
+--                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                 ^ punctuation.section.arguments.end.sql
+--                                                                   ^ meta.table-name.sql
+--                                                                    ^ punctuation.section.group.end.sql
+--                                                                     ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM ( <table name> CROSS JOIN <table name>  (missing bracket)
+-- UPDATE <table name> SET <column name> = <expression> ;
+SELECT * FROM (a CROSS JOIN b
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.table-name.sql
+--               ^^^^^ keyword.other.sql
+--                     ^^^^ keyword.other.sql
+--                          ^ meta.table-name.sql
+UPDATE t SET a = 1;
+-- <- meta.statement.update.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.table-name.sql
+--       ^^^ keyword.other.verb.sql
+--           ^ meta.column-name.sql
+--             ^ keyword.operator.assignment.sql
+--               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM <table name> CROSS APPLY OPENJSON ( <json expression> ) AS <table alias> ;
 SELECT * FROM t CROSS APPLY OPENJSON(t.j) AS o;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

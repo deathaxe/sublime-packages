@@ -3676,7 +3676,7 @@ contexts:
       scope: keyword.other.sql
       push: pgsql-maybe-on-keyword
 
-  maybe-table-reference-list:
+  further-table-references:
     - meta_prepend: true
     - include: join-clauses
 
