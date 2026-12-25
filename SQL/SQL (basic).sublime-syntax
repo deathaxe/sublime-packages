@@ -7393,7 +7393,6 @@ contexts:
     # <correlation or recognition> ::= [ AS ] <table alias>
     #   [ ( <column name list> ) ] | <row pattern recognition clause>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-or-recognition
-    - include: pop-before-reserved-word
     - include: sample-clauses
     - include: with-ordinality-clauses
     - include: row-pattern-recognition-clauses
