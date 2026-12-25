@@ -6005,6 +6005,54 @@ ALTER TABLE t ADD CONSTRAINT pk PRIMARY KEY CLUSTERED (a) WITH (FILLFACTOR = 80)
 --                                                                                          ^ meta.filegroup-name.tsql punctuation.definition.identifier.end.sql
 --                                                                                           ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> CHECK NOT FOR REPLICATION
+--   ( <search condition> ) ;
+ALTER TABLE t ADD CONSTRAINT c CHECK NOT FOR REPLICATION (a > 1);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.function-call
+--                                                       ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                              ^ - meta.statement - meta.table - meta.group
+--                             ^^^^^ keyword.other.verb.sql
+--                                   ^^^ keyword.operator.logical.sql
+--                                       ^^^ keyword.other.sql
+--                                           ^^^^^^^^^^^ storage.modifier.tsql
+--                                                       ^ punctuation.section.group.begin.sql
+--                                                        ^ meta.column-name.sql
+--                                                          ^ keyword.operator.comparison.sql
+--                                                             ^ punctuation.section.group.end.sql
+--                                                              ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> FOREIGN KEY ( <column name> )
+--   REFERENCES <table name> ( <column name> ) NOT FOR REPLICATION ;
+ALTER TABLE t ADD CONSTRAINT f FOREIGN KEY (a) REFERENCES u (b) NOT FOR REPLICATION;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                         ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                            ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                          ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                             ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                 ^ - meta.statement - meta.table
+--                                             ^^^^^^^^^^ keyword.other.sql
+--                                                        ^ meta.table-name.sql
+--                                                              ^^^ keyword.operator.logical.sql
+--                                                                  ^^^ keyword.other.sql
+--                                                                      ^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ADD CONSTRAINT <constraint name> DEFAULT <default option>
+--   FOR <column name> ;
+ALTER TABLE t ADD CONSTRAINT df DEFAULT 0 FOR a;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                             ^ - meta.statement - meta.table
+--                              ^^^^^^^ keyword.other.sql
+--                                        ^^^ keyword.other.sql
+--                                            ^ meta.column-name.sql
+--                                             ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ADD <column name> <data type> NOT NULL ;
 ALTER TABLE schema.table
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
@@ -6155,6 +6203,18 @@ ALTER TABLE t ALTER COLUMN a ADD HIDDEN;
 --                           ^^^ keyword.other.verb.sql
 --                               ^^^^^^ keyword.other.tsql
 --                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER COLUMN <column name> ADD NOT FOR REPLICATION ;
+ALTER TABLE t ALTER COLUMN a ADD NOT FOR REPLICATION;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                  ^ - meta.statement - meta.table
+--                           ^^^ keyword.other.verb.sql
+--                               ^^^ keyword.operator.logical.sql
+--                                   ^^^ keyword.other.sql
+--                                       ^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ADD <column name> <data type> <column option> ... ;
 ALTER TABLE t ADD sparse varbinary(max) FILESTREAM SPARSE MASKED WITH (FUNCTION = 'default()') ROWGUIDCOL NOT NULL;
@@ -6489,6 +6549,22 @@ ALTER TABLE t ADD a int, CHECK (a > 0);
 --                             ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
 --                                    ^ - meta.statement - meta.table - meta.group
 --                       ^^^^^ keyword.other.verb.sql
+
+-- ALTER TABLE <table name> ADD <column definition> , CHECK NOT FOR REPLICATION
+--   ( <search condition> ) ;
+ALTER TABLE t ADD a int, CHECK NOT FOR REPLICATION (a > 0);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.function-call
+--                                                 ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                        ^ - meta.statement - meta.table - meta.group
+--                       ^^^^^ keyword.other.verb.sql
+--                             ^^^ keyword.operator.logical.sql
+--                                 ^^^ keyword.other.sql
+--                                     ^^^^^^^^^^^ storage.modifier.tsql
+--                                                 ^ punctuation.section.group.begin.sql
+--                                                  ^ meta.column-name.sql
+--                                                        ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ENABLE TRIGGER ALL
 ALTER TABLE t ENABLE TRIGGER ALL;
@@ -16988,6 +17064,46 @@ CREATE TABLE t (a INT IDENTITY(1, 1) NOT NULL, b UNIQUEIDENTIFIER ROWGUIDCOL);
 --                                                                ^^^^^^^^^^ storage.modifier.tsql
 --                                                                          ^ punctuation.section.group.end.sql
 --                                                                           ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> IDENTITY ( <seed> , <increment> )
+--   NOT FOR REPLICATION NOT NULL , <column name> <data type> CHECK NOT FOR REPLICATION
+--   ( <search condition> ) , <column name> <data type> ) ;
+CREATE TABLE t (a int IDENTITY(1, 1) NOT FOR REPLICATION NOT NULL, b int CHECK NOT FOR REPLICATION (b > 1), replication int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                            ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group - meta.function-call
+--                                                                                                 ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                                                        ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                                                                          ^ - meta.statement - meta.table - meta.group
+--                                   ^^^ keyword.operator.logical.sql
+--                                       ^^^ keyword.other.sql
+--                                           ^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
+--                                                       ^^^ keyword.operator.logical.sql - support.type
+--                                                           ^^^^ constant.language.null.sql
+--                                                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                       ^^^^^ keyword.other.verb.sql
+--                                                                             ^^^ keyword.operator.logical.sql
+--                                                                                 ^^^ keyword.other.sql
+--                                                                                     ^^^^^^^^^^^ storage.modifier.tsql
+--                                                                                                 ^ punctuation.section.group.begin.sql
+--                                                                                                  ^ meta.column-name.sql - variable.other.member
+--                                                                                                    ^ keyword.operator.comparison.sql
+--                                                                                                          ^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+
+-- CREATE TABLE <table name> ( <column name> <data type> NOT FOR , ... ) ; (incomplete)
+CREATE TABLE t (a int NOT FOR, b int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                   ^ - meta.statement - meta.table - meta.group
+--                        ^^^ keyword.other.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                   ^ punctuation.terminator.statement.sql
 
 -- CREATE TABLE <table name> AS FILETABLE WITH ( <table option> ) ;
 CREATE TABLE dt AS FILETABLE WITH (FILETABLE_DIRECTORY = 'd');

@@ -8076,6 +8076,8 @@ contexts:
     - match: \b(?i:encrypted|masked)\b
       scope: storage.modifier.tsql
       push: tsql-maybe-column-option-with-clause
+    # NOT FOR REPLICATION of the identity property, check and foreign key constraints
+    - include: tsql-for-replication-clauses
 
   tsql-maybe-column-option-with-clause:
     - match: \b(?i:with)\b
@@ -8243,7 +8245,8 @@ contexts:
 
   tsql-for-replication-clauses:
     # <for replication clause> ::= <function for clause>
-    # (FOR REPLICATION of CREATE PROCEDURE, NOT FOR REPLICATION of CREATE | ALTER SECURITY POLICY)
+    # (FOR REPLICATION of CREATE PROCEDURE, NOT FOR REPLICATION of columns, constraints and
+    # CREATE | ALTER SECURITY POLICY)
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: tsql-inside-function-for-clause
