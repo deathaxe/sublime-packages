@@ -952,7 +952,7 @@ ALTER SUBSCRIPTION s SKIP (/* c */ {{ lsn }} = '0/0');
 --                                                  ^ meta.statement.alter.sql meta.subscription.sql meta.group.sql - meta.string
 --                                                   ^ - meta.statement - meta.subscription - meta.group
 --                                 ^^^^^^^^^ variable.parameter.sql
---                                           ^ keyword.operator.comparison.sql
+--                                           ^ keyword.operator.assignment.sql
 
 -- ALTER TABLE t ALTER a SET COMPRESSION <placeholder>; (comments before names)
 ALTER TABLE t ALTER a SET COMPRESSION /* c */ {{ lz4 }};

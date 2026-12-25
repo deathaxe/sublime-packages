@@ -315,6 +315,7 @@ contexts:
     - match: '{{identifier_begin}}'
       push:
         - pgsql-inside-parameter-value
+        - maybe-equals-assignment-operator
         - parameter-name-meta
         - namespace-qualified-identifier
     - include: expressions
