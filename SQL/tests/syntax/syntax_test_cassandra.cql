@@ -118,8 +118,8 @@ ALTER KEYSPACE k WITH a = b AND c = true AND d = /* c */ e/**/ AND f = a1c395ee-
 --                                                  ^ comment.block.sql
 --                                                    ^^ comment.block.sql punctuation.definition.comment.end.sql
 --                                                       ^ constant.other.sql
---                                                        ^^ comment.block.sql punctuation.definition.comment.begin.sql
---                                                          ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                        ^^ comment.block.sql punctuation.definition.comment.begin.sql - constant.other
+--                                                          ^^ comment.block.sql punctuation.definition.comment.end.sql - constant.other
 --                                                             ^^^ keyword.operator.logical.sql
 --                                                                 ^ variable.parameter.sql
 --                                                                   ^ keyword.operator.assignment.sql
