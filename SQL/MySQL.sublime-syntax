@@ -4583,7 +4583,6 @@ contexts:
         - with-clause-meta
         - mysql-inside-against-with-clause
     - include: expressions-or-column-names
-    - include: reserved-words
 
   mysql-inside-against-with-clause:
     - match: \b(?i:query)\b
@@ -4640,7 +4639,6 @@ contexts:
         - mysql-maybe-json-duality-annotation-list
     - include: key-value-separators
     - include: expressions-or-column-names
-    - include: reserved-words
 
   mysql-maybe-json-duality-annotation-list:
     - match: \(
@@ -5625,6 +5623,7 @@ contexts:
     - include: pop-before-next-item
     # (no unit follows the INTERVAL of CAST ( ... AT TIME ZONE INTERVAL <string> AS ... ))
     - include: pop-before-as
+    - include: pop-before-reserved-word-except-call
     - include: expressions-or-column-names
     - include: else-pop
 

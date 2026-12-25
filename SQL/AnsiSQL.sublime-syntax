@@ -300,7 +300,6 @@ contexts:
     - meta_scope: meta.group.sql
     - include: group-end
     - include: expressions-or-column-names
-    - include: reserved-words
 
   maybe-default-label-keyword:
     - match: \b(?i:label)\b

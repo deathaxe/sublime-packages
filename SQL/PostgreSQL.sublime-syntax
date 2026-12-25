@@ -327,9 +327,8 @@ contexts:
     - match: \b{{parameter_values}}\b(?!\s*[.(])
       scope: constant.language.psql
     - include: onoff-constants
+    # (reserved words are valid, too: def_arg of the PostgreSQL grammar)
     - include: expressions-or-column-names
-    # <reserved keyword> (def_arg of the PostgreSQL grammar)
-    - include: reserved-words
 
 ###[ DDL CREATE ACCESS METHOD STATEMENTS ]#####################################
 
@@ -5060,7 +5059,6 @@ contexts:
       push: pgsql-maybe-exclusion-operator
     - include: sort-order-keywords
     - include: expressions-or-column-names
-    - include: reserved-words
 
   pgsql-maybe-exclusion-operator:
     # <exclusion operator> ::= <operator name> | OPERATOR ( <operator name> )
@@ -5231,7 +5229,6 @@ contexts:
       push: pgsql-maybe-whitespace-keyword
     - include: pgsql-xml-passing-mechanisms
     - include: expressions-or-column-names
-    - include: reserved-words
 
   pgsql-maybe-whitespace-keyword:
     - match: \b(?i:whitespace)\b

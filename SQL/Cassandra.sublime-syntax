@@ -418,11 +418,10 @@ contexts:
 
   cql-delete-selection:
     # see <delete statement>: [ <simple selection> [ , <simple selection> ... ] ] FROM
+    # (it ends at FROM only)
     - match: (?=\b(?i:from)\b)
       pop: 1
     - include: expressions-or-column-names
-    # the selection ends at FROM only
-    - include: reserved-words
 
 ###[ DML INSERT STATEMENTS ]###################################################
 

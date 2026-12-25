@@ -8167,7 +8167,6 @@ contexts:
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: expressions-or-column-names
-    - include: reserved-words
 
   tsql-maybe-patindex-argument-list:
     # see <patindex function>

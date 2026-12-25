@@ -1339,6 +1339,15 @@ SELECT 2;
 -- ^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
 
+-- SELECT INTERVAL FROM <table name> (incomplete <temporal interval>)
+SELECT INTERVAL FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                    ^ - meta.statement
+--              ^^^^ keyword.other.sql
+--                   ^ meta.table-name.sql
+--                    ^ punctuation.terminator.statement.sql
+
 -- <timestamp function> (the first argument is no unit)
 SELECT TIMESTAMPADD(@u, 1, d) FROM t;
 -- <- meta.statement.select.sql - meta.function-call

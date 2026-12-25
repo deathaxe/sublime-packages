@@ -21181,6 +21181,18 @@ OPEN c(1; CLOSE c;
 --      ^ punctuation.terminator.statement.sql
 --        ^^^^^ keyword.other.verb.sql
 
+-- OPEN <cursor name> ( <expression> , <reserved word> ) (incomplete)
+OPEN c (a, WHERE);
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.group
+--^^^^^ meta.statement.cursor.sql - meta.group
+--     ^^^^^^^^^^ meta.statement.cursor.sql meta.group.sql
+--               ^ - meta.statement - meta.group
+--   ^ meta.cursor-name.sql
+--      ^ meta.column-name.sql
+--         ^^^^^ keyword.other.sql
+--              ^ punctuation.section.group.end.sql
+--               ^ punctuation.terminator.statement.sql
+
 -- OPEN <cursor name> FOR (incomplete)
 OPEN c FOR;
 -- <- meta.statement.cursor.sql
@@ -24631,6 +24643,22 @@ SELECT a LIKE ANY (ARRAY['x%', b; SELECT a ~ ANY (ARRAY['x+';
 --                                                     ^ meta.statement.select.sql meta.group.sql meta.brackets.sql - meta.string
 --                                                      ^^^^ meta.statement.select.sql meta.group.sql meta.brackets.sql meta.string.regexp.sql
 --                                                          ^ - meta.statement - meta.group - meta.brackets - meta.string
+
+-- SELECT <column name> LIKE ANY ( ARRAY '[' <string literal> , <reserved word> , <column name> ']' ) (incomplete)
+SELECT a LIKE ANY (ARRAY['x', WHERE, b]);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                ^^^^^^ meta.statement.select.sql meta.group.sql - meta.brackets
+--                      ^ meta.statement.select.sql meta.group.sql meta.brackets.sql - meta.string
+--                       ^^^ meta.statement.select.sql meta.group.sql meta.brackets.sql meta.string.like.sql
+--                          ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.brackets.sql - meta.string
+--                                     ^ meta.statement.select.sql meta.group.sql - meta.brackets
+--                                      ^ - meta.statement - meta.group
+--                 ^^^^^ keyword.declaration.sql
+--                            ^^^^^ keyword.other.sql
+--                                   ^ meta.column-name.sql
+--                                    ^ punctuation.section.brackets.end.sql
+--                                      ^ punctuation.terminator.statement.sql
 
 -- <array comparison> with nested arrays, and a string literal after an array (incomplete)
 SELECT a ~ ANY (ARRAY[['b+'], ['c+']]), d LIKE ANY (ARRAY['e%'], 'f_') FROM t;
