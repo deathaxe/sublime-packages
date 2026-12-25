@@ -13,6 +13,12 @@ file_extensions:
 
 contexts:
 
+  maybe-dml-statement:
+    # (a bracket behind another one begins a type hint, not a query expression group)
+    - meta_prepend: true
+    - match: (?={{type_hint_begin}})
+      pop: 1
+
   dml-statement:
     - meta_prepend: true
     - include: cql-batch-statement
@@ -849,7 +855,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#terms
     # (names of collection types are no reserved words, but types if followed by an element type)
     - meta_prepend: true
-    - match: \((?=\s*{{collection_types}}\s*<)
+    - match: '{{type_hint_begin}}'
       scope: punctuation.section.group.begin.sql
       push: [inside-group, expect-type]
 
@@ -1145,6 +1151,8 @@ variables:
   # see <collection type>, <tuple type>, <vector type>
   collection_types: |-
     (?xi: frozen | list | map | set | tuple | vector )
+  # see <type hint>
+  type_hint_begin: \((?=\s*{{collection_types}}\s*<)
   # <native type> ::= ASCII | BIGINT | BLOB | BOOLEAN | COUNTER | DATE | DECIMAL | DOUBLE
   #   | DURATION | FLOAT | INET | INT | SMALLINT | TEXT | TIME | TIMESTAMP
   #   | TIMEUUID | TINYINT | UUID | VARCHAR | VARINT | VECTOR

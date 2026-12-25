@@ -4419,6 +4419,37 @@ INSERT INTO t (a) VALUES (?) USING TIMESTAMP ?;
 --                                           ^ variable.parameter.sql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- INSERT INTO <table name> ( <column name> ) VALUES ( ( <collection type> ) <term> )
+INSERT INTO t (a) VALUES ((map<text, int>) :m);
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^ meta.statement.insert.sql meta.group.sql
+--               ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                       ^ meta.statement.insert.sql meta.group.sql
+--                        ^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql meta.group.sql
+--                                        ^^^^ meta.statement.insert.sql meta.group.sql
+--                                            ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^^^^ keyword.other.sql
+--          ^ meta.table-name.sql
+--            ^ punctuation.section.group.begin.sql
+--             ^ meta.column-name.sql
+--              ^ punctuation.section.group.end.sql
+--                ^^^^^^ keyword.other.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^ punctuation.section.group.begin.sql
+--                         ^^^ storage.type.cql
+--                            ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                             ^^^^ meta.generic.cql storage.type.sql
+--                                 ^ meta.generic.cql punctuation.separator.sequence.cql
+--                                   ^^^ meta.generic.cql storage.type.sql
+--                                      ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                       ^ punctuation.section.group.end.sql
+--                                         ^ variable.parameter.sql punctuation.definition.variable.cql
+--                                          ^ variable.parameter.sql
+--                                           ^ punctuation.section.group.end.sql
+--                                            ^ punctuation.terminator.statement.sql
+
 -- INSERT INTO <table> ( <column> ) VALUES ( { <identifier> : <term> , <quoted identifier> : <term> } )
 INSERT INTO t (u) VALUES ({name: 'x', "Age": 3});
 -- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
@@ -5616,6 +5647,48 @@ SELECT f((set<int>) {1}, (int) ?), (map <text, int>) :m FROM t WHERE v = (vector
 --                                                                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                               ^ punctuation.section.brackets.end.sql
 --                                                                                                ^ punctuation.terminator.statement.sql
+
+-- SELECT ( ( <collection type> ) <term> , ( ( <collection type> ) <term> ) ) (type hints in nested groups)
+SELECT ((list<int>) [1], ((set<int>) :x)) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^ meta.statement.select.sql - meta.group
+--     ^ meta.statement.select.sql meta.group.sql
+--      ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                 ^ meta.statement.select.sql meta.group.sql - meta.brackets
+--                  ^^^ meta.statement.select.sql meta.group.sql meta.brackets.cql
+--                     ^^ meta.statement.select.sql meta.group.sql - meta.brackets
+--                       ^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                        ^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.group.sql
+--                                  ^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                      ^ meta.statement.select.sql meta.group.sql
+--                                       ^^^^^^^ meta.statement.select.sql - meta.group
+--                                              ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ punctuation.section.group.begin.sql
+--      ^ punctuation.section.group.begin.sql
+--       ^^^^ storage.type.cql
+--           ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--            ^^^ meta.generic.cql storage.type.sql
+--               ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                ^ punctuation.section.group.end.sql
+--                  ^ punctuation.section.brackets.begin.sql
+--                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                    ^ punctuation.section.brackets.end.sql
+--                     ^ punctuation.separator.sequence.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^ punctuation.section.group.begin.sql
+--                         ^^^ storage.type.cql
+--                            ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                             ^^^ meta.generic.cql storage.type.sql
+--                                ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                 ^ punctuation.section.group.end.sql
+--                                   ^ variable.parameter.sql punctuation.definition.variable.cql
+--                                    ^ variable.parameter.sql
+--                                     ^ punctuation.section.group.end.sql
+--                                      ^ punctuation.section.group.end.sql
+--                                        ^^^^ keyword.other.sql
+--                                             ^ meta.table-name.sql
+--                                              ^ punctuation.terminator.statement.sql
 
 -- SELECT ( <column name> < <term> ) (no type hint)
 SELECT (a < 3), list < 3 FROM t;
