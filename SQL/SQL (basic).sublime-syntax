@@ -5268,16 +5268,16 @@ contexts:
     # <interval primary> ::= <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone-specifier
-    # (the lookahead tells the operator from columns named at)
-    - match: \b(?i:at)\b(?=\s+(?i:local|time)\b)
-      scope: keyword.other.sql
-      push: maybe-time-zone-specifier
-
-  maybe-time-zone-specifier:
-    - match: \b(?i:local)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: maybe-time-zone
+    # (the second keyword tells the operator from columns named at)
+    - match: \b(?i:(at)\s+(local))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+    - match: \b(?i:(at)\s+(time))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+      push: maybe-time-zone-keyword
 
 ###[ ACCESS CONTROL EXPRESSIONS ]##############################################
 
@@ -9178,18 +9178,14 @@ contexts:
 
   json-behavior-clauses:
     # <json behavior clause> ::= { ERROR | NULL | ... } ON { EMPTY | ERROR | NULL }
+    # (ON NULL consists of reserved words)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-value-empty-behavior
     - match: \b(?i:error)\b(?=\s+(?i:on)\b)
       scope: keyword.other.sql
-    - match: \b(?i:on)\b(?=\s+(?i:empty|error|null)\b)
-      scope: keyword.other.sql
-      push: maybe-json-on-keyword
-
-  maybe-json-on-keyword:
-    - match: \b(?i:empty|error)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: maybe-default-constant
+    - match: \b(?i:(on)\s+(empty|error))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
 
   json-input-clauses:
     - match: \b(?i:format)\b
@@ -9629,6 +9625,12 @@ contexts:
         - maybe-time-zone-keyword
     - include: else-pop
 
+  maybe-time-zone-keyword:
+    - match: \b(?i:zone)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
   maybe-type-length-group:
     # see <predefined type>: ( <length> [ , <scale> ] )
     - match: \(
@@ -9725,18 +9727,6 @@ contexts:
     - include: pop-before-reserved-word
     - include: expressions-except-column-names
     - include: field-references
-    - include: else-pop
-
-  maybe-time-zone:
-    - match: \b(?i:time)\b
-      scope: storage.modifier.sql
-      set: maybe-time-zone-keyword
-    - include: else-pop
-
-  maybe-time-zone-keyword:
-    - match: \b(?i:zone)\b
-      scope: storage.modifier.sql
-      pop: 1
     - include: else-pop
 
 ###[ OBJECTS ]#################################################################

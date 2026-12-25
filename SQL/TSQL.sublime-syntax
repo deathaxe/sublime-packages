@@ -7595,12 +7595,25 @@ contexts:
     #   TIMEOUT = <timeout>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-dialog-conversation-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-conversation-timer-transact-sql
-    # (the lookahead tells them from BEGIN ... END blocks)
-    - match: \b(?i:begin)\b(?=\s+(?i:conversation|dialog)\b)
-      scope: keyword.other.verb.sql
+    # (the keyword pair tells them from BEGIN ... END blocks)
+    - match: \b(?i:(begin)\s+(dialog))\b
+      captures:
+        1: keyword.other.verb.sql
+        2: keyword.other.noun.sql
       set:
         - tsql-conversation-meta
-        - tsql-maybe-begin-conversation-keyword
+        - tsql-inside-begin-dialog-statement
+        - tsql-maybe-conversation-statement-keyword
+    - match: \b(?i:(begin)\s+(conversation))\b
+      captures:
+        1: keyword.other.verb.sql
+        2: keyword.other.noun.sql
+      set:
+        - tsql-conversation-meta
+        - tsql-inside-conversation-timer-statement
+        - tsql-maybe-timeout-keyword
+        - maybe-group
+        - tsql-maybe-timer-keyword
     # <end conversation statement> ::= END CONVERSATION <conversation handle>
     #   [ WITH ERROR = <failure code> DESCRIPTION = <failure text> | WITH CLEANUP ]
     # <failure code> ::= <unsigned integer>
@@ -7628,11 +7641,59 @@ contexts:
     - meta_scope: meta.statement.conversation.sql
     - include: immediately-pop
 
+  tsql-inside-begin-dialog-statement:
+    # see <begin dialog statement>
+    - match: \b(?i:from|on)\b
+      scope: keyword.other.sql
+    - include: tsql-to-keywords
+    - match: \b(?i:contract|service)\b
+      scope: keyword.other.noun.sql
+      push: tsql-maybe-broker-service-name
+    - include: tsql-conversation-with-clauses
+    - include: pop-before-statement-end
+    - include: expressions
+
+  tsql-maybe-broker-service-name:
+    # a service or contract name (TO SERVICE takes a string)
+    - meta_include_prototype: false
+    - match: (?=(?:\b(?i:N))?{{single_quote}})
+      pop: 1
+    - include: maybe-other-name
+
+  tsql-inside-conversation-timer-statement:
+    # <conversation timer statement> ::= <begin conversation timer statement>
+    # see <begin conversation timer statement>: TIMEOUT = <timeout>
+    - include: pop-before-statement-end
+    - include: expressions
+
   tsql-inside-end-conversation-statement:
     # see <end conversation statement>
     - include: tsql-conversation-with-clauses
     - include: pop-before-statement-end
     - include: expressions
+
+  tsql-conversation-with-clauses:
+    # WITH <option> [ [ , ] ... ] of BEGIN DIALOG, END CONVERSATION
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - tsql-maybe-conversation-option-list
+
+  tsql-maybe-conversation-option-list:
+    # see <begin dialog statement>: RELATED_CONVERSATION | RELATED_CONVERSATION_GROUP | LIFETIME
+    #   | ENCRYPTION = <expression>
+    # see <end conversation statement>: ERROR = <failure code> DESCRIPTION = <failure text>
+    #   | CLEANUP
+    # (options follow each other without a comma)
+    - match: \b(?i:cleanup)\b
+      scope: storage.modifier.tsql
+    - match: \b{{conversation_options}}\b
+      scope: variable.parameter.sql
+      push: maybe-equals-assignment-operator
+    - include: onoff-constants
+    - include: expressions-except-column-names
+    - include: else-pop
 
   tsql-inside-move-conversation-statement:
     # see <move conversation statement>
@@ -7667,68 +7728,12 @@ contexts:
     - include: pop-before-statement-end
     - include: expressions
 
-  tsql-maybe-begin-conversation-keyword:
-    - match: \b(?i:dialog)\b
-      scope: keyword.other.noun.sql
-      set:
-        - tsql-inside-begin-dialog-statement
-        - tsql-maybe-conversation-statement-keyword
+  tsql-maybe-conversation-statement-keyword:
+    # CONVERSATION of BEGIN DIALOG CONVERSATION, END | MOVE CONVERSATION
     - match: \b(?i:conversation)\b
       scope: keyword.other.noun.sql
-      set:
-        - tsql-inside-conversation-timer-statement
-        - tsql-maybe-timeout-keyword
-        - maybe-group
-        - tsql-maybe-timer-keyword
-    - include: else-pop
-
-  tsql-inside-begin-dialog-statement:
-    # see <begin dialog statement>
-    - match: \b(?i:from|on)\b
-      scope: keyword.other.sql
-    - include: tsql-to-keywords
-    - match: \b(?i:contract|service)\b
-      scope: keyword.other.noun.sql
-      push: tsql-maybe-broker-service-name
-    - include: tsql-conversation-with-clauses
-    - include: pop-before-statement-end
-    - include: expressions
-
-  tsql-conversation-with-clauses:
-    # WITH <option> [ [ , ] ... ] of BEGIN DIALOG, END CONVERSATION
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-maybe-conversation-option-list
-
-  tsql-maybe-conversation-option-list:
-    # see <begin dialog statement>: RELATED_CONVERSATION | RELATED_CONVERSATION_GROUP | LIFETIME
-    #   | ENCRYPTION = <expression>
-    # see <end conversation statement>: ERROR = <failure code> DESCRIPTION = <failure text>
-    #   | CLEANUP
-    # (options follow each other without a comma)
-    - match: \b(?i:cleanup)\b
-      scope: storage.modifier.tsql
-    - match: \b{{conversation_options}}\b
-      scope: variable.parameter.sql
-      push: maybe-equals-assignment-operator
-    - include: onoff-constants
-    - include: expressions-except-column-names
-    - include: else-pop
-
-  tsql-maybe-broker-service-name:
-    # a service or contract name (TO SERVICE takes a string)
-    - meta_include_prototype: false
-    - match: (?=(?:\b(?i:N))?{{single_quote}})
       pop: 1
-    - include: maybe-other-name
-
-  tsql-inside-conversation-timer-statement:
-    # <conversation timer statement> ::= <begin conversation timer statement>
-    # see <begin conversation timer statement>: TIMEOUT = <timeout>
-    - include: pop-before-statement-end
-    - include: expressions
+    - include: else-pop
 
   tsql-maybe-timeout-keyword:
     # TIMEOUT [ = ] <timeout> of WAITFOR, BEGIN CONVERSATION TIMER
@@ -7740,13 +7745,6 @@ contexts:
   tsql-maybe-timer-keyword:
     - match: \b(?i:timer)\b
       scope: keyword.other.tsql
-      pop: 1
-    - include: else-pop
-
-  tsql-maybe-conversation-statement-keyword:
-    # CONVERSATION of BEGIN DIALOG CONVERSATION, END | MOVE CONVERSATION
-    - match: \b(?i:conversation)\b
-      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
