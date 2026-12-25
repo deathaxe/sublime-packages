@@ -593,6 +593,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createindex.html
     - match: \b(?i:include)\b
       scope: keyword.other.sql
+      push: maybe-column-name-list
 
   pgsql-tablespace-noun-clauses:
     # <tablespace noun clause> ::= TABLESPACE <tablespace name>
