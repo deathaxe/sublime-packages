@@ -447,13 +447,13 @@ ALTER TABLE t ALTER COLUMN {{ a }} /* c */ {{ type }} NULL;
 
 -- <xml type> ::= XML [ ( [ CONTENT | DOCUMENT ] <schema collection name> ) ]
 DECLARE @x xml (/* c */ {{ c }});
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --             ^^^^^^^^^ meta.statement.declare.sql meta.parens.sql - meta.interpolation
 --                      ^^^^^^^ meta.statement.declare.sql meta.parens.sql meta.interpolation.test
 --                             ^ meta.statement.declare.sql meta.parens.sql - meta.interpolation
 --                              ^ - meta.statement - meta.parens
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^^ storage.type.sql
@@ -631,7 +631,7 @@ ALTER TABLE t DROP /* c */ {{ a }}, /* c */ {{ b }}, COLUMN {{ c }}, /* c */ {{ 
 
 -- outputs as <local variable>s, <data type> and value
 DECLARE @{{ a }} {{ type }} = {{ x }}, @b_{{ i }} VARCHAR({{ n }});
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.interpolation - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.interpolation - meta.parens
 --^^^^^^^ meta.statement.declare.sql - meta.interpolation - meta.parens
 --       ^^^^^^^ meta.statement.declare.sql meta.interpolation.test - meta.parens
 --              ^ meta.statement.declare.sql - meta.interpolation - meta.parens
@@ -670,7 +670,7 @@ SELECT TOP ({{ n }}) a FROM t WHERE a = @{{ b }};
 
 -- output as <cursor name>
 DECLARE {{ c }} CURSOR FOR SELECT a FROM t;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.interpolation
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.interpolation
 --^^^^^^ meta.statement.declare.sql - meta.interpolation
 --      ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
 --             ^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select - meta.interpolation
@@ -1305,7 +1305,7 @@ CREATE WORKLOAD GROUP g USING /* c */ {{ p }}, EXTERNAL ep;
 
 -- DECLARE @<placeholder> AS INT;
 DECLARE @{{ a }} AS INT;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.interpolation
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.interpolation
 --^^^^^^^ meta.statement.declare.sql - meta.interpolation
 --       ^^^^^^^ meta.statement.declare.sql meta.interpolation.test
 --              ^^^^^^^ meta.statement.declare.sql - meta.interpolation
@@ -1544,7 +1544,7 @@ CREATE SERVICE s ON QUEUE q ({# c #} c, d);
 
 -- DECLARE @a AS INT; (template comment)
 DECLARE @a {# c #} AS INT;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.computed-column-definition
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.computed-column-definition
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.computed-column-definition
 --                       ^ - meta.statement
 --         ^^^^^^^ comment.block.test

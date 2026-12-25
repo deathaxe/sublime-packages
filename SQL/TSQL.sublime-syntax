@@ -7371,21 +7371,13 @@ contexts:
 
 ###[ DECLARE STATEMENTS ]######################################################
 
-  declare-statement:
+  inside-declaration:
+    - meta_prepend: true
     # <declare local variable statement> ::= DECLARE
     #   { <local variable> [ AS ] <data type> [ = <expression> ] | <variable name> CURSOR
     #   | <variable name> [ AS ] <table type definition> }
     #   [ , ... ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:declare)\b
-      scope: keyword.declaration.variable.sql
-      set:
-        - declare-meta
-        - inside-declaration
-
-  inside-declaration:
-    - meta_prepend: true
     # <local variable declaration> ::= <local variable> [ AS ] <data type> [ = <expression> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-local-variable-transact-sql
     - match: (@){{simple_identifier_begin}}

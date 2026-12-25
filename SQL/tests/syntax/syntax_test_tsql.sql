@@ -26,10 +26,10 @@ GO
 
 -- DECLARE <table variable name> TABLE ( <column definition> [ , ... ] , <table constraint> ) ;
 DECLARE @MyTableVar table(
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.group
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
 --                       ^ meta.statement.declare.sql meta.group.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^^^^^^^ variable.other.declaration.sql
 --                  ^^^^^ keyword.other.noun.sql
@@ -189,19 +189,19 @@ GO
 
 -- DECLARE <local variable> <data type>
 DECLARE @XmlDocumentHandle int
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
+-- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^^^^^^^^^^^^^^ variable.other.declaration.sql
 --                         ^^^ storage.type.sql
 
 -- DECLARE <local variable> <data type> ( <length> )
 DECLARE @XmlDocument nvarchar(1000)
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                           ^^^^^^ meta.statement.declare.sql meta.parens.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^^^^^^^^ variable.other.declaration.sql
 --                   ^^^^^^^^ storage.type.sql
@@ -6536,11 +6536,11 @@ ALTER TABLE t ADD x xml (DOCUMENT s.xsc), y [xml](CONTENT sc) NULL, z XML;
 
 -- <xml type> (incomplete)
 DECLARE @x xml (CONTENT ;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --             ^^^^^^^^^ meta.statement.declare.sql meta.parens.sql
 --                      ^ - meta.statement - meta.parens
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^^ storage.type.sql
@@ -6550,11 +6550,11 @@ DECLARE @x xml (CONTENT ;
 
 -- <xml type> (with comments)
 DECLARE @x xml (/* c */ CONTENT /* d */ dbo.sc);
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.parens.sql
 --                                             ^ - meta.statement - meta.parens
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^^ storage.type.sql
@@ -6574,7 +6574,7 @@ DECLARE @x xml (/* c */ CONTENT /* d */ dbo.sc);
 
 -- <data type synonyms> ::= BINARY VARYING | CHAR VARYING | CHARACTER [ VARYING ] | DEC | DOUBLE PRECISION | INTEGER | NATIONAL ...
 DECLARE @a binary varying(10), @b char varying(5), @c character varying, @d national char varying(2), @e national character(3), @f double precision;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                       ^^^^ meta.statement.declare.sql meta.parens.sql
 --                           ^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
@@ -6585,7 +6585,7 @@ DECLARE @a binary varying(10), @b char varying(5), @c character varying, @d nati
 --                                                                                                                         ^^^ meta.statement.declare.sql meta.parens.sql
 --                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                                                                                                                                                 ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^^^^^ storage.type.sql
@@ -6632,7 +6632,7 @@ DECLARE @a binary varying(10), @b char varying(5), @c character varying, @d nati
 
 -- <data type synonyms> (continued)
 DECLARE @g dec(10, 2), @i national text, @k integer, @l character(2), @m char(max);
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --            ^^^^^^^ meta.statement.declare.sql meta.parens.sql
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
@@ -6640,7 +6640,7 @@ DECLARE @g dec(10, 2), @i national text, @k integer, @l character(2), @m char(ma
 --                                                                  ^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                                                                           ^^^^^ meta.statement.declare.sql meta.parens.sql
 --                                                                                ^ - meta.statement - meta.parens
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^^ storage.type.sql - support
@@ -6676,12 +6676,12 @@ DECLARE @g dec(10, 2), @i national text, @k integer, @l character(2), @m char(ma
 
 -- <data type> (spatial, monetary, vector and json types)
 DECLARE @a geography, @b smallmoney, @c timestamp, @d money, @e json, @f vector(3), @g [geography];
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                                                                             ^^^ meta.statement.declare.sql meta.parens.sql
 --                                                                                ^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                                                                                                ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^^^^^^^^ storage.type.sql - support.type
@@ -20360,7 +20360,7 @@ DEALLOCATE GLOBAL c;
 DECLARE @Example INT = 5
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
--- ^^^^ keyword.declaration.variable
+-- ^^^^ keyword.declaration.sql
 --      ^^^^^^^^ variable.other
 --               ^^^ storage.type
 --                   ^ keyword.operator
@@ -20377,7 +20377,7 @@ DECLARE @a int = 1 JOIN;
 DECLARE @name SYSNAME -- database name
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
--- ^^^^ keyword.declaration.variable
+-- ^^^^ keyword.declaration.sql
 --      ^ punctuation.definition.variable
 --       ^^^^ variable.other
 --            ^^^^^^^ storage.type
@@ -20389,7 +20389,7 @@ DECLARE @path NVARCHAR(256) -- path for backup files
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                    ^^^^^ meta.statement.declare.sql meta.parens.sql
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
--- ^^^^ keyword.declaration.variable
+-- ^^^^ keyword.declaration.sql
 --      ^ variable.other punctuation.definition.variable
 --       ^^^^ variable.other
 --            ^^^^^^^^^^^^^ storage.type
@@ -20397,11 +20397,11 @@ DECLARE @path NVARCHAR(256) -- path for backup files
 
 -- DECLARE <local variable> <data type> ( <length> )
 DECLARE @fileName NVARCHAR(256) -- filename for backup
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                        ^^^^^ meta.statement.declare.sql meta.parens.sql
 --                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^^^^^ variable.other.declaration.sql
 --                ^^^^^^^^ storage.type.sql
@@ -20411,11 +20411,11 @@ DECLARE @fileName NVARCHAR(256) -- filename for backup
 
 -- DECLARE <local variable> <data type> ( <length> )
 DECLARE @fileDate VARCHAR(20) -- used for file name
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                       ^^^^ meta.statement.declare.sql meta.parens.sql
 --                           ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^^^^^ variable.other.declaration.sql
 --                ^^^^^^^ storage.type.sql
@@ -20426,9 +20426,9 @@ DECLARE @fileDate VARCHAR(20) -- used for file name
 -- DECLARE <cursor name> CURSOR SCROLL DYNAMIC FOR <select statement>
 --   FOR UPDATE OF <column name>
 DECLARE db_cursor CURSOR SCROLL DYNAMIC FOR
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
+-- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^^^^^^^^^ meta.cursor-name.sql
 --                ^^^^^^ keyword.other.noun.sql
 --                       ^^^^^^ storage.modifier.tsql
@@ -20492,7 +20492,7 @@ DECLARE db_cursor CURSOR SCROLL DYNAMIC FOR
 
 -- DECLARE <local variable> <data type>
 DECLARE @blah int
--- <- meta.statement.declare.sql keyword.declaration.variable
+-- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^ variable.other.declaration.sql
@@ -20500,9 +20500,9 @@ DECLARE @blah int
 
 -- DECLARE <cursor name> CURSOR FAST_FORWARD READ_ONLY FOR <select statement>
 DECLARE db_cursor CURSOR FAST_FORWARD READ_ONLY FOR
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
+-- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^^^^^^^^^ meta.cursor-name.sql
 --                ^^^^^^ keyword.other.noun.sql
 --                       ^^^^^^^^^^^^ storage.modifier.tsql
@@ -20566,9 +20566,9 @@ OPEN db_cursor
 
 -- DECLARE <local variable> <data type>
 DECLARE @FileExists INT
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
+-- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^^^^^^^ variable.other.declaration.sql
 --                  ^^^ storage.type.sql
@@ -20592,10 +20592,10 @@ set nocount, xact_abort on
 
 -- DECLARE <local variable> <data type> ( MAX )
 DECLARE @Data NVARCHAR(MAX)
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                    ^^^^^ meta.statement.declare.sql meta.parens.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^ variable.other.declaration.sql
 --            ^^^^^^^^^^^^^ storage.type.sql
@@ -21032,10 +21032,10 @@ GO
 
 -- DECLARE <local variable> <data type> ;
 DECLARE @g geography;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
+-- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                  ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^^^^^^^^ storage.type.sql
@@ -21087,7 +21087,7 @@ SELECT @g.ToString();
 DECLARE @FromTimeUTC DATETIME2, @ToTimeUTC DATETIME2
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
--- ^^^^ keyword.declaration.variable.sql
+-- ^^^^ keyword.declaration.sql
 --      ^^^^^^^^^^^^ variable.other.declaration.sql
 --                   ^^^^^^^^^ storage.type.sql
 --                            ^ punctuation.separator.sequence.tsql
@@ -21096,10 +21096,10 @@ DECLARE @FromTimeUTC DATETIME2, @ToTimeUTC DATETIME2
 
 -- DECLARE <table variable name> <table type definition>
 declare @foo table (a int, b int)
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.group
 --^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
 --                 ^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^ variable.other.declaration.sql
 --           ^^^^^ keyword.other.noun.sql
@@ -21113,10 +21113,10 @@ declare @foo table (a int, b int)
 
 -- DECLARE <table variable name> <table type definition>
 declare @bar table (a int, b int)
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.group
 --^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
 --                 ^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^ variable.other.declaration.sql
 --           ^^^^^ keyword.other.noun.sql
@@ -21130,12 +21130,12 @@ declare @bar table (a int, b int)
 
 -- DECLARE <table variable name> <table type definition>
 declare @inserted table (action nvarchar(10), a int, b int)
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.group - meta.parens
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group - meta.parens
 --                      ^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql - meta.parens
 --                                      ^^^^ meta.statement.declare.sql meta.group.sql meta.parens.sql
 --                                          ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql - meta.parens
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^^^^^ variable.other.declaration.sql
 --                ^^^^^ keyword.other.noun.sql
@@ -21156,7 +21156,7 @@ declare @inserted table (action nvarchar(10), a int, b int)
 -- DECLARE <table variable name> TABLE ( <column name> <data type> INDEX <index name> ,
 --   INDEX <index name> CLUSTERED ( <column name> ) ) ;
 DECLARE @t TABLE (a int INDEX ix1, INDEX ix2 CLUSTERED (a));
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.group
 --^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
 --               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql - meta.group meta.group
 --                                                     ^^^ meta.statement.declare.sql meta.group.sql meta.group.sql
@@ -21180,11 +21180,11 @@ DECLARE @t TABLE (a int INDEX ix1, INDEX ix2 CLUSTERED (a));
 
 -- DECLARE <local variable> <data type> ( <length> ) ;
 DECLARE @deadlock_var NCHAR(3);
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                         ^^^ meta.statement.declare.sql meta.parens.sql
 --                            ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^^^^^^^^^^^^ variable.other.declaration.sql
 --                    ^^^^^ storage.type.sql
@@ -21211,13 +21211,13 @@ SET @deadlock_var = N'LOW';
 
 -- DECLARE <local variable> <data type> , <local variable> <data type> ( <length> ) = <value> ;
 DECLARE @a INT, @b VARCHAR(10) = 'x';
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.string - meta.parens
 --                        ^^^^ meta.statement.declare.sql meta.parens.sql - meta.string
 --                            ^^^ meta.statement.declare.sql - meta.string - meta.parens
 --                               ^^^ meta.statement.declare.sql meta.string.sql - meta.parens
 --                                  ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^^ storage.type.sql
@@ -21236,7 +21236,7 @@ DECLARE @a INT, @b VARCHAR(10) = 'x';
 
 -- DECLARE <local variable> <data type> ( <length> /* comment */ );
 DECLARE @a VARCHAR(10 /* c */ );
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                ^^^^^^^^^^^^^ meta.statement.declare.sql meta.parens.sql
 --                             ^ - meta.statement
@@ -21249,7 +21249,7 @@ DECLARE @a VARCHAR(10 /* c */ );
 
 -- DECLARE <local variable> <data type> ( <length> (incomplete)
 DECLARE @a VARCHAR(10;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.parens
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.parens
 --^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens
 --                ^^^ meta.statement.declare.sql meta.parens.sql
 --                   ^ - meta.statement
@@ -21259,10 +21259,10 @@ DECLARE @a VARCHAR(10;
 
 -- DECLARE <cursor variable name> CURSOR ;
 DECLARE @c CURSOR;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
+-- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --               ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^^^^^ keyword.other.noun.sql
@@ -21270,11 +21270,11 @@ DECLARE @c CURSOR;
 
 -- DECLARE <cursor name> CURSOR <cursor option> ... FOR <select statement> ;
 DECLARE c CURSOR FORWARD_ONLY STATIC FOR SELECT a FROM t;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.statement.select
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
 --                                       ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                                      ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ meta.cursor-name.sql
 --        ^^^^^^ keyword.other.noun.sql
 --               ^^^^^^^^^^^^ storage.modifier.tsql
@@ -21286,11 +21286,11 @@ DECLARE c CURSOR FORWARD_ONLY STATIC FOR SELECT a FROM t;
 --                                                     ^ meta.table-name.sql
 --                                                      ^ punctuation.terminator.statement.sql
 DECLARE c CURSOR LOCAL FOR SELECT a FROM t;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.statement.select
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
 --                         ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                        ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ meta.cursor-name.sql
 --        ^^^^^^ keyword.other.noun.sql
 --               ^^^^^ storage.modifier.tsql
@@ -21301,10 +21301,10 @@ DECLARE c CURSOR LOCAL FOR SELECT a FROM t;
 --                                       ^ meta.table-name.sql
 --                                        ^ punctuation.terminator.statement.sql
 DECLARE c CURSOR KEYSET READ_ONLY FOR SELECT a FROM t
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.statement.select
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
 --                                    ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ meta.cursor-name.sql
 --        ^^^^^^ keyword.other.noun.sql
 --               ^^^^^^ storage.modifier.tsql
@@ -21325,11 +21325,11 @@ OPEN c;
 -- DECLARE <cursor name> INSENSITIVE SCROLL CURSOR FOR <select statement>
 --   FOR READ_ONLY
 DECLARE c INSENSITIVE SCROLL CURSOR FOR SELECT a FROM t FOR READ_ONLY;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.statement.select
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.statement.select
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
 --                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                                                   ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ meta.cursor-name.sql
 --        ^^^^^^^^^^^ storage.modifier.sql
 --                    ^^^^^^ storage.modifier.sql
@@ -21346,9 +21346,9 @@ DECLARE c INSENSITIVE SCROLL CURSOR FOR SELECT a FROM t FOR READ_ONLY;
 -- DECLARE <cursor name> CURSOR
 --   FOR <select statement>
 DECLARE c
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
+-- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^ meta.statement.declare.sql
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ meta.cursor-name.sql
     CURSOR
 -- <- meta.statement.declare.sql
@@ -21371,11 +21371,11 @@ DECLARE c
 
 -- DECLARE <table variable name> AS <table type definition> ;
 DECLARE @t AS TABLE (a INT);
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.group
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.group
 --^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
 --                  ^^^^^^^ meta.statement.declare.sql meta.group.sql
 --                         ^ - meta.statement - meta.group
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^ keyword.operator.assignment.as.sql
@@ -21388,10 +21388,10 @@ DECLARE @t AS TABLE (a INT);
 
 -- DECLARE <local variable> AS <data type> ;
 DECLARE @a AS INT;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql
+-- <- meta.statement.declare.sql keyword.declaration.sql
 --^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --               ^ - meta.statement
---^^^^^ keyword.declaration.variable.sql
+--^^^^^ keyword.declaration.sql
 --      ^ variable.other.declaration.sql punctuation.definition.variable.tsql
 --       ^ variable.other.declaration.sql
 --         ^^ keyword.operator.assignment.as.sql
@@ -21400,7 +21400,7 @@ DECLARE @a AS INT;
 
 -- DECLARE LOCAL TEMPORARY TABLE <table name> ( ... ) (ISO SQL only)
 DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ;
--- <- meta.statement.declare.sql keyword.declaration.variable.sql - meta.table
+-- <- meta.statement.declare.sql keyword.declaration.sql - meta.table
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.table
 --                      ^^^^^^ - meta.statement - meta.function-call - meta.table
 --                            ^^^^ meta.function-call.sql - meta.statement - meta.group
