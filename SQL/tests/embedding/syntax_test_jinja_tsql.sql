@@ -518,6 +518,57 @@ ALTER TABLE t NOCHECK CONSTRAINT /* c */ {{ a }}, /* c */ {{ b }};
 --                                                             ^^ meta.constraint-name.sql punctuation.section.interpolation.end.test
 --                                                               ^ punctuation.terminator.statement.sql
 
+-- <alter index clause> ::= ALTER INDEX <index name> REBUILD, <table index> ::= INDEX <index name> ...
+ALTER TABLE t ALTER INDEX /* c */ {{ i }} REBUILD;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                       ^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                               ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^ keyword.other.noun.sql
+--                        ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                           ^ comment.block.sql
+--                             ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                ^^ meta.index-name.sql punctuation.section.interpolation.begin.test
+--                                   ^ meta.index-name.sql
+--                                     ^^ meta.index-name.sql punctuation.section.interpolation.end.test
+--                                        ^^^^^^^ keyword.other.verb.sql
+--                                               ^ punctuation.terminator.statement.sql
+ALTER TABLE t ADD INDEX /* c */ {{ i }} (/* c */ {{ a }});
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                              ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                     ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.interpolation
+--                                      ^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                               ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.interpolation.test
+--                                                      ^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.interpolation
+--                                                       ^ - meta.statement - meta.group - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^ keyword.other.noun.sql
+--                      ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                         ^ comment.block.sql
+--                           ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                              ^^ meta.index-name.sql punctuation.section.interpolation.begin.test
+--                                 ^ meta.index-name.sql
+--                                   ^^ meta.index-name.sql punctuation.section.interpolation.end.test
+--                                      ^ punctuation.section.group.begin.sql
+--                                       ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                          ^ comment.block.sql
+--                                            ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                               ^^ punctuation.section.interpolation.begin.test
+--                                                    ^^ punctuation.section.interpolation.end.test
+--                                                      ^ punctuation.section.group.end.sql
+--                                                       ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE t DROP <placeholder> , <placeholder>, COLUMN <placeholder> , <placeholder> , INDEX <placeholder> , <placeholder> ; (comments before names)
 ALTER TABLE t DROP /* c */ {{ a }}, /* c */ {{ b }}, COLUMN {{ c }}, /* c */ {{ d }}, INDEX {{ e }}, /* c */ {{ f }};
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table

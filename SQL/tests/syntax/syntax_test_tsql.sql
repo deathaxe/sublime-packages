@@ -7268,6 +7268,115 @@ ALTER TABLE t REBUILD PARTITION = ALL;
 --                              ^ keyword.operator.assignment.sql
 --                                ^^^ constant.language
 
+-- <table index> ::= INDEX <index name> [ UNIQUE ] [ CLUSTERED | NONCLUSTERED | NONCLUSTERED HASH ] ( <column name> [ , ... ] )
+ALTER TABLE t ADD INDEX i (a), b int INDEX j HASH WITH (BUCKET_COUNT = 8), INDEX k UNIQUE NONCLUSTERED HASH (c) WITH (BUCKET_COUNT = 8), INDEX l CLUSTERED COLUMNSTORE, d int;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                        ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                           ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.group
+--                                                ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                                     ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.group
+--                                                                                                          ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                                             ^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.group
+--                                                                                                              ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                                                                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.group
+--                                                                                                                                                                           ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^^^^ keyword.other.noun.sql
+--                      ^ meta.index-name.sql - support.type
+--                        ^ punctuation.section.group.begin.sql
+--                         ^ meta.column-name.sql
+--                          ^ punctuation.section.group.end.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^ meta.column-name.sql variable.other.member.declaration.sql
+--                               ^^^ storage.type.sql
+--                                   ^^^^^ keyword.other.noun.sql
+--                                         ^ meta.index-name.sql
+--                                           ^^^^ storage.modifier.tsql
+--                                                ^^^^ keyword.other.sql
+--                                                     ^ punctuation.section.group.begin.sql
+--                                                      ^^^^^^^^^^^^ variable.parameter.sql
+--                                                                   ^ keyword.operator.assignment.sql
+--                                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                      ^ punctuation.section.group.end.sql
+--                                                                       ^ punctuation.separator.sequence.sql
+--                                                                         ^^^^^ keyword.other.noun.sql
+--                                                                               ^ meta.index-name.sql
+--                                                                                 ^^^^^^ keyword.other.sql
+--                                                                                        ^^^^^^^^^^^^ storage.modifier.tsql
+--                                                                                                     ^^^^ storage.modifier.tsql
+--                                                                                                          ^ punctuation.section.group.begin.sql
+--                                                                                                           ^ meta.column-name.sql
+--                                                                                                            ^ punctuation.section.group.end.sql
+--                                                                                                              ^^^^ keyword.other.sql
+--                                                                                                                   ^ punctuation.section.group.begin.sql
+--                                                                                                                    ^^^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                 ^ keyword.operator.assignment.sql
+--                                                                                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                    ^ punctuation.section.group.end.sql
+--                                                                                                                                     ^ punctuation.separator.sequence.sql
+--                                                                                                                                       ^^^^^ keyword.other.noun.sql
+--                                                                                                                                             ^ meta.index-name.sql
+--                                                                                                                                               ^^^^^^^^^ storage.modifier.tsql
+--                                                                                                                                                         ^^^^^^^^^^^ storage.modifier.tsql
+--                                                                                                                                                                    ^ punctuation.separator.sequence.sql
+--                                                                                                                                                                      ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                                                                                        ^^^ storage.type.sql
+--                                                                                                                                                                           ^ punctuation.terminator.statement.sql
+
+-- <alter index clause> ::= ALTER INDEX <index name> REBUILD [ WITH ( BUCKET_COUNT = <bucket count> ) ]
+ALTER TABLE t ALTER INDEX i REBUILD WITH (BUCKET_COUNT = 8);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                  ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                       ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                         ^ - meta.statement - meta.clause.with - meta.group - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^ keyword.other.noun.sql
+--                        ^ meta.index-name.sql
+--                          ^^^^^^^ keyword.other.verb.sql
+--                                  ^^^^ keyword.other.sql
+--                                       ^ punctuation.section.group.begin.sql
+--                                        ^^^^^^^^^^^^ variable.parameter.sql
+--                                                     ^ keyword.operator.assignment.sql
+--                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                        ^ punctuation.section.group.end.sql
+--                                                         ^ punctuation.terminator.statement.sql
+
+-- <alter index clause> (over lines, with comments)
+ALTER TABLE t ALTER /* c */
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                     ^ comment.block.sql
+--                       ^^ comment.block.sql punctuation.definition.comment.end.sql
+  INDEX /* d */ i REBUILD;
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                       ^ - meta.statement - meta.table
+--^^^^^ keyword.other.noun.sql
+--      ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--         ^ comment.block.sql
+--           ^^ comment.block.sql punctuation.definition.comment.end.sql
+--              ^ meta.index-name.sql
+--                ^^^^^^^ keyword.other.verb.sql
+--                       ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> SET ( <table option> )
 ALTER TABLE t SET (LOCK_ESCALATION = AUTO);
 -- <- meta.statement.alter.sql - meta.table

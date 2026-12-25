@@ -6006,6 +6006,15 @@ contexts:
       scope: storage.modifier.tsql
       push: tsql-edge-constraint
 
+  inside-alter-table-alter-action:
+    # <alter table alter action> ::= <alter column clause>
+    #   | INDEX <index name> <rebuild action> (behind ALTER)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      set: expect-index-name
+
   alter-column-action:
     # <alter column clause> ::= ALTER COLUMN <column name>
     #   { <data type> [ <collate clause> ] [ NULL | NOT NULL ] [ SPARSE ]
@@ -6127,6 +6136,9 @@ contexts:
     # see <edge constraint>: ADD CONNECTION ( ... ) (without CONSTRAINT <constraint name>)
     - meta_prepend: true
     - match: (?=\b(?i:connection)\b\s*(?:\(|$))
+      set: maybe-column-modifier
+    # see <table index> (of memory optimized tables)
+    - match: (?=\b(?i:index)\b)
       set: maybe-column-modifier
 
   tsql-inside-alter-table-switch-clause:
@@ -8137,17 +8149,6 @@ contexts:
     #   [ <column constraint> ... ] [ <column index> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
     - include: tsql-column-options
-    # <table index> ::= INDEX <index name> [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ]
-    #   { ( <column name> [ ASC | DESC ] [ , ... ] ) | COLUMNSTORE [ ( <column name> [ , ... ] ) ] }
-    #   [ INCLUDE ( <column name> [ , ... ] ) ] [ <where search condition clause> ]
-    #   [ WITH ( <option> [ , ... ] ) ] [ <on filegroup clause> ] ...
-    # <column index> ::= INDEX <index name> [ CLUSTERED | NONCLUSTERED ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b(?i:index)\b
-      scope: keyword.other.noun.sql
-      push:
-        - tsql-maybe-table-index-modifier
-        - expect-index-name
     # (CONNECTION without a list is a column name)
     - match: \b(?i:connection)\b(?=\s*(?:\(|$))
       scope: storage.modifier.tsql
@@ -8201,6 +8202,7 @@ contexts:
 
   tsql-column-options:
     # see <column definition>, <alter column clause>
+    - include: tsql-index-definitions
     - match: \b(?i:filestream|persisted|rowguidcol|sparse)\b
       scope: storage.modifier.tsql
     # <generated always clause> ::= GENERATED ALWAYS AS { ROW | TRANSACTION_ID | SEQUENCE_NUMBER }
@@ -8224,6 +8226,33 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: tsql-inside-column-for-clause
+
+  tsql-index-definitions:
+    # <table index> ::= INDEX <index name> [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ]
+    #   { ( <column name> [ ASC | DESC ] [ , ... ] ) | COLUMNSTORE [ ( <column name> [ , ... ] ) ] }
+    #   [ INCLUDE ( <column name> [ , ... ] ) ] [ <where search condition clause> ]
+    #   [ WITH ( <option> [ , ... ] ) ] [ <on filegroup clause> ] ...
+    # <column index> ::= INDEX <index name> [ CLUSTERED | NONCLUSTERED ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
+    - match: \b(?i:index)\b
+      scope: keyword.other.noun.sql
+      push:
+        - maybe-column-name-list
+        - tsql-maybe-table-index-modifier
+        - expect-index-name
+
+  tsql-maybe-table-index-modifier:
+    # see <table index>: [ CLUSTERED | NONCLUSTERED ] COLUMNSTORE
+    - include: tsql-clustered-modifiers
+    - match: \b(?i:columnstore)\b
+      scope: storage.modifier.tsql
+    - include: else-pop
+
+  tsql-clustered-modifiers:
+    # of <column constraint>, <table index> and <column index>
+    # (HASH: memory-optimized tables)
+    - match: \b(?i:clustered|hash|nonclustered)\b
+      scope: storage.modifier.tsql
 
   tsql-inside-column-for-clause:
     # <column for clause> ::= FOR REPLICATION | FOR <column name>
@@ -8277,19 +8306,6 @@ contexts:
       scope: support.type.json.sql
       pop: 1
     - include: else-pop
-
-  tsql-maybe-table-index-modifier:
-    # see <table index>: [ CLUSTERED | NONCLUSTERED ] COLUMNSTORE
-    - include: tsql-clustered-modifiers
-    - match: \b(?i:columnstore)\b
-      scope: storage.modifier.tsql
-    - include: else-pop
-
-  tsql-clustered-modifiers:
-    # of <column constraint>, <table index> and <column index>
-    # (HASH: memory-optimized tables)
-    - match: \b(?i:clustered|hash|nonclustered)\b
-      scope: storage.modifier.tsql
 
   maybe-after-column-declaration-list:
     # see <create table statement>: ( <column definition> [ , ... ] ) [ <on filegroup clause> ]
