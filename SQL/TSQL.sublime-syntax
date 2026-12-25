@@ -9403,7 +9403,8 @@ contexts:
   tsql-computed-column-definition:
     - meta_content_scope: meta.computed-column-definition.tsql
     - include: pop-before-next-item
-    - match: (?=\b(?i:constraint)\b)
+    # see <computed column definition>: the column constraints
+    - match: (?=\b(?i:check|constraint|foreign|primary|references|unique)\b)
       pop: 1
     # see <computed column definition>: [ PERSISTED [ NOT NULL ] ]
     - match: \b(?i:persisted)\b

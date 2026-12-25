@@ -7330,6 +7330,76 @@ ALTER TABLE t ADD INDEX i (a), b int INDEX j HASH WITH (BUCKET_COUNT = 8), INDEX
 --                                                                                                                                                                        ^^^ storage.type.sql
 --                                                                                                                                                                           ^ punctuation.terminator.statement.sql
 
+-- <computed column definition> ::= <column name> AS <expression> [ PERSISTED [ NOT NULL ] ] [ <column constraint> ... ]
+ALTER TABLE t ADD c AS a PERSISTED NOT NULL CHECK (c > 0), d AS a UNIQUE, e AS a PRIMARY KEY, f AS a FOREIGN KEY REFERENCES r (x), g AS a REFERENCES r (x);
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.computed-column-definition - meta.group
+--                    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.computed-column-definition.tsql - meta.group
+--                                          ^^^^^^ meta.statement.alter.sql meta.table.sql - meta.computed-column-definition - meta.group
+--                                                ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                       ^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.computed-column-definition
+--                                                             ^^^ meta.statement.alter.sql meta.table.sql meta.computed-column-definition.tsql - meta.group
+--                                                                ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.computed-column-definition - meta.group
+--                                                                            ^^^ meta.statement.alter.sql meta.table.sql meta.computed-column-definition.tsql - meta.group
+--                                                                               ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.computed-column-definition - meta.group
+--                                                                                                ^^^ meta.statement.alter.sql meta.table.sql meta.computed-column-definition.tsql - meta.group
+--                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.computed-column-definition - meta.group
+--                                                                                                                            ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                                                               ^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.computed-column-definition
+--                                                                                                                                     ^^^ meta.statement.alter.sql meta.table.sql meta.computed-column-definition.tsql - meta.group
+--                                                                                                                                        ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.computed-column-definition - meta.group
+--                                                                                                                                                     ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                                                                                        ^ - meta.statement - meta.table - meta.group
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^ keyword.operator.assignment.as.sql
+--                     ^ meta.column-name.sql
+--                       ^^^^^^^^^ storage.modifier.tsql
+--                                 ^^^ keyword.operator.logical.sql
+--                                     ^^^^ constant.language.null.sql
+--                                          ^^^^^ keyword.other.verb.sql - support.function
+--                                                ^ punctuation.section.group.begin.sql
+--                                                 ^ meta.column-name.sql
+--                                                   ^ keyword.operator.comparison.sql
+--                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                      ^ punctuation.section.group.end.sql
+--                                                       ^ punctuation.separator.sequence.sql
+--                                                         ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                           ^^ keyword.operator.assignment.as.sql
+--                                                              ^ meta.column-name.sql
+--                                                                ^^^^^^ keyword.other.sql
+--                                                                      ^ punctuation.separator.sequence.sql
+--                                                                        ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                          ^^ keyword.operator.assignment.as.sql
+--                                                                             ^ meta.column-name.sql
+--                                                                               ^^^^^^^ keyword.other.sql
+--                                                                                       ^^^ keyword.other.sql
+--                                                                                          ^ punctuation.separator.sequence.sql
+--                                                                                            ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                              ^^ keyword.operator.assignment.as.sql
+--                                                                                                 ^ meta.column-name.sql
+--                                                                                                   ^^^^^^^ keyword.other.sql
+--                                                                                                           ^^^ keyword.other.sql
+--                                                                                                               ^^^^^^^^^^ keyword.other.sql
+--                                                                                                                          ^ meta.table-name.sql
+--                                                                                                                            ^ punctuation.section.group.begin.sql
+--                                                                                                                             ^ meta.column-name.sql
+--                                                                                                                              ^ punctuation.section.group.end.sql
+--                                                                                                                               ^ punctuation.separator.sequence.sql
+--                                                                                                                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                                                   ^^ keyword.operator.assignment.as.sql
+--                                                                                                                                      ^ meta.column-name.sql
+--                                                                                                                                        ^^^^^^^^^^ keyword.other.sql
+--                                                                                                                                                   ^ meta.table-name.sql
+--                                                                                                                                                     ^ punctuation.section.group.begin.sql
+--                                                                                                                                                      ^ meta.column-name.sql
+--                                                                                                                                                       ^ punctuation.section.group.end.sql
+--                                                                                                                                                        ^ punctuation.terminator.statement.sql
+
 -- <alter index clause> ::= ALTER INDEX <index name> REBUILD [ WITH ( BUCKET_COUNT = <bucket count> ) ]
 ALTER TABLE t ALTER INDEX i REBUILD WITH (BUCKET_COUNT = 8);
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
