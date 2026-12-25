@@ -4944,6 +4944,35 @@ SELECT user, current_user FROM t WHERE user = 'a';
 --           ^^^^^^^^^^^^ meta.column-name.sql - support.function
 --                                     ^^^^ meta.column-name.sql - support.function
 
+-- SELECT <column name> FROM <table name> WHERE <column name> = <float> AND <column name> IN ( <float> , <float> ) ;
+SELECT a FROM t WHERE b = 5. AND c IN (1.5, -2.);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                    ^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                              ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^ meta.column-name.sql
+--                      ^ keyword.operator.comparison.sql
+--                        ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                         ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                           ^^^ keyword.operator.logical.sql
+--                               ^ meta.column-name.sql
+--                                 ^^ keyword.operator.comparison.sql
+--                                    ^ punctuation.section.group.begin.sql
+--                                     ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                      ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                                       ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^ keyword.operator.arithmetic.sql
+--                                           ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                            ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                                             ^ punctuation.section.group.end.sql
+--                                              ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------

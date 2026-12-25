@@ -13857,6 +13857,27 @@ SELECT 1, 1.5, .5, 1E10, 1.5e-3, .5E+2;
 --                               ^^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
 --                                    ^ punctuation.terminator.statement.sql
 
+-- SELECT <exact numeric literal> , - <exact numeric literal> FROM <table name> WHERE <column name> = <exact numeric literal> ;
+SELECT 5., -1_000. FROM t WHERE a = 6.;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--      ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--       ^ punctuation.separator.sequence.sql
+--         ^ keyword.operator.arithmetic.sql
+--          ^^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
+--               ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                 ^^^^ keyword.other.sql
+--                      ^ meta.table-name.sql
+--                        ^^^^^ keyword.other.sql
+--                              ^ meta.column-name.sql
+--                                ^ keyword.operator.comparison.sql
+--                                  ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                                   ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                                    ^ punctuation.terminator.statement.sql
+
 -- <concatenation> ::= <character value expression> || <character factor> , <comp op>
 SELECT a || b, a <> b, a <= b, a <=> b;
 -- <- meta.statement.select.sql keyword.other.verb.sql

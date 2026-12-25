@@ -10666,7 +10666,8 @@ contexts:
       scope: meta.number.float.decimal.sql constant.numeric.value.sql
       captures:
         1: punctuation.separator.decimal.sql
-    - match: \b{{decimal_digits}}(\.){{decimal_digits}}\b
+    # 5.5, 5. (but 1..10 is a range and 5.a an incomplete name)
+    - match: \b{{decimal_digits}}(\.)(?:{{decimal_digits}}\b|(?![.\w]))
       scope: meta.number.float.decimal.sql constant.numeric.value.sql
       captures:
         1: punctuation.separator.decimal.sql
