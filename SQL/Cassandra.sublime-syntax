@@ -966,6 +966,15 @@ contexts:
     - meta_prepend: true
     - include: cql-variables
 
+  constants:
+    - meta_prepend: true
+    # <float> ::= ... | NAN | INFINITY
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
+    - match: \b(?i:infinity)\b
+      scope: constant.language.infinity.cql
+    - match: \b(?i:nan)\b
+      scope: constant.language.nan.cql
+
 ###[ LITERAL NUMBERS ]#########################################################
 
   numbers:
@@ -974,6 +983,14 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/definitions.html#constants
     - match: \h{8}(?:-\h{4}){3}-\h{12}
       scope: constant.numeric.uuid.cql
+    # <duration> ::= { <digits> <duration unit> } ... | <iso duration>
+    # <duration unit> ::= Y | MO | W | D | H | M | S | MS | US | µS | NS
+    # <iso duration> ::= P ...
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#durations
+    - match: \b(?:\d+{{duration_units}})+\b
+      scope: constant.numeric.duration.cql
+    - match: \b{{iso_duration}}\b
+      scope: constant.numeric.duration.cql
 
 ###[ LITERAL STRINGS ]#########################################################
 
@@ -1054,7 +1071,7 @@ variables:
 
 ###[ OPERATORS ]###############################################################
 
-  # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/operators.html
+  # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/operators.html#number-arithmetic
   arithmetic_operators: '[-+/*%]'
 
 ###[ FUNCTIONS ]###############################################################
@@ -1072,7 +1089,14 @@ variables:
   decimal_digits: \d+
   # $$ strings have no tag
   dollar_quote_tag: ''
+  duration_units: |-
+    (?xi: d | h | m | mo | ms | ns | s | us | w | y | µs )
   hex_digits: \h+
+  # P1Y2M3DT4H5M6S, P1W, P0001-02-03T04:05:06
+  iso_duration: |-
+    (?xi: p (?=t?\d) (?:\d+y)? (?:\d+m)? (?:\d+d)?
+      (?: t (?:\d+h)? (?:\d+m)? (?:\d+s)? )?
+    | p\d+w | p\d{4}-\d{2}-\d{2}t\d{2}:\d{2}:\d{2} )
   octal_integer_prefix: (?!x)x
 
 ###[ OBJECT TYPES ]############################################################

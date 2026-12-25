@@ -4973,6 +4973,97 @@ SELECT a FROM t WHERE b = 5. AND c IN (1.5, -2.);
 --                                             ^ punctuation.section.group.end.sql
 --                                              ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM <table name> WHERE <column name> > <duration> AND ... ;
+SELECT * FROM t WHERE a > 89h4m48s AND b < '2017-01-01' - 2d AND c IN (1y2mo3w, 4us5µs6ns7ms, 1D);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                         ^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql
+--                                                     ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string
+--                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                                                               ^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^ meta.column-name.sql
+--                      ^ keyword.operator.comparison.sql
+--                        ^^^^^^^^ constant.numeric.duration.cql
+--                                 ^^^ keyword.operator.logical.sql
+--                                     ^ meta.column-name.sql
+--                                       ^ keyword.operator.comparison.sql
+--                                         ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                          ^^^^^^^^^^ string.quoted.single.sql
+--                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                      ^ keyword.operator.arithmetic.sql
+--                                                        ^^ constant.numeric.duration.cql
+--                                                           ^^^ keyword.operator.logical.sql
+--                                                               ^ meta.column-name.sql
+--                                                                 ^^ keyword.operator.comparison.sql
+--                                                                    ^ punctuation.section.group.begin.sql
+--                                                                     ^^^^^^^ constant.numeric.duration.cql
+--                                                                            ^ punctuation.separator.sequence.sql
+--                                                                              ^^^^^^^^^^^^ constant.numeric.duration.cql
+--                                                                                          ^ punctuation.separator.sequence.sql
+--                                                                                            ^^ constant.numeric.duration.cql
+--                                                                                              ^ punctuation.section.group.end.sql
+--                                                                                               ^ punctuation.terminator.statement.sql
+
+-- SELECT <column name> FROM <table name> WHERE <column name> IN ( <ISO 8601 duration> , ... ) AND <column name> = <column name> ;
+SELECT a FROM t WHERE b IN (P1Y2M3DT4H5M6S, PT89H8M53S, P2W, P0000-01-02T89:09:09, p1d) AND P1 = PT;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                                                     ^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                                                 ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^ meta.column-name.sql
+--                      ^^ keyword.operator.comparison.sql
+--                         ^ punctuation.section.group.begin.sql
+--                          ^^^^^^^^^^^^^^ constant.numeric.duration.cql
+--                                        ^ punctuation.separator.sequence.sql
+--                                          ^^^^^^^^^^ constant.numeric.duration.cql
+--                                                    ^ punctuation.separator.sequence.sql
+--                                                      ^^^ constant.numeric.duration.cql
+--                                                         ^ punctuation.separator.sequence.sql
+--                                                           ^^^^^^^^^^^^^^^^^^^^ constant.numeric.duration.cql
+--                                                                               ^ punctuation.separator.sequence.sql
+--                                                                                 ^^^ constant.numeric.duration.cql
+--                                                                                    ^ punctuation.section.group.end.sql
+--                                                                                      ^^^ keyword.operator.logical.sql
+--                                                                                          ^^ meta.column-name.sql
+--                                                                                             ^ keyword.operator.comparison.sql
+--                                                                                               ^^ meta.column-name.sql
+--                                                                                                 ^ punctuation.terminator.statement.sql
+
+-- SELECT * FROM <table name> WHERE <column name> = NAN AND <column name> < - INFINITY AND <column name> <> <uuid> ;
+SELECT * FROM t WHERE a = NaN AND b < -Infinity AND c = 1d2d3d4d-0000-1111-2222-333344445555;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                          ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^ meta.column-name.sql
+--                      ^ keyword.operator.comparison.sql
+--                        ^^^ constant.language.nan.cql
+--                            ^^^ keyword.operator.logical.sql
+--                                ^ meta.column-name.sql
+--                                  ^ keyword.operator.comparison.sql
+--                                    ^ keyword.operator.arithmetic.sql
+--                                     ^^^^^^^^ constant.language.infinity.cql
+--                                              ^^^ keyword.operator.logical.sql
+--                                                  ^ meta.column-name.sql
+--                                                    ^ keyword.operator.comparison.sql
+--                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.numeric.uuid.cql
+--                                                                                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------
