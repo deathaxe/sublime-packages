@@ -916,7 +916,10 @@ contexts:
       push: cql-maybe-compact-storage-keyword
     # (the assignment decides whether an identifier is an option name)
     - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=(?!=))
-      push: [maybe-equals-assignment-operator, cql-inside-unquoted-option-name]
+      push:
+        - cql-maybe-option-value
+        - maybe-equals-assignment-operator
+        - cql-inside-unquoted-option-name
     # see <table options>
     # <clustering order> ::= <column name> { ASC | DESC } [ , <column name> { ASC | DESC } ... ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-order
@@ -939,6 +942,19 @@ contexts:
       scope: keyword.operator.assignment.sql
       pop: 1
     - include: else-pop
+
+  cql-maybe-option-value:
+    # see <option>
+    # (map literals: the enclosing context)
+    - include: literals-and-variables
+    - match: (?!\b(?i:and)\b){{name_begin}}
+      set: [cql-option-value-meta, identifier-part]
+    - include: else-pop
+
+  cql-option-value-meta:
+    - meta_include_prototype: false
+    - meta_scope: constant.other.sql
+    - include: immediately-pop
 
   cql-maybe-role-access-keyword:
     # ACCESS { TO | FROM } [ ALL ] { DATACENTERS | CIDRS }

@@ -93,6 +93,57 @@ ALTER KEYSPACE IF EXISTS k WITH replication = {'class': 'SimpleStrategy'} AND du
 --                                                                                             ^^^^ constant.language.boolean.true.sql
 --                                                                                                 ^ punctuation.terminator.statement.sql
 
+-- ALTER KEYSPACE <keyspace name> WITH <identifier> = <identifier> AND <identifier> = <constant> AND <identifier> = <identifier>
+ALTER KEYSPACE k WITH a = b AND c = true AND d = /* c */ e/**/ AND f = a1c395ee-b41f-11e5-9f22-ba0be0483c18;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.schema - meta.clause.with
+--    ^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.clause.with
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
+--                                                                                                         ^ - meta.statement - meta.schema - meta.clause.with
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^ keyword.other.noun.sql
+--             ^ meta.database-name.sql
+--               ^^^^ keyword.other.sql
+--                    ^ variable.parameter.sql
+--                      ^ keyword.operator.assignment.sql
+--                        ^ constant.other.sql
+--                          ^^^ keyword.operator.logical.sql
+--                              ^ variable.parameter.sql
+--                                ^ keyword.operator.assignment.sql
+--                                  ^^^^ constant.language.boolean.true.sql
+--                                       ^^^ keyword.operator.logical.sql
+--                                           ^ variable.parameter.sql
+--                                             ^ keyword.operator.assignment.sql
+--                                               ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                  ^ comment.block.sql
+--                                                    ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                       ^ constant.other.sql
+--                                                        ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                                          ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                                             ^^^ keyword.operator.logical.sql
+--                                                                 ^ variable.parameter.sql
+--                                                                   ^ keyword.operator.assignment.sql
+--                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ constant.numeric.uuid.cql
+--                                                                                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER KEYSPACE <keyspace name> WITH <identifier> = AND <identifier> = (unterminated)
+ALTER KEYSPACE k WITH a = AND b =;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema - meta.clause.with
+--^^^^ meta.statement.alter.sql - meta.schema - meta.clause.with
+--    ^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.clause.with
+--               ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.clause.with.sql
+--                               ^ - meta.statement - meta.schema - meta.clause.with
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^ keyword.other.noun.sql
+--             ^ meta.database-name.sql
+--               ^^^^ keyword.other.sql
+--                    ^ variable.parameter.sql
+--                      ^ keyword.operator.assignment.sql
+--                        ^^^ keyword.operator.logical.sql
+--                            ^ variable.parameter.sql
+--                              ^ keyword.operator.assignment.sql
+--                               ^ punctuation.terminator.statement.sql
+
 -- ALTER KEYSPACE <keyspace name> WITH <option>
 ALTER KEYSPACE k
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
