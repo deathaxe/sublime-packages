@@ -1149,7 +1149,7 @@ contexts:
       scope: keyword.other.noun.sql
       set:
         - tsql-maybe-event-session-object-group
-        - maybe-other-name
+        - tsql-maybe-namespace-qualified-name
     - include: else-pop
 
   tsql-maybe-event-session-object-group:
@@ -1198,7 +1198,8 @@ contexts:
     - include: group-end
     - include: comma-separators
     - include: reserved-words
-    - include: other-names
+    - match: '{{name_begin}}'
+      push: tsql-maybe-namespace-qualified-name
 
   tsql-maybe-event-keyword:
     - match: \b(?i:event)\b
@@ -3290,7 +3291,7 @@ contexts:
   tsql-maybe-external-name-keyword:
     - match: \b(?i:name)\b
       scope: keyword.other.sql
-      set: maybe-other-name
+      set: tsql-maybe-namespace-qualified-name
     - include: else-pop
 
 ###[ DDL DROP STATEMENTS ]#####################################################
@@ -9239,6 +9240,20 @@ contexts:
     - meta_include_prototype: false
     - meta_content_scope: meta.filegroup-name.tsql
     - include: immediately-pop
+
+  tsql-maybe-namespace-qualified-name:
+    # objects of packages of extended events, methods of classes of assemblies
+    - meta_include_prototype: false
+    - include: comments
+    - match: '{{identifier_begin}}'
+      set: [other-name-meta, namespace-qualified-identifier]
+    - include: else-pop
+
+  variable-name-meta:
+    - meta_prepend: true
+    # (tsql-maybe-variable-member handles members)
+    - match: (?=\s*\.)
+      pop: 1
 
 ###[ IDENTIFIERS ]#############################################################
 

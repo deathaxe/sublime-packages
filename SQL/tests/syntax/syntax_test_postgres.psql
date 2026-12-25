@@ -117,6 +117,37 @@ FROM t;
 --^^^^ meta.statement.select.sql
 --    ^ - meta.statement
 
+-- <routine name> ::= [ <schema name> . ] <identifier>
+-- (qualifiers may be schemas or the value of a method)
+SELECT s.f(1), d . s . f (1), "s"."f"(1) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--           ^^ meta.statement.select.sql - meta.function-call - meta.group
+--             ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                          ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                      ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                             ^ - meta.statement
+--     ^ variable.namespace.sql - variable.function
+--      ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--       ^ variable.function.sql - variable.namespace
+--         ^ constant.numeric.value.sql
+--             ^ variable.namespace.sql - variable.function
+--               ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                 ^ variable.namespace.sql - variable.function
+--                   ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                     ^ variable.function.sql - variable.namespace
+--                        ^ constant.numeric.value.sql
+--                            ^^^ variable.namespace.sql - variable.function
+--                               ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                                ^^^ variable.function.sql - variable.namespace
+--                                    ^ constant.numeric.value.sql
+--                                       ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ABORT statements
 -- ----------------------------------------------------------------------------
@@ -2484,8 +2515,9 @@ ALTER SERVER s OPTIONS (ADD "host" 'x', SET toast."y" 'z');
 --                          ^^^^^^ variable.parameter.sql
 --                          ^ punctuation.definition.identifier.begin.sql
 --                               ^ punctuation.definition.identifier.end.sql
---                                          ^^^^^^^^^ variable.parameter.sql
+--                                          ^^^^^ variable.namespace.sql
 --                                               ^ punctuation.accessor.dot.sql
+--                                                ^^^ variable.parameter.sql
 --                                                ^ punctuation.definition.identifier.begin.sql
 
 -- ----------------------------------------------------------------------------
@@ -10284,7 +10316,9 @@ CREATE FUNCTION f() RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_pa
 --                                                                                   ^ meta.column-name.sql
 --                                                                                    ^ punctuation.separator.sequence.sql
 --                                                                                          ^^^ keyword.other.verb.sql
---                                                                                              ^^^ variable.other.sql
+--                                                                                              ^ variable.namespace.sql
+--                                                                                               ^ punctuation.accessor.dot.sql
+--                                                                                                ^ variable.other.sql
 --                                                                                                  ^^^^ keyword.other.sql
 --                                                                                                       ^^^^^^^ constant.language.psql
 --                                                                                                               ^^ keyword.operator.assignment.as.sql
@@ -13305,8 +13339,8 @@ CREATE TABLE t (a int) WITH (toast.autovacuum_enabled = false);
 --                   ^ punctuation.section.group.end.sql
 --                     ^^^^ keyword.other.sql
 --                          ^ punctuation.section.group.begin.sql
---                           ^^^^^ variable.parameter.sql
---                                ^ variable.parameter.sql punctuation.accessor.dot.sql
+--                           ^^^^^ variable.namespace.sql
+--                                ^ punctuation.accessor.dot.sql
 --                                 ^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                    ^ keyword.operator.comparison.sql
 --                                                      ^^^^^ constant.language.boolean.false.sql
@@ -16634,7 +16668,9 @@ DO $$ BEGIN SELECT a INTO STRICT x, y.z FROM t; SELECT INTO v b FROM t; END; $$;
 --                        ^^^^^^ storage.modifier.psql
 --                               ^ variable.other.sql - meta.column-name
 --                                ^ punctuation.separator.sequence.sql
---                                  ^^^ variable.other.sql - meta.column-name
+--                                  ^ variable.namespace.sql - meta.column-name
+--                                   ^ punctuation.accessor.dot.sql - meta.column-name
+--                                    ^ variable.other.sql - meta.column-name
 --                                      ^^^^ keyword.other.sql
 --                                                     ^^^^ keyword.other.sql
 --                                                          ^ variable.other.sql - meta.column-name
@@ -28454,7 +28490,9 @@ SET a.b FROM CURRENT;
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                  ^ - meta.statement
---  ^^^ variable.other.sql
+--  ^ variable.namespace.sql
+--   ^ punctuation.accessor.dot.sql
+--    ^ variable.other.sql
 --      ^^^^ keyword.other.sql
 --           ^^^^^^^ constant.language.psql
 --                  ^ punctuation.terminator.statement.sql

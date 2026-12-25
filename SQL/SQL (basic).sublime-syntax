@@ -385,7 +385,7 @@ contexts:
       push:
         - maybe-domain-check-argument-list
         - function-call-name-meta
-        - single-identifier
+        - namespace-qualified-identifier
 
   inside-domain-check-case-expression:
     - include: domain-check-operands
@@ -3944,7 +3944,7 @@ contexts:
   routine-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: support.function.sql
-    - include: immediately-pop
+    - include: maybe-identifier-after-placeholder
 
 ###[ CONNECTION STATEMENTS ]###################################################
 
@@ -4301,7 +4301,7 @@ contexts:
       scope: keyword.operator.logical.sql
       set: maybe-not-found-keyword
     - match: '{{identifier_begin}}'
-      set: [variable-name-meta, single-identifier]
+      set: [variable-name-meta, namespace-qualified-identifier]
     - include: else-pop
 
   maybe-not-found-keyword:
@@ -5894,7 +5894,7 @@ contexts:
       set:
         - maybe-function-call-argument-list
         - function-call-name-meta
-        - single-identifier
+        - namespace-qualified-identifier
 
   function-calls:
     # <function call> ::= <aggregate function> | <routine invocation> | ...
@@ -6517,12 +6517,12 @@ contexts:
       push:
         - maybe-function-call-argument-list
         - function-call-name-meta
-        - single-identifier
+        - namespace-qualified-identifier
 
   function-call-name-meta:
     - meta_include_prototype: false
     - meta_content_scope: variable.function.sql
-    - include: immediately-pop
+    - include: maybe-identifier-after-placeholder
 
   json-table-function:
     # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
@@ -7000,7 +7000,7 @@ contexts:
     # used by Cassandra, PostgreSQL and T-SQL
     - meta_include_prototype: false
     - meta_scope: variable.parameter.sql
-    - include: immediately-pop
+    - include: maybe-identifier-after-placeholder
 
   unnamed-parameters:
     # used by ANSI SQL and PostgreSQL
@@ -7485,7 +7485,7 @@ contexts:
         - maybe-table-alias
         - maybe-function-call-argument-list
         - routine-name-meta
-        - single-identifier
+        - namespace-qualified-identifier
 
   table-subquery:
     # <derived table> ::= <query expression group>
@@ -10096,7 +10096,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [variable-name-meta, single-identifier]
+      set: [variable-name-meta, namespace-qualified-identifier]
 
   expect-window-name:
     # <window name> ::= <identifier>
@@ -10286,12 +10286,12 @@ contexts:
   variable-names:
     # <variable name> ::= <identifier chain>
     - match: '{{name_begin}}'
-      push: [variable-name-meta, single-identifier]
+      push: [variable-name-meta, namespace-qualified-identifier]
 
   variable-name-meta:
     - meta_include_prototype: false
     - meta_scope: variable.other.sql
-    - include: immediately-pop
+    - include: maybe-identifier-after-placeholder
 
 ###[ IDENTIFIERS ]#############################################################
 
@@ -10326,6 +10326,21 @@ contexts:
       scope: punctuation.definition.identifier.end.sql
       pop: 1
     - include: identifier-prototype
+
+  namespace-qualified-identifier:
+    # see <routine name>, <direct invocation>
+    # (qualifiers may be anything: the schema of a function, the table, column or variable of a
+    # method, the component of a setting, ...; see table-qualified-identifier)
+    - meta_include_prototype: false
+    - match: '{{qualifier_begin}}'
+      push: [namespace-qualifier, identifier-part]
+    - include: field-identifier
+
+  namespace-qualifier:
+    - meta_include_prototype: false
+    - clear_scopes: 1
+    - meta_content_scope: variable.namespace.sql
+    - include: qualifier-end
 
   single-identifier:
     # <identifier chain> ::= <identifier> [ { . <identifier> }... ]

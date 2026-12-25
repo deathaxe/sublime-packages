@@ -1708,6 +1708,58 @@ FROM t;
 -- ^^^ meta.statement.select.sql
 --    ^ - meta.statement
 
+-- <routine name> ::= [ <schema name> . ] <identifier>
+-- (qualifiers may be schemas or the value of a method)
+SELECT s.f(1), d . s . f (1), `s`.`f`(1), t.c * s.f(1) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--           ^^ meta.statement.select.sql - meta.function-call - meta.group
+--             ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                          ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                      ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                              ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                    ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                           ^ - meta.statement
+--     ^ variable.namespace.sql - variable.function
+--      ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--       ^ variable.function.sql - variable.namespace
+--         ^ constant.numeric.value.sql
+--             ^ variable.namespace.sql - variable.function
+--               ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                 ^ variable.namespace.sql - variable.function
+--                   ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                     ^ variable.function.sql - variable.namespace
+--                        ^ constant.numeric.value.sql
+--                            ^^^ variable.namespace.sql - variable.function
+--                               ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                                ^^^ variable.function.sql - variable.namespace
+--                                    ^ constant.numeric.value.sql
+--                                        ^ meta.table-name.sql - meta.column-name - meta.database-name
+--                                         ^ punctuation.accessor.dot.sql - meta.column-name - meta.table-name - meta.database-name
+--                                          ^ meta.column-name.sql - meta.table-name - meta.database-name
+--                                              ^ variable.namespace.sql - variable.function
+--                                               ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                                                ^ variable.function.sql - variable.namespace
+--                                                     ^^^^ keyword.other.sql
+
+-- <structured system variable> ::= [ <instance name> . ] <variable name>
+-- https://dev.mysql.com/doc/refman/8.4/en/structured-system-variables.html
+SELECT @@GLOBAL.hot_cache.key_buffer_size;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                       ^ - meta.statement
+--     ^^ punctuation.definition.variable.sql
+--             ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--              ^^^^^^^^^ variable.namespace.sql - variable.other
+--                       ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                        ^^^^^^^^^^^^^^^ variable.other.member.sql - variable.namespace
+
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE statements
 -- ----------------------------------------------------------------------------
@@ -20434,15 +20486,15 @@ INSTALL COMPONENT 'a' SET GLOBAL a.x = 1, PERSIST b.y = 'z';
 --                  ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                    ^^^ keyword.other.verb.sql
 --                        ^^^^^^ storage.modifier.mysql
---                               ^ variable.other.sql
---                                ^ variable.other.sql punctuation.accessor.dot.sql
+--                               ^ variable.namespace.sql
+--                                ^ punctuation.accessor.dot.sql
 --                                 ^ variable.other.sql
 --                                   ^ keyword.operator.assignment.sql
 --                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                      ^ punctuation.separator.sequence.sql
 --                                        ^^^^^^^ storage.modifier.mysql
---                                                ^ variable.other.sql
---                                                 ^ variable.other.sql punctuation.accessor.dot.sql
+--                                                ^ variable.namespace.sql
+--                                                 ^ punctuation.accessor.dot.sql
 --                                                  ^ variable.other.sql
 --                                                    ^ keyword.operator.assignment.sql
 --                                                      ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -25139,22 +25191,22 @@ SELECT @@SESSION.sql_mode, @@GLOBAL.max_connections, @@PERSIST.x, @@PERSIST_ONLY
 -- ^^^ keyword.other.verb.sql
 --     ^^ variable.language.sql punctuation.definition.variable.sql
 --       ^^^^^^^ variable.language.sql
---              ^ variable.other.member.sql punctuation.accessor.dot.sql
+--              ^ punctuation.accessor.dot.sql
 --               ^^^^^^^^ variable.other.member.sql
 --                       ^ punctuation.separator.sequence.sql
 --                         ^^ variable.language.sql punctuation.definition.variable.sql
 --                           ^^^^^^ variable.language.sql
---                                 ^ variable.other.member.sql punctuation.accessor.dot.sql
+--                                 ^ punctuation.accessor.dot.sql
 --                                  ^^^^^^^^^^^^^^^ variable.other.member.sql
 --                                                 ^ punctuation.separator.sequence.sql
 --                                                   ^^ variable.language.sql punctuation.definition.variable.sql
 --                                                     ^^^^^^^ variable.language.sql
---                                                            ^ variable.other.member.sql punctuation.accessor.dot.sql
+--                                                            ^ punctuation.accessor.dot.sql
 --                                                             ^ variable.other.member.sql
 --                                                              ^ punctuation.separator.sequence.sql
 --                                                                ^^ variable.language.sql punctuation.definition.variable.sql
 --                                                                  ^^^^^^^^^^^^ variable.language.sql
---                                                                              ^ variable.other.member.sql punctuation.accessor.dot.sql
+--                                                                              ^ punctuation.accessor.dot.sql
 --                                                                               ^ variable.other.member.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
@@ -25896,7 +25948,9 @@ SELECT `db`.`f`(1);
 --     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
 --             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                ^ - meta.statement - meta.function-call - meta.group
---     ^^^^^^^^ variable.function.sql
+--     ^^^^ variable.namespace.sql
+--         ^ punctuation.accessor.dot.sql
+--          ^^^ variable.function.sql
 --             ^ punctuation.section.arguments.begin.sql
 
 -- SELECT <quoted identifier> AS <string quoted column alias> FROM <string literal>
@@ -27875,7 +27929,7 @@ SET GLOBAL a = 1, PERSIST b = 2, @@SESSION.c = 3;
 --                             ^ punctuation.separator.sequence.sql
 --                               ^^ variable.language.sql punctuation.definition.variable.sql
 --                                 ^^^^^^^ variable.language.sql
---                                        ^ variable.other.member.sql punctuation.accessor.dot.sql
+--                                        ^ punctuation.accessor.dot.sql
 --                                         ^ variable.other.member.sql
 --                                           ^ keyword.operator.assignment.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -28194,6 +28248,24 @@ SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql
 -- ^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
+
+-- <structured system variable> ::= [ <instance name> . ] <variable name>
+SET @@GLOBAL.hot_cache.key_buffer_size = 1;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                        ^ - meta.statement
+--           ^^^^^^^^^ variable.namespace.sql - variable.other
+--                    ^ punctuation.accessor.dot.sql - variable.namespace - variable.other
+--                     ^^^^^^^^^^^^^^^ variable.other.member.sql - variable.namespace
+--                                     ^ keyword.operator.assignment.sql
+SET GLOBAL hot_cache.key_buffer_size = 2;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                      ^ - meta.statement
+--         ^^^^^^^^^ variable.namespace.sql - variable.other
+--                  ^ punctuation.accessor.dot.sql - variable.namespace - variable.other
+--                   ^^^^^^^^^^^^^^^ variable.other.member.sql - variable.namespace
+--                                   ^ keyword.operator.assignment.sql
 
 -- ----------------------------------------------------------------------------
 -- SHOW statements

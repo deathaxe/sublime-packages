@@ -316,8 +316,7 @@ contexts:
       push:
         - pgsql-inside-parameter-value
         - parameter-name-meta
-        - maybe-identifier-accessor
-        - identifier-part
+        - namespace-qualified-identifier
     - include: expressions-or-column-names
 
   pgsql-inside-parameter-value:
@@ -2378,7 +2377,7 @@ contexts:
     #   (ALTER DATABASE | ROLE | SYSTEM)
     # https://www.postgresql.org/docs/current/sql-alterdatabase.html
     - match: '{{configuration_parameter_begin}}'
-      set: [pgsql-alter-set-value, variable-name-meta, single-identifier]
+      set: [pgsql-alter-set-value, variable-name-meta, namespace-qualified-identifier]
     # SET DEFAULT | SET NOT NULL (ALTER DOMAIN)
     - include: inside-alter-column-action
 
@@ -3579,7 +3578,7 @@ contexts:
       scope: storage.modifier.psql
       push: inside-set-session-clause
     - match: '{{configuration_parameter_begin}}'
-      set: [pgsql-set-value, variable-name-meta, single-identifier]
+      set: [pgsql-set-value, variable-name-meta, namespace-qualified-identifier]
     # <set xml option statement> ::= SET [ SESSION | LOCAL ] XML OPTION { DOCUMENT | CONTENT }
     # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
     - match: \b(?i:xml)\b
@@ -4218,7 +4217,7 @@ contexts:
     - include: comments
     - include: pgsql-positional-parameters
     - match: '{{identifier_begin}}'
-      set: [variable-name-meta, single-identifier]
+      set: [variable-name-meta, namespace-qualified-identifier]
     - include: else-pop
 
 ###[ DO STATEMENTS ]###########################################################

@@ -512,8 +512,8 @@ ALTER EVENT SESSION s ON SERVER ADD EVENT a.b (ACTION (/* c */ {{ a }}.c));
 --                                                                    ^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql meta.group.sql - meta.interpolation
 --                                                                       ^ meta.statement.alter.sql meta.event-session.sql meta.group.sql - meta.group meta.group
 --                                                                        ^ - meta.statement - meta.event-session - meta.group
---                                                             ^^^^^^^ meta.other-name.sql
---                                                                    ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                             ^^^^^^^ variable.namespace.sql
+--                                                                    ^ punctuation.accessor.dot.sql
 
 -- outputs as <audit specification name> and <audit name>
 CREATE SERVER AUDIT SPECIFICATION /* c */ {{ s }} FOR SERVER AUDIT /* c */ {{ a }};
@@ -1268,7 +1268,7 @@ CREATE EVENT SESSION s ON SERVER ADD EVENT a.b (ACTION ({# c #} c.d));
 --                                                                  ^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.group meta.group
 --                                                                   ^ - meta.statement - meta.event-session - meta.group
 --                                                      ^^^^^^^ comment.block.test
---                                                              ^ meta.other-name.sql
+--                                                              ^ variable.namespace.sql
 
 -- CREATE FULLTEXT INDEX ON t (a) KEY INDEX i ON (c, FILEGROUP g); (template comment)
 CREATE FULLTEXT INDEX ON t (a) KEY INDEX i ON ({# c #} c, FILEGROUP g);

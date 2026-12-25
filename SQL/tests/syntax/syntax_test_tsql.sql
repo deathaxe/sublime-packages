@@ -396,6 +396,46 @@ FROM t;
 --^^^^ meta.statement.select.sql
 --    ^ - meta.statement
 
+-- <routine name> ::= [ <schema name> . ] <identifier>
+-- (qualifiers may be schemas or the value of a method)
+SELECT s.f(1), db . s . f (1), [s].[f](1), t.c.value(1) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--           ^^ meta.statement.select.sql - meta.function-call - meta.group
+--             ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                           ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                             ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                       ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                     ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                            ^ - meta.statement
+--     ^ variable.namespace.sql - variable.function
+--      ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--       ^ variable.function.sql - variable.namespace
+--         ^ constant.numeric.value.sql
+--             ^^ variable.namespace.sql - variable.function
+--                ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                  ^ variable.namespace.sql - variable.function
+--                    ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                      ^ variable.function.sql - variable.namespace
+--                         ^ constant.numeric.value.sql
+--                             ^^^ variable.namespace.sql - variable.function
+--                                ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                                 ^^^ variable.function.sql - variable.namespace
+--                                     ^ constant.numeric.value.sql
+--                                         ^ variable.namespace.sql - variable.function
+--                                          ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                                           ^ variable.namespace.sql - variable.function
+--                                            ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                                             ^^^^^ variable.function.sql - variable.namespace
+--                                                   ^ constant.numeric.value.sql
+--                                                      ^^^^ keyword.other.sql
+
 SELECT [Col[]]umn], "Col""umn"
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
@@ -2657,11 +2697,15 @@ ADD EVENT sqlserver.rpc_completed (ACTION (sqlserver.sql_text)
 --                                ^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql
 --                                        ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql meta.group.sql
 --  ^^^^^ keyword.other.noun.sql
---        ^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--        ^^^^^^^^^ variable.namespace.sql
+--                 ^ punctuation.accessor.dot.sql
+--                  ^^^^^^^^^^^^^ meta.other-name.sql
 --                                ^ punctuation.section.group.begin.sql
 --                                 ^^^^^^ keyword.other.tsql
 --                                        ^ punctuation.section.group.begin.sql
---                                         ^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                         ^^^^^^^^^ variable.namespace.sql
+--                                                  ^ punctuation.accessor.dot.sql
+--                                                   ^^^^^^^^ meta.other-name.sql
 --                                                           ^ punctuation.section.group.end.sql
     WHERE package0.greater_than_uint64(duration, 1000)),
 -- <- meta.statement.alter.sql meta.event-session.sql meta.group.sql - meta.function-call
@@ -2679,7 +2723,9 @@ ADD TARGET package0.ring_buffer
 -- <- meta.statement.alter.sql meta.event-session.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
 --  ^^^^^^ keyword.other.noun.sql
---         ^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--         ^^^^^^^^ variable.namespace.sql
+--                 ^ punctuation.accessor.dot.sql
+--                  ^^^^^^^^^^^ meta.other-name.sql
 WITH (STARTUP_STATE = ON);
 -- <- meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql keyword.other.sql - meta.group
 --^^^ meta.statement.alter.sql meta.event-session.sql meta.clause.with.sql - meta.group
@@ -2698,11 +2744,15 @@ ALTER EVENT SESSION s ON SERVER DROP EVENT sqlserver.rpc_completed, DROP TARGET 
 --                                                                                                  ^ - meta.statement - meta.event-session
 --                              ^^^^ keyword.other.verb.sql
 --                                   ^^^^^ keyword.other.noun.sql
---                                         ^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                         ^^^^^^^^^ variable.namespace.sql
+--                                                  ^ punctuation.accessor.dot.sql
+--                                                   ^^^^^^^^^^^^^ meta.other-name.sql
 --                                                                ^ punctuation.separator.sequence.sql
 --                                                                  ^^^^ keyword.other.verb.sql
 --                                                                       ^^^^^^ keyword.other.noun.sql
---                                                                              ^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                                                              ^^^^^^^^ variable.namespace.sql
+--                                                                                      ^ punctuation.accessor.dot.sql
+--                                                                                       ^^^^^^^^^^^ meta.other-name.sql
 --                                                                                                  ^ punctuation.terminator.statement.sql
 
 -- ALTER EVENT SESSION <event session name> ON SERVER DROP EVENT <event specifier>
@@ -2712,7 +2762,9 @@ ALTER EVENT SESSION s ON SERVER DROP EVENT sqlserver.rpc_completed
 --^^^^ meta.statement.alter.sql - meta.event-session
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql
 --                              ^^^^ keyword.other.verb.sql
---                                         ^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                         ^^^^^^^^^ variable.namespace.sql
+--                                                  ^ punctuation.accessor.dot.sql
+--                                                   ^^^^^^^^^^^^^ meta.other-name.sql
 DROP EVENT SESSION s ON SERVER
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.statement.alter - meta.event-session
 --^^^ meta.statement.drop.sql - meta.statement.alter - meta.event-session
@@ -2758,7 +2810,9 @@ ALTER EVENT SESSION s ON SERVER ADD EVENT a.b (ACTION (a.c;
 --                                            ^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql - meta.group meta.group
 --                                                    ^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql meta.group.sql
 --                                                        ^ - meta.statement - meta.event-session - meta.group - meta.group meta.group
---                                                     ^^^ meta.other-name.sql
+--                                                     ^ variable.namespace.sql
+--                                                      ^ punctuation.accessor.dot.sql
+--                                                       ^ meta.other-name.sql
 --                                                        ^ punctuation.terminator.statement.sql
 
 -- ADD EVENT <event name> ( ACTION ( <action name> , <reserved word> ) ) (a reserved word stays a keyword)
@@ -4880,7 +4934,9 @@ ALTER SECURITY POLICY rls.SecPol
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^ keyword.other.sql
 --             ^^^^^^^^^ keyword.other.noun.sql
---                       ^^^^^^^^^ variable.function.sql
+--                       ^^^ variable.namespace.sql
+--                          ^ punctuation.accessor.dot.sql
+--                           ^^^^^ variable.function.sql
 --                                ^ punctuation.section.arguments.begin.sql
 --                                 ^^^^^^^ meta.column-name.sql
 --                                        ^ punctuation.section.arguments.end.sql
@@ -4906,7 +4962,9 @@ ALTER SECURITY POLICY rls.SecPol
 --  ^^^^^ keyword.other.verb.sql
 --        ^^^^^ keyword.other.sql
 --              ^^^^^^^^^ keyword.other.noun.sql
---                        ^^^^^^^^^ variable.function.sql
+--                        ^^^ variable.namespace.sql
+--                           ^ punctuation.accessor.dot.sql
+--                            ^^^^^ variable.function.sql
 --                                  ^^^^^^^ meta.column-name.sql
 --                                           ^ meta.number.integer.decimal.sql
 --                                              ^^ keyword.other.sql
@@ -8054,8 +8112,8 @@ CREATE AGGREGATE dbo.a (@v int) RETURNS int EXTERNAL NAME asm.cls;
 --                                      ^^^ storage.type.sql
 --                                          ^^^^^^^^ keyword.other.tsql
 --                                                   ^^^^ keyword.other.sql
---                                                        ^^^ meta.other-name.sql
---                                                           ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                        ^^^ variable.namespace.sql
+--                                                           ^ punctuation.accessor.dot.sql
 --                                                            ^^^ meta.other-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
@@ -10362,7 +10420,9 @@ CREATE EVENT SESSION s ON SERVER ADD EVENT sqlserver.rpc_starting;
 --                        ^^^^^^ keyword.other.noun.sql
 --                               ^^^ keyword.other.verb.sql
 --                                   ^^^^^ keyword.other.noun.sql
---                                         ^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                         ^^^^^^^^^ variable.namespace.sql
+--                                                  ^ punctuation.accessor.dot.sql
+--                                                   ^^^^^^^^^^^^ meta.other-name.sql
 --                                                               ^ punctuation.terminator.statement.sql
 
 -- CREATE EVENT SESSION <event session name> ON DATABASE
@@ -10384,9 +10444,11 @@ ADD EVENT sqlserver.sql_statement_completed (
 -- <- meta.statement.create.sql meta.event-session.sql keyword.other.verb.sql - meta.group
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
 --                                          ^ meta.statement.create.sql meta.event-session.sql meta.group.sql
---                                          ^ punctuation.section.group.begin.sql
 --  ^^^^^ keyword.other.noun.sql
---        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--        ^^^^^^^^^ variable.namespace.sql
+--                 ^ punctuation.accessor.dot.sql
+--                  ^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                                          ^ punctuation.section.group.begin.sql
     SET collect_statement = 1
 -- <- meta.statement.create.sql meta.event-session.sql meta.group.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql
@@ -10399,9 +10461,13 @@ ADD EVENT sqlserver.sql_statement_completed (
 --^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.group meta.group - meta.function-call
 --         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.group.sql
 --  ^^^^^^ keyword.other.tsql
---          ^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--          ^^^^^^^^^ variable.namespace.sql
+--                   ^ punctuation.accessor.dot.sql
+--                    ^^^^^^^^ meta.other-name.sql
 --                            ^ punctuation.separator.sequence.sql
---                              ^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--                              ^^^^^^^^ variable.namespace.sql
+--                                      ^ punctuation.accessor.dot.sql
+--                                       ^^^^^^^^^^^^^^ meta.other-name.sql
 --                                                     ^ punctuation.section.group.end.sql
     WHERE sqlserver.database_id > 4 AND sqlserver.database_name = N'db'
 -- <- meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.string - meta.group meta.group
@@ -10421,7 +10487,9 @@ ADD EVENT sqlserver.sql_statement_completed (
 ADD EVENT sqlserver.error_reported,
 -- <- meta.statement.create.sql meta.event-session.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
---        ^^^^^^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--        ^^^^^^^^^ variable.namespace.sql
+--                 ^ punctuation.accessor.dot.sql
+--                  ^^^^^^^^^^^^^^ meta.other-name.sql
 ADD TARGET package0.event_file (SET filename = N'C:\xe\test.xel', max_file_size = 256)
 -- <- meta.statement.create.sql meta.event-session.sql keyword.other.verb.sql - meta.group
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
@@ -10429,7 +10497,9 @@ ADD TARGET package0.event_file (SET filename = N'C:\xe\test.xel', max_file_size 
 --                                             ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.string.sql
 --                                                              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.string
 --  ^^^^^^ keyword.other.noun.sql
---         ^^^^^^^^^^^^^^^^^^^ meta.other-name.sql
+--         ^^^^^^^^ variable.namespace.sql
+--                 ^ punctuation.accessor.dot.sql
+--                  ^^^^^^^^^^ meta.other-name.sql
 --                              ^^^ keyword.other.verb.sql
 --                                  ^^^^^^^^ variable.parameter.sql
 --                                                                ^^^^^^^^^^^^^ variable.parameter.sql
@@ -11906,8 +11976,8 @@ CROSS APPLY dbo.fn_GetAllEmployeeOfADepartment(D.DepartmentID) AS func_call_resu
 --                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.function-call - meta.group
 --^^^ keyword.other.sql
 --    ^^^^^ keyword.other.sql
---          ^^^ support.function.sql
---             ^ support.function.sql punctuation.accessor.dot.sql
+--          ^^^ variable.namespace.sql
+--             ^ punctuation.accessor.dot.sql
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.sql
 --                                            ^ punctuation.section.arguments.begin.sql
 --                                             ^ meta.table-name.sql
@@ -12131,10 +12201,10 @@ CREATE FUNCTION f (@a int) RETURNS int AS EXTERNAL NAME a.c.m;
 --                                     ^^ keyword.operator.assignment.as.sql
 --                                        ^^^^^^^^ keyword.other.tsql
 --                                                 ^^^^ keyword.other.sql
---                                                      ^ meta.other-name.sql
---                                                       ^ meta.other-name.sql punctuation.accessor.dot.sql
---                                                        ^ meta.other-name.sql
---                                                         ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                      ^ variable.namespace.sql
+--                                                       ^ punctuation.accessor.dot.sql
+--                                                        ^ variable.namespace.sql
+--                                                         ^ punctuation.accessor.dot.sql
 --                                                          ^ meta.other-name.sql
 --                                                           ^ punctuation.terminator.statement.sql
 GO
@@ -14265,14 +14335,39 @@ CREATE PROCEDURE p AS EXTERNAL NAME a.c.m;
 --                 ^^ keyword.operator.assignment.as.sql
 --                    ^^^^^^^^ keyword.other.tsql
 --                             ^^^^ keyword.other.sql
---                                  ^ meta.other-name.sql
---                                   ^ meta.other-name.sql punctuation.accessor.dot.sql
---                                    ^ meta.other-name.sql
---                                     ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                  ^ variable.namespace.sql
+--                                   ^ punctuation.accessor.dot.sql
+--                                    ^ variable.namespace.sql
+--                                     ^ punctuation.accessor.dot.sql
 --                                      ^ meta.other-name.sql
 --                                       ^ punctuation.terminator.statement.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
+
+-- CREATE PROCEDURE <procedure name> AS EXTERNAL NAME <assembly name> . <class name> . <method name> ;
+CREATE PROCEDURE p AS EXTERNAL NAME /* c */ a . [n.c].m;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.body
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                                  ^^^^^^^ comment.block.sql
+--                                          ^ variable.namespace.sql - meta.other-name
+--                                            ^ punctuation.accessor.dot.sql - variable.namespace - meta.other-name
+--                                              ^^^^^ variable.namespace.sql - meta.other-name
+--                                                   ^ punctuation.accessor.dot.sql - variable.namespace - meta.other-name
+--                                                    ^ meta.other-name.sql - variable.namespace
+--                                                     ^ punctuation.terminator.statement.sql
+CREATE PROCEDURE p AS EXTERNAL NAME;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql
+--                ^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier - meta.function.body
+--                    ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                             ^^^^ keyword.other.sql
+--                                 ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <procedure name> [ ; <numeric literal> ] <procedure parameter> (comments)
 CREATE PROCEDURE p ;1 /*a*/ @a int AS SELECT 1;
@@ -14978,7 +15073,9 @@ ADD FILTER PREDICATE [rls].[fn_securitypredicate]([CustomerId])
 --                                               ^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql meta.function-call.sql meta.group.sql
 --  ^^^^^^ keyword.other.sql
 --         ^^^^^^^^^ keyword.other.noun.sql
---                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ variable.function.sql
+--                   ^^^^^ variable.namespace.sql
+--                        ^ punctuation.accessor.dot.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^ variable.function.sql
     ON [dbo].[Customer];
 -- <- meta.statement.create.sql meta.security-policy.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql
@@ -15005,7 +15102,9 @@ CREATE SECURITY POLICY rls.SecPol
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^ keyword.other.sql
 --             ^^^^^^^^^ keyword.other.noun.sql
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^ variable.function.sql
+--                       ^^^ variable.namespace.sql
+--                          ^ punctuation.accessor.dot.sql
+--                           ^^^^^^^^^^^^^^^^^^^^^ variable.function.sql
 --                                                ^ punctuation.section.arguments.begin.sql
 --                                                         ^ punctuation.section.arguments.end.sql
 --                                                           ^^ keyword.other.sql
@@ -15020,7 +15119,9 @@ CREATE SECURITY POLICY rls.SecPol
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^ keyword.other.sql
 --            ^^^^^^^^^ keyword.other.noun.sql
---                      ^^^^^^^^^^^^^^^^^^^^^^^^^ variable.function.sql
+--                      ^^^ variable.namespace.sql
+--                         ^ punctuation.accessor.dot.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^ variable.function.sql
 --                                                          ^^ keyword.other.sql
 --                                                             ^^^^^^^^^ meta.table-name.sql
 --                                                                       ^^^^^ keyword.other.sql
@@ -15051,7 +15152,9 @@ CREATE SECURITY POLICY pol ADD PREDICATE dbo.fn(col, 1)
 --                     ^^^ entity.name.struct.other.sql
 --                         ^^^ keyword.other.verb.sql
 --                             ^^^^^^^^^ keyword.other.noun.sql
---                                       ^^^^^^ variable.function.sql
+--                                       ^^^ variable.namespace.sql
+--                                          ^ punctuation.accessor.dot.sql
+--                                           ^^ variable.function.sql
     ON t BEFORE DELETE WITH (STATE = OFF, SCHEMABINDING = ON) NOT FOR REPLICATION;
 -- <- meta.statement.create.sql meta.security-policy.sql - meta.clause.with
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.security-policy.sql - meta.clause.with
@@ -17167,10 +17270,10 @@ CREATE TRIGGER tr ON t AFTER INSERT AS EXTERNAL NAME a.c.m;
 --                                  ^^ keyword.operator.assignment.as.sql
 --                                     ^^^^^^^^ keyword.other.tsql
 --                                              ^^^^ keyword.other.sql
---                                                   ^ meta.other-name.sql
---                                                    ^ meta.other-name.sql punctuation.accessor.dot.sql
---                                                     ^ meta.other-name.sql
---                                                      ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                   ^ variable.namespace.sql
+--                                                    ^ punctuation.accessor.dot.sql
+--                                                     ^ variable.namespace.sql
+--                                                      ^ punctuation.accessor.dot.sql
 --                                                       ^ meta.other-name.sql
 --                                                        ^ punctuation.terminator.statement.sql
 GO
@@ -30333,8 +30436,8 @@ OUTER APPLY dbo.fn_GetAllEmployeeOfADepartment(D.DepartmentID, 123, 'testing123'
 --                                                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --^^^ keyword.other.sql
 --    ^^^^^ keyword.other.sql
---          ^^^ support.function.sql
---             ^ support.function.sql punctuation.accessor.dot.sql
+--          ^^^ variable.namespace.sql
+--             ^ punctuation.accessor.dot.sql
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.sql
 --                                            ^ punctuation.section.arguments.begin.sql
 --                                             ^ meta.table-name.sql
@@ -30395,8 +30498,8 @@ CROSS APPLY sys.dm_exec_sql_text(r.plan_handle) st
 --                                             ^^^ meta.statement.select.sql - meta.function-call - meta.group
 --^^^ keyword.other.sql
 --    ^^^^^ keyword.other.sql
---          ^^^ support.function.sql
---             ^ support.function.sql punctuation.accessor.dot.sql
+--          ^^^ variable.namespace.sql
+--             ^ punctuation.accessor.dot.sql
 --              ^^^^^^^^^^^^^^^^ support.function.sql
 --                              ^ punctuation.section.arguments.begin.sql
 --                               ^ meta.table-name.sql
@@ -30475,8 +30578,10 @@ SELECT p.BusinessEntityID ,
 --     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
 --                  ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                                      ^ meta.statement.select.sql - meta.function-call - meta.group
---     ^^^^^^^^^^^^^ variable.function
+--     ^^^ variable.namespace.sql
+--        ^ punctuation.accessor.dot.sql
 --        ^ punctuation.accessor.dot
+--         ^^^^^^^^^ variable.function
 --                  ^ punctuation.section.arguments.begin.sql
 --                   ^ meta.table-name.sql
 --                    ^ punctuation.accessor.dot.sql
@@ -30488,8 +30593,10 @@ SELECT p.BusinessEntityID ,
 --^^^^^ meta.statement.select.sql - meta.function-call
 --     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
 --                      ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---     ^^^^^^^^^^^^^^^^^ variable.function
+--     ^^^^^ variable.namespace.sql
+--          ^ punctuation.accessor.dot.sql
 --          ^ punctuation.accessor.dot
+--           ^^^^^^^^^^^ variable.function
 --                      ^ punctuation.section.arguments.begin.sql
 --                       ^ meta.table-name.sql
 --                        ^ punctuation.accessor.dot.sql
@@ -31441,9 +31548,13 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
 --                             ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
 --                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                                           ^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---  ^^^^^^^^^ variable.function
+--  ^ variable.namespace.sql
+--   ^ punctuation.accessor.dot.sql
 --   ^ punctuation.accessor.dot
+--    ^ variable.namespace.sql
+--     ^ punctuation.accessor.dot.sql
 --     ^ punctuation.accessor.dot
+--      ^^^^^ variable.function
 --           ^ punctuation.section.arguments.begin.sql
 --            ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --             ^ string.quoted.single.sql
@@ -31469,10 +31580,10 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
 --                                  ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
 --                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                                                ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---  ^ variable.function.sql
---   ^ variable.function.sql punctuation.accessor.dot.sql
---    ^ variable.function.sql
---     ^ variable.function.sql punctuation.accessor.dot.sql
+--  ^ variable.namespace.sql
+--   ^ punctuation.accessor.dot.sql
+--    ^ variable.namespace.sql
+--     ^ punctuation.accessor.dot.sql
 --      ^^^^^ variable.function.sql
 --           ^ punctuation.section.arguments.begin.sql
 --            ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -31499,10 +31610,10 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
 --                                 ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
 --                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                                                ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---  ^ variable.function.sql
---   ^ variable.function.sql punctuation.accessor.dot.sql
---    ^ variable.function.sql
---     ^ variable.function.sql punctuation.accessor.dot.sql
+--  ^ variable.namespace.sql
+--   ^ punctuation.accessor.dot.sql
+--    ^ variable.namespace.sql
+--     ^ punctuation.accessor.dot.sql
 --      ^^^^^ variable.function.sql
 --           ^ punctuation.section.arguments.begin.sql
 --            ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -31529,10 +31640,10 @@ SELECT e.BusinessEntityID, e.NationalIDNumber, e.OrganizationNode, e.JobTitle,
 --                              ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
 --                                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                                             ^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---  ^ variable.function.sql
---   ^ variable.function.sql punctuation.accessor.dot.sql
---    ^ variable.function.sql
---     ^ variable.function.sql punctuation.accessor.dot.sql
+--  ^ variable.namespace.sql
+--   ^ punctuation.accessor.dot.sql
+--    ^ variable.namespace.sql
+--     ^ punctuation.accessor.dot.sql
 --      ^^^^^ variable.function.sql
 --           ^ punctuation.section.arguments.begin.sql
 --            ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -31567,10 +31678,10 @@ CROSS APPLY e.emp_xml.nodes('EmployeeDetails/StoreDetail/Store') as X(Y)
 --                                                                   ^^^ meta.statement.select.sql meta.group.sql - meta.string
 --^^^ keyword.other.sql
 --    ^^^^^ keyword.other.sql
---          ^ support.function.sql
---           ^ support.function.sql punctuation.accessor.dot.sql
---            ^^^^^^^ support.function.sql
---                   ^ support.function.sql punctuation.accessor.dot.sql
+--          ^ variable.namespace.sql
+--           ^ punctuation.accessor.dot.sql
+--            ^^^^^^^ variable.namespace.sql
+--                   ^ punctuation.accessor.dot.sql
 --                    ^^^^^ support.function.sql
 --                         ^ punctuation.section.arguments.begin.sql
 --                          ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -33169,10 +33280,14 @@ SELECT dbo.[f]]x](1), "s"."g"(2) FROM t;
 --                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                              ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                     ^ - meta.statement
---     ^^^^^^^^^^ variable.function.sql
+--     ^^^ variable.namespace.sql
+--        ^ punctuation.accessor.dot.sql
+--         ^^^^^^ variable.function.sql
 --           ^^ constant.character.escape.tsql
 --               ^ punctuation.section.arguments.begin.sql
---                    ^^^^^^^ variable.function.sql
+--                    ^^^ variable.namespace.sql
+--                       ^ punctuation.accessor.dot.sql
+--                        ^^^ variable.function.sql
 --                           ^ punctuation.section.arguments.begin.sql
 
 -- SELECT <expression> AS <single quoted column alias>

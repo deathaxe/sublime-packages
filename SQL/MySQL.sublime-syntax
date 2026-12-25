@@ -2099,8 +2099,10 @@ contexts:
 ###[ DML SET STATEMENTS ]######################################################
 
   mysql-maybe-system-variable-member:
-    - match: (?=\s*\.)
-      set: [mysql-variable-member, maybe-identifier-accessor]
+    - match: \s*(\.)
+      captures:
+        1: punctuation.accessor.dot.sql
+      set: [mysql-variable-member, namespace-qualified-identifier]
     - include: immediately-pop
 
   inside-set-statement:
@@ -2151,11 +2153,10 @@ contexts:
     #   | { PERSIST_ONLY | @@PERSIST_ONLY. } <variable name>
     #   | [ SESSION | @@SESSION. | @@ ] <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
-    - match: (?={{simple_identifier}}\s*:?=)
-      scope: punctuation.accessor.dot.mysql
+    - match: (?={{identifier_for_lookahead}}\s*:?=)
       push:
         - mysql-variable-member
-        - single-identifier
+        - namespace-qualified-identifier
     - include: mysql-set-other-assignment-operator
     - include: else-pop
 
@@ -2181,7 +2182,7 @@ contexts:
   mysql-variable-member:
     - meta_include_prototype: false
     - meta_content_scope: variable.other.member.sql
-    - include: immediately-pop
+    - include: maybe-identifier-after-placeholder
 
   mysql-set-names-target:
     # <set names statement> ::= SET NAMES { <character set name> [ COLLATE <collation name> ]
@@ -2956,8 +2957,7 @@ contexts:
     - match: (?=\S)
       set:
         - variable-name-meta
-        - maybe-identifier-accessor
-        - identifier-part
+        - namespace-qualified-identifier
 
   mysql-maybe-error-code:
     # see <condition value>

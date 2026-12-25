@@ -736,18 +736,18 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                            ^^^ - meta.statement - meta.function-call - meta.group
 --                                               ^^^^^^ meta.function-call.sql - meta.statement - meta.group
 --                                                     ^^^ meta.function-call.sql meta.group.sql - meta.statement
---  ^ variable.function.sql
---   ^ variable.function.sql punctuation.accessor.dot.sql
+--  ^ variable.namespace.sql
+--   ^ punctuation.accessor.dot.sql
 --    ^ variable.function.sql
 --      ^ punctuation.section.arguments.begin.sql
 --        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.section.arguments.end.sql
---              ^ variable.function.sql
+--              ^ variable.namespace.sql
 --                ^^^^^^ variable.function.sql
---                               ^^^ variable.function.sql
+--                               ^^^ variable.namespace.sql
 --                                   ^^^ variable.function.sql
---                                               ^ variable.function.sql
---                                                 ^ variable.function.sql
+--                                               ^ variable.namespace.sql
+--                                                 ^ variable.namespace.sql
 --                                                   ^ variable.function.sql
 --                                                     ^ punctuation.section.arguments.begin.sql
 
@@ -1043,6 +1043,37 @@ FROM t;
 -- <- meta.statement.select.sql keyword.other.sql
 --^^^^ meta.statement.select.sql
 --    ^ - meta.statement
+
+-- <routine name> ::= [ <schema name> . ] <identifier>
+-- (qualifiers may be schemas or the value of a method)
+SELECT s.f(1), d . s . f (1), "s"."f"(1) FROM t;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--           ^^ meta.statement.select.sql - meta.function-call - meta.group
+--             ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                          ^^ meta.statement.select.sql - meta.function-call - meta.group
+--                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                      ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                             ^ - meta.statement
+--     ^ variable.namespace.sql - variable.function
+--      ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--       ^ variable.function.sql - variable.namespace
+--         ^ constant.numeric.value.sql
+--             ^ variable.namespace.sql - variable.function
+--               ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                 ^ variable.namespace.sql - variable.function
+--                   ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                     ^ variable.function.sql - variable.namespace
+--                        ^ constant.numeric.value.sql
+--                            ^^^ variable.namespace.sql - variable.function
+--                               ^ punctuation.accessor.dot.sql - variable.namespace - variable.function
+--                                ^^^ variable.function.sql - variable.namespace
+--                                    ^ constant.numeric.value.sql
+--                                       ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ALLOCATE statements
@@ -9968,8 +9999,8 @@ CREATE TRIGGER tr BEFORE DELETE ON t REFERENCING OLD o FOR EACH ROW WHEN (o.a > 
 --                                                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                               ^ punctuation.section.group.end.sql
 --                                                                                 ^^^ keyword.other.verb.sql
---                                                                                     ^ variable.other.sql
---                                                                                      ^ variable.other.sql punctuation.accessor.dot.sql
+--                                                                                     ^ variable.namespace.sql
+--                                                                                      ^ punctuation.accessor.dot.sql
 --                                                                                       ^ variable.other.sql
 --                                                                                         ^ keyword.operator.assignment.sql
 --                                                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -23047,7 +23078,9 @@ SELECT a, b INTO x, y.z FROM t;
 --          ^^^^ keyword.other.sql
 --               ^ variable.other.sql - meta.column-name
 --                ^ punctuation.separator.sequence.sql
---                  ^^^ variable.other.sql - meta.column-name
+--                  ^ variable.namespace.sql - meta.column-name
+--                   ^ punctuation.accessor.dot.sql - meta.column-name
+--                    ^ variable.other.sql - meta.column-name
 --                      ^^^^ keyword.other.sql
 --                           ^ meta.table-name.sql
 
