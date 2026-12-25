@@ -7042,6 +7042,69 @@ ALTER TABLE t NOCHECK CONSTRAINT c;
 --            ^^^^^^^ keyword.other.verb.sql
 --                               ^ meta.constraint-name.sql
 
+-- <check action> ::= { CHECK | NOCHECK } CONSTRAINT { ALL | <constraint name> [ , ... ] }
+ALTER TABLE t NOCHECK CONSTRAINT a, [b], c;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                        ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^^^ keyword.other.verb.sql
+--                    ^^^^^^^^^^ keyword.other.noun.sql
+--                               ^ meta.constraint-name.sql
+--                                ^ punctuation.separator.sequence.sql
+--                                  ^ meta.constraint-name.sql punctuation.definition.identifier.begin.sql
+--                                   ^ meta.constraint-name.sql
+--                                    ^ meta.constraint-name.sql punctuation.definition.identifier.end.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^ meta.constraint-name.sql
+--                                        ^ punctuation.terminator.statement.sql
+
+-- <check action> (ALL, with comments)
+ALTER TABLE t CHECK /* c */ CONSTRAINT /* d */ ALL;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                     ^ comment.block.sql
+--                       ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                          ^^^^^^^^^^ keyword.other.noun.sql
+--                                     ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                        ^ comment.block.sql
+--                                          ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                             ^^^ constant.language.sql
+--                                                ^ punctuation.terminator.statement.sql
+
+-- <check action> (incomplete)
+ALTER TABLE t CHECK CONSTRAINT ;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                             ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^^^^^^ keyword.other.noun.sql
+--                             ^ punctuation.terminator.statement.sql
+ALTER TABLE t CHECK ;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                  ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ADD <column definition> , CHECK ( <condition> )
 ALTER TABLE t ADD a int, CHECK (a > 0);
 -- <- meta.statement.alter.sql - meta.table

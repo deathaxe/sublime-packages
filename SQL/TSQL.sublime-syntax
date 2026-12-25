@@ -5983,6 +5983,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:check|nocheck)\b
       scope: keyword.other.verb.sql
+      push: tsql-maybe-check-constraint-keyword
     # <enable action> ::= { ENABLE | DISABLE } { TRIGGER { ALL | <trigger name> [ , ... ] }
     #   | CHANGE_TRACKING | FILETABLE_NAMESPACE }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
@@ -6176,6 +6177,30 @@ contexts:
       set:
         - inside-set-statement
         - maybe-set-target
+
+  tsql-maybe-check-constraint-keyword:
+    # see <check action>
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.noun.sql
+      set: tsql-expect-check-constraint
+    - include: else-pop
+
+  tsql-expect-check-constraint:
+    # see <check action>
+    - meta_include_prototype: false
+    - include: comments
+    - include: all-constant
+    - match: (?=\S)
+      set:
+        - tsql-maybe-further-check-constraint-list
+        - expect-constraint-name
+
+  tsql-maybe-further-check-constraint-list:
+    # see <check action>
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      set: tsql-expect-check-constraint
+    - include: else-pop
 
   tsql-maybe-rebuild-partition:
     - match: \b(?i:partition)\b
