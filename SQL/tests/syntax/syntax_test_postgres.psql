@@ -24092,7 +24092,7 @@ SELECT a NOT ILIKE ALL ($1), a ~~ SOME ('{x%}'), a ~ ANY (SELECT b FROM u), a LI
 --                     ^^^^ meta.statement.select.sql meta.group.sql - meta.string - meta.brackets
 --                         ^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string - meta.brackets
 --                                     ^ meta.statement.select.sql meta.group.sql - meta.string - meta.brackets
---                                      ^^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql - meta.brackets
+--                                      ^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql - meta.brackets
 --                                            ^ meta.statement.select.sql meta.group.sql - meta.string - meta.brackets
 --                                             ^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.string - meta.brackets
 --                                                       ^ meta.statement.select.sql meta.group.sql - meta.string - meta.brackets
@@ -24113,7 +24113,9 @@ SELECT a NOT ILIKE ALL ($1), a ~~ SOME ('{x%}'), a ~ ANY (SELECT b FROM u), a LI
 --                 ^^^ keyword.operator.comparison.sql
 --                      ^^ variable.parameter.sql
 --                                ^^^^ keyword.operator.comparison.sql
---                                       ^^^^ string.quoted.single.sql
+--                                       ^ string.quoted.single.sql punctuation.section.braces.begin.sql
+--                                         ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                          ^ string.quoted.single.sql punctuation.section.braces.end.sql
 --                                                   ^^^ keyword.operator.comparison.sql
 --                                                        ^^^^^^ keyword.other.verb.sql
 --                                                                                 ^^^ keyword.operator.comparison.sql
@@ -24193,6 +24195,81 @@ SELECT a ~ ANY (ARRAY[['b+'], ['c+']]), d LIKE ANY (ARRAY['e%'], 'f_') FROM t;
 --                                                          ^ constant.other.wildcard.percent.sql
 --                                                               ^^^^ string.quoted.single.sql - constant
 --                                                                     ^^^^ keyword.other.sql
+
+-- <array comparison> with <array literal>s of <like predicate> patterns
+-- (they read \\ as a backslash, and ignore a single one)
+SELECT a LIKE ANY ('{b%,"c,_\\%",{\%\d''}}'::text[]), e NOT ILIKE ALL (' {f\\_}'), g = ANY ('{h%}') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                ^ meta.statement.select.sql meta.group.sql - meta.string
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                         ^^^^^^ meta.statement.select.sql meta.group.sql - meta.string - meta.brackets
+--                                               ^^ meta.statement.select.sql meta.group.sql meta.brackets.sql
+--                                                 ^ meta.statement.select.sql meta.group.sql - meta.brackets
+--                                                  ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                    ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                     ^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                                                              ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                               ^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                                         ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                                          ^^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql
+--                                                                                                ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                                                 ^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                                                        ^ - meta.statement
+--                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                  ^ string.quoted.single.sql punctuation.section.braces.begin.sql
+--                    ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                     ^ string.quoted.single.sql punctuation.separator.sequence.sql
+--                      ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                        ^ string.quoted.single.sql - punctuation
+--                         ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                          ^^^ string.quoted.single.sql constant.character.escape.sql
+--                             ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                              ^ string.quoted.single.sql punctuation.separator.sequence.sql
+--                               ^ string.quoted.single.sql punctuation.section.braces.begin.sql
+--                                ^ string.quoted.single.sql constant.character.escape.sql
+--                                 ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                                  ^^ string.quoted.single.sql constant.character.escape.sql
+--                                    ^^ string.quoted.single.sql constant.character.escape.sql
+--                                      ^ string.quoted.single.sql punctuation.section.braces.end.sql
+--                                       ^ string.quoted.single.sql punctuation.section.braces.end.sql
+--                                        ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                         ^^ keyword.operator.cast.psql
+--                                           ^^^^ storage.type.sql
+--                                                                         ^^^ string.quoted.single.sql constant.character.escape.sql
+--                                                                                          ^^^^^^ string.quoted.single.sql - constant
+
+-- <array comparison> with comment markers in an <array literal> of <like predicate> patterns
+SELECT a LIKE ANY ('{--/*b%,"--/*c_"}') FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                ^ meta.statement.select.sql meta.group.sql - meta.string
+--                 ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                                    ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                     ^^^^^^^ meta.statement.select.sql - meta.group
+--                                            ^ - meta.statement
+--                   ^^^^^ string.quoted.single.sql - comment
+--                        ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                         ^ string.quoted.single.sql punctuation.separator.sequence.sql
+--                           ^^^^ string.quoted.single.sql - comment
+--                                ^ string.quoted.single.sql constant.other.wildcard.underscore.sql
+--                                  ^ string.quoted.single.sql punctuation.section.braces.end.sql
+
+-- <array comparison> with an <array literal> (incomplete)
+SELECT a LIKE ANY ('{"b%') OR c;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                ^ meta.statement.select.sql meta.group.sql - meta.string
+--                 ^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql
+--                       ^ meta.statement.select.sql meta.group.sql - meta.string
+--                        ^^^^^ meta.statement.select.sql - meta.group
+--                             ^ - meta.statement
+--                   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                     ^ string.quoted.single.sql constant.other.wildcard.percent.sql
+--                      ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                       ^ punctuation.section.group.end.sql
+--                         ^^ keyword.operator.logical.sql
+--                            ^ meta.column-name.sql
 
 -- <like operator> with an <expression> as <pattern>
 SELECT * FROM t WHERE a !~~ lower(b) AND c = '%' AND d ~~ '%';

@@ -302,6 +302,30 @@ SELECT a FROM t WHERE a LIKE '%{{ x }}!_%' ESCAPE '!' AND b LIKE '%' || '{{ y }}
 --                                                                       ^^^^^^^ string.quoted.single.sql
 --                                                                              ^ string.quoted.single.sql constant.other.wildcard.percent.sql
 
+-- outputs and tags in array literals of LIKE patterns
+SELECT a FROM t WHERE a LIKE ANY ('{b%,{{ x }}_,{% if y %}c%,{% endif %}"{{ z }}%"}') AND d LIKE ANY ('{{ u }}');
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                               ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                ^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql - meta.interpolation - meta.tag
+--                                     ^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql meta.interpolation.test
+--                                            ^^ meta.statement.select.sql meta.group.sql meta.string.like.sql - meta.interpolation - meta.tag
+--                                              ^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql meta.tag.test
+--                                                        ^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql - meta.tag
+--                                                           ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql meta.tag.test
+--                                                                      ^ meta.statement.select.sql meta.group.sql meta.string.like.sql - meta.tag - meta.interpolation
+--                                                                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql meta.interpolation.test
+--                                                                              ^^^^ meta.statement.select.sql meta.group.sql meta.string.like.sql - meta.interpolation
+--                                                                                  ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                                   ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                                                   ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                                                    ^ meta.statement.select.sql meta.group.sql meta.string.sql - meta.interpolation
+--                                                                                                     ^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql meta.interpolation.test
+--                                                                                                            ^ meta.statement.select.sql meta.group.sql meta.string.sql - meta.interpolation
+--                                                                                                             ^ meta.statement.select.sql meta.group.sql - meta.string
+--                                                                                                              ^ - meta.statement - meta.group
+--                                            ^ constant.other.wildcard.underscore.sql
+
 -- outputs in <delimited identifier>s
 SELECT a FROM "{{ s }}"."t_{{ u }}";
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.interpolation

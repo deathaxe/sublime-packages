@@ -5789,7 +5789,51 @@ contexts:
   pgsql-inside-like-array-group:
     - meta_scope: meta.group.sql
     - include: pgsql-like-arrays
+    - include: pgsql-like-array-strings
     - include: inside-group
+
+  pgsql-like-array-strings:
+    # LIKE ANY ('{x%,"y,_"}'): the elements are patterns
+    # <array literal> ::= '{' [ { <array element> | <array literal> } [ , ... ] ] '}'
+    #   (content of a string literal)
+    # <array element> ::= <character> ... | " <character> ... "
+    # https://www.postgresql.org/docs/current/arrays.html#ARRAYS-IO
+    - match: '{{single_quote}}(?=\s*{{brace_start}})'
+      scope: punctuation.definition.string.begin.sql
+      push: pgsql-inside-like-array-string
+
+  pgsql-inside-like-array-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: pgsql-like-array-string-escapes
+    - match: '{{brace_start}}'
+      scope: punctuation.section.braces.begin.sql
+    - match: '{{brace_end}}'
+      scope: punctuation.section.braces.end.sql
+    - include: comma-separators
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      push: pgsql-inside-like-array-quoted-element
+    - include: like-wildcards
+
+  pgsql-inside-like-array-quoted-element:
+    - meta_include_prototype: false
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.end.sql
+      pop: 1
+    - include: pop-before-pattern-end
+    - include: string-prototype
+    - include: pgsql-like-array-string-escapes
+    - include: like-wildcards
+
+  pgsql-like-array-string-escapes:
+    # the array literal reads \\ as the backslash of the <pattern>, and \% as the wildcard
+    - include: like-double-backslash-escapes
+    - match: '{{backslash}}(?:(?=[%_])|(?!{{single_quote}}){{escaped_character}})'
+      scope: constant.character.escape.sql
 
   pgsql-like-arrays:
     - include: pgsql-pattern-array-keywords
