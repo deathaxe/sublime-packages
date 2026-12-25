@@ -6652,6 +6652,13 @@ contexts:
     # (WITH at the end of a line, options on the next one)
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table
     - include: tsql-with-group
+    # <backward compatible index option> ::= PAD_INDEX | FILLFACTOR = <unsigned integer>
+    #   | SORT_IN_TEMPDB | IGNORE_DUP_KEY | STATISTICS_NORECOMPUTE | DROP_EXISTING
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-index-transact-sql
+    - match: |-
+        (?xi) (?= \b (?: drop_existing | fillfactor | ignore_dup_key | pad_index
+        | sort_in_tempdb | statistics_norecompute ) \b )
+      set: tsql-with-simple-option-list
     # ADD SIGNATURE ... WITH { PASSWORD | SIGNATURE } = ... (a statement without rules)
     - match: (?=\b(?i:password|signature)\b)
       pop: 1
@@ -8202,6 +8209,7 @@ contexts:
 
   tsql-column-options:
     # see <column definition>, <alter column clause>
+    - include: tsql-fillfactor-clauses
     - include: tsql-index-definitions
     - match: \b(?i:filestream|persisted|rowguidcol|sparse)\b
       scope: storage.modifier.tsql
@@ -8226,6 +8234,22 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: tsql-inside-column-for-clause
+
+  tsql-fillfactor-clauses:
+    # <fillfactor clause> ::= WITH FILLFACTOR = <unsigned integer> (of constraints)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-table-constraint-transact-sql
+    - match: \b(?i:(with)\s+(fillfactor))\b
+      captures:
+        1: keyword.other.sql
+        2: variable.parameter.sql
+      push:
+        - tsql-maybe-fillfactor-value
+        - maybe-equals-assignment-operator
+
+  tsql-maybe-fillfactor-value:
+    # see <fillfactor clause>
+    - include: numbers
+    - include: else-pop
 
   tsql-index-definitions:
     # <table index> ::= INDEX <index name> [ UNIQUE ] [ CLUSTERED | NONCLUSTERED ]
@@ -9893,10 +9917,11 @@ variables:
     | value | when_supported | windows )
   # options without a value (table hints, BACKUP | RESTORE, routine options)
   option_flags: |-
-    (?xi: {{legacy_table_hints}} | copy_only | dependents | encryption
-    | forcescan | forceseek | heap | holdlock | native_compilation | no
-    | noformat | noinit | norecovery | noskip | population | recompile
-    | schemabinding | view_metadata )
+    (?xi: {{legacy_table_hints}} | copy_only | dependents | drop_existing
+    | encryption | forcescan | forceseek | heap | holdlock | ignore_dup_key
+    | native_compilation | no | noformat | noinit | norecovery | noskip
+    | pad_index | population | recompile | schemabinding | sort_in_tempdb
+    | statistics_norecompute | view_metadata )
   # <updatability clause> words of cursor declarations
   locking_clause_keywords: |-
     (?xi: browse | json | read_only | update | xml )
