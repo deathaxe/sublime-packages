@@ -463,6 +463,16 @@ contexts:
 
   inside-select-statement:
     - meta_prepend: true
+    # <ordering clause> ::= <column name> [ ASC | DESC ] [ , ... ]
+    #   | <column name> ANN OF <list literal>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#ordering-clause
+    # https://cassandra.apache.org/doc/latest/cassandra/vector-search/vector-search-working-with.html
+    - match: \b(?i:order)\b
+      scope: keyword.other.sql
+      push:
+        - cql-maybe-ann-keyword
+        - cql-maybe-ordering-column-name
+        - maybe-by-keyword
     # see <select statement>: [ PER PARTITION LIMIT { <unsigned integer> | <bind marker> } ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#limit-clause
     - match: \b(?i:per)\b
@@ -501,25 +511,21 @@ contexts:
 
 ###[ DML CLAUSES ]#############################################################
 
-  sort-order-keywords:
-    # <ordering clause> ::= <column name> [ ASC | DESC ] [ , ... ]
-    #   | <column name> ANN OF <list literal>
-    # https://cassandra.apache.org/doc/latest/cassandra/vector-search/vector-search-working-with.html
-    # (ANN is no reserved word)
-    - meta_prepend: true
-    - match: \b(?i:ann)\b(?=\s+(?i:of)\b)
+  cql-maybe-allow-filtering-keyword:
+    - match: \b(?i:filtering)\b
       scope: keyword.other.cql
-      push: cql-maybe-ann-of-keyword
+      pop: 1
+    - include: else-pop
+
+  cql-maybe-ann-keyword:
+    - match: \b(?i:ann)\b
+      scope: keyword.other.cql
+      set: cql-maybe-ann-of-keyword
+    - include: else-pop
 
   cql-maybe-ann-of-keyword:
     - match: \b(?i:of)\b
       scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  cql-maybe-allow-filtering-keyword:
-    - match: \b(?i:filtering)\b
-      scope: keyword.other.cql
       pop: 1
     - include: else-pop
 
@@ -534,6 +540,14 @@ contexts:
     - match: \b(?i:unset)\b
       scope: constant.language.unset.cql
       pop: 1
+    - include: else-pop
+
+  cql-maybe-ordering-column-name:
+    # (its position tells a column name from ANN, which is no reserved word)
+    - meta_include_prototype: false
+    - include: comments
+    - match: '{{name_begin}}'
+      set: [column-name-meta, single-identifier]
     - include: else-pop
 
   cql-maybe-per-partition-keyword:

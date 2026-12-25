@@ -122,6 +122,32 @@ SELECT {{ a }} AS {{ b }} FROM {{ k }}.{{ t }} WHERE a IN ({{ ids }}) AND b = '{
 --                                                                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                                                                   ^ punctuation.terminator.statement.sql
 
+-- SELECT <column name> FROM <table name> ORDER BY <placeholder> ANN OF <placeholder>
+SELECT a FROM t ORDER BY /* c */ {{ c }} ANN OF {{ v }};
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                               ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                                      ^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                                              ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                                                     ^ - meta.statement - meta.interpolation
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^^ keyword.other.sql
+--                       ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                          ^ comment.block.sql
+--                            ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                               ^^ meta.column-name.sql punctuation.section.interpolation.begin.test
+--                                  ^ meta.column-name.sql
+--                                    ^^ meta.column-name.sql punctuation.section.interpolation.end.test
+--                                       ^^^ keyword.other.cql
+--                                           ^^ keyword.other.sql
+--                                              ^^ punctuation.section.interpolation.begin.test
+--                                                   ^^ punctuation.section.interpolation.end.test
+--                                                     ^ punctuation.terminator.statement.sql
+
 -- outputs as <column name>s and <cql type>
 CREATE TABLE {{ t }} ({{ a }} int PRIMARY KEY, b list<{{ type }}>, c_{{ i }} text);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
