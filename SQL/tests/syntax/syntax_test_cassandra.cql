@@ -430,6 +430,48 @@ ALTER TABLE t ADD IF NOT EXISTS c frozen<list<text>> static;
 --                                                   ^^^^^^ storage.modifier.cql
 --                                                         ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ADD IF NOT EXISTS <column name> <cql type> STATIC , <column name> <cql type> MASKED WITH <function call> , <column name> <cql type> ;
+ALTER TABLE t ADD IF NOT EXISTS a int STATIC, b uuid MASKED WITH mask_inner(1, 2), c frozen<list<int>>;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                                          ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.function-call
+--                                                               ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.function-call.sql - meta.group
+--                                                                         ^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.function-call.sql meta.group.sql
+--                                                                               ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.function-call - meta.group
+--                                                                                                    ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^^ keyword.control.conditional.if.sql
+--                   ^^^ keyword.operator.logical.sql
+--                       ^^^^^^ support.function.sql
+--                              ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                ^^^ storage.type.sql
+--                                    ^^^^^^ storage.modifier.cql
+--                                          ^ punctuation.separator.sequence.sql
+--                                            ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                              ^^^^ storage.type.sql
+--                                                   ^^^^^^ storage.modifier.cql
+--                                                          ^^^^ keyword.other.sql
+--                                                               ^^^^^^^^^^ support.function.sql
+--                                                                         ^ punctuation.section.arguments.begin.sql
+--                                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                           ^ punctuation.separator.arguments.sql
+--                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                              ^ punctuation.section.arguments.end.sql
+--                                                                               ^ punctuation.separator.sequence.sql
+--                                                                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                   ^^^^^^ storage.type.cql
+--                                                                                         ^ meta.generic.cql punctuation.definition.generic.begin.cql
+--                                                                                          ^^^^ meta.generic.cql storage.type.cql
+--                                                                                              ^ meta.generic.cql meta.generic.cql punctuation.definition.generic.begin.cql
+--                                                                                               ^^^ meta.generic.cql meta.generic.cql storage.type.sql
+--                                                                                                  ^ meta.generic.cql meta.generic.cql punctuation.definition.generic.end.cql
+--                                                                                                   ^ meta.generic.cql punctuation.definition.generic.end.cql
+--                                                                                                    ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> DROP IF EXISTS <column name>
 ALTER TABLE t DROP IF EXISTS c;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table

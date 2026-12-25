@@ -5971,7 +5971,6 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
-        - tsql-maybe-filegroup
         - with-clause-meta
         - tsql-inside-alter-table-with-clause
     # <switch action> ::= SWITCH [ PARTITION <partition number> ] TO <target table>
@@ -5984,10 +5983,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:check|nocheck)\b
       scope: keyword.other.verb.sql
-    # (CHECK after a comma is a table constraint of the ADD list)
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: tsql-maybe-table-check-constraint
     # <enable action> ::= { ENABLE | DISABLE } { TRIGGER { ALL | <trigger name> [ , ... ] }
     #   | CHANGE_TRACKING | FILETABLE_NAMESPACE }
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
@@ -6019,6 +6014,14 @@ contexts:
     - meta_prepend: true
     - include: tsql-column-options
 
+  maybe-further-add-action-list:
+    # <add action> ::= ADD { <column definition> | <table constraint> } [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
+    - meta_prepend: true
+    - include: further-add-actions
+    # see <index option clause>
+    - include: tsql-with-table-options
+
   inside-alter-table-add-action:
     # see <edge constraint>: ADD CONNECTION ( ... ) (without CONSTRAINT <constraint name>)
     - meta_prepend: true
@@ -6042,8 +6045,7 @@ contexts:
     - include: else-pop
 
   tsql-inside-alter-table-with-clause:
-    # <alter table with clause> ::= WITH { CHECK | NOCHECK }
-    #   | WITH ( <option> [ , ... ] ) [ ON <filegroup> ]
+    # <alter table with clause> ::= WITH { CHECK | NOCHECK } | WITH ( <option> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:(?:no)?check)\b
       scope: storage.modifier.tsql
@@ -6079,11 +6081,6 @@ contexts:
     - match: \b(?i:partition)\b
       scope: variable.parameter.sql
     - include: assignment-operators
-    - include: else-pop
-
-  tsql-maybe-table-check-constraint:
-    - match: (?=\b(?i:check)\b)
-      set: maybe-column-modifier
     - include: else-pop
 
 ###[ DML BULK INSERT STATEMENTS ]##############################################

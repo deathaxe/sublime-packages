@@ -2005,7 +2005,9 @@ contexts:
     - include: alter-column-definitions
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
-      push: inside-alter-table-add-action
+      push:
+        - maybe-further-add-action-list
+        - inside-alter-table-add-action
     - match: \b(?i:drop){{alter_clause_lookahead}}\b
       scope: keyword.other.verb.sql
       push: inside-alter-table-drop-action
@@ -2127,6 +2129,66 @@ contexts:
       scope: keyword.other.noun.sql
       set: expect-constraint-name
 
+  inside-alter-table-drop-action:
+    # <alter table drop action> ::= <drop column definition> | <drop table constraint definition>
+    #   | <drop table period definition> | <drop system versioning clause>
+    # <drop table period definition> ::= DROP <system or application time period specification>
+    #   <drop behavior>
+    # <system or application time period specification> ::= <system time period specification>
+    #   | <application time period specification>
+    # <drop system versioning clause> ::= DROP SYSTEM VERSIONING <drop behavior>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-period-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-system-versioning-clause
+    # (PERIOD and SYSTEM can be column names)
+    - meta_include_prototype: false
+    - include: comments
+    - include: column-keywords
+    - include: drop-constraint-clause
+    - include: drop-table-period-clause
+    - match: (?=\b{{system_versioning_begin}}\b)
+      set:
+        - maybe-drop-behavior
+        - maybe-system-versioning-clause
+    # <drop column definition> ::= DROP [ COLUMN ] [ IF EXISTS ] <column name> <drop behavior>
+    # (IF EXISTS: vendor extension, not ISO)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-definition
+    - match: (?=\S)
+      set:
+        - maybe-drop-behavior
+        - expect-column-name
+        - maybe-if-exists-clause
+
+  drop-constraint-clause:
+    # <drop table constraint definition> ::= DROP CONSTRAINT <constraint name> <drop behavior>
+    # <drop domain constraint definition> ::= DROP CONSTRAINT <constraint name>
+    # (IF EXISTS is a vendor extension)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-constraint-definition
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-constraint-definition
+    - match: \b(?i:constraint)\b
+      scope: keyword.other.noun.sql
+      set:
+        - maybe-drop-behavior
+        - expect-constraint-name
+        - maybe-if-exists-clause
+
+  drop-table-period-clause:
+    # see <drop table period definition> (PERIOD can be a column name)
+    - match: (?=\b{{table_period_begin}}\b)
+      set:
+        - maybe-drop-behavior
+        - maybe-other-name
+        - maybe-table-period-keyword
+
+  maybe-further-add-action-list:
+    # hook for dialects with a list of actions after one ADD
+    - include: else-pop
+
+  further-add-actions:
+    # used by Cassandra and T-SQL
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: inside-alter-table-add-action
+
   inside-alter-table-add-action:
     # <alter table add action> ::= <add column definition> | <add table constraint definition>
     #   | <add table period definition> | <add system versioning clause>
@@ -2184,60 +2246,10 @@ contexts:
     - match: (?=\b{{table_period_begin}}\b)
       set: table-period-definition
 
-  inside-alter-table-drop-action:
-    # <alter table drop action> ::= <drop column definition> | <drop table constraint definition>
-    #   | <drop table period definition> | <drop system versioning clause>
-    # <drop table period definition> ::= DROP <system or application time period specification>
-    #   <drop behavior>
-    # <system or application time period specification> ::= <system time period specification>
-    #   | <application time period specification>
-    # <drop system versioning clause> ::= DROP SYSTEM VERSIONING <drop behavior>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-period-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-system-versioning-clause
-    # (PERIOD and SYSTEM can be column names)
-    - meta_include_prototype: false
-    - include: comments
-    - include: column-keywords
-    - include: drop-constraint-clause
-    - include: drop-table-period-clause
-    - match: (?=\b{{system_versioning_begin}}\b)
-      set:
-        - maybe-drop-behavior
-        - maybe-system-versioning-clause
-    # <drop column definition> ::= DROP [ COLUMN ] [ IF EXISTS ] <column name> <drop behavior>
-    # (IF EXISTS: vendor extension, not ISO)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-column-definition
-    - match: (?=\S)
-      set:
-        - maybe-drop-behavior
-        - expect-column-name
-        - maybe-if-exists-clause
-
   column-keywords:
     # COLUMN of ADD [ COLUMN ], ALTER [ COLUMN ], DROP [ COLUMN ]
     - match: \b(?i:column)\b
       scope: keyword.other.noun.sql
-
-  drop-constraint-clause:
-    # <drop table constraint definition> ::= DROP CONSTRAINT <constraint name> <drop behavior>
-    # <drop domain constraint definition> ::= DROP CONSTRAINT <constraint name>
-    # (IF EXISTS is a vendor extension)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-table-constraint-definition
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#drop-domain-constraint-definition
-    - match: \b(?i:constraint)\b
-      scope: keyword.other.noun.sql
-      set:
-        - maybe-drop-behavior
-        - expect-constraint-name
-        - maybe-if-exists-clause
-
-  drop-table-period-clause:
-    # see <drop table period definition> (PERIOD can be a column name)
-    - match: (?=\b{{table_period_begin}}\b)
-      set:
-        - maybe-drop-behavior
-        - maybe-other-name
-        - maybe-table-period-keyword
 
   maybe-alter-table-if-exists-clause:
     - meta_include_prototype: false

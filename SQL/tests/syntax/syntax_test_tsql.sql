@@ -6403,7 +6403,7 @@ ALTER TABLE e ADD CONNECTION (a TO b), CONSTRAINT c CONNECTION (b TO a) ON DELET
 --                                                                                       ^ - meta.statement - meta.table
 --                ^^^^^^^^^^ storage.modifier.tsql
 --                              ^^ keyword.other.sql
---                                     ^^^^^^^^^^ keyword.other.sql
+--                                     ^^^^^^^^^^ keyword.other.noun.sql
 --                                                  ^^^^^^^^^^ storage.modifier.tsql
 --                                                                   ^ meta.table-name.sql
 --                                                                      ^^ keyword.other.sql
@@ -6581,6 +6581,90 @@ ALTER TABLE t ADD a int, CHECK (a > 0);
 --                             ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
 --                                    ^ - meta.statement - meta.table - meta.group
 --                       ^^^^^ keyword.other.verb.sql
+
+-- ALTER TABLE <table name> ADD <column definition> , <column definition> , CONSTRAINT <constraint name> PRIMARY KEY ( <column name> )
+--   WITH ( <option> ) ON <filegroup> , <column definition> , CHECK ( <expression> ) , <computed column definition> ;
+ALTER TABLE t ADD a int NOT NULL, b varchar(10) MASKED WITH (FUNCTION = 'default()'), CONSTRAINT c PRIMARY KEY (a) WITH (FILLFACTOR = 80) ON fg, d int DEFAULT 1, CHECK (d > 0), e AS a + b PERSISTED, dbo date;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                                     ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                                      ^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql meta.string.sql
+--                                                                                 ^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql - meta.string
+--                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
+--                                                                                                             ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                                                ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
+--                                                                                                                 ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
+--                                                                                                                      ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
+--                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
+--                                                                                                                                                                      ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                                                                                                                             ^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.computed-column-definition
+--                                                                                                                                                                                   ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.computed-column-definition.tsql - meta.group
+--                                                                                                                                                                                                   ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.computed-column-definition - meta.group
+--                                                                                                                                                                                                             ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.verb.sql
+--                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                  ^^^ storage.type.sql
+--                      ^^^ keyword.operator.logical.sql
+--                          ^^^^ constant.language.null.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                  ^^^^^^^ storage.type.sql
+--                                         ^ storage.type.sql punctuation.section.group.begin.sql
+--                                          ^^ storage.type.sql constant.numeric.sql
+--                                            ^ storage.type.sql punctuation.section.group.end.sql
+--                                              ^^^^^^ storage.modifier.tsql
+--                                                     ^^^^ keyword.other.sql
+--                                                          ^ punctuation.section.group.begin.sql
+--                                                           ^^^^^^^^ variable.parameter.sql
+--                                                                    ^ keyword.operator.assignment.sql
+--                                                                      ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                       ^^^^^^^^^ string.quoted.single.sql
+--                                                                                ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                                 ^ punctuation.section.group.end.sql
+--                                                                                  ^ punctuation.separator.sequence.sql
+--                                                                                    ^^^^^^^^^^ keyword.other.noun.sql
+--                                                                                               ^ meta.constraint-name.sql
+--                                                                                                 ^^^^^^^ keyword.other.sql
+--                                                                                                         ^^^ keyword.other.sql
+--                                                                                                             ^ punctuation.section.group.begin.sql
+--                                                                                                              ^ meta.column-name.sql
+--                                                                                                               ^ punctuation.section.group.end.sql
+--                                                                                                                 ^^^^ keyword.other.sql
+--                                                                                                                      ^ punctuation.section.group.begin.sql
+--                                                                                                                       ^^^^^^^^^^ variable.parameter.sql
+--                                                                                                                                  ^ keyword.operator.assignment.sql
+--                                                                                                                                    ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                      ^ punctuation.section.group.end.sql
+--                                                                                                                                        ^^ keyword.other.sql
+--                                                                                                                                           ^^ meta.filegroup-name.tsql
+--                                                                                                                                             ^ punctuation.separator.sequence.sql
+--                                                                                                                                               ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                                                                 ^^^ storage.type.sql
+--                                                                                                                                                     ^^^^^^^ keyword.other.sql
+--                                                                                                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                                              ^ punctuation.separator.sequence.sql
+--                                                                                                                                                                ^^^^^ keyword.other.verb.sql
+--                                                                                                                                                                      ^ punctuation.section.group.begin.sql
+--                                                                                                                                                                       ^ meta.column-name.sql
+--                                                                                                                                                                         ^ keyword.operator.comparison.sql
+--                                                                                                                                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                                                                                                                            ^ punctuation.section.group.end.sql
+--                                                                                                                                                                             ^ punctuation.separator.sequence.sql
+--                                                                                                                                                                               ^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                                                                                                 ^^ keyword.operator.assignment.as.sql
+--                                                                                                                                                                                    ^ meta.column-name.sql
+--                                                                                                                                                                                      ^ keyword.operator.arithmetic.sql
+--                                                                                                                                                                                        ^ meta.column-name.sql
+--                                                                                                                                                                                          ^^^^^^^^^ storage.modifier.tsql
+--                                                                                                                                                                                                   ^ punctuation.separator.sequence.sql
+--                                                                                                                                                                                                     ^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                                                                                                                         ^^^^ storage.type.sql
+--                                                                                                                                                                                                             ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ADD <column definition> , CHECK NOT FOR REPLICATION
 --   ( <search condition> ) ;

@@ -369,6 +369,11 @@ contexts:
     - meta_prepend: true
     - include: cql-column-masks
 
+  maybe-further-add-action-list:
+    # see <alter table instruction>
+    - meta_prepend: true
+    - include: further-add-actions
+
 ###[ DDL ALTER TYPE STATEMENTS ]###############################################
 
   inside-alter-type-statement:
