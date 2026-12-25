@@ -7915,6 +7915,11 @@ contexts:
 
   inside-like-pattern-any-escape:
     # see inside-like-pattern-custom-escape
+    - include: like-any-escape-strings
+    - include: inside-like-pattern-unknown-escape
+
+  like-any-escape-strings:
+    # (MySQL adds "...")
     - match: '{{single_quote}}(?={{like_any_escape}})'
       scope: punctuation.definition.string.begin.sql
       pop: 2
@@ -7923,7 +7928,6 @@ contexts:
         - like-escape-character-guessed
         - inside-like-pattern-any-escape-rest
         - inside-like-single-quoted-string-any-escape
-    - include: inside-like-pattern-unknown-escape
 
   inside-like-pattern-any-escape-rest:
     # (behind a string literal which holds an <escape character>)

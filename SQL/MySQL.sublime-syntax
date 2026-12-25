@@ -5355,6 +5355,25 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
+  like-any-escape-strings:
+    # see maybe-like-string
+    - meta_prepend: true
+    - match: '{{double_quote}}(?={{mysql_like_double_quoted_any_escape}})'
+      scope: punctuation.definition.string.begin.sql
+      pop: 2
+      push:
+        - like-else-fail
+        - like-escape-character-guessed
+        - inside-like-pattern-any-escape-rest
+        - mysql-inside-like-double-quoted-string-any-escape
+
+  mysql-inside-like-double-quoted-string-any-escape:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.double.sql
+    - match: '{{mysql_like_double_quoted_any_escape_character}}(?:(?={{string_escape}}|(?:{{double_quote}}){2})|(?!{{double_quote}}).)'
+      scope: constant.character.escape.sql
+    - include: mysql-inside-like-double-quoted-string
+
   like-custom-escape-strings:
     # see maybe-like-string
     - meta_prepend: true
@@ -6351,6 +6370,17 @@ variables:
   # ESCAPE '\\' (backslashes are escaped in MySQL strings)
   like_escape_backslash: (?:{{backslash}}){2}
   mysql_double_quoted_characters: (?>{{string_escape}}|(?:{{double_quote}}){2}|[^"])*
+  # (see like_any_escape)
+  mysql_like_double_quoted_any_escape: |-
+    (?x: {{mysql_double_quoted_characters}}
+      (?= ( {{like_escape_punctuation}} ) )
+      (?: (?!{{like_escape_symbols}}) . {{like_escapable}}
+      | {{like_escape_symbols}} {{like_escapable}}
+        {{mysql_double_quoted_characters}} (?!\1)
+        {{like_escape_symbols}} [%_] ) )
+  mysql_like_double_quoted_any_escape_character: |-
+    (?x: (?={{like_escape_punctuation}})
+      (?={{mysql_like_double_quoted_any_escape}}) \1 )
   mysql_like_double_quoted_custom_escape: |-
     (?x: {{mysql_double_quoted_characters}}
       ({{like_escape_symbols}}) {{like_escapable}} )
