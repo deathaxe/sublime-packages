@@ -2143,8 +2143,7 @@ contexts:
     - include: add-constraint-clause
     - match: (?=\b{{table_constraint_begin}}\b)
       set: maybe-column-modifier
-    - match: (?=\b{{table_period_begin}}\b)
-      set: table-period-definition
+    - include: add-table-period-clause
     - include: add-system-versioning-clause
     # <add column definition> ::= ADD [ COLUMN ] [ IF NOT EXISTS ] <column definition>
     # (IF NOT EXISTS: vendor extension, not ISO)
@@ -2180,6 +2179,11 @@ contexts:
     - match: (?=\b{{system_versioning_begin}}\b)
       set: maybe-system-versioning-clause
 
+  add-table-period-clause:
+    # see <add table period definition> (PERIOD can be a column name)
+    - match: (?=\b{{table_period_begin}}\b)
+      set: table-period-definition
+
   inside-alter-table-drop-action:
     # <alter table drop action> ::= <drop column definition> | <drop table constraint definition>
     #   | <drop table period definition> | <drop system versioning clause>
@@ -2195,11 +2199,7 @@ contexts:
     - include: comments
     - include: column-keywords
     - include: drop-constraint-clause
-    - match: (?=\b{{table_period_begin}}\b)
-      set:
-        - maybe-drop-behavior
-        - maybe-other-name
-        - maybe-table-period-keyword
+    - include: drop-table-period-clause
     - match: (?=\b{{system_versioning_begin}}\b)
       set:
         - maybe-drop-behavior
@@ -2230,6 +2230,14 @@ contexts:
         - maybe-drop-behavior
         - expect-constraint-name
         - maybe-if-exists-clause
+
+  drop-table-period-clause:
+    # see <drop table period definition> (PERIOD can be a column name)
+    - match: (?=\b{{table_period_begin}}\b)
+      set:
+        - maybe-drop-behavior
+        - maybe-other-name
+        - maybe-table-period-keyword
 
   maybe-alter-table-if-exists-clause:
     - meta_include_prototype: false
@@ -5814,10 +5822,13 @@ contexts:
     - include: maybe-further-identifier
 
   maybe-table-period-keyword:
-    # PERIOD FOR
+    # PERIOD [ IF [ NOT ] EXISTS ] FOR
+    # (IF [ NOT ] EXISTS: MariaDB)
     - match: \b(?i:period)\b
       scope: storage.modifier.sql
-      set: maybe-table-period-for
+      set:
+        - maybe-table-period-for
+        - maybe-if-exists-clause
     - include: else-pop
 
   maybe-table-period-for:

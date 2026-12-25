@@ -1247,7 +1247,11 @@ contexts:
       pop: 1
     - include: mysql-alter-table-add-index
     - include: mysql-alter-table-add-partition
-    - include: mysql-alter-table-add-period
+    # <period definition> ::= PERIOD [ IF NOT EXISTS ] FOR { <period name> | SYSTEM_TIME }
+    #   ( <column name> , <column name> )
+    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/application-time-periods
+    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
+    - include: add-table-period-clause
     # (must be the last one)
     - include: mysql-alter-table-add-column
 
@@ -1347,13 +1351,6 @@ contexts:
         - mysql-maybe-partition-declaration-list
         - maybe-if-exists-clause
 
-  mysql-alter-table-add-period:
-    # <period definition> ::= PERIOD FOR SYSTEM_TIME ( <column name> , <column name> )
-    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
-    - match: \b(?i:period)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-
   mysql-alter-table-alter-target:
     # see <alter option>: ALTER [ COLUMN ] <column name> <alter column action>
     #   | ALTER INDEX <index name> { VISIBLE | INVISIBLE }
@@ -1401,6 +1398,9 @@ contexts:
     - include: mysql-alter-table-drop-constraint
     - include: mysql-alter-table-drop-index
     - include: mysql-alter-table-drop-partition
+    # DROP PERIOD [ IF EXISTS ] FOR { <period name> | SYSTEM_TIME }
+    # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/application-time-periods
+    - include: drop-table-period-clause
     # (must be the last one)
     - include: mysql-alter-table-drop-column
 
@@ -6206,6 +6206,9 @@ variables:
     | secondary_engine_attribute | sequence | stats_auto_recalc
     | stats_persistent | stats_sample_pages | strict_load | transactional
     | verify_key_constraints )
+  # PERIOD FOR, PERIOD IF [ NOT ] EXISTS FOR (MariaDB)
+  table_period_begin: |-
+    (?xi: period \s+ (?: for | if ) )
   tablespace_options: |-
     (?xi: autoextend_size | encryption | engine_attribute | extent_size
     | file_block_size | initial_size | max_size | nodegroup )
