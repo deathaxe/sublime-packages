@@ -1351,14 +1351,7 @@ contexts:
     # https://mariadb.com/docs/server/reference/sql-structure/temporal-tables/system-versioned-tables
     - match: \b(?i:period)\b
       scope: keyword.other.noun.sql
-      set:
-        - maybe-column-name-list
-        - mysql-maybe-period-for-system-time-keyword
-
-  mysql-maybe-period-for-system-time-keyword:
-    - match: \b(?i:for|system_time)\b
-      scope: keyword.other.sql
-    - include: else-pop
+      pop: 1
 
   mysql-alter-table-alter-target:
     # see <alter option>: ALTER [ COLUMN ] <column name> <alter column action>
