@@ -2500,13 +2500,9 @@ contexts:
     - match: \b(?i:proxy)\b
       scope: keyword.other.sql
       push: mysql-maybe-proxy-on-keyword
-    # (the wildcard levels * and *.*; <database name> .* is a table name)
-    - match: (\*)\s*(?:(\.)\s*(\*))?
-      scope: meta.other-name.sql
-      captures:
-        1: constant.other.wildcard.asterisk.sql
-        2: punctuation.accessor.dot.sql
-        3: constant.other.wildcard.asterisk.sql
+    # (wildcard levels of LIBRARY and PACKAGE, others are names of tables or functions)
+    - match: (?=\*)
+      push: [other-name-meta, schema-qualified-identifier]
     - include: grant-as-clauses
 
   mysql-maybe-proxy-on-keyword:
@@ -3116,7 +3112,7 @@ contexts:
       set:
         - mysql-maybe-handler-read-direction
         - index-name-meta
-        - single-identifier
+        - schema-qualified-identifier
     - include: else-pop
 
   mysql-maybe-handler-read-direction:
@@ -3879,18 +3875,12 @@ contexts:
   inside-grant-on-clause:
     # <grant on clause> of database level grants: <database name> . *
     - meta_prepend: true
-    - match: (`)(?=(?:``|[^`])*`\s*\.\s*\*)
-      scope: meta.table-name.sql punctuation.definition.identifier.begin.sql
+    - match: (?={{identifier_part_for_lookahead}}\s*\.\s*\*)
       set:
         - table-name-meta
-        - maybe-identifier-accessor
-        - mysql-inside-backtick-quoted-wildcard-name
-    - match: (")(?=(?:""|[^"])*"\s*\.\s*\*)
-      scope: meta.table-name.sql punctuation.definition.identifier.begin.sql
-      set:
-        - table-name-meta
-        - maybe-identifier-accessor
-        - mysql-inside-double-quoted-wildcard-name
+        - schema-qualified-identifier
+        - schema-qualifier
+        - mysql-wildcard-identifier-part
 
   inside-grant-with-clause:
     # <grant with clause> ::= WITH <with option> ...
@@ -4353,7 +4343,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - meta_prepend: true
     - match: '{{name_begin}}'
-      set: [index-name-meta, single-identifier]
+      set: [index-name-meta, schema-qualified-identifier]
 
   maybe-table-element:
     - meta_prepend: true
@@ -5715,6 +5705,22 @@ contexts:
     - include: single-quoted-identifier-part
     - include: identifier-part
 
+  mysql-inside-single-quoted-wildcard-name:
+    - meta_include_prototype: false
+    - include: mysql-name-wildcards
+    - include: inside-single-quoted-identifier-part
+
+  mysql-wildcard-identifier-part:
+    # see <database name> of <grant on clause>
+    - meta_include_prototype: false
+    - match: '{{backtick_quote}}'
+      scope: punctuation.definition.identifier.begin.sql
+      set: mysql-inside-backtick-quoted-wildcard-name
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.identifier.begin.sql
+      set: mysql-inside-double-quoted-wildcard-name
+    - include: identifier-part
+
   mysql-inside-backtick-quoted-wildcard-name:
     - meta_include_prototype: false
     - include: mysql-name-wildcards
@@ -5725,11 +5731,6 @@ contexts:
     - include: mysql-name-wildcards
     - include: inside-double-quoted-identifier-part
 
-  mysql-inside-single-quoted-wildcard-name:
-    - meta_include_prototype: false
-    - include: mysql-name-wildcards
-    - include: inside-single-quoted-identifier-part
-
   mysql-name-wildcards:
     # <host name>s and <database name>s of database level grants take the wildcards
     # of <like predicate>s; \_ and \% are literal
@@ -5738,6 +5739,12 @@ contexts:
     - match: '{{backslash}}[%_]'
       scope: constant.character.escape.sql
     - include: like-wildcards
+
+  schema-qualified-identifier:
+    # see <privilege level>: * . *
+    - meta_prepend: true
+    - match: (?=\*\s*\.)
+      push: [schema-qualifier, wildcard-identifier]
 
   identifier-part:
     # <quoted identifier> ::= ` <character> ... `

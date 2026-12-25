@@ -96,6 +96,35 @@ UPDATE t SET {t}.a = 1, x_{t}.b = 2;
 --                            ^ meta.column-name.sql - meta.table-name - meta.database-name
 --                              ^ keyword.operator.assignment.sql
 
+-- placeholders as qualifiers of objects (their end is unknown to the lookahead for dots)
+SELECT a FROM x_{s}.t;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                   ^ - meta.statement
+--              ^^^ constant.other.placeholder.test
+--                 ^ punctuation.accessor.dot.sql
+--                  ^ meta.table-name.sql - meta.database-name
+DROP EVENT {s}.e;
+-- <- meta.statement.drop.sql - meta.event
+-- ^^ meta.statement.drop.sql - meta.event
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.event.sql
+--              ^ - meta.statement - meta.event
+--         ^^^ constant.other.placeholder.test
+--            ^ punctuation.accessor.dot.sql
+--             ^ meta.event-name.sql - meta.database-name
+CREATE EVENT {s}.e ON SCHEDULE AT now() DO DELETE FROM t;
+-- <- meta.statement.create.sql - meta.event
+-- ^^^^ meta.statement.create.sql - meta.event
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event.sql - meta.function-call
+--                                ^^^ meta.statement.create.sql meta.event.sql meta.function-call.sql - meta.group
+--                                   ^^ meta.statement.create.sql meta.event.sql meta.function-call.sql meta.group.sql
+--                                     ^^^^ meta.statement.create.sql meta.event.sql - meta.function-call - meta.group - meta.statement.delete
+--                                         ^^^^^^^^^^^^^ meta.statement.create.sql meta.event.sql meta.statement.delete.sql
+--                                                      ^ - meta.statement - meta.event
+--           ^^^ constant.other.placeholder.test
+--              ^ punctuation.accessor.dot.sql
+--               ^ entity.name.event.sql - meta.database-name
+
 -- suffix of a placeholder ending in a word character
 SELECT %s_total FROM t;
 -- <- meta.statement.select.sql

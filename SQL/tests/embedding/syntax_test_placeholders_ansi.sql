@@ -96,6 +96,133 @@ UPDATE t SET {t}.a = 1, x_{t}.b = 2;
 --                            ^ meta.column-name.sql - meta.table-name - meta.database-name
 --                              ^ keyword.operator.assignment.sql
 
+-- placeholders as qualifiers of objects (their end is unknown to the lookahead for dots)
+SELECT a FROM x_{s}.t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                   ^ - meta.statement
+--              ^^^ constant.other.placeholder.test
+--                 ^ punctuation.accessor.dot.sql
+--                  ^ meta.table-name.sql - meta.database-name
+CREATE TABLE {s}.tbl (a int);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                   ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                          ^ - meta.statement - meta.table - meta.group
+--           ^^^ constant.other.placeholder.test
+--              ^ punctuation.accessor.dot.sql
+--               ^^^ entity.name.struct.table.sql - meta.database-name
+CREATE VIEW {s}.v AS SELECT 1;
+-- <- meta.statement.create.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                   ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                           ^ - meta.statement - meta.view
+--          ^^^ constant.other.placeholder.test
+--             ^ punctuation.accessor.dot.sql
+--              ^ entity.name.struct.other.sql - meta.database-name
+DROP VIEW {s}.v;
+-- <- meta.statement.drop.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--             ^ - meta.statement - meta.view
+--        ^^^ constant.other.placeholder.test
+--           ^ punctuation.accessor.dot.sql
+--            ^ meta.other-name.sql - meta.database-name
+CREATE FUNCTION {s}.f () RETURNS int RETURN 1;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^^^^^ meta.statement.create.sql meta.function.identifier.sql
+--                   ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                    ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                      ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                       ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--                                   ^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.function.return-value
+--                                           ^ - meta.statement - meta.function.body
+--              ^^^ constant.other.placeholder.test
+--                 ^ punctuation.accessor.dot.sql
+--                  ^ entity.name.function.sql - meta.database-name
+DROP FUNCTION {s}.f;
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^^^^^ meta.statement.drop.sql meta.function.identifier.sql
+--                 ^ - meta.statement - meta.function.identifier
+--            ^^^ constant.other.placeholder.test
+--               ^ punctuation.accessor.dot.sql
+--                ^ meta.procedure-name.sql - meta.database-name
+GRANT EXECUTE ON FUNCTION {s}.f TO u;
+-- <- meta.statement.grant.sql - meta.function
+--^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
+--               ^^^^^^^^^ meta.statement.grant.sql meta.function.sql - meta.function.identifier
+--                        ^^^^^ meta.statement.grant.sql meta.function.identifier.sql
+--                             ^^^^^ meta.statement.grant.sql - meta.function.identifier
+--                                  ^ - meta.statement
+--                        ^^^ constant.other.placeholder.test
+--                           ^ punctuation.accessor.dot.sql
+--                            ^ meta.procedure-name.sql - meta.database-name
+SELECT CAST(a AS {s}.ty);
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--         ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                      ^ - meta.statement - meta.function-call - meta.group
+--               ^^^ constant.other.placeholder.test
+--                  ^ punctuation.accessor.dot.sql
+--                   ^^ support.type.sql - meta.database-name
+CREATE TYPE {s}.ty AS int;
+-- <- meta.statement.create.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql
+--                       ^ - meta.statement - meta.type
+--          ^^^ constant.other.placeholder.test
+--             ^ punctuation.accessor.dot.sql
+--              ^^ entity.name.type.sql - meta.database-name
+SELECT a COLLATE {s}.co;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                     ^ - meta.statement
+--               ^^^ constant.other.placeholder.test
+--                  ^ punctuation.accessor.dot.sql
+--                   ^^ constant.other.sql - meta.database-name
+CREATE TABLE t (a char(1) CHARACTER SET {s}.cs);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql
+--                       ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--                                             ^ - meta.statement - meta.table - meta.group
+--                                      ^^^ constant.other.placeholder.test
+--                                         ^ punctuation.accessor.dot.sql
+--                                          ^^ constant.other.sql - meta.database-name
+ALTER TABLE t DROP CONSTRAINT {s}.co;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                  ^ - meta.statement - meta.table
+--                            ^^^ constant.other.placeholder.test
+--                               ^ punctuation.accessor.dot.sql
+--                                ^^ meta.constraint-name.sql - meta.database-name
+DROP SCHEMA {s}.d;
+-- <- meta.statement.drop.sql - meta.schema
+--^^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
+--               ^ - meta.statement - meta.schema
+--          ^^^ constant.other.placeholder.test
+--             ^ punctuation.accessor.dot.sql
+--              ^ meta.database-name.sql
+CREATE SCHEMA {s}.sc;
+-- <- meta.statement.create.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                  ^ - meta.statement - meta.schema
+--            ^^^ constant.other.placeholder.test
+--               ^ punctuation.accessor.dot.sql
+--                ^^ entity.name.struct.database.sql
+
 -- suffix of a placeholder ending in a word character
 SELECT %s_total FROM t;
 -- <- meta.statement.select.sql

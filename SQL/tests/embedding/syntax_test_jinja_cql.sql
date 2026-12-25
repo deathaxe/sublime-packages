@@ -17,7 +17,7 @@ SELECT a FROM {{ s }}.{{ t }}_v2 WHERE 1;
 --                    ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                           ^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
 --                                      ^ - meta.statement
---            ^^^^^^^ meta.table-name.sql
+--            ^^^^^^^ meta.database-name.sql
 --                    ^^^^^^^ meta.table-name.sql
 --                           ^^^ meta.table-name.sql
 --                               ^^^^^ keyword.other.sql
@@ -113,8 +113,8 @@ SELECT {{ a }} AS {{ b }} FROM {{ k }}.{{ t }} WHERE a IN ({{ ids }}) AND b = '{
 --             ^^ keyword.operator.assignment.as.sql
 --                ^^^^^^^ meta.alias.column.sql
 --                        ^^^^ keyword.other.sql
---                             ^^^^^^^ meta.table-name.sql
---                                    ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                             ^^^^^^^ meta.database-name.sql
+--                                    ^ punctuation.accessor.dot.sql
 --                                     ^^^^^^^ meta.table-name.sql
 --                                             ^^^^^ keyword.other.sql
 --                                                                  ^ punctuation.section.group.end.sql
@@ -217,8 +217,8 @@ SELECT a FROM "{{ s }}"."t_{{ u }}";
 --                         ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                ^ meta.statement.select.sql - meta.interpolation
 --                                 ^ - meta.statement
---             ^^^^^^^ meta.table-name.sql
---                    ^ meta.table-name.sql punctuation.definition.identifier.end.sql
+--             ^^^^^^^ meta.database-name.sql
+--                    ^ meta.database-name.sql punctuation.definition.identifier.end.sql
 --                         ^^^^^^^ meta.table-name.sql
 --                                ^ meta.table-name.sql punctuation.definition.identifier.end.sql
 

@@ -4486,7 +4486,7 @@ contexts:
       push:
         - maybe-column-name-list
         - table-name-meta
-        - single-identifier
+        - schema-qualified-identifier
     - include: sql-fragments
 
   pgsql-inside-maintenance-using-clause:

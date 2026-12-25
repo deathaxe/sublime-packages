@@ -17,7 +17,7 @@ SELECT a FROM {{ s }}.{{ t }}_v2 WHERE 1;
 --                    ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                           ^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
 --                                      ^ - meta.statement
---            ^^^^^^^ meta.table-name.sql
+--            ^^^^^^^ meta.database-name.sql
 --                    ^^^^^^^ meta.table-name.sql
 --                           ^^^ meta.table-name.sql
 --                               ^^^^^ keyword.other.sql
@@ -137,8 +137,8 @@ SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN 
 --                                                                                                   ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
 --                                                                                                          ^ meta.statement.select.sql meta.string.sql - meta.interpolation
 --                                                                                                           ^ - meta.statement - meta.string
---            ^^^^^^^ meta.table-name.sql
---                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--            ^^^^^^^ meta.database-name.sql
+--                   ^ punctuation.accessor.dot.sql
 --                    ^^^^^^^ meta.table-name.sql
 --                            ^^ keyword.operator.assignment.as.sql
 --                               ^^^^^^^ meta.alias.table.sql
@@ -307,8 +307,8 @@ SELECT a FROM [{{ s }}].[t_{{ u }}];
 --                         ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                ^ meta.statement.select.sql - meta.interpolation
 --                                 ^ - meta.statement
---             ^^^^^^^ meta.table-name.sql
---                    ^ meta.table-name.sql punctuation.definition.identifier.end.sql
+--             ^^^^^^^ meta.database-name.sql
+--                    ^ meta.database-name.sql punctuation.definition.identifier.end.sql
 --                         ^^^^^^^ meta.table-name.sql
 --                                ^ meta.table-name.sql punctuation.definition.identifier.end.sql
 
@@ -835,8 +835,8 @@ ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = /* c */ {{ dbo }}.rg_classif
 --                                                          ^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql meta.interpolation.test
 --                                                                   ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql - meta.interpolation
 --                                                                                  ^ - meta.statement - meta.resource-governor - meta.group - meta.clause.with
---                                                          ^^^^^^^^^ meta.procedure-name.sql
---                                                                   ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                                                          ^^^^^^^^^ meta.database-name.sql
+--                                                                   ^ punctuation.accessor.dot.sql
 
 -- ALTER SERVER AUDIT <placeholder> TO SECURITY_LOG; (comments before names)
 ALTER SERVER AUDIT /* c */ {{ HIPAA_Audit }} TO SECURITY_LOG;
@@ -893,8 +893,8 @@ ALTER TABLE t SWITCH TO /* c */ {{ dbo }}.u;
 --                              ^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
 --                                       ^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
 --                                         ^ - meta.statement - meta.table
---                              ^^^^^^^^^ meta.table-name.sql
---                                       ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                              ^^^^^^^^^ meta.database-name.sql
+--                                       ^ punctuation.accessor.dot.sql
 
 -- BEGIN DIALOG @h FROM SERVICE <placeholder> TO SERVICE 't'; (comments before names)
 BEGIN DIALOG @h FROM SERVICE /* c */ {{ s }} TO SERVICE 't';
@@ -1013,8 +1013,8 @@ CREATE FULLTEXT STOPLIST sl FROM /* c */ {{ db }}.src AUTHORIZATION dbo;
 --                                       ^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql meta.interpolation.test
 --                                               ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.fulltext-stoplist.sql - meta.interpolation
 --                                                                     ^ - meta.statement - meta.fulltext-stoplist
---                                       ^^^^^^^^ meta.other-name.sql
---                                               ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                       ^^^^^^^^ meta.database-name.sql
+--                                               ^ punctuation.accessor.dot.sql
 
 -- CREATE PARTITION SCHEME ps AS PARTITION pf TO ([PRIMARY], <placeholder>); (comments before names)
 CREATE PARTITION SCHEME ps AS PARTITION pf TO ([PRIMARY], /* c */ {{ fg2 }});
@@ -1117,8 +1117,8 @@ DROP PROCEDURE p1, /* c */ {{ s }}.p2;
 --                         ^^^^^^^ meta.statement.drop.sql meta.function.identifier.sql meta.interpolation.test
 --                                ^^^ meta.statement.drop.sql meta.function.identifier.sql - meta.interpolation
 --                                   ^ - meta.statement - meta.function.identifier
---                         ^^^^^^^ meta.procedure-name.sql
---                                ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                         ^^^^^^^ meta.database-name.sql
+--                                ^ punctuation.accessor.dot.sql
 
 -- DROP SERVER AUDIT <placeholder>; (comments before names)
 DROP SERVER AUDIT /* c */ {{ HIPAA_Audit }};

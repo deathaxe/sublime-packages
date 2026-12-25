@@ -658,8 +658,8 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                       ^^^^ keyword.other.sql
 --                            ^^^^^ keyword.other.sql
 --                                  ^^^ keyword.other.sql
---                                      ^ meta.other-name.sql
---                                       ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                      ^ meta.database-name.sql
+--                                       ^ punctuation.accessor.dot.sql
 --                                        ^^^ meta.other-name.sql
 --                                              ^^^^ meta.column-name.sql
 --                                                     ^^^^^ meta.column-name.sql
@@ -685,12 +685,12 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                                 ^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
 --  ^^^^ support.function.sql
 --           ^^ keyword.operator.assignment.as.sql
---              ^ support.type.sql
---               ^ support.type.sql punctuation.accessor.dot.sql
+--              ^ meta.database-name.sql
+--               ^ punctuation.accessor.dot.sql
 --                ^^^^^^ support.type.sql
 --                           ^^^^^ support.function.sql
---                                        ^ support.type.sql
---                                         ^ support.type.sql punctuation.accessor.dot.sql
+--                                        ^ meta.database-name.sql
+--                                         ^ punctuation.accessor.dot.sql
 --                                          ^^^^^^^^ support.type.sql
 
 -- SELECT <multiset set function> , <multiset element reference> , <cardinality expression> ,
@@ -765,8 +765,8 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --             ^ punctuation.section.arguments.begin.sql
 --                   ^ punctuation.section.arguments.end.sql
 --                       ^^^ keyword.operator.new.sql
---                           ^ support.type.sql
---                            ^ support.type.sql punctuation.accessor.dot.sql
+--                           ^ meta.database-name.sql
+--                            ^ punctuation.accessor.dot.sql
 --                             ^^^^^^ support.type.sql
 
 -- <static method invocation> ::= <path-resolved user-defined type name> :: <method name>
@@ -896,7 +896,7 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.function-call
 --                                                ^^^^^^^^^^^ meta.function-call.sql - meta.statement
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
---                                     ^ support.type.sql
+--                                     ^ meta.database-name.sql
 --                                       ^^^^^^ support.type.sql
 --                                                ^^^^^^^^^^^ support.function.user.sql
 
@@ -2325,7 +2325,7 @@ ALTER TABLE t ALTER COLUMN c ADD SCOPE s.u ;
 --                                         ^ - meta.statement - meta.table
 --                           ^^^ keyword.other.verb.sql
 --                               ^^^^^ keyword.other.sql
---                                     ^ meta.table-name.sql
+--                                     ^ meta.database-name.sql
 --                                       ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
@@ -3143,8 +3143,8 @@ CREATE COLLATION s.c FOR latin1 FROM c PAD SPACE;
 --                                              ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
---               ^ entity.name.struct.other.sql
---                ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--               ^ meta.database-name.sql
+--                ^ punctuation.accessor.dot.sql
 --                 ^ entity.name.struct.other.sql
 --                   ^^^ keyword.other.sql
 --                       ^^^^^^ meta.other-name.sql
@@ -3300,8 +3300,8 @@ CREATE DOMAIN d AS s.t CHECK (VALUE > 0);
 --                           ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql
 --                                      ^ - meta.statement - meta.domain - meta.group
 --              ^^ keyword.operator.assignment.as.sql
---                 ^ support.type.sql
---                  ^ support.type.sql punctuation.accessor.dot.sql
+--                 ^ meta.database-name.sql
+--                  ^ punctuation.accessor.dot.sql
 --                   ^ support.type.sql
 --                     ^^^^^ keyword.other.verb.sql
 
@@ -3547,8 +3547,8 @@ CREATE FUNCTION s.f (x INTEGER) RETURNS INTEGER LANGUAGE SQL RETURN x + 1;
 --                                                                       ^ - meta.statement - meta.function.body
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
---              ^ entity.name.function.sql
---               ^ entity.name.function.sql punctuation.accessor.dot.sql
+--              ^ meta.database-name.sql
+--               ^ punctuation.accessor.dot.sql
 --                ^ entity.name.function.sql
 --                  ^ punctuation.section.group.begin.sql
 --                   ^ variable.parameter.sql
@@ -4309,8 +4309,8 @@ CREATE INSTANCE METHOD m ( x INT ) RETURNS INT FOR s.p RETURN x ;
 --                         ^ variable.parameter.sql
 --                                 ^^^^^^^ keyword.other.sql
 --                                             ^^^ keyword.other.sql
---                                                 ^ support.type.sql
---                                                  ^ support.type.sql punctuation.accessor.dot.sql
+--                                                 ^ meta.database-name.sql
+--                                                  ^ punctuation.accessor.dot.sql
 --                                                   ^ support.type.sql
 --                                                     ^^^^^^ keyword.control.flow.return.sql
 
@@ -4392,8 +4392,8 @@ CREATE ORDERING FOR s.t ORDER FULL BY RELATIVE WITH FUNCTION f ( s.t , s.t ) ;
 --                                                             ^^^^^^^^^^^^^ meta.statement.create.sql meta.ordering.sql meta.clause.with.sql meta.group.sql
 --                                                                          ^ meta.statement.create.sql meta.ordering.sql meta.clause.with.sql - meta.group
 --                                                                           ^ - meta.statement - meta.clause.with - meta.ordering
---                  ^ support.type.sql
---                   ^ support.type.sql punctuation.accessor.dot.sql
+--                  ^ meta.database-name.sql
+--                   ^ punctuation.accessor.dot.sql
 --                      ^^^^^ keyword.other.sql
 --                            ^^^^ keyword.other.sql
 --                                 ^^ keyword.other.sql
@@ -7895,7 +7895,9 @@ CREATE TABLE t (a varchar(1) CHARACTER SET s.utf8 COLLATE c, b int);
 --                           ^^^^^^^^^ keyword.other.sql
 --                                    ^ - keyword
 --                                     ^^^ keyword.other.sql
---                                         ^^^^^^ constant.other.sql
+--                                         ^ meta.database-name.sql
+--                                          ^ punctuation.accessor.dot.sql
+--                                           ^^^^ constant.other.sql
 --                                                ^^^^^^^ keyword.other.sql
 --                                                        ^ constant.other.sql
 --                                                           ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -9235,7 +9237,7 @@ CREATE TABLE t ( LIKE s.u INCLUDING IDENTITY EXCLUDING DEFAULTS INCLUDING GENERA
 --                                                                                            ^ meta.statement.create.sql meta.table.sql - meta.group
 --                                                                                             ^ - meta.statement - meta.table
 --               ^^^^ keyword.other.sql
---                    ^ meta.table-name.sql
+--                    ^ meta.database-name.sql
 --                      ^ meta.table-name.sql
 --                        ^^^^^^^^^ keyword.other.sql
 --                                  ^^^^^^^^ keyword.other.sql
@@ -9264,7 +9266,7 @@ CREATE TABLE t OF s.person UNDER super ( REF IS oid SYSTEM GENERATED , a WITH OP
 --                                                                                                                                               ^ meta.statement.create.sql meta.table.sql - meta.group
 --                                                                                                                                                ^ - meta.statement - meta.table
 --             ^^ keyword.other.sql
---                ^ support.type.sql
+--                ^ meta.database-name.sql
 --                  ^^^^^^ support.type.sql
 --                         ^^^^^ keyword.other.sql
 --                               ^^^^^ meta.table-name.sql
@@ -9449,12 +9451,16 @@ CREATE TABLE t (a "T", b s."T" NOT NULL, c "s".t DEFAULT 1);
 --                  ^ punctuation.definition.identifier.end.sql
 --                   ^ punctuation.separator.sequence.sql - support
 --                     ^ variable.other.member.declaration.sql
---                       ^^^^^ support.type.sql - meta.column-name
+--                       ^ meta.database-name.sql - meta.column-name
+--                        ^ punctuation.accessor.dot.sql - meta.column-name
 --                        ^ punctuation.accessor.dot.sql
+--                         ^^^ support.type.sql - meta.column-name
 --                         ^ punctuation.definition.identifier.begin.sql
 --                             ^^^ keyword.operator.logical.sql - support
---                                         ^^^^^ support.type.sql - meta.column-name
+--                                         ^^^ meta.database-name.sql - meta.column-name
+--                                            ^ punctuation.accessor.dot.sql - meta.column-name
 --                                            ^ punctuation.accessor.dot.sql
+--                                             ^ support.type.sql - meta.column-name
 --                                               ^^^^^^^ keyword.other.sql - support
 --                                                       ^ constant.numeric.value.sql
 
@@ -9513,6 +9519,22 @@ CREATE TABLE t (a text DEFAULT USER NOT NULL, b int);
 --                             ^^^^ support.function.user.sql - meta.column-name
 --                                  ^^^ keyword.operator.logical.sql
 --                                            ^ variable.other.member.declaration.sql
+
+-- <schema qualified name> ::= [ [ <catalog name> . ] <schema name> . ] <identifier>
+CREATE TABLE c.s.t (a s.ty);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                 ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                         ^ - meta.statement - meta.table - meta.group
+--           ^ meta.database-name.sql - entity.name.struct.table
+--            ^ punctuation.accessor.dot.sql - entity.name.struct.table - meta.database-name
+--             ^ meta.database-name.sql - entity.name.struct.table
+--              ^ punctuation.accessor.dot.sql - entity.name.struct.table - meta.database-name
+--               ^ entity.name.struct.table.sql - meta.database-name
+--                    ^ meta.database-name.sql - support.type
+--                     ^ punctuation.accessor.dot.sql - support.type - meta.database-name
+--                      ^^ support.type.sql - meta.database-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
@@ -9876,8 +9898,8 @@ CREATE TRIGGER s.tr AFTER UPDATE OF a, b ON s.t REFERENCING OLD ROW AS o NEW ROW
 --                                                                                                                                               ^ - meta.statement - meta.group - meta.trigger
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^ keyword.other.noun.sql
---             ^ entity.name.struct.other.sql
---              ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--             ^ meta.database-name.sql
+--              ^ punctuation.accessor.dot.sql
 --               ^^ entity.name.struct.other.sql
 --                  ^^^^^ keyword.other.sql
 --                        ^^^^^^ keyword.other.verb.sql
@@ -9886,8 +9908,8 @@ CREATE TRIGGER s.tr AFTER UPDATE OF a, b ON s.t REFERENCING OLD ROW AS o NEW ROW
 --                                   ^ punctuation.separator.sequence.sql
 --                                     ^ meta.column-name.sql
 --                                       ^^ keyword.other.sql
---                                          ^ meta.table-name.sql
---                                           ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                                          ^ meta.database-name.sql
+--                                           ^ punctuation.accessor.dot.sql
 --                                            ^ meta.table-name.sql
 --                                              ^^^^^^^^^^^ keyword.other.sql
 --                                                          ^^^ storage.modifier.sql
@@ -11708,8 +11730,8 @@ DROP TRIGGER s.tr;
 --               ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^^^ keyword.other.noun.sql
---           ^ meta.other-name.sql
---            ^ meta.other-name.sql punctuation.accessor.dot.sql
+--           ^ meta.database-name.sql
+--            ^ punctuation.accessor.dot.sql
 --             ^^ meta.other-name.sql
 --               ^ punctuation.terminator.statement.sql
 
@@ -11777,8 +11799,9 @@ EXECUTE any.statement INTO USING ;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --^^^^^ keyword.other.verb.sql
---      ^^^^^^^^^^^^^ meta.other-name.sql
+--      ^^^ meta.database-name.sql
 --         ^ punctuation.accessor.dot.sql
+--          ^^^^^^^^^ meta.other-name.sql
 --                    ^^^^ keyword.other.sql
 --                         ^^^^^ keyword.other.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -11897,8 +11920,8 @@ EXECUTE s USING CURRENT_TRANSFORM_GROUP_FOR_TYPE a.b, c;
 --      ^ meta.other-name.sql
 --        ^^^^^ keyword.other.sql
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
---                                               ^ support.type.sql
---                                                ^ support.type.sql punctuation.accessor.dot.sql
+--                                               ^ meta.database-name.sql
+--                                                ^ punctuation.accessor.dot.sql
 --                                                 ^ support.type.sql
 --                                                  ^ punctuation.separator.sequence.sql
 --                                                    ^ meta.other-name.sql
@@ -12572,7 +12595,7 @@ GRANT EXECUTE ON FUNCTION s.f ( INT , VARCHAR(10) ) TO u ;
 --                                                 ^^^^^^ meta.statement.grant.sql - meta.group - meta.function
 --                                                       ^ - meta.statement
 --               ^^^^^^^^ keyword.other.noun.sql
---                        ^ meta.procedure-name.sql
+--                        ^ meta.database-name.sql
 --                          ^ meta.procedure-name.sql
 --                              ^^^ storage.type.sql
 --                                    ^^^^^^^ storage.type.sql
@@ -18043,8 +18066,8 @@ SELECT a FROM t ORDER BY a COLLATE s."c 1";
 --                    ^^ keyword.other.sql
 --                       ^ meta.column-name.sql
 --                         ^^^^^^^ keyword.other.sql
---                                 ^ constant.other.sql
---                                  ^ constant.other.sql punctuation.accessor.dot.sql
+--                                 ^ meta.database-name.sql
+--                                  ^ punctuation.accessor.dot.sql
 --                                   ^ constant.other.sql punctuation.definition.identifier.begin.sql
 --                                    ^ constant.other.sql
 --                                      ^ constant.other.sql
@@ -20979,8 +21002,8 @@ SELECT * FROM t WHERE p IS OF ( ONLY s.person , emp ) AND p IS NOT OF ( person )
 --                         ^^ keyword.operator.comparison.sql
 --                            ^ punctuation.section.group.begin.sql
 --                              ^^^^ storage.modifier.sql
---                                   ^ support.type.sql
---                                    ^ support.type.sql punctuation.accessor.dot.sql
+--                                   ^ meta.database-name.sql
+--                                    ^ punctuation.accessor.dot.sql
 --                                     ^^^^^^ support.type.sql
 --                                            ^ punctuation.separator.sequence.sql
 --                                              ^^^ support.type.sql
@@ -21755,8 +21778,9 @@ SELECT s."T"::m(1) FROM t;
 --             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                       ^ - meta.statement
---     ^^^^^ support.type.sql
+--     ^ meta.database-name.sql
 --      ^ punctuation.accessor.dot.sql
+--       ^^^ support.type.sql
 --          ^^ punctuation.accessor.double-colon.sql
 --            ^ support.function.sql
 
@@ -23365,6 +23389,26 @@ SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY a; SELECT 1;
 --                                                  ^ punctuation.terminator.statement.sql
 --                                                    ^^^^^^ keyword.other.verb.sql
 
+-- <schema qualified name> ::= [ [ <catalog name> . ] <schema name> . ] <identifier>
+SELECT * FROM t, s.t, c . s . t, "s"."t";
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                      ^ - meta.statement
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql - meta.database-name
+--               ^ meta.database-name.sql - meta.table-name
+--                ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                 ^ meta.table-name.sql - meta.database-name
+--                    ^ meta.database-name.sql - meta.table-name
+--                      ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                        ^ meta.database-name.sql - meta.table-name
+--                          ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                            ^ meta.table-name.sql - meta.database-name
+--                               ^^^ meta.database-name.sql - meta.table-name
+--                                  ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                                   ^^^ meta.table-name.sql - meta.database-name
+--                                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -23702,7 +23746,7 @@ SET TRANSFORM GROUP FOR TYPE s.t g ;
 --            ^^^^^ keyword.other.noun.sql
 --                  ^^^ keyword.other.sql
 --                      ^^^^ keyword.other.noun.sql
---                           ^ support.type.sql
+--                           ^ meta.database-name.sql
 --                             ^ support.type.sql
 --                               ^ meta.group-name.sql
 
@@ -23857,7 +23901,9 @@ TABLE s.t;
 --^^^^^^^ meta.statement.table.sql
 --       ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^ meta.table-name.sql
+--    ^ meta.database-name.sql
+--     ^ punctuation.accessor.dot.sql
+--      ^ meta.table-name.sql
 --       ^ punctuation.terminator.statement.sql
 
 -- TABLE <table name> ORDER BY <column name> <fetch first clause>

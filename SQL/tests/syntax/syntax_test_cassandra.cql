@@ -990,8 +990,8 @@ CREATE OR REPLACE AGGREGATE IF NOT EXISTS ks.average (int)
 --                          ^^ keyword.control.conditional.if.sql
 --                             ^^^ keyword.operator.logical.sql
 --                                 ^^^^^^ support.function.sql
---                                        ^^ entity.name.function.sql
---                                          ^ entity.name.function.sql punctuation.accessor.dot.sql
+--                                        ^^ meta.database-name.sql
+--                                          ^ punctuation.accessor.dot.sql
 --                                           ^^^^^^^ entity.name.function.sql
 --                                                   ^ punctuation.section.group.begin.sql
 --                                                    ^^^ storage.type.sql
@@ -1129,8 +1129,8 @@ CREATE OR REPLACE FUNCTION IF NOT EXISTS ks.f (a int, b text)
 --                         ^^ keyword.control.conditional.if.sql
 --                            ^^^ keyword.operator.logical.sql
 --                                ^^^^^^ support.function.sql
---                                       ^^ entity.name.function.sql
---                                         ^ entity.name.function.sql punctuation.accessor.dot.sql
+--                                       ^^ meta.database-name.sql
+--                                         ^ punctuation.accessor.dot.sql
 --                                          ^ entity.name.function.sql
 --                                            ^ punctuation.section.group.begin.sql
 --                                             ^ variable.parameter.sql
@@ -1206,7 +1206,9 @@ CREATE INDEX user_state
 --                   ^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                          ^ - meta.statement - meta.index - meta.group
 -- ^^ keyword.other
---    ^^^^^^^^^^^^^^ meta.table-name
+--    ^^^^^^^^ meta.database-name.sql
+--            ^ punctuation.accessor.dot.sql
+--             ^^^^^ meta.table-name
 --                   ^ punctuation.section.group.begin
 --                    ^^^^^ meta.column-name
 --                         ^ punctuation.section.group.end
@@ -1222,7 +1224,9 @@ CREATE INDEX ON myschema.users (zip);
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other
 --           ^^ keyword.other
---              ^^^^^^^^^^^^^^ meta.table-name
+--              ^^^^^^^^ meta.database-name.sql
+--                      ^ punctuation.accessor.dot.sql
+--                       ^^^^^ meta.table-name
 --                             ^ punctuation.section.group.begin
 --                              ^^^ meta.column-name
 --                                 ^ punctuation.section.group.end
@@ -1378,8 +1382,8 @@ CREATE INDEX i ON ks.t (b) USING 'sai' WITH OPTIONS = {'case_sensitive': 'false'
 --     ^^^^^ keyword.other.noun.sql
 --           ^ entity.name.struct.index.sql
 --             ^^ keyword.other.sql
---                ^^ meta.table-name.sql
---                  ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                ^^ meta.database-name.sql
+--                  ^ punctuation.accessor.dot.sql
 --                   ^ meta.table-name.sql
 --                     ^ punctuation.section.group.begin.sql
 --                      ^ meta.column-name.sql
@@ -2366,8 +2370,8 @@ CREATE TABLE myschema.users (
 --                          ^ meta.statement.create.sql meta.table.sql meta.group.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.noun.sql
---           ^^^^^^^^ entity.name.struct.table.sql
---                   ^ entity.name.struct.table.sql punctuation.accessor.dot.sql
+--           ^^^^^^^^ meta.database-name.sql
+--                   ^ punctuation.accessor.dot.sql
 --                    ^^^^^ entity.name.struct.table.sql
 --                          ^ punctuation.section.group.begin.sql
    userID uuid,
@@ -2764,8 +2768,10 @@ CREATE TABLE t (a "T" PRIMARY KEY, b ks."T");
 --                ^ punctuation.definition.identifier.begin.sql
 --                  ^ punctuation.definition.identifier.end.sql
 --                    ^^^^^^^ keyword.other.sql - support
---                                   ^^^^^^ support.type.sql - meta.column-name
+--                                   ^^ meta.database-name.sql - meta.column-name
+--                                     ^ punctuation.accessor.dot.sql - meta.column-name
 --                                     ^ punctuation.accessor.dot.sql
+--                                      ^^^ support.type.sql - meta.column-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
@@ -2830,8 +2836,8 @@ CREATE TRIGGER tr ON ks.t USING 'org.apache.cassandra.triggers.AuditTrigger';
 --     ^^^^^^^ keyword.other.noun.sql
 --             ^^ entity.name.struct.other.sql
 --                ^^ keyword.other.sql
---                   ^^ meta.table-name.sql
---                     ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                   ^^ meta.database-name.sql
+--                     ^ punctuation.accessor.dot.sql
 --                      ^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
 --                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -2944,8 +2950,8 @@ CREATE TYPE IF NOT EXISTS ks.ty (a int, b frozen<list<text>>);
 --          ^^ keyword.control.conditional.if.sql
 --             ^^^ keyword.operator.logical.sql
 --                 ^^^^^^ support.function.sql
---                        ^^ entity.name.type.sql
---                          ^ entity.name.type.sql punctuation.accessor.dot.sql
+--                        ^^ meta.database-name.sql
+--                          ^ punctuation.accessor.dot.sql
 --                           ^^ entity.name.type.sql
 --                              ^ punctuation.section.group.begin.sql
 --                               ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -3137,8 +3143,8 @@ DROP AGGREGATE IF EXISTS ks.average;
 --   ^^^^^^^^^ keyword.other.noun.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^^^^ support.function.sql
---                       ^^ meta.procedure-name.sql
---                         ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                       ^^ meta.database-name.sql
+--                         ^ punctuation.accessor.dot.sql
 --                          ^^^^^^^ meta.procedure-name.sql
 --                                 ^ punctuation.terminator.statement.sql
 
@@ -3155,8 +3161,8 @@ DROP AGGREGATE IF EXISTS ks.average (int);
 --   ^^^^^^^^^ keyword.other.noun.sql
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^^^^ support.function.sql
---                       ^^ meta.procedure-name.sql
---                         ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                       ^^ meta.database-name.sql
+--                         ^ punctuation.accessor.dot.sql
 --                          ^^^^^^^ meta.procedure-name.sql
 --                                  ^ punctuation.section.group.begin.sql
 --                                   ^^^ storage.type.sql
@@ -3266,8 +3272,8 @@ DROP INDEX IF EXISTS ks.i;
 --   ^^^^^ keyword.other.noun.sql
 --         ^^ keyword.control.conditional.if.sql
 --            ^^^^^^ support.function.sql
---                   ^^ meta.index-name.sql
---                     ^ meta.index-name.sql punctuation.accessor.dot.sql
+--                   ^^ meta.database-name.sql
+--                     ^ punctuation.accessor.dot.sql
 --                      ^ meta.index-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -3507,8 +3513,8 @@ DROP TRIGGER tr ON ks.t;
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^^ meta.other-name.sql
 --              ^^ keyword.other.sql
---                 ^^ meta.table-name.sql
---                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                 ^^ meta.database-name.sql
+--                   ^ punctuation.accessor.dot.sql
 --                    ^ meta.table-name.sql
 --                     ^ punctuation.terminator.statement.sql
 
@@ -3555,8 +3561,8 @@ DROP TYPE IF EXISTS ks.ty;
 --   ^^^^ keyword.other.noun.sql
 --        ^^ keyword.control.conditional.if.sql
 --           ^^^^^^ support.function.sql
---                  ^^ meta.other-name.sql
---                    ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                  ^^ meta.database-name.sql
+--                    ^ punctuation.accessor.dot.sql
 --                     ^^ meta.other-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -3655,8 +3661,8 @@ GRANT MODIFY ON TABLE ks.t TO r;
 --    ^^^^^^ keyword.other.sql
 --           ^^ keyword.other.sql
 --              ^^^^^ keyword.other.noun.sql
---                    ^^ meta.table-name.sql
---                      ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                    ^^ meta.database-name.sql
+--                      ^ punctuation.accessor.dot.sql
 --                       ^ meta.table-name.sql
 --                         ^^ keyword.other.sql
 --                            ^ meta.role-name.sql
@@ -3700,8 +3706,8 @@ GRANT EXECUTE ON FUNCTION ks.f(int) TO r;
 --    ^^^^^^^ keyword.other.verb.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.noun.sql
---                        ^^ meta.procedure-name.sql
---                          ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                        ^^ meta.database-name.sql
+--                          ^ punctuation.accessor.dot.sql
 --                           ^ meta.procedure-name.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^^ storage.type.sql
@@ -3874,8 +3880,8 @@ INSERT INTO cycling.calendar (race_id, race_name, race_start_date, race_end_date
 --                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
---          ^^^^^^^ meta.table-name.sql
---                 ^ meta.table-name.sql punctuation.accessor.dot.sql
+--          ^^^^^^^ meta.database-name.sql
+--                 ^ punctuation.accessor.dot.sql
 --                  ^^^^^^^^ meta.table-name.sql
 --                           ^ punctuation.section.group.begin.sql
 --                            ^^^^^^^ meta.column-name.sql
@@ -4478,8 +4484,8 @@ FROM cycling.birthday_list
 -- <- meta.statement.select.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^ keyword.other.sql
---   ^^^^^^^ meta.table-name.sql
---          ^ meta.table-name.sql punctuation.accessor.dot.sql
+--   ^^^^^^^ meta.database-name.sql
+--          ^ punctuation.accessor.dot.sql
 --           ^^^^^^^^^^^^^ meta.table-name.sql
 WHERE blist['age'] = '23';
 -- <- meta.statement.select.sql keyword.other.sql - meta.brackets
@@ -4509,8 +4515,8 @@ FROM cycling.race_starts
 -- <- meta.statement.select.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^ keyword.other.sql
---   ^^^^^^^ meta.table-name.sql
---          ^ meta.table-name.sql punctuation.accessor.dot.sql
+--   ^^^^^^^ meta.database-name.sql
+--          ^ punctuation.accessor.dot.sql
 --           ^^^^^^^^^^^ meta.table-name.sql
 WHERE rnumbers = [39,7,14];
 -- <- meta.statement.select.sql keyword.other.sql - meta.brackets
@@ -4609,8 +4615,8 @@ FROM cycling.calendar
 -- <- meta.statement.select.sql keyword.other.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^ keyword.other.sql
---   ^^^^^^^ meta.table-name.sql
---          ^ meta.table-name.sql punctuation.accessor.dot.sql
+--   ^^^^^^^ meta.database-name.sql
+--          ^ punctuation.accessor.dot.sql
 --           ^^^^^^^^ meta.table-name.sql
 WHERE race_id=200;
 -- <- meta.statement.select.sql keyword.other.sql
@@ -4984,8 +4990,8 @@ UPDATE cycling.calendar
 -- <- meta.statement.update.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^ meta.table-name.sql
---            ^ meta.table-name.sql punctuation.accessor.dot.sql
+--     ^^^^^^^ meta.database-name.sql
+--            ^ punctuation.accessor.dot.sql
 --             ^^^^^^^^ meta.table-name.sql
 USING TTL 300
 -- <- meta.statement.update.sql keyword.other.sql
@@ -5100,7 +5106,9 @@ update blah.table
 -- <- meta.statement.update.sql
 --^^^^^^^^^^^^^^^ meta.statement.update.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^ meta.table-name
+--     ^^^^ meta.database-name.sql
+--         ^ punctuation.accessor.dot.sql
+--          ^^^^^ meta.table-name
 set x = 4
 -- <- meta.statement.update.sql
 --^^^^^^^ meta.statement.update.sql

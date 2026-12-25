@@ -1013,7 +1013,9 @@ ALTER EXTENSION hstore ADD TABLE public.t;
 --                                       ^ - meta.statement - meta.extension
 --                     ^^^ keyword.other.verb.sql
 --                         ^^^^^ keyword.other.noun.sql
---                               ^^^^^^^^ meta.table-name.sql
+--                               ^^^^^^ meta.database-name.sql
+--                                     ^ punctuation.accessor.dot.sql
+--                                      ^ meta.table-name.sql
 --                                       ^ punctuation.terminator.statement.sql
 
 -- ALTER EXTENSION <extension name> DROP FUNCTION <function name> ( <data type> , <data type> )
@@ -1229,8 +1231,8 @@ ALTER FUNCTION s.f SET SCHEMA t;
 --                             ^ - meta.statement - meta.function
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ keyword.other.noun.sql
---             ^ meta.procedure-name.sql
---              ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--             ^ meta.database-name.sql
+--              ^ punctuation.accessor.dot.sql
 --               ^ meta.procedure-name.sql
 --                 ^^^ keyword.other.verb.sql
 --                     ^^^^^^ keyword.other.noun.sql
@@ -1313,8 +1315,8 @@ ALTER FUNCTION f (int) CALLED ON NULL INPUT EXTERNAL SECURITY DEFINER SUPPORT s.
 --                                                   ^^^^^^^^ variable.parameter.sql
 --                                                            ^^^^^^^ constant.language.psql
 --                                                                    ^^^^^^^ variable.parameter.sql
---                                                                            ^ meta.procedure-name.sql
---                                                                             ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                                                                            ^ meta.database-name.sql
+--                                                                             ^ punctuation.accessor.dot.sql
 --                                                                              ^ meta.procedure-name.sql
 --                                                                               ^ punctuation.terminator.statement.sql
 
@@ -4082,7 +4084,9 @@ ALTER TABLE t ALTER a TYPE int USING a::int + b, ALTER b DROP EXPRESSION IF EXIS
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                          ^ - meta.statement - meta.table
 --^^ keyword.other.sql
---   ^^^^ support.type.sql
+--   ^ meta.database-name.sql
+--    ^ punctuation.accessor.dot.sql
+--     ^^ support.type.sql
 --         ^^^ keyword.operator.logical.sql
 --             ^^ keyword.other.sql
 --               ^ punctuation.separator.sequence.sql
@@ -4399,8 +4403,8 @@ ALTER TRIGGER tr ON s.t RENAME TO tr2;
 --    ^^^^^^^ keyword.other.noun.sql
 --            ^^ meta.other-name.sql
 --               ^^ keyword.other.sql
---                  ^ meta.table-name.sql
---                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                  ^ meta.database-name.sql
+--                   ^ punctuation.accessor.dot.sql
 --                    ^ meta.table-name.sql
 --                      ^^^^^^ keyword.other.verb.sql
 --                             ^^ keyword.other.sql
@@ -7034,8 +7038,8 @@ CREATE DOMAIN d AS s.t COLLATE c DEFAULT f(1) CONSTRAINT n NOT NULL CHECK (VALUE
 --                                                                                   ^ - meta.statement - meta.domain - meta.group
 --            ^ entity.name.struct.other.sql
 --              ^^ keyword.operator.assignment.as.sql
---                 ^ support.type.sql
---                  ^ support.type.sql punctuation.accessor.dot.sql
+--                 ^ meta.database-name.sql
+--                  ^ punctuation.accessor.dot.sql
 --                   ^ support.type.sql
 --                     ^^^^^^^ keyword.other.sql
 --                             ^ constant.other.sql
@@ -7560,8 +7564,8 @@ CREATE OR REPLACE FUNCTION public."AutAppB_getBatchOrders"(
 --     ^^ keyword.other.sql
 --        ^^^^^^^ keyword.other.verb.sql
 --                ^^^^^^^^ keyword.other.noun.sql
---                         ^^^^^^ entity.name.function.sql
---                               ^ entity.name.function.sql punctuation.accessor.dot.sql
+--                         ^^^^^^ meta.database-name.sql
+--                               ^ punctuation.accessor.dot.sql
 --                                ^ entity.name.function.sql punctuation.definition.identifier.begin.sql
 --                                 ^^^^^^^^^^^^^^^^^^^^^^ entity.name.function.sql
 --                                                       ^ entity.name.function.sql punctuation.definition.identifier.end.sql
@@ -8525,8 +8529,9 @@ $BODY$;
 --      ^^^^^^ keyword.other.verb.sql
 --             ^ constant.other.wildcard.asterisk.sql
 --               ^^^^ keyword.other.sql
---                    ^^^^^^^^ meta.table-name.sql
+--                    ^^ meta.database-name.sql
 --                      ^ punctuation.accessor.dot.sql
+--                       ^^^^^ meta.table-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION <function name> ( <argname> <argtype> ) RETURNS <rettype>
@@ -9187,8 +9192,8 @@ CREATE FUNCTION f (int) RETURNS int SUPPORT s.g AS 'x' LANGUAGE internal;
 --                      ^^^^^^^ keyword.other.sql
 --                              ^^^ storage.type.sql
 --                                  ^^^^^^^ variable.parameter.sql
---                                          ^ meta.procedure-name.sql
---                                           ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                                          ^ meta.database-name.sql
+--                                           ^ punctuation.accessor.dot.sql
 --                                            ^ meta.procedure-name.sql
 --                                              ^^ keyword.operator.assignment.as.sql
 --                                                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
@@ -10239,7 +10244,9 @@ CREATE FUNCTION f(double precision, INOUT double double precision,
 -- ^^^ variable.parameter.sql
 --      ^^^ storage.type.sql
 --           ^^^^^^^^ storage.modifier.sql
---                    ^^^ support.type.sql
+--                    ^ meta.database-name.sql
+--                     ^ punctuation.accessor.dot.sql
+--                      ^ support.type.sql
 ) RETURNS int;
 -- <- meta.statement.create.sql meta.function.parameters.sql meta.group.sql punctuation.section.group.end.sql
 --^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
@@ -10258,13 +10265,19 @@ CREATE FUNCTION f(a s.t.c%TYPE, SETOF int) RETURNS SETOF s.ty LANGUAGE sql;
 --                                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                                        ^ - meta.statement - meta.function
 --                ^ variable.parameter.sql
---                  ^^^^^ support.type.sql
+--                  ^ meta.database-name.sql
+--                   ^ punctuation.accessor.dot.sql
+--                    ^ meta.database-name.sql
+--                     ^ punctuation.accessor.dot.sql
+--                      ^ support.type.sql
 --                       ^ punctuation.accessor.percent.psql
 --                        ^^^^ storage.modifier.psql
 --                              ^^^^^ storage.modifier.psql
 --                                    ^^^ storage.type.sql
 --                                                 ^^^^^ storage.modifier.psql
---                                                       ^^^^ support.type.sql
+--                                                       ^ meta.database-name.sql
+--                                                        ^ punctuation.accessor.dot.sql
+--                                                         ^^ support.type.sql
 --                                                            ^^^^^^^^ variable.parameter.sql
 
 -- CREATE FUNCTION <function name> ( ) RETURNS SETOF <table name> . <column name> %TYPE LANGUAGE sql
@@ -10279,7 +10292,9 @@ CREATE FUNCTION f() RETURNS SETOF t.c%TYPE LANGUAGE sql;
 --                                         ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
 --                                                     ^ - meta.statement - meta.function
 --                          ^^^^^ storage.modifier.psql
---                                ^^^ support.type.sql
+--                                ^ meta.database-name.sql
+--                                 ^ punctuation.accessor.dot.sql
+--                                  ^ support.type.sql
 --                                   ^ punctuation.accessor.percent.psql
 --                                    ^^^^ storage.modifier.psql
 
@@ -10381,7 +10396,9 @@ CREATE FUNCTION f(a hstore) RETURNS int TRANSFORM FOR TYPE hstore, FOR TYPE s.t 
 --                                                               ^ punctuation.separator.sequence.sql
 --                                                                 ^^^ keyword.other.sql
 --                                                                     ^^^^ keyword.other.noun.sql
---                                                                          ^^^ support.type.sql
+--                                                                          ^ meta.database-name.sql
+--                                                                           ^ punctuation.accessor.dot.sql
+--                                                                            ^ support.type.sql
 --                                                                              ^^^^^^^^ variable.parameter.sql - support
 --                                                                                       ^^^^^^^^^^ constant.other.sql
 
@@ -11299,7 +11316,9 @@ CREATE OPERATOR ##(leftarg = SETOF int, rightarg = s.ty, JOIN = f, function = g)
 --                           ^^^^^ storage.modifier.psql
 --                                 ^^^ storage.type.sql
 --                                      ^^^^^^^^ variable.parameter.sql
---                                                 ^^^^ support.type.sql
+--                                                 ^ meta.database-name.sql
+--                                                  ^ punctuation.accessor.dot.sql
+--                                                   ^^ support.type.sql
 --                                                       ^^^^ variable.parameter.sql
 --                                                              ^ meta.other-name.sql
 --                                                                 ^^^^^^^^ variable.parameter.sql
@@ -12737,8 +12756,10 @@ CREATE TABLE IF NOT EXISTS public.dropzone_details
 --           ^^ keyword.control.conditional.if
 --              ^^^ keyword.operator.logical
 --                  ^^^^^^ support.function
---                         ^^^^^^^^^^^^^^^^^^^^^^^ entity.name.struct
+--                         ^^^^^^ meta.database-name.sql
+--                               ^ punctuation.accessor.dot.sql
 --                               ^ punctuation.accessor.dot
+--                                ^^^^^^^^^^^^^^^^ entity.name.struct
 (
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.begin
     id uuid NOT NULL DEFAULT uuid_generate_v4(),
@@ -12763,8 +12784,9 @@ CREATE TABLE IF NOT EXISTS public.dropzone_details
 --  ^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --       ^^^^ storage.type.sql
 --            ^^^^^^^ keyword.other.sql
---                    ^^^^^^^^^^^^^^^^^^^^ constant.other.sql
+--                    ^^^^^^^^^^ meta.database-name.sql
 --                              ^ punctuation.accessor.dot.sql
+--                               ^^^^^^^^^ constant.other.sql
 --                               ^ punctuation.definition.identifier.begin.sql
 --                                       ^ punctuation.definition.identifier.end.sql
 --                                        ^ punctuation.separator.sequence.sql
@@ -13839,7 +13861,9 @@ CREATE TABLE t (a int GENERATED ALWAYS AS IDENTITY (SEQUENCE NAME s.t LOGGED CAC
 --                                                 ^ punctuation.section.group.begin.sql
 --                                                  ^^^^^^^^ keyword.other.noun.sql
 --                                                           ^^^^ keyword.other.noun.sql
---                                                                ^^^ meta.other-name.sql
+--                                                                ^ meta.database-name.sql
+--                                                                 ^ punctuation.accessor.dot.sql
+--                                                                  ^ meta.other-name.sql
 --                                                                    ^^^^^^ storage.modifier.psql
 --                                                                           ^^^^^ variable.parameter.sql
 --                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -14172,7 +14196,9 @@ CREATE TABLE t () INHERITS (s.a, b);
 --                         ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                                 ^ - meta.statement - meta.table - meta.group
 --                ^^^^^^^^ keyword.other.psql
---                          ^^^ meta.table-name.sql
+--                          ^ meta.database-name.sql
+--                           ^ punctuation.accessor.dot.sql
+--                            ^ meta.table-name.sql
 --                             ^ punctuation.separator.sequence.sql
 --                               ^ meta.table-name.sql
 --                                 ^ punctuation.terminator.statement.sql
@@ -14249,10 +14275,14 @@ CREATE TABLE t (a "T"[] NOT NULL, b s."T"(3), c "s".t DEFAULT 'x'::"T");
 --                  ^ punctuation.definition.identifier.end.sql
 --                   ^ punctuation.section.brackets.begin.sql - support
 --                      ^^^ keyword.operator.logical.sql
---                                  ^^^^^ support.type.sql - meta.column-name
+--                                  ^ meta.database-name.sql - meta.column-name
+--                                   ^ punctuation.accessor.dot.sql - meta.column-name
 --                                   ^ punctuation.accessor.dot.sql
+--                                    ^^^ support.type.sql - meta.column-name
 --                                        ^ constant.numeric.value.sql - support
---                                              ^^^^^ support.type.sql - meta.column-name
+--                                              ^^^ meta.database-name.sql - meta.column-name
+--                                                 ^ punctuation.accessor.dot.sql - meta.column-name
+--                                                  ^ support.type.sql - meta.column-name
 --                                                    ^^^^^^^ keyword.other.sql
 --                                                               ^^ keyword.operator.cast.psql
 --                                                                 ^^^ support.type.sql - meta.column-name
@@ -14352,6 +14382,22 @@ CREATE TABLE t (a text DEFAULT USER NOT NULL, b int);
 --                                  ^^^ keyword.operator.logical.sql
 --                                            ^ variable.other.member.declaration.sql
 
+-- <schema qualified name> ::= [ [ <catalog name> . ] <schema name> . ] <identifier>
+CREATE TABLE c.s.t (a s.ty);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                 ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                         ^ - meta.statement - meta.table - meta.group
+--           ^ meta.database-name.sql - entity.name.struct.table
+--            ^ punctuation.accessor.dot.sql - entity.name.struct.table - meta.database-name
+--             ^ meta.database-name.sql - entity.name.struct.table
+--              ^ punctuation.accessor.dot.sql - entity.name.struct.table - meta.database-name
+--               ^ entity.name.struct.table.sql - meta.database-name
+--                    ^ meta.database-name.sql - support.type
+--                     ^ punctuation.accessor.dot.sql - support.type - meta.database-name
+--                      ^^ support.type.sql - meta.database-name
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -14422,8 +14468,8 @@ CREATE TEXT SEARCH CONFIGURATION my_cfg (COPY = pg_catalog.english);
 --                                      ^ punctuation.section.group.begin.sql
 --                                       ^^^^ variable.parameter.sql
 --                                            ^ keyword.operator.assignment.sql
---                                              ^^^^^^^^^^ meta.other-name.sql
---                                                        ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                              ^^^^^^^^^^ meta.database-name.sql
+--                                                        ^ punctuation.accessor.dot.sql
 --                                                         ^^^^^^^ meta.other-name.sql
 --                                                                ^ punctuation.section.group.end.sql
 --                                                                 ^ punctuation.terminator.statement.sql
@@ -14911,8 +14957,8 @@ CREATE CONSTRAINT TRIGGER tr AFTER INSERT OR UPDATE OF a, b OR DELETE ON s.t FOR
 --                                                          ^^ keyword.other.sql
 --                                                             ^^^^^^ keyword.other.verb.sql
 --                                                                    ^^ keyword.other.sql
---                                                                       ^ meta.table-name.sql
---                                                                        ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                                                                       ^ meta.database-name.sql
+--                                                                        ^ punctuation.accessor.dot.sql
 --                                                                         ^ meta.table-name.sql
 --                                                                           ^^^ keyword.other.sql
 --                                                                               ^^^^ storage.modifier.sql
@@ -14942,8 +14988,8 @@ CREATE CONSTRAINT TRIGGER tr AFTER UPDATE ON t FROM s.r FOR EACH ROW EXECUTE FUN
 --                                        ^^ keyword.other.sql
 --                                           ^ meta.table-name.sql
 --                                             ^^^^ keyword.other.sql
---                                                  ^ meta.table-name.sql
---                                                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                                                  ^ meta.database-name.sql
+--                                                   ^ punctuation.accessor.dot.sql
 --                                                    ^ meta.table-name.sql
 --                                                      ^^^ keyword.other.sql
 --                                                          ^^^^ storage.modifier.sql
@@ -15396,7 +15442,9 @@ CREATE TYPE s.t (INPUT = a, ANALYZE = b, INTERNALLENGTH = VARIABLE, PASSEDBYVALU
 --^^^^^ meta.statement.create.sql - meta.type
 --     ^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.group
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.group.sql
---          ^^^ entity.name.type.sql
+--          ^ meta.database-name.sql
+--           ^ punctuation.accessor.dot.sql
+--            ^ entity.name.type.sql
 --               ^^^^^ variable.parameter.sql
 --                     ^ keyword.operator.assignment.sql
 --                       ^ meta.other-name.sql
@@ -15412,7 +15460,9 @@ CREATE TYPE s.t (INPUT = a, ANALYZE = b, INTERNALLENGTH = VARIABLE, PASSEDBYVALU
 --^^^^^^^^^ variable.parameter.sql
 --            ^^^ storage.type.sql
 --                 ^^^^ variable.parameter.sql
---                        ^^^ support.type.sql
+--                        ^ meta.database-name.sql
+--                         ^ punctuation.accessor.dot.sql
+--                          ^ support.type.sql
 --                             ^^^^^^^ variable.parameter.sql
 --                                          ^^^^^^^ variable.parameter.sql
 --                                                    ^ support.type.sql
@@ -16631,7 +16681,11 @@ DO $$ DECLARE a s.t.c%TYPE; b t%ROWTYPE; c CONSTANT a%TYPE[] := x; BEGIN b := 5 
 --                                                                                                ^^^ meta.statement.do.sql meta.block.psql - meta.brackets
 --                                                                                                   ^ - meta.statement - meta.block
 --            ^ variable.other.sql
---              ^^^^^ support.type.sql
+--              ^ meta.database-name.sql
+--               ^ punctuation.accessor.dot.sql
+--                ^ meta.database-name.sql
+--                 ^ punctuation.accessor.dot.sql
+--                  ^ support.type.sql
 --                   ^ punctuation.accessor.percent.psql
 --                    ^^^^ storage.modifier.psql
 --                        ^ punctuation.terminator.statement.sql
@@ -17702,8 +17756,8 @@ DROP INDEX IF EXISTS i, s.j CASCADE;
 --            ^^^^^^ support.function.sql
 --                   ^ meta.index-name.sql
 --                    ^ punctuation.separator.sequence.sql
---                      ^ meta.index-name.sql
---                       ^ meta.index-name.sql punctuation.accessor.dot.sql
+--                      ^ meta.database-name.sql
+--                       ^ punctuation.accessor.dot.sql
 --                        ^ meta.index-name.sql
 --                          ^^^^^^^ keyword.other.sql
 --                                 ^ punctuation.terminator.statement.sql
@@ -17722,8 +17776,8 @@ DROP INDEX CONCURRENTLY IF EXISTS i, s.j RESTRICT;
 --                         ^^^^^^ support.function.sql
 --                                ^ meta.index-name.sql
 --                                 ^ punctuation.separator.sequence.sql
---                                   ^ meta.index-name.sql
---                                    ^ meta.index-name.sql punctuation.accessor.dot.sql
+--                                   ^ meta.database-name.sql
+--                                    ^ punctuation.accessor.dot.sql
 --                                     ^ meta.index-name.sql
 --                                       ^^^^^^^^ keyword.other.sql
 --                                               ^ punctuation.terminator.statement.sql
@@ -18134,8 +18188,8 @@ DROP RULE r ON s.t;
 --   ^^^^ keyword.other.noun.sql
 --        ^ meta.other-name.sql
 --          ^^ keyword.other.sql
---             ^ meta.table-name.sql
---              ^ meta.table-name.sql punctuation.accessor.dot.sql
+--             ^ meta.database-name.sql
+--              ^ punctuation.accessor.dot.sql
 --               ^ meta.table-name.sql
 --                ^ punctuation.terminator.statement.sql
 
@@ -18259,8 +18313,8 @@ DROP TABLE IF EXISTS t1, s.t2 CASCADE;
 --            ^^^^^^ support.function.sql
 --                   ^^ meta.table-name.sql
 --                     ^ punctuation.separator.sequence.sql
---                       ^ meta.table-name.sql
---                        ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                       ^ meta.database-name.sql
+--                        ^ punctuation.accessor.dot.sql
 --                         ^^ meta.table-name.sql
 --                            ^^^^^^^ keyword.other.sql
 --                                   ^ punctuation.terminator.statement.sql
@@ -18500,8 +18554,8 @@ DROP TRIGGER tr ON s.t;
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^^ meta.other-name.sql
 --              ^^ keyword.other.sql
---                 ^ meta.table-name.sql
---                  ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                 ^ meta.database-name.sql
+--                  ^ punctuation.accessor.dot.sql
 --                   ^ meta.table-name.sql
 --                    ^ punctuation.terminator.statement.sql
 
@@ -22270,8 +22324,9 @@ SELECT a FROM t, db.u FOR UPDATE OF t, db.u NOWAIT;
 --                               ^^ keyword.other.sql
 --                                  ^ meta.table-name.sql
 --                                   ^ punctuation.separator.sequence.sql
---                                     ^^^^ meta.table-name.sql
+--                                     ^^ meta.database-name.sql
 --                                       ^ punctuation.accessor.dot.sql
+--                                        ^ meta.table-name.sql
 --                                          ^^^^^^ storage.modifier.sql
 
 -- FOR SHARE OF <table name> SKIP LOCKED (split over lines)
@@ -27435,7 +27490,9 @@ SELECT a::s.t ARRAY[3], b;
 --                 ^^^ meta.statement.select.sql meta.brackets.sql
 --                    ^^^ meta.statement.select.sql - meta.brackets
 --                       ^ - meta.statement
---        ^^^ support.type.sql
+--        ^ meta.database-name.sql
+--         ^ punctuation.accessor.dot.sql
+--          ^ support.type.sql
 --            ^^^^^ storage.type.sql
 --                 ^ punctuation.section.brackets.begin.sql
 --                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -27451,7 +27508,9 @@ SELECT a, b INTO TEMP TABLE s.x FROM t;
 --          ^^^^ keyword.other.sql
 --               ^^^^ storage.modifier.sql
 --                    ^^^^^ keyword.other.noun.sql
---                          ^^^ meta.table-name.sql
+--                          ^ meta.database-name.sql
+--                           ^ punctuation.accessor.dot.sql
+--                            ^ meta.table-name.sql
 --                              ^^^^ keyword.other.sql
 --                                   ^ meta.table-name.sql
 --                                    ^ punctuation.terminator.statement.sql
@@ -27528,7 +27587,9 @@ SELECT * FROM f() AS x (a int, b s.ty[], "c" text COLLATE "C", d) JOIN g() y (e 
 --                        ^^^ storage.type.sql
 --                           ^ punctuation.separator.sequence.sql
 --                             ^ meta.column-name.sql
---                               ^^^^ support.type.sql - meta.column-name
+--                               ^ meta.database-name.sql - meta.column-name
+--                                ^ punctuation.accessor.dot.sql - meta.column-name
+--                                 ^^ support.type.sql - meta.column-name
 --                                           ^^^^ storage.type.sql
 --                                                ^^^^^^^ keyword.other.sql
 --                                                             ^ meta.column-name.sql
@@ -27784,7 +27845,9 @@ SELECT XMLSERIALIZE(CONTENT a AS text INDENT), XMLSERIALIZE(DOCUMENT content AS 
 --                                    ^^^^^^ keyword.other.sql
 --                                                          ^^^^^^^^ keyword.other.sql
 --                                                                   ^^^^^^^ meta.column-name.sql
---                                                                              ^^^^ support.type.sql
+--                                                                              ^ meta.database-name.sql
+--                                                                               ^ punctuation.accessor.dot.sql
+--                                                                                ^^ support.type.sql
 --                                                                                   ^^ keyword.other.sql
 --                                                                                      ^^^^^^ keyword.other.sql
 --                                                                                               ^ meta.column-name.sql
@@ -28279,6 +28342,26 @@ SELECT USER, f(USER), user AS u, t.user FROM t WHERE a = USER;
 --                                 ^^^^ meta.column-name.sql - support.function
 --                                                       ^^^^ support.function.user.sql - meta.column-name
 
+-- <schema qualified name> ::= [ [ <catalog name> . ] <schema name> . ] <identifier>
+SELECT * FROM t, s.t, c . s . t, "s"."t";
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                      ^ - meta.statement
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql - meta.database-name
+--               ^ meta.database-name.sql - meta.table-name
+--                ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                 ^ meta.table-name.sql - meta.database-name
+--                    ^ meta.database-name.sql - meta.table-name
+--                      ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                        ^ meta.database-name.sql - meta.table-name
+--                          ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                            ^ meta.table-name.sql - meta.database-name
+--                               ^^^ meta.database-name.sql - meta.table-name
+--                                  ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                                   ^^^ meta.table-name.sql - meta.database-name
+--                                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -28650,7 +28733,9 @@ TABLE ONLY s.t LIMIT 1 OFFSET 2;
 --                             ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^ storage.modifier.sql
---         ^^^ meta.table-name.sql
+--         ^ meta.database-name.sql
+--          ^ punctuation.accessor.dot.sql
+--           ^ meta.table-name.sql
 --             ^^^^^ keyword.other.sql
 --                             ^ punctuation.terminator.statement.sql
 
@@ -28670,7 +28755,9 @@ TABLE s.t;
 --^^^^^^^ meta.statement.table.sql
 --       ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^ meta.table-name.sql
+--    ^ meta.database-name.sql
+--     ^ punctuation.accessor.dot.sql
+--      ^ meta.table-name.sql
 --       ^ punctuation.terminator.statement.sql
 
 -- TABLE <table name> ORDER BY <column name> <fetch first clause>

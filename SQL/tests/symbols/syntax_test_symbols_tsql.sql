@@ -22,3 +22,13 @@ END
 SELECT COALESCE(a.field1, b.field2, c.field1) AS Blah, ISNULL(d.field1, 'default') as field1
 --     @@@@@@@@ reference
 --                                                     @@@@@@ reference
+
+-- the symbol is the name without its qualifiers
+CREATE TABLE srv.dbo.new_table (a int);
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                    ^ - meta.statement - meta.table - meta.group
+--           @@@@@@@ none
+--                   @@@@@@@@@ definition

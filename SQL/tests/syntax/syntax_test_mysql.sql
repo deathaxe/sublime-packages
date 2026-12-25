@@ -2078,7 +2078,9 @@ ALTER EVENT event_name
 --                                                  ^ - meta.statement - meta.event
 --  ^^ keyword.other.sql
 --     ^^^^^^ keyword.other.verb.sql
---            ^^^^^^^^^^^^^^^^ meta.table-name.sql
+--            ^^^^^^^^ meta.database-name.sql
+--                    ^ punctuation.accessor.dot.sql
+--                     ^^^^^^^ meta.table-name.sql
 --                             ^^^ keyword.other.verb.sql
 --                                 ^^^^^ meta.column-name.sql
 --                                       ^ keyword.operator.assignment.sql
@@ -2397,8 +2399,8 @@ ALTER LIBRARY jslib.lib1 COMMENT "x";
 --                                  ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^ keyword.other.noun.sql
---            ^^^^^ meta.other-name.sql
---                 ^ meta.other-name.sql punctuation.accessor.dot.sql
+--            ^^^^^ meta.database-name.sql
+--                 ^ punctuation.accessor.dot.sql
 --                  ^^^^ meta.other-name.sql
 --                       ^^^^^^^ variable.parameter.sql
 --                               ^ string.quoted.double.sql punctuation.definition.string.begin.sql
@@ -2437,8 +2439,8 @@ ALTER PROCEDURE p USING (lib1, db.lib2 AS a);
 --                      ^ punctuation.section.group.begin.sql
 --                       ^^^^ meta.other-name.sql
 --                           ^ punctuation.separator.sequence.sql
---                             ^^ meta.other-name.sql
---                               ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                             ^^ meta.database-name.sql
+--                               ^ punctuation.accessor.dot.sql
 --                                ^^^^ meta.other-name.sql
 --                                     ^^ keyword.operator.assignment.as.sql
 --                                        ^ meta.alias.library.sql
@@ -5020,7 +5022,9 @@ ALTER TABLE t EXCHANGE PARTITION p0 WITH TABLE db.nt WITHOUT VALIDATION;
 --                               ^^ meta.partition-name.sql
 --                                  ^^^^ keyword.other.sql
 --                                       ^^^^^ keyword.other.noun.sql
---                                             ^^^^^ meta.table-name.sql
+--                                             ^^ meta.database-name.sql
+--                                               ^ punctuation.accessor.dot.sql
+--                                                ^^ meta.table-name.sql
 --                                                   ^^^^^^^ keyword.other.sql
 --                                                           ^^^^^^^^^^ storage.modifier.sql
 --                                                                     ^ punctuation.terminator.statement.sql
@@ -6308,8 +6312,9 @@ ANALYZE TABLE t1, db.t2;
 --      ^^^^^ keyword.other.noun.sql
 --            ^^ meta.table-name.sql
 --              ^ punctuation.separator.sequence.sql
---                ^^^^^ meta.table-name.sql
+--                ^^ meta.database-name.sql
 --                  ^ punctuation.accessor.dot.sql
+--                   ^^ meta.table-name.sql
 ANALYZE NO_WRITE_TO_BINLOG TABLE t;
 -- <- meta.statement.analyze.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.analyze.sql
@@ -6485,7 +6490,9 @@ CACHE INDEX t1, db.t2 IN hot_cache;
 --    ^^^^^ keyword.other.noun.sql
 --          ^^ meta.table-name.sql
 --            ^ punctuation.separator.sequence.sql
---              ^^^^^ meta.table-name.sql
+--              ^^ meta.database-name.sql
+--                ^ punctuation.accessor.dot.sql
+--                 ^^ meta.table-name.sql
 --                    ^^ keyword.other.sql
 --                       ^^^^^^^^^ meta.other-name.sql
 CACHE INDEX t1 INDEX (`PRIMARY`, i1), t2 KEY (i2)
@@ -6807,7 +6814,9 @@ CHECK TABLE t1, db.t2 FOR UPGRADE QUICK;
 --                                     ^ - meta.statement
 --    ^^^^^ keyword.other.noun.sql
 --          ^^ meta.table-name.sql
---              ^^^^^ meta.table-name.sql
+--              ^^ meta.database-name.sql
+--                ^ punctuation.accessor.dot.sql
+--                 ^^ meta.table-name.sql
 --                    ^^^ storage.modifier.mysql
 --                        ^^^^^^^ storage.modifier.mysql
 --                                ^^^^^ storage.modifier.mysql
@@ -6840,7 +6849,9 @@ CHECKSUM TABLE t1, db.t2 QUICK;
 --                            ^ - meta.statement
 --       ^^^^^ keyword.other.noun.sql
 --             ^^ meta.table-name.sql
---                 ^^^^^ meta.table-name.sql
+--                 ^^ meta.database-name.sql
+--                   ^ punctuation.accessor.dot.sql
+--                    ^^ meta.table-name.sql
 --                       ^^^^^ storage.modifier.mysql
 CHECKSUM TABLE t
 -- <- meta.statement.checksum.sql keyword.other.verb.sql
@@ -7431,7 +7442,9 @@ CREATE EVENT event_name
 --                                                  ^ - meta.statement - meta.event
 --  ^^ keyword.other.sql
 --     ^^^^^^ keyword.other.verb.sql
---            ^^^^^^^^^^^^^^^^ meta.table-name.sql
+--            ^^^^^^^^ meta.database-name.sql
+--                    ^ punctuation.accessor.dot.sql
+--                     ^^^^^^^ meta.table-name.sql
 --                             ^^^ keyword.other.verb.sql
 --                                 ^^^^^ meta.column-name.sql
 --                                       ^ keyword.operator.assignment.sql
@@ -8070,14 +8083,14 @@ USING (jslib.lib1 AS mylib, jslib.lib2 yourlib, lib3) AS $$ return mylib.f(n) $$
 --                                                                              ^ - meta.statement - meta.block - meta.function.body
 -- ^^ keyword.other.sql
 --    ^ punctuation.section.group.begin.sql
---     ^^^^^ meta.other-name.sql
---          ^ meta.other-name.sql punctuation.accessor.dot.sql
+--     ^^^^^ meta.database-name.sql
+--          ^ punctuation.accessor.dot.sql
 --           ^^^^ meta.other-name.sql
 --                ^^ keyword.operator.assignment.as.sql
 --                   ^^^^^ meta.alias.library.sql
 --                        ^ punctuation.separator.sequence.sql
---                          ^^^^^ meta.other-name.sql
---                               ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                          ^^^^^ meta.database-name.sql
+--                               ^ punctuation.accessor.dot.sql
 --                                ^^^^ meta.other-name.sql
 --                                     ^^^^^^^ meta.alias.library.sql
 --                                            ^ punctuation.separator.sequence.sql
@@ -8479,7 +8492,9 @@ CREATE INDEX IX_some_index ON dbo.some_table(
 --     ^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^^ entity.name.struct.index
 --                         ^^ keyword.other
---                            ^^^^^^^^^^^^^^ meta.table-name
+--                            ^^^ meta.database-name.sql
+--                               ^ punctuation.accessor.dot.sql
+--                                ^^^^^^^^^^ meta.table-name
 --                                          ^ punctuation.section.group.begin
     some_column ASC
 -- <- meta.statement.create.sql meta.index.sql meta.group.sql
@@ -8771,8 +8786,8 @@ CREATE OR REPLACE ALGORITHM = MERGE SQL SECURITY INVOKER JSON RELATIONAL DUALITY
 --                                                                                    ^^ keyword.control.conditional.if.sql
 --                                                                                       ^^^ keyword.operator.logical.sql
 --                                                                                           ^^^^^^ support.function.sql
---                                                                                                  ^^ entity.name.struct.other.sql
---                                                                                                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                                                                                                  ^^ meta.database-name.sql
+--                                                                                                    ^ punctuation.accessor.dot.sql
 --                                                                                                     ^^ entity.name.struct.other.sql
 --                                                                                                        ^^ keyword.operator.assignment.as.sql
 SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name WITH (NO CHECK),
@@ -8941,8 +8956,8 @@ CREATE LIBRARY IF NOT EXISTS jslib.lib1 LANGUAGE JAVASCRIPT COMMENT "lib" AS $$ 
 --             ^^ keyword.control.conditional.if.sql
 --                ^^^ keyword.operator.logical.sql
 --                    ^^^^^^ support.function.sql
---                           ^^^^^ entity.name.struct.other.sql
---                                ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                           ^^^^^ meta.database-name.sql
+--                                ^ punctuation.accessor.dot.sql
 --                                 ^^^^ entity.name.struct.other.sql
 --                                      ^^^^^^^^ variable.parameter.sql
 --                                               ^^^^^^^^^^ constant.other.sql
@@ -8965,8 +8980,8 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS $$AGFzbQEAAAAB$$;
 --                                                           ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ keyword.other.noun.sql
---             ^^^^^^^ entity.name.struct.other.sql
---                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--             ^^^^^^^ meta.database-name.sql
+--                    ^ punctuation.accessor.dot.sql
 --                     ^^^^ entity.name.struct.other.sql
 --                          ^^^^^^^^ variable.parameter.sql
 --                                   ^^^^ constant.other.sql
@@ -9013,8 +9028,8 @@ CREATE LIBRARY wasmlib.lib1 LANGUAGE WASM AS 'AGFzbQ==';
 --                                                     ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ keyword.other.noun.sql
---             ^^^^^^^ entity.name.struct.other.sql
---                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--             ^^^^^^^ meta.database-name.sql
+--                    ^ punctuation.accessor.dot.sql
 --                     ^^^^ entity.name.struct.other.sql
 --                          ^^^^^^^^ variable.parameter.sql
 --                                   ^^^^ constant.other.sql
@@ -9033,8 +9048,8 @@ CREATE LIBRARY wasmlib.lib2 LANGUAGE WASM AS X'0061';
 --                                                  ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^ keyword.other.noun.sql
---             ^^^^^^^ entity.name.struct.other.sql
---                    ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--             ^^^^^^^ meta.database-name.sql
+--                    ^ punctuation.accessor.dot.sql
 --                     ^^^^ entity.name.struct.other.sql
 --                          ^^^^^^^^ variable.parameter.sql
 --                                   ^^^^ constant.other.sql
@@ -12035,8 +12050,10 @@ create table some_schema.test2( id serial );
 --                                         ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.noun.sql
---           ^^^^^^^^^^^^^^^^^ entity.name.struct
+--           ^^^^^^^^^^^ meta.database-name.sql
+--                      ^ punctuation.accessor.dot.sql
 --                      ^ punctuation.accessor.dot
+--                       ^^^^^ entity.name.struct
 --                            ^ punctuation.section.group.begin.sql
 --                              ^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                 ^^^^^^ support.type.sql
@@ -12053,8 +12070,10 @@ create table some_schema . test2 ( id serial );
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.noun.sql
 --          ^ - entity.name
---           ^^^^^^^^^^^^^^^^^^^ entity.name.struct
+--           ^^^^^^^^^^^ meta.database-name.sql
+--                       ^ punctuation.accessor.dot.sql
 --                       ^ punctuation.accessor.dot
+--                        ^^^^^^ entity.name.struct
 --                              ^ - entity.name
 --                               ^ punctuation.section.group.begin.sql
 --                                 ^^ meta.column-name.sql variable.other.member.declaration.sql
@@ -12093,10 +12112,11 @@ create table if not exists `dbo`."testing123" (id integer);
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^ keyword.operator.logical.sql
 --                  ^^^^^^ support.function.sql
---                         ^^^^^^^^^^^^^^^^^^ entity.name.struct.table.sql
+--                         ^^^^^ meta.database-name.sql
 --                         ^ punctuation.definition.identifier.begin.sql
 --                             ^ punctuation.definition.identifier.end.sql
 --                              ^ punctuation.accessor.dot.sql
+--                               ^^^^^^^^^^^^ entity.name.struct.table.sql
 --                               ^ punctuation.definition.identifier.begin.sql
 --                                          ^ punctuation.definition.identifier.end.sql
 --                                            ^ punctuation.section.group.begin.sql
@@ -15533,8 +15553,8 @@ CREATE TRIGGER tr BEFORE INSERT ON s.t FOR EACH ROW SET NEW.a = 1;
 --                ^^^^^^ keyword.other.sql
 --                       ^^^^^^ keyword.other.verb.sql
 --                              ^^ keyword.other.sql
---                                 ^ meta.table-name.sql
---                                  ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                                 ^ meta.database-name.sql
+--                                  ^ punctuation.accessor.dot.sql
 --                                   ^ meta.table-name.sql
 --                                     ^^^ keyword.other.sql
 --                                         ^^^^ storage.modifier.sql
@@ -15567,8 +15587,8 @@ CREATE TRIGGER tr AFTER UPDATE ON t FOR EACH ROW PRECEDES s.tr2 INSERT INTO log 
 --                                      ^^^^ storage.modifier.sql
 --                                           ^^^ storage.modifier.sql
 --                                               ^^^^^^^^ keyword.other.sql
---                                                        ^ meta.other-name.sql
---                                                         ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                                                        ^ meta.database-name.sql
+--                                                         ^ punctuation.accessor.dot.sql
 --                                                          ^^^ meta.other-name.sql
 --                                                              ^^^^^^ keyword.other.verb.sql
 --                                                                     ^^^^ keyword.other.sql
@@ -15659,8 +15679,8 @@ CREATE DEFINER = CURRENT_USER TRIGGER s.tr
 --             ^ keyword.operator.assignment.sql
 --               ^^^^^^^^^^^^ support.function.user.sql
 --                            ^^^^^^^ keyword.other.noun.sql
---                                    ^ entity.name.struct.other.sql
---                                     ^ entity.name.struct.other.sql punctuation.accessor.dot.sql
+--                                    ^ meta.database-name.sql
+--                                     ^ punctuation.accessor.dot.sql
 --                                      ^^ entity.name.struct.other.sql
     AFTER INSERT
 -- <- meta.statement.create.sql meta.trigger.sql
@@ -15761,9 +15781,10 @@ GRANT SELECT ON * . * TO 'read';
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^ keyword.other.sql
---              ^^^^^ meta.other-name.sql
+--              ^ meta.database-name.sql
 --              ^ constant.other.wildcard.asterisk.sql
 --                ^ punctuation.accessor.dot.sql
+--                 ^^ meta.table-name.sql
 --                  ^ constant.other.wildcard.asterisk.sql
 --                    ^^ keyword.other.sql
 --                       ^^^^^^ meta.role-name.sql
@@ -17948,8 +17969,8 @@ DROP EVENT IF EXISTS db.e;
 --   ^^^^^ keyword.other.noun.sql
 --         ^^ keyword.control.conditional.if.sql
 --            ^^^^^^ support.function.sql
---                   ^^ meta.event-name.sql
---                     ^ meta.event-name.sql punctuation.accessor.dot.sql
+--                   ^^ meta.database-name.sql
+--                     ^ punctuation.accessor.dot.sql
 --                      ^ meta.event-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -18069,8 +18090,8 @@ DROP LIBRARY IF EXISTS jslib.lib1;
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^^^^ support.function.sql
---                     ^^^^^ meta.other-name.sql
---                          ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                     ^^^^^ meta.database-name.sql
+--                          ^ punctuation.accessor.dot.sql
 --                           ^^^^ meta.other-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -18150,8 +18171,8 @@ DROP PROCEDURE db.p;
 --                 ^ - meta.statement - meta.function.identifier
 -- ^ keyword.other.verb.sql
 --   ^^^^^^^^^ keyword.other.noun.sql
---             ^^ meta.procedure-name.sql
---               ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--             ^^ meta.database-name.sql
+--               ^ punctuation.accessor.dot.sql
 --                ^ meta.procedure-name.sql
 --                 ^ punctuation.terminator.statement.sql
 
@@ -18391,8 +18412,8 @@ DROP TRIGGER IF EXISTS s.tr;
 --   ^^^^^^^ keyword.other.noun.sql
 --           ^^ keyword.control.conditional.if.sql
 --              ^^^^^^ support.function.sql
---                     ^ meta.other-name.sql
---                      ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                     ^ meta.database-name.sql
+--                      ^ punctuation.accessor.dot.sql
 --                       ^^ meta.other-name.sql
 --                         ^ punctuation.terminator.statement.sql
 
@@ -18404,8 +18425,8 @@ DROP TRIGGER s.tr;
 --               ^ - meta.statement
 -- ^ keyword.other.verb.sql
 --   ^^^^^^^ keyword.other.noun.sql
---           ^ meta.other-name.sql
---            ^ meta.other-name.sql punctuation.accessor.dot.sql
+--           ^ meta.database-name.sql
+--            ^ punctuation.accessor.dot.sql
 --             ^^ meta.other-name.sql
 --               ^ punctuation.terminator.statement.sql
 
@@ -19067,7 +19088,7 @@ GRANT ALTER ON *
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.verb.sql
 --          ^^ keyword.other.sql
---             ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--             ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 
 -- GRANT <privilege type> ON *.*
 GRANT CREATE ROUTINE ON *.*
@@ -19077,9 +19098,9 @@ GRANT CREATE ROUTINE ON *.*
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^^^^^^ keyword.other.noun.sql
 --                   ^^ keyword.other.sql
---                      ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
---                       ^ meta.other-name.sql punctuation.accessor.dot.sql
---                        ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                      ^ meta.database-name.sql constant.other.wildcard.asterisk.sql
+--                       ^ punctuation.accessor.dot.sql
+--                        ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 
 -- GRANT <privilege type> ON <database name> .*
 GRANT ALTER ON db_name.*
@@ -19088,8 +19109,8 @@ GRANT ALTER ON db_name.*
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.verb.sql
 --          ^^ keyword.other.sql
---             ^^^^^^^ meta.table-name.sql
---                    ^ meta.table-name.sql punctuation.accessor.dot.sql
+--             ^^^^^^^ meta.database-name.sql
+--                    ^ punctuation.accessor.dot.sql
 --                     ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 
 -- GRANT <privilege type> ON <database name> . <table name>
@@ -19100,8 +19121,8 @@ GRANT CREATE VIEW ON db_name.table_name
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^^^ keyword.other.noun.sql
 --                ^^ keyword.other.sql
---                   ^^^^^^^ meta.table-name.sql
---                          ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                   ^^^^^^^ meta.database-name.sql
+--                          ^ punctuation.accessor.dot.sql
 --                           ^^^^^^^^^^ meta.table-name.sql
 
 -- GRANT <privilege type> ON <table name>
@@ -19124,7 +19145,7 @@ GRANT INDEX ON TABLE * TO user1@% IDENTIFIED BY 'password' ;
 --    ^^^^^ keyword.other.sql
 --          ^^ keyword.other.sql
 --             ^^^^^ keyword.other.noun.sql
---                   ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                   ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                     ^^ keyword.other.sql
 --                        ^^^^^ meta.role-name.sql
 --                             ^ meta.role-name.sql punctuation.accessor.at.sql
@@ -19142,7 +19163,8 @@ GRANT ALTER ROUTINE ON PROCEDURE *.* TO user1 IDENTIFIED BY PASSWORD 'password_h
 -- <- meta.statement.grant.sql keyword.other.verb.sql - meta.function - meta.string
 -- ^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function - meta.string
 --                     ^^^^^^^^^^ meta.statement.grant.sql meta.function.sql - meta.string
---                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function - meta.string
+--                               ^^^ meta.statement.grant.sql meta.function.identifier.sql - meta.string
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function - meta.string
 --                                                                   ^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.string.sql
 --                                                                                  ^ meta.statement.grant.sql - meta.string
 --                                                                                   ^ - meta.statement
@@ -19151,9 +19173,9 @@ GRANT ALTER ROUTINE ON PROCEDURE *.* TO user1 IDENTIFIED BY PASSWORD 'password_h
 --          ^^^^^^^ keyword.other.noun.sql
 --                  ^^ keyword.other.sql
 --                     ^^^^^^^^^ keyword.other.noun.sql
---                               ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
---                                ^ meta.other-name.sql punctuation.accessor.dot.sql
---                                 ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                               ^ meta.database-name.sql constant.other.wildcard.asterisk.sql
+--                                ^ punctuation.accessor.dot.sql
+--                                 ^ meta.procedure-name.sql constant.other.wildcard.asterisk.sql
 --                                   ^^ keyword.other.sql
 --                                      ^^^^^ meta.role-name.sql
 --                                            ^^^^^^^^^^ keyword.other.sql
@@ -19181,9 +19203,9 @@ GRANT LOCK TABLES, SHOW DATABASES, SHOW VIEW, SHUTDOWN ON *.* TO u;
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^^^^^^^^ keyword.other.verb.sql
 --                                                     ^^ keyword.other.sql
---                                                        ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
---                                                         ^ meta.other-name.sql punctuation.accessor.dot.sql
---                                                          ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--                                                        ^ meta.database-name.sql constant.other.wildcard.asterisk.sql
+--                                                         ^ punctuation.accessor.dot.sql
+--                                                          ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                                                            ^^ keyword.other.sql
 --                                                               ^ meta.role-name.sql
 --                                                                ^ punctuation.terminator.statement.sql
@@ -19280,8 +19302,8 @@ GRANT EXECUTE ON PACKAGE *.* TO "user1" IDENTIFIED VIA auth1 or auth2 ;
 --    ^^^^^^^ keyword.other.verb.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^ keyword.other.noun.sql
---                       ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
---                        ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                       ^ meta.database-name.sql constant.other.wildcard.asterisk.sql
+--                        ^ punctuation.accessor.dot.sql
 --                         ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
 --                           ^^ keyword.other.sql
 --                              ^ meta.role-name.sql punctuation.definition.identifier.begin.sql
@@ -19385,8 +19407,8 @@ GRANT SELECT ON db.* TO u@localhost WITH MAX_QUERIES_PER_HOUR 10 GRANT OPTION;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^ keyword.other.sql
---              ^^ meta.table-name.sql
---                ^ meta.table-name.sql punctuation.accessor.dot.sql
+--              ^^ meta.database-name.sql
+--                ^ punctuation.accessor.dot.sql
 --                 ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                   ^^ keyword.other.sql
 --                      ^ meta.role-name.sql
@@ -19424,8 +19446,8 @@ GRANT SELECT (a, b), INSERT (a) ON TABLE db.t TO u1, u2 WITH GRANT OPTION;
 --                            ^ punctuation.section.group.end.sql
 --                              ^^ keyword.other.sql
 --                                 ^^^^^ keyword.other.noun.sql
---                                       ^^ meta.table-name.sql
---                                         ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                                       ^^ meta.database-name.sql
+--                                         ^ punctuation.accessor.dot.sql
 --                                          ^ meta.table-name.sql
 --                                            ^^ keyword.other.sql
 --                                               ^^ meta.role-name.sql
@@ -19460,8 +19482,8 @@ GRANT EXECUTE ON FUNCTION db.f TO u;
 --    ^^^^^^^ keyword.other.verb.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^^ keyword.other.noun.sql
---                        ^^ meta.procedure-name.sql
---                          ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                        ^^ meta.database-name.sql
+--                          ^ punctuation.accessor.dot.sql
 --                           ^ meta.procedure-name.sql
 --                             ^^ keyword.other.sql
 --                                ^ meta.role-name.sql
@@ -19478,8 +19500,8 @@ GRANT EXECUTE ON PROCEDURE db.p TO u;
 --    ^^^^^^^ keyword.other.verb.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^^^ keyword.other.noun.sql
---                         ^^ meta.procedure-name.sql
---                           ^ meta.procedure-name.sql punctuation.accessor.dot.sql
+--                         ^^ meta.database-name.sql
+--                           ^ punctuation.accessor.dot.sql
 --                            ^ meta.procedure-name.sql
 --                              ^^ keyword.other.sql
 --                                 ^ meta.role-name.sql
@@ -19494,9 +19516,9 @@ GRANT SELECT ON *.* TO u AS admin WITH ROLE DEFAULT;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^ keyword.other.sql
---              ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
---               ^ meta.other-name.sql punctuation.accessor.dot.sql
---                ^ meta.other-name.sql constant.other.wildcard.asterisk.sql
+--              ^ meta.database-name.sql constant.other.wildcard.asterisk.sql
+--               ^ punctuation.accessor.dot.sql
+--                ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                  ^^ keyword.other.sql
 --                     ^ meta.role-name.sql
 --                       ^^ keyword.operator.assignment.as.sql
@@ -19527,8 +19549,8 @@ GRANT EVENT ON db.* TO u;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.sql
 --          ^^ keyword.other.sql
---             ^^ meta.table-name.sql
---               ^ meta.table-name.sql punctuation.accessor.dot.sql
+--             ^^ meta.database-name.sql
+--               ^ punctuation.accessor.dot.sql
 --                ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                  ^^ keyword.other.sql
 --                     ^ meta.role-name.sql
@@ -19543,8 +19565,8 @@ GRANT EXECUTE ON LIBRARY db.lib TO u;
 --    ^^^^^^^ keyword.other.verb.sql
 --            ^^ keyword.other.sql
 --               ^^^^^^^ keyword.other.noun.sql
---                       ^^ meta.other-name.sql
---                         ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                       ^^ meta.database-name.sql
+--                         ^ punctuation.accessor.dot.sql
 --                          ^^^ meta.other-name.sql
 --                              ^^ keyword.other.sql
 --                                 ^ meta.role-name.sql
@@ -19558,8 +19580,8 @@ GRANT SELECT ON db.* TO u
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^ keyword.other.sql
---              ^^ meta.table-name.sql
---                ^ meta.table-name.sql punctuation.accessor.dot.sql
+--              ^^ meta.database-name.sql
+--                ^ punctuation.accessor.dot.sql
 --                 ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                   ^^ keyword.other.sql
 --                      ^ meta.role-name.sql
@@ -19604,13 +19626,14 @@ GRANT SELECT ON `db\_%_x`.* TO u@`10._.%.\%`;
 -- <- meta.statement.grant.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
 --                                          ^ - meta.statement
---              ^^^^^^^^^^^ meta.table-name.sql
---              ^ meta.table-name.sql punctuation.definition.identifier.begin.sql
+--              ^^^^^^^^^ meta.database-name.sql
+--              ^ meta.database-name.sql punctuation.definition.identifier.begin.sql
 --                 ^^ constant.character.escape.sql
 --                   ^ constant.other.wildcard.percent.sql
 --                    ^ constant.other.wildcard.underscore.sql
 --                      ^ punctuation.definition.identifier.end.sql
 --                       ^ punctuation.accessor.dot.sql
+--                        ^ meta.table-name.sql
 --                        ^ constant.other.wildcard.asterisk.sql
 --                          ^^ keyword.other.sql
 --                               ^ punctuation.definition.identifier.begin.sql
@@ -19621,8 +19644,10 @@ REVOKE SELECT ON "db%" . * FROM "u"@"%.ex_ample\_com";
 -- <- meta.statement.revoke.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
 --                                                   ^ - meta.statement
---               ^^^^^^^^^ meta.table-name.sql
+--               ^^^^^ meta.database-name.sql
 --                  ^ constant.other.wildcard.percent.sql
+--                     ^ punctuation.accessor.dot.sql
+--                      ^^ meta.table-name.sql
 --                         ^^^^ keyword.other.sql
 --                                   ^ constant.other.wildcard.percent.sql
 --                                       ^ constant.other.wildcard.underscore.sql
@@ -19671,6 +19696,84 @@ CREATE USER u@'-- %', v@"# %", w@`/*%`;
 --                                  ^ constant.other.wildcard.percent.sql - comment
 --                                    ^ punctuation.terminator.statement.sql
 
+-- <privilege level> ::= * | *.* | <database name> . * | <database name> . <table name> | <table name>
+GRANT SELECT ON * TO u;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                    ^ - meta.statement
+--           ^^ keyword.other.sql
+--              ^ meta.table-name.sql constant.other.wildcard.asterisk.sql - meta.database-name
+--                   ^ meta.role-name.sql
+GRANT SELECT ON *.* TO u;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                      ^ - meta.statement
+--           ^^ keyword.other.sql
+--              ^ meta.database-name.sql constant.other.wildcard.asterisk.sql - meta.table-name
+--               ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                ^ meta.table-name.sql constant.other.wildcard.asterisk.sql - meta.database-name
+--                     ^ meta.role-name.sql
+GRANT SELECT ON db . * TO u;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                         ^ - meta.statement
+--           ^^ keyword.other.sql
+--              ^^ meta.database-name.sql - meta.table-name
+--                 ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                   ^ meta.table-name.sql constant.other.wildcard.asterisk.sql - meta.database-name
+--                        ^ meta.role-name.sql
+GRANT SELECT ON `d%`.* TO u;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                         ^ - meta.statement
+--           ^^ keyword.other.sql
+--              ^ meta.database-name.sql punctuation.definition.identifier.begin.sql
+--               ^ meta.database-name.sql - meta.table-name
+--                ^ meta.database-name.sql constant.other.wildcard.percent.sql
+--                 ^ meta.database-name.sql punctuation.definition.identifier.end.sql
+--                  ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                   ^ meta.table-name.sql constant.other.wildcard.asterisk.sql - meta.database-name
+--                        ^ meta.role-name.sql
+GRANT SELECT ON "d%".* TO u;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                         ^ - meta.statement
+--           ^^ keyword.other.sql
+--              ^ meta.database-name.sql punctuation.definition.identifier.begin.sql
+--               ^ meta.database-name.sql - meta.table-name
+--                ^ meta.database-name.sql constant.other.wildcard.percent.sql
+--                 ^ meta.database-name.sql punctuation.definition.identifier.end.sql
+--                  ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                   ^ meta.table-name.sql constant.other.wildcard.asterisk.sql - meta.database-name
+--                        ^ meta.role-name.sql
+GRANT SELECT ON db.t TO u;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                       ^ - meta.statement
+--           ^^ keyword.other.sql
+--              ^^ meta.database-name.sql - meta.table-name
+--                ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                 ^ meta.table-name.sql - meta.database-name
+--                      ^ meta.role-name.sql
+
+-- <privilege level> of LIBRARY
+GRANT EXECUTE ON LIBRARY * TO u;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                             ^ - meta.statement
+--               ^^^^^^^ keyword.other.noun.sql
+--                       ^ meta.other-name.sql constant.other.wildcard.asterisk.sql - meta.database-name
+--                            ^ meta.role-name.sql
+GRANT EXECUTE ON LIBRARY *.* TO u;
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                               ^ - meta.statement
+--               ^^^^^^^ keyword.other.noun.sql
+--                       ^ meta.database-name.sql constant.other.wildcard.asterisk.sql - meta.other-name
+--                        ^ punctuation.accessor.dot.sql - meta.other-name - meta.database-name
+--                         ^ meta.other-name.sql constant.other.wildcard.asterisk.sql - meta.database-name
+--                              ^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- HANDLER statements
 -- ----------------------------------------------------------------------------
@@ -19680,8 +19783,9 @@ HANDLER db.t OPEN AS h;
 -- <- meta.statement.handler.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^ meta.statement.handler.sql
 --                    ^ - meta.statement
---      ^^^^ meta.table-name.sql
+--      ^^ meta.database-name.sql
 --        ^ punctuation.accessor.dot.sql
+--         ^ meta.table-name.sql
 --           ^^^^ keyword.other.verb.sql
 --                ^^ keyword.operator.assignment.as.sql
 --                   ^ meta.alias.table.sql
@@ -21104,7 +21208,9 @@ LOAD XML LOCAL INFILE 'f.xml' REPLACE INTO TABLE db.t CHARACTER SET utf8mb4 ROWS
 --                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.filepath
 --                            ^^^^^^^ keyword.other.verb.sql
 --                                    ^^^^ keyword.other.sql
---                                               ^^^^ meta.table-name.sql
+--                                               ^^ meta.database-name.sql
+--                                                 ^ punctuation.accessor.dot.sql
+--                                                  ^ meta.table-name.sql
 --                                                    ^^^^^^^^^ keyword.other.sql
 --                                                              ^^^ keyword.other.sql
 --                                                                  ^^^^^^^ constant.other.sql
@@ -21176,7 +21282,9 @@ LOAD INDEX INTO CACHE t1, db.t2 IGNORE LEAVES;
 --              ^^^^^ keyword.other.noun.sql
 --                    ^^ meta.table-name.sql
 --                      ^ punctuation.separator.sequence.sql
---                        ^^^^^ meta.table-name.sql
+--                        ^^ meta.database-name.sql
+--                          ^ punctuation.accessor.dot.sql
+--                           ^^ meta.table-name.sql
 --                              ^^^^^^ storage.modifier.mysql
 --                                     ^^^^^^ storage.modifier.mysql
 LOAD INDEX
@@ -21496,7 +21604,9 @@ OPTIMIZE LOCAL TABLE t1, db.t2;
 --       ^^^^^ storage.modifier.mysql
 --             ^^^^^ keyword.other.noun.sql
 --                   ^^ meta.table-name.sql
---                       ^^^^^ meta.table-name.sql
+--                       ^^ meta.database-name.sql
+--                         ^ punctuation.accessor.dot.sql
+--                          ^^ meta.table-name.sql
 OPTIMIZE NO_WRITE_TO_BINLOG
 -- <- meta.statement.optimize.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.optimize.sql
@@ -21655,12 +21765,12 @@ RENAME TABLE a TO b, db.c TO db.d;
 --             ^^ keyword.other.sql
 --                ^ meta.table-name.sql
 --                 ^ punctuation.separator.sequence.sql
---                   ^^ meta.table-name.sql
---                     ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                   ^^ meta.database-name.sql
+--                     ^ punctuation.accessor.dot.sql
 --                      ^ meta.table-name.sql
 --                        ^^ keyword.other.sql
---                           ^^ meta.table-name.sql
---                             ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                           ^^ meta.database-name.sql
+--                             ^ punctuation.accessor.dot.sql
 --                              ^ meta.table-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
@@ -21676,7 +21786,9 @@ REPAIR LOCAL TABLE t1, db.t2 QUICK EXTENDED USE_FRM;
 --     ^^^^^ storage.modifier.mysql
 --           ^^^^^ keyword.other.noun.sql
 --                 ^^ meta.table-name.sql
---                     ^^^^^ meta.table-name.sql
+--                     ^^ meta.database-name.sql
+--                       ^ punctuation.accessor.dot.sql
+--                        ^^ meta.table-name.sql
 --                           ^^^^^ storage.modifier.mysql
 --                                 ^^^^^^^^ storage.modifier.mysql
 --                                          ^^^^^^^ storage.modifier.mysql
@@ -22037,9 +22149,10 @@ REVOKE SUPER ON *.* FROM 'alexander'@'localhost';
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^ keyword.other.sql
 --           ^^ keyword.other.sql
---              ^^^ meta.other-name.sql
+--              ^ meta.database-name.sql
 --              ^ constant.other.wildcard.asterisk.sql
 --               ^ punctuation.accessor.dot.sql
+--                ^ meta.table-name.sql
 --                ^ constant.other.wildcard.asterisk.sql
 --                  ^^^^ keyword.other.sql
 --                       ^^^^^^^^^^^^^^^^^^^^^^^ meta.role-name.sql
@@ -22107,8 +22220,8 @@ REVOKE IF EXISTS SELECT ON db.* FROM u;
 --        ^^^^^^ support.function.sql
 --               ^^^^^^ keyword.other.verb.sql
 --                      ^^ keyword.other.sql
---                         ^^ meta.table-name.sql
---                           ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                         ^^ meta.database-name.sql
+--                           ^ punctuation.accessor.dot.sql
 --                            ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                              ^^^^ keyword.other.sql
 --                                   ^ meta.role-name.sql
@@ -22122,8 +22235,8 @@ REVOKE SELECT ON db.* FROM u IGNORE UNKNOWN USER;
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.verb.sql
 --            ^^ keyword.other.sql
---               ^^ meta.table-name.sql
---                 ^ meta.table-name.sql punctuation.accessor.dot.sql
+--               ^^ meta.database-name.sql
+--                 ^ punctuation.accessor.dot.sql
 --                  ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                    ^^^^ keyword.other.sql
 --                         ^ meta.role-name.sql
@@ -22167,8 +22280,8 @@ REVOKE SELECT ON db.* FROM u
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^ keyword.other.verb.sql
 --            ^^ keyword.other.sql
---               ^^ meta.table-name.sql
---                 ^ meta.table-name.sql punctuation.accessor.dot.sql
+--               ^^ meta.database-name.sql
+--                 ^ punctuation.accessor.dot.sql
 --                  ^ meta.table-name.sql constant.other.wildcard.asterisk.sql
 --                    ^^^^ keyword.other.sql
 --                         ^ meta.role-name.sql
@@ -23574,8 +23687,8 @@ SELECT id, data INTO @x, @y FROM test.t1 LIMIT 1;
 --                       ^ variable.other.sql punctuation.definition.variable.sql
 --                        ^ variable.other.sql
 --                          ^^^^ keyword.other.sql
---                               ^^^^ meta.table-name.sql
---                                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                               ^^^^ meta.database-name.sql
+--                                   ^ punctuation.accessor.dot.sql
 --                                    ^^ meta.table-name.sql
 --                                       ^^^^^ keyword.other.sql
 --                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -24080,8 +24193,9 @@ left join another_table.id = ids.id;
 --                                 ^ - meta.statement
 -- ^ keyword.other.sql
 --   ^^^^ keyword.other.sql
---        ^^^^^^^^^^^^^^^^ meta.table-name.sql
+--        ^^^^^^^^^^^^^ meta.database-name.sql
 --                     ^ punctuation.accessor.dot.sql
+--                      ^^ meta.table-name.sql
 --                         ^ keyword.operator.comparison.sql
 --                           ^^^ meta.table-name.sql
 --                              ^ punctuation.accessor.dot.sql
@@ -24909,8 +25023,9 @@ SELECT a FROM t, db.u FOR UPDATE OF t, db.u NOWAIT;
 --                               ^^ keyword.other.sql
 --                                  ^ meta.table-name.sql
 --                                   ^ punctuation.separator.sequence.sql
---                                     ^^^^ meta.table-name.sql
+--                                     ^^ meta.database-name.sql
 --                                       ^ punctuation.accessor.dot.sql
+--                                        ^ meta.table-name.sql
 --                                          ^^^^^^ storage.modifier.sql
 
 -- FOR SHARE OF <table name> SKIP LOCKED (split over lines)
@@ -26289,7 +26404,7 @@ SELECT 1abc, 1db.t.c, 12 FROM 1db.2tbl;
 --     ^^^^ meta.column-name.sql
 --           ^ meta.database-name.sql
 --                    ^^ constant.numeric.value.sql - meta.column-name.sql
---                            ^ meta.table-name.sql
+--                            ^ meta.database-name.sql
 --                                ^ meta.table-name.sql
 
 -- <system variable>, <placeholder>, <function name> may start with digits
@@ -26325,7 +26440,9 @@ SELECT a$b, $c, d$ FROM e$1.$f;
 --     ^^^ meta.column-name.sql
 --          ^^ meta.column-name.sql
 --              ^^ meta.column-name.sql
---                      ^^^^^^ meta.table-name.sql
+--                      ^^^ meta.database-name.sql
+--                         ^ punctuation.accessor.dot.sql
+--                          ^^ meta.table-name.sql
 
 -- <statement> $$ (see <delimiter command>): $$ ends the statement, it is no part of a name
 SELECT a$$
@@ -27413,6 +27530,26 @@ SELECT user FROM t WHERE user = 'a';
 --     ^^^^ meta.column-name.sql - support.function
 --                       ^^^^ meta.column-name.sql - support.function
 
+-- <schema qualified name> ::= [ [ <catalog name> . ] <schema name> . ] <identifier>
+SELECT * FROM t, s.t, c . s . t, `s`.`t`;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                      ^ - meta.statement
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql - meta.database-name
+--               ^ meta.database-name.sql - meta.table-name
+--                ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                 ^ meta.table-name.sql - meta.database-name
+--                    ^ meta.database-name.sql - meta.table-name
+--                      ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                        ^ meta.database-name.sql - meta.table-name
+--                          ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                            ^ meta.table-name.sql - meta.database-name
+--                               ^^^ meta.database-name.sql - meta.table-name
+--                                  ^ punctuation.accessor.dot.sql - meta.table-name - meta.database-name
+--                                   ^^^ meta.table-name.sql - meta.database-name
+--                                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -28278,7 +28415,9 @@ SHOW CREATE EVENT db_name.event_name
 -- ^ keyword.other.verb.sql
 --   ^^^^^^ keyword.other.verb.sql
 --          ^^^^^ keyword.other.noun.sql
---                ^^^^^^^^^^^^^^^^^^ meta.event-name.sql
+--                ^^^^^^^ meta.database-name.sql
+--                       ^ punctuation.accessor.dot.sql
+--                        ^^^^^^^^^^ meta.event-name.sql
 
 -- <show create user statement> ::= SHOW CREATE USER <account name>
 SHOW CREATE USER user_name
@@ -28355,8 +28494,8 @@ SHOW EXTENDED COLUMNS FROM mydb.mytable;
 --   ^^^^^^^^ storage.modifier.mysql
 --            ^^^^^^^ keyword.other.noun.sql
 --                    ^^^^ keyword.other.sql
---                         ^^^^ meta.table-name.sql
---                             ^ meta.table-name.sql punctuation.accessor.dot.sql
+--                         ^^^^ meta.database-name.sql
+--                             ^ punctuation.accessor.dot.sql
 --                              ^^^^^^^ meta.table-name.sql
 --                                     ^ punctuation.terminator.statement.sql
 
@@ -28512,8 +28651,8 @@ SHOW CREATE LIBRARY jslib.lib1;
 -- ^ keyword.other.verb.sql
 --   ^^^^^^ keyword.other.verb.sql
 --          ^^^^^^^ keyword.other.noun.sql
---                  ^^^^^ meta.other-name.sql
---                       ^ meta.other-name.sql punctuation.accessor.dot.sql
+--                  ^^^^^ meta.database-name.sql
+--                       ^ punctuation.accessor.dot.sql
 --                        ^^^^ meta.other-name.sql
 --                            ^ punctuation.terminator.statement.sql
 
@@ -29074,8 +29213,9 @@ SHOW FUNCTION CODE db.f;
 --                     ^ - meta.statement
 --   ^^^^^^^^ keyword.other.noun.sql
 --            ^^^^ keyword.other.sql
---                 ^^^^ meta.procedure-name.sql
+--                 ^^ meta.database-name.sql
 --                   ^ punctuation.accessor.dot.sql
+--                    ^ meta.procedure-name.sql
 SHOW PROCEDURE CODE
 -- <- meta.statement.show.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^ meta.statement.show.sql

@@ -17,7 +17,7 @@ SELECT a FROM {{ s }}.{{ t }}_v2 WHERE 1;
 --                    ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                           ^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
 --                                      ^ - meta.statement
---            ^^^^^^^ meta.table-name.sql
+--            ^^^^^^^ meta.database-name.sql
 --                    ^^^^^^^ meta.table-name.sql
 --                           ^^^ meta.table-name.sql
 --                               ^^^^^ keyword.other.sql
@@ -158,8 +158,8 @@ SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN 
 --                                                                                                   ^^^^^^^ meta.statement.select.sql meta.string.sql meta.interpolation.test
 --                                                                                                          ^ meta.statement.select.sql meta.string.sql - meta.interpolation
 --                                                                                                           ^ - meta.statement - meta.string
---            ^^^^^^^ meta.table-name.sql
---                   ^ meta.table-name.sql punctuation.accessor.dot.sql
+--            ^^^^^^^ meta.database-name.sql
+--                   ^ punctuation.accessor.dot.sql
 --                    ^^^^^^^ meta.table-name.sql
 --                            ^^ keyword.operator.assignment.as.sql
 --                               ^^^^^^^ meta.alias.table.sql
@@ -332,8 +332,8 @@ SELECT a FROM "{{ s }}"."t_{{ u }}";
 --                         ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                ^ meta.statement.select.sql - meta.interpolation
 --                                 ^ - meta.statement
---             ^^^^^^^ meta.table-name.sql
---                    ^ meta.table-name.sql punctuation.definition.identifier.end.sql
+--             ^^^^^^^ meta.database-name.sql
+--                    ^ meta.database-name.sql punctuation.definition.identifier.end.sql
 --                         ^^^^^^^ meta.table-name.sql
 --                                ^ meta.table-name.sql punctuation.definition.identifier.end.sql
 
@@ -1231,8 +1231,8 @@ EXECUTE /* c */ {{ s }} USING CURRENT_TRANSFORM_GROUP_FOR_TYPE /* c */ {{ a }}.b
 --                                                                                 ^ - meta.statement
 --              ^^^^^^^ meta.other-name.sql
 --                      ^^^^^ keyword.other.sql
---                                                                     ^^^^^^^ support.type.sql
---                                                                            ^ support.type.sql punctuation.accessor.dot.sql
+--                                                                     ^^^^^^^ meta.database-name.sql
+--                                                                            ^ punctuation.accessor.dot.sql
 
 -- FETCH FROM <placeholder> INTO <placeholder>; (comments before names)
 FETCH /* c */ FROM /* c */ {{ c }} /* c */ INTO /* c */ {{ v }};

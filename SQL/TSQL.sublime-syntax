@@ -6011,7 +6011,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: '{{name_begin}}'
-      set: [table-name-meta, single-identifier]
+      set: [table-name-meta, schema-qualified-identifier]
     - include: else-pop
 
   tsql-inside-alter-table-with-clause:
@@ -6312,7 +6312,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: '{{identifier_begin}}'
-      set: [index-name-meta, single-identifier]
+      set: [index-name-meta, schema-qualified-identifier]
     - include: else-pop
 
 ###[ DML CLAUSES ]#############################################################
@@ -6612,9 +6612,7 @@ contexts:
       captures:
         1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
-      set:
-        - database-name-meta
-        - single-identifier
+      set: expect-database-name
     - match: \b(?i:({{role_object_types}}))\s*(::)
       captures:
         1: keyword.other.noun.sql
@@ -6655,9 +6653,7 @@ contexts:
       captures:
         1: keyword.other.noun.sql
         2: punctuation.accessor.double-colon.tsql
-      set:
-        - other-name-meta
-        - single-identifier
+      set: maybe-other-name
     # securables without class type are objects
     - match: (?=\S)
       set: expect-table-name

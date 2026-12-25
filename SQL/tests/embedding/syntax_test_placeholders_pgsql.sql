@@ -96,6 +96,25 @@ UPDATE t SET {t}.a = 1, x_{t}.b = 2;
 --                            ^ meta.column-name.sql - meta.table-name - meta.database-name
 --                              ^ keyword.operator.assignment.sql
 
+-- placeholders as qualifiers of objects (their end is unknown to the lookahead for dots)
+DROP INDEX {s}.i;
+-- <- meta.statement.drop.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--              ^ - meta.statement - meta.index
+--         ^^^ constant.other.placeholder.test
+--            ^ punctuation.accessor.dot.sql
+--             ^ meta.index-name.sql - meta.database-name
+CREATE INDEX {s}.i ON t (a);
+-- <- meta.statement.create.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                      ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                         ^ - meta.statement - meta.index - meta.group
+--           ^^^ constant.other.placeholder.test
+--              ^ punctuation.accessor.dot.sql
+--               ^ entity.name.struct.index.sql - meta.database-name
+
 -- suffix of a placeholder ending in a word character
 SELECT %s_total FROM t;
 -- <- meta.statement.select.sql
