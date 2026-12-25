@@ -4175,7 +4175,7 @@ contexts:
 
   pgsql-maybe-cursor-query:
     - include: execute-statement
-    - include: maybe-query-statement
+    - include: maybe-dml-statement
 
   maybe-fetch-orientation:
     # <close statement> ::= CLOSE { <cursor name> | ALL }
@@ -5820,7 +5820,7 @@ contexts:
   pgsql-maybe-like-array-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: [pgsql-inside-like-array-group, maybe-group-statement]
+      set: [pgsql-inside-like-array-group, maybe-dml-statement]
     - include: else-pop
 
   pgsql-inside-like-array-group:
@@ -6437,7 +6437,7 @@ contexts:
   pgsql-maybe-regexp-array-group:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: [pgsql-inside-regexp-array-group, maybe-group-statement]
+      set: [pgsql-inside-regexp-array-group, maybe-dml-statement]
     - include: else-pop
 
   pgsql-inside-regexp-array-group:

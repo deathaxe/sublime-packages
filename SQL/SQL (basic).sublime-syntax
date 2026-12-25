@@ -39,17 +39,10 @@ contexts:
     - include: expressions-or-column-names
     - include: reserved-words
 
-  maybe-group-statement:
-    # the statement of a bracket, if it begins with one: a query or a data change statement
-    # (the verbs of other statements are names there: `(comment)`, `(start)`)
+  maybe-dml-statement:
+    # a query or data change statement a bracket begins with or which follows a keyword (views,
+    # cursors; the verbs of other statements are names there: `(comment)`, `(start)`)
     - include: dml-statement
-    - include: maybe-query-expression-group
-
-  maybe-query-statement:
-    - include: table-statement
-    - include: values-clause
-    - include: with-clause
-    - include: select-statement
     - include: maybe-query-expression-group
 
   maybe-statement:
@@ -367,7 +360,7 @@ contexts:
       push:
         - maybe-after-group
         - inside-domain-check-group
-        - maybe-group-statement
+        - maybe-dml-statement
     # see <case expression>
     - match: \b(?i:case)\b
       scope: keyword.control.conditional.case.sql
@@ -825,18 +818,10 @@ contexts:
     # <as subquery clause> ::=
     #   [ ( <column name list> ) ] AS <query expression group> <with or without data>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-subquery-clause
-    - include: with-clause
-    - match: \b(?i:select)\b
-      scope: keyword.other.verb.sql
+    - match: (?=\(|\b{{subquery_begin}}\b)
       set:
         - maybe-create-query-option-list
-        - inside-select-statement
-        - maybe-select-list
-        - maybe-select-modifier-list
-    - match: (?=\(|\b(?i:table|values)\b)
-      set:
-        - maybe-create-query-option-list
-        - maybe-query-statement
+        - maybe-dml-statement
     - match: (?=\S)
       set: inside-create-common-statement
 
@@ -2465,7 +2450,7 @@ contexts:
     - match: (?=\b{{subquery_begin}}\b|\()
       set:
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
     - match: (?=\S)
       set: inside-column-name-list
 
@@ -4607,7 +4592,7 @@ contexts:
     # (IS: MariaDB, PL/pgSQL)
     - match: (?i:for|is)\b
       scope: keyword.other.sql
-      set: maybe-query-statement
+      set: maybe-dml-statement
     - include: else-pop
 
   inside-cursor-parameter-list:
@@ -7288,12 +7273,12 @@ contexts:
       push:
         - maybe-after-group
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
 
   group:
     - match: \(
       scope: punctuation.section.group.begin.sql
-      set: [inside-group, maybe-group-statement]
+      set: [inside-group, maybe-dml-statement]
 
   inside-group:
     - meta_scope: meta.group.sql
@@ -7344,7 +7329,7 @@ contexts:
       set:
         - maybe-query-tail
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
 
   maybe-query-tail:
     # set operators and trailing clauses of the bracketed query before, which are part of no
@@ -7391,7 +7376,7 @@ contexts:
       set:
         - maybe-table-alias
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
     # (UNNEST ( ... ) and TABLE ( ... ) are function calls, too)
     - match: (?=\S)
       pop: 1 # pop `maybe-table-or-subquery` before evaluating branches
@@ -8010,7 +7995,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
         - inside-like-pattern-slash-escape
     - match: '{{pattern_function_call_begin}}'
       scope: meta.function-call.sql
@@ -8090,7 +8075,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
         - inside-like-pattern-unknown-escape
     - match: '{{pattern_function_call_begin}}'
       scope: meta.function-call.sql
@@ -8174,7 +8159,7 @@ contexts:
       push:
         - maybe-pattern-concatenation
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
         - inside-like-pattern
     - match: '{{pattern_function_call_begin}}'
       scope: meta.function-call.sql
@@ -8202,7 +8187,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
         - inside-like-pattern
     - match: '{{pattern_function_call_begin}}'
       scope: meta.function-call.sql
@@ -8476,7 +8461,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
         - inside-similar-pattern-caret-escape
     - match: '{{pattern_function_call_begin}}'
       scope: meta.function-call.sql
@@ -8562,7 +8547,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
         - inside-similar-pattern-slash-escape
     - match: '{{pattern_function_call_begin}}'
       scope: meta.function-call.sql
@@ -8608,7 +8593,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
         - inside-similar-pattern-unknown-escape
     - match: '{{pattern_function_call_begin}}'
       scope: meta.function-call.sql
@@ -8649,7 +8634,7 @@ contexts:
       push:
         - maybe-pattern-concatenation
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
         - inside-similar-pattern
     - match: '{{pattern_function_call_begin}}'
       scope: meta.function-call.sql
@@ -8675,7 +8660,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       push:
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
         - inside-similar-pattern
     - match: '{{pattern_function_call_begin}}'
       scope: meta.function-call.sql

@@ -554,7 +554,7 @@ contexts:
       set:
         - maybe-query-tail
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
     - match: (?=\S)
       fail: mysql-create-table-group
 
@@ -3491,7 +3491,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/show-parse-tree.html
     - match: \b(?i:parse_tree)\b
       scope: keyword.other.sql
-      set: maybe-query-statement
+      set: maybe-dml-statement
     # <show profile statement> ::= SHOW PROFILE [ <profile type> [ , ... ] ]
     #   [ FOR QUERY <unsigned integer> ] [ LIMIT <row count> [ OFFSET <row count> ] ]
     # https://dev.mysql.com/doc/refman/26.10/en/show-profile.html
@@ -5239,7 +5239,7 @@ contexts:
       set:
         - maybe-table-alias
         - inside-group
-        - maybe-group-statement
+        - maybe-dml-statement
     # table reference list
     - match: (?=\S)
       set: mysql-inside-table-reference-list
@@ -5607,7 +5607,7 @@ contexts:
       set:
         - mysql-maybe-interval-value
         - mysql-inside-temporal-interval-group
-        - maybe-group-statement
+        - maybe-dml-statement
     - match: (?=\S)
       set: mysql-maybe-interval-value
 

@@ -791,7 +791,7 @@ contexts:
       set:
         - for-statement-meta
         - maybe-loop-body-keyword
-        - maybe-query-statement
+        - maybe-dml-statement
         - for-cursor-declaration
         - maybe-for-loop-variable-name
 
@@ -1141,7 +1141,7 @@ contexts:
       scope: punctuation.section.group.begin.sql
       set:
         - inside-table-argument-group
-        - maybe-group-statement
+        - maybe-dml-statement
     - include: else-pop
 
   inside-table-argument-group:
