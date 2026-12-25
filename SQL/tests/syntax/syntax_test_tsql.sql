@@ -6321,14 +6321,96 @@ ALTER TABLE t ALTER COLUMN c INT NULL;
 --                               ^^^^ constant.language.null.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- <alter column clause> ::= ALTER COLUMN <column name> <data type> [ <collate clause> ] [ NULL | NOT NULL ] [ SPARSE ]
+ALTER TABLE t ALTER COLUMN a varchar(max) NOT NULL, ALTER COLUMN b s.ty(10, 2) NULL, ALTER COLUMN [c] [int];
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                     ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                                         ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^^ keyword.other.noun.sql
+--                         ^ meta.column-name.sql
+--                           ^^^^^^^ storage.type.sql - support.function
+--                                  ^ storage.type.sql punctuation.section.group.begin.sql
+--                                   ^^^ storage.type.sql constant.language.max.sql
+--                                      ^ storage.type.sql punctuation.section.group.end.sql
+--                                        ^^^ keyword.operator.logical.sql
+--                                            ^^^^ constant.language.null.sql
+--                                                ^ punctuation.separator.sequence.sql
+--                                                  ^^^^^ keyword.other.verb.sql
+--                                                        ^^^^^^ keyword.other.noun.sql
+--                                                               ^ meta.column-name.sql
+--                                                                 ^ meta.database-name.sql
+--                                                                  ^ punctuation.accessor.dot.sql
+--                                                                   ^^ support.type.sql
+--                                                                     ^ punctuation.section.group.begin.sql
+--                                                                      ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                        ^ punctuation.separator.sequence.sql
+--                                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                           ^ punctuation.section.group.end.sql
+--                                                                             ^^^^ constant.language.null.sql
+--                                                                                 ^ punctuation.separator.sequence.sql
+--                                                                                   ^^^^^ keyword.other.verb.sql
+--                                                                                         ^^^^^^ keyword.other.noun.sql
+--                                                                                                ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--                                                                                                 ^ meta.column-name.sql
+--                                                                                                  ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--                                                                                                    ^ storage.type.sql punctuation.definition.identifier.begin.tsql
+--                                                                                                     ^^^ storage.type.sql
+--                                                                                                        ^ storage.type.sql punctuation.definition.identifier.end.tsql
+--                                                                                                         ^ punctuation.terminator.statement.sql
+ALTER TABLE t ALTER COLUMN x
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^^ keyword.other.noun.sql
+--                         ^ meta.column-name.sql
+  int ADD c int;
+-- <- meta.statement.alter.sql meta.table.sql
+--^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--             ^ - meta.statement - meta.table
+--^^^ storage.type.sql
+--    ^^^ keyword.other.verb.sql
+--          ^^^ storage.type.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- <alter column clause> ::= ALTER COLUMN <column name> <data type> (with comments, incomplete)
+ALTER TABLE t ALTER COLUMN a /* c */ int, ALTER COLUMN b;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                                      ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^^ keyword.other.noun.sql
+--                         ^ meta.column-name.sql
+--                           ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                              ^ comment.block.sql
+--                                ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                   ^^^ storage.type.sql
+--                                      ^ punctuation.separator.sequence.sql
+--                                        ^^^^^ keyword.other.verb.sql
+--                                              ^^^^^^ keyword.other.noun.sql
+--                                                     ^ meta.column-name.sql
+--                                                      ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE <table name> ALTER COLUMN <column name> <data type> <encrypted with clause>
 --   NOT NULL ;
 ALTER TABLE t ALTER COLUMN encrypted varchar(9) COLLATE x ENCRYPTED WITH (COLUMN_ENCRYPTION_KEY = k) NOT NULL;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.parens
---                                          ^^^ meta.statement.alter.sql meta.table.sql meta.parens.sql
---                                             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.parens - meta.clause.with
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with - meta.parens
 --                                                                  ^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.group
 --                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql meta.group.sql
 --                                                                                                  ^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with

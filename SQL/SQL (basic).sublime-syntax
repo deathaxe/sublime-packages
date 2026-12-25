@@ -2031,6 +2031,7 @@ contexts:
     - match: (?=\S)
       set:
         - alter-column-action
+        - maybe-alter-column-data-type
         - expect-column-name
         - maybe-if-exists-clause
 
@@ -2127,6 +2128,10 @@ contexts:
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
       set: expect-constraint-name
+
+  maybe-alter-column-data-type:
+    # hook for dialects with a data type right behind the column name
+    - include: else-pop
 
   inside-alter-table-drop-action:
     # <alter table drop action> ::= <drop column definition> | <drop table constraint definition>

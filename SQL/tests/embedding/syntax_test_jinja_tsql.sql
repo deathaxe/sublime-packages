@@ -414,6 +414,33 @@ ALTER TABLE t DROP COLUMN {{ a }};
 --                        ^^^^^^^ meta.column-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- <alter column clause> ::= ALTER COLUMN <column name> <data type>
+ALTER TABLE t ALTER COLUMN {{ a }} /* c */ {{ type }} NULL;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                         ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                ^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                         ^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.interpolation.test
+--                                                   ^^^^^ meta.statement.alter.sql meta.table.sql - meta.interpolation
+--                                                        ^ - meta.statement - meta.table
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.noun.sql
+--          ^ meta.table-name.sql
+--            ^^^^^ keyword.other.verb.sql
+--                  ^^^^^^ keyword.other.noun.sql
+--                         ^^ meta.column-name.sql punctuation.section.interpolation.begin.test
+--                            ^ meta.column-name.sql
+--                              ^^ meta.column-name.sql punctuation.section.interpolation.end.test
+--                                 ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                    ^ comment.block.sql
+--                                      ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                         ^^ support.type.sql punctuation.section.interpolation.begin.test
+--                                            ^^^^ support.type.sql
+--                                                 ^^ support.type.sql punctuation.section.interpolation.end.test
+--                                                    ^^^^ constant.language.null.sql
+--                                                        ^ punctuation.terminator.statement.sql
+
 -- ALTER TABLE t DROP <placeholder> , <placeholder>, COLUMN <placeholder> , <placeholder> , INDEX <placeholder> , <placeholder> ; (comments before names)
 ALTER TABLE t DROP /* c */ {{ a }}, /* c */ {{ b }}, COLUMN {{ c }}, /* c */ {{ d }}, INDEX {{ e }}, /* c */ {{ f }};
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
