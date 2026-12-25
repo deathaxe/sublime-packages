@@ -745,7 +745,7 @@ contexts:
   cql-keyspace-resource:
     - match: \b(?i:keyspace)\b
       scope: keyword.other.noun.sql
-      set: maybe-other-name
+      set: expect-database-name
 
   user-privileges:
     # <permissions> ::= ALL [ PERMISSIONS ] | <permission> [ PERMISSION ]

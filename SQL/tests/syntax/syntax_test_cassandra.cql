@@ -3953,7 +3953,7 @@ GRANT ALL PERMISSIONS ON KEYSPACE k TO r;
 --        ^^^^^^^^^^^ keyword.other.sql
 --                    ^^ keyword.other.sql
 --                       ^^^^^^^^ keyword.other.noun.sql
---                                ^ meta.other-name.sql
+--                                ^ meta.database-name.sql
 --                                  ^^ keyword.other.sql
 --                                     ^ meta.role-name.sql
 --                                      ^ punctuation.terminator.statement.sql
@@ -3995,7 +3995,7 @@ GRANT CREATE ON ALL FUNCTIONS IN KEYSPACE k TO r;
 --                  ^^^^^^^^^ keyword.other.noun.sql
 --                            ^^ keyword.other.sql
 --                               ^^^^^^^^ keyword.other.noun.sql
---                                        ^ meta.other-name.sql
+--                                        ^ meta.database-name.sql
 --                                          ^^ keyword.other.sql
 --                                             ^ meta.role-name.sql
 --                                              ^ punctuation.terminator.statement.sql
@@ -4012,7 +4012,7 @@ GRANT SELECT ON ALL TABLES IN KEYSPACE ks TO r;
 --                  ^^^^^^ keyword.other.noun.sql
 --                         ^^ keyword.other.sql
 --                            ^^^^^^^^ keyword.other.noun.sql
---                                     ^^ meta.other-name.sql
+--                                     ^^ meta.database-name.sql
 --                                        ^^ keyword.other.sql
 --                                           ^ meta.role-name.sql
 --                                            ^ punctuation.terminator.statement.sql
@@ -4030,7 +4030,7 @@ LIST ALL PERMISSIONS ON ALL TABLES IN KEYSPACE ks OF r NORECURSIVE;
 --                          ^^^^^^ keyword.other.noun.sql
 --                                 ^^ keyword.other.sql
 --                                    ^^^^^^^^ keyword.other.noun.sql
---                                             ^^ meta.other-name.sql
+--                                             ^^ meta.database-name.sql
 --                                                ^^ keyword.other.sql
 --                                                   ^ meta.role-name.sql
 --                                                     ^^^^^^^^^^^ storage.modifier.cql
