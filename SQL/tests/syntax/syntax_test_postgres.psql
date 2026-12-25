@@ -18982,6 +18982,26 @@ EXPLAIN ANALYZE VERBOSE SELECT 1;
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- <explain statement> ::= EXPLAIN ( <explain option> ) ( <query expression> ) UNION ( <query expression> )
+EXPLAIN (ANALYZE) (SELECT 1) UNION (SELECT 2);
+-- <- meta.statement.explain.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.explain.sql - meta.group
+--      ^^^^^^^^^ meta.statement.explain.sql meta.group.sql
+--               ^ meta.statement.explain.sql - meta.group
+--                ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                 ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.select.sql
+--                         ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                          ^^^^^^^ meta.statement.explain.sql - meta.group
+--                                 ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                                  ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.select.sql
+--                                          ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                                           ^ - meta.statement - meta.group
+--       ^^^^^^^ storage.modifier.psql
+--                 ^^^^^^ keyword.other.verb.sql
+--                           ^^^^^ keyword.other.sql
+--                                  ^^^^^^ keyword.other.verb.sql
+--                                           ^ punctuation.terminator.statement.sql
+
 -- EXPLAIN ( COSTS <boolean> , BUFFERS <boolean> , FORMAT YAML ) <statement>
 EXPLAIN (COSTS false, BUFFERS on, FORMAT yaml) INSERT INTO t VALUES (1);
 -- <- meta.statement.explain.sql keyword.other.verb.sql - meta.group
@@ -21237,6 +21257,19 @@ PREPARE q ( int , text ) AS SELECT $1 ;
 --                     ^ punctuation.section.group.end.sql
 --                       ^^ keyword.operator.assignment.as.sql
 --                          ^^^^^^ keyword.other.verb.sql
+
+-- PREPARE <statement name> AS (incomplete)
+PREPARE p AS; SELECT 1;
+-- <- meta.statement.prepare.sql keyword.other.verb.sql
+--^^^^^^^^^^ meta.statement.prepare.sql
+--          ^^ - meta.statement
+--            ^^^^^^^^ meta.statement.select.sql
+--                    ^ - meta.statement
+--      ^ meta.other-name.sql
+--        ^^ keyword.operator.assignment.as.sql
+--          ^ punctuation.terminator.statement.sql
+--            ^^^^^^ keyword.other.verb.sql
+--                    ^ punctuation.terminator.statement.sql
 
 -- PREPARE TRANSACTION <transaction id>
 PREPARE TRANSACTION 'foo';

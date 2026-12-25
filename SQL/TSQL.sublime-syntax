@@ -7053,7 +7053,7 @@ contexts:
     - include: tsql-pop-before-go
     - include: statement-terminators
     - match: (?=\S)
-      push: [tsql-try-catch-statement-list-item, maybe-query-expression-group]
+      push: tsql-try-catch-statement-list-item
 
   tsql-try-catch-statement-list-item:
     # a statement of a TRY or CATCH block

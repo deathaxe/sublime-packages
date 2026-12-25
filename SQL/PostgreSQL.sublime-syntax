@@ -3516,7 +3516,8 @@ contexts:
     - include: merge-statement
     - include: values-clause
     - include: with-clause
-    - include: maybe-query-expression-group
+    - include: query-expression-group
+    - include: else-pop
 
 ###[ DML DELETE STATEMENTS ]###################################################
 
@@ -3834,7 +3835,7 @@ contexts:
         - when-statement-meta
         - pgsql-handler-condition-list
     - match: (?=\S)
-      push: [compound-statement-list-item, maybe-query-expression-group]
+      push: compound-statement-list-item
 
   pgsql-handler-condition-list:
     - match: \b(?i:or)\b
@@ -4062,7 +4063,7 @@ contexts:
       scope: keyword.control.flow.return.sql
     - match: \b(?i:query)\b
       scope: keyword.control.flow.return.sql
-      set: maybe-query-expression-group
+      pop: 1
 
   maybe-loop-body-keyword:
     # <while statement> ::= [ << <label name> >> ] WHILE <expression>
@@ -5353,7 +5354,7 @@ contexts:
     - include: statement-terminators
     - include: pgsql-compile-options
     - match: (?=\S)
-      push: [procedural-statement-list-item, maybe-query-expression-group]
+      push: procedural-statement-list-item
 
   pgsql-compile-options:
     # <compile option> ::= # OPTION DUMP | # PRINT_STRICT_PARAMS { ON | OFF }

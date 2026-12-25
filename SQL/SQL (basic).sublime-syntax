@@ -17,8 +17,6 @@ contexts:
     # (a file or an embedded fragment)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#direct-SQL-statement
     - include: statement-terminators
-    - match: (?=\()
-      push: maybe-query-expression-group
     - match: (?=\S)
       push: statement-list-item
 
@@ -43,12 +41,12 @@ contexts:
     # a query or data change statement a bracket begins with or which follows a keyword (views,
     # cursors; the verbs of other statements are names there: `(comment)`, `(start)`)
     - include: dml-statement
-    - include: maybe-query-expression-group
+    - include: else-pop
 
   maybe-statement:
     # a statement nested at a position of another construct
     - include: statement
-    - include: maybe-query-expression-group
+    - include: else-pop
 
   statement:
     # <statement> ::= <ddl statement> | <dml statement> | <other statement>
@@ -65,10 +63,11 @@ contexts:
     - include: drop-statement
 
   dml-statement:
-    # <dml statement> ::= <table value constructor> | <with clause> | <delete statement>
-    #   | <insert statement> | <merge statement> | <select statement> | <set statement>
-    #   | <truncate statement> | <update statement>
+    # <dml statement> ::= <query expression group> | <table value constructor> | <with clause>
+    #   | <delete statement> | <insert statement> | <merge statement> | <select statement>
+    #   | <set statement> | <truncate statement> | <update statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-data-statement
+    - include: query-expression-group
     - include: values-clause
     - include: with-clause
     - include: delete-statement
@@ -1421,7 +1420,7 @@ contexts:
     - include: pop-before-routine-statement-end
     - include: statement-terminators
     - match: (?=\S)
-      push: [routine-statement-list-item, maybe-query-expression-group]
+      push: routine-statement-list-item
 
   routine-statement-list-item:
     # a statement of a routine body
@@ -3722,11 +3721,7 @@ contexts:
       scope: keyword.other.sql
       push: maybe-group
     # any other bracket starts the query following the <with clause>
-    # (pop: 2 ends the clause, too)
-    - match: (?=\()
-      pop: 2
-      push: maybe-query-expression-group
-    - match: (?=\b(?i:table)\b)
+    - match: (?=\(|\b(?i:table)\b)
       pop: 1
     - include: pop-before-reserved-word
     - match: ','
@@ -3995,7 +3990,7 @@ contexts:
     - include: compound-statement-end
     - include: statement-terminators
     - match: (?=\S)
-      push: [compound-statement-list-item, maybe-query-expression-group]
+      push: compound-statement-list-item
 
   compound-statement-end:
     # END [ <label name> ]
@@ -7316,10 +7311,6 @@ contexts:
 
 ###[ QUERY EXPRESSION GROUPS ]#################################################
 
-  maybe-query-expression-group:
-    - include: query-expression-group
-    - include: else-pop
-
   query-expression-group:
     # <query expression group> ::= ( <query expression> )
     # <query primary> ::= <simple table> | ( <query expression body> [ <order by clause> ]
@@ -7340,7 +7331,7 @@ contexts:
     # SELECT statement
     - match: (?=\b(?i:except|fetch|intersect|limit|offset|order|union)\b)
       set: inside-query-expression
-    - include: else-pop
+    - include: maybe-after-group
 
 ###[ TABLE NAMES OR SUBQUERIES ]###############################################
 

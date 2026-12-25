@@ -834,6 +834,21 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --            ^^^^^^^^^^^^^ keyword.other.unit.sql
 --                                      ^^^^ keyword.other.unit.sql
 
+-- <interval value expression> ::= ( ( <datetime value expression> - <datetime term> ) <interval qualifier> )
+    ( ( a - b ) DAY TO SECOND ) , ( ( a ) day_count )
+--  ^^ meta.group.sql - meta.statement - meta.group meta.group
+--    ^^^^^^^^^ meta.group.sql meta.group.sql - meta.statement
+--             ^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement - meta.group meta.group
+--                             ^^^ - meta.statement - meta.group
+--                                ^^ meta.group.sql - meta.statement - meta.group meta.group
+--                                  ^^^^^ meta.group.sql meta.group.sql - meta.statement
+--                                       ^^^^^^^^^^^^ meta.group.sql - meta.statement - meta.group meta.group
+--      ^ meta.column-name.sql
+--          ^ meta.column-name.sql
+--              ^^^^^^^^^^^^^ keyword.other.unit.sql
+--                              ^ punctuation.separator.sequence.sql
+--                                        ^^^^^^^^^ meta.column-name.sql
+
 -- <multiset value expression> ::= <multiset value expression> MULTISET { UNION | EXCEPT }
 --   [ ALL | DISTINCT ] <multiset term>
 --   <multiset term> ::= <multiset term> MULTISET INTERSECT [ ALL | DISTINCT ] <multiset primary>
