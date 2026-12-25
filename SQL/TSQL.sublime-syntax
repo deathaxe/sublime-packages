@@ -6404,7 +6404,7 @@ contexts:
 
   maybe-set-target:
     # <set statement> ::= SET <set option> { ON | OFF }
-    #   | SET <local variable> [ . <property name> ] { = | += | -= | *= | /= | %= | &= | ^= | |= }
+    #   | SET <local variable> [ . <property name> ] { = | += | -= | *= | /= | %= | &= | ^= | '|=' }
     #   <expression>
     # <set option> ::= ANSI_NULLS | ANSI_WARNINGS | NOCOUNT | NOEXEC | QUOTED_IDENTIFIER
     #   | SHOWPLAN_ALL | SHOWPLAN_TEXT | SHOWPLAN_XML | XACT_ABORT | ...

@@ -14069,7 +14069,7 @@ SELECT 1 UNION VALUES (2) INTERSECT ALL VALUES (3), (4) EXCEPT DISTINCT VALUES (
 --                                                                               ^ punctuation.section.group.end.sql
 --                                                                                ^ punctuation.terminator.statement.sql
 
--- <concatenation> ::= <character value expression> || <character factor> , <comp op>
+-- <concatenation> ::= <character value expression> '||' <character factor> , <comp op>
 SELECT a || b, a <> b, a <= b, a <=> b;
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql

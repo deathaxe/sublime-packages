@@ -6916,7 +6916,7 @@ contexts:
     # integer FOR loop range: <expression> .. <expression> (see <integer for loop>)
     - match: \.\.
       scope: keyword.operator.psql
-    # <json operator> ::= -> | ->> | @> | <@ | ? | ?| | ?&
+    # <json operator> ::= -> | ->> | @> | <@ | ? | '?|' | ?&
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSON-OP-TABLE
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-JSONB-OP-TABLE
     - match: '->>|->|@>|<@|\?\||\?&|\?'

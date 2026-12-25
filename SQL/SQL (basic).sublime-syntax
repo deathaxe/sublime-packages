@@ -5126,7 +5126,7 @@ contexts:
     #   | <unary operator> <expression> | <expression> <binary operator> <expression>
     #   | <predicate> | ...
     # <unary operator> ::= + | - | NOT
-    # <binary operator> ::= + | - | * | / | || | AND | OR | <comp op> | ...
+    # <binary operator> ::= + | - | * | / | '||' | AND | OR | <comp op> | ...
     # <predicate> ::= <expression> <comp op> <expression> | <between predicate> | <in predicate>
     #   | <like predicate> | <similar predicate> | <null predicate> | <exists predicate>
     #   | <unique predicate> | <distinct predicate> | <is predicate> | <JSON predicate> | ...
@@ -11339,7 +11339,7 @@ contexts:
 
   operators:
     # <comp op> ::= = | '<>' | '<' | '>' | '<=' | '>='
-    # <concatenation> ::= <expression> || <expression>
+    # <concatenation> ::= <expression> '||' <expression>
     # <numeric value expression> ::= <term> | <numeric value expression> + <term>
     #   | <numeric value expression> - <term>
     # <term> ::= <factor> | <term> * <factor> | <term> / <factor>
