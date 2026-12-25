@@ -15536,6 +15536,72 @@ CREATE TABLE c (
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.end.sql
 -- ^ - meta.statement - meta.group - meta.table
 
+-- <column> <type> GENERATED ALWAYS AS ROW { START | END }, PERIOD FOR SYSTEM_TIME ( <start>, <end> ) (MariaDB)
+CREATE TABLE t (
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^ meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^ keyword.other.noun.sql
+--           ^ entity.name.struct.table.sql
+--             ^ punctuation.section.group.begin.sql
+    s TIMESTAMP(6) GENERATED ALWAYS AS ROW START,
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+-- ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--             ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--  ^ meta.column-name.sql variable.other.member.declaration.sql
+--    ^^^^^^^^^ storage.type.sql
+--             ^ storage.type.sql punctuation.definition.parens.begin.sql
+--              ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--               ^ storage.type.sql punctuation.definition.parens.end.sql
+--                 ^^^^^^^^^ storage.modifier.sql
+--                           ^^^^^^ storage.modifier.sql
+--                                  ^^ keyword.operator.assignment.as.sql
+--                                     ^^^ storage.modifier.sql
+--                                         ^^^^^ storage.modifier.sql
+--                                              ^ punctuation.separator.sequence.sql
+    e TIMESTAMP(6) GENERATED ALWAYS AS ROW END,
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+-- ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--             ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--  ^ meta.column-name.sql variable.other.member.declaration.sql
+--    ^^^^^^^^^ storage.type.sql
+--             ^ storage.type.sql punctuation.definition.parens.begin.sql
+--              ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--               ^ storage.type.sql punctuation.definition.parens.end.sql
+--                 ^^^^^^^^^ storage.modifier.sql
+--                           ^^^^^^ storage.modifier.sql
+--                                  ^^ keyword.operator.assignment.as.sql
+--                                     ^^^ storage.modifier.sql
+--                                         ^^^ storage.modifier.sql
+--                                            ^ punctuation.separator.sequence.sql
+    PERIOD FOR SYSTEM_TIME (s, e)
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                         ^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--  ^^^^^^ storage.modifier.sql
+--         ^^^ storage.modifier.sql
+--             ^^^^^^^^^^^ entity.name.period.sql
+--                         ^ punctuation.section.group.begin.sql
+--                          ^ meta.column-name.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^ meta.column-name.sql
+--                              ^ punctuation.section.group.end.sql
+    ) WITH SYSTEM VERSIONING;
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+-- ^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--   ^ meta.statement.create.sql meta.table.sql - meta.clause.with - meta.group
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
+--                          ^ - meta.statement - meta.clause.with - meta.table
+--  ^ punctuation.section.group.end.sql
+--    ^^^^ keyword.other.sql
+--         ^^^^^^ storage.modifier.sql
+--                ^^^^^^^^^^ storage.modifier.sql
+--                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -16067,6 +16133,34 @@ CREATE DEFINER = CURRENT_USER TRIGGER s.tr
 --                            ^ meta.column-name.sql
 --                             ^ punctuation.section.group.end.sql
 --                              ^ punctuation.terminator.statement.sql
+
+-- CREATE TRIGGER <name> BEFORE INSERT OR UPDATE OF <column> ON <table> FOR EACH ROW <statement> (MariaDB)
+CREATE TRIGGER tr BEFORE INSERT OR UPDATE OF a ON t FOR EACH ROW SET @x = 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.trigger - meta.statement.set
+-- ^^^^ meta.statement.create.sql - meta.trigger - meta.statement.set
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.statement.set
+--                                                               ^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.set.sql
+--                                                                         ^ - meta.statement - meta.trigger
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^ keyword.other.noun.sql
+--             ^^ entity.name.struct.other.sql
+--                ^^^^^^ keyword.other.sql
+--                       ^^^^^^ keyword.other.verb.sql
+--                              ^^ keyword.other.sql
+--                                 ^^^^^^ keyword.other.verb.sql
+--                                        ^^ keyword.other.sql
+--                                           ^ meta.column-name.sql
+--                                             ^^ keyword.other.sql
+--                                                ^ meta.table-name.sql
+--                                                  ^^^ keyword.other.sql
+--                                                      ^^^^ storage.modifier.sql
+--                                                           ^^^ storage.modifier.sql
+--                                                               ^^^ keyword.other.verb.sql
+--                                                                   ^ variable.other.sql punctuation.definition.variable.sql
+--                                                                    ^ variable.other.sql
+--                                                                      ^ keyword.operator.assignment.sql
+--                                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TYPE statements
@@ -17793,6 +17887,24 @@ DELETE FROM t WHERE a = 1 RETURNING *;
 --                                  ^ constant.other.wildcard.asterisk.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- DELETE FROM <table> FOR PORTION OF <period> FROM <from> TO <to> (MariaDB)
+DELETE FROM t FOR PORTION OF p FROM 1 TO 2;
+-- <- meta.statement.delete.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                                        ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^ keyword.other.sql
+--          ^ meta.table-name.sql
+--            ^^^ keyword.other.sql
+--                ^^^^^^^ keyword.other.sql
+--                        ^^ keyword.other.sql
+--                           ^ meta.other-name.sql
+--                             ^^^^ keyword.operator.comparison.sql
+--                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                    ^^ keyword.operator.comparison.sql
+--                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DELIMITER statements
 -- ----------------------------------------------------------------------------
@@ -18999,6 +19111,20 @@ EXECUTE stmt USING @a , @b ;
 --                    ^ punctuation.separator.sequence.sql
 --                      ^ variable.other.sql punctuation.definition.variable.sql
 --                       ^ variable.other.sql
+
+-- EXECUTE IMMEDIATE <sql statement string> (MariaDB)
+EXECUTE IMMEDIATE 'SELECT 1';
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.string
+--                ^^^^^^^^^^ meta.statement.execute.sql meta.string.sql
+--                          ^ - meta.statement - meta.string
+-- ^^^^ keyword.other.verb.sql
+--      ^^^^^^^^^ keyword.other.sql
+--                ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                 ^^^^^^ string.quoted.single.sql
+--                        ^ string.quoted.single.sql
+--                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- EXPLAIN statements
@@ -25570,6 +25696,26 @@ SELECT * FROM t FOR SYSTEM_TIME AS OF NOW() - INTERVAL 1 DAY, u FOR SYSTEM_TIME 
 --                                                                                                     ^ meta.table-name.sql
 --                                                                                                      ^ punctuation.terminator.statement.sql
 
+-- SELECT * FROM <table> FOR SYSTEM_TIME AS OF { TIMESTAMP <timestamp> | TRANSACTION <integer> } (MariaDB)
+SELECT * FROM t FOR SYSTEM_TIME AS OF TIMESTAMP '2020-01-01';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                              ^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql
+--                                                          ^ - meta.statement - meta.string
+-- ^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^ keyword.other.sql
+--                  ^^^^^^^^^^^ keyword.other.sql
+--                              ^^ keyword.operator.assignment.as.sql
+--                                 ^^ keyword.operator.comparison.sql
+--                                    ^^^^^^^^^ storage.type.sql
+--                                              ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                               ^^^^^^^^^^ string.quoted.single.sql
+--                                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                          ^ punctuation.terminator.statement.sql
+
 -- SELECT DISTINCTROW <string> <string> * <integer> , * , <string> * <column name> FROM <table name> WHERE <column name> = <integer> * <column name> ;
 SELECT DISTINCTROW 'a' 'b' * 2, *, "c" * d FROM t WHERE e = 2 * f;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
@@ -26202,6 +26348,79 @@ SELECT * FROM t WINDOW w AS (ORDER BY a);
 --                                    ^ meta.column-name.sql
 --                                     ^ punctuation.section.group.end.sql
 --                                      ^ punctuation.terminator.statement.sql
+
+-- <select statement> ... ORDER BY <expression> FETCH NEXT <n> ROWS WITH TIES (MariaDB)
+SELECT a FROM t ORDER BY a FETCH NEXT 1 ROWS WITH TIES;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause.with
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                           ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
+--                                                    ^ - meta.statement - meta.clause.with
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^^ keyword.other.sql
+--                       ^ meta.column-name.sql
+--                         ^^^^^ keyword.other.sql
+--                               ^^^^ keyword.other.sql
+--                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^^^^ keyword.other.sql
+--                                                ^^^^ storage.modifier.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- <select statement> ... OFFSET <n> ROWS FETCH FIRST <n> ROWS ONLY (MariaDB)
+SELECT a FROM t OFFSET 5 ROWS FETCH FIRST 10 ROWS ONLY;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                    ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^^ keyword.other.sql
+--                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^^^^ keyword.other.sql
+--                            ^^^^^ keyword.other.sql
+--                                  ^^^^^ keyword.other.sql
+--                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                           ^^^^ keyword.other.sql
+--                                                ^^^^ storage.modifier.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
+-- SELECT PERCENTILE_CONT ( <fraction> ) WITHIN GROUP ( ORDER BY <expression> ) OVER () (MariaDB)
+SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY a) OVER () FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                    ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                       ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                   ^^^^^^ meta.statement.select.sql - meta.group
+--                                                         ^^ meta.statement.select.sql meta.group.sql
+--                                                           ^^^^^^^ meta.statement.select.sql - meta.group
+--                                                                  ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^^^^^ support.function.aggregate.sql
+--                    ^ punctuation.section.arguments.begin.sql
+--                     ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                      ^ meta.number.float.decimal.sql constant.numeric.value.sql punctuation.separator.decimal.sql
+--                       ^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                        ^ punctuation.section.arguments.end.sql
+--                          ^^^^^^ keyword.other.sql
+--                                 ^^^^^ keyword.other.sql
+--                                       ^ punctuation.section.group.begin.sql
+--                                        ^^^^^ keyword.other.sql
+--                                              ^^ keyword.other.sql
+--                                                 ^ meta.column-name.sql
+--                                                  ^ punctuation.section.group.end.sql
+--                                                    ^^^^ keyword.other.sql
+--                                                         ^ punctuation.section.group.begin.sql
+--                                                          ^ punctuation.section.group.end.sql
+--                                                            ^^^^ keyword.other.sql
+--                                                                 ^ meta.table-name.sql
+--                                                                  ^ punctuation.terminator.statement.sql
 
 -- SELECT <window function> OVER ( <frame clause> ), ... WINDOW <window definition> [ , ... ]
 SELECT SUM(a) OVER (ORDER BY b ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), AVG(a) OVER w1 FROM t WINDOW w1 AS (PARTITION BY c RANGE UNBOUNDED PRECEDING), w2 AS (w1 ORDER BY d);
@@ -30946,6 +31165,35 @@ CREATE TABLE t (a text FULLTEXT);
 --             ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 --                              ^ - meta.statement - meta.table - meta.group
 --                     ^^^^^^^^ keyword.other.sql
+
+-- UPDATE <table> FOR PORTION OF <period> FROM <from> TO <to> SET <assignment> (MariaDB)
+UPDATE t FOR PORTION OF p FROM '2000-01-01' TO '2001-01-01' SET a = 1;
+-- <- meta.statement.update.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.string
+--                             ^^^^^^^^^^^^ meta.statement.update.sql meta.string.sql
+--                                         ^^^^ meta.statement.update.sql - meta.string
+--                                             ^^^^^^^^^^^^ meta.statement.update.sql meta.string.sql
+--                                                         ^^^^^^^^^^ meta.statement.update.sql - meta.string
+--                                                                   ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^ meta.table-name.sql
+--       ^^^ keyword.other.sql
+--           ^^^^^^^ keyword.other.sql
+--                   ^^ keyword.other.sql
+--                      ^ meta.other-name.sql
+--                        ^^^^ keyword.operator.comparison.sql
+--                             ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                              ^^^^^^^^^^ string.quoted.single.sql
+--                                        ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                          ^^ keyword.operator.comparison.sql
+--                                             ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                              ^^^^^^^^^^ string.quoted.single.sql
+--                                                        ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                          ^^^ keyword.other.verb.sql
+--                                                              ^ meta.column-name.sql
+--                                                                ^ keyword.operator.assignment.sql
+--                                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- USE statements
