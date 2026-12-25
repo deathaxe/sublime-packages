@@ -8812,11 +8812,6 @@ contexts:
     # <system versioning option> ::= SYSTEM_VERSIONING = ON [ ( HISTORY_TABLE = <schema name> .
     #   <table name> [ , DATA_CONSISTENCY_CHECK = { ON | OFF } ] ... ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-table-transact-sql
-    - match: \b(?i:system_versioning)\b
-      scope: variable.parameter.sql
-      push:
-        - tsql-maybe-with-group-assignment
-        - maybe-equals-assignment-operator
     - match: \b(?i:history_table)\b
       scope: variable.parameter.sql
       push: tsql-maybe-history-table-value
