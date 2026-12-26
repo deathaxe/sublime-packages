@@ -21,6 +21,8 @@ contexts:
 
   dml-statement:
     - meta_prepend: true
+    # (BEGIN TRANSACTION before the BEGIN of batches)
+    - include: cql-transaction-statement
     - include: cql-batch-statement
     - include: cql-copy-statement
 
@@ -271,6 +273,13 @@ contexts:
     - match: \b(?i:batch)\b
       scope: keyword.other.cql
       pop: 1
+    # see <transaction statement>, split over lines: not a batch after all
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.noun.sql
+      pop: 4
+      push:
+        - transaction-meta
+        - cql-inside-transaction-statement
     - include: else-pop
 
 ###[ DML COPY STATEMENTS ]#####################################################
@@ -302,6 +311,65 @@ contexts:
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
+
+###[ DML TRANSACTION STATEMENTS ]##############################################
+
+  cql-transaction-statement:
+    # <transaction statement> ::= BEGIN TRANSACTION [ <let statement> ; ... ]
+    #   [ <select statement> ; | SELECT <row reference> [ , ... ] ; ]
+    #   [ IF <condition> [ AND <condition> ... ] THEN <modification statement> ; ...
+    #     [ ELSE IF <condition> ... THEN <modification statement> ; ... ] ...
+    #     [ ELSE <modification statement> ; ... ] END IF ]
+    #   [ <modification statement> ; ... ] COMMIT TRANSACTION
+    # <row reference> ::= <variable name> [ . <column name> ]
+    # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/transactions.adoc
+    - match: \b(?i:(begin)\s+(transaction))\b
+      captures:
+        1: keyword.other.verb.sql
+        2: keyword.other.noun.sql
+      set:
+        - transaction-meta
+        - cql-inside-transaction-statement
+
+  cql-inside-transaction-statement:
+    # see <transaction statement>; the statements inside are terminated
+    - match: \b(?i:commit)\b
+      scope: keyword.other.verb.sql
+      push: cql-transaction-end
+    - include: statement-terminators
+    - match: (?=\S)
+      push: cql-transaction-statement-list-item
+
+  cql-transaction-end:
+    # see <transaction statement>: COMMIT TRANSACTION (ends the transaction statement)
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.noun.sql
+      pop: 2
+    - match: (?=\S)
+      pop: 2
+
+  cql-transaction-statement-list-item:
+    # a statement of a transaction (ELSE and END IF follow the statements of a branch)
+    - include: cql-let-statement
+    - include: if-statement
+    - include: psm-control-statement
+    - include: statement-list-item
+
+  cql-let-statement:
+    # <let statement> ::= LET <variable name> = ( <select statement> )
+    # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/transactions.adoc
+    - match: \b(?i:let)\b
+      scope: keyword.declaration.sql
+      set:
+        - cql-inside-let-statement
+        - expect-variable-name
+
+  cql-inside-let-statement:
+    # see <let statement>
+    - meta_scope: meta.statement.declare.sql
+    - include: pop-before-statement-end
+    - include: assignment-operators
+    - include: expressions
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 

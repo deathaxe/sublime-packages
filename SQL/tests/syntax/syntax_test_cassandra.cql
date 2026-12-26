@@ -1110,6 +1110,283 @@ BEGIN BATCH a APPLY BATCH; SELECT 1;
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- BEGIN statements
+-- ----------------------------------------------------------------------------
+
+-- BEGIN TRANSACTION [ <let statement> ; ... ] [ <select statement> ; ] [ <conditional statement> ]
+--   [ <modification statement> ; ... ] COMMIT TRANSACTION
+BEGIN TRANSACTION
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
+  LET row1 = (SELECT balance, status FROM accounts WHERE id = ?);
+-- <- meta.statement.transaction.sql - meta.statement.declare
+--^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.declare.sql - meta.group
+--           ^ meta.statement.transaction.sql meta.statement.declare.sql meta.group.sql - meta.statement.select
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.declare.sql meta.group.sql meta.statement.select.sql
+--                                                             ^ meta.statement.transaction.sql meta.statement.declare.sql meta.group.sql - meta.statement.select
+--                                                              ^ meta.statement.transaction.sql - meta.statement.declare - meta.group
+--^^^ keyword.declaration.sql
+--    ^^^^ variable.other.sql
+--         ^ keyword.operator.assignment.sql
+--           ^ punctuation.section.group.begin.sql
+--            ^^^^^^ keyword.other.verb.sql
+--                   ^^^^^^^ meta.column-name.sql
+--                          ^ punctuation.separator.sequence.sql
+--                            ^^^^^^ meta.column-name.sql
+--                                   ^^^^ keyword.other.sql
+--                                        ^^^^^^^^ meta.table-name.sql
+--                                                 ^^^^^ keyword.other.sql
+--                                                       ^^ meta.column-name.sql
+--                                                          ^ keyword.operator.comparison.sql
+--                                                            ^ variable.parameter.sql
+--                                                             ^ punctuation.section.group.end.sql
+--                                                              ^ punctuation.terminator.statement.sql
+  SELECT row1.balance, row1.status;
+-- <- meta.statement.transaction.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.select.sql - meta.statement.declare
+--                                ^ meta.statement.transaction.sql - meta.statement.select - meta.statement.declare
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^ meta.table-name.sql
+--           ^ punctuation.accessor.dot.sql
+--            ^^^^^^^ meta.column-name.sql
+--                   ^ punctuation.separator.sequence.sql
+--                     ^^^^ meta.table-name.sql
+--                         ^ punctuation.accessor.dot.sql
+--                          ^^^^^^ meta.column-name.sql
+--                                ^ punctuation.terminator.statement.sql
+  IF row1.balance >= 100 AND row1.status IS NOT NULL THEN
+-- <- meta.statement.transaction.sql - meta.statement.conditional.if
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.conditional.if.sql
+--^^ keyword.control.conditional.if.sql
+--   ^^^^ meta.table-name.sql
+--       ^ punctuation.accessor.dot.sql
+--        ^^^^^^^ meta.column-name.sql
+--                ^^ keyword.operator.comparison.sql
+--                   ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                       ^^^ keyword.operator.logical.sql
+--                           ^^^^ meta.table-name.sql
+--                               ^ punctuation.accessor.dot.sql
+--                                ^^^^^^ meta.column-name.sql
+--                                       ^^ keyword.operator.comparison.sql
+--                                          ^^^ keyword.operator.logical.sql
+--                                              ^^^^ constant.language.null.sql
+--                                                   ^^^^ keyword.control.conditional.then.sql
+    UPDATE accounts SET balance = balance - 100 WHERE id = ?;
+-- <- meta.statement.transaction.sql - meta.statement.update
+--^^ meta.statement.transaction.sql - meta.statement.update
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.update.sql
+--                                                          ^ meta.statement.transaction.sql - meta.statement.update
+--  ^^^^^^ keyword.other.verb.sql
+--         ^^^^^^^^ meta.table-name.sql
+--                  ^^^ keyword.other.verb.sql
+--                      ^^^^^^^ meta.column-name.sql
+--                              ^ keyword.operator.assignment.sql
+--                                ^^^^^^^ meta.column-name.sql
+--                                        ^ keyword.operator.arithmetic.sql
+--                                          ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                              ^^^^^ keyword.other.sql
+--                                                    ^^ meta.column-name.sql
+--                                                       ^ keyword.operator.comparison.sql
+--                                                         ^ variable.parameter.sql
+--                                                          ^ punctuation.terminator.statement.sql
+  ELSE IF row1.balance < 0 THEN
+-- <- meta.statement.transaction.sql - meta.statement.conditional.else
+--^^^^ meta.statement.transaction.sql meta.statement.conditional.else.sql
+--    ^ meta.statement.transaction.sql - meta.statement.conditional.else - meta.statement.conditional.if
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.conditional.if.sql
+--^^^^ keyword.control.conditional.else.sql
+--     ^^ keyword.control.conditional.if.sql
+--        ^^^^ meta.table-name.sql
+--            ^ punctuation.accessor.dot.sql
+--             ^^^^^^^ meta.column-name.sql
+--                     ^ keyword.operator.comparison.sql
+--                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^^^^ keyword.control.conditional.then.sql
+    DELETE FROM accounts WHERE id = ?;
+-- <- meta.statement.transaction.sql - meta.statement.delete
+--^^ meta.statement.transaction.sql - meta.statement.delete
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.delete.sql
+--                                   ^ meta.statement.transaction.sql - meta.statement.delete
+--  ^^^^^^ keyword.other.verb.sql
+--         ^^^^ keyword.other.sql
+--              ^^^^^^^^ meta.table-name.sql
+--                       ^^^^^ keyword.other.sql
+--                             ^^ meta.column-name.sql
+--                                ^ keyword.operator.comparison.sql
+--                                  ^ variable.parameter.sql
+--                                   ^ punctuation.terminator.statement.sql
+  ELSE
+-- <- meta.statement.transaction.sql - meta.statement.conditional.else
+--^^^^ meta.statement.transaction.sql meta.statement.conditional.else.sql
+--^^^^ keyword.control.conditional.else.sql
+    INSERT INTO accounts (id) VALUES (?);
+-- <- meta.statement.transaction.sql - meta.statement.insert
+--^^ meta.statement.transaction.sql - meta.statement.insert
+--  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.insert.sql - meta.group
+--                       ^^^^ meta.statement.transaction.sql meta.statement.insert.sql meta.group.sql
+--                           ^^^^^^^^ meta.statement.transaction.sql meta.statement.insert.sql - meta.group
+--                                   ^^^ meta.statement.transaction.sql meta.statement.insert.sql meta.group.sql
+--                                      ^ meta.statement.transaction.sql - meta.statement.insert - meta.group
+--  ^^^^^^ keyword.other.verb.sql
+--         ^^^^ keyword.other.sql
+--              ^^^^^^^^ meta.table-name.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^^ meta.column-name.sql
+--                          ^ punctuation.section.group.end.sql
+--                            ^^^^^^ keyword.other.sql
+--                                   ^ punctuation.section.group.begin.sql
+--                                    ^ variable.parameter.sql
+--                                     ^ punctuation.section.group.end.sql
+--                                      ^ punctuation.terminator.statement.sql
+  END IF
+-- <- meta.statement.transaction.sql
+--^^^^^^ meta.statement.transaction.sql
+--^^^ keyword.control.conditional.endif.sql
+--    ^^ keyword.control.conditional.endif.sql
+  UPDATE accounts SET balance = 0 WHERE id = ?;
+-- <- meta.statement.transaction.sql - meta.statement.update
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.update.sql
+--                                            ^ meta.statement.transaction.sql - meta.statement.update
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^ meta.table-name.sql
+--                ^^^ keyword.other.verb.sql
+--                    ^^^^^^^ meta.column-name.sql
+--                            ^ keyword.operator.assignment.sql
+--                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                ^^^^^ keyword.other.sql
+--                                      ^^ meta.column-name.sql
+--                                         ^ keyword.operator.comparison.sql
+--                                           ^ variable.parameter.sql
+--                                            ^ punctuation.terminator.statement.sql
+COMMIT TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- the statement behind the transaction
+SELECT * FROM accounts;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.transaction
+--                    ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^^^^^^^^ meta.table-name.sql
+--                    ^ punctuation.terminator.statement.sql
+
+-- BEGIN TRANSACTION ... COMMIT TRANSACTION (split over lines)
+BEGIN
+-- <- meta.statement.batch.sql keyword.other.verb.sql
+--^^^ meta.statement.batch.sql
+--^^^ keyword.other.verb.sql
+TRANSACTION
+-- <- meta.statement.transaction.sql keyword.other.noun.sql
+--^^^^^^^^^ meta.statement.transaction.sql - meta.statement.batch
+--^^^^^^^^^ keyword.other.noun.sql
+  SELECT * FROM t WHERE k = 1;
+-- <- meta.statement.transaction.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.select.sql - meta.statement.batch
+--                           ^ meta.statement.transaction.sql - meta.statement.select - meta.statement.batch
+--^^^^^^ keyword.other.verb.sql
+--       ^ constant.other.wildcard.asterisk.sql
+--         ^^^^ keyword.other.sql
+--              ^ meta.table-name.sql
+--                ^^^^^ keyword.other.sql
+--                      ^ meta.column-name.sql
+--                        ^ keyword.operator.comparison.sql
+--                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                           ^ punctuation.terminator.statement.sql
+COMMIT
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^ meta.statement.transaction.sql
+--^^^^ keyword.other.verb.sql
+TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.noun.sql
+--^^^^^^^^^ meta.statement.transaction.sql - meta.statement.batch
+--         ^ - meta.statement
+--^^^^^^^^^ keyword.other.noun.sql
+--         ^ punctuation.terminator.statement.sql
+
+-- BEGIN TRANSACTION ... COMMIT (incomplete, ends the transaction statement)
+BEGIN TRANSACTION
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
+  UPDATE t SET v = 1 WHERE k = 1;
+-- <- meta.statement.transaction.sql - meta.statement.update
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.update.sql
+--                              ^ meta.statement.transaction.sql - meta.statement.update
+--^^^^^^ keyword.other.verb.sql
+--       ^ meta.table-name.sql
+--         ^^^ keyword.other.verb.sql
+--             ^ meta.column-name.sql
+--               ^ keyword.operator.assignment.sql
+--                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                   ^^^^^ keyword.other.sql
+--                         ^ meta.column-name.sql
+--                           ^ keyword.operator.comparison.sql
+--                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^ punctuation.terminator.statement.sql
+COMMIT;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^ meta.statement.transaction.sql
+--    ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--    ^ punctuation.terminator.statement.sql
+SELECT * FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.transaction
+--             ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- COMMIT TRANSACTION without terminator ends the statement
+BEGIN TRANSACTION
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
+  UPDATE t SET v = 1 WHERE k = 1;
+-- <- meta.statement.transaction.sql - meta.statement.update
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.update.sql
+--                              ^ meta.statement.transaction.sql - meta.statement.update
+--^^^^^^ keyword.other.verb.sql
+--       ^ meta.table-name.sql
+--         ^^^ keyword.other.verb.sql
+--             ^ meta.column-name.sql
+--               ^ keyword.operator.assignment.sql
+--                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                   ^^^^^ keyword.other.sql
+--                         ^ meta.column-name.sql
+--                           ^ keyword.operator.comparison.sql
+--                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^ punctuation.terminator.statement.sql
+COMMIT TRANSACTION
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
+SELECT * FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+--             ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ constant.other.wildcard.asterisk.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CONNECT statements
 -- ----------------------------------------------------------------------------
 
