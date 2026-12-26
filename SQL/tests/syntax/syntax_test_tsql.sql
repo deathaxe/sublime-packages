@@ -4138,10 +4138,10 @@ ALTER PROC CreateOrAlterDemo
 AS
 -- <- meta.statement.alter.sql meta.function.sql keyword.operator.assignment.as.sql
 BEGIN
--- <- meta.statement.alter.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.alter.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.alter.sql meta.function.body.sql meta.block.sql
 END
--- <- meta.statement.alter.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.alter.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.alter.sql meta.function.body.sql meta.block.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement.alter - meta.function
@@ -4717,10 +4717,10 @@ BEGIN
 --        ^^^^^^^ meta.block.sql meta.statement.alter.sql meta.role.sql - meta.clause.with
 --               ^^^^^^^^^^^^^ meta.block.sql meta.statement.alter.sql meta.role.sql meta.clause.with.sql
 END;
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement - meta.clause.with
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement - meta.clause.with
 --^ meta.block.sql - meta.statement - meta.clause.with
 -- ^ - meta.statement - meta.block
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- ALTER ROLE <role name> ADD MEMBER <database principal> ;
@@ -8898,9 +8898,9 @@ BACKUP SYMMETRIC KEY k TO FILE = 'f' ENCRYPTION BY PASSWORD = 'p';
 
 -- <try catch statement> ::= BEGIN TRY <sql statement> END TRY BEGIN CATCH <sql statement> END CATCH
 BEGIN TRY
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^ keyword.control.exception.tsql
     -- Generate divide-by-zero error.
     SELECT 1/0;
@@ -8914,14 +8914,14 @@ BEGIN TRY
 --           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --            ^ punctuation.terminator.statement.sql
 END TRY
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^^^^^ meta.block.sql - meta.statement
---^ keyword.control.exception.sql
+--^ keyword.other.verb.end.sql
 --  ^^^ keyword.control.exception.tsql
 BEGIN CATCH
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^^^ keyword.control.exception.tsql
     -- Execute error retrieval routine.
     EXECUTE usp_GetErrorInfo;
@@ -8933,17 +8933,17 @@ BEGIN CATCH
 --          ^^^^^^^^^^^^^^^^ meta.procedure-name.sql
 --                          ^ punctuation.terminator.statement.sql
 END CATCH;
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
 --       ^ - meta.statement - meta.block
---^ keyword.control.exception.sql
+--^ keyword.other.verb.end.sql
 --  ^^^^^ keyword.control.exception.tsql
 --       ^ punctuation.terminator.statement.sql
 
 -- <begin end block> ::= BEGIN ( <query expression> ) UNION ( <query expression> )
 --   ORDER BY <column name> ; END
 BEGIN (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END;
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement - meta.group
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement - meta.group
 --^^^^ meta.block.sql - meta.statement - meta.group
 --    ^ meta.block.sql meta.group.sql - meta.statement
 --     ^^^^^^^^^^^^^^^ meta.block.sql meta.group.sql meta.statement.select.sql
@@ -8954,7 +8954,7 @@ BEGIN (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END;
 --                                            ^ meta.block.sql meta.group.sql - meta.statement
 --                                             ^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement - meta.group
 --                                                             ^ - meta.statement - meta.block
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^ punctuation.section.group.begin.sql
 --     ^^^^^^ keyword.other.verb.sql
 --            ^ meta.column-name.sql
@@ -8972,13 +8972,13 @@ BEGIN (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END;
 --                                                    ^^ keyword.other.sql
 --                                                       ^ meta.column-name.sql
 --                                                        ^ punctuation.terminator.statement.sql
---                                                          ^^^ keyword.control.flow.end.sql
+--                                                          ^^^ keyword.other.verb.end.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
 -- <try catch statement> ::= BEGIN TRY ( <query expression> ) UNION ( <query expression> )
 --   ORDER BY <column name> ; END TRY BEGIN CATCH END CATCH
 BEGIN TRY (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END TRY BEGIN CATCH END CATCH;
--- <- meta.block.sql keyword.control.exception.sql - meta.statement - meta.group
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement - meta.group
 --^^^^^^^^ meta.block.sql - meta.statement - meta.group
 --        ^ meta.block.sql meta.group.sql - meta.statement
 --         ^^^^^^^^^^^^^^^ meta.block.sql meta.group.sql meta.statement.select.sql
@@ -8991,7 +8991,7 @@ BEGIN TRY (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END TRY BEGIN CA
 --                                                                     ^ - meta.statement - meta.block
 --                                                                      ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                                                                                           ^ - meta.statement - meta.block
---^^^ keyword.control.exception.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^ keyword.control.exception.tsql
 --        ^ punctuation.section.group.begin.sql
 --         ^^^^^^ keyword.other.verb.sql
@@ -9010,40 +9010,40 @@ BEGIN TRY (SELECT a FROM t) UNION (SELECT b FROM u) ORDER BY a; END TRY BEGIN CA
 --                                                        ^^ keyword.other.sql
 --                                                           ^ meta.column-name.sql
 --                                                            ^ punctuation.terminator.statement.sql
---                                                              ^^^ keyword.control.exception.sql
+--                                                              ^^^ keyword.other.verb.end.sql
 --                                                                  ^^^ keyword.control.exception.tsql
---                                                                      ^^^^^ keyword.control.exception.sql
+--                                                                      ^^^^^ keyword.other.verb.begin.sql
 --                                                                            ^^^^^ keyword.control.exception.tsql
---                                                                                  ^^^ keyword.control.exception.sql
+--                                                                                  ^^^ keyword.other.verb.end.sql
 --                                                                                      ^^^^^ keyword.control.exception.tsql
 --                                                                                           ^ punctuation.terminator.statement.sql
 
 -- <try catch statement> ::= BEGIN TRY <sql statement> END TRY BEGIN CATCH END CATCH (empty CATCH)
 BEGIN TRY SELECT 1; END TRY BEGIN CATCH END CATCH;
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^^^^^ meta.block.sql - meta.statement
 --        ^^^^^^^^ meta.block.sql meta.statement.select.sql
 --                ^^^^^^^^^ meta.block.sql - meta.statement
 --                         ^ - meta.statement - meta.block
 --                          ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                                               ^ - meta.statement - meta.block
---^^^ keyword.control.exception.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^ keyword.control.exception.tsql
 --        ^^^^^^ keyword.other.verb.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^ punctuation.terminator.statement.sql
---                  ^^^ keyword.control.exception.sql
+--                  ^^^ keyword.other.verb.end.sql
 --                      ^^^ keyword.control.exception.tsql
---                          ^^^^^ keyword.control.exception.sql
+--                          ^^^^^ keyword.other.verb.begin.sql
 --                                ^^^^^ keyword.control.exception.tsql
---                                      ^^^ keyword.control.exception.sql
+--                                      ^^^ keyword.other.verb.end.sql
 --                                          ^^^^^ keyword.control.exception.tsql
 --                                               ^ punctuation.terminator.statement.sql
 
 -- <begin end block> ::= BEGIN <sql statement> ... END
 BEGIN
 --^^^ meta.block.sql
--- <- meta.block.sql keyword.control.flow.begin
+-- <- meta.block.sql keyword.other.verb.begin.sql
 
 -- WAITFOR DELAY '<time to pass>' ;
     WAITFOR DELAY '02:00';
@@ -9066,14 +9066,14 @@ BEGIN
 END;
 --^ meta.block.sql
 -- ^ - meta.block.sql
--- <- meta.block.sql keyword.control.flow.end.sql
---^ keyword.control.flow.end.sql
+-- <- meta.block.sql keyword.other.verb.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- <begin end block> ::= BEGIN <sql statement> ... END
 BEGIN
 --^^^ meta.block.sql
--- <- meta.block.sql keyword.control.flow.begin
+-- <- meta.block.sql keyword.other.verb.begin.sql
 
 -- WAITFOR TIME '<time to execute>' ;
     WAITFOR TIME '22:20';
@@ -9096,8 +9096,8 @@ BEGIN
 END;
 --^ meta.block.sql
 -- ^ - meta.block.sql
--- <- meta.block.sql keyword.control.flow.end.sql
---^ keyword.control.flow.end.sql
+-- <- meta.block.sql keyword.other.verb.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- BEGIN TRAN ;
@@ -9192,9 +9192,9 @@ BEGIN DISTRIBUTED
 
 -- BEGIN TRY <sql statement> END TRY BEGIN CATCH <sql statement> END CATCH
 BEGIN TRY
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^ keyword.control.exception.tsql
     SELECT 1;
 -- <- meta.block.sql - meta.statement
@@ -9205,14 +9205,14 @@ BEGIN TRY
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
 END TRY
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^^^^^ meta.block.sql - meta.statement
---^ keyword.control.exception.sql
+--^ keyword.other.verb.end.sql
 --  ^^^ keyword.control.exception.tsql
 BEGIN CATCH
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^^^ keyword.control.exception.tsql
     SELECT 2;
 -- <- meta.block.sql - meta.statement
@@ -9223,16 +9223,16 @@ BEGIN CATCH
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
 END CATCH
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
---^ keyword.control.exception.sql
+--^ keyword.other.verb.end.sql
 --  ^^^^^ keyword.control.exception.tsql
 
 -- <begin end block> ::= BEGIN <sql statement> (missing END, ends before GO)
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
     SELECT 1;
 -- <- meta.block.sql - meta.statement
 --^^ meta.block.sql - meta.statement
@@ -9243,9 +9243,9 @@ GO
 
 -- <try catch statement> ::= BEGIN TRY <sql statement> (missing END TRY, ends before GO)
 BEGIN TRY
--- <- meta.block.sql keyword.control.exception.sql
+-- <- meta.block.sql keyword.other.verb.begin.sql
 --^^^^^^^ meta.block.sql
---^^^ keyword.control.exception.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^ keyword.control.exception.tsql
     SELECT 1;
 -- <- meta.block.sql - meta.statement
@@ -9257,20 +9257,20 @@ GO
 
 -- END TRY (without BEGIN TRY)
 END TRY
--- <- keyword.control.exception.sql - meta.block
+-- <- keyword.other.verb.end.sql - meta.block
 --^^^^^ - meta.block
---^ keyword.control.exception.sql
+--^ keyword.other.verb.end.sql
 --  ^^^ keyword.control.exception.tsql
 
 -- END TRY <query expression> ; (unmatched END TRY, bracket starts a query)
 END TRY (SELECT 1);
--- <- keyword.control.exception.sql - meta.statement - meta.group - meta.block
+-- <- keyword.other.verb.end.sql - meta.statement - meta.group - meta.block
 --^^^^^^ - meta.statement - meta.group - meta.block
 --      ^ meta.group.sql - meta.statement
 --       ^^^^^^^^ meta.group.sql meta.statement.select.sql
 --               ^ meta.group.sql - meta.statement
 --                ^ - meta.statement - meta.group
---^ keyword.control.exception.sql
+--^ keyword.other.verb.end.sql
 --  ^^^ keyword.control.exception.tsql
 --      ^ punctuation.section.group.begin.sql
 --       ^^^^^^ keyword.other.verb.sql
@@ -9281,22 +9281,22 @@ END TRY (SELECT 1);
 -- BEGIN TRY <sql statement> END TRY BEGIN CATCH <sql statement> END CATCH
 -- (statements without terminator before END TRY | CATCH)
 BEGIN TRY RETURN END TRY BEGIN CATCH RETURN END CATCH; SELECT 1;
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                      ^ - meta.statement - meta.block
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
 --                                                   ^^ - meta.statement - meta.block
 --                                                     ^^^^^^^^ meta.statement.select.sql - meta.block
 --                                                             ^ - meta.statement
---^^^ keyword.control.exception.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^ keyword.control.exception.tsql
 --        ^^^^^^ keyword.control.flow.return.sql
---               ^^^ keyword.control.exception.sql
+--               ^^^ keyword.other.verb.end.sql
 --                   ^^^ keyword.control.exception.tsql
---                       ^^^^^ keyword.control.exception.sql
+--                       ^^^^^ keyword.other.verb.begin.sql
 --                             ^^^^^ keyword.control.exception.tsql
 --                                   ^^^^^^ keyword.control.flow.return.sql
---                                          ^^^ keyword.control.exception.sql
+--                                          ^^^ keyword.other.verb.end.sql
 --                                              ^^^^^ keyword.control.exception.tsql
 --                                                   ^ punctuation.terminator.statement.sql
 --                                                     ^^^^^^ keyword.other.verb.sql
@@ -9306,9 +9306,9 @@ BEGIN TRY RETURN END TRY BEGIN CATCH RETURN END CATCH; SELECT 1;
 -- BEGIN TRY <sql statement> GO
 -- (GO ends a TRY block missing its END TRY)
 BEGIN TRY RETURN
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^^^^^^^^^^^ meta.block.sql - meta.statement
---^^^ keyword.control.exception.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^ keyword.control.exception.tsql
 --        ^^^^^^ keyword.control.flow.return.sql
 GO
@@ -9542,7 +9542,7 @@ BEGIN CONVERSATION TIMER (@h);
 
 -- BEGIN END CONVERSATION <conversation handle> WITH CLEANUP END
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
   END CONVERSATION @h WITH CLEANUP
 -- <- meta.block.sql - meta.statement
@@ -9551,19 +9551,19 @@ BEGIN
 --^^^ keyword.other.verb.sql - keyword.control
 --                         ^^^^^^^ storage.modifier.tsql
 END
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^ meta.block.sql - meta.statement
 
 -- BEGIN TRY END CONVERSATION <conversation handle> END TRY
 BEGIN TRY
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
   END CONVERSATION @h
 -- <- meta.block.sql - meta.statement
 --^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql
 --^^^ keyword.other.verb.sql
 END TRY
--- <- meta.block.sql keyword.control.exception.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^^^^^ meta.block.sql - meta.statement
 
 -- BEGIN WORK (vendor extension)
@@ -9577,28 +9577,28 @@ BEGIN WORK;
 
 -- BEGIN WORK within a block (vendor extension)
 BEGIN BEGIN WORK; COMMIT WORK; END;
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
 --    ^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --              ^^ meta.block.sql - meta.statement
 --                ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                           ^^^^^ meta.block.sql - meta.statement
 --                                ^ - meta.statement - meta.block
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
 --    ^^^^^ keyword.other.verb.sql
 --          ^^^^ keyword.other.noun.sql
 --              ^ punctuation.terminator.statement.sql
 --                ^^^^^^ keyword.other.verb.sql
 --                       ^^^^ keyword.other.noun.sql
 --                           ^ punctuation.terminator.statement.sql
---                             ^^^ keyword.control.flow.end.sql
+--                             ^^^ keyword.other.verb.end.sql
 --                                ^ punctuation.terminator.statement.sql
 
 -- BEGIN TRANSACTION <transaction name> (split over lines, no <begin end block>)
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
 TRANSACTION t;
 -- <- meta.statement.transaction.sql keyword.other.noun.sql
 --^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
@@ -9609,9 +9609,9 @@ TRANSACTION t;
 
 -- BEGIN DISTRIBUTED TRAN (split over lines)
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
 DISTRIBUTED TRAN;
 -- <- meta.statement.transaction.sql storage.modifier.tsql
 --^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
@@ -9631,9 +9631,9 @@ COMMIT TRAN;
 
 -- BEGIN TRANSACTION <transaction name> WITH MARK (split over lines)
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
 TRANSACTION t WITH MARK 'd';
 -- <- meta.statement.transaction.sql keyword.other.noun.sql - meta.clause.with
 --^^^^^^^^^^^^ meta.statement.transaction.sql - meta.clause.with - meta.block
@@ -13852,11 +13852,11 @@ CREATE FUNCTION dbo.f (@a INT) RETURNS INT AS BEGIN RETURN @a END
 --                             ^^^^^^^ keyword.other.sql
 --                                     ^^^ storage.type.sql
 --                                         ^^ keyword.operator.assignment.as.sql
---                                            ^^^^^ keyword.control.flow.begin.sql
+--                                            ^^^^^ keyword.other.verb.begin.sql
 --                                                  ^^^^^^ keyword.control.flow.return.sql
 --                                                         ^ variable.other.sql punctuation.definition.variable.sql
 --                                                          ^ variable.other.sql
---                                                            ^^^ keyword.control.flow.end.sql
+--                                                            ^^^ keyword.other.verb.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
@@ -13882,10 +13882,10 @@ CREATE OR ALTER FUNCTION f () RETURNS INT AS BEGIN RETURN 1 END
 --                            ^^^^^^^ keyword.other.sql
 --                                    ^^^ storage.type.sql
 --                                        ^^ keyword.operator.assignment.as.sql
---                                           ^^^^^ keyword.control.flow.begin.sql
+--                                           ^^^^^ keyword.other.verb.begin.sql
 --                                                 ^^^^^^ keyword.control.flow.return.sql
 --                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                          ^^^ keyword.control.flow.end.sql
+--                                                          ^^^ keyword.other.verb.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
@@ -13930,10 +13930,10 @@ CREATE FUNCTION f (@a INT = 0, @b INT NULL, @c AS dbo.tt READONLY) RETURNS INT A
 --                                                                 ^^^^^^^ keyword.other.sql
 --                                                                         ^^^ storage.type.sql
 --                                                                             ^^ keyword.operator.assignment.as.sql
---                                                                                ^^^^^ keyword.control.flow.begin.sql
+--                                                                                ^^^^^ keyword.other.verb.begin.sql
 --                                                                                      ^^^^^^ keyword.control.flow.return.sql
 --                                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                               ^^^ keyword.control.flow.end.sql
+--                                                                                               ^^^ keyword.other.verb.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
@@ -13969,9 +13969,9 @@ CREATE FUNCTION f () RETURNS @t TABLE (a INT) WITH SCHEMABINDING AS BEGIN RETURN
 --                                            ^^^^ keyword.other.sql
 --                                                 ^^^^^^^^^^^^^ storage.modifier.tsql
 --                                                               ^^ keyword.operator.assignment.as.sql
---                                                                  ^^^^^ keyword.control.flow.begin.sql
+--                                                                  ^^^^^ keyword.other.verb.begin.sql
 --                                                                        ^^^^^^ keyword.control.flow.return.sql
---                                                                               ^^^ keyword.control.flow.end.sql
+--                                                                               ^^^ keyword.other.verb.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
@@ -15399,7 +15399,7 @@ CREATE OR ALTER PROC CreateOrAlterDemo
 AS
 -- <- meta.statement.create.sql meta.function.sql keyword.operator.assignment.as.sql
 BEGIN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
    SELECT TOP (@Count) * FROM [dbo].[CountryInfoNew]
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
@@ -15425,7 +15425,7 @@ BEGIN
 --                                                 ^ punctuation.definition.identifier.end
 
 END
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 GO
 -- <- keyword.control.flow.go
@@ -15832,9 +15832,9 @@ CREATE PROCEDURE p @x INT
 AS
 -- <- meta.statement.create.sql meta.function.sql keyword.operator.assignment.as.sql
 BEGIN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
     SELECT @x;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
@@ -15845,9 +15845,9 @@ BEGIN
 --          ^ variable.other.sql
 --           ^ punctuation.terminator.statement.sql
 END
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
@@ -15863,8 +15863,8 @@ CREATE PROCEDURE p AS BEGIN SELECT 1 END; SELECT 2
 --                                   ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
 --                                      ^^ meta.statement.create.sql meta.function.body.sql - meta.block - meta.statement.select
 --                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql - meta.block
---                    ^^^^^ keyword.control.flow.begin.sql
---                                   ^^^ keyword.control.flow.end.sql
+--                    ^^^^^ keyword.other.verb.begin.sql
+--                                   ^^^ keyword.other.verb.end.sql
 --                                      ^ punctuation.terminator.statement.sql
 --                                        ^^^^^^ keyword.other.verb.sql
 SELECT 3
@@ -19198,10 +19198,10 @@ CREATE OR ALTER TRIGGER tr ON t WITH ENCRYPTION, EXECUTE AS OWNER INSTEAD OF DEL
 --                                                                                      ^^^ keyword.other.sql
 --                                                                                          ^^^^^^^^^^^ storage.modifier.tsql
 --                                                                                                      ^^ keyword.operator.assignment.as.sql
---                                                                                                         ^^^^^ keyword.control.flow.begin.sql
+--                                                                                                         ^^^^^ keyword.other.verb.begin.sql
 --                                                                                                               ^^^^^^ keyword.other.verb.sql
 --                                                                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                                        ^^^ keyword.control.flow.end.sql
+--                                                                                                                        ^^^ keyword.other.verb.end.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
 
@@ -19461,8 +19461,8 @@ CREATE TRIGGER tr ON t WITH NATIVE_COMPILATION, SCHEMABINDING AFTER INSERT AS BE
 --                                                            ^^^^^ keyword.other.sql
 --                                                                  ^^^^^^ keyword.other.verb.sql
 --                                                                         ^^ keyword.operator.assignment.as.sql
---                                                                            ^^^^^ keyword.control.flow.begin.sql
---                                                                                  ^^^^^^ keyword.control.flow.begin.sql
+--                                                                            ^^^^^ keyword.other.verb.begin.sql
+--                                                                                  ^^^^^^ keyword.other.sql
 --                                                                                         ^^^^ keyword.other.sql
 --                                                                                              ^ punctuation.section.group.begin.sql
 --                                                                                               ^^^^^^^^^^^ variable.parameter.sql
@@ -19481,7 +19481,7 @@ CREATE TRIGGER tr ON t WITH NATIVE_COMPILATION, SCHEMABINDING AFTER INSERT AS BE
 --                                                                                                                                                                 ^^^^^^ keyword.other.verb.sql
 --                                                                                                                                                                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                                                                         ^ punctuation.terminator.statement.sql
---                                                                                                                                                                           ^^^ keyword.control.flow.end.sql
+--                                                                                                                                                                           ^^^ keyword.other.verb.end.sql
 --                                                                                                                                                                              ^ punctuation.terminator.statement.sql
 GO
 -- <- keyword.control.flow.go.tsql - meta.statement
@@ -24365,8 +24365,8 @@ IF @FileExists = 0
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 BEGIN
 --^^^ meta.block.sql
--- <- meta.block.sql keyword.control.flow.begin.sql
---^^^ keyword.control.flow.begin.sql
+-- <- meta.block.sql keyword.other.verb.begin.sql
+--^^^ keyword.other.verb.begin.sql
 
 -- RAISERROR ( <msg str> , <severity> , <state> , <argument> )
     RAISERROR ('File "%s" does not exist', 16, -1, @FromFile)
@@ -24405,8 +24405,8 @@ BEGIN
 --          ^ meta.number.integer.decimal constant.numeric.value
 END
 --^ meta.block.sql
--- <- meta.block.sql keyword.control.flow.end.sql
---^ keyword.control.flow.end.sql
+-- <- meta.block.sql keyword.other.verb.end.sql
+--^ keyword.other.verb.end.sql
 
 -- EXECUTE <module name> ;
 EXECUTE p;
@@ -25141,7 +25141,7 @@ BEGIN
 --^^^^^^^^^ meta.block.sql - meta.statement
 --^^^^ keyword.control.flow.goto.tsql
 END
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^ meta.block.sql - meta.statement
 
 -- <statement> <label definition> <statement> (statements without terminators end before labels)
@@ -26761,7 +26761,7 @@ THEN
 
 -- BEGIN THEN ELSEIF UNTIL END (no T-SQL keywords in blocks either)
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
   THEN
 -- <- meta.block.sql - meta.statement
@@ -26776,7 +26776,7 @@ BEGIN
 --^^^^^ meta.block.sql - meta.statement
 --^^^^^ meta.column-name.sql - keyword.control
 END
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^ meta.block.sql - meta.statement
 
 -- IF <boolean expression> BEGIN <sql statement> END IF <boolean expression> <sql statement>
@@ -26792,14 +26792,14 @@ IF @a = 1 BEGIN SELECT 1; END IF @b = 2 SELECT 2;
 --                                      ^^^^^^^^ meta.statement.select.sql - meta.block - meta.statement.conditional
 --                                              ^ - meta.statement - meta.block
 --                        ^^^^^^ - keyword.control.conditional.endif
---                        ^^^ keyword.control.flow.end.sql
+--                        ^^^ keyword.other.verb.end.sql
 --                            ^^ keyword.control.conditional.if.sql
 END IF;
--- <- - meta.statement keyword.control.flow.end.sql - keyword.control.conditional.endif
+-- <- - meta.statement keyword.other.verb.end.sql - keyword.control.conditional.endif
 --^^ - meta.statement
 --  ^^ meta.statement.conditional.if.sql
 --    ^ - meta.statement
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 --  ^^ keyword.control.conditional.if.sql
 
 -- IF <boolean expression> BEGIN <sql statement> END ELSE BEGIN <sql statement> END
@@ -26819,17 +26819,17 @@ IF @a = 1 BEGIN SELECT 1; END ELSE BEGIN SELECT 2; END
 --  ^ variable.other.sql
 --    ^ keyword.operator.comparison.sql
 --      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---        ^^^^^ keyword.control.flow.begin.sql
+--        ^^^^^ keyword.other.verb.begin.sql
 --              ^^^^^^ keyword.other.verb.sql
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                      ^ punctuation.terminator.statement.sql
---                        ^^^ keyword.control.flow.end.sql
+--                        ^^^ keyword.other.verb.end.sql
 --                            ^^^^ keyword.control.conditional.else.sql
---                                 ^^^^^ keyword.control.flow.begin.sql
+--                                 ^^^^^ keyword.other.verb.begin.sql
 --                                       ^^^^^^ keyword.other.verb.sql
 --                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                               ^ punctuation.terminator.statement.sql
---                                                 ^^^ keyword.control.flow.end.sql
+--                                                 ^^^ keyword.other.verb.end.sql
 
 -- IF EXISTS ( <query> ) <print statement>
 IF EXISTS (SELECT 1 FROM t) PRINT 'x'
@@ -27150,7 +27150,7 @@ IF (@a > 0)
 --^ meta.statement.conditional.if.sql - meta.group
 -- ^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
     PRINT 'x';
 -- <- meta.block.sql - meta.statement
@@ -27159,7 +27159,7 @@ BEGIN
 --        ^^^ meta.block.sql meta.statement.print.sql meta.string.sql
 --           ^ meta.block.sql - meta.statement - meta.string
 END;
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^ meta.block.sql - meta.statement
 -- ^ - meta.statement - meta.block
 -- ^ punctuation.terminator.statement.sql
@@ -27171,8 +27171,8 @@ ELSE BEGIN PRINT 'y'; END
 --         ^^^^^^ meta.block.sql meta.statement.print.sql - meta.string - meta.statement.conditional
 --               ^^^ meta.block.sql meta.statement.print.sql meta.string.sql - meta.statement.conditional
 --                  ^^^^^ meta.block.sql - meta.statement - meta.string
---   ^^^^^ keyword.control.flow.begin.sql
---                    ^^^ keyword.control.flow.end.sql
+--   ^^^^^ keyword.other.verb.begin.sql
+--                    ^^^ keyword.other.verb.end.sql
 SELECT 1;
 -- <- meta.statement.select.sql - meta.statement.conditional
 --^^^^^^ meta.statement.select.sql - meta.statement.conditional
@@ -27180,7 +27180,7 @@ SELECT 1;
 
 -- BEGIN IF <boolean expression> END (missing statement: the block ends)
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
     IF @a = 1
 -- <- meta.block.sql - meta.statement
@@ -27188,9 +27188,9 @@ BEGIN
 --  ^^^^^^^^^ meta.block.sql meta.statement.conditional.if.sql
 --  ^^ keyword.control.conditional.if.sql
 END
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^ meta.block.sql - meta.statement
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 
 -- IF <boolean expression> IF <boolean expression> ELSE <sql statement> ; ELSE <sql statement> ; (missing statement: ELSE ends the IF header)
 IF @a = 1 IF @b = 2 ELSE SELECT 1; ELSE SELECT 2;
@@ -28727,8 +28727,8 @@ IF EXISTS (SELECT * FROM sys.objects WHERE OBJECT_ID = OBJECT_ID(N'[fn_GetAllEmp
 --                                                                                                                       ^ punctuation.section.group.end.sql
 BEGIN
 --^^^ meta.block.sql
--- <- meta.block.sql keyword.control.flow.begin.sql
---^^^ keyword.control.flow.begin.sql
+-- <- meta.block.sql keyword.other.verb.begin.sql
+--^^^ keyword.other.verb.begin.sql
    DROP FUNCTION dbo.fn_GetAllEmployeeOfADepartment -- TODO: scope this correctly
 -- <- meta.block.sql - meta.function - meta.statement.drop
 --^ meta.block.sql - meta.function - meta.statement.drop
@@ -28743,8 +28743,8 @@ BEGIN
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.procedure-name.sql
 END
 --^ meta.block.sql
--- <- meta.block.sql keyword.control.flow.end.sql
---^ keyword.control.flow.end.sql
+-- <- meta.block.sql keyword.other.verb.end.sql
+--^ keyword.other.verb.end.sql
 GO
 -- <- keyword.control.flow.go.tsql
 
@@ -39147,7 +39147,7 @@ WHILE @@FETCH_STATUS = 0
 BEGIN
 -- <- meta.block.sql
 --^^^ meta.block.sql
--- ^^ keyword.control.flow.begin
+-- ^^ keyword.other.verb.begin.sql
 
 -- SET <local variable> = <expression>
       SET @fileName = @path + @name + '_' + @fileDate + '.BAK'
@@ -39207,7 +39207,7 @@ BEGIN
 --                                    ^^^^ variable.other.sql
 END
 --^ meta.block.sql
--- <- meta.block.sql keyword.control.flow.end
+-- <- meta.block.sql keyword.other.verb.end.sql
 
 -- WHILE <boolean expression> BREAK CONTINUE END
 WHILE TRUE
@@ -39222,7 +39222,7 @@ WHILE TRUE
     CONTINUE
 --  ^^^^^^^^ keyword.control.flow.continue
 END
--- <- keyword.control.flow.end
+-- <- keyword.other.verb.end.sql
 
 -- WHILE <boolean expression> <sql statement>
 WHILE @i < 10 SET @i += 1;
@@ -39252,9 +39252,9 @@ WHILE @i < 10
 --       ^ keyword.operator.comparison.sql
 --         ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement.select
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement.select
 --^^^ meta.block.sql - meta.statement.select
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
     IF @i = 5 BREAK;
 -- <- meta.block.sql - meta.statement
 --^^ meta.block.sql - meta.statement
@@ -39284,17 +39284,17 @@ BEGIN
 --  ^^^^^^^^ keyword.control.flow.continue.sql
 --          ^ punctuation.terminator.statement.sql
 END
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement.select
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement.select
 --^ meta.block.sql - meta.statement.select
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 
 -- END WHILE (no T-SQL keyword)
 END WHILE;
--- <- - meta.statement keyword.control.flow.end.sql - keyword.control.loop.end
+-- <- - meta.statement keyword.other.verb.end.sql - keyword.control.loop.end
 --^^ - meta.statement
 --  ^^^^^ meta.statement.loop.while.sql
 --       ^ - meta.statement
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 --  ^^^^^ keyword.control.loop.sql
 
 -- EXIT (no T-SQL keyword, T-SQL leaves loops with BREAK)
@@ -39344,7 +39344,7 @@ WHILE @i < 10
 --^^^^^^^^^^^ meta.statement.loop.while.sql
 --    ^^ variable.other.sql
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
     SET @i += 1;
 -- <- meta.block.sql
@@ -39358,7 +39358,7 @@ BEGIN
 --            ^^^^^^ meta.block.sql - meta.statement
 --            ^^^^^ keyword.control.flow.break.tsql
 END;
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^ meta.block.sql - meta.statement
 -- ^ - meta.statement - meta.block
 -- ^ punctuation.terminator.statement.sql

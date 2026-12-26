@@ -2627,9 +2627,9 @@ BEGIN TRANSACTION READ ONLY;
 
 -- BEGIN TRANSACTION (split over lines, no <compound statement>)
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
 TRANSACTION;
 -- <- meta.statement.transaction.sql keyword.other.noun.sql
 --^^^^^^^^^ meta.statement.transaction.sql - meta.block
@@ -2648,9 +2648,9 @@ COMMIT TRANSACTION;
 
 -- <compound statement> beginning with a loop labelled work (no transaction)
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
 work: LOOP
 -- <- meta.block.sql entity.name.label.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
@@ -2672,17 +2672,17 @@ END LOOP work;
 --       ^^^^ meta.label-name.sql
 --           ^ punctuation.terminator.statement.sql
 END;
--- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
 --^ meta.block.sql - meta.statement
 -- ^ - meta.statement - meta.block
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- BEGIN TRANSACTION <transaction characteristics> (split over lines)
 BEGIN
--- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
 TRANSACTION READ ONLY;
 -- <- meta.statement.transaction.sql keyword.other.noun.sql
 --^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
@@ -3789,12 +3789,12 @@ CREATE FUNCTION f (a INTEGER) RETURNS INTEGER BEGIN ATOMIC RETURN a; END;
 --                          ^ punctuation.section.group.end.sql
 --                            ^^^^^^^ keyword.other.sql
 --                                    ^^^^^^^ storage.type.sql
---                                            ^^^^^ keyword.control.flow.begin.sql
---                                                  ^^^^^^ keyword.control.flow.begin.sql
+--                                            ^^^^^ keyword.other.verb.begin.sql
+--                                                  ^^^^^^ keyword.other.sql
 --                                                         ^^^^^^ keyword.control.flow.return.sql
 --                                                                ^ meta.column-name.sql
 --                                                                 ^ punctuation.terminator.statement.sql
---                                                                   ^^^ keyword.control.flow.end.sql
+--                                                                   ^^^ keyword.other.verb.end.sql
 --                                                                      ^ punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION <schema qualified routine name> ( ) RETURNS <returns type> SPECIFIC <specific name> DETERMINISTIC CONTAINS SQL <SQL routine body>
@@ -3977,8 +3977,8 @@ CREATE FUNCTION f (x INTEGER) RETURNS INTEGER BEGIN ATOMIC
 --                          ^ punctuation.section.group.end.sql
 --                            ^^^^^^^ keyword.other.sql
 --                                    ^^^^^^^ storage.type.sql
---                                            ^^^^^ keyword.control.flow.begin.sql
---                                                  ^^^^^^ keyword.control.flow.begin.sql
+--                                            ^^^^^ keyword.other.verb.begin.sql
+--                                                  ^^^^^^ keyword.other.sql
     CASE x
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
@@ -4026,10 +4026,10 @@ CREATE FUNCTION f (x INTEGER) RETURNS INTEGER BEGIN ATOMIC
 --      ^^^^ keyword.control.conditional.end.sql
 --          ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE FUNCTION <function name> ( ) RETURNS <data type> RETURN ( <query expression> )
@@ -4555,7 +4555,7 @@ CREATE METHOD m ( ) FOR p BEGIN END ;
 --            ^ entity.name.function.sql
 --                  ^^^ keyword.other.sql
 --                      ^ support.type.sql
---                        ^^^^^ keyword.control.flow.begin.sql
+--                        ^^^^^ keyword.other.verb.begin.sql
 
 -- CREATE INSTANCE METHOD (words on several lines)
 CREATE INSTANCE
@@ -4689,10 +4689,10 @@ CREATE PROCEDURE p ()
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 BEGIN ATOMIC
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^ keyword.control.flow.begin.sql
---    ^^^^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
+--    ^^^^^^ keyword.other.sql
 
 -- DELETE FROM <target table>
     DELETE FROM t;
@@ -4721,10 +4721,10 @@ BEGIN ATOMIC
 --                         ^ punctuation.section.group.end.sql
 --                          ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( IN <SQL parameter name> <data type> )
@@ -4745,10 +4745,10 @@ CREATE PROCEDURE p (IN n INTEGER)
 --                       ^^^^^^^ storage.type.sql
 --                              ^ punctuation.section.group.end.sql
 BEGIN ATOMIC
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^ keyword.control.flow.begin.sql
---    ^^^^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
+--    ^^^^^^ keyword.other.sql
 
 -- DECLARE <SQL variable name> <data type> DEFAULT <default option>
     DECLARE i INTEGER DEFAULT 0;
@@ -4974,10 +4974,10 @@ BEGIN ATOMIC
 --                  ^^^^^^^^ keyword.control.loop.end.sql
 --                          ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <routine name> ( ) BEGIN SIGNAL SQLSTATE <sqlstate value>
@@ -4995,9 +4995,9 @@ CREATE PROCEDURE p ()
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 BEGIN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
   SIGNAL SQLSTATE '45000'
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.string
@@ -5027,10 +5027,10 @@ BEGIN
 --                     ^ meta.column-name.sql
 --                      ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( IN <SQL parameter name> <data type> )
@@ -5055,8 +5055,8 @@ CREATE PROCEDURE p (IN a INTEGER) BEGIN ATOMIC DELETE FROM t WHERE c = a; END;
 --                     ^ variable.parameter.sql
 --                       ^^^^^^^ storage.type.sql
 --                              ^ punctuation.section.group.end.sql
---                                ^^^^^ keyword.control.flow.begin.sql
---                                      ^^^^^^ keyword.control.flow.begin.sql
+--                                ^^^^^ keyword.other.verb.begin.sql
+--                                      ^^^^^^ keyword.other.sql
 --                                             ^^^^^^ keyword.other.verb.sql
 --                                                    ^^^^ keyword.other.sql
 --                                                         ^ meta.table-name.sql
@@ -5065,7 +5065,7 @@ CREATE PROCEDURE p (IN a INTEGER) BEGIN ATOMIC DELETE FROM t WHERE c = a; END;
 --                                                                   ^ keyword.operator.comparison.sql
 --                                                                     ^ meta.column-name.sql
 --                                                                      ^ punctuation.terminator.statement.sql
---                                                                        ^^^ keyword.control.flow.end.sql
+--                                                                        ^^^ keyword.other.verb.end.sql
 --                                                                           ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( OUT <SQL parameter name> <data type> ,
@@ -5094,14 +5094,14 @@ CREATE PROCEDURE p (OUT a INTEGER, INOUT b INTEGER) BEGIN ATOMIC SET a = b; END;
 --                                       ^ variable.parameter.sql
 --                                         ^^^^^^^ storage.type.sql
 --                                                ^ punctuation.section.group.end.sql
---                                                  ^^^^^ keyword.control.flow.begin.sql
---                                                        ^^^^^^ keyword.control.flow.begin.sql
+--                                                  ^^^^^ keyword.other.verb.begin.sql
+--                                                        ^^^^^^ keyword.other.sql
 --                                                               ^^^ keyword.other.verb.sql
 --                                                                   ^ variable.other.sql
 --                                                                     ^ keyword.operator.assignment.sql
 --                                                                       ^ meta.column-name.sql
 --                                                                        ^ punctuation.terminator.statement.sql
---                                                                          ^^^ keyword.control.flow.end.sql
+--                                                                          ^^^ keyword.other.verb.end.sql
 --                                                                             ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( <SQL parameter declaration> )
@@ -5131,15 +5131,15 @@ CREATE PROCEDURE p (a INTEGER DEFAULT 1) LANGUAGE SQL BEGIN ATOMIC CALL q(a); EN
 --                                     ^ punctuation.section.group.end.sql
 --                                       ^^^^^^^^ variable.parameter.sql
 --                                                ^^^ constant.other.sql
---                                                    ^^^^^ keyword.control.flow.begin.sql
---                                                          ^^^^^^ keyword.control.flow.begin.sql
+--                                                    ^^^^^ keyword.other.verb.begin.sql
+--                                                          ^^^^^^ keyword.other.sql
 --                                                                 ^^^^ keyword.other.verb.sql
 --                                                                      ^ support.function.sql
 --                                                                       ^ punctuation.section.arguments.begin.sql
 --                                                                        ^ meta.column-name.sql
 --                                                                         ^ punctuation.section.arguments.end.sql
 --                                                                          ^ punctuation.terminator.statement.sql
---                                                                            ^^^ keyword.control.flow.end.sql
+--                                                                            ^^^ keyword.other.verb.end.sql
 --                                                                               ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( ) BEGIN NOT ATOMIC <SQL statement list> END
@@ -5160,14 +5160,14 @@ CREATE PROCEDURE p () BEGIN NOT ATOMIC DELETE FROM t; END;
 --               ^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
---                    ^^^^^ keyword.control.flow.begin.sql
+--                    ^^^^^ keyword.other.verb.begin.sql
 --                          ^^^ keyword.operator.logical.sql
---                              ^^^^^^ keyword.control.flow.begin.sql
+--                              ^^^^^^ keyword.other.sql
 --                                     ^^^^^^ keyword.other.verb.sql
 --                                            ^^^^ keyword.other.sql
 --                                                 ^ meta.table-name.sql
 --                                                  ^ punctuation.terminator.statement.sql
---                                                    ^^^ keyword.control.flow.end.sql
+--                                                    ^^^ keyword.other.verb.end.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( ) BEGIN ATOMIC
@@ -5188,8 +5188,8 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --               ^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
---                    ^^^^^ keyword.control.flow.begin.sql
---                          ^^^^^^ keyword.control.flow.begin.sql
+--                    ^^^^^ keyword.other.verb.begin.sql
+--                          ^^^^^^ keyword.other.sql
 
 -- DECLARE <condition name> CONDITION FOR SQLSTATE VALUE <character string literal>
     DECLARE dup CONDITION FOR SQLSTATE VALUE '23000';
@@ -5255,10 +5255,10 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                                                                     ^ punctuation.terminator.statement.sql
 
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( ) BEGIN ATOMIC
@@ -5278,8 +5278,8 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --               ^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
---                    ^^^^^ keyword.control.flow.begin.sql
---                          ^^^^^^ keyword.control.flow.begin.sql
+--                    ^^^^^ keyword.other.verb.begin.sql
+--                          ^^^^^^ keyword.other.sql
 
 -- DECLARE <SQL variable name> , <SQL variable name> <data type>
     DECLARE a, b INTEGER;
@@ -5332,10 +5332,10 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                                                                     ^ punctuation.terminator.statement.sql
 
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( ) BEGIN ATOMIC
@@ -5357,8 +5357,8 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --               ^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
---                    ^^^^^ keyword.control.flow.begin.sql
---                          ^^^^^^ keyword.control.flow.begin.sql
+--                    ^^^^^ keyword.other.verb.begin.sql
+--                          ^^^^^^ keyword.other.sql
 
 -- <beginning label> : LOOP <SQL statement list> END LOOP <ending label>
     l1: LOOP LEAVE l1; END LOOP l1;
@@ -5429,10 +5429,10 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                                         ^ punctuation.terminator.statement.sql
 
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( ) BEGIN ATOMIC
@@ -5451,8 +5451,8 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --               ^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
---                    ^^^^^ keyword.control.flow.begin.sql
---                          ^^^^^^ keyword.control.flow.begin.sql
+--                    ^^^^^ keyword.other.verb.begin.sql
+--                          ^^^^^^ keyword.other.sql
 
 -- IF <search condition> THEN SIGNAL <sqlstate value> ; END IF
     IF x IS NULL THEN SIGNAL SQLSTATE '22000'; END IF;
@@ -5477,10 +5477,10 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                                                   ^ punctuation.terminator.statement.sql
 
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> <SQL parameter declaration list> <assignment statement>
@@ -5554,12 +5554,12 @@ CREATE PROCEDURE p () lbl: BEGIN DELETE FROM t; END lbl;
 --                  ^ punctuation.section.group.end.sql
 --                    ^^^ entity.name.label.sql
 --                       ^ punctuation.separator.label.sql
---                         ^^^^^ keyword.control.flow.begin.sql
+--                         ^^^^^ keyword.other.verb.begin.sql
 --                               ^^^^^^ keyword.other.verb.sql
 --                                      ^^^^ keyword.other.sql
 --                                           ^ meta.table-name.sql
 --                                            ^ punctuation.terminator.statement.sql
---                                              ^^^ keyword.control.flow.end.sql
+--                                              ^^^ keyword.other.verb.end.sql
 --                                                  ^^^ meta.label-name.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
@@ -5577,9 +5577,9 @@ CREATE PROCEDURE p ()
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 BEGIN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
     DECLARE dup CONDITION FOR SQLSTATE '23000';
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.declare
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.declare - meta.string
@@ -5620,10 +5620,10 @@ BEGIN
 --                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- SIGNAL <condition name> | RESIGNAL [ <set signal information> ]
@@ -5640,9 +5640,9 @@ CREATE PROCEDURE p ()
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 BEGIN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
     SIGNAL dup;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -5662,10 +5662,10 @@ BEGIN
 --                                ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                 ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- SET <assignment target list> = <assigned row>
@@ -5682,9 +5682,9 @@ CREATE PROCEDURE p ()
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 BEGIN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
     SET (a, b) = (1, 2);
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
@@ -5707,10 +5707,10 @@ BEGIN
 --                    ^ punctuation.section.group.end.sql
 --                     ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- FOR <for loop variable name> AS <cursor name> CURSOR FOR <cursor specification> DO <SQL statement list> END FOR
@@ -5727,9 +5727,9 @@ CREATE PROCEDURE p ()
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
 BEGIN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
     FOR r AS c CURSOR FOR SELECT a FROM t DO
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
@@ -5765,10 +5765,10 @@ BEGIN
 --  ^^^^^^^ keyword.control.loop.end.sql
 --         ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <schema qualified routine name> ( ) BEGIN NOT ATOMIC
@@ -5787,15 +5787,15 @@ CREATE PROCEDURE p () BEGIN NOT ATOMIC
 --               ^ entity.name.function.sql
 --                 ^ punctuation.section.group.begin.sql
 --                  ^ punctuation.section.group.end.sql
---                    ^^^^^ keyword.control.flow.begin.sql
+--                    ^^^^^ keyword.other.verb.begin.sql
 --                          ^^^ keyword.operator.logical.sql
---                              ^^^^^^ keyword.control.flow.begin.sql
+--                              ^^^^^^ keyword.other.sql
     BEGIN ATOMIC
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --  ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.block.sql
---  ^^^^^ keyword.control.flow.begin.sql
---        ^^^^^^ keyword.control.flow.begin.sql
+--  ^^^^^ keyword.other.verb.begin.sql
+--        ^^^^^^ keyword.other.sql
         SELECT 1;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.block.sql - meta.statement.select
 --^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.block.sql - meta.statement.select
@@ -5808,7 +5808,7 @@ CREATE PROCEDURE p () BEGIN NOT ATOMIC
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.block.sql
 --^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.block.sql
 --     ^ meta.statement.create.sql meta.function.body.sql meta.block.sql
---  ^^^ keyword.control.flow.end.sql
+--  ^^^ keyword.other.verb.end.sql
 --     ^ punctuation.terminator.statement.sql
     SELECT 2;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
@@ -5819,10 +5819,10 @@ CREATE PROCEDURE p () BEGIN NOT ATOMIC
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <procedure name> ( ) BEGIN IF ( <query expression> ) > <value> THEN
@@ -5847,7 +5847,7 @@ CREATE PROCEDURE p() BEGIN IF (SELECT a FROM t) > 0 THEN RETURN; END IF; END;
 --               ^ entity.name.function.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^^^^ keyword.control.flow.begin.sql
+--                   ^^^^^ keyword.other.verb.begin.sql
 --                         ^^ keyword.control.conditional.if.sql
 --                            ^ punctuation.section.group.begin.sql
 --                             ^^^^^^ keyword.other.verb.sql
@@ -5863,7 +5863,7 @@ CREATE PROCEDURE p() BEGIN IF (SELECT a FROM t) > 0 THEN RETURN; END IF; END;
 --                                                               ^^^ keyword.control.conditional.endif.sql
 --                                                                   ^^ keyword.control.conditional.endif.sql
 --                                                                     ^ punctuation.terminator.statement.sql
---                                                                       ^^^ keyword.control.flow.end.sql
+--                                                                       ^^^ keyword.other.verb.end.sql
 --                                                                          ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <procedure name> ( ) BEGIN WHILE ( <query expression> ) > <value> DO
@@ -5882,7 +5882,7 @@ CREATE PROCEDURE p() BEGIN
 --               ^ entity.name.function.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^^^^ keyword.control.flow.begin.sql
+--                   ^^^^^ keyword.other.verb.begin.sql
     WHILE (SELECT a FROM t) > 0 DO SET x = 1; END WHILE;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
@@ -5944,10 +5944,10 @@ CREATE PROCEDURE p() BEGIN
 --                                                    ^^^^^^ keyword.control.loop.end.sql
 --                                                          ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <procedure name> ( ) BEGIN IF <condition> THEN ( <query expression> ) UNION
@@ -5967,7 +5967,7 @@ CREATE PROCEDURE q() BEGIN
 --               ^ entity.name.function.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^^^^ keyword.control.flow.begin.sql
+--                   ^^^^^ keyword.other.verb.begin.sql
     IF a THEN (SELECT 1) UNION (SELECT 2); ELSE (SELECT 3) UNION (SELECT 4); END IF;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
@@ -6106,10 +6106,10 @@ CREATE PROCEDURE q() BEGIN
 --                                                   ^^^^^^ keyword.control.loop.end.sql
 --                                                         ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <procedure name> ( ) BEGIN CASE WHEN ( <query expression> ) > <value>
@@ -6127,7 +6127,7 @@ CREATE PROCEDURE r() BEGIN
 --               ^ entity.name.function.sql
 --                ^ punctuation.section.group.begin.sql
 --                 ^ punctuation.section.group.end.sql
---                   ^^^^^ keyword.control.flow.begin.sql
+--                   ^^^^^ keyword.other.verb.begin.sql
     CASE WHEN (SELECT a FROM t) > 0 THEN (SELECT 1) UNION (SELECT 2);
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
@@ -6195,10 +6195,10 @@ CREATE PROCEDURE r() BEGIN
 --                                        ^^^^ keyword.control.conditional.end.sql
 --                                            ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
---^ keyword.control.flow.end.sql
+--^ keyword.other.verb.end.sql
 -- ^ punctuation.terminator.statement.sql
 
 -- CREATE PROCEDURE <routine name> ( ... ) <language clause> <external body reference>
@@ -6275,7 +6275,7 @@ CREATE PROCEDURE p ( ) MODIFIES SQL DATA DYNAMIC RESULT SETS 2 NEW SAVEPOINT LEV
 --                                                             ^^^ storage.modifier.sql
 --                                                                 ^^^^^^^^^ storage.modifier.sql
 --                                                                           ^^^^^ storage.modifier.sql
---                                                                                 ^^^^^ keyword.control.flow.begin.sql
+--                                                                                 ^^^^^ keyword.other.verb.begin.sql
 
 -- CREATE PROCEDURE <procedure name> ( ) BEGIN IF <search condition> THEN <statement> ; END IF ; END
 CREATE PROCEDURE p() BEGIN
@@ -6302,7 +6302,7 @@ CREATE PROCEDURE p() BEGIN
 --                                          ^^^^^^ keyword.other.verb.sql
 --                                                    ^^^^^^ keyword.control.conditional.endif.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -6361,7 +6361,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^ keyword.control.conditional.endif.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 -- ^ punctuation.terminator.statement.sql
@@ -6383,7 +6383,7 @@ CREATE PROCEDURE p() BEGIN
 --                  ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.conditional
 --^^ keyword.control.conditional.if.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -6409,7 +6409,7 @@ CREATE PROCEDURE p() BEGIN
 --     ^^^^^^ keyword.other.verb.sql
 --               ^^^^^^ keyword.control.conditional.endif.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -6430,7 +6430,7 @@ CREATE PROCEDURE p() BEGIN
 --                  ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.conditional
 --^^ keyword.control.conditional.if.sql
 END
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 SELECT 2;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function - meta.block
@@ -6464,7 +6464,7 @@ CREATE PROCEDURE p() BEGIN
 --                          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.group.sql - meta.statement.select
 --                           ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.group
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -6496,13 +6496,13 @@ CREATE PROCEDURE p() BEGIN
 --                          ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.group.sql - meta.statement.select
 --                           ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.group
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
 -- END ( <query expression> ) UNION ( <query expression> ) ; (END without its statement)
 END (SELECT 1) UNION (SELECT 2);
--- <- keyword.control.flow.end.sql - meta.statement - meta.group
+-- <- keyword.other.verb.end.sql - meta.statement - meta.group
 --^^ - meta.statement - meta.group
 --  ^ meta.group.sql - meta.statement
 --   ^^^^^^^^ meta.group.sql meta.statement.select.sql
@@ -6540,7 +6540,7 @@ CREATE PROCEDURE p() BEGIN
 --                                                 ^^^^^^ keyword.other.verb.sql
 --                                                           ^^^^^^^^ keyword.control.conditional.end.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -6596,7 +6596,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
 --^^^^^^^^ keyword.control.conditional.end.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 -- ^ punctuation.terminator.statement.sql
@@ -6619,7 +6619,7 @@ CREATE PROCEDURE p() BEGIN
 --                         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.conditional
 --^^^^ keyword.control.conditional.case.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -6645,7 +6645,7 @@ CREATE PROCEDURE p() BEGIN
 --                         ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.conditional
 --^^^^ keyword.control.conditional.case.sql
 END
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 SELECT 2;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function - meta.block
@@ -6676,7 +6676,7 @@ CREATE PROCEDURE p() BEGIN
 --                                     ^^^^ keyword.control.conditional.else.sql
 --                                              ^^^^^^^^ keyword.control.conditional.end.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -6698,7 +6698,7 @@ CREATE PROCEDURE p() BEGIN
 --       ^^^^^^ keyword.other.verb.sql
 --                 ^^^^^^^^ keyword.control.conditional.end.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -6726,7 +6726,7 @@ CREATE PROCEDURE p() BEGIN
 --                     ^ punctuation.section.group.end.sql
 --                       ^^^^ keyword.control.conditional.when.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -6767,7 +6767,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^^ keyword.control.loop.end.sql
 --         ^^ meta.label-name.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -6802,7 +6802,7 @@ CREATE PROCEDURE p() BEGIN
 --                ^^^^^ keyword.other.sql
 --                                  ^^^^^^^^ keyword.control.loop.end.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -6823,7 +6823,7 @@ CREATE PROCEDURE p() BEGIN
 --             ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
 --^^^^ keyword.control.loop.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -6848,7 +6848,7 @@ CREATE PROCEDURE p() BEGIN
 --             ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
 --^^^^ keyword.control.loop.sql
 END
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 SELECT 2;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function - meta.block
@@ -6878,7 +6878,7 @@ CREATE PROCEDURE p() BEGIN
 --    ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
 --         ^^^^^^^^ keyword.control.loop.end.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -6918,7 +6918,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^^^ keyword.control.loop.end.sql
 --          ^^ meta.label-name.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -6961,7 +6961,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^^^ keyword.control.loop.end.sql
 --         ^ punctuation.terminator.statement.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -6987,7 +6987,7 @@ CREATE PROCEDURE p() BEGIN
 --        ^^^^^^ keyword.other.verb.sql
 --                  ^^^^^^^^^ keyword.control.loop.end.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -7008,7 +7008,7 @@ CREATE PROCEDURE p() BEGIN
 --                   ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
 --^^^^^ keyword.control.loop.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -7057,7 +7057,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^^^^ keyword.control.loop.end.sql
 --           ^^ meta.label-name.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -7104,7 +7104,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
 --        ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 3;
@@ -7131,7 +7131,7 @@ CREATE PROCEDURE p() BEGIN
 --                 ^^^^^ keyword.control.loop.sql
 --                       ^ meta.column-name.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -7157,7 +7157,7 @@ CREATE PROCEDURE p() BEGIN
 --                 ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.until.sql - meta.statement.select - meta.statement.loop.repeat
 --                       ^ meta.column-name.sql
 END
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 SELECT 2;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function - meta.block
@@ -7183,7 +7183,7 @@ CREATE PROCEDURE p() BEGIN
 --                 ^ meta.column-name.sql
 --                   ^^^^^^^^^^ keyword.control.loop.end.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -7233,7 +7233,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^ keyword.control.loop.end.sql
 --        ^^ meta.label-name.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -7284,7 +7284,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql
 --        ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 3;
@@ -7315,7 +7315,7 @@ CREATE PROCEDURE p() BEGIN
 --                         ^ punctuation.section.group.end.sql
 --                           ^^ keyword.control.loop.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -7370,7 +7370,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^^ keyword.control.loop.end.sql
 --         ^^ meta.label-name.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -7399,7 +7399,7 @@ CREATE PROCEDURE p() BEGIN
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^ - meta.label-name
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -7428,7 +7428,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^^^ keyword.control.loop.end.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -7488,7 +7488,7 @@ CREATE PROCEDURE p() BEGIN
 --^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --^^^^^^ keyword.control.flow.signal.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 SELECT 2;
@@ -7506,7 +7506,7 @@ CREATE FUNCTION f() RETURNS INT
 --                 ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
 --                  ^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
 BEGIN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
     IF a THEN RETURN 1 ELSE RETURN 2 END IF;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.conditional
@@ -7537,7 +7537,7 @@ BEGIN
 --^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --  ^^^^^^ keyword.control.flow.return.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -7549,7 +7549,7 @@ CREATE PROCEDURE p()
 --               ^ meta.statement.create.sql meta.function.identifier.sql - meta.function.parameters - meta.group
 --                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 BEGIN
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.begin.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
   THEN SELECT 1;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
@@ -7586,7 +7586,7 @@ BEGIN
 --^^^^^^^^ keyword.control.loop.end.sql
 --         ^ meta.label-name.sql
 END;
--- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.control.flow.end.sql
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 --^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 -- ^ - meta.statement - meta.block - meta.function.body
 
@@ -7603,7 +7603,7 @@ CREATE PROCEDURE p() "lbl": BEGIN END;
 --                                   ^ - meta.statement - meta.block - meta.function.body
 --                   ^^^^^ entity.name.label.sql
 --                        ^ punctuation.separator.label.sql
---                          ^^^^^ keyword.control.flow.begin.sql
+--                          ^^^^^ keyword.other.verb.begin.sql
 
 -- CREATE PROCEDURE <routine name> ( ) BEGIN <reserved word> : LOOP ... (no <beginning label>)
 CREATE PROCEDURE p () BEGIN select: LOOP; END;
@@ -7620,7 +7620,7 @@ CREATE PROCEDURE p () BEGIN select: LOOP; END;
 --                                           ^ - meta.statement - meta.block - meta.function.body
 --                          ^^^^^^ keyword.other.verb.sql - entity
 --                                      ^ punctuation.terminator.statement.sql
---                                        ^^^ keyword.control.flow.end.sql
+--                                        ^^^ keyword.other.verb.end.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
@@ -10007,14 +10007,14 @@ CREATE TRIGGER tr AFTER DELETE ON t FOR EACH STATEMENT
 --                                           ^^^^^^^^^ storage.modifier.sql
 
 BEGIN ATOMIC INSERT INTO u VALUES (1); END;
--- <- meta.statement.create.sql meta.trigger.sql meta.block.sql keyword.control.flow.begin.sql - meta.statement.insert
+-- <- meta.statement.create.sql meta.trigger.sql meta.block.sql keyword.other.verb.begin.sql - meta.statement.insert
 --^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.block.sql - meta.statement.insert
 --           ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.block.sql meta.statement.insert.sql - meta.group
 --                                ^^^ meta.statement.create.sql meta.trigger.sql meta.block.sql meta.statement.insert.sql meta.group.sql
 --                                   ^^^^^ meta.statement.create.sql meta.trigger.sql meta.block.sql - meta.group - meta.statement.insert
 --                                        ^ - meta.statement - meta.trigger - meta.block
---^^^ keyword.control.flow.begin.sql
---    ^^^^^^ keyword.control.flow.begin.sql
+--^^^ keyword.other.verb.begin.sql
+--    ^^^^^^ keyword.other.sql
 --           ^^^^^^ keyword.other.verb.sql
 --                  ^^^^ keyword.other.sql
 --                       ^ meta.table-name.sql
@@ -10023,7 +10023,7 @@ BEGIN ATOMIC INSERT INTO u VALUES (1); END;
 --                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                  ^ punctuation.section.group.end.sql
 --                                   ^ punctuation.terminator.statement.sql
---                                     ^^^ keyword.control.flow.end.sql
+--                                     ^^^ keyword.other.verb.end.sql
 --                                        ^ punctuation.terminator.statement.sql
 
 -- CREATE TRIGGER <trigger name> INSTEAD OF INSERT ON <table name> FOR EACH ROW
@@ -10257,8 +10257,8 @@ CREATE TRIGGER tr AFTER INSERT ON t REFERENCING NEW TABLE AS nt FOR EACH STATEME
 --                                                              ^^^ keyword.other.sql
 --                                                                  ^^^^ storage.modifier.sql
 --                                                                       ^^^^^^^^^ storage.modifier.sql
---                                                                                 ^^^^^ keyword.control.flow.begin.sql
---                                                                                       ^^^^^^ keyword.control.flow.begin.sql
+--                                                                                 ^^^^^ keyword.other.verb.begin.sql
+--                                                                                       ^^^^^^ keyword.other.sql
 --                                                                                              ^^^^^^ keyword.other.verb.sql
 --                                                                                                     ^^^^ keyword.other.sql
 --                                                                                                          ^ meta.table-name.sql
@@ -10271,7 +10271,7 @@ CREATE TRIGGER tr AFTER INSERT ON t REFERENCING NEW TABLE AS nt FOR EACH STATEME
 --                                                                                                                                    ^^^^ keyword.other.sql
 --                                                                                                                                         ^^ meta.table-name.sql
 --                                                                                                                                           ^ punctuation.terminator.statement.sql
---                                                                                                                                             ^^^ keyword.control.flow.end.sql
+--                                                                                                                                             ^^^ keyword.other.verb.end.sql
 --                                                                                                                                                ^ punctuation.terminator.statement.sql
 
 -- CREATE TRIGGER <trigger name> BEFORE DELETE ON <table name> REFERENCING OLD <name>

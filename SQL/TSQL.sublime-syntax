@@ -7123,13 +7123,13 @@ contexts:
     # (the keyword pair tells BEGIN TRY from BEGIN ... END blocks)
     - match: \b(?i:(begin)\s+(catch|try))\b
       captures:
-        1: keyword.control.exception.sql
+        1: keyword.other.verb.begin.sql
         2: keyword.control.exception.tsql
       set: tsql-inside-try-catch-block
     # END TRY | END CATCH without matching BEGIN
     - match: \b(?i:(end)\s+(catch|try))\b
       captures:
-        1: keyword.control.exception.sql
+        1: keyword.other.verb.end.sql
         2: keyword.control.exception.tsql
       pop: 1
     # <if statement> ::= IF <expression> { <statement> | <statement list> }
@@ -7229,7 +7229,7 @@ contexts:
     # a statement of a TRY or CATCH block
     - match: \b(?i:(end)\s+(catch|try))\b
       captures:
-        1: keyword.control.exception.sql
+        1: keyword.other.verb.end.sql
         2: keyword.control.exception.tsql
       pop: 2
     - include: tsql-pop-before-go

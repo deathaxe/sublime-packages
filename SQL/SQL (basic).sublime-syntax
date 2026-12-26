@@ -3986,7 +3986,7 @@ contexts:
     # (CALL is a statement of all lists; SQL/PSM adds <compound statement> and the
     # statements of psm-statements, dialects prepend their control statements)
     - match: \b(?i:end)\b(?!\s+(?i:conversation)\b)
-      scope: keyword.control.flow.end.sql
+      scope: keyword.other.verb.end.sql
       pop: 1
     - match: \b(?i:else)\b
       scope: keyword.control.conditional.else.sql
@@ -4041,8 +4041,9 @@ contexts:
     # <local handler declaration list> ::= <handler declaration> ; ...
     # (<compound statement> is SQL/PSM, ISO/IEC 9075-4)
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#compound-statement
+    # (.begin pairs with the .end of END to fold blocks)
     - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
-      scope: keyword.control.flow.begin.sql
+      scope: keyword.other.verb.begin.sql
       set:
         - inside-compound-statement
         - maybe-begin-atomic-keyword
@@ -4058,7 +4059,7 @@ contexts:
     # END [ <label name> ]
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#ending-label
     - match: \b(?i:end)\b(?!\s+{{compound_statement_end_exclusions}}\b)
-      scope: keyword.control.flow.end.sql
+      scope: keyword.other.verb.end.sql
       set: maybe-label-name
 
   compound-statement-list-item:
@@ -4078,7 +4079,7 @@ contexts:
     # see <compound statement>: [ [ NOT ] ATOMIC ]
     - include: not-operators
     - match: \b(?i:atomic)\b
-      scope: keyword.control.flow.begin.sql
+      scope: keyword.other.sql
       set: maybe-after-atomic-keyword
     # see <begin transaction statement>, split over lines: a transaction, no block
     # (a label may be spelled alike)

@@ -23,9 +23,9 @@
             </dict>
             <dict>
                 <key>begin</key>
-                <string>keyword.control.flow.begin.sql</string>
+                <string>keyword.other.verb.begin.sql</string>
                 <key>end</key>
-                <string>keyword.control.flow.end.sql</string>
+                <string>keyword.other.verb.end.sql</string>
             </dict>
             <dict>
                 <key>begin</key>

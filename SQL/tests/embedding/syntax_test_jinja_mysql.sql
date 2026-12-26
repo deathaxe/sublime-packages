@@ -587,7 +587,7 @@ CREATE PROCEDURE p () LANGUAGE /* c */ {{ language }} BEGIN END;
 --                                                    ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
 --                                                             ^ - meta.statement - meta.block - meta.function.body
 --                                     ^^^^^^^^^^^^^^ constant.other.sql
---                                                    ^^^^^ keyword.control.flow.begin.sql
+--                                                    ^^^^^ keyword.other.verb.begin.sql
 
 -- DROP VIEW <placeholder>;
 DROP VIEW {{ t }};
