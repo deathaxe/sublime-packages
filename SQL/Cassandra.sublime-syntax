@@ -1353,6 +1353,8 @@ variables:
 
   # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/operators.html#number-arithmetic
   arithmetic_operators: '[-+/*%]'
+  # (strings are concatenated by +)
+  concatenation_operator: (?!x)x
 
 ###[ FUNCTIONS ]###############################################################
 
