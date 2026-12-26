@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+    <key>scope</key>
+    <string>source.sql.cql</string>
+    <key>settings</key>
+    <dict>
+        <!-- replaces the list of Fold.tmPreferences -->
+        <key>foldScopes</key>
+        <array>
+            <!-- Brackets (not those within regular expressions) -->
+            <dict>
+                <key>begin</key>
+                <string>punctuation.section.arguments.begin</string>
+                <key>end</key>
+                <string>punctuation.section.arguments.end</string>
+                <key>excludeTrailingNewlines</key>
+                <false/>
+            </dict>
+            <dict>
+                <key>begin</key>
+                <string>punctuation.section.block.begin</string>
+                <key>end</key>
+                <string>punctuation.section.block.end</string>
+            </dict>
+            <dict>
+                <key>begin</key>
+                <string>punctuation.section.braces.begin</string>
+                <key>end</key>
+                <string>punctuation.section.braces.end</string>
+                <key>excludeTrailingNewlines</key>
+                <false/>
+            </dict>
+            <dict>
+                <key>begin</key>
+                <string>punctuation.section.brackets.begin</string>
+                <key>end</key>
+                <string>punctuation.section.brackets.end</string>
+                <key>excludeTrailingNewlines</key>
+                <false/>
+            </dict>
+            <dict>
+                <key>begin</key>
+                <string>punctuation.section.group.begin - meta.group.regexp</string>
+                <key>end</key>
+                <string>punctuation.section.group.end - meta.group.regexp</string>
+                <key>excludeTrailingNewlines</key>
+                <false/>
+            </dict>
+            <!-- Comments (line comments have no end) -->
+            <dict>
+                <key>begin</key>
+                <string>comment.block punctuation.definition.comment.begin</string>
+                <key>end</key>
+                <string>comment.block punctuation.definition.comment.end</string>
+                <key>excludeTrailingNewlines</key>
+                <false/>
+            </dict>
+            <!--
+                BEGIN BATCH ... APPLY BATCH,
+                BEGIN TRANSACTION ... COMMIT TRANSACTION
+            -->
+            <dict>
+                <key>begin</key>
+                <string>meta.block keyword.other.verb - meta.statement</string>
+                <key>end</key>
+                <string>meta.statement.apply keyword.other.sql, meta.statement.commit keyword.other.verb</string>
+            </dict>
+            <!-- IF ... THEN ... END IF of transactions -->
+            <dict>
+                <key>begin</key>
+                <string>meta.statement.conditional.if keyword.control.conditional.if</string>
+                <key>end</key>
+                <string>keyword.control.conditional.endif.sql</string>
+            </dict>
+        </array>
+    </dict>
+</dict>
+</plist>
