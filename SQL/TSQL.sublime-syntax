@@ -8859,6 +8859,8 @@ contexts:
       set: maybe-table-alias
     - match: ';'
       scope: punctuation.separator.sequence.tsql
+    - match: \b(?i:single_(?:blob|clob|nclob))\b
+      scope: storage.modifier.tsql
     - include: tsql-named-arguments
     - include: inside-function-call-argument-list
 

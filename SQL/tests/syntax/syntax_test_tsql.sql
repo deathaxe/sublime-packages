@@ -37619,6 +37619,39 @@ RECEIVE a, 2 * b, * FROM q;
 --                       ^ meta.other-name.sql
 --                        ^ punctuation.terminator.statement.sql
 
+-- <bulk option> ::= SINGLE_BLOB | SINGLE_CLOB | SINGLE_NCLOB
+SELECT single_blob FROM OPENROWSET(BULK 'f', SINGLE_BLOB) AS x;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                      ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                         ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                       ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                            ^ - meta.statement
+--     ^^^^^^^^^^^ meta.column-name.sql - storage.modifier
+--                                           ^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
+SELECT * FROM OPENROWSET(BULK 'f', SINGLE_CLOB) AS x;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                             ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                  ^ - meta.statement
+--                                 ^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
+SELECT * FROM OPENROWSET(BULK 'f', SINGLE_NCLOB) AS x;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                               ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                              ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                   ^ - meta.statement
+--                                 ^^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
