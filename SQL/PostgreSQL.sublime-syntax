@@ -5822,6 +5822,17 @@ contexts:
     - include: pgsql-like-dollar-strings
     - include: pgsql-like-escape-strings
 
+  inside-like-single-quoted-string-without-escape:
+    # see <like predicate>
+    # LIKE 'a\_b' (backslash is the default escape character, unlike in the standard;
+    # of ILIKE and SIMILAR TO as well)
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
+    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
+    - meta_prepend: true
+    # (the backslash never escapes the quote which ends the string)
+    - match: '{{backslash}}(?!{{single_quote}}){{escaped_character}}'
+      scope: constant.character.escape.sql
+
   inside-like-unicode-string-without-escape:
     # see inside-like-single-quoted-string-without-escape
     - meta_prepend: true
@@ -5877,17 +5888,6 @@ contexts:
     - include: string-prototype
     - include: pgsql-escape-sequences
     - include: like-wildcards
-
-  inside-like-single-quoted-string-without-escape:
-    # see <like predicate>
-    # LIKE 'a\_b' (backslash is the default escape character, unlike in the standard;
-    # of ILIKE and SIMILAR TO as well)
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-LIKE
-    # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-SIMILARTO-REGEXP
-    - meta_prepend: true
-    # (the backslash never escapes the quote which ends the string)
-    - match: '{{backslash}}(?!{{single_quote}}){{escaped_character}}'
-      scope: constant.character.escape.sql
 
   pgsql-like-quantifiers:
     # <array comparison> ::= <expression> <operator> { ANY | SOME | ALL } ( <expression> )

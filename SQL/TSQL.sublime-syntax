@@ -9372,14 +9372,6 @@ contexts:
     - include: like-custom-escapes
     - include: tsql-inside-like-set
 
-  maybe-pattern-concatenation:
-    # see <concatenation>; + concatenates strings, too
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/string-concatenation-transact-sql
-    - meta_prepend: true
-    - match: \+(?!=)
-      scope: keyword.operator.arithmetic.sql
-      pop: 1
-
   inside-like-single-quoted-string:
     # <like wildcard> ::= % | _ | '[' <character set> ']'
     #   | '[' ^ <character set> ']'
@@ -9407,6 +9399,14 @@ contexts:
     # (the string ends the set if a placeholder holds the only ']')
     - include: pop-before-pattern-end
     - include: string-prototype
+
+  maybe-pattern-concatenation:
+    # see <concatenation>; + concatenates strings, too
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/string-concatenation-transact-sql
+    - meta_prepend: true
+    - match: \+(?!=)
+      scope: keyword.operator.arithmetic.sql
+      pop: 1
 
 ###[ KEYWORDS ]################################################################
 

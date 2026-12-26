@@ -1036,22 +1036,14 @@ contexts:
 
 ###[ LIKE PREDICATES ]#########################################################
 
-  maybe-like-pattern-not-followed-by-escape:
-    # (a leading '%' is a wildcard; CQL has no ESCAPE clause)
+  maybe-like-string:
+    # (a leading '%' is a wildcard)
     - meta_prepend: true
     - match: ({{single_quote}})(%)
       captures:
         1: punctuation.definition.string.begin.sql
         2: constant.other.wildcard.percent.sql
       set: inside-like-single-quoted-string-without-escape
-
-  maybe-pattern-concatenation:
-    # see <concatenation>; + concatenates strings in CQL
-    # https://issues.apache.org/jira/browse/CASSANDRA-17190
-    - meta_prepend: true
-    - match: \+(?!=)
-      scope: keyword.operator.arithmetic.sql
-      pop: 1
 
   like-wildcards:
     # see <like predicate>: '%' is the only wildcard of CQL (at the start or end of
@@ -1060,6 +1052,14 @@ contexts:
     - meta_prepend: true
     - match: _
     - match: '%(?!{{single_quote}}(?!{{single_quote}}))'
+
+  maybe-pattern-concatenation:
+    # see <concatenation>; + concatenates strings in CQL
+    # https://issues.apache.org/jira/browse/CASSANDRA-17190
+    - meta_prepend: true
+    - match: \+(?!=)
+      scope: keyword.operator.arithmetic.sql
+      pop: 1
 
 ###[ RENAME CLAUSES ]##########################################################
 

@@ -5436,6 +5436,23 @@ contexts:
       scope: punctuation.definition.string.begin.sql
       set: mysql-inside-like-double-quoted-string-without-escape
 
+  inside-like-single-quoted-string-without-escape:
+    # see <like predicate>
+    # LIKE 'a\_b' (backslash is the default escape character)
+    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
+    - meta_prepend: true
+    - include: like-double-backslash-escapes
+    - include: string-escapes
+
+  inside-like-single-quoted-string:
+    # see <like predicate>
+    # string escape sequences apply to every pattern; \% and \_ keep their backslash,
+    # which has a meaning only as the escape character
+    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html#character-escape-sequences
+    - meta_prepend: true
+    - match: '{{backslash}}(?![%_]){{escaped_character}}'
+      scope: constant.character.escape.sql
+
   like-pattern-prefixes:
     # LIKE BINARY 'A%' (cast operator, see <like predicate>)
     # https://dev.mysql.com/doc/refman/26.10/en/cast-functions.html#operator_binary
@@ -5459,23 +5476,6 @@ contexts:
     - include: like-double-backslash-escapes
     - include: mysql-inside-double-quoted-string
     - include: like-wildcards
-
-  inside-like-single-quoted-string-without-escape:
-    # see <like predicate>
-    # LIKE 'a\_b' (backslash is the default escape character)
-    # https://dev.mysql.com/doc/refman/26.10/en/string-comparison-functions.html#operator_like
-    - meta_prepend: true
-    - include: like-double-backslash-escapes
-    - include: string-escapes
-
-  inside-like-single-quoted-string:
-    # see <like predicate>
-    # string escape sequences apply to every pattern; \% and \_ keep their backslash,
-    # which has a meaning only as the escape character
-    # https://dev.mysql.com/doc/refman/26.10/en/string-literals.html#character-escape-sequences
-    - meta_prepend: true
-    - match: '{{backslash}}(?![%_]){{escaped_character}}'
-      scope: constant.character.escape.sql
 
 ###[ CHARACTER SET CLAUSES ]###################################################
 

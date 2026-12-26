@@ -8389,6 +8389,20 @@ contexts:
       set: inside-like-single-quoted-string-without-escape
     - include: else-pop
 
+  inside-like-single-quoted-string-without-escape:
+    # hook for escapes of LIKE patterns without ESCAPE clause (default escape characters)
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: inside-like-single-quoted-string
+
+  inside-like-single-quoted-string:
+    - meta_include_prototype: false
+    - meta_scope: meta.string.like.sql string.quoted.single.sql
+    - include: single-quoted-string-escapes
+    - include: single-quoted-pattern-end
+    - include: string-prototype
+    - include: like-wildcards
+
   like-pattern-prefixes:
     # LIKE N'a%' (see <national character string literal>)
     - match: \b(?i:n)(?={{single_quote}})
@@ -8422,39 +8436,6 @@ contexts:
     - include: string-prototype
     - include: like-wildcards
 
-  pattern-operands:
-    # operands of a <pattern> other than string literals and groups
-    - match: (?=\S)
-      push:
-        - maybe-pattern-concatenation
-        - maybe-pattern-operand
-
-  maybe-pattern-concatenation:
-    # the <pattern> goes on with an operator: 'a%' || b
-    # see <concatenation>; dialects prepend their further string operators
-    # (first, as operators of dialects may start with ||)
-    - include: pattern-operand-suffixes
-    - match: \|\|(?!=)
-      scope: keyword.operator.concatenation.sql
-      pop: 1
-    # (or ends: pop: 2 drops the context which takes the operands, too)
-    - match: (?=\S)
-      pop: 2
-
-  inside-like-single-quoted-string-without-escape:
-    # hook for escapes of LIKE patterns without ESCAPE clause (default escape characters)
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - include: inside-like-single-quoted-string
-
-  inside-like-single-quoted-string:
-    - meta_include_prototype: false
-    - meta_scope: meta.string.like.sql string.quoted.single.sql
-    - include: single-quoted-string-escapes
-    - include: single-quoted-pattern-end
-    - include: string-prototype
-    - include: like-wildcards
-
   like-wildcards:
     # <like predicate> wildcards
     - include: percent-wildcards
@@ -8474,6 +8455,25 @@ contexts:
     # \\\\ is an escaped backslash of the pattern
     - match: (?:{{backslash}}){4}|(?:{{backslash}}){2}[%_]
       scope: constant.character.escape.sql
+
+  pattern-operands:
+    # operands of a <pattern> other than string literals and groups
+    - match: (?=\S)
+      push:
+        - maybe-pattern-concatenation
+        - maybe-pattern-operand
+
+  maybe-pattern-concatenation:
+    # the <pattern> goes on with an operator: 'a%' || b
+    # see <concatenation>; dialects prepend their further string operators
+    # (first, as operators of dialects may start with ||)
+    - include: pattern-operand-suffixes
+    - match: \|\|(?!=)
+      scope: keyword.operator.concatenation.sql
+      pop: 1
+    # (or ends: pop: 2 drops the context which takes the operands, too)
+    - match: (?=\S)
+      pop: 2
 
   maybe-like-escape-fail:
     - match: (?=\b(?i:escape)\b)
