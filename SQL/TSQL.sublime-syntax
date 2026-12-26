@@ -8220,11 +8220,6 @@ contexts:
 
 ###[ COLUMN EXPRESSIONS ]######################################################
 
-  inside-column-name-list:
-    # see <column constraint>: ( <column name> [ ASC | DESC ] [ , ... ] )
-    - meta_prepend: true
-    - include: sort-order-keywords
-
   inside-column-declaration-list:
     - meta_prepend: true
     # <column definition> ::= <column name> <data type> ... [ ROWGUIDCOL ]
@@ -8418,6 +8413,11 @@ contexts:
     - meta_prepend: true
     - match: (?=\b(?i:connection\s*(?:\(|$)|index\b))
       pop: 1
+
+  inside-column-name-list:
+    # see <column constraint>: ( <column name> [ ASC | DESC ] [ , ... ] )
+    - meta_prepend: true
+    - include: sort-order-keywords
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 

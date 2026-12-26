@@ -930,3 +930,14 @@ SELECT * FROM t WHERE a=%s AND b<{c} AND d @>%s AND e <->{f};
 --                                           ^^ constant.other.placeholder.test
 --                                                    ^^^ keyword.operator.psql
 --                                                       ^^^ constant.other.placeholder.test
+
+-- placeholders in composite targets of an <update statement>
+UPDATE t SET cc.{f} = 1, cc.r_%s = 2;
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                  ^ - meta.statement
+--           ^^ meta.column-name.sql - meta.table-name
+--              ^^^ meta.column-name.sql constant.other.placeholder.test
+--                       ^^ meta.column-name.sql - meta.table-name
+--                          ^^^^ meta.column-name.sql
+--                                  ^ punctuation.terminator.statement.sql

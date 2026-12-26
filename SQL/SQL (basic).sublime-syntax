@@ -2461,7 +2461,7 @@ contexts:
         - inside-group
         - maybe-dml-statement
     - match: (?=\S)
-      set: inside-column-name-list
+      set: inside-target-column-list
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
@@ -2552,7 +2552,7 @@ contexts:
       scope: keyword.other.verb.sql
       push:
         - maybe-merge-insert-source
-        - maybe-column-name-list
+        - maybe-target-column-list
 
   maybe-merge-insert-source:
     # [ <override clause> ] VALUES <merge insert value list> (a clause, not a statement)
@@ -3308,7 +3308,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-target-list
     - meta_include_prototype: false
     - include: comments
-    - include: column-name-list
+    - include: target-column-list
     - include: set-clause-target-variable
     - match: (?=\S)
       set: expect-column-name
@@ -5492,32 +5492,6 @@ contexts:
       scope: punctuation.section.group.begin.sql
       set: inside-column-name-list
 
-  inside-column-name-list:
-    - meta_scope: meta.group.sql
-    - include: group-end
-    - include: without-overlap-specifications
-    # <referencing period specification> ::= PERIOD <application time period name>
-    # (PERIOD without a name is a column)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referencing-period-specification
-    - match: \b(?i:period)\b(?=\s*{{identifier_begin}})
-      scope: storage.modifier.sql
-    - include: expressions
-
-  without-overlap-specifications:
-    # used by MySQL
-    # <without overlap specification> ::= <application time period name> WITHOUT OVERLAPS
-    # <application time period name> ::= <identifier>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#without-overlap-specification
-    - match: \b(?i:without)\b
-      scope: keyword.other.sql
-      push: maybe-overlaps-keyword
-
-  maybe-overlaps-keyword:
-    - match: \b(?i:overlaps)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
   expect-column-declaration:
     # used by MySQL
     - meta_include_prototype: false
@@ -5942,6 +5916,47 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: default-constant
+    - include: else-pop
+
+  maybe-target-column-list:
+    - include: target-column-list
+    - include: else-pop
+
+  target-column-list:
+    # the columns INSERT and SET assign: ( <column name list> )
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-target-column-list
+
+  inside-target-column-list:
+    # see <column name list>
+    - meta_scope: meta.group.sql
+    - include: inside-column-name-list
+
+  inside-column-name-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: without-overlap-specifications
+    # <referencing period specification> ::= PERIOD <application time period name>
+    # (PERIOD without a name is a column)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referencing-period-specification
+    - match: \b(?i:period)\b(?=\s*{{identifier_begin}})
+      scope: storage.modifier.sql
+    - include: expressions
+
+  without-overlap-specifications:
+    # used by MySQL
+    # <without overlap specification> ::= <application time period name> WITHOUT OVERLAPS
+    # <application time period name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#without-overlap-specification
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push: maybe-overlaps-keyword
+
+  maybe-overlaps-keyword:
+    - match: \b(?i:overlaps)\b
+      scope: storage.modifier.sql
+      pop: 1
     - include: else-pop
 
 ###[ FILTER EXPRESSIONS ]######################################################

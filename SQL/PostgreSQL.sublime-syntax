@@ -3787,6 +3787,13 @@ contexts:
     - include: table-name-clause
     - include: expect-table-name
 
+  set-clause-target:
+    - meta_prepend: true
+    # <update target> ::= <column name> [ . <field name> ]...
+    # https://www.postgresql.org/docs/current/sql-update.html
+    - match: '{{name_begin}}'
+      set: [column-name-meta, single-identifier]
+
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
   inside-locking-clause:
@@ -5139,6 +5146,14 @@ contexts:
       scope: constant.language.null.sql
       pop: 1
     - include: else-pop
+
+  inside-target-column-list:
+    - meta_prepend: true
+    # <column name> . <field name>: PostgreSQL takes no table name before a target
+    # (a name matched here skips the lookaheads of expressions)
+    # https://www.postgresql.org/docs/current/rowtypes.html#ROWTYPES-MODIFYING
+    - match: '{{name_begin}}'
+      push: [column-name-meta, single-identifier]
 
 ###[ EXTENSION EXPRESSIONS ]###################################################
 

@@ -1895,3 +1895,14 @@ DO $$ DECLARE {{ a }} ALIAS FOR {{ b }}; BEGIN NULL; END; $$;
 --                                                          ^ - meta.statement - meta.block
 --            ^^ variable.other.sql
 --                              ^^ variable.other.sql
+
+-- outputs in a composite target of an <update statement>
+UPDATE t SET c_{{ i }}.f = 1;
+-- <- meta.statement.update.sql - meta.interpolation
+--^^^^^^^^^^^^^ meta.statement.update.sql - meta.interpolation
+--             ^^^^^^^ meta.statement.update.sql meta.interpolation.test
+--                    ^^^^^^ meta.statement.update.sql - meta.interpolation
+--                          ^ - meta.statement
+--           ^^^^^^^^^ meta.column-name.sql - meta.table-name
+--                     ^ meta.column-name.sql
+--                          ^ punctuation.terminator.statement.sql

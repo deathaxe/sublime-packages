@@ -205,3 +205,12 @@ SELECT \'\\xDEADBEEF\'::bytea FROM t;
 --                  ^^ punctuation.definition.string.end.sql
 --                            ^^^^ keyword.other.sql
 --                                  ^ punctuation.terminator.statement.sql
+
+-- composite target of an <update statement> with escaped quotes
+UPDATE t SET \"c\".\"f\" = 1;
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                          ^ - meta.statement
+--           ^^^^^ meta.column-name.sql - meta.table-name
+--                 ^^^^^ meta.column-name.sql
+--                          ^ punctuation.terminator.statement.sql
