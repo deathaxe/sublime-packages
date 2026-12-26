@@ -2901,6 +2901,36 @@ SESSION
 x;
 -- <- meta.statement.alter.sql meta.event-session.sql
 
+-- <predicate expression> (incomplete group, incomplete predicate compare function)
+ALTER EVENT SESSION es ON SERVER ADD EVENT p.e (WHERE (a = 1;
+-- <- meta.statement.alter.sql - meta.event-session
+--^^^^ meta.statement.alter.sql - meta.event-session
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql - meta.group
+--                                             ^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql - meta.group meta.group
+--                                                    ^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql meta.group.sql
+--                                                          ^ - meta.statement - meta.event-session - meta.group
+--                                                          ^ punctuation.terminator.statement.sql
+ALTER EVENT SESSION es ON SERVER ADD EVENT p.e (WHERE p.f(q.s;
+-- <- meta.statement.alter.sql - meta.event-session
+--^^^^ meta.statement.alter.sql - meta.event-session
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql - meta.group
+--                                             ^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql - meta.function-call
+--                                                    ^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql meta.function-call.sql
+--                                                       ^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                           ^ - meta.statement - meta.event-session - meta.group - meta.function-call
+--                                                           ^ punctuation.terminator.statement.sql
+
+-- <predicate leaf> (a reserved word is no predicate compare name: no argument list is awaited)
+ALTER EVENT SESSION es ON SERVER ADD EVENT p.e (WHERE p.select (1);
+-- <- meta.statement.alter.sql - meta.event-session
+--^^^^ meta.statement.alter.sql - meta.event-session
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql - meta.group
+--                                             ^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql - meta.function-call
+--                                                    ^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql meta.function-call.sql
+--                                                      ^^^^^^^^^^ meta.statement.alter.sql meta.event-session.sql meta.group.sql - meta.function-call
+--                                                                ^ - meta.statement - meta.event-session - meta.group - meta.function-call
+--                                                                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER EXTERNAL DATA SOURCE statements
 -- ----------------------------------------------------------------------------
@@ -12577,14 +12607,14 @@ ADD EVENT sqlserver.sql_statement_completed (
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.string - meta.group meta.group
 --                                                                ^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.string.sql - meta.group meta.group
 --  ^^^^^ keyword.other.sql
---        ^^^^^^^^^ meta.table-name.sql
+--        ^^^^^^^^^ variable.namespace.sql
 --                 ^ punctuation.accessor.dot.sql
---                  ^^^^^^^^^^^ meta.column-name.sql
+--                  ^^^^^^^^^^^ meta.other-name.sql
 --                              ^ keyword.operator.comparison.sql
 --                                  ^^^ keyword.operator.logical.sql
---                                      ^^^^^^^^^ meta.table-name.sql
+--                                      ^^^^^^^^^ variable.namespace.sql
 --                                               ^ punctuation.accessor.dot.sql
---                                                ^^^^^^^^^^^^^ meta.column-name.sql
+--                                                ^^^^^^^^^^^^^ meta.other-name.sql
 ),
 -- <- meta.statement.create.sql meta.event-session.sql meta.group.sql punctuation.section.group.end.sql
 ADD EVENT sqlserver.error_reported,
@@ -12692,6 +12722,63 @@ SESSION
 --^^^^^ meta.statement.create.sql meta.event-session.sql
 x;
 -- <- meta.statement.create.sql meta.event-session.sql
+
+-- <predicate leaf> ::= <event package name> . <predicate source name> <op> <value> | <event field name> <op> <value>
+CREATE EVENT SESSION es ON SERVER ADD EVENT p.e (WHERE sqlserver.session_id > 50 AND duration > 1);
+-- <- meta.statement.create.sql - meta.event-session
+--^^^^^ meta.statement.create.sql - meta.event-session
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.group meta.group - meta.function-call
+--                                                                                                ^ - meta.statement - meta.event-session - meta.group
+--                                               ^^^^^ keyword.other.sql
+--                                                     ^^^^^^^^^ variable.namespace.sql - meta.table-name
+--                                                              ^ punctuation.accessor.dot.sql - meta.other-name
+--                                                               ^^^^^^^^^^ meta.other-name.sql - meta.column-name
+--                                                                          ^ keyword.operator.comparison.sql
+--                                                                               ^^^ keyword.operator.logical.sql
+--                                                                                   ^^^^^^^^ meta.column-name.sql - meta.other-name
+
+-- <predicate expression> ::= ... | ( <predicate expression> ) ; [ <event module guid> . ] <event package name> . <predicate source name>
+CREATE EVENT SESSION es ON SERVER ADD EVENT p.e (WHERE (g.q.s = 1 OR NOT (r.t = 2)));
+-- <- meta.statement.create.sql - meta.event-session
+--^^^^^ meta.statement.create.sql - meta.event-session
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--                                              ^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.group meta.group
+--                                                     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                       ^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                                ^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                                 ^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.group meta.group
+--                                                                                  ^ - meta.statement - meta.event-session - meta.group
+--                                                     ^ punctuation.section.group.begin.sql
+--                                                      ^ variable.namespace.sql
+--                                                        ^ variable.namespace.sql
+--                                                          ^ meta.other-name.sql - meta.column-name
+--                                                                        ^ variable.namespace.sql
+--                                                                          ^ meta.other-name.sql - meta.column-name
+
+-- <predicate leaf> ::= <event package name> . <predicate compare name> ( <predicate source declaration> , <value> )
+CREATE EVENT SESSION es ON SERVER ADD EVENT p.e (WHERE p.like_unicode(q.app, N'%x%') AND p.greater(duration, 5));
+-- <- meta.statement.create.sql - meta.event-session
+--^^^^^ meta.statement.create.sql - meta.event-session
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--                                              ^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.function-call
+--                                                     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.function-call.sql - meta.group meta.group
+--                                                                   ^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                           ^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                                 ^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                  ^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.function-call
+--                                                                                       ^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.function-call.sql - meta.group meta.group
+--                                                                                                ^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                                                             ^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.function-call
+--                                                                                                              ^ - meta.statement - meta.event-session - meta.group
+--                                                     ^ variable.namespace.sql
+--                                                       ^^^^^^^^^^^^ variable.function.sql
+--                                                                   ^ punctuation.section.arguments.begin.sql
+--                                                                    ^ variable.namespace.sql
+--                                                                      ^^^ meta.other-name.sql - meta.column-name
+--                                                                         ^ punctuation.separator.arguments.sql
+--                                                                                 ^ punctuation.section.arguments.end.sql
+--                                                                                                 ^^^^^^^^ meta.column-name.sql - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE EXTERNAL DATA SOURCE statements

@@ -678,3 +678,15 @@ SELECT REGEXP_LIKE(a, '--(--[--])', '--') FROM t;
 --                                              ^ - meta.statement
 --                    ^^^^^^^^^^^^ - comment
 --                                  ^^^^ - comment
+
+-- placeholders in <predicate source declaration>s of an <event session>
+CREATE EVENT SESSION s ON SERVER ADD EVENT a.b (WHERE sqlserver.{p} = 1 AND p.x_%s = 2);
+-- <- meta.statement.create.sql - meta.event-session
+--^^^^^ meta.statement.create.sql - meta.event-session
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql
+--                                                                                     ^ - meta.statement - meta.event-session - meta.group
+--                                                    ^^^^^^^^^ variable.namespace.sql
+--                                                              ^^^ meta.other-name.sql constant.other.placeholder.test
+--                                                                            ^^^^ meta.other-name.sql - meta.column-name
+--                                                                                     ^ punctuation.terminator.statement.sql

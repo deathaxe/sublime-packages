@@ -1177,14 +1177,7 @@ contexts:
 
   tsql-inside-event-session-object-group:
     # ( [ SET { <attribute name> = <expression> [ , ... ] } ] [ ACTION ( <action name> [ , ... ] ) ]
-    #   [ WHERE <predicate expression> ] )
-    # see <predicate expression>
-    # <predicate leaf> ::= <predicate source declaration> { = | '<>' | '!=' | '>' | '>='
-    #   | '<' | '<=' } <expression>
-    #   | [ <event module guid> . ] <event package name> . <predicate compare name>
-    #   ( <predicate source declaration> , <expression> )
-    # <predicate source declaration> ::= <identifier chain>
-    # <predicate compare name> ::= <identifier>
+    #   [ WHERE <event predicate> ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
     - meta_scope: meta.group.sql
     - include: group-end
@@ -1193,12 +1186,67 @@ contexts:
     - match: \b(?i:action)\b
       scope: keyword.other.tsql
       push: tsql-maybe-event-session-action-group
-    - include: where-search-condition-clauses
+    - match: \b(?i:where)\b
+      scope: keyword.other.sql
+      push: tsql-inside-event-predicate
     # (a value ends at the next word: ACTION, WHERE)
     - match: =
       scope: keyword.operator.assignment.sql
       push: tsql-maybe-literal-value
     - include: tsql-with-simple-option-list
+
+  tsql-inside-event-predicate:
+    # <event predicate> ::= [ NOT ] <event predicate operand>
+    #   [ { AND | OR } [ NOT ] <event predicate operand> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
+    - include: pop-before-reserved-word
+    - include: tsql-event-predicate-operands
+
+  tsql-event-predicate-operands:
+    # <event predicate operand> ::= <predicate leaf> | ( <event predicate> )
+    # <predicate leaf> ::= <predicate source declaration> { = | '<>' | '!=' | '>' | '>='
+    #   | '<' | '<=' } <expression>
+    #   | [ <event module guid> . ] <event package name> . <predicate compare name>
+    #   ( <predicate source declaration> , <expression> )
+    # <predicate source declaration> ::= [ [ <event module guid> . ] <event package name> . ]
+    #   <identifier>
+    # <predicate compare name> ::= <identifier>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-event-session-transact-sql
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      push: tsql-inside-event-predicate-group
+    # a predicate compare function of a package
+    - match: |-
+        (?x: (?= {{identifier_part_for_lookahead}} {{identifier_accessor}}
+          \s* {{identifier_for_lookahead}} \s* \( ) )
+      push:
+        - tsql-maybe-event-compare-argument-list
+        - function-call-name-meta
+        - namespace-qualified-identifier
+    # a predicate source of a package, not a column of a table
+    - match: '{{qualifier_begin}}'
+      push: [maybe-operator, other-name-meta, namespace-qualified-identifier]
+    - include: expressions
+
+  tsql-inside-event-predicate-group:
+    # ( <event predicate> )
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: tsql-event-predicate-operands
+
+  tsql-maybe-event-compare-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: tsql-inside-event-compare-argument-list
+    - include: else-pop
+
+  tsql-inside-event-compare-argument-list:
+    # ( <predicate source declaration> , <value> )
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - include: tsql-event-predicate-operands
 
   tsql-maybe-event-session-action-group:
     - match: \(

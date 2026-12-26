@@ -123,3 +123,14 @@ SELECT a FROM t WHERE b LIKE \'x\\%\' ESCAPE \'\\\' AND c;
 --                                             ^^ constant.character.escape.sql
 --                                                  ^^^ keyword.operator.logical.sql
 --                                                       ^ punctuation.terminator.statement.sql
+
+-- <predicate source declaration> of an <event session> with escaped quotes
+CREATE EVENT SESSION s ON SERVER ADD EVENT a.b (WHERE \"p\".\"s\" = 1);
+-- <- meta.statement.create.sql - meta.event-session
+--^^^^^ meta.statement.create.sql - meta.event-session
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql
+--                                                                    ^ - meta.statement - meta.event-session - meta.group
+--                                                    ^^^^^ variable.namespace.sql
+--                                                          ^^^^^ meta.other-name.sql - meta.column-name
+--                                                                    ^ punctuation.terminator.statement.sql

@@ -1818,3 +1818,19 @@ SELECT a FROM t WHERE b LIKE '[{{ a[0] }}' AND c = 1;
 --                                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                         ^^^ keyword.operator.logical.sql
 --                                                  ^ punctuation.terminator.statement.sql
+
+-- outputs in <predicate source declaration>s of an <event session>
+CREATE EVENT SESSION s ON SERVER ADD EVENT a.b (WHERE sql{{ i }}.x = 1 AND y_{{ i }} = 2);
+-- <- meta.statement.create.sql - meta.event-session
+--^^^^^ meta.statement.create.sql - meta.event-session
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--                                             ^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.interpolation
+--                                                       ^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.interpolation.test
+--                                                              ^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.interpolation
+--                                                                           ^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql meta.interpolation.test
+--                                                                                  ^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql - meta.interpolation
+--                                                                                       ^ - meta.statement - meta.event-session - meta.group
+--                                                    ^^^^^^^^^^ variable.namespace.sql
+--                                                               ^ meta.other-name.sql - meta.column-name
+--                                                                         ^^^^^^^^^ meta.column-name.sql - meta.other-name
+--                                                                                       ^ punctuation.terminator.statement.sql
