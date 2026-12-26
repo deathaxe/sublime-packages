@@ -72,6 +72,21 @@
 */
 -- <- comment.block.documentation.sql punctuation.definition.comment.end.sql
 
+-- <bracketed comment> ::= /** <bracketed comment contents> */ , lines may begin with *
+/**
+-- <- comment.block.documentation.sql punctuation.definition.comment.begin.sql - meta.statement
+--^ - meta.statement
+--^ comment.block.documentation.sql punctuation.definition.comment.begin.sql
+  * Selects all rows.
+--^^^^^^^^^^^^^^^^^^^ - meta.statement
+--^ comment.block.documentation.sql punctuation.definition.comment.sql
+--  ^^^^^^^ comment.block.documentation.sql
+--          ^^^ comment.block.documentation.sql
+--              ^^^^^ comment.block.documentation.sql
+  */
+--^^ - meta.statement
+--^^ comment.block.documentation.sql punctuation.definition.comment.end.sql
+
 -- ----------------------------------------------------------------------------
 -- Expressions
 -- ----------------------------------------------------------------------------
@@ -12785,6 +12800,56 @@ GRANT r.a TO b;
 --      ^ meta.role-name.sql
 --        ^^ keyword.other.sql
 --           ^ meta.role-name.sql
+
+-- GRANT <privileges> ON ROUTINE <routine name> TO <grantee>
+GRANT EXECUTE ON ROUTINE r TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql - meta.function
+--^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function
+--               ^^^^^^^^ meta.statement.grant.sql meta.function.sql - meta.function.identifier
+--                       ^ meta.statement.grant.sql meta.function.identifier.sql
+--                        ^^^^^ meta.statement.grant.sql - meta.function
+--                             ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^ keyword.other.verb.sql
+--            ^^ keyword.other.sql
+--               ^^^^^^^ keyword.other.noun.sql
+--                       ^ meta.procedure-name.sql
+--                         ^^ keyword.other.sql
+--                            ^ meta.role-name.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- GRANT <privileges> ON SEQUENCE <sequence name> TO <grantee>
+GRANT USAGE ON SEQUENCE s TO u;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                            ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^ keyword.other.sql
+--          ^^ keyword.other.sql
+--             ^^^^^^^^ keyword.other.noun.sql
+--                      ^ meta.other-name.sql
+--                        ^^ keyword.other.sql
+--                           ^ meta.role-name.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- GRANT <role granted> [ { , <role granted> }... ] TO <grantee> [ { , <grantee> }... ] WITH ADMIN OPTION
+GRANT r1, r2 TO u1, u2 WITH ADMIN OPTION;
+-- <- meta.statement.grant.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
+--                     ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
+--                                      ^ - meta.statement - meta.clause.with
+--^^^ keyword.other.verb.sql
+--    ^^ meta.role-name.sql
+--      ^ punctuation.separator.sequence.sql
+--        ^^ meta.role-name.sql
+--           ^^ keyword.other.sql
+--              ^^ meta.role-name.sql
+--                ^ punctuation.separator.sequence.sql
+--                  ^^ meta.role-name.sql
+--                     ^^^^ keyword.other.sql
+--                          ^^^^^ keyword.other.sql
+--                                ^^^^^^ keyword.other.sql
+--                                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- HOLD statements
