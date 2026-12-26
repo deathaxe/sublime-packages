@@ -152,16 +152,16 @@ SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN 
 
 -- a <with clause> with an output as <query name>
 WITH {{ q }} AS (SELECT a FROM {{ ref('t') }}) SELECT a FROM q;
--- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.interpolation
---^^^ meta.clause.with.sql - meta.statement - meta.interpolation
---   ^^^^^^^ meta.clause.with.sql meta.interpolation.test - meta.statement
---          ^^^^ meta.clause.with.sql - meta.statement - meta.group - meta.interpolation
---              ^ meta.clause.with.sql meta.group.sql - meta.statement
---               ^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.interpolation
---                             ^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.interpolation.test
---                                           ^ meta.clause.with.sql meta.group.sql - meta.statement - meta.interpolation
---                                            ^ meta.clause.with.sql - meta.statement - meta.group
---                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.with.sql keyword.other.sql - meta.interpolation
+--^^^ meta.statement.with.sql - meta.interpolation
+--   ^^^^^^^ meta.statement.with.sql meta.interpolation.test
+--          ^^^^ meta.statement.with.sql - meta.group - meta.interpolation
+--              ^ meta.statement.with.sql meta.group.sql
+--               ^^^^^^^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql - meta.interpolation
+--                             ^^^^^^^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql meta.interpolation.test
+--                                           ^ meta.statement.with.sql meta.group.sql - meta.interpolation
+--                                            ^ meta.statement.with.sql - meta.group
+--                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                                            ^ - meta.statement
 --   ^^^^^^^ meta.cte-table-name.sql
 --           ^^ keyword.operator.assignment.as.sql
@@ -1514,9 +1514,8 @@ CREATE TABLE {{ t }} AS EXECUTE u{{ q }}/* c */(1)/* c */ WITH DATA;
 --                               ^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.execute.sql meta.interpolation.test
 --                                      ^^^^^^^ meta.statement.create.sql meta.table.sql meta.statement.execute.sql - meta.interpolation - meta.group
 --                                             ^^^ meta.statement.create.sql meta.table.sql meta.statement.execute.sql meta.group.sql
---                                                ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group - meta.statement.execute - meta.clause.with
---                                                        ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
---                                                                 ^ - meta.statement - meta.table - meta.clause.with
+--                                                ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group - meta.statement.execute
+--                                                                 ^ - meta.statement - meta.table
 --           ^^^^^^^ entity.name.struct.table.sql
 --                              ^ meta.other-name.sql
 --                               ^^^^^^^ meta.other-name.sql
@@ -1549,9 +1548,7 @@ CREATE TABLE {{ t }} PARTITION OF {{ p }} ({{ c }} WITH OPTIONS NOT NULL) DEFAUL
 --                                       ^ meta.statement.create.sql meta.table.sql - meta.interpolation - meta.group
 --                                        ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
 --                                         ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.interpolation.test
---                                                ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation - meta.clause.with
---                                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql
---                                                             ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.clause.with
+--                                                ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.interpolation
 --                                                                       ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                                                               ^ - meta.statement - meta.table
 --                                ^^^^^^^ meta.table-name.sql
@@ -1746,12 +1743,11 @@ INSERT INTO t AS {{ x }} (a) VALUES (1) RETURNING WITH (OLD AS {{ o }}) a;
 --                       ^^^ meta.statement.insert.sql meta.group.sql
 --                          ^^^^^^^^ meta.statement.insert.sql - meta.group
 --                                  ^^^ meta.statement.insert.sql meta.group.sql
---                                     ^^^^^^^^^^^ meta.statement.insert.sql - meta.group - meta.clause.with
---                                                ^^^^^ meta.statement.insert.sql meta.clause.with.sql - meta.group
---                                                     ^^^^^^^^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql - meta.interpolation
---                                                             ^^^^^^^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql meta.interpolation.test
---                                                                    ^ meta.statement.insert.sql meta.clause.with.sql meta.group.sql - meta.interpolation
---                                                                     ^^ meta.statement.insert.sql - meta.group - meta.clause.with
+--                                     ^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                                     ^^^^^^^^ meta.statement.insert.sql meta.group.sql - meta.interpolation
+--                                                             ^^^^^^^ meta.statement.insert.sql meta.group.sql meta.interpolation.test
+--                                                                    ^ meta.statement.insert.sql meta.group.sql - meta.interpolation
+--                                                                     ^^ meta.statement.insert.sql - meta.group
 --                                                                       ^ - meta.statement
 --               ^^ meta.table-name.sql
 --                       ^ punctuation.section.group.begin.sql

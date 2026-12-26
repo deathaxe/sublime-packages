@@ -152,16 +152,16 @@ SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN 
 
 -- a <with clause> with an output as <query name>
 WITH {{ q }} AS (SELECT a FROM {{ ref('t') }}) SELECT a FROM q;
--- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.interpolation
--- ^^ meta.clause.with.sql - meta.statement - meta.interpolation
---   ^^^^^^^ meta.clause.with.sql meta.interpolation.test - meta.statement
---          ^^^^ meta.clause.with.sql - meta.statement - meta.group - meta.interpolation
---              ^ meta.clause.with.sql meta.group.sql - meta.statement
---               ^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.interpolation
---                             ^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.interpolation.test
---                                           ^ meta.clause.with.sql meta.group.sql - meta.statement - meta.interpolation
---                                            ^ meta.clause.with.sql - meta.statement - meta.group
---                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.with.sql keyword.other.sql - meta.interpolation
+-- ^^ meta.statement.with.sql - meta.interpolation
+--   ^^^^^^^ meta.statement.with.sql meta.interpolation.test
+--          ^^^^ meta.statement.with.sql - meta.group - meta.interpolation
+--              ^ meta.statement.with.sql meta.group.sql
+--               ^^^^^^^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql - meta.interpolation
+--                             ^^^^^^^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql meta.interpolation.test
+--                                           ^ meta.statement.with.sql meta.group.sql - meta.interpolation
+--                                            ^ meta.statement.with.sql - meta.group
+--                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                                            ^ - meta.statement
 --   ^^^^^^^ meta.cte-table-name.sql
 --           ^^ keyword.operator.assignment.as.sql

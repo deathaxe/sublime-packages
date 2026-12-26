@@ -1626,10 +1626,8 @@ SELECT close, deallocate, delimiter, execute, found, open, prepare FROM t;
 
 -- SELECT ... (CURSOR, FOR and WITH are reserved words, no column names)
 SELECT cursor, for, with FROM t;
--- <- meta.statement.select.sql - meta.clause.with
--- ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
---                  ^^^^^ meta.statement.select.sql meta.clause.with.sql
---                       ^^^^^^ meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                             ^ - meta.statement
 --     ^^^^^^ keyword.other.sql - meta.column-name
 --             ^^^ keyword.other.sql - meta.column-name
@@ -2401,9 +2399,9 @@ SELECT JSON_DUALITY_OBJECT('_id': id) FROM t WITH CASCADED CHECK OPTION;
 --                        ^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                         ^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
 --                              ^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
---                                   ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with - meta.string
---                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.with.sql - meta.statement.select - meta.string
---                                                                     ^ - meta.statement - meta.view - meta.clause.with
+--                                   ^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.function-call - meta.group - meta.string
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select - meta.string
+--                                                                     ^ - meta.statement - meta.view
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^^^^^^^^ support.function.sql
 --                        ^ punctuation.section.arguments.begin.sql
@@ -2626,9 +2624,9 @@ ALTER PROPERTY GRAPH g ADD VERTEX TABLES (t);
 ALTER ROLE r WITH LOGIN;
 -- <- meta.statement.alter.sql
 -- ^^^ meta.statement.alter.sql
---    ^^^^^^^ - meta.statement - meta.clause.with - meta.role
---           ^^^^^^^^^^ meta.clause.with.sql - meta.statement
---                     ^ - meta.statement - meta.clause.with
+--    ^^^^^^^ - meta.statement - meta.role
+--           ^^^^^^^^^^ meta.statement.with.sql
+--                     ^ - meta.statement
 --    ^^^^ - keyword.other
 --         ^ - entity.name - meta.other-name
 
@@ -3080,9 +3078,7 @@ ALTER TABLE tbl_name
 -- <- meta.statement.alter.sql meta.table.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                       ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
---                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                                                        ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^ keyword.other.noun.sql
 --            ^^^^^^^^^^ meta.index-name.sql
@@ -3256,9 +3252,7 @@ ALTER TABLE tbl_name
 -- <- meta.statement.alter.sql meta.table.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                  ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
---                              ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                               ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                 ^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                              ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^ keyword.other.sql
 --              ^^^ keyword.other.sql
@@ -3278,9 +3272,7 @@ ALTER TABLE tbl_name
 -- <- meta.statement.alter.sql meta.table.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                             ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
---                                         ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                          ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                            ^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                         ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^^ keyword.other.sql
@@ -3301,9 +3293,7 @@ ALTER TABLE tbl_name
 -- <- meta.statement.alter.sql meta.table.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                                    ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
---                                                ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                                 ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                                   ^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                                ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^ meta.constraint-name.sql
@@ -3325,9 +3315,7 @@ ALTER TABLE tbl_name
 -- <- meta.statement.alter.sql meta.table.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                                                ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
---                                                            ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                                             ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                                               ^^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+--                                                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^ meta.constraint-name.sql
@@ -3357,12 +3345,10 @@ ALTER TABLE tbl_name
 -- <alter option> ::= ADD UNIQUE INDEX <index name> <index type> ( <key part> [ , ... ] )
 --   WITH PARSER <parser name>
     ADD UNIQUE INDEX index_name USING BTREE (col1, col2) WITH PARSER parser,
--- <- meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.clause.with
---                                                      ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                                         ^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+-- <- meta.statement.alter.sql meta.table.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                      ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^ keyword.other.sql
 --             ^^^^^ keyword.other.noun.sql
@@ -3382,12 +3368,10 @@ ALTER TABLE tbl_name
 -- <alter option> ::= ADD UNIQUE KEY <index name> <index type> ( <key part> [ , ... ] )
 --   WITH PARSER <parser name>
     ADD UNIQUE KEY index_name USING BTREE (col1, col2) WITH PARSER parser,
--- <- meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.clause.with
---                                                    ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                                     ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                                       ^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+-- <- meta.statement.alter.sql meta.table.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                        ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^ keyword.other.sql
 --             ^^^ keyword.other.noun.sql
@@ -3407,12 +3391,10 @@ ALTER TABLE tbl_name
 -- <alter option> ::= ADD CONSTRAINT UNIQUE KEY <index name> <index type>
 --   ( <key part> [ , ... ] ) WITH PARSER <parser name>
     ADD CONSTRAINT UNIQUE KEY index_name USING BTREE (col1, col2) WITH PARSER parser,
--- <- meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                                   ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.clause.with
---                                                               ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                                                ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                                                  ^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+-- <- meta.statement.alter.sql meta.table.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                   ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                               ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^ keyword.other.sql
@@ -3433,12 +3415,10 @@ ALTER TABLE tbl_name
 -- <alter option> ::= ADD CONSTRAINT <constraint name> UNIQUE KEY <index name> <index type>
 --   ( <key part> [ , ... ] ) WITH PARSER <parser name>
     ADD CONSTRAINT symbol UNIQUE KEY index_name USING BTREE (col1, col2) WITH PARSER parser,
--- <- meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.clause.with
---                                                                      ^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with
---                                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                                                         ^ meta.statement.alter.sql meta.table.sql - meta.clause.with
+-- <- meta.statement.alter.sql meta.table.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                          ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                                                                      ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --  ^^^ keyword.other.verb.sql
 --      ^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^^ meta.constraint-name.sql
@@ -4293,15 +4273,14 @@ ALTER TABLE t ADD
 -- ALTER TABLE <table name> ADD INDEX <index name> ( <column name> ) COMMENT <string literal>
 --   INVISIBLE KEY_BLOCK_SIZE = <unsigned integer> WITH PARSER <parser name>
 ALTER TABLE t ADD INDEX i (a) COMMENT 'x' INVISIBLE KEY_BLOCK_SIZE = 4 WITH PARSER ngram;
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table - meta.clause.with - meta.string
--- ^^^ meta.statement.alter.sql - meta.table - meta.clause.with - meta.string
---    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.clause.with - meta.string
---                        ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.clause.with - meta.string
---                           ^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.string - meta.clause.with
---                                    ^^^ meta.statement.alter.sql meta.table.sql meta.string.sql - meta.clause.with
---                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.string - meta.clause.with
---                                                                     ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql - meta.string
---                                                                                      ^ - meta.statement - meta.table - meta.clause.with
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table - meta.string
+-- ^^^ meta.statement.alter.sql - meta.table - meta.string
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.string
+--                        ^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.string
+--                           ^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.string
+--                                    ^^^ meta.statement.alter.sql meta.table.sql meta.string.sql
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.string
+--                                                                                      ^ - meta.statement - meta.table
 -- ^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.noun.sql
 --          ^ meta.table-name.sql
@@ -5079,7 +5058,7 @@ ALTER TABLE t AUTOEXTEND_SIZE 8388608, COMPRESSION 'none', ENCRYPTION = 'N', SEC
 ALTER TABLE t COALESCE PARTITION 4;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                                ^ - meta.statement - meta.table
 --            ^^^^^^^^ keyword.other.verb.sql
 --                     ^^^^^^^^^ keyword.other.noun.sql
@@ -5116,7 +5095,7 @@ ALTER TABLE t REORGANIZE PARTITION p0, p1 INTO (PARTITION n0 VALUES LESS THAN (1
 ALTER TABLE t REORGANIZE PARTITION p0 INTO;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                                        ^ - meta.statement - meta.table
 --                                 ^^ meta.partition-name.sql
 --                                    ^^^^ keyword.other.sql
@@ -5127,11 +5106,8 @@ ALTER TABLE t REORGANIZE PARTITION p0 INTO;
 ALTER TABLE t EXCHANGE PARTITION p0 WITH TABLE db.nt WITHOUT VALIDATION;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
---                                  ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                                  ^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
---                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.without.sql
---                                                                     ^ - meta.statement - meta.table - meta.clause.without
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                     ^ - meta.statement - meta.table
 --            ^^^^^^^^ keyword.other.verb.sql
 --                     ^^^^^^^^^ keyword.other.noun.sql
 --                               ^^ meta.partition-name.sql
@@ -5148,11 +5124,7 @@ ALTER TABLE t EXCHANGE PARTITION p0 WITH TABLE db.nt WITHOUT VALIDATION;
 ALTER TABLE t ALGORITHM = COPY, WITH VALIDATION, WITHOUT VALIDATION VALIDATION;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
---                              ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                             ^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
---                                               ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.without.sql
---                                                                 ^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
 --                                                                            ^ - meta.statement - meta.table
 --                              ^^^^ keyword.other.sql
 --                                   ^^^^^^^^^^ storage.modifier.sql
@@ -5166,9 +5138,8 @@ ALTER TABLE t ALGORITHM = COPY, WITH VALIDATION, WITHOUT VALIDATION VALIDATION;
 ALTER TABLE t EXCHANGE PARTITION p0 WITH;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
---                                  ^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                      ^ - meta.statement - meta.table - meta.clause.with
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                      ^ - meta.statement - meta.table
 --                                  ^^^^ keyword.other.sql
 --                                      ^ punctuation.terminator.statement.sql
 
@@ -5176,11 +5147,8 @@ ALTER TABLE t EXCHANGE PARTITION p0 WITH;
 ALTER TABLE t ADD c int WITH SYSTEM VERSIONING, ADD d int WITHOUT SYSTEM VERSIONING;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 -- ^^^ meta.statement.alter.sql - meta.table
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
---                      ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.with.sql
---                                            ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.clause - meta.group
---                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.clause.without.sql
---                                                                                 ^ - meta.statement - meta.table - meta.clause.without
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                                                                 ^ - meta.statement - meta.table
 --                      ^^^^ keyword.other.sql
 --                           ^^^^^^ storage.modifier.sql
 --                                  ^^^^^^^^^^ storage.modifier.sql
@@ -5858,55 +5826,48 @@ ALTER USER IF EXISTS
 
 -- <user resource clause> ::= WITH MAX_QUERIES_PER_HOUR <count>
     WITH MAX_QUERIES_PER_HOUR 5
--- <- meta.statement.alter.sql meta.role.sql - meta.clause.with
--- ^ meta.statement.alter.sql meta.role.sql - meta.clause.with
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                             ^ meta.statement.alter.sql meta.role.sql
+-- <- meta.statement.alter.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_UPDATES_PER_HOUR <count>
     WITH MAX_UPDATES_PER_HOUR 5
--- <- meta.statement.alter.sql meta.role.sql meta.clause.with.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                             ^ meta.statement.alter.sql meta.role.sql
+-- <- meta.statement.alter.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_CONNECTIONS_PER_HOUR <count>
     WITH MAX_CONNECTIONS_PER_HOUR 5
--- <- meta.statement.alter.sql meta.role.sql meta.clause.with.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                                 ^ meta.statement.alter.sql meta.role.sql
+-- <- meta.statement.alter.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_USER_CONNECTIONS <count>
     WITH MAX_USER_CONNECTIONS 5
--- <- meta.statement.alter.sql meta.role.sql meta.clause.with.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                             ^ meta.statement.alter.sql meta.role.sql
+-- <- meta.statement.alter.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_STATEMENT_TIME <time>
     WITH MAX_STATEMENT_TIME 5
--- <- meta.statement.alter.sql meta.role.sql meta.clause.with.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                           ^^^ meta.statement.alter.sql meta.role.sql
+-- <- meta.statement.alter.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <account lock option> ::= ACCOUNT LOCK
     ACCOUNT LOCK
--- <- meta.statement.alter.sql meta.role.sql meta.clause.with.sql
--- ^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---  ^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+-- <- meta.statement.alter.sql meta.role.sql
+-- ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^ keyword.other.sql
 --          ^^^^ storage.modifier.mysql
 
@@ -5975,11 +5936,9 @@ ALTER USER u DEFAULT ROLE ALL;
 
 -- ALTER USER <account name> IDENTIFIED WITH <authentication plugin> BY RANDOM PASSWORD
 ALTER USER u IDENTIFIED WITH caching_sha2_password BY RANDOM PASSWORD;
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role - meta.clause.with
--- ^^^ meta.statement.alter.sql - meta.role - meta.clause.with
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
---                      ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                                                ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.clause.with
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --                                                                   ^ - meta.statement - meta.role
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
@@ -6329,13 +6288,11 @@ ALTER USER a IDENTIFIED BY 'x' REPLACE 'y' RETAIN CURRENT PASSWORD, b IDENTIFIED
 ALTER USER a ADD 2 FACTOR IDENTIFIED BY 'x' ADD 3 FACTOR IDENTIFIED WITH p AS 'z', b DISCARD OLD PASSWORD, c DROP 2 FACTOR DROP 3 FACTOR, d;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.role
 -- ^^^ meta.statement.alter.sql - meta.role
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.string - meta.clause.with
---                                      ^^^ meta.statement.alter.sql meta.role.sql meta.string.sql - meta.clause.with
---                                         ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.string - meta.clause.with
---                                                                  ^^^^^^ meta.statement.alter.sql meta.role.sql meta.clause.with.sql
---                                                                        ^^^^ meta.statement.alter.sql meta.role.sql - meta.string - meta.clause.with
---                                                                            ^^^ meta.statement.alter.sql meta.role.sql meta.string.sql - meta.clause.with
---                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.string - meta.clause.with
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.string
+--                                      ^^^ meta.statement.alter.sql meta.role.sql meta.string.sql
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.string
+--                                                                            ^^^ meta.statement.alter.sql meta.role.sql meta.string.sql
+--                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql - meta.string
 --                                                                                                                                         ^ - meta.statement - meta.role
 --                                          ^^^ keyword.other.verb.sql
 --                                                                               ^ punctuation.separator.sequence.sql
@@ -6425,7 +6382,7 @@ ALTER VIEW v AS SELECT 1 WITH CHECK OPTION;
 -- ^^^ meta.statement.alter.sql - meta.view
 --    ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
 --              ^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
---                       ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.with.sql
+--                       ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
 --                                        ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
@@ -6444,7 +6401,7 @@ ALTER ALGORITHM = UNDEFINED VIEW v AS SELECT 1 WITH LOCAL CHECK OPTION;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql - meta.view
 --                          ^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
 --                                    ^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
---                                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.with.sql
+--                                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql
 --                                                                    ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^ variable.parameter.sql
@@ -6468,9 +6425,9 @@ ALTER VIEW v (a, b) AS SELECT 1, 2 WITH CASCADED CHECK OPTION;
 --    ^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.group - meta.statement.select
 --           ^^^^^^ meta.statement.alter.sql meta.view.sql meta.group.sql - meta.statement.select
 --                 ^^^^ meta.statement.alter.sql meta.view.sql - meta.group - meta.statement.select
---                     ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql - meta.clause.with
---                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.clause.with.sql - meta.statement.select
---                                                           ^ - meta.statement - meta.view - meta.clause.with
+--                     ^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql meta.statement.select.sql
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.view.sql - meta.statement.select
+--                                                           ^ - meta.statement - meta.view
 -- ^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
 --         ^ meta.other-name.sql
@@ -7435,13 +7392,13 @@ START TRANSACTION
 -- ^^^ meta.block.sql - meta.statement
 --    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 WITH c AS (SELECT 1) SELECT * FROM c;
--- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group - meta.block
--- ^^^^^^^ meta.clause.with.sql - meta.statement - meta.group - meta.block
---        ^ meta.clause.with.sql meta.group.sql - meta.statement
---         ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                 ^ meta.clause.with.sql meta.group.sql - meta.statement
---                  ^ meta.clause.with.sql - meta.statement - meta.group
---                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.with.sql keyword.other.sql - meta.group - meta.block
+-- ^^^^^^^ meta.statement.with.sql - meta.group - meta.block
+--        ^ meta.statement.with.sql meta.group.sql
+--         ^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql
+--                 ^ meta.statement.with.sql meta.group.sql
+--                  ^ meta.statement.with.sql - meta.group
+--                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                  ^ - meta.statement
 -- ^ keyword.other.sql
 --   ^ meta.cte-table-name.sql
@@ -7487,13 +7444,13 @@ CREATE ASSERTION a CHECK (1 = 1);
 CREATE CAST (int AS text) WITH FUNCTION f (int);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function-call
 -- ^^^^ meta.statement.create.sql - meta.function-call
---     ^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group - meta.clause.with - meta.cast
---          ^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.clause.with
---                       ^ - meta.statement - meta.function-call - meta.group - meta.clause.with
---                        ^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.function-call
---                                      ^^ meta.clause.with.sql meta.function-call.identifier.sql - meta.statement - meta.group
---                                        ^^^^^ meta.clause.with.sql meta.function-call.arguments.sql meta.group.sql - meta.statement
---                                             ^ - meta.statement - meta.function-call - meta.group - meta.clause.with
+--     ^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group - meta.cast
+--          ^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
+--                       ^ - meta.statement - meta.function-call - meta.group
+--                        ^^^^^^^^^^^^^^ meta.statement.with.sql - meta.function-call
+--                                      ^^ meta.statement.with.sql meta.function-call.identifier.sql - meta.group
+--                                        ^^^^^ meta.statement.with.sql meta.function-call.arguments.sql meta.group.sql
+--                                             ^ - meta.statement - meta.function-call - meta.group
 --     ^^^^ - keyword.other
 
 -- ----------------------------------------------------------------------------
@@ -8791,10 +8748,8 @@ CREATE INDEX index_name
 --  ^^^^^^^ variable.parameter.sql
 --          ^^^^^^^^^^^^ string.quoted.single.sql
     WITH PARSER parser_name
--- <- meta.statement.create.sql meta.index.sql - meta.clause.with
--- ^ meta.statement.create.sql meta.index.sql - meta.clause.with
---  ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
---                         ^ meta.statement.create.sql meta.index.sql
+-- <- meta.statement.create.sql meta.index.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^^^ meta.other-name.sql
@@ -8891,9 +8846,8 @@ CREATE FULLTEXT INDEX i ON t (a) WITH PARSER ngram;
 -- ^^^^ meta.statement.create.sql - meta.index
 --     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
 --                           ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
---                              ^ meta.statement.create.sql meta.index.sql - meta.group - meta.clause.with
---                               ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
---                                                ^ - meta.statement - meta.index - meta.clause.with
+--                              ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                                                ^ - meta.statement - meta.index
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^ keyword.other.noun.sql
@@ -9134,20 +9088,18 @@ CREATE OR REPLACE ALGORITHM = MERGE SQL SECURITY INVOKER JSON RELATIONAL DUALITY
 --                                                                                                     ^^ entity.name.struct.other.sql
 --                                                                                                        ^^ keyword.operator.assignment.as.sql
 SELECT JSON_DUALITY_OBJECT( WITH (INSERT, NO UPDATE) '_id': c.id, 'name': c.name WITH (NO CHECK),
--- <- meta.statement.create.sql meta.view.sql meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.clause.with - meta.string
--- ^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql - meta.function-call - meta.clause.with - meta.string
---     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
---                        ^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
---                          ^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql - meta.string
---                               ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.string
---                                                  ^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
---                                                   ^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.with
---                                                        ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
---                                                                ^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.with
---                                                                      ^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
---                                                                               ^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql - meta.string
---                                                                                    ^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.string
---                                                                                              ^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
+-- <- meta.statement.create.sql meta.view.sql meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
+-- ^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql - meta.function-call - meta.string
+--     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                        ^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                               ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                  ^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                   ^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                        ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                ^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                      ^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                    ^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                              ^ meta.statement.create.sql meta.view.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 -- ^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^^^^^^^^ support.function.sql
 --                        ^ punctuation.section.arguments.begin.sql
@@ -11867,9 +11819,8 @@ CREATE OR REPLACE ROLE IF NOT EXISTS role
 -- CREATE OR REPLACE ROLE <role name> <with admin clause>
 CREATE OR REPLACE ROLE with WITH ADMIN lorinda@localhost
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
--- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.clause.with - meta.role
---                ^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
---                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.role
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --     ^^ keyword.other.sql
 --        ^^^^^^^ keyword.other.verb.sql
 --                ^^^^ keyword.other.noun.sql
@@ -11883,9 +11834,8 @@ CREATE OR REPLACE ROLE with WITH ADMIN lorinda@localhost
 CREATE ROLE role WITH ADMIN CURRENT_ROLE
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
 -- ^^^^ meta.statement.create.sql - meta.role
---     ^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
---               ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql - meta.function-call
---                          ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql meta.function-call.identifier.sql
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.function-call
+--                          ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.function-call.identifier.sql
 --                                      ^ meta.statement.create.sql meta.role.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^^^^ entity.name.role.sql
@@ -12767,15 +12717,13 @@ create table fancy_table (
 --                                                                ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                       ^ punctuation.separator.sequence.sql
     mytime timestamp(3) without time zone DEFAULT now(),
--- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.clause.without
--- ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.clause.without
---                  ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.clause.without
---                     ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.clause.without
---                      ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.without.sql
---                                       ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call - meta.clause.without
---                                                ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.identifier.sql - meta.clause.without
---                                                   ^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.without
---                                                     ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call - meta.clause.without
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+-- ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--                  ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql
+--                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.function-call
+--                                                ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.identifier.sql
+--                                                   ^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                                                     ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
 --  ^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --         ^^^^^^^^^^^^ storage.type.sql
 --                   ^ constant.numeric
@@ -12788,13 +12736,11 @@ create table fancy_table (
 --                                                    ^ punctuation.section.arguments.end
 --                                                     ^ punctuation.separator.sequence
     mytime2 timestamp(3) without  time  zone DEFAULT '2008-01-18 00:00:00',
--- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.clause.without - meta.string
--- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.clause.without - meta.string
---                   ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.clause.without - meta.string
---                      ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.clause.without - meta.string
---                       ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.without.sql - meta.string
---                                          ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.string - meta.clause.without
---                                                   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.string.sql - meta.clause.without
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.string
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.string
+--                   ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql - meta.string
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens - meta.string
+--                                                   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.string.sql
 --                                                                        ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.string
 --  ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
 --          ^^^^^^^^^ storage.type.sql
@@ -13197,10 +13143,8 @@ CREATE TABLE foo (col1, col2)
 --                                     ^ punctuation.section.sequence.end.sql
 --                                      ^ punctuation.separator.sequence.sql
     WITH SYSTEM VERSIONING
--- <- meta.statement.create.sql meta.table.sql - meta.clause.with
--- ^ meta.statement.create.sql meta.table.sql - meta.clause.with
---  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
---                        ^ meta.statement.create.sql meta.table.sql
+-- <- meta.statement.create.sql meta.table.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^ storage.modifier.sql
 --              ^^^^^^^^^^ storage.modifier.sql
@@ -13686,55 +13630,48 @@ CREATE USER IF NOT EXISTS
 
 -- <user resource clause> ::= WITH MAX_QUERIES_PER_HOUR <count>
     WITH MAX_QUERIES_PER_HOUR 5
--- <- meta.statement.create.sql meta.role.sql - meta.clause.with
--- ^ meta.statement.create.sql meta.role.sql - meta.clause.with
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                             ^ meta.statement.create.sql meta.role.sql
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_UPDATES_PER_HOUR <count>
     WITH MAX_UPDATES_PER_HOUR 5
--- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                             ^ meta.statement.create.sql meta.role.sql
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_CONNECTIONS_PER_HOUR <count>
     WITH MAX_CONNECTIONS_PER_HOUR 5
--- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                                 ^ meta.statement.create.sql meta.role.sql
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_USER_CONNECTIONS <count>
     WITH MAX_USER_CONNECTIONS 5
--- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                             ^ meta.statement.create.sql meta.role.sql
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <user resource clause> ::= WITH MAX_STATEMENT_TIME <time>
     WITH MAX_STATEMENT_TIME 5
--- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                           ^^^ meta.statement.create.sql meta.role.sql
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <account lock option> ::= ACCOUNT LOCK
     ACCOUNT LOCK
--- <- meta.statement.create.sql meta.role.sql meta.clause.with.sql
--- ^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---  ^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^ keyword.other.sql
 --          ^^^^ storage.modifier.mysql
 
@@ -14124,13 +14061,12 @@ CREATE TABLE t (WITH c AS (SELECT 1) SELECT * FROM c);
 -- <- meta.statement.create.sql - meta.table
 -- ^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
---             ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select - meta.clause.with
---              ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql - meta.statement.select - meta.group meta.group
---                        ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.statement.select
---                         ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql meta.group.sql - meta.statement.select
---                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.clause.with.sql - meta.statement.select - meta.group meta.group
---                                   ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql - meta.clause.with
+--             ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select - meta.group meta.group
+--                        ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.statement.select
+--                         ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.statement.select
+--                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select - meta.group meta.group
+--                                   ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.statement.select.sql
 --                                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.statement.select
 --                                                   ^ - meta.statement - meta.table - meta.group
 --              ^^^^ keyword.other.sql
@@ -15691,9 +15627,8 @@ CREATE TABLE t (
     ) WITH SYSTEM VERSIONING;
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql
 -- ^^ meta.statement.create.sql meta.table.sql meta.group.sql
---   ^ meta.statement.create.sql meta.table.sql - meta.clause.with - meta.group
---    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.clause.with.sql
---                          ^ - meta.statement - meta.clause.with - meta.table
+--   ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                          ^ - meta.statement - meta.table
 --  ^ punctuation.section.group.end.sql
 --    ^^^^ keyword.other.sql
 --         ^^^^^^ storage.modifier.sql
@@ -16384,13 +16319,11 @@ CREATE USER u;
 -- CREATE USER <account name> IDENTIFIED WITH <authentication plugin> AS <string literal>
 --   DEFAULT ROLE <role name> , <role name>
 CREATE USER u IDENTIFIED WITH plugin AS 'hash' DEFAULT ROLE r1, r2;
--- <- meta.statement.create.sql keyword.other.verb.sql - meta.role - meta.clause.with - meta.string
--- ^^^^ meta.statement.create.sql - meta.role - meta.clause.with - meta.string
---     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with - meta.string
---                       ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql - meta.string
---                                  ^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
---                                      ^^^^^^ meta.statement.create.sql meta.role.sql meta.string.sql - meta.clause.with
---                                            ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role - meta.string
+-- ^^^^ meta.statement.create.sql - meta.role - meta.string
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
+--                                      ^^^^^^ meta.statement.create.sql meta.role.sql meta.string.sql
+--                                            ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
 --                                                                ^ - meta.statement - meta.role
 -- ^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
@@ -16413,9 +16346,7 @@ CREATE USER u IDENTIFIED WITH plugin AS 'hash' DEFAULT ROLE r1, r2;
 CREATE USER u IDENTIFIED WITH ed25519 USING PASSWORD('x') OR pam USING 'svc';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role - meta.string
 -- ^^^^ meta.statement.create.sql - meta.role - meta.string
---     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with - meta.string
---                       ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql - meta.string
---                                   ^^^^^^^ meta.statement.create.sql meta.role.sql - meta.function-call - meta.clause.with - meta.string
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.function-call
 --                                          ^^^^^^^^ meta.statement.create.sql meta.role.sql meta.function-call.identifier.sql - meta.group - meta.string
 --                                                  ^ meta.statement.create.sql meta.role.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                   ^^^ meta.statement.create.sql meta.role.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
@@ -16442,13 +16373,9 @@ CREATE USER u IDENTIFIED WITH ed25519 USING PASSWORD('x') OR pam USING 'svc';
 CREATE USER u IDENTIFIED WITH p BY 'x', v IDENTIFIED WITH p AS PASSWORD('y');
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
 -- ^^^^ meta.statement.create.sql - meta.role
---     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
---                       ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                             ^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
---                                 ^^^ meta.statement.create.sql meta.role.sql meta.string.sql - meta.clause.with
---                                    ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
---                                                   ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                                                         ^^^^ meta.statement.create.sql meta.role.sql - meta.function-call - meta.clause.with
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
+--                                 ^^^ meta.statement.create.sql meta.role.sql meta.string.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.function-call
 --                                                             ^^^^^^^^ meta.statement.create.sql meta.role.sql meta.function-call.identifier.sql - meta.group
 --                                                                     ^ meta.statement.create.sql meta.role.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                      ^^^ meta.statement.create.sql meta.role.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
@@ -16531,8 +16458,8 @@ CREATE USER u
 -- ^^^^^^^^^ meta.statement.create.sql meta.role.sql
 -- ^^^^^^^^^ keyword.other.sql
   WITH plugin
--- <- meta.statement.create.sql meta.role.sql - meta.clause.with
--- ^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 -- ^^^ keyword.other.sql
 --     ^^^^^^ meta.other-name.sql
   BY
@@ -16639,16 +16566,12 @@ CREATE USER u IDENTIFIED BY RANDOM REQUIRE SSL;
 CREATE USER a IDENTIFIED BY 'x' AND IDENTIFIED WITH p BY RANDOM PASSWORD AND IDENTIFIED WITH q AS 'z', b IDENTIFIED BY 'y';
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role - meta.string
 -- ^^^^ meta.statement.create.sql - meta.role - meta.string
---     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
---                          ^^^ meta.statement.create.sql meta.role.sql meta.string.sql - meta.clause.with
---                             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
---                                             ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql - meta.string
---                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with - meta.string
---                                                                                      ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql - meta.string
---                                                                                            ^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
---                                                                                                ^^^ meta.statement.create.sql meta.role.sql meta.string.sql - meta.clause.with
---                                                                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
---                                                                                                                     ^^^ meta.statement.create.sql meta.role.sql meta.string.sql - meta.clause.with
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
+--                          ^^^ meta.statement.create.sql meta.role.sql meta.string.sql
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
+--                                                                                                ^^^ meta.statement.create.sql meta.role.sql meta.string.sql
+--                                                                                                   ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
+--                                                                                                                     ^^^ meta.statement.create.sql meta.role.sql meta.string.sql
 --                                                                                                                        ^ - meta.statement - meta.role - meta.string
 --          ^ entity.name.role.sql
 --            ^^^^^^^^^^ keyword.other.sql
@@ -16676,28 +16599,26 @@ CREATE USER a
 --     ^^^^^^ meta.statement.create.sql meta.role.sql
 --          ^ entity.name.role.sql
     IDENTIFIED WITH p
--- <- meta.statement.create.sql meta.role.sql - meta.clause.with
--- ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
---             ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^^^^ keyword.other.sql
 --             ^^^^ keyword.other.sql
 --                  ^ meta.other-name.sql
         BY 'y'
--- <- meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
--- ^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
---         ^^^ meta.statement.create.sql meta.role.sql meta.string.sql - meta.clause.with
+-- <- meta.statement.create.sql meta.role.sql - meta.string
+-- ^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
+--         ^^^ meta.statement.create.sql meta.role.sql meta.string.sql
 --      ^^ keyword.other.sql
     AND IDENTIFIED WITH q
--- <- meta.statement.create.sql meta.role.sql - meta.clause.with
--- ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
---                 ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^ keyword.operator.logical.sql
 --      ^^^^^^^^^^ keyword.other.sql
 --                 ^^^^ keyword.other.sql
 --                      ^ meta.other-name.sql
         AS 0x12,
--- <- meta.statement.create.sql meta.role.sql - meta.clause.with
--- ^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+-- <- meta.statement.create.sql meta.role.sql
+-- ^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --      ^^ keyword.operator.assignment.as.sql
 --         ^^^^ meta.number.integer.hexadecimal.sql
     b;
@@ -16712,9 +16633,7 @@ CREATE USER a
 CREATE USER a IDENTIFIED WITH p INITIAL AUTHENTICATION IDENTIFIED BY RANDOM PASSWORD, b;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
 -- ^^^^ meta.statement.create.sql - meta.role
---     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
---                       ^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --                                                                                     ^ - meta.statement - meta.role
 --                              ^^^^^^^ keyword.other.sql
 --                                      ^^^^^^^^^^^^^^ keyword.other.sql
@@ -16742,9 +16661,8 @@ CREATE USER u IDENTIFIED BY 'p' WITH MAX_QUERIES_PER_HOUR 5 MAX_USER_CONNECTIONS
 -- ^^^^ meta.statement.create.sql - meta.role - meta.string
 --     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
 --                          ^^^ meta.statement.create.sql meta.role.sql meta.string.sql
---                             ^ meta.statement.create.sql meta.role.sql - meta.string - meta.clause.with
---                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql
---                                                                                ^ - meta.statement - meta.role - meta.clause.with
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql - meta.string
+--                                                                                ^ - meta.statement - meta.role
 -- ^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^ entity.name.role.sql
@@ -16836,9 +16754,9 @@ CREATE OR REPLACE VIEW v AS SELECT a FROM t WITH LOCAL CHECK OPTION;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
 -- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.statement.select - meta.view
 --                ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
---                          ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql - meta.clause.with
---                                          ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.select
---                                                                 ^ - meta.statement - meta.clause.with
+--                          ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                                                                 ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
 --     ^^ keyword.other.sql
 --        ^^^^^^^ keyword.other.verb.sql
@@ -16901,9 +16819,9 @@ CREATE VIEW IF NOT EXISTS v (a) AS SELECT 1 WITH CASCADED CHECK OPTION;
 --     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.group
 --                          ^^^ meta.statement.create.sql meta.view.sql meta.group.sql
 --                             ^^^^ meta.statement.create.sql meta.view.sql - meta.group - meta.statement.select
---                                 ^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql - meta.clause.with
---                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.select
---                                                                    ^ - meta.statement - meta.view - meta.clause.with
+--                                 ^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                                                                    ^ - meta.statement - meta.view
 -- ^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 --          ^^ keyword.control.conditional.if.sql
@@ -16928,7 +16846,7 @@ CREATE VIEW v AS SELECT 1 WITH CHECK OPTION;
 -- ^^^^ meta.statement.create.sql - meta.view
 --     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql
 --               ^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
---                        ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql
+--                        ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql
 --                                         ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
@@ -17173,9 +17091,9 @@ CREATE VIEW v AS TABLE u WITH CHECK OPTION;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
 -- ^^^^ meta.statement.create.sql - meta.view
 --     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.table
---               ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.table.sql - meta.clause.with
---                       ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.table
---                                        ^ - meta.statement - meta.view - meta.clause.with
+--               ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.table.sql
+--                       ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.table
+--                                        ^ - meta.statement - meta.view
 --               ^^^^^ keyword.other.verb.sql
 --                     ^ meta.table-name.sql
 --                       ^^^^ keyword.other.sql
@@ -17190,9 +17108,9 @@ CREATE VIEW v AS VALUES ROW(1) WITH LOCAL CHECK OPTION;
 --     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.values
 --               ^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.values.sql - meta.group
 --                         ^^^ meta.statement.create.sql meta.view.sql meta.statement.values.sql meta.group.sql
---                            ^ meta.statement.create.sql meta.view.sql meta.statement.values.sql - meta.group - meta.clause.with
---                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.clause.with.sql - meta.statement.values
---                                                    ^ - meta.statement - meta.view - meta.clause.with
+--                            ^ meta.statement.create.sql meta.view.sql meta.statement.values.sql - meta.group
+--                             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.values
+--                                                    ^ - meta.statement - meta.view
 --               ^^^^^^ keyword.other.verb.sql
 --                      ^^^ keyword.other.sql
 --                             ^^^^ keyword.other.sql
@@ -19231,14 +19149,13 @@ EXECUTE IMMEDIATE 'SELECT 1';
 
 -- EXPLAIN <with clause> <select statement>
 EXPLAIN WITH c AS (SELECT 1) SELECT * FROM c;
--- <- meta.statement.explain.sql keyword.other.verb.sql - meta.clause.with - meta.statement.select
--- ^^^^^ meta.statement.explain.sql - meta.clause.with - meta.statement.select
---      ^^^^^^^^^^ meta.statement.explain.sql meta.clause.with.sql - meta.group - meta.statement.explain meta.statement.select meta.clause.with
---                ^ meta.statement.explain.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.explain meta.statement.select meta.clause.with
---                 ^^^^^^^^ meta.statement.explain.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.explain meta.statement.select meta.clause.with meta.statement.select
---                         ^ meta.statement.explain.sql meta.clause.with.sql meta.group.sql - meta.statement.select - meta.statement.explain meta.statement.select meta.clause.with
---                          ^ meta.statement.explain.sql meta.clause.with.sql - meta.group - meta.statement.select - meta.statement.explain meta.statement.select meta.clause.with
---                           ^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.explain.sql keyword.other.verb.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^ meta.statement.explain.sql - meta.statement.select - meta.group
+--                ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                 ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.select.sql
+--                         ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                          ^ meta.statement.explain.sql - meta.group - meta.statement.select
+--                           ^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
 --                                          ^ - meta.statement
 -- ^^^^ keyword.other.verb.sql
 --      ^^^^ keyword.other.sql
@@ -19640,10 +19557,9 @@ FLUSH LOCAL RELAY LOGS FOR CHANNEL 'c';
 
 -- FLUSH TABLES <table name> , <table name> WITH READ LOCK
 FLUSH TABLES t1, t2 WITH READ LOCK;
--- <- meta.statement.flush.sql keyword.other.verb.sql - meta.clause.with
--- ^^^^^^^^^^^^^^^^^ meta.statement.flush.sql - meta.clause.with
---                  ^^^^^^^^^^^^^^ meta.statement.flush.sql meta.clause.with.sql
---                                ^ - meta.statement - meta.clause.with
+-- <- meta.statement.flush.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.flush.sql
+--                                ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^ meta.table-name.sql
@@ -19685,17 +19601,17 @@ FLUSH
 -- ^^^^^ keyword.other.noun.sql
 --       ^^ meta.table-name.sql
   WITH
--- <- meta.statement.flush.sql - meta.clause.with
--- ^^^ meta.statement.flush.sql meta.clause.with.sql
+-- <- meta.statement.flush.sql
+-- ^^^ meta.statement.flush.sql
 -- ^^^ keyword.other.sql
   READ
--- <- meta.statement.flush.sql meta.clause.with.sql
--- ^^^ meta.statement.flush.sql meta.clause.with.sql
+-- <- meta.statement.flush.sql
+-- ^^^ meta.statement.flush.sql
 -- ^^^ storage.modifier.mysql
   LOCK;
--- <- meta.statement.flush.sql meta.clause.with.sql
--- ^^^ meta.statement.flush.sql meta.clause.with.sql
---    ^ - meta.statement - meta.clause.with
+-- <- meta.statement.flush.sql
+-- ^^^ meta.statement.flush.sql
+--    ^ - meta.statement
 -- ^^^ storage.modifier.mysql
 --    ^ punctuation.terminator.statement.sql
 
@@ -20084,9 +20000,8 @@ GRANT PROXY
 --                                                        ^ punctuation.section.arguments.end.sql
     WITH GRANT OPTION ;
 -- <- meta.statement.grant.sql
--- ^ meta.statement.grant.sql - meta.clause.with
---  ^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
---                    ^ - meta.statement - meta.clause.with
+-- ^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                    ^ - meta.statement
 --  ^^^^ keyword.other.sql
 --       ^^^^^ keyword.other.sql
 --             ^^^^^^ keyword.other.sql
@@ -20104,11 +20019,10 @@ GRANT PROXY ;
 --   WITH ADMIN OPTION
 GRANT rolename TO role, user IDENTIFIED BY 'password' WITH ADMIN OPTION ;
 -- <- meta.statement.grant.sql keyword.other.verb.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with - meta.string
---                                         ^^^^^^^^^^ meta.statement.grant.sql meta.string.sql - meta.clause.with
---                                                   ^ meta.statement.grant.sql - meta.clause.with - meta.string
---                                                    ^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql - meta.string
---                                                                      ^ - meta.statement - meta.clause.with
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.string
+--                                         ^^^^^^^^^^ meta.statement.grant.sql meta.string.sql
+--                                                   ^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.string
+--                                                                      ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^ meta.role-name.sql
 --             ^^ keyword.other.sql
@@ -20127,9 +20041,8 @@ GRANT rolename TO role, user IDENTIFIED BY 'password' WITH ADMIN OPTION ;
 --   GRANT OPTION
 GRANT SELECT ON db.* TO u@localhost WITH MAX_QUERIES_PER_HOUR 10 GRANT OPTION;
 -- <- meta.statement.grant.sql keyword.other.verb.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
---                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
---                                                                           ^ - meta.statement - meta.clause.with
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                                           ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^ keyword.other.sql
@@ -20155,9 +20068,8 @@ GRANT SELECT (a, b), INSERT (a) ON TABLE db.t TO u1, u2 WITH GRANT OPTION;
 --           ^^^^^^ meta.statement.grant.sql meta.group.sql
 --                 ^^^^^^^^^ meta.statement.grant.sql - meta.group
 --                          ^^^ meta.statement.grant.sql meta.group.sql
---                             ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.group - meta.clause.with
---                                                      ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
---                                                                       ^ - meta.statement - meta.clause.with
+--                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.group
+--                                                                       ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.verb.sql
 --           ^ punctuation.section.group.begin.sql
@@ -20235,10 +20147,9 @@ GRANT EXECUTE ON PROCEDURE db.p TO u;
 
 -- GRANT <privilege type> ON <privilege level> TO <account name> AS <account name> WITH ROLE DEFAULT
 GRANT SELECT ON *.* TO u AS admin WITH ROLE DEFAULT;
--- <- meta.statement.grant.sql keyword.other.verb.sql - meta.clause.with
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
---                                ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
---                                                 ^ - meta.statement - meta.clause.with
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                                                 ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.verb.sql
 --           ^^ keyword.other.sql
@@ -20317,21 +20228,21 @@ GRANT SELECT ON db.* TO u
 -- ^ keyword.operator.assignment.as.sql
 --   ^^^^^ meta.role-name.sql
   WITH
--- <- meta.statement.grant.sql - meta.clause.with
--- ^^^ meta.statement.grant.sql meta.clause.with.sql
+-- <- meta.statement.grant.sql
+-- ^^^ meta.statement.grant.sql
 -- ^^^ keyword.other.sql
   ROLE
--- <- meta.statement.grant.sql meta.clause.with.sql
--- ^^^ meta.statement.grant.sql meta.clause.with.sql
+-- <- meta.statement.grant.sql
+-- ^^^ meta.statement.grant.sql
 -- ^^^ variable.parameter.sql
   ALL
--- <- meta.statement.grant.sql meta.clause.with.sql
--- ^^ meta.statement.grant.sql meta.clause.with.sql
+-- <- meta.statement.grant.sql
+-- ^^ meta.statement.grant.sql
 -- ^^ constant.language.sql
   EXCEPT r1;
--- <- meta.statement.grant.sql meta.clause.with.sql
--- ^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
---         ^ - meta.statement - meta.clause.with
+-- <- meta.statement.grant.sql
+-- ^^^^^^^^ meta.statement.grant.sql
+--         ^ - meta.statement
 -- ^^^^^ keyword.other.sql
 --       ^^ meta.role-name.sql
 --         ^ punctuation.terminator.statement.sql
@@ -25267,25 +25178,21 @@ SELECT * FROM t WHERE MATCH (a) AGAINST ('x' JOIN);
 SELECT MATCH (a) AGAINST ('x' IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION), MATCH (a) AGAINST ('y' WITH QUERY EXPANSION) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 -- ^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
---           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
+--     ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --              ^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---               ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
---                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
---                        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.with
---                           ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
---                                                     ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql - meta.string
---                                                                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
+--               ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                          ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                                            ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
---                                                                                  ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
+--                                                                            ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                                  ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                     ^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                                                      ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
---                                                                                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
---                                                                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.with
---                                                                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
---                                                                                                   ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql - meta.string
---                                                                                                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
+--                                                                                      ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                                        ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                                                               ^ - meta.statement
 --     ^^^^^ support.function.sql
@@ -25322,9 +25229,8 @@ SELECT MATCH (a) AGAINST ('x' IN NATURAL LANGUAGE MODE WITH QUERY EXPANSION), MA
 -- <group by clause> ::= GROUP BY <grouping element> WITH ROLLUP
 SELECT a FROM t GROUP BY a WITH ROLLUP;
 -- <- meta.statement.select.sql keyword.other.verb.sql
--- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
---                         ^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---                                    ^ - meta.statement - meta.clause.with
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
 --     ^ meta.column-name.sql
 --       ^^^^ keyword.other.sql
@@ -25669,13 +25575,12 @@ SELECT * FROM (t1 LEFT JOIN t2 ON t1.a = t2.a);
 SELECT * FROM (WITH q AS (SELECT 1) SELECT * FROM q) x;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
 -- ^^^^^^^^^^^ meta.statement.select.sql - meta.group
---            ^ meta.statement.select.sql meta.group.sql - meta.clause.with
---             ^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.clause.with.sql
---                       ^ meta.statement.select.sql meta.group.sql meta.clause.with.sql meta.group.sql
---                        ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                                ^ meta.statement.select.sql meta.group.sql meta.clause.with.sql meta.group.sql
---                                 ^ meta.statement.select.sql meta.group.sql meta.clause.with.sql
---                                  ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.clause.with
+--            ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                       ^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                        ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                                ^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                 ^ meta.statement.select.sql meta.group.sql
+--                                  ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql
 --                                                 ^ meta.statement.select.sql meta.group.sql
 --                                                  ^^ meta.statement.select.sql - meta.group
 --                                                    ^ - meta.statement
@@ -26484,10 +26389,9 @@ SELECT * FROM t WINDOW w AS (ORDER BY a);
 
 -- <select statement> ... ORDER BY <expression> FETCH NEXT <n> ROWS WITH TIES (MariaDB)
 SELECT a FROM t ORDER BY a FETCH NEXT 1 ROWS WITH TIES;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause.with
--- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
---                                           ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
---                                                    ^ - meta.statement - meta.clause.with
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                    ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
 --     ^ meta.column-name.sql
 --       ^^^^ keyword.other.sql
@@ -26742,13 +26646,13 @@ SELECT a FROM t1 UNION DISTINCT SELECT a FROM t2 EXCEPT SELECT a FROM t3 INTERSE
 
 -- WITH <with list element> <query expression>
 WITH cte AS (SELECT 1) SELECT * FROM cte;
--- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
--- ^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
---          ^ meta.clause.with.sql meta.group.sql - meta.statement
---           ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.statement.select
---                   ^ meta.clause.with.sql meta.group.sql - meta.statement
---                    ^ meta.clause.with.sql - meta.statement - meta.group
---                     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.with.sql keyword.other.sql - meta.group
+-- ^^^^^^^^^ meta.statement.with.sql - meta.group
+--          ^ meta.statement.with.sql meta.group.sql
+--           ^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.statement.with meta.statement.select
+--                   ^ meta.statement.with.sql meta.group.sql
+--                    ^ meta.statement.with.sql - meta.group
+--                     ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                      ^ - meta.statement
 -- ^ keyword.other.sql
 --   ^^^ meta.cte-table-name.sql
@@ -26765,15 +26669,15 @@ WITH cte AS (SELECT 1) SELECT * FROM cte;
 
 -- WITH RECURSIVE <query name> ( <column name> ) AS ( <query expression> ) <query expression>
 WITH RECURSIVE cte (n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM cte WHERE n < 5) SELECT * FROM cte;
--- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
--- ^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
---                 ^^^ meta.clause.with.sql meta.group.sql - meta.statement
---                    ^^^^ meta.clause.with.sql - meta.statement - meta.group
---                        ^ meta.clause.with.sql meta.group.sql - meta.statement
---                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.clause.with meta.statement.select
---                                                                             ^ meta.clause.with.sql meta.group.sql - meta.statement
---                                                                              ^ meta.clause.with.sql - meta.statement - meta.group
---                                                                               ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.with.sql keyword.other.sql - meta.group
+-- ^^^^^^^^^^^^^^^^ meta.statement.with.sql - meta.group
+--                 ^^^ meta.statement.with.sql meta.group.sql
+--                    ^^^^ meta.statement.with.sql - meta.group
+--                        ^ meta.statement.with.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.statement.with meta.statement.select
+--                                                                             ^ meta.statement.with.sql meta.group.sql
+--                                                                              ^ meta.statement.with.sql - meta.group
+--                                                                               ^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                                                                                ^ - meta.statement
 -- ^ keyword.other.sql
 --   ^^^^^^^^^ storage.modifier.sql
@@ -27186,17 +27090,15 @@ SELECT * FROM t WHERE MATCH (a) AGAINST ('x' IN NATURAL
 --                                           ^^ keyword.other.sql
 --                                              ^^^^^^^ storage.modifier.mysql
 LANGUAGE MODE WITH QUERY
--- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql storage.modifier.mysql - meta.clause.with
--- ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with
---            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql storage.modifier.mysql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 -- ^^^^^ storage.modifier.mysql
 --       ^^^^ storage.modifier.mysql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^ storage.modifier.mysql
 EXPANSION);
--- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql storage.modifier.mysql
--- ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql
---       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql storage.modifier.mysql
+-- ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --        ^ - meta.statement - meta.function-call - meta.group
 -- ^^^^^^ storage.modifier.mysql
 --       ^ punctuation.section.arguments.end.sql
@@ -30818,11 +30720,10 @@ START GROUP_REPLICATION USER = 'rpl', PASSWORD = 'pw', DEFAULT_AUTH = 'caching_s
 
 -- START TRANSACTION READ ONLY , WITH CONSISTENT SNAPSHOT
 START TRANSACTION READ ONLY, WITH CONSISTENT SNAPSHOT;
--- <- meta.block.sql keyword.other.verb.sql - meta.clause.with - meta.statement
--- ^^^ meta.block.sql - meta.clause.with - meta.statement
---    ^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.clause.with
---                           ^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql
---                                                   ^ - meta.statement - meta.clause.with
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+-- ^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--                                                   ^ - meta.statement
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^^ constant.language.transaction.sql
@@ -30847,21 +30748,20 @@ START TRANSACTION READ WRITE;
 
 -- START TRANSACTION WITH CONSISTENT SNAPSHOT (split over lines)
 START TRANSACTION WITH
--- <- meta.block.sql keyword.other.verb.sql - meta.clause.with - meta.statement
--- ^^^ meta.block.sql - meta.clause.with - meta.statement
---    ^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.clause.with
---                ^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+-- ^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^^ keyword.other.sql
   CONSISTENT
--- <- meta.block.sql meta.statement.transaction.sql meta.clause.with.sql
--- ^^^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql
+-- <- meta.block.sql meta.statement.transaction.sql
+-- ^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 -- ^^^^^^^^^ storage.modifier.mysql
   SNAPSHOT;
--- <- meta.block.sql meta.statement.transaction.sql meta.clause.with.sql
--- ^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql
---        ^ - meta.statement - meta.clause.with
+-- <- meta.block.sql meta.statement.transaction.sql
+-- ^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--        ^ - meta.statement
 -- ^^^^^^^ storage.modifier.mysql
 --        ^ punctuation.terminator.statement.sql
 
@@ -31451,13 +31351,13 @@ SELECT a FROM t USE INDEX (i);
 
 -- WITH <query name> AS ( TABLE <table name> ) TABLE <query name>
 WITH x AS (TABLE t) TABLE x;
--- <- meta.clause.with.sql - meta.statement - meta.group
--- ^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
---        ^ meta.clause.with.sql meta.group.sql - meta.statement
---         ^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.table.sql
---                ^ meta.clause.with.sql meta.group.sql - meta.statement
---                 ^ meta.clause.with.sql - meta.statement - meta.group
---                  ^^^^^^^ meta.statement.table.sql - meta.clause.with
+-- <- meta.statement.with.sql - meta.group
+-- ^^^^^^^ meta.statement.with.sql - meta.group
+--        ^ meta.statement.with.sql meta.group.sql
+--         ^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.table.sql
+--                ^ meta.statement.with.sql meta.group.sql
+--                 ^ meta.statement.with.sql - meta.group
+--                  ^^^^^^^ meta.statement.table.sql - meta.statement.with
 --                         ^ - meta.statement
 --         ^^^^^ keyword.other.verb.sql
 --               ^ meta.table-name.sql
@@ -31467,17 +31367,17 @@ WITH x AS (TABLE t) TABLE x;
 
 -- WITH RECURSIVE <query name> AS ( <query expression> ) CYCLE <column name> , <column name> RESTRICT , <query name> AS ( <query expression> ) SELECT * FROM <table name> ;
 WITH RECURSIVE r AS (SELECT 1) CYCLE a, b RESTRICT, q AS (SELECT 2) SELECT * FROM r;
--- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group
--- ^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
---                  ^ meta.clause.with.sql meta.group.sql - meta.statement
---                   ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                           ^ meta.clause.with.sql meta.group.sql - meta.statement
---                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
---                                                       ^ meta.clause.with.sql meta.group.sql - meta.statement
---                                                        ^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
---                                                                ^ meta.clause.with.sql meta.group.sql - meta.statement
---                                                                 ^ meta.clause.with.sql - meta.statement - meta.group
---                                                                  ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.with.sql keyword.other.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^ meta.statement.with.sql - meta.group
+--                  ^ meta.statement.with.sql meta.group.sql
+--                   ^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql
+--                           ^ meta.statement.with.sql meta.group.sql
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.with.sql - meta.group
+--                                                       ^ meta.statement.with.sql meta.group.sql
+--                                                        ^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql
+--                                                                ^ meta.statement.with.sql meta.group.sql
+--                                                                 ^ meta.statement.with.sql - meta.group
+--                                                                  ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                                                                 ^ - meta.statement
 -- ^ keyword.other.sql
 --   ^^^^^^^^^ storage.modifier.sql

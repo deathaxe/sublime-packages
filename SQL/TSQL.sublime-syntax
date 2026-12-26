@@ -536,9 +536,7 @@ contexts:
     - meta_scope: meta.group.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-listener-with-clause
+      push: tsql-inside-listener-with-clause
     - match: \b(?i:add|remove)\b
       scope: keyword.other.verb.sql
     - include: tsql-inside-with-group
@@ -715,9 +713,7 @@ contexts:
     - include: tsql-encryption-clauses
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-create-certificate-with-clause
+      push: tsql-inside-create-certificate-with-clause
     - include: inside-create-common-statement
 
   tsql-file-source-from-clauses:
@@ -1077,9 +1073,7 @@ contexts:
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-event-notification-with-clause
+      push: tsql-inside-event-notification-with-clause
     - include: inside-create-common-statement
 
   tsql-inside-event-notification-to-clause:
@@ -1849,7 +1843,6 @@ contexts:
       scope: keyword.other.sql
       set:
         - tsql-inside-create-key-statement-end
-        - with-clause-meta
         - tsql-inside-create-key-with-clause
     - include: tsql-inside-create-key-statement-end
 
@@ -1897,9 +1890,7 @@ contexts:
       scope: keyword.other.verb.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-database-encryption-key-with-clause
+      push: tsql-inside-database-encryption-key-with-clause
     - include: tsql-encryption-clauses
     - include: else-pop
 
@@ -1947,9 +1938,7 @@ contexts:
       scope: keyword.other.verb.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-master-key-with-clause
+      push: tsql-inside-master-key-with-clause
     - include: pop-before-statement-end
     - include: else-pop
 
@@ -2159,9 +2148,7 @@ contexts:
     # see <create message type statement>: VALID_XML WITH SCHEMA COLLECTION <schema collection name>
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - tsql-inside-valid-xml-with-clause
+      set: tsql-inside-valid-xml-with-clause
     - include: else-pop
 
   tsql-inside-valid-xml-with-clause:
@@ -2342,9 +2329,7 @@ contexts:
     # WITH <queue option> [ , ... ] of CREATE | ALTER QUEUE (also REBUILD | REORGANIZE WITH ( ... ))
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-queue-option-list
+      push: tsql-queue-option-list
 
   tsql-queue-option-list:
     # see <queue option>
@@ -2425,9 +2410,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-remote-service-binding-transact-sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-remote-service-binding-with-clause
+      push: tsql-inside-remote-service-binding-with-clause
 
   tsql-inside-remote-service-binding-with-clause:
     # see <remote service binding with clause>
@@ -2483,9 +2466,7 @@ contexts:
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-maybe-resource-pool-option-group
+      push: tsql-maybe-resource-pool-option-group
 
   tsql-maybe-resource-pool-option-group:
     - match: \(
@@ -2717,9 +2698,7 @@ contexts:
     # SOURCE | FILE FORMAT | LIBRARY | MODEL, ALTER EXTERNAL LIBRARY (generic option list)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-database-option-list
+      push: tsql-database-option-list
 
   tsql-database-option-list:
     # <option> ::= <option name> [ = ] <expression> | <option name> [ = ON ] ( <option> [ , ... ] )
@@ -3094,9 +3073,7 @@ contexts:
     - include: create-with-clauses
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - tsql-inside-create-user-without-clause
+      push: tsql-inside-create-user-without-clause
     - match: \b(?i:for|from)\b
       scope: keyword.other.sql
       push: tsql-inside-create-user-for-clause
@@ -4760,9 +4737,7 @@ contexts:
     - include: tsql-from-keywords
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-admin-with-clause
+      push: tsql-inside-admin-with-clause
     - include: inside-alter-other-statement
 
 ###[ DDL ALTER AUDIT STATEMENTS ]##############################################
@@ -5898,9 +5873,7 @@ contexts:
   tsql-maybe-alter-database-with-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - tsql-inside-alter-database-with-clause
+      set: tsql-inside-alter-database-with-clause
     - include: else-pop
 
   tsql-inside-alter-database-with-clause:
@@ -6043,9 +6016,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-alter-table-with-clause
+      push: tsql-inside-alter-table-with-clause
     # <switch action> ::= SWITCH [ PARTITION <partition number> ] TO <target table>
     #   [ PARTITION <partition number> ] [ WITH ( <low priority lock wait> ) ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-table-transact-sql
@@ -6320,9 +6291,7 @@ contexts:
       push: maybe-single-string
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-bulk-insert-with-clause
+      push: tsql-inside-bulk-insert-with-clause
     - include: pop-before-statement-end
 
   tsql-inside-bulk-insert-with-clause:
@@ -6651,9 +6620,7 @@ contexts:
       push: inside-group
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - tsql-inside-update-statistics-with-clause
+      set: tsql-inside-update-statistics-with-clause
     - include: else-pop
 
   tsql-inside-update-statistics-with-clause:
@@ -6724,6 +6691,12 @@ contexts:
     - include: else-pop
 
 ###[ DML WITH CLAUSES ]########################################################
+
+  with-statement:
+    # ADD SIGNATURE ... WITH { PASSWORD | SIGNATURE } = ... (a statement without rules)
+    - meta_prepend: true
+    - match: \b(?i:with)\b(?=\s+(?i:password|signature)\b)
+      scope: keyword.other.sql
 
   inside-with-clause:
     - meta_prepend: true
@@ -7001,9 +6974,7 @@ contexts:
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-admin-with-clause
+      push: tsql-inside-admin-with-clause
     - include: expressions-except-column-names
 
   tsql-inside-admin-with-clause:
@@ -7018,9 +6989,7 @@ contexts:
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-kill-with-clause
+      push: tsql-inside-kill-with-clause
     - include: expressions-except-column-names
 
   tsql-inside-kill-with-clause:
@@ -7141,9 +7110,7 @@ contexts:
       scope: storage.modifier.tsql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-backup-with-clause
+      push: tsql-inside-backup-with-clause
     - include: tsql-encryption-clauses
     - include: pop-before-statement-end
     - include: expressions
@@ -7455,9 +7422,7 @@ contexts:
     - include: pop-before-query
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - tsql-inside-open-key-with-clause
+      set: tsql-inside-open-key-with-clause
     - include: else-pop
 
   tsql-inside-open-key-with-clause:
@@ -7577,9 +7542,7 @@ contexts:
     - meta_scope: meta.statement.execute.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-execute-with-clause
+      push: tsql-inside-execute-with-clause
     # see <execute statement>: AS { LOGIN | USER } = <role name>
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
@@ -7694,9 +7657,7 @@ contexts:
     - meta_scope: meta.statement.raiserror.sql
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-maybe-raiserror-option-list
+      push: tsql-maybe-raiserror-option-list
     - include: pop-before-statement-end
 
   tsql-maybe-raiserror-option-list:
@@ -7822,9 +7783,7 @@ contexts:
     # WITH <option> [ [ , ] ... ] of BEGIN DIALOG, END CONVERSATION
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-maybe-conversation-option-list
+      push: tsql-maybe-conversation-option-list
 
   tsql-maybe-conversation-option-list:
     # see <begin dialog statement>: RELATED_CONVERSATION | RELATED_CONVERSATION_GROUP | LIFETIME
@@ -7938,9 +7897,7 @@ contexts:
     - include: pop-before-statement-end
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-maybe-log-keyword
+      push: tsql-maybe-log-keyword
     - include: pop-before-reserved-word-except-call
     - include: expressions
 
@@ -8039,9 +7996,7 @@ contexts:
     # (WITH and another name on the same line begin a common table expression)
     - match: \b(?i:with)\b(?!\s+(?!(?i:mark)\b){{identifier_begin}})
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - tsql-inside-transaction-with-clause
+      set: tsql-inside-transaction-with-clause
 
   tsql-inside-transaction-with-clause:
     # <transaction with clause> ::= WITH MARK [ <description> ]
@@ -8362,9 +8317,7 @@ contexts:
   tsql-maybe-column-option-with-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - tsql-maybe-with-group
+      set: tsql-maybe-with-group
     - include: else-pop
 
   tsql-edge-constraint:
@@ -8558,9 +8511,7 @@ contexts:
     # <routine with clause> ::= <function with clause>
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - tsql-inside-function-with-clause
+      push: tsql-inside-function-with-clause
 
   tsql-inside-function-with-clause:
     # <function with clause> ::= WITH { <function option> | <procedure option> } [ , ... ]
@@ -8955,9 +8906,7 @@ contexts:
   tsql-maybe-with-column-definition:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - maybe-column-declaration-list
+      set: maybe-column-declaration-list
     - include: else-pop
 
   tsql-temporary-table-name:
@@ -8991,16 +8940,12 @@ contexts:
     # GOVERNOR WITH ( ... )
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - inside-with-clause
+      set: inside-with-clause
 
   tsql-with-options-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - tsql-with-simple-option-list
+      set: tsql-with-simple-option-list
 
   tsql-with-simple-option-list:
     - include: pop-before-terminator
@@ -9348,7 +9293,6 @@ contexts:
       scope: keyword.other.sql
       push:
         - tsql-maybe-filegroup
-        - with-clause-meta
         - inside-with-clause
 
   tsql-maybe-filegroup:

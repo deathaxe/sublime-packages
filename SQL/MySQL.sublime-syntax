@@ -1203,14 +1203,10 @@ contexts:
     # see <alter option> and <partition option>
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - mysql-maybe-alter-table-with-target
+      push: mysql-maybe-alter-table-with-target
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - mysql-maybe-alter-table-with-target
+      push: mysql-maybe-alter-table-with-target
     # table options
     - include: mysql-index-algorithm-options
     - include: mysql-index-lock-options
@@ -3049,9 +3045,7 @@ contexts:
     - include: comments
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - mysql-inside-flush-tables-with-clause
+      set: mysql-inside-flush-tables-with-clause
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       set: mysql-inside-flush-tables-for-clause
@@ -3787,9 +3781,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:with)\b(?!\s+(?!(?i:consistent)\b){{identifier_begin}})
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - mysql-inside-transaction-mode-with-clause
+      push: mysql-inside-transaction-mode-with-clause
 
   mysql-inside-transaction-mode-with-clause:
     - match: \b(?i:consistent)\b
@@ -4100,9 +4092,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-user.html
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - mysql-inside-user-resource-with-clause
+      push: mysql-inside-user-resource-with-clause
 
   mysql-inside-user-resource-with-clause:
     - include: mysql-user-resource-option-names
@@ -4149,7 +4139,6 @@ contexts:
       set:
         - mysql-maybe-user-auth-or-list
         - mysql-maybe-authentication-rule
-        - with-clause-meta
         - maybe-other-name
     - match: \b(?i:via)\b
       scope: keyword.other.sql
@@ -4618,9 +4607,7 @@ contexts:
       push: mysql-maybe-search-modifier-keyword
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - mysql-inside-against-with-clause
+      push: mysql-inside-against-with-clause
     - include: expressions
 
   mysql-inside-against-with-clause:
@@ -4674,9 +4661,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - mysql-maybe-json-duality-annotation-list
+      push: mysql-maybe-json-duality-annotation-list
     - include: key-value-separators
     - include: expressions
 
@@ -4924,9 +4909,7 @@ contexts:
     # see <index option>
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - mysql-inside-index-parser-with-clause
+      push: mysql-inside-index-parser-with-clause
 
   mysql-inside-index-parser-with-clause:
     - match: \b(?i:parser)\b

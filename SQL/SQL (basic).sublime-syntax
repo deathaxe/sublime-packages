@@ -24,6 +24,7 @@ contexts:
     # a statement of a statement list, or a fragment of SQL
     # (clauses of SQL fragments follow the statements: FETCH is a cursor statement here)
     - include: pop-before-terminator
+    - include: with-statement
     - include: statement
     - include: control-statement
     - include: dml-clauses
@@ -224,9 +225,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-definition
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-create-with-clause
+      push: inside-create-with-clause
 
   inside-create-with-clause:
     # used by T-SQL
@@ -551,9 +550,7 @@ contexts:
   inside-create-role-statement:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-create-role-with-clause
+      push: inside-create-role-with-clause
     - include: inside-create-common-statement
 
   inside-create-role-with-clause:
@@ -785,9 +782,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#system-versioning-clause
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-create-table-with-clause
+      push: inside-create-table-with-clause
     # <table commit action> ::= PRESERVE | DELETE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-commit-action
     - match: \b(?i:on)\b
@@ -819,9 +814,7 @@ contexts:
   maybe-create-query-option-list:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-create-query-with-clause
+      push: inside-create-query-with-clause
     - include: else-pop
 
   inside-create-query-with-clause:
@@ -947,9 +940,7 @@ contexts:
     - include: pop-before-next-item
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-column-options-with-clause
+      push: inside-column-options-with-clause
     - include: scope-clauses
     - include: column-modifiers
     - include: expressions-except-column-names
@@ -1266,9 +1257,7 @@ contexts:
   maybe-cast-identifier-with-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - expect-function-name
+      set: expect-function-name
     - include: else-pop
 
   maybe-cast-option-group:
@@ -3507,9 +3496,7 @@ contexts:
     # WITH TIES of <fetch first clause>
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - inside-row-limiting-with-clause
+      set: inside-row-limiting-with-clause
     - include: else-pop
 
   inside-row-limiting-with-clause:
@@ -3701,8 +3688,15 @@ contexts:
     # of the following statement, or a WITH clause of another construct)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
+      push: inside-with-clause
+
+  with-statement:
+    # a <with clause> which begins a statement of a list; see <with clause>
+    # (WITH ( ... ) is none, but the options of a statement without rules)
+    - match: \b(?i:with)\b(?!\s*\()
+      scope: keyword.other.sql
       push:
-        - with-clause-meta
+        - with-statement-meta
         - inside-with-clause
 
   inside-with-clause:
@@ -3800,16 +3794,10 @@ contexts:
     - include: group
     - include: else-pop
 
-  with-clause-meta:
-    # a WITH clause including its values or arguments
+  with-statement-meta:
+    # a statement-level <with clause>, up to the statement behind it
     - meta_include_prototype: false
-    - meta_scope: meta.clause.with.sql
-    - include: immediately-pop
-
-  without-clause-meta:
-    # a WITHOUT clause including its arguments
-    - meta_include_prototype: false
-    - meta_scope: meta.clause.without.sql
+    - meta_scope: meta.statement.with.sql
     - include: immediately-pop
 
 ###[ ACCESS CONTROL STATEMENTS ]###############################################
@@ -3888,7 +3876,6 @@ contexts:
       scope: keyword.other.sql
       push:
         - maybe-grant-with-option-list
-        - with-clause-meta
         - inside-grant-with-clause
     - include: user-privileges
     - include: pop-before-reserved-word
@@ -4100,6 +4087,7 @@ contexts:
     # control statements), nested compound statements included
     - include: pop-before-terminator
     - include: control-statement
+    - include: with-statement
     - include: statement
     - include: expressions
 
@@ -4646,14 +4634,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cursor-returnability
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-cursor-with-clause
+      push: inside-cursor-with-clause
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - inside-cursor-with-clause
+      push: inside-cursor-with-clause
     - match: (?i:hold)\b
       scope: storage.modifier.sql
     # <cursor parameter list> ::= ( <cursor parameter> [ , ... ] ) (MariaDB, PL/pgSQL)
@@ -5404,9 +5388,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-grant.html
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push:
-        - with-clause-meta
-        - inside-grant-with-clause
+      push: inside-grant-with-clause
     - include: else-pop
 
   inside-grant-with-clause:
@@ -6111,14 +6093,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#listagg-count-indication
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - inside-listagg-with-clause
+      set: inside-listagg-with-clause
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      set:
-        - without-clause-meta
-        - inside-listagg-with-clause
+      set: inside-listagg-with-clause
     - include: else-pop
 
   inside-listagg-with-clause:
@@ -7613,9 +7591,7 @@ contexts:
     - include: partition-or-order-keywords
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-match-recognize-with-clause
+      push: inside-match-recognize-with-clause
     - include: row-pattern-clauses
     - include: sort-order-keywords
     - include: expressions
@@ -7826,7 +7802,6 @@ contexts:
       captures:
         1: keyword.other.sql
         2: storage.modifier.sql
-      push: with-clause-meta
 
 ###[ OTHER EXPRESSIONS ]#######################################################
 
@@ -7952,14 +7927,10 @@ contexts:
   maybe-json-key-uniqueness-constraint:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - inside-json-with-clause
+      set: inside-json-with-clause
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      set:
-        - without-clause-meta
-        - inside-json-with-clause
+      set: inside-json-with-clause
     - include: else-pop
 
   maybe-json-predicate-type:
@@ -8997,14 +8968,10 @@ contexts:
   cast-with-clauses:
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - inside-cast-without-clause
+      push: inside-cast-without-clause
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-cast-with-clause
+      push: inside-cast-with-clause
 
   inside-cast-with-clause:
     # <cast with clause> ::= WITH <cast function> | <cast function clause>
@@ -9248,15 +9215,11 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-key-uniqueness-constraint
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - inside-json-with-clause
+      push: inside-json-with-clause
     # see <JSON query wrapper behavior>, <JSON key uniqueness constraint>
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - inside-json-with-clause
+      push: inside-json-with-clause
 
   inside-json-with-clause:
     # <json with clause> ::= <JSON query wrapper behavior> WRAPPER
@@ -9733,16 +9696,12 @@ contexts:
       captures:
         1: keyword.other.sql
         2: storage.modifier.sql
-      set:
-        - with-clause-meta
-        - maybe-time-zone-keyword
+      set: maybe-time-zone-keyword
     - match: \b(?i:(without)\s+(time))\b
       captures:
         1: keyword.other.sql
         2: storage.modifier.sql
-      set:
-        - without-clause-meta
-        - maybe-time-zone-keyword
+      set: maybe-time-zone-keyword
     - include: else-pop
 
   maybe-time-zone-keyword:

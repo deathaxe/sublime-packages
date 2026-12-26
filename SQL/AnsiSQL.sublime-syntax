@@ -867,9 +867,7 @@ contexts:
   maybe-allocate-with-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - maybe-occurrences
+      set: maybe-occurrences
     - include: else-pop
 
   maybe-occurrences:
@@ -961,14 +959,10 @@ contexts:
     - include: using-clauses
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - maybe-nesting-keyword
+      push: maybe-nesting-keyword
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - maybe-nesting-keyword
+      push: maybe-nesting-keyword
     - include: else-pop
 
   maybe-nesting-keyword:

@@ -196,9 +196,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#create-user-statement
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - cql-inside-user-options-with-clause
+      push: cql-inside-user-options-with-clause
     - match: \b(?i:nosuperuser|superuser)\b
       scope: storage.modifier.cql
     - include: else-pop
@@ -734,9 +732,7 @@ contexts:
   cql-maybe-internals-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - cql-maybe-internals-keyword
+      set: cql-maybe-internals-keyword
     - include: else-pop
 
   cql-maybe-internals-keyword:
@@ -949,9 +945,7 @@ contexts:
   cql-maybe-column-mask-with-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - cql-inside-column-mask-with-clause
+      set: cql-inside-column-mask-with-clause
     - include: else-pop
 
   cql-inside-column-mask-with-clause:
@@ -1082,9 +1076,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - cql-inside-with-clause
+      push: cql-inside-with-clause
 
   cql-inside-with-clause:
     - include: cql-with-option-list

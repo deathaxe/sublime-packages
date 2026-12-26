@@ -152,16 +152,16 @@ SELECT a FROM {{ s }}.{{ t }} AS {{ u }} JOIN {{ v }} ON a = {{ x }} WHERE a IN 
 
 -- a <with clause> with an output as <query name>
 WITH {{ q }} AS (SELECT a FROM {{ ref('t') }}) SELECT a FROM q;
--- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.interpolation
---^^^ meta.clause.with.sql - meta.statement - meta.interpolation
---   ^^^^^^^ meta.clause.with.sql meta.interpolation.test - meta.statement
---          ^^^^ meta.clause.with.sql - meta.statement - meta.group - meta.interpolation
---              ^ meta.clause.with.sql meta.group.sql - meta.statement
---               ^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql - meta.interpolation
---                             ^^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql meta.interpolation.test
---                                           ^ meta.clause.with.sql meta.group.sql - meta.statement - meta.interpolation
---                                            ^ meta.clause.with.sql - meta.statement - meta.group
---                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+-- <- meta.statement.with.sql keyword.other.sql - meta.interpolation
+--^^^ meta.statement.with.sql - meta.interpolation
+--   ^^^^^^^ meta.statement.with.sql meta.interpolation.test
+--          ^^^^ meta.statement.with.sql - meta.group - meta.interpolation
+--              ^ meta.statement.with.sql meta.group.sql
+--               ^^^^^^^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql - meta.interpolation
+--                             ^^^^^^^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql meta.interpolation.test
+--                                           ^ meta.statement.with.sql meta.group.sql - meta.interpolation
+--                                            ^ meta.statement.with.sql - meta.group
+--                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
 --                                                            ^ - meta.statement
 --   ^^^^^^^ meta.cte-table-name.sql
 --           ^^ keyword.operator.assignment.as.sql
@@ -685,10 +685,9 @@ BEGIN TRANSACTION {{ t }} WITH MARK 'a';
 --^^^^ meta.block.sql - meta.statement - meta.interpolation
 --    ^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.interpolation
 --                ^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.interpolation.test
---                       ^ meta.block.sql meta.statement.transaction.sql - meta.interpolation - meta.clause.with
---                        ^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql - meta.string
---                                  ^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
---                                     ^ - meta.statement - meta.block - meta.string - meta.clause.with
+--                       ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.interpolation - meta.string
+--                                  ^^^ meta.block.sql meta.statement.transaction.sql meta.string.sql
+--                                     ^ - meta.statement - meta.block - meta.string
 --                ^^^^^^^ meta.transaction-name.tsql
 --                        ^^^^ keyword.other.sql
 
@@ -706,15 +705,14 @@ EXEC /* c */ @a = {{ p }} @b = {{ x }};
 
 -- output as <index name>
 SELECT a FROM t WITH (INDEX = /* c */ ({{ i }}));
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause.with
---^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
---              ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
---                   ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                                    ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.interpolation
---                                     ^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql meta.interpolation.test
---                                            ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.interpolation
---                                             ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                                              ^ - meta.statement - meta.clause.with - meta.group
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                   ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                    ^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.interpolation
+--                                     ^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.interpolation.test
+--                                            ^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.interpolation
+--                                             ^ meta.statement.select.sql meta.group.sql
+--                                              ^ - meta.statement - meta.group
 --                                     ^^^^^^^ meta.index-name.sql
 --                                            ^ punctuation.section.group.end.sql
 
@@ -1026,9 +1024,8 @@ ALTER /* c */ SERVER /* c */ AUDIT /* c */ SPECIFICATION /* c */ {{ s }} WITH ( 
 --^^^^^^^^^^^^ meta.statement.alter.sql - meta.audit - meta.interpolation
 --            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql - meta.interpolation
 --                                                               ^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.interpolation.test
---                                                                      ^ meta.statement.alter.sql meta.audit.sql - meta.interpolation - meta.clause.with
---                                                                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.clause.with.sql
---                                                                                           ^ - meta.statement - meta.audit - meta.clause.with
+--                                                                      ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql - meta.interpolation
+--                                                                                           ^ - meta.statement - meta.audit
 --                                                               ^^^^^^^ meta.other-name.sql
 --                                                                       ^^^^ keyword.other.sql
 
@@ -1044,14 +1041,13 @@ ALTER PARTITION SCHEME ps NEXT USED /* c */ {{ fg3 }};
 
 -- ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = <placeholder>.rg_classifier); (comments before names)
 ALTER RESOURCE GOVERNOR WITH (CLASSIFIER_FUNCTION = /* c */ {{ dbo }}.rg_classifier);
--- <- meta.statement.alter.sql keyword.other.verb.sql - meta.resource-governor - meta.clause.with
---^^^^ meta.statement.alter.sql - meta.resource-governor - meta.clause.with
---    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.clause.with
---                      ^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql - meta.group
---                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql - meta.interpolation
---                                                          ^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql meta.interpolation.test
---                                                                   ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.clause.with.sql meta.group.sql - meta.interpolation
---                                                                                  ^ - meta.statement - meta.resource-governor - meta.group - meta.clause.with
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.resource-governor
+--^^^^ meta.statement.alter.sql - meta.resource-governor
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql - meta.group
+--                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.group.sql - meta.interpolation
+--                                                          ^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.group.sql meta.interpolation.test
+--                                                                   ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.resource-governor.sql meta.group.sql - meta.interpolation
+--                                                                                  ^ - meta.statement - meta.resource-governor - meta.group
 --                                                          ^^^^^^^^^ meta.database-name.sql
 --                                                                   ^ punctuation.accessor.dot.sql
 
@@ -1131,10 +1127,9 @@ BEGIN TRANSACTION /* c */ {{ t }} WITH MARK 'd';
 --^^^^ meta.block.sql - meta.statement - meta.interpolation
 --    ^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.interpolation
 --                        ^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.interpolation.test
---                               ^ meta.block.sql meta.statement.transaction.sql - meta.interpolation - meta.clause.with
---                                ^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql - meta.string
---                                          ^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
---                                             ^ - meta.statement - meta.block - meta.string - meta.clause.with
+--                               ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.interpolation - meta.string
+--                                          ^^^ meta.block.sql meta.statement.transaction.sql meta.string.sql
+--                                             ^ - meta.statement - meta.block - meta.string
 --                        ^^^^^^^ meta.transaction-name.tsql
 --                                ^^^^ keyword.other.sql
 
@@ -1218,9 +1213,8 @@ CREATE FULLTEXT INDEX ON t (a) KEY INDEX pk ON /* c */ {{ cat }} WITH CHANGE_TRA
 --                         ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
 --                            ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group - meta.interpolation
 --                                                     ^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.interpolation.test
---                                                              ^ meta.statement.create.sql meta.index.sql - meta.interpolation - meta.clause.with
---                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.clause.with.sql
---                                                                                        ^ - meta.statement - meta.index - meta.clause.with
+--                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.interpolation
+--                                                                                        ^ - meta.statement - meta.index
 --                                                     ^^^^^^^^^ meta.other-name.sql
 --                                                               ^^^^ keyword.other.sql
 
@@ -1435,15 +1429,14 @@ SELECT * FROM (/* c */ {{ t }} JOIN /* c */ {{ u }} ON 1 = 1);
 
 -- SELECT a FROM t WITH (NOLOCK, INDEX = (<placeholder>)); (comments before names)
 SELECT a FROM t WITH (NOLOCK, INDEX = (/* c */ {{ i }}));
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause.with
---^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
---              ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
---                   ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                                    ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.interpolation
---                                             ^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql meta.interpolation.test
---                                                    ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql - meta.interpolation
---                                                     ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                                                      ^ - meta.statement - meta.clause.with - meta.group
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                   ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                    ^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.interpolation
+--                                             ^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql meta.interpolation.test
+--                                                    ^ meta.statement.select.sql meta.group.sql meta.group.sql - meta.interpolation
+--                                                     ^ meta.statement.select.sql meta.group.sql
+--                                                      ^ - meta.statement - meta.group
 --                                             ^^^^^^^ meta.index-name.sql
 --                                                    ^ punctuation.section.group.end.sql
 
@@ -1452,9 +1445,8 @@ UPDATE STATISTICS dbo.t /* c */ {{ ix }} WITH FULLSCAN, NORECOMPUTE;
 -- <- meta.statement.update.sql keyword.other.verb.sql - meta.interpolation
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.interpolation
 --                              ^^^^^^^^ meta.statement.update.sql meta.interpolation.test
---                                      ^ meta.statement.update.sql - meta.clause.with - meta.interpolation
---                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.clause.with.sql
---                                                                 ^ - meta.statement - meta.clause.with
+--                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.interpolation
+--                                                                 ^ - meta.statement
 --                              ^^^^^^^^ meta.index-name.sql
 --                                       ^^^^ keyword.other.sql
 
@@ -1564,25 +1556,23 @@ ENABLE TRIGGER {# c #} a, b ON t;
 
 -- SELECT a FROM t WITH (INDEX = <placeholder>);
 SELECT a FROM t WITH (INDEX = {{ i }});
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause.with
---^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
---              ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
---                   ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql - meta.interpolation
---                            ^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.interpolation.test
---                                   ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql - meta.interpolation
---                                    ^ - meta.statement - meta.clause.with - meta.group
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                   ^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                            ^^^^^^^ meta.statement.select.sql meta.group.sql meta.interpolation.test
+--                                   ^ meta.statement.select.sql meta.group.sql - meta.interpolation
+--                                    ^ - meta.statement - meta.group
 --                            ^^^^^^^ meta.index-name.sql
 --                                   ^ punctuation.section.group.end.sql
 
 -- SELECT a FROM t WITH (INDEX = (i)); (template comment)
 SELECT a FROM t WITH (INDEX = ({# c #} i));
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.clause.with
---^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
---              ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
---                   ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                            ^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql meta.group.sql
---                                       ^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
---                                        ^ - meta.statement - meta.clause.with - meta.group
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                   ^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                            ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                                       ^ meta.statement.select.sql meta.group.sql
+--                                        ^ - meta.statement - meta.group
 --                             ^^^^^^^ comment.block.test
 --                                     ^ meta.index-name.sql
 

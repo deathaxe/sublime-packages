@@ -95,19 +95,12 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createextension.html
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - pgsql-create-extension-option-list
-    - include: pgsql-create-extension-option-list
-    - include: pop-before-statement-end
-
-  pgsql-create-extension-option-list:
     - match: \b(?i:schema)\b
       scope: variable.parameter.sql
       push: expect-database-name
     - include: pgsql-extension-attributes
-    - include: pop-before-terminator
     - include: expressions-except-column-names
+    - include: pop-before-statement-end
 
   pgsql-create-target-prefixes:
     - match: (?=\b(?i:foreign)\b)
@@ -307,9 +300,7 @@ contexts:
     # <with parameter group clause> ::= <with parameter clause> (CREATE INDEX, COPY, WAIT)
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - pgsql-maybe-parameter-group
+      push: pgsql-maybe-parameter-group
 
   pgsql-maybe-parameter-group:
     - include: pgsql-parameter-group
@@ -792,9 +783,7 @@ contexts:
       push: maybe-group
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - pgsql-inside-policy-with-clause
+      push: pgsql-inside-policy-with-clause
 
   pgsql-inside-policy-with-clause:
     - match: \b(?i:check)\b
@@ -938,6 +927,9 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createuser.html
     # https://www.postgresql.org/docs/current/sql-creategroup.html
     - meta_prepend: true
+    # [ WITH ] <role option> [ ... ] (the options are those of the statement)
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
     # IN { ROLE | GROUP } <role name> [ , ... ] | { ROLE | USER | ADMIN } <role name> [ , ... ]
     - match: \b(?i:in)\b
       scope: variable.parameter.sql
@@ -957,13 +949,6 @@ contexts:
       scope: variable.parameter.sql
     - match: \b{{role_options}}\b
       scope: storage.modifier.psql
-
-  inside-create-role-with-clause:
-    # <create role with clause> ::= WITH <role option> [ ... ]
-    # https://www.postgresql.org/docs/current/sql-createrole.html
-    - meta_prepend: true
-    - match: (?={{simple_identifier}})
-      set: inside-create-role-statement
 
   pgsql-inside-role-in-clause:
     - match: \b(?i:group|role)\b
@@ -1075,20 +1060,6 @@ contexts:
     - include: pgsql-database-with-clauses
     - include: pgsql-create-database-options
 
-  pgsql-database-with-clauses:
-    # <database with clause> ::= WITH <database option> [ ... ]
-    # (CREATE | ALTER DATABASE)
-    # https://www.postgresql.org/docs/current/sql-createdatabase.html
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - pgsql-create-database-option-list
-
-  pgsql-create-database-option-list:
-    - include: pgsql-create-database-options
-    - include: inside-create-common-statement
-
   pgsql-create-database-options:
     - match: \b(?i:owner)\b
       scope: variable.parameter.sql
@@ -1164,6 +1135,13 @@ contexts:
     - meta_include_prototype: false
     - include: equals-assignment-operators
     - include: maybe-other-name
+
+  pgsql-database-with-clauses:
+    # <database with clause> ::= WITH <database option> [ ... ]
+    # (CREATE | ALTER DATABASE; the options are those of the statement)
+    # https://www.postgresql.org/docs/current/sql-createdatabase.html
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
 
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
 
@@ -1379,9 +1357,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-PARMS-WITHOUT-OIDS
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      push:
-        - without-clause-meta
-        - inside-create-table-with-clause
+      push: inside-create-table-with-clause
     # see <tablespace clause>
     # <table access method clause> ::= USING <access method name>
     # https://www.postgresql.org/docs/current/sql-createtable.html#SQL-CREATETABLE-TABLESPACE
@@ -1464,9 +1440,7 @@ contexts:
       push: pgsql-maybe-partition-bound-group
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - pgsql-maybe-partition-bound-group
+      push: pgsql-maybe-partition-bound-group
     - include: else-pop
 
   pgsql-maybe-partition-bound-group:
@@ -2087,9 +2061,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - pgsql-maybe-drop-database-option-list
+      set: pgsql-maybe-drop-database-option-list
     - include: pgsql-maintenance-option-list
 
   pgsql-maybe-drop-database-option-list:
@@ -2405,9 +2377,7 @@ contexts:
       set: pgsql-inside-alter-access-method-clause
     - match: \b(?i:without)\b
       scope: keyword.other.sql
-      set:
-        - without-clause-meta
-        - pgsql-inside-alter-table-with-clause
+      set: pgsql-inside-alter-table-with-clause
     # <set configuration clause> ::= SET <configuration parameter> { TO | = }
     #   { <expression> | DEFAULT } | SET <configuration parameter> FROM CURRENT
     #   (ALTER DATABASE | ROLE | SYSTEM)
@@ -3258,7 +3228,6 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push:
-        - with-clause-meta
         - maybe-other-name-list
         - maybe-other-name
     - include: pgsql-definition-lists
@@ -3714,9 +3683,7 @@ contexts:
     # https://www.postgresql.org/docs/current/dml-returning.html
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set:
-        - with-clause-meta
-        - pgsql-maybe-returning-alias-list
+      set: pgsql-maybe-returning-alias-list
     - include: else-pop
 
   pgsql-maybe-returning-alias-list:
