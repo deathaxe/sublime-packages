@@ -17820,6 +17820,36 @@ DO $$ BEGIN OPEN b.c; FETCH b.c INTO x; MOVE b . "c"; CLOSE b.c; CLOSE b.; END $
 --                                                                      ^ punctuation.accessor.dot.sql - meta.cursor-name - variable.namespace
 --                                                                       ^ punctuation.terminator.statement.sql - meta.cursor-name
 
+-- <assignment> ::= <variable name> = <expression>
+DO $$ BEGIN x = 5; r.a = x; NEW.b = 1; c[1] = 2; END $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment
+--          ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.assignment.sql
+--               ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment
+--                 ^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.assignment.sql
+--                        ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment
+--                          ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.assignment.sql
+--                                   ^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment
+--                                     ^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.assignment.sql
+--                                             ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.assignment
+--                                                  ^^^ meta.statement.do.sql meta.block.psql
+--                                                     ^ - meta.statement - meta.block
+--          ^ variable.other.sql
+--            ^ keyword.operator.assignment.sql
+--               ^ punctuation.terminator.statement.sql
+--                 ^ variable.namespace.sql
+--                   ^ variable.other.sql
+--                     ^ keyword.operator.assignment.sql
+--                       ^ meta.column-name.sql
+--                        ^ punctuation.terminator.statement.sql
+--                          ^^^ variable.language.transition.sql
+--                              ^ meta.column-name.sql
+--                                ^ keyword.operator.assignment.sql
+--                                     ^ variable.other.sql
+--                                          ^ keyword.operator.assignment.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
 -- ----------------------------------------------------------------------------

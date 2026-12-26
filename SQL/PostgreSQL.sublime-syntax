@@ -3840,7 +3840,7 @@ contexts:
     # <assignment> ::= <variable name> { := | = } <expression> ;
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
     # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
-    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:=)
+    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:?=)
       set:
         - pgsql-assignment
         - pgsql-maybe-assignment-operator
@@ -5433,7 +5433,7 @@ contexts:
     - match: \[
       scope: punctuation.section.brackets.begin.sql
       push: pgsql-assignment-subscript
-    - match: ':='
+    - match: ':?='
       scope: keyword.operator.assignment.sql
       pop: 1
     - include: else-pop
