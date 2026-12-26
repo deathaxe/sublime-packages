@@ -4150,7 +4150,7 @@ contexts:
     # (statement-labels consumes the beginning label; the meta scope covers LOOP, the statement
     # list and END LOOP follow as items of the enclosing statement list)
     - match: \b(?i:loop)\b
-      scope: keyword.control.loop.sql
+      scope: keyword.control.loop.begin.sql
       set: loop-statement-meta
 
   loop-statement-meta:
@@ -4236,7 +4236,7 @@ contexts:
     # (REPEAT before a bracket not holding a query is the REPEAT() function of MySQL and
     # PostgreSQL)
     - match: \b(?i:repeat)\b(?!{{repeat_function_args}})
-      scope: keyword.control.loop.sql
+      scope: keyword.control.loop.begin.sql
       set: repeat-statement-meta
 
   repeat-statement-meta:
@@ -4382,7 +4382,7 @@ contexts:
     # WHILE <search condition> DO, the statement list and END WHILE follow as items of the
     # enclosing statement list)
     - match: \b(?i:do)\b
-      scope: keyword.control.loop.sql
+      scope: keyword.control.loop.begin.sql
       pop: 1
     - include: else-pop
 

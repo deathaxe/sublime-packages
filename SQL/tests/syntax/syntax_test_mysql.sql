@@ -769,7 +769,7 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 -- <- - meta.statement
 -- ^ - meta.statement
 --  ^^^^ meta.statement.loop.sql
---  ^^^^ keyword.control.loop.sql
+--  ^^^^ keyword.control.loop.begin.sql
 
 -- <loop statement> ::= ... END LOOP
     END LOOP
@@ -780,7 +780,7 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 -- <- - meta.statement
 -- ^ - meta.statement
 --  ^^^^^^ meta.statement.loop.repeat.sql
---  ^^^^^^ keyword.control.loop.sql
+--  ^^^^^^ keyword.control.loop.begin.sql
 
 -- <repeat statement> ::= ... END REPEAT
     END REPEAT
@@ -1641,7 +1641,7 @@ SELECT a FROM t
 --     ^ meta.column-name.sql
 --            ^ meta.table-name.sql
 LOOP SELECT 1; END LOOP;
--- <- meta.statement.loop.sql keyword.control.loop.sql - meta.statement.select
+-- <- meta.statement.loop.sql keyword.control.loop.begin.sql - meta.statement.select
 -- ^ meta.statement.loop.sql - meta.statement.select
 --  ^ - meta.statement
 --   ^^^^^^^^ meta.statement.select.sql
@@ -1655,7 +1655,7 @@ SELECT a FROM t
 --     ^ meta.column-name.sql
 --            ^ meta.table-name.sql
 REPEAT SELECT 1; UNTIL TRUE END REPEAT;
--- <- meta.statement.loop.repeat.sql keyword.control.loop.sql - meta.statement.select
+-- <- meta.statement.loop.repeat.sql keyword.control.loop.begin.sql - meta.statement.select
 -- ^^^ meta.statement.loop.repeat.sql - meta.statement.select
 --    ^ - meta.statement
 --     ^^^^^^^^ meta.statement.select.sql
@@ -8176,7 +8176,7 @@ BEGIN
 --            ^ keyword.operator.comparison.sql
 --              ^^^^^^ meta.column-name.sql
 --                    ^ punctuation.section.group.end.sql
---                      ^^ keyword.control.loop.sql
+--                      ^^ keyword.control.loop.begin.sql
         SET @returnStr = CONCAT(@returnStr, substring(@allowedChars, FLOOR(RAND(@seed) * LENGTH(@allowedChars) + 1), 1));
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
 -- ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
@@ -9975,7 +9975,7 @@ BEGIN
 --             ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql
 --  ^^^^^^^^^ entity.name.label.sql
 --           ^ punctuation.separator.label.sql
---             ^^^^ keyword.control.loop.sql
+--             ^^^^ keyword.control.loop.begin.sql
         FETCH c INTO y;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.cursor
 -- ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.cursor
@@ -10056,7 +10056,7 @@ BEGIN
 --           ^ meta.column-name.sql
 --             ^ keyword.operator.comparison.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                 ^^ keyword.control.loop.sql
+--                 ^^ keyword.control.loop.begin.sql
         SET x = x - 1;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
 -- ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
@@ -10081,7 +10081,7 @@ BEGIN
 --     ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.repeat.sql
 --  ^ entity.name.label.sql
 --   ^ punctuation.separator.label.sql
---     ^^^^^^ keyword.control.loop.sql
+--     ^^^^^^ keyword.control.loop.begin.sql
         SET x = x + 1;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
 -- ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.set
@@ -10326,7 +10326,7 @@ CREATE PROCEDURE p() BEGIN
 --                        ^ punctuation.section.group.end.sql
 --                          ^ keyword.operator.comparison.sql
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                              ^^ keyword.control.loop.sql
+--                              ^^ keyword.control.loop.begin.sql
 --                                 ^^^ keyword.other.verb.sql
 --                                     ^ variable.other.sql
 --                                       ^ keyword.operator.assignment.sql
@@ -10475,7 +10475,7 @@ CREATE PROCEDURE q() BEGIN
 --                         ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.group.sql meta.statement.select.sql
 --                                 ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.group.sql - meta.statement.select
 --                                  ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.group
---  ^^^^ keyword.control.loop.sql
+--  ^^^^ keyword.control.loop.begin.sql
 --       ^ punctuation.section.group.begin.sql
 --        ^^^^^^ keyword.other.verb.sql
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -10504,7 +10504,7 @@ CREATE PROCEDURE q() BEGIN
 --                                        ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.group
 --  ^^^^^ keyword.control.loop.sql
 --        ^ meta.column-name.sql
---          ^^ keyword.control.loop.sql
+--          ^^ keyword.control.loop.begin.sql
 --             ^ punctuation.section.group.begin.sql
 --              ^^^^^^ keyword.other.verb.sql
 --                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -10533,7 +10533,7 @@ CREATE PROCEDURE q() BEGIN
 --                                     ^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.group - meta.statement.loop.until
 --                                       ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.until.sql
 --                                               ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop.until
---  ^^^^^^ keyword.control.loop.sql
+--  ^^^^^^ keyword.control.loop.begin.sql
 --         ^ punctuation.section.group.begin.sql
 --          ^^^^^^ keyword.other.verb.sql
 --                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -11019,7 +11019,7 @@ CREATE PROCEDURE p() BEGIN
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
 -- ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
 --    ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql
---    ^^^^ keyword.control.loop.sql
+--    ^^^^ keyword.control.loop.begin.sql
 -- ^ entity.name.label.sql
 --  ^ punctuation.separator.label.sql
     LOOP SELECT 1; END LOOP;
@@ -11029,7 +11029,7 @@ CREATE PROCEDURE p() BEGIN
 --      ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop - meta.statement.select
 --       ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.statement.loop
 --               ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
---  ^^^^ keyword.control.loop.sql
+--  ^^^^ keyword.control.loop.begin.sql
 --       ^^^^^^ keyword.other.verb.sql
 --                 ^^^^^^^^ keyword.control.loop.end.sql
     LEAVE l1;
@@ -11071,7 +11071,7 @@ CREATE PROCEDURE p() BEGIN
 --                       ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.group.sql meta.statement.select.sql
 --                               ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.group.sql - meta.statement.select
 --                                ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.group
--- ^^^ keyword.control.loop.sql
+-- ^^^ keyword.control.loop.begin.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^^^^^ keyword.other.verb.sql
 --                ^^^^^ keyword.other.sql
@@ -11095,7 +11095,7 @@ CREATE PROCEDURE p() BEGIN
 --    ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
 --     ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.statement.loop
 --             ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
--- ^^^ keyword.control.loop.sql
+-- ^^^ keyword.control.loop.begin.sql
 END;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 -- ^ - meta.statement - meta.block - meta.function.body
@@ -11119,7 +11119,7 @@ CREATE PROCEDURE p() BEGIN
 --    ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
 --     ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.select.sql - meta.statement.loop
 --             ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
--- ^^^ keyword.control.loop.sql
+-- ^^^ keyword.control.loop.begin.sql
 END
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.end.sql
 SELECT 2;
@@ -11171,7 +11171,7 @@ CREATE PROCEDURE p() BEGIN
 --          ^^^^ keyword.control.conditional.case.sql
 --                                    ^^^ keyword.control.conditional.end.sql
 --                                        ^ keyword.operator.comparison.sql
---                                            ^^ keyword.control.loop.sql
+--                                            ^^ keyword.control.loop.begin.sql
     WHILE b DO SELECT 1; END WHILE;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
 -- ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
@@ -11181,7 +11181,7 @@ CREATE PROCEDURE p() BEGIN
 --                     ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
 --  ^^^^^ keyword.control.loop.sql
 --        ^ meta.column-name.sql
---          ^^ keyword.control.loop.sql
+--          ^^ keyword.control.loop.begin.sql
 --                       ^^^^^^^^^ keyword.control.loop.end.sql
   END WHILE w1;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql
@@ -11218,7 +11218,7 @@ CREATE PROCEDURE p() BEGIN
   DO
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
 -- ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.while.sql
--- ^ keyword.control.loop.sql
+-- ^ keyword.control.loop.begin.sql
     SELECT 1;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
 -- ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
@@ -11295,7 +11295,7 @@ CREATE PROCEDURE p() BEGIN
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
 -- ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
 --    ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.repeat.sql
---    ^^^^^^ keyword.control.loop.sql
+--    ^^^^^^ keyword.control.loop.begin.sql
 -- ^ entity.name.label.sql
     REPEAT SELECT 1; UNTIL b END REPEAT;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
@@ -11306,7 +11306,7 @@ CREATE PROCEDURE p() BEGIN
 --                 ^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
 --                   ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.until.sql - meta.statement.select - meta.statement.loop.repeat
 --                           ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select - meta.statement.loop
---  ^^^^^^ keyword.control.loop.sql
+--  ^^^^^^ keyword.control.loop.begin.sql
 --                   ^^^^^ keyword.control.loop.sql
 --                         ^ meta.column-name.sql
 --                           ^^^^^^^^^^ keyword.control.loop.end.sql
@@ -11342,7 +11342,7 @@ CREATE PROCEDURE p() BEGIN
   REPEAT
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
 -- ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.repeat.sql
--- ^^^^^ keyword.control.loop.sql
+-- ^^^^^ keyword.control.loop.begin.sql
     SELECT 1;
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select
 -- ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.select

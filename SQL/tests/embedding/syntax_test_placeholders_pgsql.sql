@@ -913,10 +913,10 @@ DO $$ BEGIN <<l_{x}>> LOOP EXIT; END LOOP; <<"a {y}">> LOOP EXIT; END LOOP; END 
 --                                                                                ^ - meta.statement - meta.block
 --          ^^^^^^^^^ entity.name.label.sql
 --              ^^^ constant.other.placeholder.test
---                    ^^^^ keyword.control.loop.sql - entity
+--                    ^^^^ keyword.control.loop.begin.sql - entity
 --                                         ^^^^^^^^^^^ entity.name.label.sql
 --                                              ^^^ constant.other.placeholder.test
---                                                     ^^^^ keyword.control.loop.sql - entity
+--                                                     ^^^^ keyword.control.loop.begin.sql - entity
 
 -- (placeholders end operators)
 SELECT * FROM t WHERE a=%s AND b<{c} AND d @>%s AND e <->{f};

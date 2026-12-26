@@ -29,7 +29,7 @@
             </dict>
             <dict>
                 <key>begin</key>
-                <string>keyword.control.loop.sql</string>
+                <string>keyword.control.loop.begin.sql</string>
                 <key>end</key>
                 <string>keyword.control.loop.end.sql</string>
             </dict>

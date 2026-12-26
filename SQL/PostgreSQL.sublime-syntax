@@ -4078,7 +4078,7 @@ contexts:
     # (LOOP ends the header of PL/pgSQL WHILE, FOR and FOREACH loops)
     - meta_prepend: true
     - match: \b(?i:loop)\b
-      scope: keyword.control.loop.sql
+      scope: keyword.control.loop.begin.sql
       pop: 1
 
 ###[ COPY STATEMENTS ]#########################################################
