@@ -1497,92 +1497,13 @@ CONNECT TO 'srv' ;
 -- COPY statements
 -- ----------------------------------------------------------------------------
 
--- COPY <table name> ( <column name> [ , <column name> ... ] ) FROM <file name>
---   WITH <copy option> = <value>
-COPY table1 (column1, column2, column3) FROM 'table1data.csv'
--- <- meta.statement.copy.sql - meta.group
---^^^^^^^^^^ meta.statement.copy.sql - meta.group
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql meta.group.sql
---                                     ^^^^^^ meta.statement.copy.sql - meta.group - meta.string
---                                           ^^^^^^^^^^^^^^^^ meta.statement.copy.sql meta.string.sql
--- ^ keyword.other.verb.sql
---   ^^^^^^ meta.table-name
---          ^ punctuation.section.group.begin
---           ^^^^^^^ meta.column-name
---                  ^ punctuation.separator.sequence
---                    ^^^^^^^ meta.column-name
---                           ^ punctuation.separator.sequence
---                             ^^^^^^^ meta.column-name
---                                    ^ punctuation.section.group.end
---                                      ^^^^ keyword.other
---                                           ^^^^^^^^^^^^^^^^ string.quoted.single
---                                           ^ punctuation.definition.string.begin
---                                                          ^ punctuation.definition.string.end
-WITH HEADER=true;
--- <- meta.statement.copy.sql
---^^^^^^^^^^^^^^ meta.statement.copy.sql
---              ^ - meta.statement
--- ^ keyword.other
---   ^^^^^^ variable.parameter.sql
---         ^ keyword.operator
---          ^^^^ constant.language.boolean.true
---              ^ punctuation.terminator.statement
-
--- COPY <table name> TO <file name>
+-- no CQL statement, but a command of cqlsh: COPY <table name> TO <file name>
 COPY t TO 'f.csv';
--- <- meta.statement.copy.sql keyword.other.verb.sql
---^^^^^^^^ meta.statement.copy.sql - meta.string
---        ^^^^^^^ meta.statement.copy.sql meta.string.sql
---               ^ - meta.statement
---^^ keyword.other.verb.sql
---   ^ meta.table-name.sql
---     ^^ keyword.other.sql
---        ^ string.quoted.single.sql punctuation.definition.string.begin.sql
---         ^^^^^ string.quoted.single.sql
---              ^ string.quoted.single.sql punctuation.definition.string.end.sql
---               ^ punctuation.terminator.statement.sql
-
--- COPY <table name> FROM <file name> WITH <copy option> = <value> AND <copy option> = <value>
-COPY t FROM 'f.csv' WITH HEADER = true AND DELIMITER = '|';
--- <- meta.statement.copy.sql keyword.other.verb.sql
---^^^^^^^^^^ meta.statement.copy.sql - meta.string
---          ^^^^^^^ meta.statement.copy.sql meta.string.sql
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql - meta.string
---                                                     ^^^ meta.statement.copy.sql meta.string.sql
---                                                        ^ - meta.statement
---^^ keyword.other.verb.sql
---   ^ meta.table-name.sql
---     ^^^^ keyword.other.sql
---          ^ string.quoted.single.sql punctuation.definition.string.begin.sql
---           ^^^^^ string.quoted.single.sql
---                ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                  ^^^^ keyword.other.sql
---                       ^^^^^^ variable.parameter.sql
---                              ^ keyword.operator.assignment.sql
---                                ^^^^ constant.language.boolean.true.sql
---                                     ^^^ keyword.operator.logical.sql
---                                         ^^^^^^^^^ variable.parameter.sql
---                                                   ^ keyword.operator.assignment.sql
---                                                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
---                                                      ^ string.quoted.single.sql
---                                                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
---                                                        ^ punctuation.terminator.statement.sql
-
--- COPY <table name> TO <file name>
-COPY t
--- <- meta.statement.copy.sql keyword.other.verb.sql
---^^^^ meta.statement.copy.sql
---^^ keyword.other.verb.sql
---   ^ meta.table-name.sql
-TO 'f.csv';
--- <- meta.statement.copy.sql keyword.other.sql
---^ meta.statement.copy.sql - meta.string
--- ^^^^^^^ meta.statement.copy.sql meta.string.sql
---        ^ - meta.statement
--- ^ string.quoted.single.sql punctuation.definition.string.begin.sql
---  ^^^^^ string.quoted.single.sql
---       ^ string.quoted.single.sql punctuation.definition.string.end.sql
---        ^ punctuation.terminator.statement.sql
+-- <- - meta.statement - meta.string - keyword
+--^^^^^^^^ - meta.statement - meta.string
+--        ^^^^^^^ meta.string.sql - meta.statement
+--               ^ - meta.statement - meta.string
+--^^ - keyword
 
 -- ----------------------------------------------------------------------------
 -- CREATE AGGREGATE statements
@@ -6717,15 +6638,13 @@ SELECT a FROM t WHERE a BETWEEN 1 AND 9 AND token(k) BETWEEN 0 AND 5;
 -- SOURCE statements
 -- ----------------------------------------------------------------------------
 
--- SOURCE <string>
+-- no CQL statement, but a command of cqlsh: SOURCE <file name>
 SOURCE './myscript.cql';
--- <- meta.statement.source.sql keyword.other.verb.sql - meta.string
---^^^^^ meta.statement.source.sql - meta.string
---     ^^^^^^^^^^^^^^^^ meta.statement.source.sql meta.string.sql
+-- <- - meta.statement - meta.string - keyword
+--^^^^^ - meta.statement - meta.string
+--     ^^^^^^^^^^^^^^^^ meta.string.sql - meta.statement
 --                     ^ - meta.statement - meta.string
---^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^^^^^^ string.quoted.single
---                     ^ punctuation.terminator.statement
+--^^^^ - keyword
 
 -- ----------------------------------------------------------------------------
 -- TRUNCATE statements

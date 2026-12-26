@@ -19,17 +19,12 @@ contexts:
     - match: (?={{type_hint_begin}})
       pop: 1
 
-  dml-statement:
-    - meta_prepend: true
-    - include: cql-copy-statement
-
   other-statement:
     - meta_prepend: true
     # see <use statement>
     - include: use-statement
     - include: cql-describe-statement
     - include: cql-list-statement
-    - include: cql-source-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 
@@ -263,36 +258,6 @@ contexts:
   cql-maybe-batch-using-clause:
     # see <batch statement>: [ USING <update parameter> [ AND <update parameter> ... ] ]
     - include: cql-update-parameter-clauses
-    - include: else-pop
-
-###[ DML COPY STATEMENTS ]#####################################################
-
-  cql-copy-statement:
-    # <copy statement> ::= COPY <table name> [ ( <column name> [ , <column name> ... ] ) ]
-    #   { FROM | TO } <file name> [ <copy with clause> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-from
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#copy-to
-    - match: \b(?i:copy)\b
-      scope: keyword.other.verb.sql
-      set:
-        - cql-inside-copy-statement
-        - cql-maybe-copy-direction
-        - maybe-group
-        - expect-table-name
-
-  cql-inside-copy-statement:
-    - meta_scope: meta.statement.copy.sql
-    # <copy with clause> ::= WITH <option name> = <expression> [ AND ... ]
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#shared-copy-options
-    - include: cql-option-list-with-clauses
-    - include: pop-before-statement-end
-    - include: expressions
-
-  cql-maybe-copy-direction:
-    # see <copy statement>: { FROM | TO } <file name>
-    - match: \b(?i:from|to)\b
-      scope: keyword.other.sql
-      pop: 1
     - include: else-pop
 
 ###[ DML TRANSACTION STATEMENTS ]##############################################
@@ -775,21 +740,6 @@ contexts:
     - meta_scope: meta.statement.list.sql
     - include: immediately-pop
 
-###[ SOURCE STATEMENTS ]#######################################################
-
-  cql-source-statement:
-    # <source statement> ::= SOURCE <string literal>
-    # https://cassandra.apache.org/doc/latest/cassandra/managing/tools/cqlsh.html#source
-    - match: \b(?i:source)\b
-      scope: keyword.other.verb.sql
-      set: cql-inside-source-statement
-
-  cql-inside-source-statement:
-    # see <source statement>
-    - meta_scope: meta.statement.source.sql
-    - include: pop-before-statement-end
-    - include: expressions
-
 ###[ EXPRESSIONS ]#############################################################
 
   expressions-except-names:
@@ -1070,7 +1020,7 @@ contexts:
 
   cql-option-list-with-clauses:
     # <option list with clause> ::= WITH { <options> | <role options> | <table options> }
-    # (CREATE INDEX | KEYSPACE, ALTER KEYSPACE | MATERIALIZED VIEW | ROLE | TABLE, COPY)
+    # (CREATE INDEX | KEYSPACE, ALTER KEYSPACE | MATERIALIZED VIEW | ROLE | TABLE)
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-keyspace-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-role-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
