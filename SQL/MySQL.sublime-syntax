@@ -5297,7 +5297,7 @@ contexts:
 
   mysql-maybe-index-name-list:
     - match: \(
-      scope: punctuation.section.sequence.begin.sql
+      scope: punctuation.section.group.begin.sql
       set: mysql-inside-index-name-list
     - include: else-pop
 

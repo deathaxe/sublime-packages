@@ -323,13 +323,13 @@ JOIN (table1 alias, table2 AS alias ON (col1=col2), table3 PARTITION(part1) USE 
 --                                                                        ^ punctuation.section.group.end.sql
 --                                                                          ^^^ keyword.other.sql
 --                                                                              ^^^ keyword.other.noun.sql
---                                                                                  ^ punctuation.section.sequence.begin.sql
+--                                                                                  ^ punctuation.section.group.begin.sql
 --                                                                                   ^^ meta.index-name.sql
 --                                                                                     ^ punctuation.section.group.end.sql
 --                                                                                      ^ punctuation.separator.sequence.sql
 --                                                                                        ^^^^^^ keyword.other.sql
 --                                                                                               ^^^^^ keyword.other.noun.sql
---                                                                                                     ^ punctuation.section.sequence.begin.sql
+--                                                                                                     ^ punctuation.section.group.begin.sql
 --                                                                                                      ^^^ meta.index-name.sql
 --                                                                                                         ^ punctuation.section.group.end.sql
 --                                                                                                           ^^^^^ keyword.other.sql
@@ -634,7 +634,7 @@ FORCE INDEX FOR JOIN (index1, index2, index3)
 --          ^^^ keyword.other.sql
 --              ^^^^ keyword.other.sql
 --                   ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
---                   ^ punctuation.section.sequence.begin.sql
+--                   ^ punctuation.section.group.begin.sql
 --                    ^^^^^^ meta.index-name.sql
 --                          ^ punctuation.separator.sequence.sql
 --                            ^^^^^^ meta.index-name.sql
@@ -651,7 +651,7 @@ FORCE INDEX FOR ORDER BY (index1, index2, index3)
 --              ^^^^^ keyword.other.sql
 --                    ^^ keyword.other.sql
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
---                       ^ punctuation.section.sequence.begin.sql
+--                       ^ punctuation.section.group.begin.sql
 --                        ^^^^^^ meta.index-name.sql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^^^^^^ meta.index-name.sql
@@ -668,7 +668,7 @@ FORCE INDEX FOR GROUP BY (index1, index2, index3)
 --              ^^^^^ keyword.other.sql
 --                    ^^ keyword.other.sql
 --                       ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
---                       ^ punctuation.section.sequence.begin.sql
+--                       ^ punctuation.section.group.begin.sql
 --                        ^^^^^^ meta.index-name.sql
 --                              ^ punctuation.separator.sequence.sql
 --                                ^^^^^^ meta.index-name.sql
@@ -683,7 +683,7 @@ USE INDEX FOR JOIN (index1, index2, index3)
 --        ^^^ keyword.other.sql
 --            ^^^^ keyword.other.sql
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
---                 ^ punctuation.section.sequence.begin.sql
+--                 ^ punctuation.section.group.begin.sql
 --                  ^^^^^^ meta.index-name.sql
 --                        ^ punctuation.separator.sequence.sql
 --                          ^^^^^^ meta.index-name.sql
@@ -699,7 +699,7 @@ USE INDEX FOR ORDER BY (index1, index2, index3)
 --            ^^^^^ keyword.other.sql
 --                  ^^ keyword.other.sql
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
---                     ^ punctuation.section.sequence.begin.sql
+--                     ^ punctuation.section.group.begin.sql
 --                      ^^^^^^ meta.index-name.sql
 --                            ^ punctuation.separator.sequence.sql
 --                              ^^^^^^ meta.index-name.sql
@@ -715,7 +715,7 @@ USE INDEX FOR GROUP BY (index1, index2, index3)
 --            ^^^^^ keyword.other.sql
 --                  ^^ keyword.other.sql
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.group.sql
---                     ^ punctuation.section.sequence.begin.sql
+--                     ^ punctuation.section.group.begin.sql
 --                      ^^^^^^ meta.index-name.sql
 --                            ^ punctuation.separator.sequence.sql
 --                              ^^^^^^ meta.index-name.sql
@@ -23087,7 +23087,7 @@ SELECT * FROM table FORCE INDEX FOR GROUP BY (Name)
 --                              ^^^ keyword.other.sql
 --                                  ^^^^^ keyword.other.sql
 --                                        ^^ keyword.other.sql
---                                           ^ punctuation.section.sequence.begin.sql
+--                                           ^ punctuation.section.group.begin.sql
 --                                            ^^^^ meta.index-name.sql
 --                                                ^ punctuation.section.group.end.sql
 
@@ -23133,7 +23133,7 @@ SELECT * FROM table USE INDEX FOR GROUP BY (Name)
 --                            ^^^ keyword.other.sql
 --                                ^^^^^ keyword.other.sql
 --                                      ^^ keyword.other.sql
---                                         ^ punctuation.section.sequence.begin.sql
+--                                         ^ punctuation.section.group.begin.sql
 --                                          ^^^^ meta.index-name.sql
 --                                              ^ punctuation.section.group.end.sql
 
@@ -25432,12 +25432,12 @@ SELECT * FROM t IGNORE KEY FOR ORDER BY (i1) USE INDEX ();
 --                         ^^^ keyword.other.sql
 --                             ^^^^^ keyword.other.sql
 --                                   ^^ keyword.other.sql
---                                      ^ punctuation.section.sequence.begin.sql
+--                                      ^ punctuation.section.group.begin.sql
 --                                       ^^ meta.index-name.sql
 --                                         ^ punctuation.section.group.end.sql
 --                                           ^^^ keyword.other.sql
 --                                               ^^^^^ keyword.other.noun.sql
---                                                     ^ punctuation.section.sequence.begin.sql
+--                                                     ^ punctuation.section.group.begin.sql
 --                                                      ^ punctuation.section.group.end.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
@@ -25464,14 +25464,14 @@ SELECT * FROM t PARTITION (p1) AS a USE INDEX (i1) FORCE KEY FOR JOIN (i2);
 --                                ^ meta.table-name.sql
 --                                  ^^^ keyword.other.sql
 --                                      ^^^^^ keyword.other.noun.sql
---                                            ^ punctuation.section.sequence.begin.sql
+--                                            ^ punctuation.section.group.begin.sql
 --                                             ^^ meta.index-name.sql
 --                                               ^ punctuation.section.group.end.sql
 --                                                 ^^^^^ keyword.other.sql
 --                                                       ^^^ keyword.other.noun.sql
 --                                                           ^^^ keyword.other.sql
 --                                                               ^^^^ keyword.other.sql
---                                                                    ^ punctuation.section.sequence.begin.sql
+--                                                                    ^ punctuation.section.group.begin.sql
 --                                                                     ^^ meta.index-name.sql
 --                                                                       ^ punctuation.section.group.end.sql
 --                                                                        ^ punctuation.terminator.statement.sql
