@@ -8,6 +8,9 @@ version: 2
 
 extends: Packages/SQL/SQL (basic).sublime-syntax
 
+file_extensions:
+  - mysql
+
 contexts:
 
   dml-statement:
