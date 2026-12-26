@@ -1,0 +1,377 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "any_value",
+			"contents": "any_value(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "some non-null input value"
+		},
+		{
+			"trigger": "array_agg",
+			"contents": "array_agg(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "inputs as array, NULLs included [ORDER BY]"
+		},
+		{
+			"trigger": "avg",
+			"contents": "avg(${1:number})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "average of non-null values"
+		},
+		{
+			"trigger": "bit_and",
+			"contents": "bit_and(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "bitwise AND"
+		},
+		{
+			"trigger": "bit_or",
+			"contents": "bit_or(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "bitwise OR"
+		},
+		{
+			"trigger": "bit_xor",
+			"contents": "bit_xor(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "bitwise exclusive OR"
+		},
+		{
+			"trigger": "bool_and",
+			"contents": "bool_and(${1:condition})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "true if all inputs are true"
+		},
+		{
+			"trigger": "bool_or",
+			"contents": "bool_or(${1:condition})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "true if any input is true"
+		},
+		{
+			"trigger": "corr",
+			"contents": "corr(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "correlation coefficient"
+		},
+		{
+			"trigger": "count",
+			"contents": "count(${1:*})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "number of rows, or of non-null values of an expression"
+		},
+		{
+			"trigger": "covar_pop",
+			"contents": "covar_pop(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "population covariance"
+		},
+		{
+			"trigger": "covar_samp",
+			"contents": "covar_samp(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sample covariance"
+		},
+		{
+			"trigger": "every",
+			"contents": "every(${1:condition})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "true if all inputs are true (same as bool_and)"
+		},
+		{
+			"trigger": "GROUPING",
+			"contents": "GROUPING(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "bit mask of the columns not in the current grouping set"
+		},
+		{
+			"trigger": "json_agg",
+			"contents": "json_agg(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "inputs as JSON array [ORDER BY]"
+		},
+		{
+			"trigger": "json_agg_strict",
+			"contents": "json_agg_strict(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "JSON array skipping NULLs"
+		},
+		{
+			"trigger": "json_arrayagg",
+			"contents": "json_arrayagg(${1:value} ORDER BY ${2:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "JSON array aggregate [NULL/ABSENT ON NULL]"
+		},
+		{
+			"trigger": "json_object_agg",
+			"contents": "json_object_agg(${1:key}, ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "key value pairs as JSON object"
+		},
+		{
+			"trigger": "json_object_agg_strict",
+			"contents": "json_object_agg_strict(${1:key}, ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "JSON object skipping NULL values"
+		},
+		{
+			"trigger": "json_object_agg_unique",
+			"contents": "json_object_agg_unique(${1:key}, ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "JSON object, duplicate keys raise an error"
+		},
+		{
+			"trigger": "json_object_agg_unique_strict",
+			"contents": "json_object_agg_unique_strict(${1:key}, ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "unique keys, NULL values skipped"
+		},
+		{
+			"trigger": "json_objectagg",
+			"contents": "json_objectagg(${1:key} : ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "JSON object aggregate [ON NULL, WITH UNIQUE]"
+		},
+		{
+			"trigger": "jsonb_agg",
+			"contents": "jsonb_agg(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "inputs as jsonb array [ORDER BY]"
+		},
+		{
+			"trigger": "jsonb_agg_strict",
+			"contents": "jsonb_agg_strict(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "jsonb array skipping NULLs"
+		},
+		{
+			"trigger": "jsonb_object_agg",
+			"contents": "jsonb_object_agg(${1:key}, ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "key value pairs as jsonb object"
+		},
+		{
+			"trigger": "jsonb_object_agg_strict",
+			"contents": "jsonb_object_agg_strict(${1:key}, ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "jsonb object skipping NULL values"
+		},
+		{
+			"trigger": "jsonb_object_agg_unique",
+			"contents": "jsonb_object_agg_unique(${1:key}, ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "jsonb object, duplicate keys raise an error"
+		},
+		{
+			"trigger": "jsonb_object_agg_unique_strict",
+			"contents": "jsonb_object_agg_unique_strict(${1:key}, ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "unique keys, NULL values skipped"
+		},
+		{
+			"trigger": "max",
+			"contents": "max(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "largest non-null value"
+		},
+		{
+			"trigger": "min",
+			"contents": "min(${1:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "smallest non-null value"
+		},
+		{
+			"trigger": "mode",
+			"contents": "mode() WITHIN GROUP (ORDER BY ${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "most frequent value (ordered-set aggregate)"
+		},
+		{
+			"trigger": "percentile_cont",
+			"contents": "percentile_cont(${1:0.5}) WITHIN GROUP (ORDER BY ${2:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "continuous percentile, interpolated"
+		},
+		{
+			"trigger": "percentile_disc",
+			"contents": "percentile_disc(${1:0.5}) WITHIN GROUP (ORDER BY ${2:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "discrete percentile, an input value"
+		},
+		{
+			"trigger": "range_agg",
+			"contents": "range_agg(${1:range})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "union of ranges as multirange"
+		},
+		{
+			"trigger": "range_intersect_agg",
+			"contents": "range_intersect_agg(${1:range})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "intersection of ranges"
+		},
+		{
+			"trigger": "regr_avgx",
+			"contents": "regr_avgx(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "average of X in non-null pairs"
+		},
+		{
+			"trigger": "regr_avgy",
+			"contents": "regr_avgy(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "average of Y in non-null pairs"
+		},
+		{
+			"trigger": "regr_count",
+			"contents": "regr_count(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "number of non-null pairs"
+		},
+		{
+			"trigger": "regr_intercept",
+			"contents": "regr_intercept(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "y-intercept of the least squares line"
+		},
+		{
+			"trigger": "regr_r2",
+			"contents": "regr_r2(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "square of the correlation coefficient"
+		},
+		{
+			"trigger": "regr_slope",
+			"contents": "regr_slope(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "slope of the least squares line"
+		},
+		{
+			"trigger": "regr_sxx",
+			"contents": "regr_sxx(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sum of squares of X"
+		},
+		{
+			"trigger": "regr_sxy",
+			"contents": "regr_sxy(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sum of products of X and Y"
+		},
+		{
+			"trigger": "regr_syy",
+			"contents": "regr_syy(${1:Y}, ${2:X})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sum of squares of Y"
+		},
+		{
+			"trigger": "stddev",
+			"contents": "stddev(${1:number})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sample standard deviation (alias of stddev_samp)"
+		},
+		{
+			"trigger": "stddev_pop",
+			"contents": "stddev_pop(${1:number})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "population standard deviation"
+		},
+		{
+			"trigger": "stddev_samp",
+			"contents": "stddev_samp(${1:number})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sample standard deviation"
+		},
+		{
+			"trigger": "string_agg",
+			"contents": "string_agg(${1:value}, ${2:delimiter})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "concatenation with delimiter [ORDER BY]"
+		},
+		{
+			"trigger": "sum",
+			"contents": "sum(${1:number})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sum of non-null values"
+		},
+		{
+			"trigger": "var_pop",
+			"contents": "var_pop(${1:number})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "population variance"
+		},
+		{
+			"trigger": "var_samp",
+			"contents": "var_samp(${1:number})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sample variance"
+		},
+		{
+			"trigger": "variance",
+			"contents": "variance(${1:number})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sample variance (alias of var_samp)"
+		},
+		{
+			"trigger": "xmlagg",
+			"contents": "xmlagg(${1:xml})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "concatenation of XML values [ORDER BY]"
+		}
+	]
+}

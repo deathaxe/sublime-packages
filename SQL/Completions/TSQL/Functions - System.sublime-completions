@@ -1,0 +1,341 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "APPLOCK_MODE",
+			"contents": "APPLOCK_MODE(${1:principal}, ${2:resource}, ${3:owner})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "lock mode held on an application resource"
+		},
+		{
+			"trigger": "APPLOCK_TEST",
+			"contents": "APPLOCK_TEST(${1:principal}, ${2:resource}, ${3:mode}, ${4:owner})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "1 if an application lock can be granted"
+		},
+		{
+			"trigger": "BINARY_CHECKSUM",
+			"contents": "BINARY_CHECKSUM(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "binary checksum of a row or values"
+		},
+		{
+			"trigger": "CHECKSUM",
+			"contents": "CHECKSUM(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "checksum hash of the values"
+		},
+		{
+			"trigger": "COLLATIONPROPERTY",
+			"contents": "COLLATIONPROPERTY(${1:collation}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "property of a collation"
+		},
+		{
+			"trigger": "COLUMNS_UPDATED",
+			"contents": "COLUMNS_UPDATED()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "bitmask of changed columns in a trigger"
+		},
+		{
+			"trigger": "COMPRESS",
+			"contents": "COMPRESS(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "GZip compressed varbinary"
+		},
+		{
+			"trigger": "CONNECTIONPROPERTY",
+			"contents": "CONNECTIONPROPERTY(${1:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "property of the current connection"
+		},
+		{
+			"trigger": "CONTEXT_INFO",
+			"contents": "CONTEXT_INFO()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "session context value set by SET CONTEXT_INFO"
+		},
+		{
+			"trigger": "CURRENT_REQUEST_ID",
+			"contents": "CURRENT_REQUEST_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "id of the current request"
+		},
+		{
+			"trigger": "CURRENT_TRANSACTION_ID",
+			"contents": "CURRENT_TRANSACTION_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "id of the current transaction"
+		},
+		{
+			"trigger": "CURSOR_STATUS",
+			"contents": "CURSOR_STATUS(${1:'global'}, ${2:cursor})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "state of a cursor or cursor variable"
+		},
+		{
+			"trigger": "DATALENGTH",
+			"contents": "DATALENGTH(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "number of bytes of a value"
+		},
+		{
+			"trigger": "DECOMPRESS",
+			"contents": "DECOMPRESS(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "decompress GZip data"
+		},
+		{
+			"trigger": "ERROR_LINE",
+			"contents": "ERROR_LINE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "line number of the error in CATCH"
+		},
+		{
+			"trigger": "ERROR_MESSAGE",
+			"contents": "ERROR_MESSAGE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "message of the error in CATCH"
+		},
+		{
+			"trigger": "ERROR_NUMBER",
+			"contents": "ERROR_NUMBER()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "number of the error in CATCH"
+		},
+		{
+			"trigger": "ERROR_PROCEDURE",
+			"contents": "ERROR_PROCEDURE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "procedure of the error in CATCH"
+		},
+		{
+			"trigger": "ERROR_SEVERITY",
+			"contents": "ERROR_SEVERITY()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "severity of the error in CATCH"
+		},
+		{
+			"trigger": "ERROR_STATE",
+			"contents": "ERROR_STATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "state of the error in CATCH"
+		},
+		{
+			"trigger": "EVENTDATA",
+			"contents": "EVENTDATA()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "XML describing the event of a DDL trigger"
+		},
+		{
+			"trigger": "FORMATMESSAGE",
+			"contents": "FORMATMESSAGE(${1:message}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "message built from sys.messages or a format"
+		},
+		{
+			"trigger": "GET_FILESTREAM_TRANSACTION_CONTEXT",
+			"contents": "GET_FILESTREAM_TRANSACTION_CONTEXT()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "transaction token of FILESTREAM access"
+		},
+		{
+			"trigger": "GET_TRANSMISSION_STATUS",
+			"contents": "GET_TRANSMISSION_STATUS(${1:conversation_handle})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "why a Service Broker message was not sent"
+		},
+		{
+			"trigger": "GETANSINULL",
+			"contents": "GETANSINULL()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "default nullability of the database ([name])"
+		},
+		{
+			"trigger": "HOST_ID",
+			"contents": "HOST_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "workstation process id"
+		},
+		{
+			"trigger": "HOST_NAME",
+			"contents": "HOST_NAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "workstation name"
+		},
+		{
+			"trigger": "IDENT_CURRENT",
+			"contents": "IDENT_CURRENT(${1:'table'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "last identity value of a table"
+		},
+		{
+			"trigger": "IDENT_INCR",
+			"contents": "IDENT_INCR(${1:'table'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "increment of an identity column"
+		},
+		{
+			"trigger": "IDENT_SEED",
+			"contents": "IDENT_SEED(${1:'table'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "seed of an identity column"
+		},
+		{
+			"trigger": "IDENTITY",
+			"contents": "IDENTITY(${1:int}, ${2:1}, ${3:1})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "identity column in SELECT ... INTO"
+		},
+		{
+			"trigger": "ISNUMERIC",
+			"contents": "ISNUMERIC(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "1 if the value is a valid number"
+		},
+		{
+			"trigger": "MIN_ACTIVE_ROWVERSION",
+			"contents": "MIN_ACTIVE_ROWVERSION()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "lowest active rowversion of the database"
+		},
+		{
+			"trigger": "NEWID",
+			"contents": "NEWID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "new uniqueidentifier"
+		},
+		{
+			"trigger": "NEWSEQUENTIALID",
+			"contents": "NEWSEQUENTIALID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "increasing GUID, only as column DEFAULT"
+		},
+		{
+			"trigger": "PUBLISHINGSERVERNAME",
+			"contents": "PUBLISHINGSERVERNAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "publisher of a mirrored publication database"
+		},
+		{
+			"trigger": "ROWCOUNT_BIG",
+			"contents": "ROWCOUNT_BIG()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "rows affected by the last statement as bigint"
+		},
+		{
+			"trigger": "SCOPE_IDENTITY",
+			"contents": "SCOPE_IDENTITY()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "last identity value of the current scope"
+		},
+		{
+			"trigger": "SESSION_CONTEXT",
+			"contents": "SESSION_CONTEXT(${1:N'key'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "value of a key of the session context"
+		},
+		{
+			"trigger": "SESSION_ID",
+			"contents": "SESSION_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "session id (Synapse)"
+		},
+		{
+			"trigger": "SESSIONPROPERTY",
+			"contents": "SESSIONPROPERTY(${1:'option'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "SET option setting of the session"
+		},
+		{
+			"trigger": "SQL_VARIANT_PROPERTY",
+			"contents": "SQL_VARIANT_PROPERTY(${1:expression}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "type information of a sql_variant"
+		},
+		{
+			"trigger": "TERTIARY_WEIGHTS",
+			"contents": "TERTIARY_WEIGHTS(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "binary sort weights of a non-Unicode string"
+		},
+		{
+			"trigger": "TEXTPTR",
+			"contents": "TEXTPTR(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "text pointer of a text or image column (deprecated)"
+		},
+		{
+			"trigger": "TEXTVALID",
+			"contents": "TEXTVALID(${1:'table.column'}, ${2:text_ptr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "1 if a text pointer is valid (deprecated)"
+		},
+		{
+			"trigger": "TRIGGER_NESTLEVEL",
+			"contents": "TRIGGER_NESTLEVEL()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "nesting level of triggers"
+		},
+		{
+			"trigger": "UPDATE",
+			"contents": "UPDATE(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "in a trigger: true if the column was changed"
+		},
+		{
+			"trigger": "XACT_STATE",
+			"contents": "XACT_STATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "1 committable, -1 doomed, 0 no transaction"
+		}
+	]
+}

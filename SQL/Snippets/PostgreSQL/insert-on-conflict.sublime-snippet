@@ -1,0 +1,9 @@
+<snippet>
+	<content><![CDATA[INSERT INTO ${1:table} (${2:key}, ${3:column})
+VALUES (${4:values})
+ON CONFLICT (${2:key}) DO UPDATE
+	SET ${3:column} = EXCLUDED.${3:column};$0]]></content>
+	<tabTrigger>upsert</tabTrigger>
+	<scope>source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Insert or update (upsert)</description>
+</snippet>

@@ -1,0 +1,263 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ANY",
+			"contents": "ANY(${1:condition})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "True if the condition holds for any row"
+		},
+		{
+			"trigger": "ANY_VALUE",
+			"contents": "ANY_VALUE(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Some value of the group"
+		},
+		{
+			"trigger": "ARRAY_AGG",
+			"contents": "ARRAY_AGG(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Array of the values: ARRAY_AGG(value [ORDER BY ...])"
+		},
+		{
+			"trigger": "AVG",
+			"contents": "AVG(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Average of the values"
+		},
+		{
+			"trigger": "COLLECT",
+			"contents": "COLLECT(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Multiset of the values"
+		},
+		{
+			"trigger": "CORR",
+			"contents": "CORR(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Correlation coefficient"
+		},
+		{
+			"trigger": "COUNT",
+			"contents": "COUNT(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Number of non-null values: COUNT([DISTINCT] value)"
+		},
+		{
+			"trigger": "COUNT(*)",
+			"contents": "COUNT(*)$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"details": "Number of rows"
+		},
+		{
+			"trigger": "COVAR_POP",
+			"contents": "COVAR_POP(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Population covariance"
+		},
+		{
+			"trigger": "COVAR_SAMP",
+			"contents": "COVAR_SAMP(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sample covariance"
+		},
+		{
+			"trigger": "EVERY",
+			"contents": "EVERY(${1:condition})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "True if the condition holds for every row"
+		},
+		{
+			"trigger": "FUSION",
+			"contents": "FUSION(${1:multiset})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Multiset union of the multisets"
+		},
+		{
+			"trigger": "GROUPING",
+			"contents": "GROUPING(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Tells which grouping columns are aggregated away"
+		},
+		{
+			"trigger": "INTERSECTION",
+			"contents": "INTERSECTION(${1:multiset})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Intersection of the multisets"
+		},
+		{
+			"trigger": "JSON_ARRAYAGG",
+			"contents": "JSON_ARRAYAGG(${1:expression} ORDER BY ${2:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "JSON",
+			"details": "JSON array of the values of a group"
+		},
+		{
+			"trigger": "JSON_OBJECTAGG",
+			"contents": "JSON_OBJECTAGG(KEY ${1:key} VALUE ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "JSON",
+			"details": "JSON object of the key/value pairs of a group"
+		},
+		{
+			"trigger": "LISTAGG",
+			"contents": "LISTAGG(${1:expression}, '${2:, }') WITHIN GROUP (ORDER BY ${3:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "ordered set",
+			"details": "Strings joined with a separator in a given order"
+		},
+		{
+			"trigger": "MAX",
+			"contents": "MAX(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Largest value"
+		},
+		{
+			"trigger": "MIN",
+			"contents": "MIN(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Smallest value"
+		},
+		{
+			"trigger": "PERCENTILE_CONT",
+			"contents": "PERCENTILE_CONT(${1:0.5}) WITHIN GROUP (ORDER BY ${2:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "ordered set",
+			"details": "Interpolated percentile of the ordered values"
+		},
+		{
+			"trigger": "PERCENTILE_DISC",
+			"contents": "PERCENTILE_DISC(${1:0.5}) WITHIN GROUP (ORDER BY ${2:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "ordered set",
+			"details": "First value reaching the percentile"
+		},
+		{
+			"trigger": "REGR_AVGX",
+			"contents": "REGR_AVGX(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Average of the independent values"
+		},
+		{
+			"trigger": "REGR_AVGY",
+			"contents": "REGR_AVGY(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Average of the dependent values"
+		},
+		{
+			"trigger": "REGR_COUNT",
+			"contents": "REGR_COUNT(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Number of non-null pairs"
+		},
+		{
+			"trigger": "REGR_INTERCEPT",
+			"contents": "REGR_INTERCEPT(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Intercept of the regression line"
+		},
+		{
+			"trigger": "REGR_R2",
+			"contents": "REGR_R2(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Coefficient of determination"
+		},
+		{
+			"trigger": "REGR_SLOPE",
+			"contents": "REGR_SLOPE(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Slope of the regression line"
+		},
+		{
+			"trigger": "REGR_SXX",
+			"contents": "REGR_SXX(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sum of squares of the independent values"
+		},
+		{
+			"trigger": "REGR_SXY",
+			"contents": "REGR_SXY(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sum of products of the pairs"
+		},
+		{
+			"trigger": "REGR_SYY",
+			"contents": "REGR_SYY(${1:dependent}, ${2:independent})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sum of squares of the dependent values"
+		},
+		{
+			"trigger": "SOME",
+			"contents": "SOME(${1:condition})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "True if the condition holds for any row"
+		},
+		{
+			"trigger": "STDDEV_POP",
+			"contents": "STDDEV_POP(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Population standard deviation"
+		},
+		{
+			"trigger": "STDDEV_SAMP",
+			"contents": "STDDEV_SAMP(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sample standard deviation"
+		},
+		{
+			"trigger": "SUM",
+			"contents": "SUM(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sum of the values"
+		},
+		{
+			"trigger": "VAR_POP",
+			"contents": "VAR_POP(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Population variance"
+		},
+		{
+			"trigger": "VAR_SAMP",
+			"contents": "VAR_SAMP(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sample variance"
+		},
+		{
+			"trigger": "XMLAGG",
+			"contents": "XMLAGG(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "XML sequence of the values (SQL/XML)"
+		}
+	]
+}

@@ -1,0 +1,159 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "BTRIM",
+			"contents": "BTRIM(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Remove characters from both ends: BTRIM(string[, characters])"
+		},
+		{
+			"trigger": "CHAR_LENGTH",
+			"contents": "CHAR_LENGTH(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Number of characters"
+		},
+		{
+			"trigger": "CHARACTER_LENGTH",
+			"contents": "CHARACTER_LENGTH(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Number of characters"
+		},
+		{
+			"trigger": "CONVERT",
+			"contents": "CONVERT(${1:string} USING ${2:transcoding})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String converted to another encoding"
+		},
+		{
+			"trigger": "LOWER",
+			"contents": "LOWER(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String in lower case"
+		},
+		{
+			"trigger": "LPAD",
+			"contents": "LPAD(${1:string}, ${2:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String padded at the start: LPAD(string, length[, fill])"
+		},
+		{
+			"trigger": "LTRIM",
+			"contents": "LTRIM(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Remove characters from the start: LTRIM(string[, characters])"
+		},
+		{
+			"trigger": "NORMALIZE",
+			"contents": "NORMALIZE(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Unicode normalization: NORMALIZE(string[, form[, length]])"
+		},
+		{
+			"trigger": "OCCURRENCES_REGEX",
+			"contents": "OCCURRENCES_REGEX('${1:pattern}' IN ${2:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Number of matches of an XQuery regular expression"
+		},
+		{
+			"trigger": "OCTET_LENGTH",
+			"contents": "OCTET_LENGTH(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Number of octets"
+		},
+		{
+			"trigger": "OVERLAY",
+			"contents": "OVERLAY(${1:string} PLACING ${2:replacement} FROM ${3:start} FOR ${4:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Replace a part of a string"
+		},
+		{
+			"trigger": "POSITION",
+			"contents": "POSITION(${1:substring} IN ${2:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Position of a string within another one, 0 if absent"
+		},
+		{
+			"trigger": "POSITION_REGEX",
+			"contents": "POSITION_REGEX('${1:pattern}' IN ${2:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Position of a match of an XQuery regular expression"
+		},
+		{
+			"trigger": "RPAD",
+			"contents": "RPAD(${1:string}, ${2:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String padded at the end: RPAD(string, length[, fill])"
+		},
+		{
+			"trigger": "RTRIM",
+			"contents": "RTRIM(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Remove characters from the end: RTRIM(string[, characters])"
+		},
+		{
+			"trigger": "SUBSTRING",
+			"contents": "SUBSTRING(${1:string} FROM ${2:start} FOR ${3:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Part of a string from a position"
+		},
+		{
+			"trigger": "SUBSTRING SIMILAR",
+			"contents": "SUBSTRING(${1:string} SIMILAR ${2:pattern} ESCAPE '${3:#}')$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Part matching an SQL regular expression between escaped quotes"
+		},
+		{
+			"trigger": "SUBSTRING_REGEX",
+			"contents": "SUBSTRING_REGEX('${1:pattern}' IN ${2:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Part of a string matching an XQuery regular expression"
+		},
+		{
+			"trigger": "TRANSLATE",
+			"contents": "TRANSLATE(${1:string} USING ${2:translation})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String transliterated to another character set"
+		},
+		{
+			"trigger": "TRANSLATE_REGEX",
+			"contents": "TRANSLATE_REGEX('${1:pattern}' IN ${2:string} WITH '${3:replacement}')$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Replace matches of an XQuery regular expression"
+		},
+		{
+			"trigger": "TRIM",
+			"contents": "TRIM(${1:BOTH} '${2: }' FROM ${3:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Remove a character from the ends of a string"
+		},
+		{
+			"trigger": "UPPER",
+			"contents": "UPPER(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String in upper case"
+		}
+	]
+}

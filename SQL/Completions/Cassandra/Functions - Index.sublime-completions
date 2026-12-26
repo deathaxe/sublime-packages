@@ -1,0 +1,33 @@
+{
+	"scope": "source.sql.cql & (meta.statement.create) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ENTRIES",
+			"contents": "ENTRIES(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "index target",
+			"details": "Index the key-value pairs of a map"
+		},
+		{
+			"trigger": "FULL",
+			"contents": "FULL(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "index target",
+			"details": "Index a whole frozen collection"
+		},
+		{
+			"trigger": "KEYS",
+			"contents": "KEYS(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "index target",
+			"details": "Index the keys of a map"
+		},
+		{
+			"trigger": "VALUES",
+			"contents": "VALUES(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "index target",
+			"details": "Index the values of a collection"
+		}
+	]
+}

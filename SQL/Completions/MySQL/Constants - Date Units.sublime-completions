@@ -1,0 +1,146 @@
+{
+	// units of INTERVAL, EXTRACT and event schedules
+	"scope": "source.sql & (meta.statement | meta.function-call.arguments | meta.function | meta.group) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "DAY",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Days"
+		},
+		{
+			"trigger": "DAY_HOUR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'DAYS HOURS'"
+		},
+		{
+			"trigger": "DAY_MICROSECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'DAYS HOURS:MINUTES:SECONDS.MICROSECONDS'"
+		},
+		{
+			"trigger": "DAY_MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'DAYS HOURS:MINUTES'"
+		},
+		{
+			"trigger": "DAY_SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'DAYS HOURS:MINUTES:SECONDS'"
+		},
+		{
+			"trigger": "HOUR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Hours"
+		},
+		{
+			"trigger": "HOUR_MICROSECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'HOURS:MINUTES:SECONDS.MICROSECONDS'"
+		},
+		{
+			"trigger": "HOUR_MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'HOURS:MINUTES'"
+		},
+		{
+			"trigger": "HOUR_SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'HOURS:MINUTES:SECONDS'"
+		},
+		{
+			"trigger": "MICROSECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Microseconds"
+		},
+		{
+			"trigger": "MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Minutes"
+		},
+		{
+			"trigger": "MINUTE_MICROSECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'MINUTES:SECONDS.MICROSECONDS'"
+		},
+		{
+			"trigger": "MINUTE_SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'MINUTES:SECONDS'"
+		},
+		{
+			"trigger": "MONTH",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Months"
+		},
+		{
+			"trigger": "QUARTER",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Quarters"
+		},
+		{
+			"trigger": "SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Seconds"
+		},
+		{
+			"trigger": "SECOND_MICROSECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'SECONDS.MICROSECONDS'"
+		},
+		{
+			"trigger": "SQL_TSI_DAY",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "ODBC unit of TIMESTAMPADD and TIMESTAMPDIFF"
+		},
+		{
+			"trigger": "SQL_TSI_HOUR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "ODBC unit of TIMESTAMPADD and TIMESTAMPDIFF"
+		},
+		{
+			"trigger": "SQL_TSI_MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "ODBC unit of TIMESTAMPADD and TIMESTAMPDIFF"
+		},
+		{
+			"trigger": "SQL_TSI_MONTH",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "ODBC unit of TIMESTAMPADD and TIMESTAMPDIFF"
+		},
+		{
+			"trigger": "SQL_TSI_QUARTER",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "ODBC unit of TIMESTAMPADD and TIMESTAMPDIFF"
+		},
+		{
+			"trigger": "SQL_TSI_SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "ODBC unit of TIMESTAMPADD and TIMESTAMPDIFF"
+		},
+		{
+			"trigger": "SQL_TSI_WEEK",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "ODBC unit of TIMESTAMPADD and TIMESTAMPDIFF"
+		},
+		{
+			"trigger": "SQL_TSI_YEAR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "ODBC unit of TIMESTAMPADD and TIMESTAMPDIFF"
+		},
+		{
+			"trigger": "WEEK",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Weeks"
+		},
+		{
+			"trigger": "YEAR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Years"
+		},
+		{
+			"trigger": "YEAR_MONTH",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Format 'YEARS-MONTHS'"
+		}
+	]
+}

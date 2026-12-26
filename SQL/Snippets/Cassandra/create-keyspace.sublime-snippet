@@ -1,0 +1,7 @@
+<snippet>
+	<content><![CDATA[CREATE KEYSPACE IF NOT EXISTS ${1:keyspace}
+	WITH replication = {'class': '${2:NetworkTopologyStrategy}', '${3:dc1}': ${4:3}}$0;]]></content>
+	<tabTrigger>cks</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>CREATE KEYSPACE with replication per datacenter</description>
+</snippet>

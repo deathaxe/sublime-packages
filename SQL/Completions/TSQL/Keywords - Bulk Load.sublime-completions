@@ -1,0 +1,185 @@
+{
+	"scope": "source.sql.tsql & (meta.statement.bulk-insert | meta.statement.copy | meta.statement.select meta.function-call.arguments | meta.statement.insert meta.function-call.arguments) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AUTO_CREATE_TABLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "create the target table automatically"
+		},
+		{
+			"trigger": "AZURE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Azure storage"
+		},
+		{
+			"trigger": "BATCHSIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "rows per transaction"
+		},
+		{
+			"trigger": "BULK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read a data file"
+		},
+		{
+			"trigger": "char",
+			"kind": ["variable", "c", "Constant"],
+			"details": "character data file"
+		},
+		{
+			"trigger": "CHECK_CONSTRAINTS",
+			"kind": ["variable", "o", "Option"],
+			"details": "check constraints while loading"
+		},
+		{
+			"trigger": "CODEPAGE",
+			"kind": ["variable", "o", "Option"],
+			"details": "code page of character data"
+		},
+		{
+			"trigger": "DATAFILETYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "type of the data file"
+		},
+		{
+			"trigger": "ERRORFILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "file collecting rejected rows"
+		},
+		{
+			"trigger": "ERRORFILE_CREDENTIAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "credential of the error file"
+		},
+		{
+			"trigger": "ERRORFILE_DATA_SOURCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "data source of the error file"
+		},
+		{
+			"trigger": "ESCAPECHAR",
+			"kind": ["variable", "o", "Option"],
+			"details": "escape character of CSV files"
+		},
+		{
+			"trigger": "FIELDQUOTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "quote character of CSV files"
+		},
+		{
+			"trigger": "FIELDTERMINATOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "field separator"
+		},
+		{
+			"trigger": "FILE_TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "type of the source files"
+		},
+		{
+			"trigger": "FIRE_TRIGGERS",
+			"kind": ["variable", "o", "Option"],
+			"details": "run insert triggers"
+		},
+		{
+			"trigger": "FIRSTROW",
+			"kind": ["variable", "o", "Option"],
+			"details": "first row to load"
+		},
+		{
+			"trigger": "FORMATFILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "format file describing the data"
+		},
+		{
+			"trigger": "FORMATFILE_DATA_SOURCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "data source of the format file"
+		},
+		{
+			"trigger": "HEADER_ROW",
+			"kind": ["variable", "o", "Option"],
+			"details": "the CSV file has a header row"
+		},
+		{
+			"trigger": "KEEP_NULLS",
+			"kind": ["variable", "o", "Option"],
+			"details": "keep NULL instead of defaults"
+		},
+		{
+			"trigger": "KEEPNULLS",
+			"kind": ["variable", "o", "Option"],
+			"details": "keep empty columns as NULL"
+		},
+		{
+			"trigger": "KILOBYTES_PER_BATCH",
+			"kind": ["variable", "o", "Option"],
+			"details": "approximate size of a batch"
+		},
+		{
+			"trigger": "LASTROW",
+			"kind": ["variable", "o", "Option"],
+			"details": "last row to load"
+		},
+		{
+			"trigger": "MATCH_COLUMN_COUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "require matching column count"
+		},
+		{
+			"trigger": "MAXERRORS",
+			"kind": ["variable", "o", "Option"],
+			"details": "allowed number of errors"
+		},
+		{
+			"trigger": "native",
+			"kind": ["variable", "c", "Constant"],
+			"details": "native data file"
+		},
+		{
+			"trigger": "ORDER",
+			"kind": ["variable", "o", "Option"],
+			"details": "sort order of the data file"
+		},
+		{
+			"trigger": "PARSER_VERSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "CSV parser version"
+		},
+		{
+			"trigger": "ROWS_PER_BATCH",
+			"kind": ["variable", "o", "Option"],
+			"details": "approximate number of rows"
+		},
+		{
+			"trigger": "ROWTERMINATOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "row separator"
+		},
+		{
+			"trigger": "SINGLE_BLOB",
+			"kind": ["variable", "o", "Option"],
+			"details": "return the file as a varbinary(max) value"
+		},
+		{
+			"trigger": "SINGLE_CLOB",
+			"kind": ["variable", "o", "Option"],
+			"details": "return the file as a varchar(max) value"
+		},
+		{
+			"trigger": "SINGLE_NCLOB",
+			"kind": ["variable", "o", "Option"],
+			"details": "return the file as a nvarchar(max) value"
+		},
+		{
+			"trigger": "widechar",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Unicode character data file"
+		},
+		{
+			"trigger": "widenative",
+			"kind": ["variable", "c", "Constant"],
+			"details": "native data file with Unicode characters"
+		}
+	]
+}

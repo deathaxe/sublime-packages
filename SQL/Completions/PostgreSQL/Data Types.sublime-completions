@@ -1,0 +1,822 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACLITEM",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "access privilege item"
+		},
+		{
+			"trigger": "ANY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "any input type"
+		},
+		{
+			"trigger": "ANYARRAY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic: any array type"
+		},
+		{
+			"trigger": "ANYCOMPATIBLE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic: any type with common type promotion"
+		},
+		{
+			"trigger": "ANYCOMPATIBLEARRAY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic array with type promotion"
+		},
+		{
+			"trigger": "ANYCOMPATIBLEMULTIRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic multirange with type promotion"
+		},
+		{
+			"trigger": "ANYCOMPATIBLENONARRAY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic non-array with type promotion"
+		},
+		{
+			"trigger": "ANYCOMPATIBLERANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic range with type promotion"
+		},
+		{
+			"trigger": "ANYELEMENT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic: any type"
+		},
+		{
+			"trigger": "ANYENUM",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic: any enum type"
+		},
+		{
+			"trigger": "ANYMULTIRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic: any multirange type"
+		},
+		{
+			"trigger": "ANYNONARRAY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic: any non-array type"
+		},
+		{
+			"trigger": "ANYRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "polymorphic: any range type"
+		},
+		{
+			"trigger": "BIGINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "8 byte integer (int8)"
+		},
+		{
+			"trigger": "BIGSERIAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "auto incrementing 8 byte integer (serial8)"
+		},
+		{
+			"trigger": "BIT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "bit string",
+			"details": "fixed length bit string: BIT(n)"
+		},
+		{
+			"trigger": "BIT VARYING",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "bit string",
+			"details": "variable length bit string: BIT VARYING(n)"
+		},
+		{
+			"trigger": "BOOL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "boolean",
+			"details": "true, false or unknown (boolean)"
+		},
+		{
+			"trigger": "BOOLEAN",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "boolean",
+			"details": "true, false or unknown"
+		},
+		{
+			"trigger": "BOX",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "geometric",
+			"details": "rectangular box in a plane"
+		},
+		{
+			"trigger": "BPCHAR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "blank trimmed character type: BPCHAR(n)"
+		},
+		{
+			"trigger": "BYTEA",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "binary",
+			"details": "binary string (byte array)"
+		},
+		{
+			"trigger": "CHAR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "fixed length, blank padded string: CHAR(n)"
+		},
+		{
+			"trigger": "CHARACTER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "fixed length, blank padded string: CHARACTER(n)"
+		},
+		{
+			"trigger": "CHARACTER VARYING",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "variable length string with limit: (n)"
+		},
+		{
+			"trigger": "CID",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "command identifier"
+		},
+		{
+			"trigger": "CIDR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "network",
+			"details": "IPv4 or IPv6 network"
+		},
+		{
+			"trigger": "CIRCLE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "geometric",
+			"details": "circle in a plane"
+		},
+		{
+			"trigger": "CITEXT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "extension: citext",
+			"details": "case insensitive text"
+		},
+		{
+			"trigger": "CSTRING",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "null-terminated C string"
+		},
+		{
+			"trigger": "CTID",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "tuple identifier type of the ctid column"
+		},
+		{
+			"trigger": "CUBE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "extension: cube",
+			"details": "multidimensional cube"
+		},
+		{
+			"trigger": "DATE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "calendar date"
+		},
+		{
+			"trigger": "DATEMULTIRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "multirange",
+			"details": "multirange of date"
+		},
+		{
+			"trigger": "DATERANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "range",
+			"details": "range of date"
+		},
+		{
+			"trigger": "DEC",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "exact numeric: DEC(precision, scale)"
+		},
+		{
+			"trigger": "DECIMAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "exact numeric: DECIMAL(precision, scale)"
+		},
+		{
+			"trigger": "DOUBLE PRECISION",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "8 byte floating point (float8)"
+		},
+		{
+			"trigger": "EVENT_TRIGGER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "return type of event trigger functions"
+		},
+		{
+			"trigger": "FDW_HANDLER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "return type of foreign-data wrapper handlers"
+		},
+		{
+			"trigger": "FLOAT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "floating point: FLOAT(precision)"
+		},
+		{
+			"trigger": "FLOAT4",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "4 byte floating point (real)"
+		},
+		{
+			"trigger": "FLOAT8",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "8 byte floating point (double precision)"
+		},
+		{
+			"trigger": "HSTORE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "extension: hstore",
+			"details": "key/value pairs"
+		},
+		{
+			"trigger": "INDEX_AM_HANDLER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "return type of index access method handlers"
+		},
+		{
+			"trigger": "INET",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "network",
+			"details": "IPv4 or IPv6 host address"
+		},
+		{
+			"trigger": "INT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "4 byte integer"
+		},
+		{
+			"trigger": "INT2",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "2 byte integer (smallint)"
+		},
+		{
+			"trigger": "INT2VECTOR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "vector of 2 byte integers"
+		},
+		{
+			"trigger": "INT4",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "4 byte integer"
+		},
+		{
+			"trigger": "INT4MULTIRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "multirange",
+			"details": "multirange of integer"
+		},
+		{
+			"trigger": "INT4RANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "range",
+			"details": "range of integer"
+		},
+		{
+			"trigger": "INT8",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "8 byte integer (bigint)"
+		},
+		{
+			"trigger": "INT8MULTIRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "multirange",
+			"details": "multirange of bigint"
+		},
+		{
+			"trigger": "INT8RANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "range",
+			"details": "range of bigint"
+		},
+		{
+			"trigger": "INTEGER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "4 byte integer"
+		},
+		{
+			"trigger": "INTERNAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "server internal type"
+		},
+		{
+			"trigger": "INTERVAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "time span: INTERVAL [fields] [(p)]"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "json",
+			"details": "JSON stored as text"
+		},
+		{
+			"trigger": "JSONB",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "json",
+			"details": "decomposed binary JSON, indexable"
+		},
+		{
+			"trigger": "JSONPATH",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "json",
+			"details": "SQL/JSON path expression"
+		},
+		{
+			"trigger": "LANGUAGE_HANDLER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "return type of language handlers"
+		},
+		{
+			"trigger": "LINE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "geometric",
+			"details": "infinite line in a plane"
+		},
+		{
+			"trigger": "LQUERY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "extension: ltree",
+			"details": "regular-expression like pattern for ltree"
+		},
+		{
+			"trigger": "LSEG",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "geometric",
+			"details": "line segment in a plane"
+		},
+		{
+			"trigger": "LTREE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "extension: ltree",
+			"details": "label path of a hierarchy"
+		},
+		{
+			"trigger": "LTXTQUERY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "extension: ltree",
+			"details": "full text like pattern for ltree"
+		},
+		{
+			"trigger": "MACADDR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "network",
+			"details": "MAC address"
+		},
+		{
+			"trigger": "MACADDR8",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "network",
+			"details": "MAC address in EUI-64 format"
+		},
+		{
+			"trigger": "MONEY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "currency amount"
+		},
+		{
+			"trigger": "NAME",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "63 byte type of identifiers"
+		},
+		{
+			"trigger": "NATIONAL CHARACTER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "same as CHARACTER"
+		},
+		{
+			"trigger": "NATIONAL CHARACTER VARYING",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "same as CHARACTER VARYING"
+		},
+		{
+			"trigger": "NCHAR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "same as CHARACTER"
+		},
+		{
+			"trigger": "NUMERIC",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "exact numeric: NUMERIC(precision, scale)"
+		},
+		{
+			"trigger": "NUMMULTIRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "multirange",
+			"details": "multirange of numeric"
+		},
+		{
+			"trigger": "NUMRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "range",
+			"details": "range of numeric"
+		},
+		{
+			"trigger": "OID",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "object identifier"
+		},
+		{
+			"trigger": "OID8",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "64 bit object identifier"
+		},
+		{
+			"trigger": "OIDVECTOR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "vector of OIDs"
+		},
+		{
+			"trigger": "PATH",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "geometric",
+			"details": "geometric path in a plane"
+		},
+		{
+			"trigger": "PG_DDL_COMMAND",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "collected DDL command of event triggers"
+		},
+		{
+			"trigger": "PG_LSN",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "write-ahead log sequence number"
+		},
+		{
+			"trigger": "PG_SNAPSHOT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "transaction ID snapshot"
+		},
+		{
+			"trigger": "POINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "geometric",
+			"details": "point in a plane"
+		},
+		{
+			"trigger": "POLYGON",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "geometric",
+			"details": "closed geometric path"
+		},
+		{
+			"trigger": "REAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "4 byte floating point"
+		},
+		{
+			"trigger": "RECORD",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "unspecified row type"
+		},
+		{
+			"trigger": "REFCURSOR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "cursor",
+			"details": "name of a cursor"
+		},
+		{
+			"trigger": "REGCLASS",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a relation, written as its name"
+		},
+		{
+			"trigger": "REGCOLLATION",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a collation"
+		},
+		{
+			"trigger": "REGCONFIG",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a text search configuration"
+		},
+		{
+			"trigger": "REGDATABASE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a database"
+		},
+		{
+			"trigger": "REGDICTIONARY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a text search dictionary"
+		},
+		{
+			"trigger": "REGNAMESPACE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a schema"
+		},
+		{
+			"trigger": "REGOPER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of an operator"
+		},
+		{
+			"trigger": "REGOPERATOR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of an operator with argument types"
+		},
+		{
+			"trigger": "REGPROC",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a function"
+		},
+		{
+			"trigger": "REGPROCEDURE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a function with argument types"
+		},
+		{
+			"trigger": "REGROLE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a role"
+		},
+		{
+			"trigger": "REGTYPE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "object identifier",
+			"details": "OID of a data type"
+		},
+		{
+			"trigger": "SERIAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "auto incrementing 4 byte integer (serial4)"
+		},
+		{
+			"trigger": "SERIAL2",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "auto incrementing 2 byte integer"
+		},
+		{
+			"trigger": "SERIAL4",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "auto incrementing 4 byte integer"
+		},
+		{
+			"trigger": "SERIAL8",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "auto incrementing 8 byte integer"
+		},
+		{
+			"trigger": "SMALLINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "2 byte integer (int2)"
+		},
+		{
+			"trigger": "SMALLSERIAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "auto incrementing 2 byte integer"
+		},
+		{
+			"trigger": "TABLE_AM_HANDLER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "return type of table access method handlers"
+		},
+		{
+			"trigger": "TEXT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "variable length string without limit"
+		},
+		{
+			"trigger": "TID",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "tuple identifier (block, offset)"
+		},
+		{
+			"trigger": "TIME",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "time of day without time zone: TIME(p)"
+		},
+		{
+			"trigger": "TIME WITH TIME ZONE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "time of day with time zone (timetz)"
+		},
+		{
+			"trigger": "TIME WITHOUT TIME ZONE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "time of day"
+		},
+		{
+			"trigger": "TIMESTAMP",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "date and time without time zone: TIMESTAMP(p)"
+		},
+		{
+			"trigger": "TIMESTAMP WITH TIME ZONE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "date and time, time zone aware (timestamptz)"
+		},
+		{
+			"trigger": "TIMESTAMP WITHOUT TIME ZONE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "date and time"
+		},
+		{
+			"trigger": "TIMESTAMPTZ",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "date and time, time zone aware"
+		},
+		{
+			"trigger": "TIMETZ",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date/time",
+			"details": "time of day with time zone"
+		},
+		{
+			"trigger": "TRIGGER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "return type of trigger functions"
+		},
+		{
+			"trigger": "TSM_HANDLER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "return type of sampling method handlers"
+		},
+		{
+			"trigger": "TSMULTIRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "multirange",
+			"details": "multirange of timestamp"
+		},
+		{
+			"trigger": "TSQUERY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "text search",
+			"details": "text search query"
+		},
+		{
+			"trigger": "TSRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "range",
+			"details": "range of timestamp without time zone"
+		},
+		{
+			"trigger": "TSTZMULTIRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "multirange",
+			"details": "multirange of timestamptz"
+		},
+		{
+			"trigger": "TSTZRANGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "range",
+			"details": "range of timestamp with time zone"
+		},
+		{
+			"trigger": "TSVECTOR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "text search",
+			"details": "text search document"
+		},
+		{
+			"trigger": "TXID_SNAPSHOT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "deprecated",
+			"details": "transaction ID snapshot, use PG_SNAPSHOT"
+		},
+		{
+			"trigger": "UNKNOWN",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "not yet resolved type"
+		},
+		{
+			"trigger": "UUID",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "uuid",
+			"details": "universally unique identifier"
+		},
+		{
+			"trigger": "VARBIT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "bit string",
+			"details": "variable length bit string: VARBIT(n)"
+		},
+		{
+			"trigger": "VARCHAR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "character",
+			"details": "variable length string: VARCHAR(n)"
+		},
+		{
+			"trigger": "VECTOR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "extension: pgvector",
+			"details": "embedding vector: VECTOR(dimensions)"
+		},
+		{
+			"trigger": "VOID",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "pseudo",
+			"details": "no return value"
+		},
+		{
+			"trigger": "XID",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "transaction identifier"
+		},
+		{
+			"trigger": "XID8",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "system",
+			"details": "64 bit transaction identifier"
+		},
+		{
+			"trigger": "XML",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "xml",
+			"details": "XML data"
+		}
+	]
+}

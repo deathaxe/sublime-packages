@@ -1,0 +1,159 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AVG",
+			"contents": "AVG(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Average value; AVG([DISTINCT] expr) [OVER ...]"
+		},
+		{
+			"trigger": "BIT_AND",
+			"contents": "BIT_AND(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Bitwise AND of all values"
+		},
+		{
+			"trigger": "BIT_OR",
+			"contents": "BIT_OR(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Bitwise OR of all values"
+		},
+		{
+			"trigger": "BIT_XOR",
+			"contents": "BIT_XOR(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Bitwise XOR of all values"
+		},
+		{
+			"trigger": "COUNT",
+			"contents": "COUNT(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Number of non-NULL values; COUNT([DISTINCT] expr) or COUNT(*)"
+		},
+		{
+			"trigger": "COUNT(*)",
+			"contents": "COUNT(*)$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Number of rows"
+		},
+		{
+			"trigger": "GROUP_CONCAT",
+			"contents": "GROUP_CONCAT(${1:DISTINCT }${2:expr} ORDER BY ${3:expr} SEPARATOR '${4:,}')$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Values joined to a string; [DISTINCT] expr,... [ORDER BY ...] [SEPARATOR str]"
+		},
+		{
+			"trigger": "JSON_ARRAYAGG",
+			"contents": "JSON_ARRAYAGG(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Values aggregated into a JSON array"
+		},
+		{
+			"trigger": "JSON_OBJECTAGG",
+			"contents": "JSON_OBJECTAGG(${1:key}, ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Key value pairs aggregated into a JSON object"
+		},
+		{
+			"trigger": "MAX",
+			"contents": "MAX(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Largest value"
+		},
+		{
+			"trigger": "MEDIAN",
+			"contents": "MEDIAN(${1:expr})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "MariaDB",
+			"details": "Median of a partition, window function only"
+		},
+		{
+			"trigger": "MIN",
+			"contents": "MIN(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Smallest value"
+		},
+		{
+			"trigger": "PERCENTILE_CONT",
+			"contents": "PERCENTILE_CONT(${1:fraction})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "MariaDB",
+			"details": "Interpolated percentile; PERCENTILE_CONT(f) WITHIN GROUP (ORDER BY x)"
+		},
+		{
+			"trigger": "PERCENTILE_DISC",
+			"contents": "PERCENTILE_DISC(${1:fraction})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "MariaDB",
+			"details": "Percentile out of the set; PERCENTILE_DISC(f) WITHIN GROUP (ORDER BY x)"
+		},
+		{
+			"trigger": "STD",
+			"contents": "STD(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Population standard deviation"
+		},
+		{
+			"trigger": "STDDEV",
+			"contents": "STDDEV(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Population standard deviation"
+		},
+		{
+			"trigger": "STDDEV_POP",
+			"contents": "STDDEV_POP(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Population standard deviation"
+		},
+		{
+			"trigger": "STDDEV_SAMP",
+			"contents": "STDDEV_SAMP(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sample standard deviation"
+		},
+		{
+			"trigger": "SUM",
+			"contents": "SUM(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sum of values; SUM([DISTINCT] expr)"
+		},
+		{
+			"trigger": "VAR_POP",
+			"contents": "VAR_POP(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Population variance"
+		},
+		{
+			"trigger": "VAR_SAMP",
+			"contents": "VAR_SAMP(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sample variance"
+		},
+		{
+			"trigger": "VARIANCE",
+			"contents": "VARIANCE(${1:expr})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Population variance"
+		}
+	]
+}

@@ -1,0 +1,111 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.set | meta.statement.transaction | meta.statement.commit | meta.statement.rollback | meta.statement.savepoint | meta.statement.release | meta.statement.connect | meta.statement.disconnect) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AND CHAIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Start a new transaction with the same characteristics"
+		},
+		{
+			"trigger": "AND NO CHAIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Do not start a new transaction (default)"
+		},
+		{
+			"trigger": "CATALOG",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Default catalog"
+		},
+		{
+			"trigger": "CHARACTERISTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "SESSION CHARACTERISTICS"
+		},
+		{
+			"trigger": "CONNECTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "SQL connection"
+		},
+		{
+			"trigger": "CONSTRAINTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Deferrable constraints"
+		},
+		{
+			"trigger": "DEFAULT TRANSFORM GROUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transform group of all types"
+		},
+		{
+			"trigger": "DIAGNOSTICS SIZE",
+			"contents": "DIAGNOSTICS SIZE ${1:10}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number of conditions kept"
+		},
+		{
+			"trigger": "ISOLATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ISOLATION LEVEL"
+		},
+		{
+			"trigger": "ISOLATION LEVEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Isolation of the transaction from others"
+		},
+		{
+			"trigger": "LEVEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ISOLATION LEVEL"
+		},
+		{
+			"trigger": "NAMES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Default character set"
+		},
+		{
+			"trigger": "NONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "No role"
+		},
+		{
+			"trigger": "REPEATABLE READ",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Isolation level with stable rows"
+		},
+		{
+			"trigger": "SERIALIZABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Isolation level as if transactions ran one after another"
+		},
+		{
+			"trigger": "SESSION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "SET SESSION ..."
+		},
+		{
+			"trigger": "TIME ZONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Time zone of the session"
+		},
+		{
+			"trigger": "TO SAVEPOINT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Roll back to a savepoint"
+		},
+		{
+			"trigger": "TRANSFORM GROUP FOR TYPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transform group of one type"
+		},
+		{
+			"trigger": "USER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "User of a connection"
+		},
+		{
+			"trigger": "WORK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Optional noise word of COMMIT and ROLLBACK"
+		}
+	]
+}

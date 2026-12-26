@@ -1,0 +1,100 @@
+{
+	"scope": "source.sql.psql & (meta.statement.select | meta.group) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CURRENT ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "current row of the frame"
+		},
+		{
+			"trigger": "EXCLUDE CURRENT ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "leave the current row out of the frame"
+		},
+		{
+			"trigger": "EXCLUDE GROUP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "leave the peers and the current row out"
+		},
+		{
+			"trigger": "EXCLUDE NO OTHERS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "exclude nothing"
+		},
+		{
+			"trigger": "EXCLUDE TIES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "leave the peers out"
+		},
+		{
+			"trigger": "FOLLOWING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "rows after the current one"
+		},
+		{
+			"trigger": "GROUPS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "frame unit of peer groups"
+		},
+		{
+			"trigger": "GROUPS BETWEEN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame of peer groups"
+		},
+		{
+			"trigger": "IGNORE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "IGNORE NULLS"
+		},
+		{
+			"trigger": "IGNORE NULLS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "skip NULL values"
+		},
+		{
+			"trigger": "OTHERS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "EXCLUDE NO OTHERS"
+		},
+		{
+			"trigger": "PRECEDING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "rows before the current one"
+		},
+		{
+			"trigger": "RANGE BETWEEN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame of value distance"
+		},
+		{
+			"trigger": "RESPECT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "RESPECT NULLS"
+		},
+		{
+			"trigger": "RESPECT NULLS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "include NULL values"
+		},
+		{
+			"trigger": "ROWS BETWEEN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame of rows"
+		},
+		{
+			"trigger": "UNBOUNDED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "frame without bound"
+		},
+		{
+			"trigger": "UNBOUNDED FOLLOWING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame ends at the last row of the partition"
+		},
+		{
+			"trigger": "UNBOUNDED PRECEDING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame starts at the first row of the partition"
+		}
+	]
+}

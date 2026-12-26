@@ -1,0 +1,54 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CONTAINS",
+			"contents": "CONTAINS(${1:column}, '${2:search_condition}')$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "full-text",
+			"details": "predicate: full-text search of words and phrases"
+		},
+		{
+			"trigger": "CONTAINSTABLE",
+			"contents": "CONTAINSTABLE(${1:table}, ${2:column}, '${3:search_condition}')$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "full-text",
+			"details": "ranked keys matching a search condition"
+		},
+		{
+			"trigger": "FREETEXT",
+			"contents": "FREETEXT(${1:column}, '${2:text}')$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "full-text",
+			"details": "predicate: full-text search by meaning"
+		},
+		{
+			"trigger": "FREETEXTTABLE",
+			"contents": "FREETEXTTABLE(${1:table}, ${2:column}, '${3:text}')$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "full-text",
+			"details": "ranked keys matching the meaning of a text"
+		},
+		{
+			"trigger": "SEMANTICKEYPHRASETABLE",
+			"contents": "SEMANTICKEYPHRASETABLE(${1:table}, ${2:column})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "semantic",
+			"details": "key phrases of documents ([, source_key])"
+		},
+		{
+			"trigger": "SEMANTICSIMILARITYDETAILSTABLE",
+			"contents": "SEMANTICSIMILARITYDETAILSTABLE(${1:table}, ${2:source_column}, ${3:source_key}, ${4:matched_column}, ${5:matched_key})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "semantic",
+			"details": "common key phrases of two documents"
+		},
+		{
+			"trigger": "SEMANTICSIMILARITYTABLE",
+			"contents": "SEMANTICSIMILARITYTABLE(${1:table}, ${2:column}, ${3:source_key})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "semantic",
+			"details": "similar documents"
+		}
+	]
+}

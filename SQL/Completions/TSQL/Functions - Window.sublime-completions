@@ -1,0 +1,89 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CUME_DIST",
+			"contents": "CUME_DIST()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "analytic",
+			"details": "cumulative distribution; requires OVER"
+		},
+		{
+			"trigger": "DENSE_RANK",
+			"contents": "DENSE_RANK()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "ranking",
+			"details": "rank without gaps; requires OVER"
+		},
+		{
+			"trigger": "FIRST_VALUE",
+			"contents": "FIRST_VALUE(${1:expression})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "analytic",
+			"details": "first value of the window frame; requires OVER"
+		},
+		{
+			"trigger": "LAG",
+			"contents": "LAG(${1:expression})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "analytic",
+			"details": "value of a previous row ([, offset, default]); requires OVER"
+		},
+		{
+			"trigger": "LAST_VALUE",
+			"contents": "LAST_VALUE(${1:expression})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "analytic",
+			"details": "last value of the window frame; requires OVER"
+		},
+		{
+			"trigger": "LEAD",
+			"contents": "LEAD(${1:expression})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "analytic",
+			"details": "value of a following row ([, offset, default]); requires OVER"
+		},
+		{
+			"trigger": "NTILE",
+			"contents": "NTILE(${1:groups})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "ranking",
+			"details": "bucket number of ordered rows; requires OVER"
+		},
+		{
+			"trigger": "PERCENT_RANK",
+			"contents": "PERCENT_RANK()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "analytic",
+			"details": "relative rank 0..1; requires OVER"
+		},
+		{
+			"trigger": "PERCENTILE_CONT",
+			"contents": "PERCENTILE_CONT(${1:0.5}) WITHIN GROUP (ORDER BY ${2:column}) OVER (${3})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "analytic",
+			"details": "interpolated percentile of a partition"
+		},
+		{
+			"trigger": "PERCENTILE_DISC",
+			"contents": "PERCENTILE_DISC(${1:0.5}) WITHIN GROUP (ORDER BY ${2:column}) OVER (${3})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "analytic",
+			"details": "percentile taken from the values of a partition"
+		},
+		{
+			"trigger": "RANK",
+			"contents": "RANK()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "ranking",
+			"details": "rank with gaps; requires OVER"
+		},
+		{
+			"trigger": "ROW_NUMBER",
+			"contents": "ROW_NUMBER()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "ranking",
+			"details": "sequential number of rows; requires OVER"
+		}
+	]
+}

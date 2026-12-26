@@ -1,0 +1,27 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "suppress_redundant_updates_trigger",
+			"contents": "suppress_redundant_updates_trigger()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "trigger",
+			"details": "trigger function skipping updates which change nothing"
+		},
+		{
+			"trigger": "tsvector_update_trigger",
+			"contents": "tsvector_update_trigger()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "trigger",
+			"details": "trigger function filling a tsvector column"
+		},
+		{
+			"trigger": "tsvector_update_trigger_column",
+			"contents": "tsvector_update_trigger_column()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "trigger",
+			"details": "same with the configuration of a column"
+		}
+	]
+}

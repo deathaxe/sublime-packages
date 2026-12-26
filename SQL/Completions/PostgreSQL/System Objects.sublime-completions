@@ -1,0 +1,937 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "information_schema",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "SQL standard metadata views"
+		},
+		{
+			"trigger": "pg_aggregate",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: aggregate functions"
+		},
+		{
+			"trigger": "pg_aios",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: in-use asynchronous IO handles"
+		},
+		{
+			"trigger": "pg_am",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: relation access methods"
+		},
+		{
+			"trigger": "pg_amop",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: access method operators"
+		},
+		{
+			"trigger": "pg_amproc",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: access method support functions"
+		},
+		{
+			"trigger": "pg_attrdef",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: column default values"
+		},
+		{
+			"trigger": "pg_attribute",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: table columns (“attributes”)"
+		},
+		{
+			"trigger": "pg_auth_members",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: authorization identifier membership relationships"
+		},
+		{
+			"trigger": "pg_authid",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: authorization identifiers (roles)"
+		},
+		{
+			"trigger": "pg_available_extension_versions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: available versions of extensions"
+		},
+		{
+			"trigger": "pg_available_extensions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: available extensions"
+		},
+		{
+			"trigger": "pg_backend_memory_contexts",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: backend memory contexts"
+		},
+		{
+			"trigger": "pg_cast",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: casts (data type conversions)"
+		},
+		{
+			"trigger": "pg_catalog",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "system catalogs and built-in objects"
+		},
+		{
+			"trigger": "pg_class",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: tables, indexes, sequences, views (“relations”)"
+		},
+		{
+			"trigger": "pg_collation",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: collations (locale information)"
+		},
+		{
+			"trigger": "pg_config",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: compile-time configuration parameters"
+		},
+		{
+			"trigger": "pg_constraint",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: constraints of tables and domains"
+		},
+		{
+			"trigger": "pg_conversion",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: encoding conversion information"
+		},
+		{
+			"trigger": "pg_cursors",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: open cursors"
+		},
+		{
+			"trigger": "pg_database",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: databases within this database cluster"
+		},
+		{
+			"trigger": "pg_db_role_setting",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: per-role and per-database settings"
+		},
+		{
+			"trigger": "pg_default_acl",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: default privileges for object types"
+		},
+		{
+			"trigger": "pg_depend",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: dependencies between database objects"
+		},
+		{
+			"trigger": "pg_description",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: descriptions or comments on database objects"
+		},
+		{
+			"trigger": "pg_dsm_registry_allocations",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: shared memory allocations tracked in the DSM registry"
+		},
+		{
+			"trigger": "pg_enum",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: enum label and value definitions"
+		},
+		{
+			"trigger": "pg_event_trigger",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: event triggers"
+		},
+		{
+			"trigger": "pg_extension",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: installed extensions"
+		},
+		{
+			"trigger": "pg_file_settings",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: summary of configuration file contents"
+		},
+		{
+			"trigger": "pg_foreign_data_wrapper",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: foreign-data wrapper definitions"
+		},
+		{
+			"trigger": "pg_foreign_server",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: foreign server definitions"
+		},
+		{
+			"trigger": "pg_foreign_table",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: additional foreign table information"
+		},
+		{
+			"trigger": "pg_group",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: groups of database users"
+		},
+		{
+			"trigger": "pg_hba_file_rules",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: summary of client authentication configuration file contents"
+		},
+		{
+			"trigger": "pg_ident_file_mappings",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: summary of client user name mapping configuration file contents"
+		},
+		{
+			"trigger": "pg_index",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: additional index information"
+		},
+		{
+			"trigger": "pg_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: indexes"
+		},
+		{
+			"trigger": "pg_inherits",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: table inheritance hierarchy"
+		},
+		{
+			"trigger": "pg_init_privs",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: object initial privileges"
+		},
+		{
+			"trigger": "pg_language",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: languages for writing functions"
+		},
+		{
+			"trigger": "pg_largeobject",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: data pages for large objects"
+		},
+		{
+			"trigger": "pg_largeobject_metadata",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: metadata for large objects"
+		},
+		{
+			"trigger": "pg_locks",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: locks currently held or awaited"
+		},
+		{
+			"trigger": "pg_matviews",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: materialized views"
+		},
+		{
+			"trigger": "pg_namespace",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: schemas"
+		},
+		{
+			"trigger": "pg_opclass",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: access method operator classes"
+		},
+		{
+			"trigger": "pg_operator",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: operators"
+		},
+		{
+			"trigger": "pg_opfamily",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: access method operator families"
+		},
+		{
+			"trigger": "pg_parameter_acl",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: configuration parameters for which privileges have been granted"
+		},
+		{
+			"trigger": "pg_partitioned_table",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: information about partition key of tables"
+		},
+		{
+			"trigger": "pg_policies",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: policies"
+		},
+		{
+			"trigger": "pg_policy",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: row-security policies"
+		},
+		{
+			"trigger": "pg_prepared_statements",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: prepared statements"
+		},
+		{
+			"trigger": "pg_prepared_xacts",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: prepared transactions"
+		},
+		{
+			"trigger": "pg_proc",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: functions and procedures"
+		},
+		{
+			"trigger": "pg_publication",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: publications for logical replication"
+		},
+		{
+			"trigger": "pg_publication_namespace",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: schema to publication mapping"
+		},
+		{
+			"trigger": "pg_publication_rel",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: relation to publication mapping"
+		},
+		{
+			"trigger": "pg_publication_sequences",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: publications and information of their associated sequences"
+		},
+		{
+			"trigger": "pg_publication_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: publications and information of their associated tables"
+		},
+		{
+			"trigger": "pg_range",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: information about range types"
+		},
+		{
+			"trigger": "pg_replication_origin",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: registered replication origins"
+		},
+		{
+			"trigger": "pg_replication_origin_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: information about replication origins, including replication progress"
+		},
+		{
+			"trigger": "pg_replication_slots",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: replication slot information"
+		},
+		{
+			"trigger": "pg_rewrite",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: query rewrite rules"
+		},
+		{
+			"trigger": "pg_roles",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: database roles"
+		},
+		{
+			"trigger": "pg_rules",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: rules"
+		},
+		{
+			"trigger": "pg_seclabel",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: security labels on database objects"
+		},
+		{
+			"trigger": "pg_seclabels",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: security labels"
+		},
+		{
+			"trigger": "pg_sequence",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: information about sequences"
+		},
+		{
+			"trigger": "pg_sequences",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: sequences"
+		},
+		{
+			"trigger": "pg_settings",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: parameter settings"
+		},
+		{
+			"trigger": "pg_shadow",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: database users"
+		},
+		{
+			"trigger": "pg_shdepend",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: dependencies on shared objects"
+		},
+		{
+			"trigger": "pg_shdescription",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: comments on shared objects"
+		},
+		{
+			"trigger": "pg_shmem_allocations",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: shared memory allocations"
+		},
+		{
+			"trigger": "pg_shmem_allocations_numa",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: NUMA node mappings for shared memory allocations"
+		},
+		{
+			"trigger": "pg_shseclabel",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: security labels on shared database objects"
+		},
+		{
+			"trigger": "pg_stat_activity",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "current sessions and their queries"
+		},
+		{
+			"trigger": "pg_stat_all_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "usage of all indexes"
+		},
+		{
+			"trigger": "pg_stat_all_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "access statistics of all tables"
+		},
+		{
+			"trigger": "pg_stat_archiver",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "WAL archiver statistics"
+		},
+		{
+			"trigger": "pg_stat_autovacuum_scores",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "autovacuum priority of tables"
+		},
+		{
+			"trigger": "pg_stat_bgwriter",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "background writer statistics"
+		},
+		{
+			"trigger": "pg_stat_checkpointer",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "checkpointer statistics"
+		},
+		{
+			"trigger": "pg_stat_database",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "statistics per database"
+		},
+		{
+			"trigger": "pg_stat_database_conflicts",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "queries cancelled on standbys"
+		},
+		{
+			"trigger": "pg_stat_gssapi",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "GSSAPI usage of connections"
+		},
+		{
+			"trigger": "pg_stat_io",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "I/O statistics by backend type"
+		},
+		{
+			"trigger": "pg_stat_lock",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "lock statistics by lock type"
+		},
+		{
+			"trigger": "pg_stat_progress_analyze",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "progress of ANALYZE"
+		},
+		{
+			"trigger": "pg_stat_progress_basebackup",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "progress of base backups"
+		},
+		{
+			"trigger": "pg_stat_progress_cluster",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "progress of CLUSTER and VACUUM FULL"
+		},
+		{
+			"trigger": "pg_stat_progress_copy",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "progress of COPY"
+		},
+		{
+			"trigger": "pg_stat_progress_create_index",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "progress of index builds"
+		},
+		{
+			"trigger": "pg_stat_progress_repack",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "progress of REPACK"
+		},
+		{
+			"trigger": "pg_stat_progress_vacuum",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "progress of VACUUM"
+		},
+		{
+			"trigger": "pg_stat_recovery",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "state of recovery"
+		},
+		{
+			"trigger": "pg_stat_recovery_prefetch",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "prefetching during recovery"
+		},
+		{
+			"trigger": "pg_stat_replication",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "WAL sender processes"
+		},
+		{
+			"trigger": "pg_stat_replication_slots",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "logical replication slot statistics"
+		},
+		{
+			"trigger": "pg_stat_slru",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "SLRU cache statistics"
+		},
+		{
+			"trigger": "pg_stat_ssl",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "SSL usage of connections"
+		},
+		{
+			"trigger": "pg_stat_statements",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "statistics of executed statements (extension)"
+		},
+		{
+			"trigger": "pg_stat_subscription",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "workers of subscriptions"
+		},
+		{
+			"trigger": "pg_stat_subscription_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "errors of subscriptions"
+		},
+		{
+			"trigger": "pg_stat_sys_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "usage of system indexes"
+		},
+		{
+			"trigger": "pg_stat_sys_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "access statistics of system tables"
+		},
+		{
+			"trigger": "pg_stat_user_functions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "calls and time of functions"
+		},
+		{
+			"trigger": "pg_stat_user_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "usage of user indexes"
+		},
+		{
+			"trigger": "pg_stat_user_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "access statistics of user tables"
+		},
+		{
+			"trigger": "pg_stat_wal",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "WAL activity"
+		},
+		{
+			"trigger": "pg_stat_wal_receiver",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "WAL receiver of a standby"
+		},
+		{
+			"trigger": "pg_stat_xact_all_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "table access of the current transaction"
+		},
+		{
+			"trigger": "pg_stat_xact_sys_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "system table access of the transaction"
+		},
+		{
+			"trigger": "pg_stat_xact_user_functions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "function calls of the transaction"
+		},
+		{
+			"trigger": "pg_stat_xact_user_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "user table access of the transaction"
+		},
+		{
+			"trigger": "pg_statio_all_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "block I/O of all indexes"
+		},
+		{
+			"trigger": "pg_statio_all_sequences",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "block I/O of all sequences"
+		},
+		{
+			"trigger": "pg_statio_all_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "block I/O of all tables"
+		},
+		{
+			"trigger": "pg_statio_sys_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "block I/O of system indexes"
+		},
+		{
+			"trigger": "pg_statio_sys_sequences",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "block I/O of system sequences"
+		},
+		{
+			"trigger": "pg_statio_sys_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "block I/O of system tables"
+		},
+		{
+			"trigger": "pg_statio_user_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "block I/O of user indexes"
+		},
+		{
+			"trigger": "pg_statio_user_sequences",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "block I/O of user sequences"
+		},
+		{
+			"trigger": "pg_statio_user_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "statistics",
+			"details": "block I/O of user tables"
+		},
+		{
+			"trigger": "pg_statistic",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: planner statistics"
+		},
+		{
+			"trigger": "pg_statistic_ext",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: extended planner statistics (definition)"
+		},
+		{
+			"trigger": "pg_statistic_ext_data",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: extended planner statistics (built statistics)"
+		},
+		{
+			"trigger": "pg_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: planner statistics"
+		},
+		{
+			"trigger": "pg_stats_ext",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: extended planner statistics"
+		},
+		{
+			"trigger": "pg_stats_ext_exprs",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: extended planner statistics for expressions"
+		},
+		{
+			"trigger": "pg_subscription",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: logical replication subscriptions"
+		},
+		{
+			"trigger": "pg_subscription_rel",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: relation state for subscriptions"
+		},
+		{
+			"trigger": "pg_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: tables"
+		},
+		{
+			"trigger": "pg_tablespace",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: tablespaces within this database cluster"
+		},
+		{
+			"trigger": "pg_temp",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "temporary schema of the session"
+		},
+		{
+			"trigger": "pg_timezone_abbrevs",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: time zone abbreviations"
+		},
+		{
+			"trigger": "pg_timezone_names",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: time zone names"
+		},
+		{
+			"trigger": "pg_toast",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "TOAST tables"
+		},
+		{
+			"trigger": "pg_transform",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: transforms (data type to procedural language conversions)"
+		},
+		{
+			"trigger": "pg_trigger",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: triggers"
+		},
+		{
+			"trigger": "pg_ts_config",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: text search configurations"
+		},
+		{
+			"trigger": "pg_ts_config_map",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: text search configurations' token mappings"
+		},
+		{
+			"trigger": "pg_ts_dict",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: text search dictionaries"
+		},
+		{
+			"trigger": "pg_ts_parser",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: text search parsers"
+		},
+		{
+			"trigger": "pg_ts_template",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: text search templates"
+		},
+		{
+			"trigger": "pg_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: data types"
+		},
+		{
+			"trigger": "pg_user",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: database users"
+		},
+		{
+			"trigger": "pg_user_mapping",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "catalog: mappings of users to foreign servers"
+		},
+		{
+			"trigger": "pg_user_mappings",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: user mappings"
+		},
+		{
+			"trigger": "pg_views",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: views"
+		},
+		{
+			"trigger": "pg_wait_events",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "view",
+			"details": "system view: wait events"
+		},
+		{
+			"trigger": "public",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "default schema of user objects"
+		}
+	]
+}

@@ -1,0 +1,101 @@
+{
+	"scope": "source.sql.psql & (meta.function-call.arguments) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CENTURY",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "century"
+		},
+		{
+			"trigger": "DECADE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "year divided by 10"
+		},
+		{
+			"trigger": "DOW",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "day of week, Sunday is 0"
+		},
+		{
+			"trigger": "DOY",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "day of year"
+		},
+		{
+			"trigger": "EPOCH",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "seconds since 1970, or total seconds of an interval"
+		},
+		{
+			"trigger": "ISODOW",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "ISO day of week, Monday is 1"
+		},
+		{
+			"trigger": "ISOYEAR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "ISO 8601 week numbering year"
+		},
+		{
+			"trigger": "JULIAN",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "Julian date"
+		},
+		{
+			"trigger": "MICROSECONDS",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "seconds field in microseconds"
+		},
+		{
+			"trigger": "MILLENNIUM",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "millennium"
+		},
+		{
+			"trigger": "MILLISECONDS",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "seconds field in milliseconds"
+		},
+		{
+			"trigger": "QUARTER",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "quarter of the year"
+		},
+		{
+			"trigger": "TIMEZONE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "time zone offset in seconds"
+		},
+		{
+			"trigger": "TIMEZONE_HOUR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "hour part of the time zone offset"
+		},
+		{
+			"trigger": "TIMEZONE_MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "minute part of the time zone offset"
+		},
+		{
+			"trigger": "WEEK",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "field",
+			"details": "ISO 8601 week number"
+		}
+	]
+}

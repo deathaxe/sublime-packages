@@ -1,0 +1,74 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.insert | meta.statement.update | meta.statement.delete | meta.statement.merge | meta.statement.truncate) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CONTINUE IDENTITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "TRUNCATE keeps the identity sequence (default)"
+		},
+		{
+			"trigger": "DEFAULT VALUES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Insert a row of default values"
+		},
+		{
+			"trigger": "FOR PORTION OF",
+			"contents": "FOR PORTION OF ${1:period} FROM ${2:start} TO ${3:end}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Change only a part of an application time period"
+		},
+		{
+			"trigger": "MATCHED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "WHEN MATCHED"
+		},
+		{
+			"trigger": "OVERRIDING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "OVERRIDING SYSTEM or USER VALUE"
+		},
+		{
+			"trigger": "OVERRIDING SYSTEM VALUE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Insert given values into identity columns"
+		},
+		{
+			"trigger": "OVERRIDING USER VALUE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Generate identity values, ignoring the given ones"
+		},
+		{
+			"trigger": "PORTION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "FOR PORTION OF"
+		},
+		{
+			"trigger": "RESTART IDENTITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "TRUNCATE restarts the identity sequence"
+		},
+		{
+			"trigger": "WHEN MATCHED THEN DELETE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Delete matching rows"
+		},
+		{
+			"trigger": "WHEN MATCHED THEN UPDATE SET",
+			"contents": "WHEN MATCHED THEN UPDATE SET ${1:column} = ${2:value}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Change matching rows"
+		},
+		{
+			"trigger": "WHEN NOT MATCHED THEN INSERT",
+			"contents": "WHEN NOT MATCHED THEN INSERT (${1:columns}) VALUES (${2:values})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Insert rows without a match"
+		},
+		{
+			"trigger": "WHERE CURRENT OF",
+			"contents": "WHERE CURRENT OF ${1:cursor}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Change the row a cursor points to"
+		}
+	]
+}

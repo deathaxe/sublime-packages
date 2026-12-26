@@ -1,0 +1,1092 @@
+{
+	// table and column options, ALTER actions, partitioning, tablespaces
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.truncate | meta.statement.import) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Referential action"
+		},
+		{
+			"trigger": "ACTIVE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Activate an undo tablespace"
+		},
+		{
+			"trigger": "ADD COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add a column"
+		},
+		{
+			"trigger": "ADD CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add a constraint"
+		},
+		{
+			"trigger": "ADD DATAFILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Add a data file"
+		},
+		{
+			"trigger": "ADD FOREIGN KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add a foreign key"
+		},
+		{
+			"trigger": "ADD INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add an index"
+		},
+		{
+			"trigger": "ADD PARTITION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add partitions"
+		},
+		{
+			"trigger": "ADD PERIOD FOR SYSTEM_TIME",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Define the history period"
+		},
+		{
+			"trigger": "ADD PRIMARY KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add the primary key"
+		},
+		{
+			"trigger": "ADD SYSTEM VERSIONING",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Start keeping row history"
+		},
+		{
+			"trigger": "ADD UNDOFILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Add an undo log file"
+		},
+		{
+			"trigger": "ADD UNIQUE INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add an index without duplicates"
+		},
+		{
+			"trigger": "ALLOW_MISSING_FILES",
+			"kind": ["variable", "o", "Option"],
+			"details": "External table tolerates missing files"
+		},
+		{
+			"trigger": "ALTER CHECK",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Change enforcement of a CHECK constraint"
+		},
+		{
+			"trigger": "ALTER COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Change the default or visibility of a column"
+		},
+		{
+			"trigger": "ALTER CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Change enforcement of a constraint"
+		},
+		{
+			"trigger": "ALTER INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Change visibility of an index"
+		},
+		{
+			"trigger": "ALWAYS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of GENERATED ALWAYS"
+		},
+		{
+			"trigger": "ANALYZE PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Refresh statistics of partitions"
+		},
+		{
+			"trigger": "AS ROW END",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "End of the history period"
+		},
+		{
+			"trigger": "AS ROW START",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Start of the history period"
+		},
+		{
+			"trigger": "AUTO_REFRESH",
+			"kind": ["variable", "o", "Option"],
+			"details": "Refresh an external table automatically"
+		},
+		{
+			"trigger": "AUTO_REFRESH_SOURCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Event source of automatic refresh"
+		},
+		{
+			"trigger": "AUTOEXTEND_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Step by which a tablespace grows"
+		},
+		{
+			"trigger": "AVG_ROW_LENGTH",
+			"kind": ["variable", "o", "Option"],
+			"details": "Approximate row length of tables with varying rows"
+		},
+		{
+			"trigger": "BINLOG MASTER KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Master key of binary log encryption"
+		},
+		{
+			"trigger": "BTREE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "B-tree index"
+		},
+		{
+			"trigger": "CASCADE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Apply the change to referencing rows"
+		},
+		{
+			"trigger": "CHANGE COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rename and redefine a column"
+		},
+		{
+			"trigger": "CHECK PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Verify partitions"
+		},
+		{
+			"trigger": "CHECKSUM",
+			"kind": ["variable", "o", "Option"],
+			"details": "Maintain a live checksum (MyISAM)"
+		},
+		{
+			"trigger": "CLUSTERING",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Clustering index"
+		},
+		{
+			"trigger": "COALESCE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Merge hash partitions"
+		},
+		{
+			"trigger": "COALESCE PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Reduce the number of hash partitions"
+		},
+		{
+			"trigger": "COLUMN_FORMAT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Storage format of an NDB column"
+		},
+		{
+			"trigger": "COMPACT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Compact InnoDB row format"
+		},
+		{
+			"trigger": "COMPRESSED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Compressed rows or column"
+		},
+		{
+			"trigger": "COMPRESSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Page compression algorithm ZLIB, LZ4 or NONE"
+		},
+		{
+			"trigger": "CONNECTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Connection string of a FEDERATED table"
+		},
+		{
+			"trigger": "CONVERT PARTITION",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Turn a partition into a table"
+		},
+		{
+			"trigger": "CONVERT TABLE",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Turn a table into a partition"
+		},
+		{
+			"trigger": "CONVERT TO CHARACTER SET",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Convert all text columns"
+		},
+		{
+			"trigger": "COSINE",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Cosine distance"
+		},
+		{
+			"trigger": "DATA DIRECTORY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Directory of the data files"
+		},
+		{
+			"trigger": "DATAFILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Data file of a tablespace"
+		},
+		{
+			"trigger": "DEFINITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "WKT definition of a spatial reference system"
+		},
+		{
+			"trigger": "DELAY_KEY_WRITE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Delay MyISAM index writes until close"
+		},
+		{
+			"trigger": "DESCRIPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Description of a spatial reference system"
+		},
+		{
+			"trigger": "DISABLE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Disable an object or feature"
+		},
+		{
+			"trigger": "DISABLE KEYS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Stop updating nonunique MyISAM indexes"
+		},
+		{
+			"trigger": "DISCARD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Delete a tablespace or old passwords"
+		},
+		{
+			"trigger": "DISCARD PARTITION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Delete tablespaces of partitions"
+		},
+		{
+			"trigger": "DISCARD TABLESPACE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Delete the tablespace file of the table"
+		},
+		{
+			"trigger": "DISK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Store on disk"
+		},
+		{
+			"trigger": "DISTANCE",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Distance function of a vector index"
+		},
+		{
+			"trigger": "DROP CHECK",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove a CHECK constraint"
+		},
+		{
+			"trigger": "DROP COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove a column"
+		},
+		{
+			"trigger": "DROP CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove a constraint"
+		},
+		{
+			"trigger": "DROP DATAFILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Remove a data file"
+		},
+		{
+			"trigger": "DROP FOREIGN KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove a foreign key"
+		},
+		{
+			"trigger": "DROP INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove an index"
+		},
+		{
+			"trigger": "DROP PARTITION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove partitions and their rows"
+		},
+		{
+			"trigger": "DROP PRIMARY KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove the primary key"
+		},
+		{
+			"trigger": "DROP SYSTEM VERSIONING",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Stop keeping row history"
+		},
+		{
+			"trigger": "DYNAMIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Variable row format"
+		},
+		{
+			"trigger": "ENABLE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Enable an object or feature"
+		},
+		{
+			"trigger": "ENABLE KEYS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rebuild nonunique MyISAM indexes"
+		},
+		{
+			"trigger": "ENCRYPTED",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Encrypt the table"
+		},
+		{
+			"trigger": "ENCRYPTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Encrypt the data of the table or database"
+		},
+		{
+			"trigger": "ENCRYPTION_KEY_ID",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Key used to encrypt the table"
+		},
+		{
+			"trigger": "ENFORCED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint is checked"
+		},
+		{
+			"trigger": "ENGINE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Storage engine of the table"
+		},
+		{
+			"trigger": "ENGINE_ATTRIBUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "JSON attributes of the primary storage engine"
+		},
+		{
+			"trigger": "EUCLIDEAN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Euclidean distance"
+		},
+		{
+			"trigger": "EXCHANGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Swap a partition with a table"
+		},
+		{
+			"trigger": "EXCHANGE PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Swap a partition with a table"
+		},
+		{
+			"trigger": "EXTENT_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Size of allocated extents"
+		},
+		{
+			"trigger": "EXTERNAL_FORMAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Format of external data"
+		},
+		{
+			"trigger": "FILE_BLOCK_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Page size of an InnoDB tablespace"
+		},
+		{
+			"trigger": "FILE_FORMAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Format of external table files"
+		},
+		{
+			"trigger": "FILE_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "Name of a file of an external table"
+		},
+		{
+			"trigger": "FILE_PATTERN",
+			"kind": ["variable", "o", "Option"],
+			"details": "Pattern of external files"
+		},
+		{
+			"trigger": "FILE_PREFIX",
+			"kind": ["variable", "o", "Option"],
+			"details": "Prefix of external files"
+		},
+		{
+			"trigger": "FILES",
+			"kind": ["variable", "o", "Option"],
+			"details": "Data files of an external table"
+		},
+		{
+			"trigger": "FIXED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Fixed row or column format"
+		},
+		{
+			"trigger": "GENERATED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Value computed by the server"
+		},
+		{
+			"trigger": "GENERATED ALWAYS AS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Generated column expression"
+		},
+		{
+			"trigger": "GUIDED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Guided load into the secondary engine"
+		},
+		{
+			"trigger": "GUIDED OFF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Load into the secondary engine without guidance"
+		},
+		{
+			"trigger": "HASH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Hash index or hash partitioning"
+		},
+		{
+			"trigger": "HEADER",
+			"kind": ["variable", "o", "Option"],
+			"details": "External files have a header row"
+		},
+		{
+			"trigger": "IETF_QUOTES",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Quoting rule of CSV tables"
+		},
+		{
+			"trigger": "IGNORED",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Index not used by the optimizer"
+		},
+		{
+			"trigger": "IMPORT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Attach a tablespace or table"
+		},
+		{
+			"trigger": "IMPORT PARTITION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Attach tablespaces of partitions"
+		},
+		{
+			"trigger": "IMPORT TABLESPACE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Attach a copied tablespace file"
+		},
+		{
+			"trigger": "INACTIVE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Deactivate an undo tablespace"
+		},
+		{
+			"trigger": "INDEX DIRECTORY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Directory of the index files"
+		},
+		{
+			"trigger": "INITIAL_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Initial size of the file"
+		},
+		{
+			"trigger": "INNODB MASTER KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Master key of InnoDB encryption"
+		},
+		{
+			"trigger": "INSERT_METHOD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Where MERGE tables insert rows"
+		},
+		{
+			"trigger": "INVISIBLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Hidden column or index"
+		},
+		{
+			"trigger": "INVISIBLE SYSTEM VERSIONING",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Hidden history columns"
+		},
+		{
+			"trigger": "KEY_BLOCK_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Index block size in KB"
+		},
+		{
+			"trigger": "KEYRING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keyring of the server"
+		},
+		{
+			"trigger": "LESS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of VALUES LESS THAN"
+		},
+		{
+			"trigger": "LESS THAN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Upper bound of a range partition"
+		},
+		{
+			"trigger": "LINEAR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Linear powers-of-two hashing"
+		},
+		{
+			"trigger": "LIST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition by value lists"
+		},
+		{
+			"trigger": "LIST COLUMNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition by lists of column tuples"
+		},
+		{
+			"trigger": "LOCK",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Concurrency allowed during the change"
+		},
+		{
+			"trigger": "MASTER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Master key"
+		},
+		{
+			"trigger": "MATCH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partial or full match of a foreign key"
+		},
+		{
+			"trigger": "MAX_ROWS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Planned maximum number of rows"
+		},
+		{
+			"trigger": "MAX_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Maximum size of the file"
+		},
+		{
+			"trigger": "MAXVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Greater than all values"
+		},
+		{
+			"trigger": "MIN_ROWS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Planned minimum number of rows"
+		},
+		{
+			"trigger": "MODIFY COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Redefine a column"
+		},
+		{
+			"trigger": "NAME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Name of a spatial reference system"
+		},
+		{
+			"trigger": "NO ACTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Refuse changing referenced rows"
+		},
+		{
+			"trigger": "NO ROLLBACK ON ERROR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keep running if reloading TLS fails"
+		},
+		{
+			"trigger": "NODEGROUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Node group of an NDB partition"
+		},
+		{
+			"trigger": "NOT ENFORCED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint is not checked"
+		},
+		{
+			"trigger": "NOT IGNORED",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Index used by the optimizer"
+		},
+		{
+			"trigger": "NOT SECONDARY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keep the column out of the secondary engine"
+		},
+		{
+			"trigger": "NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Column accepts NULL"
+		},
+		{
+			"trigger": "ON UPDATE CURRENT_TIMESTAMP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Set the current time on every update"
+		},
+		{
+			"trigger": "OPTIMIZE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Defragment partitions"
+		},
+		{
+			"trigger": "OPTIMIZE PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Defragment partitions"
+		},
+		{
+			"trigger": "ORGANIZATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Organization of a spatial reference system"
+		},
+		{
+			"trigger": "PACK_KEYS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Pack MyISAM indexes"
+		},
+		{
+			"trigger": "PAGE_CHECKSUM",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Page checksums of Aria tables"
+		},
+		{
+			"trigger": "PAGE_COMPRESSED",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Compress InnoDB pages"
+		},
+		{
+			"trigger": "PAGE_COMPRESSION_LEVEL",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Level of page compression"
+		},
+		{
+			"trigger": "PARSER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Full-text parser of the index"
+		},
+		{
+			"trigger": "PARTIAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Match type of a foreign key"
+		},
+		{
+			"trigger": "PARTITION BY HASH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition by a hash of an expression"
+		},
+		{
+			"trigger": "PARTITION BY KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition by a hash of key columns"
+		},
+		{
+			"trigger": "PARTITION BY LIST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition by value lists"
+		},
+		{
+			"trigger": "PARTITION BY RANGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition by value ranges"
+		},
+		{
+			"trigger": "PARTITION BY SYSTEM_TIME",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Separate history rows"
+		},
+		{
+			"trigger": "PARTITIONING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partitioning of a table"
+		},
+		{
+			"trigger": "RANGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition by value ranges"
+		},
+		{
+			"trigger": "RANGE COLUMNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition by ranges of column tuples"
+		},
+		{
+			"trigger": "READ ONLY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Forbid changes of the database"
+		},
+		{
+			"trigger": "REBUILD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Rebuild partitions or a table"
+		},
+		{
+			"trigger": "REBUILD PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Defragment partitions"
+		},
+		{
+			"trigger": "REDO_BUFFER_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Size of the redo log buffer"
+		},
+		{
+			"trigger": "REDO_LOG",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "InnoDB redo log"
+		},
+		{
+			"trigger": "REDUNDANT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Old InnoDB row format"
+		},
+		{
+			"trigger": "RELOAD KEYRING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Reload the keyring component configuration"
+		},
+		{
+			"trigger": "RELOAD TLS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Reload TLS settings of the server"
+		},
+		{
+			"trigger": "REMOVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Remove partitioning"
+		},
+		{
+			"trigger": "REMOVE PARTITIONING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Keep the rows, drop the partitioning"
+		},
+		{
+			"trigger": "RENAME COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rename a column"
+		},
+		{
+			"trigger": "RENAME INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rename an index"
+		},
+		{
+			"trigger": "RENAME KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rename an index"
+		},
+		{
+			"trigger": "RENAME TO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rename the object"
+		},
+		{
+			"trigger": "REORGANIZE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Split or merge partitions"
+		},
+		{
+			"trigger": "REORGANIZE PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Split or merge partitions"
+		},
+		{
+			"trigger": "REPAIR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Repair partitions"
+		},
+		{
+			"trigger": "REPAIR PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Repair partitions"
+		},
+		{
+			"trigger": "ROTATE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rotate an encryption master key"
+		},
+		{
+			"trigger": "ROW_FORMAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Physical row format"
+		},
+		{
+			"trigger": "RTREE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "R-tree (spatial) index"
+		},
+		{
+			"trigger": "SECONDARY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Column is loaded into the secondary engine"
+		},
+		{
+			"trigger": "SECONDARY_ENGINE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Secondary (analytics) storage engine"
+		},
+		{
+			"trigger": "SECONDARY_ENGINE_ATTRIBUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "JSON attributes of the secondary engine"
+		},
+		{
+			"trigger": "SECONDARY_LOAD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Load the table into the secondary engine"
+		},
+		{
+			"trigger": "SECONDARY_UNLOAD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove the table from the secondary engine"
+		},
+		{
+			"trigger": "SEQUENCE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Table usable as sequence"
+		},
+		{
+			"trigger": "SERIAL DEFAULT VALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NOT NULL AUTO_INCREMENT UNIQUE"
+		},
+		{
+			"trigger": "SET ACTIVE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Activate an undo tablespace"
+		},
+		{
+			"trigger": "SET DEFAULT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Set referencing columns to their default"
+		},
+		{
+			"trigger": "SET INACTIVE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Deactivate an undo tablespace"
+		},
+		{
+			"trigger": "SET NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Set referencing columns to NULL"
+		},
+		{
+			"trigger": "SIMPLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Match type of a foreign key"
+		},
+		{
+			"trigger": "SRID",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Spatial reference system of a geometry column"
+		},
+		{
+			"trigger": "STATS_AUTO_RECALC",
+			"kind": ["variable", "o", "Option"],
+			"details": "Recalculate persistent statistics automatically"
+		},
+		{
+			"trigger": "STATS_PERSISTENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Persist InnoDB statistics"
+		},
+		{
+			"trigger": "STATS_SAMPLE_PAGES",
+			"kind": ["variable", "o", "Option"],
+			"details": "Index pages sampled for statistics"
+		},
+		{
+			"trigger": "STORAGE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Store the column or table on DISK or in MEMORY"
+		},
+		{
+			"trigger": "STORED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Generated column is stored"
+		},
+		{
+			"trigger": "STRICT_LOAD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Fail loading external files with bad rows"
+		},
+		{
+			"trigger": "SUBPARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of a partition"
+		},
+		{
+			"trigger": "SUBPARTITION BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition the partitions"
+		},
+		{
+			"trigger": "SUBPARTITIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number of subpartitions"
+		},
+		{
+			"trigger": "TABLESPACE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Tablespace holding the table"
+		},
+		{
+			"trigger": "THAN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of VALUES LESS THAN"
+		},
+		{
+			"trigger": "TLS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "TLS settings"
+		},
+		{
+			"trigger": "TRANSACTIONAL",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Crash safe Aria table"
+		},
+		{
+			"trigger": "TRUNCATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Empty partitions"
+		},
+		{
+			"trigger": "TRUNCATE PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Delete the rows of partitions"
+		},
+		{
+			"trigger": "UNDO_BUFFER_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Size of the undo log buffer"
+		},
+		{
+			"trigger": "UNDOFILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Undo log file of a logfile group"
+		},
+		{
+			"trigger": "UPGRADE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Upgrade storage of an old object"
+		},
+		{
+			"trigger": "UPGRADE DATA DIRECTORY NAME",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Recode the directory name of an old database"
+		},
+		{
+			"trigger": "URI",
+			"kind": ["variable", "o", "Option"],
+			"details": "Location of external data"
+		},
+		{
+			"trigger": "USE LOGFILE GROUP",
+			"kind": ["variable", "o", "Option"],
+			"details": "Logfile group of an NDB tablespace"
+		},
+		{
+			"trigger": "VALIDATION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Check rows of an exchanged partition"
+		},
+		{
+			"trigger": "VALUES IN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Values of a list partition"
+		},
+		{
+			"trigger": "VALUES LESS THAN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Upper bound of a range partition"
+		},
+		{
+			"trigger": "VERIFY_KEY_CONSTRAINTS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Check key constraints of external data"
+		},
+		{
+			"trigger": "VERSIONING",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Row history of system versioning"
+		},
+		{
+			"trigger": "VIRTUAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Generated column computed when read"
+		},
+		{
+			"trigger": "VISIBLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Index or column is used by the optimizer and SELECT *"
+		},
+		{
+			"trigger": "WITH PARSER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Use a full-text parser plugin"
+		},
+		{
+			"trigger": "WITH SYSTEM VERSIONING",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Keep row history"
+		},
+		{
+			"trigger": "WITH VALIDATION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Verify rows before exchange"
+		},
+		{
+			"trigger": "WITHOUT SYSTEM VERSIONING",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Column changes keep no history"
+		},
+		{
+			"trigger": "WITHOUT VALIDATION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Exchange without verifying rows"
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+	"scope": "source.sql.psql & (meta.statement.insert | meta.statement.update | meta.statement.delete | meta.statement.merge | meta.statement.create | meta.statement.alter | meta.block) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "EXCLUDED",
+			"kind": ["variable", "v", "System Variable"],
+			"details": "row proposed for insertion, in ON CONFLICT DO UPDATE"
+		},
+		{
+			"trigger": "NEW",
+			"kind": ["variable", "v", "System Variable"],
+			"details": "new row of triggers, rules and RETURNING"
+		},
+		{
+			"trigger": "OLD",
+			"kind": ["variable", "v", "System Variable"],
+			"details": "old row of triggers, rules and RETURNING"
+		}
+	]
+}

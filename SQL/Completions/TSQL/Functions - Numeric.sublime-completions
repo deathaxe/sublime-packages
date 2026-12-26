@@ -1,0 +1,166 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABS",
+			"contents": "ABS(${1:numeric})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "absolute value"
+		},
+		{
+			"trigger": "ACOS",
+			"contents": "ACOS(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "arc cosine in radians"
+		},
+		{
+			"trigger": "ASIN",
+			"contents": "ASIN(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "arc sine in radians"
+		},
+		{
+			"trigger": "ATAN",
+			"contents": "ATAN(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "arc tangent in radians"
+		},
+		{
+			"trigger": "ATN2",
+			"contents": "ATN2(${1:y}, ${2:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "angle of the point (x, y) in radians"
+		},
+		{
+			"trigger": "CEILING",
+			"contents": "CEILING(${1:numeric})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "smallest integer not less than the value"
+		},
+		{
+			"trigger": "COS",
+			"contents": "COS(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "cosine"
+		},
+		{
+			"trigger": "COT",
+			"contents": "COT(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "cotangent"
+		},
+		{
+			"trigger": "DEGREES",
+			"contents": "DEGREES(${1:radians})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "radians converted to degrees"
+		},
+		{
+			"trigger": "EXP",
+			"contents": "EXP(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "e raised to the power"
+		},
+		{
+			"trigger": "FLOOR",
+			"contents": "FLOOR(${1:numeric})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "largest integer not greater than the value"
+		},
+		{
+			"trigger": "LOG",
+			"contents": "LOG(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "natural logarithm ([, base])"
+		},
+		{
+			"trigger": "LOG10",
+			"contents": "LOG10(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "base 10 logarithm"
+		},
+		{
+			"trigger": "PI",
+			"contents": "PI()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "the constant pi"
+		},
+		{
+			"trigger": "POWER",
+			"contents": "POWER(${1:float}, ${2:power})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "value raised to a power"
+		},
+		{
+			"trigger": "RADIANS",
+			"contents": "RADIANS(${1:degrees})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "degrees converted to radians"
+		},
+		{
+			"trigger": "RAND",
+			"contents": "RAND()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "pseudo random float 0..1 ([seed])"
+		},
+		{
+			"trigger": "ROUND",
+			"contents": "ROUND(${1:numeric}, ${2:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "round or truncate ([, function])"
+		},
+		{
+			"trigger": "SIGN",
+			"contents": "SIGN(${1:numeric})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "-1, 0 or 1 by the sign"
+		},
+		{
+			"trigger": "SIN",
+			"contents": "SIN(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "sine"
+		},
+		{
+			"trigger": "SQRT",
+			"contents": "SQRT(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "square root"
+		},
+		{
+			"trigger": "SQUARE",
+			"contents": "SQUARE(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "value squared"
+		},
+		{
+			"trigger": "TAN",
+			"contents": "TAN(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "tangent"
+		}
+	]
+}

@@ -1,0 +1,881 @@
+{
+	"scope": "source.sql & (meta.statement.select | meta.statement.insert | meta.statement.replace | meta.statement.update | meta.statement.delete | meta.statement.table | meta.statement.create | meta.statement.show | meta.statement.explain | meta.statement.truncate | meta.statement.declare | meta.statement.set | meta.statement.handler | meta.statement.with | meta.group | meta.function-call.arguments) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "accounts",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Connection statistics per client account"
+		},
+		{
+			"trigger": "binary_log_transaction_compression_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Binary log transaction compression"
+		},
+		{
+			"trigger": "clone_progress",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Clone operation progress"
+		},
+		{
+			"trigger": "clone_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Clone operation status"
+		},
+		{
+			"trigger": "component_scheduler_tasks",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Status of scheduled tasks"
+		},
+		{
+			"trigger": "cond_instances",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Synchronization object instances"
+		},
+		{
+			"trigger": "connection_control_failed_login_attempts",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S",
+			"details": "Current number of consecutive failed connection attempts per account"
+		},
+		{
+			"trigger": "data_lock_waits",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Data lock wait relationships"
+		},
+		{
+			"trigger": "data_locks",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Data locks held and requested"
+		},
+		{
+			"trigger": "disk_forecast",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the forecasted disk usage samples and state"
+		},
+		{
+			"trigger": "disk_forecast_summary",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the current disk forecast summary"
+		},
+		{
+			"trigger": "disk_metric",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the disk metrics used for forecasting"
+		},
+		{
+			"trigger": "error_log",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Server error log recent entries"
+		},
+		{
+			"trigger": "events_errors_summary_by_account_by_error",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Errors per account and error code"
+		},
+		{
+			"trigger": "events_errors_summary_by_host_by_error",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Errors per host and error code"
+		},
+		{
+			"trigger": "events_errors_summary_by_thread_by_error",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Errors per thread and error code"
+		},
+		{
+			"trigger": "events_errors_summary_by_user_by_error",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Errors per user and error code"
+		},
+		{
+			"trigger": "events_errors_summary_global_by_error",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Errors per error code"
+		},
+		{
+			"trigger": "events_stages_current",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Current stage events"
+		},
+		{
+			"trigger": "events_stages_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Most recent stage events per thread"
+		},
+		{
+			"trigger": "events_stages_history_long",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Most recent stage events overall"
+		},
+		{
+			"trigger": "events_stages_summary_by_account_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Stage events per account and event name"
+		},
+		{
+			"trigger": "events_stages_summary_by_host_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Stage events per host name and event name"
+		},
+		{
+			"trigger": "events_stages_summary_by_thread_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Stage waits per thread and event name"
+		},
+		{
+			"trigger": "events_stages_summary_by_user_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Stage events per user name and event name"
+		},
+		{
+			"trigger": "events_stages_summary_global_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Stage waits per event name"
+		},
+		{
+			"trigger": "events_statements_current",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Current statement events"
+		},
+		{
+			"trigger": "events_statements_histogram_by_digest",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Statement histograms per schema and digest value"
+		},
+		{
+			"trigger": "events_statements_histogram_global",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Statement histogram summarized globally"
+		},
+		{
+			"trigger": "events_statements_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Most recent statement events per thread"
+		},
+		{
+			"trigger": "events_statements_history_long",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Most recent statement events overall"
+		},
+		{
+			"trigger": "events_statements_summary_by_account_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Statement events per account and event name"
+		},
+		{
+			"trigger": "events_statements_summary_by_digest",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Statement events per schema and digest value"
+		},
+		{
+			"trigger": "events_statements_summary_by_host_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Statement events per host name and event name"
+		},
+		{
+			"trigger": "events_statements_summary_by_program",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Statement events per stored program"
+		},
+		{
+			"trigger": "events_statements_summary_by_thread_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Statement events per thread and event name"
+		},
+		{
+			"trigger": "events_statements_summary_by_user_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Statement events per user name and event name"
+		},
+		{
+			"trigger": "events_statements_summary_global_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Statement events per event name"
+		},
+		{
+			"trigger": "events_transactions_current",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Current transaction events"
+		},
+		{
+			"trigger": "events_transactions_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Most recent transaction events per thread"
+		},
+		{
+			"trigger": "events_transactions_history_long",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Most recent transaction events overall"
+		},
+		{
+			"trigger": "events_transactions_summary_by_account_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Transaction events per account and event name"
+		},
+		{
+			"trigger": "events_transactions_summary_by_host_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Transaction events per host name and event name"
+		},
+		{
+			"trigger": "events_transactions_summary_by_thread_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Transaction events per thread and event name"
+		},
+		{
+			"trigger": "events_transactions_summary_by_user_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Transaction events per user name and event name"
+		},
+		{
+			"trigger": "events_transactions_summary_global_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Transaction events per event name"
+		},
+		{
+			"trigger": "events_waits_current",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Current wait events"
+		},
+		{
+			"trigger": "events_waits_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Most recent wait events per thread"
+		},
+		{
+			"trigger": "events_waits_history_long",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Most recent wait events overall"
+		},
+		{
+			"trigger": "events_waits_summary_by_account_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Wait events per account and event name"
+		},
+		{
+			"trigger": "events_waits_summary_by_host_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Wait events per host name and event name"
+		},
+		{
+			"trigger": "events_waits_summary_by_instance",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Wait events per instance"
+		},
+		{
+			"trigger": "events_waits_summary_by_thread_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Wait events per thread and event name"
+		},
+		{
+			"trigger": "events_waits_summary_by_user_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Wait events per user name and event name"
+		},
+		{
+			"trigger": "events_waits_summary_global_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Wait events per event name"
+		},
+		{
+			"trigger": "file_instances",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "File instances"
+		},
+		{
+			"trigger": "file_summary_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "File events per event name"
+		},
+		{
+			"trigger": "file_summary_by_instance",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "File events per file instance"
+		},
+		{
+			"trigger": "firewall_group_allowlist",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / mysql",
+			"details": "Firewall in-memory data for group profile allowlists"
+		},
+		{
+			"trigger": "firewall_groups",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / mysql",
+			"details": "Firewall in-memory data for group profiles"
+		},
+		{
+			"trigger": "firewall_membership",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / mysql",
+			"details": "Firewall in-memory data for group profile members"
+		},
+		{
+			"trigger": "global_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S",
+			"details": "Global status variables"
+		},
+		{
+			"trigger": "global_variable_attributes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Attribute-value pairs assigned to global variables"
+		},
+		{
+			"trigger": "global_variables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S",
+			"details": "Global system variables"
+		},
+		{
+			"trigger": "health_block_device",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the monitored block device state"
+		},
+		{
+			"trigger": "health_process_memory",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the MySQL process memory samples"
+		},
+		{
+			"trigger": "health_system_memory",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the system memory samples"
+		},
+		{
+			"trigger": "host_cache",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Information from internal host cache"
+		},
+		{
+			"trigger": "hosts",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Connection statistics per client host name"
+		},
+		{
+			"trigger": "keyring_component_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Status information for installed keyring component"
+		},
+		{
+			"trigger": "keyring_keys",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Metadata for keyring keys"
+		},
+		{
+			"trigger": "log_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Information about server logs for backup purposes"
+		},
+		{
+			"trigger": "memory_summary_by_account_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Memory operations per account and event name"
+		},
+		{
+			"trigger": "memory_summary_by_host_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Memory operations per host and event name"
+		},
+		{
+			"trigger": "memory_summary_by_thread_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Memory operations per thread and event name"
+		},
+		{
+			"trigger": "memory_summary_by_user_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Memory operations per user and event name"
+		},
+		{
+			"trigger": "memory_summary_global_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Memory operations globally per event name"
+		},
+		{
+			"trigger": "metadata_locks",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Metadata locks and lock requests"
+		},
+		{
+			"trigger": "mutex_instances",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Mutex synchronization object instances"
+		},
+		{
+			"trigger": "mysql_option",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Features known to Option tracker in MySQL server, components, and plugins"
+		},
+		{
+			"trigger": "ndb_replication_applier_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "NDB replication applier status information for each replication channel"
+		},
+		{
+			"trigger": "ndb_sync_excluded_objects",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "NDB objects which cannot be synchronized"
+		},
+		{
+			"trigger": "ndb_sync_pending_objects",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "NDB objects waiting for synchronization"
+		},
+		{
+			"trigger": "objects_summary_global_by_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Object summaries"
+		},
+		{
+			"trigger": "performance_timers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Which event timers are available"
+		},
+		{
+			"trigger": "persisted_variables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Contents of mysqld-auto.cnf file"
+		},
+		{
+			"trigger": "prepared_statements_instances",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Prepared statement instances and statistics"
+		},
+		{
+			"trigger": "processlist",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S / sys",
+			"details": "Process list information"
+		},
+		{
+			"trigger": "replication_applier_configuration",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Configuration parameters for replication applier on replica"
+		},
+		{
+			"trigger": "replication_applier_filters",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Channel-specific replication filters on current replica"
+		},
+		{
+			"trigger": "replication_applier_global_filters",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Global replication filters on current replica"
+		},
+		{
+			"trigger": "replication_applier_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Current status of replication applier on replica"
+		},
+		{
+			"trigger": "replication_applier_status_by_coordinator",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "SQL or coordinator thread applier status"
+		},
+		{
+			"trigger": "replication_applier_status_by_worker",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Worker thread applier status"
+		},
+		{
+			"trigger": "replication_asynchronous_connection_failover",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Source lists for asynchronous connection failover mechanism"
+		},
+		{
+			"trigger": "replication_asynchronous_connection_failover_managed",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Managed source lists for asynchronous connection failover mechanism"
+		},
+		{
+			"trigger": "replication_connection_configuration",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Configuration parameters for connecting to source"
+		},
+		{
+			"trigger": "replication_connection_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Current status of connection to source"
+		},
+		{
+			"trigger": "replication_group_communication_information",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Replication group configuration options"
+		},
+		{
+			"trigger": "replication_group_configuration_version",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Version of the member actions configuration for replication group members"
+		},
+		{
+			"trigger": "replication_group_member_actions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Member actions that are included in the member actions configuration for replication group members"
+		},
+		{
+			"trigger": "replication_group_member_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Replication group member statistics"
+		},
+		{
+			"trigger": "replication_group_members",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Replication group member network and status"
+		},
+		{
+			"trigger": "rwlock_instances",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lock synchronization object instances"
+		},
+		{
+			"trigger": "session_account_connect_attrs",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Connection attributes per for current session"
+		},
+		{
+			"trigger": "session_connect_attrs",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Connection attributes for all sessions"
+		},
+		{
+			"trigger": "session_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S",
+			"details": "Status variables for current session"
+		},
+		{
+			"trigger": "session_variables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S",
+			"details": "System variables for current session"
+		},
+		{
+			"trigger": "setup_actors",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "How to initialize monitoring for new foreground threads"
+		},
+		{
+			"trigger": "setup_consumers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Consumers for which event information can be stored"
+		},
+		{
+			"trigger": "setup_instruments",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Classes of instrumented objects for which events can be collected"
+		},
+		{
+			"trigger": "setup_loggers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the registered loggers and their logging level"
+		},
+		{
+			"trigger": "setup_meters",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the registered meters and their frequency"
+		},
+		{
+			"trigger": "setup_metrics",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the available metrics"
+		},
+		{
+			"trigger": "setup_objects",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Which objects should be monitored"
+		},
+		{
+			"trigger": "setup_threads",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Instrumented thread names and attributes"
+		},
+		{
+			"trigger": "socket_instances",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Active connection instances"
+		},
+		{
+			"trigger": "socket_summary_by_event_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Socket waits and I/O per event name"
+		},
+		{
+			"trigger": "socket_summary_by_instance",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Socket waits and I/O per instance"
+		},
+		{
+			"trigger": "status_by_account",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Session status variables per account"
+		},
+		{
+			"trigger": "status_by_host",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Session status variables per host name"
+		},
+		{
+			"trigger": "status_by_thread",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Session status variables per session"
+		},
+		{
+			"trigger": "status_by_user",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Session status variables per user name"
+		},
+		{
+			"trigger": "system_cpu_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the current CPU statistics"
+		},
+		{
+			"trigger": "system_cpu_stats_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the historical CPU statistics"
+		},
+		{
+			"trigger": "system_disk_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the current disk statistics"
+		},
+		{
+			"trigger": "system_disk_stats_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the historical disk statistics"
+		},
+		{
+			"trigger": "system_memory_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the current system memory statistics"
+		},
+		{
+			"trigger": "system_memory_stats_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the historical system memory statistics"
+		},
+		{
+			"trigger": "system_process_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the current MySQL process statistics"
+		},
+		{
+			"trigger": "system_process_stats_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Lists the historical MySQL process statistics"
+		},
+		{
+			"trigger": "table_handles",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Table locks and lock requests"
+		},
+		{
+			"trigger": "table_io_waits_summary_by_index_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Table I/O waits per index"
+		},
+		{
+			"trigger": "table_io_waits_summary_by_table",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Table I/O waits per table"
+		},
+		{
+			"trigger": "table_lock_waits_summary_by_table",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Table lock waits per table"
+		},
+		{
+			"trigger": "threads",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Information about server threads"
+		},
+		{
+			"trigger": "tls_channel_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "TLS status for each connection interface"
+		},
+		{
+			"trigger": "tp_thread_group_state",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S",
+			"details": "Thread pool thread group states"
+		},
+		{
+			"trigger": "tp_thread_group_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S",
+			"details": "Thread pool thread group statistics"
+		},
+		{
+			"trigger": "tp_thread_state",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S",
+			"details": "Thread pool thread information"
+		},
+		{
+			"trigger": "user_defined_functions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Registered loadable functions"
+		},
+		{
+			"trigger": "user_variables_by_thread",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "User-defined variables per thread"
+		},
+		{
+			"trigger": "users",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "P_S / I_S",
+			"details": "Connection statistics per client user name"
+		},
+		{
+			"trigger": "variables_by_thread",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "Session system variables per session"
+		},
+		{
+			"trigger": "variables_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "How system variables were most recently set"
+		},
+		{
+			"trigger": "variables_metadata",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "performance_schema",
+			"details": "System variable metadata, including scope, type, range, and description"
+		}
+	]
+}

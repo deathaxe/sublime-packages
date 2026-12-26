@@ -1,0 +1,240 @@
+{
+	"scope": "source.sql.psql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.psql & (meta.block | meta.statement.do | meta.statement.raise | meta.statement.get | meta.statement.assert | meta.statement.declare | meta.statement.perform | meta.statement.cursor | meta.statement.loop | meta.statement.conditional) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "#print_strict_params on",
+			"kind": ["markup", "h", "Hint"],
+			"details": "list parameters in STRICT errors"
+		},
+		{
+			"trigger": "#variable_conflict error",
+			"kind": ["markup", "h", "Hint"],
+			"details": "fail on ambiguous names"
+		},
+		{
+			"trigger": "#variable_conflict use_column",
+			"kind": ["markup", "h", "Hint"],
+			"details": "columns win over variables"
+		},
+		{
+			"trigger": "#variable_conflict use_variable",
+			"kind": ["markup", "h", "Hint"],
+			"details": "variables win over columns"
+		},
+		{
+			"trigger": "ALIAS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "alias of a variable"
+		},
+		{
+			"trigger": "ALIAS FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "another name of a variable or parameter"
+		},
+		{
+			"trigger": "ASSERT",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "check a condition"
+		},
+		{
+			"trigger": "CONSTANT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "variable which cannot be changed"
+		},
+		{
+			"trigger": "DATATYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "related data type of RAISE"
+		},
+		{
+			"trigger": "DEBUG",
+			"kind": ["variable", "c", "Constant"],
+			"details": "message level"
+		},
+		{
+			"trigger": "DETAIL",
+			"kind": ["variable", "o", "Option"],
+			"details": "detail text of RAISE"
+		},
+		{
+			"trigger": "DIAGNOSTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "GET DIAGNOSTICS"
+		},
+		{
+			"trigger": "ELSIF",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "further condition of IF"
+		},
+		{
+			"trigger": "END CASE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "end of a CASE statement"
+		},
+		{
+			"trigger": "END IF",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "end of an IF statement"
+		},
+		{
+			"trigger": "ERRCODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "error code of RAISE"
+		},
+		{
+			"trigger": "EXCEPTION",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "error handlers of a block"
+		},
+		{
+			"trigger": "EXCEPTION LEVEL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "raise an error"
+		},
+		{
+			"trigger": "FOR EXECUTE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "open a cursor of a dynamic query"
+		},
+		{
+			"trigger": "FOREACH",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "loop over the elements of an array"
+		},
+		{
+			"trigger": "GET CURRENT DIAGNOSTICS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "read the status of the last command"
+		},
+		{
+			"trigger": "GET DIAGNOSTICS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "read the status of the last command"
+		},
+		{
+			"trigger": "GET STACKED DIAGNOSTICS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "read the error being handled"
+		},
+		{
+			"trigger": "HINT",
+			"kind": ["variable", "o", "Option"],
+			"details": "hint text of RAISE"
+		},
+		{
+			"trigger": "IF",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "conditional statement"
+		},
+		{
+			"trigger": "IN ARRAY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "array of a FOREACH loop"
+		},
+		{
+			"trigger": "INFO",
+			"kind": ["variable", "c", "Constant"],
+			"details": "message level"
+		},
+		{
+			"trigger": "INTO STRICT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "fail unless exactly one row is returned"
+		},
+		{
+			"trigger": "LOG",
+			"kind": ["variable", "c", "Constant"],
+			"details": "message level"
+		},
+		{
+			"trigger": "MESSAGE",
+			"kind": ["variable", "o", "Option"],
+			"details": "message text of RAISE"
+		},
+		{
+			"trigger": "NOTICE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "message level"
+		},
+		{
+			"trigger": "OPEN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "open a cursor"
+		},
+		{
+			"trigger": "PERFORM",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "run a query and discard the result"
+		},
+		{
+			"trigger": "RAISE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "report a message or raise an error"
+		},
+		{
+			"trigger": "RAISE DEBUG",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "write a debug message"
+		},
+		{
+			"trigger": "RAISE EXCEPTION",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "raise an error"
+		},
+		{
+			"trigger": "RAISE INFO",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "send information to the client"
+		},
+		{
+			"trigger": "RAISE LOG",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "write to the server log"
+		},
+		{
+			"trigger": "RAISE NOTICE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "send a notice"
+		},
+		{
+			"trigger": "RAISE WARNING",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "send a warning"
+		},
+		{
+			"trigger": "REVERSE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "count downwards in a FOR loop"
+		},
+		{
+			"trigger": "ROWTYPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "row type: table%ROWTYPE"
+		},
+		{
+			"trigger": "SLICE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "number of dimensions per element of FOREACH"
+		},
+		{
+			"trigger": "STACKED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "GET STACKED DIAGNOSTICS"
+		},
+		{
+			"trigger": "WARNING",
+			"kind": ["variable", "c", "Constant"],
+			"details": "message level"
+		},
+		{
+			"trigger": "WHEN OTHERS THEN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "handler of any other error"
+		},
+		{
+			"trigger": "WHILE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "loop while a condition holds"
+		}
+	]
+}

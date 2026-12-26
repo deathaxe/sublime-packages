@@ -1,0 +1,59 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "msdb.dbo.backupmediafamily",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "msdb",
+			"details": "devices of backup media"
+		},
+		{
+			"trigger": "msdb.dbo.backupset",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "msdb",
+			"details": "history of backup sets"
+		},
+		{
+			"trigger": "msdb.dbo.restorehistory",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "msdb",
+			"details": "history of restore operations"
+		},
+		{
+			"trigger": "msdb.dbo.sysjobhistory",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "msdb",
+			"details": "history of job runs"
+		},
+		{
+			"trigger": "msdb.dbo.sysjobs",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "msdb",
+			"details": "SQL Server Agent jobs"
+		},
+		{
+			"trigger": "msdb.dbo.sysjobsteps",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "msdb",
+			"details": "steps of jobs"
+		},
+		{
+			"trigger": "msdb.dbo.sysmail_allitems",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "msdb",
+			"details": "mail messages of Database Mail"
+		},
+		{
+			"trigger": "msdb.dbo.sysmail_event_log",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "msdb",
+			"details": "log of Database Mail"
+		},
+		{
+			"trigger": "msdb.dbo.sysschedules",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "msdb",
+			"details": "job schedules"
+		}
+	]
+}

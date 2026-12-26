@@ -1,0 +1,65 @@
+{
+	"scope": "source.sql.psql & (meta.statement.create | meta.statement.drop | meta.statement.do | meta.statement.alter | meta.statement.comment | meta.statement.grant | meta.statement.revoke) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "c",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "C functions of a shared library"
+		},
+		{
+			"trigger": "internal",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "built-in C functions"
+		},
+		{
+			"trigger": "plperl",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "Perl (trusted)"
+		},
+		{
+			"trigger": "plperlu",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "Perl (untrusted)"
+		},
+		{
+			"trigger": "plpgsql",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "default procedural language"
+		},
+		{
+			"trigger": "plpython3u",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "Python 3 (untrusted)"
+		},
+		{
+			"trigger": "pltcl",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "Tcl (trusted)"
+		},
+		{
+			"trigger": "pltclu",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "Tcl (untrusted)"
+		},
+		{
+			"trigger": "plv8",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "JavaScript (third party extension)"
+		},
+		{
+			"trigger": "sql",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "language",
+			"details": "SQL functions"
+		}
+	]
+}

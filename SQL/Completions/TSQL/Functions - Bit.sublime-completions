@@ -1,0 +1,40 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "BIT_COUNT",
+			"contents": "BIT_COUNT(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "bit",
+			"details": "number of bits set to 1"
+		},
+		{
+			"trigger": "GET_BIT",
+			"contents": "GET_BIT(${1:expression}, ${2:offset})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "bit",
+			"details": "bit at an offset"
+		},
+		{
+			"trigger": "LEFT_SHIFT",
+			"contents": "LEFT_SHIFT(${1:expression}, ${2:bits})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "bit",
+			"details": "bits shifted left"
+		},
+		{
+			"trigger": "RIGHT_SHIFT",
+			"contents": "RIGHT_SHIFT(${1:expression}, ${2:bits})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "bit",
+			"details": "bits shifted right"
+		},
+		{
+			"trigger": "SET_BIT",
+			"contents": "SET_BIT(${1:expression}, ${2:offset})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "bit",
+			"details": "set a bit ([, value])"
+		}
+	]
+}

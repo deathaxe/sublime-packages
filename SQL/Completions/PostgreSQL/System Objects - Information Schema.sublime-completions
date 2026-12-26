@@ -1,0 +1,390 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.psql & (meta.statement.select | meta.statement.copy | meta.statement.table | meta.statement.create) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "administrable_role_authorizations",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "roles the user has the admin option for"
+		},
+		{
+			"trigger": "applicable_roles",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "roles whose privileges the user can use"
+		},
+		{
+			"trigger": "attributes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "attributes of composite types"
+		},
+		{
+			"trigger": "character_sets",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "available character sets"
+		},
+		{
+			"trigger": "check_constraint_routine_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "routines used by check constraints"
+		},
+		{
+			"trigger": "check_constraints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "check constraints"
+		},
+		{
+			"trigger": "collation_character_set_applicability",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "character sets of collations"
+		},
+		{
+			"trigger": "collations",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "available collations"
+		},
+		{
+			"trigger": "column_column_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "columns generated columns depend on"
+		},
+		{
+			"trigger": "column_domain_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "columns using a domain"
+		},
+		{
+			"trigger": "column_options",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "options of foreign table columns"
+		},
+		{
+			"trigger": "column_privileges",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "privileges granted on columns"
+		},
+		{
+			"trigger": "column_udt_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "columns using a data type"
+		},
+		{
+			"trigger": "columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "columns of tables and views"
+		},
+		{
+			"trigger": "constraint_column_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "columns used by constraints"
+		},
+		{
+			"trigger": "constraint_table_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "tables used by constraints"
+		},
+		{
+			"trigger": "data_type_privileges",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "data type descriptors the user may access"
+		},
+		{
+			"trigger": "domain_constraints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "constraints of domains"
+		},
+		{
+			"trigger": "domain_udt_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "data types underlying domains"
+		},
+		{
+			"trigger": "domains",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "domains"
+		},
+		{
+			"trigger": "element_types",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "element types of arrays"
+		},
+		{
+			"trigger": "enabled_roles",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "roles currently enabled"
+		},
+		{
+			"trigger": "foreign_data_wrapper_options",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "options of foreign-data wrappers"
+		},
+		{
+			"trigger": "foreign_data_wrappers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "foreign-data wrappers"
+		},
+		{
+			"trigger": "foreign_server_options",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "options of foreign servers"
+		},
+		{
+			"trigger": "foreign_servers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "foreign servers"
+		},
+		{
+			"trigger": "foreign_table_options",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "options of foreign tables"
+		},
+		{
+			"trigger": "foreign_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "foreign tables"
+		},
+		{
+			"trigger": "information_schema_catalog_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "name of the current database"
+		},
+		{
+			"trigger": "key_column_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "columns of key constraints"
+		},
+		{
+			"trigger": "parameters",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "parameters of functions and procedures"
+		},
+		{
+			"trigger": "referential_constraints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "foreign key constraints"
+		},
+		{
+			"trigger": "role_column_grants",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "column privileges of enabled roles"
+		},
+		{
+			"trigger": "role_routine_grants",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "routine privileges of enabled roles"
+		},
+		{
+			"trigger": "role_table_grants",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "table privileges of enabled roles"
+		},
+		{
+			"trigger": "role_udt_grants",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "type privileges of enabled roles"
+		},
+		{
+			"trigger": "role_usage_grants",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "usage privileges of enabled roles"
+		},
+		{
+			"trigger": "routine_column_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "columns used by routines"
+		},
+		{
+			"trigger": "routine_privileges",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "privileges granted on routines"
+		},
+		{
+			"trigger": "routine_routine_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "routines used by routines"
+		},
+		{
+			"trigger": "routine_sequence_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "sequences used by routines"
+		},
+		{
+			"trigger": "routine_table_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "tables used by routines"
+		},
+		{
+			"trigger": "routines",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "functions and procedures"
+		},
+		{
+			"trigger": "schemata",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "schemas"
+		},
+		{
+			"trigger": "sequences",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "sequences"
+		},
+		{
+			"trigger": "sql_features",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "supported features of the SQL standard"
+		},
+		{
+			"trigger": "sql_implementation_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "implementation defined aspects"
+		},
+		{
+			"trigger": "sql_parts",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "supported parts of the SQL standard"
+		},
+		{
+			"trigger": "sql_sizing",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "size limits of the implementation"
+		},
+		{
+			"trigger": "table_constraints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "constraints of tables"
+		},
+		{
+			"trigger": "table_privileges",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "privileges granted on tables"
+		},
+		{
+			"trigger": "tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "tables and views"
+		},
+		{
+			"trigger": "transforms",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "transforms"
+		},
+		{
+			"trigger": "triggered_update_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "columns of UPDATE OF triggers"
+		},
+		{
+			"trigger": "triggers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "triggers"
+		},
+		{
+			"trigger": "udt_privileges",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "privileges on user defined types"
+		},
+		{
+			"trigger": "usage_privileges",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "USAGE privileges on objects"
+		},
+		{
+			"trigger": "user_defined_types",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "composite types"
+		},
+		{
+			"trigger": "user_mapping_options",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "options of user mappings"
+		},
+		{
+			"trigger": "user_mappings",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "user mappings"
+		},
+		{
+			"trigger": "view_column_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "columns used by views"
+		},
+		{
+			"trigger": "view_routine_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "routines used by views"
+		},
+		{
+			"trigger": "view_table_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "tables used by views"
+		},
+		{
+			"trigger": "views",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "views"
+		}
+	]
+}

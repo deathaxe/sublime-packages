@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[SELECT ${1:column}, COUNT(*) AS ${2:number}
+FROM ${3:table}
+GROUP BY ${1:column}
+HAVING COUNT(*) > ${4:1}
+ORDER BY ${2:number} DESC
+FETCH FIRST ${5:10} ROWS ONLY$0;]]></content>
+	<tabTrigger>selgroup</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Grouped SELECT</description>
+</snippet>

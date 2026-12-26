@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[CREATE NONCLUSTERED INDEX IX_${1:table}_${2:column}
+	ON ${3:dbo}.${1:table} (${2:column})
+	INCLUDE (${4:columns});$0]]></content>
+	<tabTrigger>cindex</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Nonclustered index</description>
+</snippet>

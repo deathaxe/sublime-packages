@@ -1,0 +1,405 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ascii",
+			"contents": "ascii(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "numeric code of the first character"
+		},
+		{
+			"trigger": "bit_length",
+			"contents": "bit_length(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "number of bits"
+		},
+		{
+			"trigger": "btrim",
+			"contents": "btrim(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "trim characters from both ends: btrim(string [, characters])"
+		},
+		{
+			"trigger": "casefold",
+			"contents": "casefold(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "case folded text for caseless matching"
+		},
+		{
+			"trigger": "char_length",
+			"contents": "char_length(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "number of characters"
+		},
+		{
+			"trigger": "character_length",
+			"contents": "character_length(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "number of characters"
+		},
+		{
+			"trigger": "chr",
+			"contents": "chr(${1:code})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "character of the given code point"
+		},
+		{
+			"trigger": "concat",
+			"contents": "concat(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "concatenate all arguments, NULLs ignored"
+		},
+		{
+			"trigger": "concat_ws",
+			"contents": "concat_ws(${1:separator}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "concatenate with separator: concat_ws(sep, v1 [, v2 ...])"
+		},
+		{
+			"trigger": "format",
+			"contents": "format(${1:format string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "printf-like formatting with %s, %I, %L"
+		},
+		{
+			"trigger": "initcap",
+			"contents": "initcap(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "first letter of each word upper case"
+		},
+		{
+			"trigger": "left",
+			"contents": "left(${1:string}, ${2:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "first n characters (negative n: all but the last |n|)"
+		},
+		{
+			"trigger": "length",
+			"contents": "length(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "number of characters, bytes or lexemes; length of a geometric path"
+		},
+		{
+			"trigger": "lower",
+			"contents": "lower(${1:string or range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "lower case text; lower bound of a range or multirange"
+		},
+		{
+			"trigger": "lpad",
+			"contents": "lpad(${1:string}, ${2:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "pad on the left: lpad(string, length [, fill])"
+		},
+		{
+			"trigger": "ltrim",
+			"contents": "ltrim(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "trim characters from the start: ltrim(string [, characters])"
+		},
+		{
+			"trigger": "md5",
+			"contents": "md5(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "MD5 hash as hexadecimal text"
+		},
+		{
+			"trigger": "normalize",
+			"contents": "normalize(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Unicode normalization: normalize(string [, NFC|NFD|NFKC|NFKD])"
+		},
+		{
+			"trigger": "octet_length",
+			"contents": "octet_length(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "number of bytes"
+		},
+		{
+			"trigger": "overlay",
+			"contents": "overlay(${1:string} PLACING ${2:replacement} FROM ${3:start})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "replace a part: overlay(s PLACING r FROM start [FOR count])"
+		},
+		{
+			"trigger": "parse_ident",
+			"contents": "parse_ident(${1:qualified name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "split a qualified identifier into an array"
+		},
+		{
+			"trigger": "pg_client_encoding",
+			"contents": "pg_client_encoding()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "name of the client encoding"
+		},
+		{
+			"trigger": "position",
+			"contents": "position(${1:substring} IN ${2:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "1-based position of the substring, 0 if absent"
+		},
+		{
+			"trigger": "quote_ident",
+			"contents": "quote_ident(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "quoted as identifier where necessary"
+		},
+		{
+			"trigger": "quote_literal",
+			"contents": "quote_literal(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "quoted as string literal"
+		},
+		{
+			"trigger": "quote_nullable",
+			"contents": "quote_nullable(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "quoted literal, or NULL as unquoted word"
+		},
+		{
+			"trigger": "regexp_count",
+			"contents": "regexp_count(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "number of matches: regexp_count(s, p [, start [, flags]])"
+		},
+		{
+			"trigger": "regexp_instr",
+			"contents": "regexp_instr(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "match position: (s, p [, start [, N [, endoption [, flags [, sub]]]]])"
+		},
+		{
+			"trigger": "regexp_like",
+			"contents": "regexp_like(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "whether the pattern matches: regexp_like(s, p [, flags])"
+		},
+		{
+			"trigger": "regexp_match",
+			"contents": "regexp_match(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "captured substrings of the first match as text[]"
+		},
+		{
+			"trigger": "regexp_matches",
+			"contents": "regexp_matches(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "string",
+			"details": "captured substrings per match as rows; flag g for all"
+		},
+		{
+			"trigger": "regexp_replace",
+			"contents": "regexp_replace(${1:string}, ${2:pattern}, ${3:replacement})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "replace matches: (s, p, r [, flags]) or (s, p, r, start, N)"
+		},
+		{
+			"trigger": "regexp_split_to_array",
+			"contents": "regexp_split_to_array(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "split by a regular expression into text[]"
+		},
+		{
+			"trigger": "regexp_split_to_table",
+			"contents": "regexp_split_to_table(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "string",
+			"details": "split by a regular expression into rows"
+		},
+		{
+			"trigger": "regexp_substr",
+			"contents": "regexp_substr(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "matching substring: regexp_substr(s, p [, start [, N [, flags]]])"
+		},
+		{
+			"trigger": "repeat",
+			"contents": "repeat(${1:string}, ${2:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "string repeated number times"
+		},
+		{
+			"trigger": "replace",
+			"contents": "replace(${1:string}, ${2:from}, ${3:to})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "replace all occurrences of a substring"
+		},
+		{
+			"trigger": "reverse",
+			"contents": "reverse(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "characters or bytes in reverse order"
+		},
+		{
+			"trigger": "right",
+			"contents": "right(${1:string}, ${2:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "last n characters (negative n: all but the first |n|)"
+		},
+		{
+			"trigger": "rpad",
+			"contents": "rpad(${1:string}, ${2:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "pad on the right: rpad(string, length [, fill])"
+		},
+		{
+			"trigger": "rtrim",
+			"contents": "rtrim(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "trim characters from the end: rtrim(string [, characters])"
+		},
+		{
+			"trigger": "split_part",
+			"contents": "split_part(${1:string}, ${2:delimiter}, ${3:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "n-th field of a split string (negative n: from the end)"
+		},
+		{
+			"trigger": "starts_with",
+			"contents": "starts_with(${1:string}, ${2:prefix})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "whether the string begins with the prefix"
+		},
+		{
+			"trigger": "string_to_array",
+			"contents": "string_to_array(${1:string}, ${2:delimiter})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "split into text[]: (string, delimiter [, null_string])"
+		},
+		{
+			"trigger": "string_to_table",
+			"contents": "string_to_table(${1:string}, ${2:delimiter})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "string",
+			"details": "split into rows: (string, delimiter [, null_string])"
+		},
+		{
+			"trigger": "strpos",
+			"contents": "strpos(${1:string}, ${2:substring})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "1-based position of a substring, 0 if absent"
+		},
+		{
+			"trigger": "substr",
+			"contents": "substr(${1:string}, ${2:start})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "substring: substr(string, start [, count])"
+		},
+		{
+			"trigger": "substring",
+			"contents": "substring(${1:string} FROM ${2:start} FOR ${3:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "part of a string; also FROM pattern [FOR escape] or SIMILAR"
+		},
+		{
+			"trigger": "to_ascii",
+			"contents": "to_ascii(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "transliterate to ASCII: to_ascii(string [, encoding])"
+		},
+		{
+			"trigger": "to_bin",
+			"contents": "to_bin(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "binary representation of an integer"
+		},
+		{
+			"trigger": "to_hex",
+			"contents": "to_hex(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "hexadecimal representation of an integer"
+		},
+		{
+			"trigger": "to_oct",
+			"contents": "to_oct(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "octal representation of an integer"
+		},
+		{
+			"trigger": "translate",
+			"contents": "translate(${1:string}, ${2:from}, ${3:to})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "replace single characters of from by those of to"
+		},
+		{
+			"trigger": "trim",
+			"contents": "trim(${1:BOTH} ${2:characters} FROM ${3:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "trim([LEADING, TRAILING or BOTH] [characters] FROM string)"
+		},
+		{
+			"trigger": "unicode_assigned",
+			"contents": "unicode_assigned(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "whether all characters are assigned code points"
+		},
+		{
+			"trigger": "unistr",
+			"contents": "unistr(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "evaluate Unicode escapes such as \\XXXX"
+		},
+		{
+			"trigger": "upper",
+			"contents": "upper(${1:string or range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "upper case text; upper bound of a range or multirange"
+		}
+	]
+}

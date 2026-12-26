@@ -1,0 +1,316 @@
+{
+	"scope": "source.sql.ansi - meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.with | meta.group | meta.statement.select | meta.statement.insert | meta.statement.create | meta.statement.declare | meta.statement.values | meta.statement.table | meta.statement.loop.for | meta.statement.cursor | meta.statement.prepare) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABSOLUTE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Row by position in the cursor"
+		},
+		{
+			"trigger": "ASC",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Ascending order (default)"
+		},
+		{
+			"trigger": "BERNOULLI",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Sampling choosing single rows"
+		},
+		{
+			"trigger": "BREADTH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "SEARCH BREADTH FIRST"
+		},
+		{
+			"trigger": "CUBE",
+			"contents": "CUBE (${1:columns})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Grouping with all combinations of subtotals"
+		},
+		{
+			"trigger": "CURRENT ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame boundary at the current row"
+		},
+		{
+			"trigger": "DEPTH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "SEARCH DEPTH FIRST"
+		},
+		{
+			"trigger": "DESC",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Descending order"
+		},
+		{
+			"trigger": "DESTINATION OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "IS DESTINATION OF: vertex is the destination of an edge"
+		},
+		{
+			"trigger": "EXCLUDE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Window frame exclusion"
+		},
+		{
+			"trigger": "EXCLUDE CURRENT ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame without the current row"
+		},
+		{
+			"trigger": "EXCLUDE GROUP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame without the current row and its peers"
+		},
+		{
+			"trigger": "EXCLUDE NO OTHERS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame excludes nothing (default)"
+		},
+		{
+			"trigger": "EXCLUDE TIES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame without the peers of the current row"
+		},
+		{
+			"trigger": "FETCH FIRST",
+			"contents": "FETCH FIRST ${1:10} ROWS ${2:ONLY}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Limit the number of rows"
+		},
+		{
+			"trigger": "FETCH NEXT",
+			"contents": "FETCH NEXT ${1:10} ROWS ${2:ONLY}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Limit the number of rows, after OFFSET"
+		},
+		{
+			"trigger": "FIRST",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "First row; NULLS FIRST"
+		},
+		{
+			"trigger": "FOLLOWING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows after the current one"
+		},
+		{
+			"trigger": "FOR READ ONLY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Cursor which may not be updated"
+		},
+		{
+			"trigger": "FOR SYSTEM_TIME AS OF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows of a system-versioned table at a point in time"
+		},
+		{
+			"trigger": "FOR SYSTEM_TIME BETWEEN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Row versions of a time range, end included"
+		},
+		{
+			"trigger": "FOR SYSTEM_TIME FROM",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Row versions of a time range, end excluded"
+		},
+		{
+			"trigger": "FOR UPDATE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Cursor whose rows may be updated"
+		},
+		{
+			"trigger": "FOR UPDATE OF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Cursor whose listed columns may be updated"
+		},
+		{
+			"trigger": "FROM FIRST",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Count from the first row of the frame"
+		},
+		{
+			"trigger": "FROM LAST",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Count from the last row of the frame"
+		},
+		{
+			"trigger": "GROUPING SETS",
+			"contents": "GROUPING SETS (${1:sets})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Several groupings in one query"
+		},
+		{
+			"trigger": "GROUPS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Window frame of peer groups"
+		},
+		{
+			"trigger": "GROUPS BETWEEN",
+			"contents": "GROUPS BETWEEN ${1:UNBOUNDED PRECEDING} AND ${2:CURRENT ROW}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame counting peer groups"
+		},
+		{
+			"trigger": "IGNORE NULLS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Window function skips NULL values"
+		},
+		{
+			"trigger": "LABELED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "IS LABELED: graph element has a label"
+		},
+		{
+			"trigger": "LAST",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Last row; NULLS LAST"
+		},
+		{
+			"trigger": "NEXT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Next row of a cursor or FETCH"
+		},
+		{
+			"trigger": "ORDINALITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "WITH ORDINALITY"
+		},
+		{
+			"trigger": "OTHERS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "EXCLUDE NO OTHERS"
+		},
+		{
+			"trigger": "PERCENT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Fetch a percentage of the rows"
+		},
+		{
+			"trigger": "PRECEDING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows before the current one"
+		},
+		{
+			"trigger": "PRIOR",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Previous row of a cursor"
+		},
+		{
+			"trigger": "RANGE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Window frame of values"
+		},
+		{
+			"trigger": "RANGE BETWEEN",
+			"contents": "RANGE BETWEEN ${1:UNBOUNDED PRECEDING} AND ${2:CURRENT ROW}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame by value of the ordering"
+		},
+		{
+			"trigger": "RELATIVE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Row by offset from the current one"
+		},
+		{
+			"trigger": "REPEATABLE",
+			"contents": "REPEATABLE (${1:seed})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Seed giving the same sample again"
+		},
+		{
+			"trigger": "RESPECT NULLS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Window function counts NULL values"
+		},
+		{
+			"trigger": "ROLLUP",
+			"contents": "ROLLUP (${1:columns})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Grouping with subtotals"
+		},
+		{
+			"trigger": "ROW ONLY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "End of FETCH FIRST ROW"
+		},
+		{
+			"trigger": "ROWS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Window frame of rows"
+		},
+		{
+			"trigger": "ROWS BETWEEN",
+			"contents": "ROWS BETWEEN ${1:UNBOUNDED PRECEDING} AND ${2:CURRENT ROW}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame counting rows"
+		},
+		{
+			"trigger": "ROWS ONLY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "End of FETCH FIRST"
+		},
+		{
+			"trigger": "SEARCH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Order of a recursive query"
+		},
+		{
+			"trigger": "SEARCH BREADTH FIRST BY",
+			"contents": "SEARCH BREADTH FIRST BY ${1:column} SET ${2:sequence_column}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Order of a recursive query: breadth first"
+		},
+		{
+			"trigger": "SEARCH DEPTH FIRST BY",
+			"contents": "SEARCH DEPTH FIRST BY ${1:column} SET ${2:sequence_column}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Order of a recursive query: depth first"
+		},
+		{
+			"trigger": "SETS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "GROUPING SETS"
+		},
+		{
+			"trigger": "SKIP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "AFTER MATCH SKIP"
+		},
+		{
+			"trigger": "SOURCE OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "IS SOURCE OF: vertex is the source of an edge"
+		},
+		{
+			"trigger": "TIES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "WITH TIES, EXCLUDE TIES"
+		},
+		{
+			"trigger": "UNBOUNDED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "UNBOUNDED PRECEDING or FOLLOWING"
+		},
+		{
+			"trigger": "UNBOUNDED FOLLOWING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame ends at the last row of the partition"
+		},
+		{
+			"trigger": "UNBOUNDED PRECEDING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame starts at the first row of the partition"
+		},
+		{
+			"trigger": "WITH ORDINALITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add a column numbering the rows of UNNEST"
+		},
+		{
+			"trigger": "WITH TIES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Include all rows equal to the last one"
+		}
+	]
+}

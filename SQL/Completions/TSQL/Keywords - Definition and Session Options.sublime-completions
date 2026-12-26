@@ -1,0 +1,85 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.set | meta.statement.declare | meta.statement.cursor | meta.statement.open | meta.statement.close | meta.statement.deallocate | meta.statement.conversation | meta.statement.send | meta.statement.receive | meta.statement.get | meta.statement.end | meta.statement.move) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ANSI_NULLS",
+			"kind": ["variable", "o", "Option"],
+			"details": "comparisons with NULL yield unknown"
+		},
+		{
+			"trigger": "ANSI_PADDING",
+			"kind": ["variable", "o", "Option"],
+			"details": "keep trailing blanks and zeros"
+		},
+		{
+			"trigger": "ANSI_WARNINGS",
+			"kind": ["variable", "o", "Option"],
+			"details": "warn about NULLs in aggregates and divide by zero"
+		},
+		{
+			"trigger": "ARITHABORT",
+			"kind": ["variable", "o", "Option"],
+			"details": "end a query on overflow or divide by zero"
+		},
+		{
+			"trigger": "CONCAT_NULL_YIELDS_NULL",
+			"kind": ["variable", "o", "Option"],
+			"details": "concatenation with NULL yields NULL"
+		},
+		{
+			"trigger": "CURSOR_CLOSE_ON_COMMIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "close cursors on commit"
+		},
+		{
+			"trigger": "DATEFIRST",
+			"kind": ["variable", "o", "Option"],
+			"details": "first day of the week"
+		},
+		{
+			"trigger": "ISOLATION LEVEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "locking and row versioning behaviour"
+		},
+		{
+			"trigger": "LANGUAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "language of the session or module"
+		},
+		{
+			"trigger": "LOCAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "known locally only"
+		},
+		{
+			"trigger": "NORMAL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "default importance or priority"
+		},
+		{
+			"trigger": "NUMERIC_ROUNDABORT",
+			"kind": ["variable", "o", "Option"],
+			"details": "error on loss of precision"
+		},
+		{
+			"trigger": "QUOTED_IDENTIFIER",
+			"kind": ["variable", "o", "Option"],
+			"details": "double quotes delimit identifiers"
+		},
+		{
+			"trigger": "READ_ONLY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "no changes allowed"
+		},
+		{
+			"trigger": "REPEATABLE READ",
+			"kind": ["variable", "c", "Constant"],
+			"details": "read rows do not change"
+		},
+		{
+			"trigger": "RESULT_SET_CACHING",
+			"kind": ["variable", "o", "Option"],
+			"details": "cache result sets (Synapse)"
+		}
+	]
+}

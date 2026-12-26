@@ -1,0 +1,151 @@
+{
+	// object types behind CREATE, ALTER, DROP, SHOW, GRANT
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.show | meta.statement.grant | meta.statement.revoke | meta.statement.rename | meta.statement.flush | meta.statement.lock) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AGGREGATE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Aggregate loadable or stored function"
+		},
+		{
+			"trigger": "BODY",
+			"kind": ["keyword", "n", "Object Type"],
+			"annotation": "MariaDB",
+			"details": "Package body (Oracle mode)"
+		},
+		{
+			"trigger": "DUALITY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Part of JSON DUALITY VIEW"
+		},
+		{
+			"trigger": "EVENT",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Scheduled event"
+		},
+		{
+			"trigger": "EXTERNAL TABLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Table of files in object storage (HeatWave)"
+		},
+		{
+			"trigger": "FUNCTION STATUS",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Stored function information"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Part of JSON DUALITY VIEW"
+		},
+		{
+			"trigger": "JSON DUALITY VIEW",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "JSON documents over relational tables"
+		},
+		{
+			"trigger": "JSON RELATIONAL DUALITY VIEW",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "JSON documents over relational tables"
+		},
+		{
+			"trigger": "LIBRARY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "JavaScript library of stored programs"
+		},
+		{
+			"trigger": "LOGFILE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Part of LOGFILE GROUP"
+		},
+		{
+			"trigger": "LOGFILE GROUP",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Undo log files of NDB"
+		},
+		{
+			"trigger": "MASKING",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Part of MASKING POLICY"
+		},
+		{
+			"trigger": "MASKING POLICY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Column data masking policy"
+		},
+		{
+			"trigger": "MATERIALIZED",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "View stores its result"
+		},
+		{
+			"trigger": "MATERIALIZED VIEW",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "View storing its result"
+		},
+		{
+			"trigger": "PACKAGE",
+			"kind": ["keyword", "n", "Object Type"],
+			"annotation": "MariaDB",
+			"details": "Group of routines (Oracle mode)"
+		},
+		{
+			"trigger": "PACKAGE BODY",
+			"kind": ["keyword", "n", "Object Type"],
+			"annotation": "MariaDB",
+			"details": "Implementation of a package (Oracle mode)"
+		},
+		{
+			"trigger": "PARSER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Full-text parser plugin of an index"
+		},
+		{
+			"trigger": "POLICY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Part of MASKING POLICY"
+		},
+		{
+			"trigger": "RELATIONAL",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Part of JSON RELATIONAL DUALITY VIEW"
+		},
+		{
+			"trigger": "SEQUENCE",
+			"kind": ["keyword", "n", "Object Type"],
+			"annotation": "MariaDB",
+			"details": "Generator of numbers"
+		},
+		{
+			"trigger": "SERVER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Connection definition of a foreign server"
+		},
+		{
+			"trigger": "SPATIAL REFERENCE SYSTEM",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Coordinate system of geometry values"
+		},
+		{
+			"trigger": "TABLESPACE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Storage area holding table data"
+		},
+		{
+			"trigger": "UNDO",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Undo tablespace or undo handler"
+		},
+		{
+			"trigger": "UNDO TABLESPACE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Tablespace for undo logs"
+		},
+		{
+			"trigger": "VECTOR INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"annotation": "MariaDB",
+			"details": "Index for nearest neighbor search on vectors"
+		}
+	]
+}

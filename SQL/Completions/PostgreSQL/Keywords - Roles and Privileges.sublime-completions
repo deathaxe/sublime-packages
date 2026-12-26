@@ -1,0 +1,325 @@
+{
+	"scope": "source.sql.psql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.psql & (meta.statement.create | meta.statement.alter | meta.statement.grant | meta.statement.revoke) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADMIN",
+			"kind": ["variable", "o", "Option"],
+			"details": "members with admin option"
+		},
+		{
+			"trigger": "ADMIN OPTION FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "revoke only the admin option"
+		},
+		{
+			"trigger": "ALL PRIVILEGES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all applicable privileges"
+		},
+		{
+			"trigger": "BYPASSRLS",
+			"kind": ["variable", "o", "Option"],
+			"details": "bypasses row level security"
+		},
+		{
+			"trigger": "CONNECT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privilege to connect to a database"
+		},
+		{
+			"trigger": "CONNECTION LIMIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum concurrent connections"
+		},
+		{
+			"trigger": "CREATE ON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privilege to create objects"
+		},
+		{
+			"trigger": "CREATEDB",
+			"kind": ["variable", "o", "Option"],
+			"details": "may create databases"
+		},
+		{
+			"trigger": "CREATEROLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "may create roles"
+		},
+		{
+			"trigger": "ENCRYPTED",
+			"kind": ["variable", "o", "Option"],
+			"details": "password is stored encrypted"
+		},
+		{
+			"trigger": "ENCRYPTED PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "password, always stored encrypted"
+		},
+		{
+			"trigger": "EXECUTE ON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privilege to call a function"
+		},
+		{
+			"trigger": "FUNCTIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all functions"
+		},
+		{
+			"trigger": "GRANT OPTION FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "revoke only the grant option"
+		},
+		{
+			"trigger": "GRANTED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "GRANTED BY clause"
+		},
+		{
+			"trigger": "GRANTED BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "grantor of the privilege"
+		},
+		{
+			"trigger": "IN GROUP",
+			"kind": ["variable", "o", "Option"],
+			"details": "obsolete spelling of IN ROLE"
+		},
+		{
+			"trigger": "IN ROLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "roles the new role becomes member of"
+		},
+		{
+			"trigger": "IN SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "restrict to schemas"
+		},
+		{
+			"trigger": "INHERIT OPTION FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "revoke only the inherit option"
+		},
+		{
+			"trigger": "INHERIT ROLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "inherits privileges of its roles"
+		},
+		{
+			"trigger": "LARGE OBJECTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "default privileges of large objects"
+		},
+		{
+			"trigger": "LOGIN",
+			"kind": ["variable", "o", "Option"],
+			"details": "may log in"
+		},
+		{
+			"trigger": "MAINTAIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privilege to run maintenance commands"
+		},
+		{
+			"trigger": "NOBYPASSRLS",
+			"kind": ["variable", "o", "Option"],
+			"details": "row level security applies"
+		},
+		{
+			"trigger": "NOCREATEDB",
+			"kind": ["variable", "o", "Option"],
+			"details": "may not create databases"
+		},
+		{
+			"trigger": "NOCREATEROLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "may not create roles"
+		},
+		{
+			"trigger": "NOINHERIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "does not inherit privileges by default"
+		},
+		{
+			"trigger": "NOLOGIN",
+			"kind": ["variable", "o", "Option"],
+			"details": "may not log in"
+		},
+		{
+			"trigger": "NOREPLICATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "may not initiate replication"
+		},
+		{
+			"trigger": "NOSUPERUSER",
+			"kind": ["variable", "o", "Option"],
+			"details": "not a superuser"
+		},
+		{
+			"trigger": "OBJECTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "large objects"
+		},
+		{
+			"trigger": "ON ALL FUNCTIONS IN SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all functions of a schema"
+		},
+		{
+			"trigger": "ON ALL PROCEDURES IN SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all procedures of a schema"
+		},
+		{
+			"trigger": "ON ALL ROUTINES IN SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all routines of a schema"
+		},
+		{
+			"trigger": "ON ALL SEQUENCES IN SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all sequences of a schema"
+		},
+		{
+			"trigger": "ON ALL TABLES IN SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all tables of a schema"
+		},
+		{
+			"trigger": "ON DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privileges of databases"
+		},
+		{
+			"trigger": "ON LARGE OBJECT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privileges of large objects"
+		},
+		{
+			"trigger": "ON PARAMETER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privileges of configuration parameters"
+		},
+		{
+			"trigger": "ON SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privileges of schemas"
+		},
+		{
+			"trigger": "PARAMETER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "configuration parameter"
+		},
+		{
+			"trigger": "PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "password of the role"
+		},
+		{
+			"trigger": "PRIVILEGES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "optional word of ALL PRIVILEGES"
+		},
+		{
+			"trigger": "PROCEDURES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all procedures"
+		},
+		{
+			"trigger": "PUBLIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "every role"
+		},
+		{
+			"trigger": "RENAME TO ROLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "rename the role"
+		},
+		{
+			"trigger": "REPLICATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "may initiate replication"
+		},
+		{
+			"trigger": "ROUTINES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all routines"
+		},
+		{
+			"trigger": "SCHEMAS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "schemas"
+		},
+		{
+			"trigger": "SELECT ON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privilege to read"
+		},
+		{
+			"trigger": "SEQUENCES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all sequences"
+		},
+		{
+			"trigger": "SET OPTION FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "revoke only the set option"
+		},
+		{
+			"trigger": "SUPERUSER",
+			"kind": ["variable", "o", "Option"],
+			"details": "role bypasses all permission checks"
+		},
+		{
+			"trigger": "SYSID",
+			"kind": ["variable", "o", "Option"],
+			"details": "accepted but ignored"
+		},
+		{
+			"trigger": "TYPES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "data types"
+		},
+		{
+			"trigger": "UNENCRYPTED",
+			"kind": ["variable", "o", "Option"],
+			"details": "no longer supported"
+		},
+		{
+			"trigger": "UNTIL",
+			"kind": ["variable", "o", "Option"],
+			"details": "expiry date"
+		},
+		{
+			"trigger": "USAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "privilege to use an object"
+		},
+		{
+			"trigger": "VALID UNTIL",
+			"kind": ["variable", "o", "Option"],
+			"details": "expiry of the password"
+		},
+		{
+			"trigger": "WITH ADMIN OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "member may grant the membership"
+		},
+		{
+			"trigger": "WITH GRANT OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "grantee may grant the privilege too"
+		},
+		{
+			"trigger": "WITH INHERIT OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "member inherits privileges"
+		},
+		{
+			"trigger": "WITH SET OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "member may SET ROLE"
+		}
+	]
+}

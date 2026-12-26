@@ -1,0 +1,181 @@
+{
+	// transaction characteristics, table locks and XA
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.start | meta.statement.transaction | meta.statement.commit | meta.statement.rollback | meta.statement.set | meta.statement.xa | meta.statement.release | meta.statement.savepoint | meta.statement.lock | meta.statement.flush) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AND CHAIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Start a new transaction right away"
+		},
+		{
+			"trigger": "AND NO CHAIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Do not start a new transaction"
+		},
+		{
+			"trigger": "CHAIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of AND CHAIN"
+		},
+		{
+			"trigger": "CHARACTERISTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transaction characteristics"
+		},
+		{
+			"trigger": "COMMITTED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of READ COMMITTED"
+		},
+		{
+			"trigger": "CONVERT XID",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Format XA identifiers as hex"
+		},
+		{
+			"trigger": "FOR MIGRATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Suspend for migration"
+		},
+		{
+			"trigger": "ISOLATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of ISOLATION LEVEL"
+		},
+		{
+			"trigger": "ISOLATION LEVEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Isolation level of transactions"
+		},
+		{
+			"trigger": "LEVEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of ISOLATION LEVEL"
+		},
+		{
+			"trigger": "LOW_PRIORITY WRITE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Write lock behind waiting readers"
+		},
+		{
+			"trigger": "MIGRATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of SUSPEND FOR MIGRATE"
+		},
+		{
+			"trigger": "NO RELEASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Keep the connection"
+		},
+		{
+			"trigger": "ONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of ONE PHASE"
+		},
+		{
+			"trigger": "ONE PHASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Commit without prepare"
+		},
+		{
+			"trigger": "PHASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of ONE PHASE"
+		},
+		{
+			"trigger": "READ",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Read lock or read access"
+		},
+		{
+			"trigger": "READ COMMITTED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Each read sees the latest committed rows"
+		},
+		{
+			"trigger": "READ LOCAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Read lock allowing concurrent inserts"
+		},
+		{
+			"trigger": "READ ONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transaction only reads"
+		},
+		{
+			"trigger": "READ UNCOMMITTED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Dirty reads allowed"
+		},
+		{
+			"trigger": "READ WRITE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transaction may change data"
+		},
+		{
+			"trigger": "RECOVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "List prepared XA transactions"
+		},
+		{
+			"trigger": "RELEASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Disconnect after the transaction"
+		},
+		{
+			"trigger": "REPEATABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of REPEATABLE READ"
+		},
+		{
+			"trigger": "REPEATABLE READ",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Same rows on repeated reads"
+		},
+		{
+			"trigger": "RESUME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Resume a suspended branch"
+		},
+		{
+			"trigger": "SERIALIZABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transactions behave as if run one by one"
+		},
+		{
+			"trigger": "SNAPSHOT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of CONSISTENT SNAPSHOT"
+		},
+		{
+			"trigger": "SUSPEND",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Suspend the branch"
+		},
+		{
+			"trigger": "TO SAVEPOINT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Roll back to a savepoint"
+		},
+		{
+			"trigger": "UNCOMMITTED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of READ UNCOMMITTED"
+		},
+		{
+			"trigger": "WITH CONSISTENT SNAPSHOT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Start with a consistent read view"
+		},
+		{
+			"trigger": "WRITE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Write lock or write access"
+		},
+		{
+			"trigger": "XID",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transaction identifier of XA"
+		}
+	]
+}

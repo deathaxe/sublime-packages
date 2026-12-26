@@ -1,0 +1,9 @@
+<snippet>
+	<content><![CDATA[CREATE TYPE ${1:type_name} AS (
+	${2:attribute} ${3:VARCHAR(100)}
+)
+	NOT FINAL$0;]]></content>
+	<tabTrigger>ctyp</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Structured user-defined type</description>
+</snippet>

@@ -1,0 +1,47 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CAST",
+			"contents": "CAST(${1:expression} AS ${2:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "value converted to a data type"
+		},
+		{
+			"trigger": "CONVERT",
+			"contents": "CONVERT(${1:type}, ${2:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "value converted to a data type, with optional style"
+		},
+		{
+			"trigger": "PARSE",
+			"contents": "PARSE(${1:string} AS ${2:type} USING ${3:'en-US'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "string converted using a culture"
+		},
+		{
+			"trigger": "TRY_CAST",
+			"contents": "TRY_CAST(${1:expression} AS ${2:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "CAST returning NULL on failure"
+		},
+		{
+			"trigger": "TRY_CONVERT",
+			"contents": "TRY_CONVERT(${1:type}, ${2:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "CONVERT returning NULL on failure"
+		},
+		{
+			"trigger": "TRY_PARSE",
+			"contents": "TRY_PARSE(${1:string} AS ${2:type} USING ${3:'en-US'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "PARSE returning NULL on failure"
+		}
+	]
+}

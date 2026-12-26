@@ -1,0 +1,768 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.declare | meta.statement.truncate | meta.statement.update) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABORT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "abort a paused resumable operation"
+		},
+		{
+			"trigger": "ADD PERIOD FOR SYSTEM_TIME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add the period of a temporal table"
+		},
+		{
+			"trigger": "ALL_SPARSE_COLUMNS",
+			"kind": ["variable", "o", "Option"],
+			"details": "all sparse columns of a column set"
+		},
+		{
+			"trigger": "ALLOW_PAGE_LOCKS",
+			"kind": ["variable", "o", "Option"],
+			"details": "allow page locks on the index"
+		},
+		{
+			"trigger": "ALLOW_ROW_LOCKS",
+			"kind": ["variable", "o", "Option"],
+			"details": "allow row locks on the index"
+		},
+		{
+			"trigger": "ALWAYS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "GENERATED ALWAYS: value maintained by the engine"
+		},
+		{
+			"trigger": "APPEND_ONLY",
+			"kind": ["variable", "o", "Option"],
+			"details": "ledger table allowing inserts only"
+		},
+		{
+			"trigger": "AS CLONE OF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "zero copy clone of a table (Fabric)"
+		},
+		{
+			"trigger": "AS EDGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create the table as a graph edge table"
+		},
+		{
+			"trigger": "AS FILETABLE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "create a FileTable"
+		},
+		{
+			"trigger": "AS NODE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create the table as a graph node table"
+		},
+		{
+			"trigger": "AS ROW END",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "end column of the system time period"
+		},
+		{
+			"trigger": "AS ROW START",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "start column of the system time period"
+		},
+		{
+			"trigger": "AS SQL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "SQL data type of a selective xml index path"
+		},
+		{
+			"trigger": "AS XQUERY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "XQuery data type of a selective xml index path"
+		},
+		{
+			"trigger": "BOUNDING_BOX",
+			"kind": ["variable", "o", "Option"],
+			"details": "extent of a geometry index"
+		},
+		{
+			"trigger": "BUCKET_COUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "number of buckets of a hash index"
+		},
+		{
+			"trigger": "CELLS_PER_OBJECT",
+			"kind": ["variable", "o", "Option"],
+			"details": "tessellation cells per spatial object"
+		},
+		{
+			"trigger": "CLONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "clone of a table"
+		},
+		{
+			"trigger": "CLUSTER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "cluster key of a distributed table"
+		},
+		{
+			"trigger": "CLUSTER ON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "cluster key of a distributed table"
+		},
+		{
+			"trigger": "COLUMN_ENCRYPTION_KEY",
+			"kind": ["variable", "o", "Option"],
+			"details": "key encrypting the column"
+		},
+		{
+			"trigger": "COLUMN_SET FOR ALL_SPARSE_COLUMNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "xml column combining all sparse columns"
+		},
+		{
+			"trigger": "COLUMNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "column statistics only"
+		},
+		{
+			"trigger": "COLUMNSTORE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "column-wise storage"
+		},
+		{
+			"trigger": "COLUMNSTORE_ARCHIVE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "highest columnstore compression"
+		},
+		{
+			"trigger": "COMPRESS_ALL_ROW_GROUPS",
+			"kind": ["variable", "o", "Option"],
+			"details": "force compression of open rowgroups"
+		},
+		{
+			"trigger": "COMPRESSION_DELAY",
+			"kind": ["variable", "o", "Option"],
+			"details": "delay before delta rows are compressed"
+		},
+		{
+			"trigger": "DATA_CONSISTENCY_CHECK",
+			"kind": ["variable", "o", "Option"],
+			"details": "validate history data of a temporal table"
+		},
+		{
+			"trigger": "DATA_DELETION",
+			"kind": ["variable", "o", "Option"],
+			"details": "retention based deletion (Edge)"
+		},
+		{
+			"trigger": "DETERMINISTIC",
+			"kind": ["variable", "c", "Constant"],
+			"details": "equal values give equal cipher text"
+		},
+		{
+			"trigger": "DISTRIBUTED_AGG",
+			"kind": ["variable", "o", "Option"],
+			"details": "aggregate distribution hint of GROUP BY (Synapse)"
+		},
+		{
+			"trigger": "DISTRIBUTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "row distribution of a table"
+		},
+		{
+			"trigger": "DOCUMENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "xml column accepting documents only"
+		},
+		{
+			"trigger": "DROP_EXISTING",
+			"kind": ["variable", "o", "Option"],
+			"details": "rebuild the existing index"
+		},
+		{
+			"trigger": "DURABILITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "durability of a memory-optimized table"
+		},
+		{
+			"trigger": "ENCRYPTED WITH",
+			"contents": "ENCRYPTED WITH (\n\tCOLUMN_ENCRYPTION_KEY = ${1:key},\n\tENCRYPTION_TYPE = ${2:DETERMINISTIC},\n\tALGORITHM = 'AEAD_AES_256_CBC_HMAC_SHA_256'\n)$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Always Encrypted column"
+		},
+		{
+			"trigger": "ENCRYPTION_TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "deterministic or randomized encryption"
+		},
+		{
+			"trigger": "ENFORCED",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "constraint is checked (NOT ENFORCED in Synapse)"
+		},
+		{
+			"trigger": "FILETABLE_COLLATE_FILENAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "collation of FileTable names"
+		},
+		{
+			"trigger": "FILETABLE_DIRECTORY",
+			"kind": ["variable", "o", "Option"],
+			"details": "directory name of a FileTable"
+		},
+		{
+			"trigger": "FILETABLE_FULLPATH_UNIQUE_CONSTRAINT_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "constraint name of a FileTable"
+		},
+		{
+			"trigger": "FILETABLE_NAMESPACE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "namespace constraints of a FileTable"
+		},
+		{
+			"trigger": "FILETABLE_PRIMARY_KEY_CONSTRAINT_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "constraint name of a FileTable"
+		},
+		{
+			"trigger": "FILETABLE_STREAMID_UNIQUE_CONSTRAINT_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "constraint name of a FileTable"
+		},
+		{
+			"trigger": "FILTER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "predicate filtering migrated rows"
+		},
+		{
+			"trigger": "FILTER_COLUMN",
+			"kind": ["variable", "o", "Option"],
+			"details": "column used by data retention"
+		},
+		{
+			"trigger": "FILTER_PREDICATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "rows moved by stretch database"
+		},
+		{
+			"trigger": "FOR VALUES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "boundary values of partitions"
+		},
+		{
+			"trigger": "FOREIGN KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "reference to a key of another table"
+		},
+		{
+			"trigger": "FULLSCAN",
+			"kind": ["variable", "o", "Option"],
+			"details": "scan all rows"
+		},
+		{
+			"trigger": "FULLTEXT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "full-text object"
+		},
+		{
+			"trigger": "GENERATED",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "value generated by the engine"
+		},
+		{
+			"trigger": "GENERATED ALWAYS AS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "system generated temporal or ledger column"
+		},
+		{
+			"trigger": "GEOGRAPHY_AUTO_GRID",
+			"kind": ["variable", "c", "Constant"],
+			"details": "automatic grid tessellation of geography"
+		},
+		{
+			"trigger": "GEOGRAPHY_GRID",
+			"kind": ["variable", "c", "Constant"],
+			"details": "manual grid tessellation of geography"
+		},
+		{
+			"trigger": "GEOMETRY_AUTO_GRID",
+			"kind": ["variable", "c", "Constant"],
+			"details": "automatic grid tessellation of geometry"
+		},
+		{
+			"trigger": "GEOMETRY_GRID",
+			"kind": ["variable", "c", "Constant"],
+			"details": "manual grid tessellation of geometry"
+		},
+		{
+			"trigger": "GRIDS",
+			"kind": ["variable", "o", "Option"],
+			"details": "grid density per spatial index level"
+		},
+		{
+			"trigger": "HASH",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "hash index of memory-optimized tables"
+		},
+		{
+			"trigger": "HEAP",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "table without clustered index"
+		},
+		{
+			"trigger": "HIDDEN",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "period column hidden from SELECT *"
+		},
+		{
+			"trigger": "HISTORY_RETENTION_PERIOD",
+			"kind": ["variable", "o", "Option"],
+			"details": "retention of temporal history"
+		},
+		{
+			"trigger": "HISTORY_TABLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "history table of a temporal table"
+		},
+		{
+			"trigger": "IGNORE_DUP_KEY",
+			"kind": ["variable", "o", "Option"],
+			"details": "ignore rows with duplicate keys on insert"
+		},
+		{
+			"trigger": "INBOUND",
+			"kind": ["variable", "c", "Constant"],
+			"details": "migrate data back from the remote side"
+		},
+		{
+			"trigger": "INCLUDE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "non-key columns of an index"
+		},
+		{
+			"trigger": "INCREMENTAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "statistics per partition"
+		},
+		{
+			"trigger": "KEY INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "unique key index of a full-text index"
+		},
+		{
+			"trigger": "LEDGER",
+			"kind": ["variable", "o", "Option"],
+			"details": "create a tamper evident ledger table"
+		},
+		{
+			"trigger": "LEDGER_VIEW",
+			"kind": ["variable", "o", "Option"],
+			"details": "view over ledger and history rows"
+		},
+		{
+			"trigger": "LEVEL_1",
+			"kind": ["variable", "c", "Constant"],
+			"details": "first grid level"
+		},
+		{
+			"trigger": "LEVEL_2",
+			"kind": ["variable", "c", "Constant"],
+			"details": "second grid level"
+		},
+		{
+			"trigger": "LEVEL_3",
+			"kind": ["variable", "c", "Constant"],
+			"details": "third grid level"
+		},
+		{
+			"trigger": "LEVEL_4",
+			"kind": ["variable", "c", "Constant"],
+			"details": "fourth grid level"
+		},
+		{
+			"trigger": "LOB_COMPACTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "compact large object pages"
+		},
+		{
+			"trigger": "LOCK_ESCALATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "lock escalation level of a table"
+		},
+		{
+			"trigger": "MASKED",
+			"contents": "MASKED WITH (FUNCTION = '${1:default()}')$0",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "dynamic data masking of the column"
+		},
+		{
+			"trigger": "MAX_DURATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum duration of a resumable or waiting operation"
+		},
+		{
+			"trigger": "MAXLENGTH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "maximum length of the indexed values"
+		},
+		{
+			"trigger": "MEMORY_OPTIMIZED",
+			"kind": ["variable", "o", "Option"],
+			"details": "in-memory table"
+		},
+		{
+			"trigger": "MERGE RANGE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "remove a partition boundary"
+		},
+		{
+			"trigger": "MIGRATION_STATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "data migration state of stretch database"
+		},
+		{
+			"trigger": "MOVE TO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "move data to a filegroup or partition scheme"
+		},
+		{
+			"trigger": "NORECOMPUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "disable automatic updates of the statistics"
+		},
+		{
+			"trigger": "NOT NULL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "column does not allow NULL"
+		},
+		{
+			"trigger": "OBJECT_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "name of the remote object"
+		},
+		{
+			"trigger": "OFF_WITHOUT_DATA_RECOVERY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "disable stretch without copying data back"
+		},
+		{
+			"trigger": "ON DELETE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "referential action on delete of the parent row"
+		},
+		{
+			"trigger": "ON PARTITIONS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "partitions an option applies to"
+		},
+		{
+			"trigger": "ON UPDATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "referential action on update of the parent key"
+		},
+		{
+			"trigger": "OPERATION_TYPE_COLUMN_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "ledger view column of the operation type"
+		},
+		{
+			"trigger": "OPERATION_TYPE_DESC_COLUMN_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "ledger view column of the operation name"
+		},
+		{
+			"trigger": "OPTIMIZE_FOR_ARRAY_SEARCH",
+			"kind": ["variable", "o", "Option"],
+			"details": "optimize a JSON index for array search"
+		},
+		{
+			"trigger": "OPTIMIZE_FOR_SEQUENTIAL_KEY",
+			"kind": ["variable", "o", "Option"],
+			"details": "reduce last page insert contention"
+		},
+		{
+			"trigger": "OUTBOUND",
+			"kind": ["variable", "c", "Constant"],
+			"details": "migrate data to the remote side"
+		},
+		{
+			"trigger": "PAD_INDEX",
+			"kind": ["variable", "o", "Option"],
+			"details": "apply the fill factor to intermediate pages"
+		},
+		{
+			"trigger": "PAGECOUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "number of pages to assume"
+		},
+		{
+			"trigger": "PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "a partition of the table or index"
+		},
+		{
+			"trigger": "PARTITIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "partitions the option applies to"
+		},
+		{
+			"trigger": "PATHS",
+			"kind": ["variable", "o", "Option"],
+			"details": "paths of a selective xml index"
+		},
+		{
+			"trigger": "PAUSE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "pause a resumable index operation"
+		},
+		{
+			"trigger": "PAUSED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "migration is paused"
+		},
+		{
+			"trigger": "PERIOD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "period of a temporal table"
+		},
+		{
+			"trigger": "PERIOD FOR SYSTEM_TIME",
+			"contents": "PERIOD FOR SYSTEM_TIME (${1:valid_from}, ${2:valid_to})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "columns holding the validity period"
+		},
+		{
+			"trigger": "PERSISTED",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "store the value of a computed column"
+		},
+		{
+			"trigger": "PRIMARY KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "unique non-null key of the table"
+		},
+		{
+			"trigger": "RANDOMIZED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "random cipher text, no lookups"
+		},
+		{
+			"trigger": "REBUILD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rebuild an index or table"
+		},
+		{
+			"trigger": "REJECT_SAMPLE_VALUE",
+			"kind": ["variable", "o", "Option"],
+			"details": "rows read before the reject percentage"
+		},
+		{
+			"trigger": "REJECT_TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "reject limit as value or percentage"
+		},
+		{
+			"trigger": "REJECT_VALUE",
+			"kind": ["variable", "o", "Option"],
+			"details": "number or percentage of rows allowed to fail"
+		},
+		{
+			"trigger": "REJECTED_ROW_LOCATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "folder of rejected rows"
+		},
+		{
+			"trigger": "REORGANIZE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "defragment an index in place"
+		},
+		{
+			"trigger": "REPLICATE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "copy of the table on every node"
+		},
+		{
+			"trigger": "REPLICATED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "replicated distribution of an external table"
+		},
+		{
+			"trigger": "RESAMPLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "use the last sampling rate"
+		},
+		{
+			"trigger": "RESUMABLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "pausable index operation"
+		},
+		{
+			"trigger": "RETENTION_PERIOD",
+			"kind": ["variable", "o", "Option"],
+			"details": "how long data is retained"
+		},
+		{
+			"trigger": "ROUND_ROBIN",
+			"kind": ["variable", "c", "Constant"],
+			"details": "even distribution across nodes"
+		},
+		{
+			"trigger": "SAMPLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "scan a sample of rows or percent"
+		},
+		{
+			"trigger": "SCHEMA_AND_DATA",
+			"kind": ["variable", "c", "Constant"],
+			"details": "data survives restarts"
+		},
+		{
+			"trigger": "SCHEMA_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "schema of the remote object"
+		},
+		{
+			"trigger": "SCHEMA_ONLY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "data is lost on restart"
+		},
+		{
+			"trigger": "SELECTIVE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "selective xml index"
+		},
+		{
+			"trigger": "SEQUENCE_NUMBER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ledger column numbering operations"
+		},
+		{
+			"trigger": "SEQUENCE_NUMBER_COLUMN_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "ledger view column of the sequence number"
+		},
+		{
+			"trigger": "SHARDED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "sharded distribution of an external table"
+		},
+		{
+			"trigger": "SINGLETON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "path occurs once per parent"
+		},
+		{
+			"trigger": "SORT_IN_TEMPDB",
+			"kind": ["variable", "o", "Option"],
+			"details": "sort intermediate results in tempdb"
+		},
+		{
+			"trigger": "SPARSE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "optimized storage of mostly NULL columns"
+		},
+		{
+			"trigger": "SPLIT RANGE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "add a partition boundary"
+		},
+		{
+			"trigger": "STATISTICS_INCREMENTAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "statistics per partition"
+		},
+		{
+			"trigger": "STATISTICS_NORECOMPUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "do not update statistics automatically"
+		},
+		{
+			"trigger": "SWITCH",
+			"kind": ["variable", "o", "Option"],
+			"details": "move a partition between tables"
+		},
+		{
+			"trigger": "SYSTEM_VERSIONING",
+			"kind": ["variable", "o", "Option"],
+			"details": "temporal table with history"
+		},
+		{
+			"trigger": "TABLE_OPTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "options of a Synapse external table"
+		},
+		{
+			"trigger": "TEXTIMAGE_ON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "filegroup of large value data"
+		},
+		{
+			"trigger": "TRACK_COLUMNS_UPDATED",
+			"kind": ["variable", "o", "Option"],
+			"details": "record which columns changed"
+		},
+		{
+			"trigger": "TRANSACTION_ID",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ledger column of the transaction"
+		},
+		{
+			"trigger": "TRANSACTION_ID_COLUMN_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "ledger view column of the transaction"
+		},
+		{
+			"trigger": "TRUNCATE_TARGET",
+			"kind": ["variable", "o", "Option"],
+			"details": "truncate the target of SWITCH"
+		},
+		{
+			"trigger": "USING XML INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "primary index of a secondary xml index"
+		},
+		{
+			"trigger": "WITH CHECK",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "validate existing rows against the constraint"
+		},
+		{
+			"trigger": "WITH NOCHECK",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "do not validate existing rows"
+		},
+		{
+			"trigger": "WITH VALUES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "apply a DEFAULT to existing rows"
+		},
+		{
+			"trigger": "XMAX",
+			"kind": ["variable", "c", "Constant"],
+			"details": "upper x bound of the bounding box"
+		},
+		{
+			"trigger": "XMIN",
+			"kind": ["variable", "c", "Constant"],
+			"details": "lower x bound of the bounding box"
+		},
+		{
+			"trigger": "XML_COMPRESSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "compress xml data"
+		},
+		{
+			"trigger": "XQUERY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "XQuery type of the path"
+		},
+		{
+			"trigger": "YMAX",
+			"kind": ["variable", "c", "Constant"],
+			"details": "upper y bound of the bounding box"
+		},
+		{
+			"trigger": "YMIN",
+			"kind": ["variable", "c", "Constant"],
+			"details": "lower y bound of the bounding box"
+		}
+	]
+}

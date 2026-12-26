@@ -1,0 +1,155 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.grant | meta.statement.deny | meta.statement.revoke | meta.statement.add | meta.statement.backup | meta.statement.restore | meta.statement.open | meta.statement.close | meta.statement.truncate | meta.statement.enable | meta.statement.disable | meta.statement.bulk-insert | meta.statement.copy | meta.statement.select meta.function-call.arguments | meta.statement.insert meta.function-call.arguments | meta.statement.conversation | meta.statement.send | meta.statement.receive | meta.statement.get | meta.statement.end | meta.statement.move | meta.statement.declare | meta.statement.update | meta.statement.select meta.group | meta.statement.insert meta.group | meta.statement.delete meta.group | meta.statement.merge meta.group | meta.statement.readtext) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ALGORITHM",
+			"kind": ["variable", "o", "Option"],
+			"details": "encryption or compression algorithm"
+		},
+		{
+			"trigger": "AUTO_DROP",
+			"kind": ["variable", "o", "Option"],
+			"details": "drop statistics blocking schema changes"
+		},
+		{
+			"trigger": "CHANGE_RETENTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "how long tracked changes are kept"
+		},
+		{
+			"trigger": "CHANGE_TRACKING",
+			"kind": ["variable", "o", "Option"],
+			"details": "tracking of changed rows"
+		},
+		{
+			"trigger": "COMPRESSION",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "compression of data or files"
+		},
+		{
+			"trigger": "CONTENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "content of an xml value, library or language"
+		},
+		{
+			"trigger": "CREDENTIAL",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "authentication data of external resources"
+		},
+		{
+			"trigger": "DATA_COMPRESSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "compression of the stored data"
+		},
+		{
+			"trigger": "DATA_SOURCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "external data source"
+		},
+		{
+			"trigger": "DISABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "turn off or deactivate"
+		},
+		{
+			"trigger": "ENABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "turn on or activate"
+		},
+		{
+			"trigger": "ENCODING",
+			"kind": ["variable", "o", "Option"],
+			"details": "encoding of files"
+		},
+		{
+			"trigger": "FILE_FORMAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "external file format"
+		},
+		{
+			"trigger": "FILESTREAM",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "storage of binary data in the file system"
+		},
+		{
+			"trigger": "FILESTREAM_ON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "filegroup of FILESTREAM data"
+		},
+		{
+			"trigger": "FORCED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "always applied"
+		},
+		{
+			"trigger": "FORMAT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "file format, or write a new media set"
+		},
+		{
+			"trigger": "KEEPIDENTITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "keep the identity values of the data"
+		},
+		{
+			"trigger": "LABEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "name shown in labels and system views"
+		},
+		{
+			"trigger": "LOCATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "location of the external resource"
+		},
+		{
+			"trigger": "MANUAL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "only on request"
+		},
+		{
+			"trigger": "MEDIUM",
+			"kind": ["variable", "c", "Constant"],
+			"details": "medium level or priority"
+		},
+		{
+			"trigger": "NOT FOR REPLICATION",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "not run or applied by replication agents"
+		},
+		{
+			"trigger": "PAGE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "data page, or page compression"
+		},
+		{
+			"trigger": "PERSIST_SAMPLE_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "keep the sampling percentage"
+		},
+		{
+			"trigger": "REMOTE_DATA_ARCHIVE",
+			"kind": ["variable", "o", "Option"],
+			"details": "stretch database (deprecated)"
+		},
+		{
+			"trigger": "RESUME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "continue a paused operation"
+		},
+		{
+			"trigger": "SECRET",
+			"kind": ["variable", "o", "Option"],
+			"details": "secret of a credential"
+		},
+		{
+			"trigger": "SIMPLE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "simple recovery or parameterization"
+		},
+		{
+			"trigger": "SPATIAL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "spatial index"
+		}
+	]
+}

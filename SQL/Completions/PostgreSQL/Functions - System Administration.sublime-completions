@@ -1,0 +1,755 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "brin_desummarize_range",
+			"contents": "brin_desummarize_range(${1:index}, ${2:block})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "remove the summary of a range"
+		},
+		{
+			"trigger": "brin_summarize_new_values",
+			"contents": "brin_summarize_new_values(${1:index})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "summarize new page ranges of a BRIN index"
+		},
+		{
+			"trigger": "brin_summarize_range",
+			"contents": "brin_summarize_range(${1:index}, ${2:block})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "summarize the range of a block"
+		},
+		{
+			"trigger": "current_setting",
+			"contents": "current_setting(${1:setting name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "value of a setting [, missing_ok]"
+		},
+		{
+			"trigger": "gin_clean_pending_list",
+			"contents": "gin_clean_pending_list(${1:index})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "flush the pending list of a GIN index"
+		},
+		{
+			"trigger": "pg_advisory_lock",
+			"contents": "pg_advisory_lock(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "exclusive session level advisory lock"
+		},
+		{
+			"trigger": "pg_advisory_lock_shared",
+			"contents": "pg_advisory_lock_shared(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "shared session level advisory lock"
+		},
+		{
+			"trigger": "pg_advisory_unlock",
+			"contents": "pg_advisory_unlock(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "release an exclusive advisory lock"
+		},
+		{
+			"trigger": "pg_advisory_unlock_all",
+			"contents": "pg_advisory_unlock_all()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "release all session level advisory locks"
+		},
+		{
+			"trigger": "pg_advisory_unlock_shared",
+			"contents": "pg_advisory_unlock_shared(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "release a shared advisory lock"
+		},
+		{
+			"trigger": "pg_advisory_xact_lock",
+			"contents": "pg_advisory_xact_lock(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "exclusive transaction level advisory lock"
+		},
+		{
+			"trigger": "pg_advisory_xact_lock_shared",
+			"contents": "pg_advisory_xact_lock_shared(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "shared transaction level advisory lock"
+		},
+		{
+			"trigger": "pg_backup_start",
+			"contents": "pg_backup_start(${1:label})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "begin an online backup [, fast]"
+		},
+		{
+			"trigger": "pg_backup_stop",
+			"contents": "pg_backup_stop()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "finish an online backup [wait_for_archive]"
+		},
+		{
+			"trigger": "pg_cancel_backend",
+			"contents": "pg_cancel_backend(${1:pid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "cancel the current query of a session"
+		},
+		{
+			"trigger": "pg_clear_attribute_stats",
+			"contents": "pg_clear_attribute_stats(${1:schema}, ${2:table}, ${3:column}, ${4:inherited})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "remove column statistics"
+		},
+		{
+			"trigger": "pg_clear_extended_stats",
+			"contents": "pg_clear_extended_stats(${1:schema}, ${2:table}, ${3:statistics schema}, ${4:statistics name}, ${5:inherited})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "remove extended statistics"
+		},
+		{
+			"trigger": "pg_clear_relation_stats",
+			"contents": "pg_clear_relation_stats(${1:schema}, ${2:table})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "remove table statistics"
+		},
+		{
+			"trigger": "pg_collation_actual_version",
+			"contents": "pg_collation_actual_version(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "version of a collation in the OS"
+		},
+		{
+			"trigger": "pg_column_compression",
+			"contents": "pg_column_compression(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "compression method of a value"
+		},
+		{
+			"trigger": "pg_column_size",
+			"contents": "pg_column_size(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "bytes used to store a value"
+		},
+		{
+			"trigger": "pg_column_toast_chunk_id",
+			"contents": "pg_column_toast_chunk_id(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "TOAST chunk ID of a value"
+		},
+		{
+			"trigger": "pg_copy_logical_replication_slot",
+			"contents": "pg_copy_logical_replication_slot(${1:source slot}, ${2:target slot})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "copy a logical slot"
+		},
+		{
+			"trigger": "pg_copy_physical_replication_slot",
+			"contents": "pg_copy_physical_replication_slot(${1:source slot}, ${2:target slot})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "copy a physical slot"
+		},
+		{
+			"trigger": "pg_create_logical_replication_slot",
+			"contents": "pg_create_logical_replication_slot(${1:slot name}, ${2:plugin})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "create a logical decoding slot"
+		},
+		{
+			"trigger": "pg_create_physical_replication_slot",
+			"contents": "pg_create_physical_replication_slot(${1:slot name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "create a physical replication slot"
+		},
+		{
+			"trigger": "pg_create_restore_point",
+			"contents": "pg_create_restore_point(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "named WAL restore point"
+		},
+		{
+			"trigger": "pg_current_wal_flush_lsn",
+			"contents": "pg_current_wal_flush_lsn()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "WAL flush location"
+		},
+		{
+			"trigger": "pg_current_wal_insert_lsn",
+			"contents": "pg_current_wal_insert_lsn()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "WAL insert location"
+		},
+		{
+			"trigger": "pg_current_wal_lsn",
+			"contents": "pg_current_wal_lsn()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "WAL write location"
+		},
+		{
+			"trigger": "pg_database_collation_actual_version",
+			"contents": "pg_database_collation_actual_version(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "version of the database collation"
+		},
+		{
+			"trigger": "pg_database_size",
+			"contents": "pg_database_size(${1:database})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "disk space of a database"
+		},
+		{
+			"trigger": "pg_drop_replication_slot",
+			"contents": "pg_drop_replication_slot(${1:slot name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "drop a replication slot"
+		},
+		{
+			"trigger": "pg_export_snapshot",
+			"contents": "pg_export_snapshot()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "export the snapshot of the transaction"
+		},
+		{
+			"trigger": "pg_filenode_relation",
+			"contents": "pg_filenode_relation(${1:tablespace oid}, ${2:filenode})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "relation stored in a filenode"
+		},
+		{
+			"trigger": "pg_get_wal_replay_pause_state",
+			"contents": "pg_get_wal_replay_pause_state()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "state of the replay pause"
+		},
+		{
+			"trigger": "pg_get_wal_resource_managers",
+			"contents": "pg_get_wal_resource_managers()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "loaded WAL resource managers"
+		},
+		{
+			"trigger": "pg_import_system_collations",
+			"contents": "pg_import_system_collations(${1:schema})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "add collations of the operating system"
+		},
+		{
+			"trigger": "pg_indexes_size",
+			"contents": "pg_indexes_size(${1:table})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "disk space of the indexes of a table"
+		},
+		{
+			"trigger": "pg_is_in_recovery",
+			"contents": "pg_is_in_recovery()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "whether recovery is still in progress"
+		},
+		{
+			"trigger": "pg_is_wal_replay_paused",
+			"contents": "pg_is_wal_replay_paused()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "whether a replay pause is requested"
+		},
+		{
+			"trigger": "pg_last_wal_receive_lsn",
+			"contents": "pg_last_wal_receive_lsn()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "last WAL location received by a standby"
+		},
+		{
+			"trigger": "pg_last_wal_replay_lsn",
+			"contents": "pg_last_wal_replay_lsn()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "last WAL location replayed"
+		},
+		{
+			"trigger": "pg_last_xact_replay_timestamp",
+			"contents": "pg_last_xact_replay_timestamp()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "time of the last replayed transaction"
+		},
+		{
+			"trigger": "pg_log_backend_memory_contexts",
+			"contents": "pg_log_backend_memory_contexts(${1:pid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "log the memory contexts of a session"
+		},
+		{
+			"trigger": "pg_log_standby_snapshot",
+			"contents": "pg_log_standby_snapshot()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "write a snapshot of running transactions to WAL"
+		},
+		{
+			"trigger": "pg_logical_emit_message",
+			"contents": "pg_logical_emit_message(${1:transactional}, ${2:prefix}, ${3:message})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "emit a logical decoding message"
+		},
+		{
+			"trigger": "pg_logical_slot_get_binary_changes",
+			"contents": "pg_logical_slot_get_binary_changes(${1:slot}, ${2:upto lsn}, ${3:upto changes})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "consume binary changes"
+		},
+		{
+			"trigger": "pg_logical_slot_get_changes",
+			"contents": "pg_logical_slot_get_changes(${1:slot}, ${2:upto lsn}, ${3:upto changes})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "consume changes of a slot"
+		},
+		{
+			"trigger": "pg_logical_slot_peek_binary_changes",
+			"contents": "pg_logical_slot_peek_binary_changes(${1:slot}, ${2:upto lsn}, ${3:upto changes})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "read binary changes"
+		},
+		{
+			"trigger": "pg_logical_slot_peek_changes",
+			"contents": "pg_logical_slot_peek_changes(${1:slot}, ${2:upto lsn}, ${3:upto changes})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "read changes without consuming"
+		},
+		{
+			"trigger": "pg_ls_archive_statusdir",
+			"contents": "pg_ls_archive_statusdir()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "files of the WAL archive status directory"
+		},
+		{
+			"trigger": "pg_ls_dir",
+			"contents": "pg_ls_dir(${1:directory})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "names of files in a directory"
+		},
+		{
+			"trigger": "pg_ls_logdir",
+			"contents": "pg_ls_logdir()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "files of the log directory"
+		},
+		{
+			"trigger": "pg_ls_logicalmapdir",
+			"contents": "pg_ls_logicalmapdir()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "files of pg_logical/mappings"
+		},
+		{
+			"trigger": "pg_ls_logicalsnapdir",
+			"contents": "pg_ls_logicalsnapdir()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "files of pg_logical/snapshots"
+		},
+		{
+			"trigger": "pg_ls_replslotdir",
+			"contents": "pg_ls_replslotdir(${1:slot name})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "files of a replication slot"
+		},
+		{
+			"trigger": "pg_ls_summariesdir",
+			"contents": "pg_ls_summariesdir()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "files of the WAL summaries directory"
+		},
+		{
+			"trigger": "pg_ls_tmpdir",
+			"contents": "pg_ls_tmpdir()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "temporary files [of a tablespace]"
+		},
+		{
+			"trigger": "pg_ls_waldir",
+			"contents": "pg_ls_waldir()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "files of the WAL directory"
+		},
+		{
+			"trigger": "pg_notify",
+			"contents": "pg_notify('${1:channel}', ${2:payload})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "send a notification, like NOTIFY"
+		},
+		{
+			"trigger": "pg_partition_ancestors",
+			"contents": "pg_partition_ancestors(${1:relation})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "ancestors of a partition"
+		},
+		{
+			"trigger": "pg_partition_root",
+			"contents": "pg_partition_root(${1:relation})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "topmost parent of a partition tree"
+		},
+		{
+			"trigger": "pg_partition_tree",
+			"contents": "pg_partition_tree(${1:relation})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "administration",
+			"details": "partition tree as rows"
+		},
+		{
+			"trigger": "pg_promote",
+			"contents": "pg_promote()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "promote a standby: ([wait [, seconds]])"
+		},
+		{
+			"trigger": "pg_read_binary_file",
+			"contents": "pg_read_binary_file(${1:file name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "content of a file as bytea"
+		},
+		{
+			"trigger": "pg_read_file",
+			"contents": "pg_read_file(${1:file name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "content of a text file"
+		},
+		{
+			"trigger": "pg_relation_filenode",
+			"contents": "pg_relation_filenode(${1:relation})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "filenode number of a relation"
+		},
+		{
+			"trigger": "pg_relation_filepath",
+			"contents": "pg_relation_filepath(${1:relation})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "file path of a relation"
+		},
+		{
+			"trigger": "pg_relation_size",
+			"contents": "pg_relation_size(${1:relation})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "disk space of one relation fork [, fork]"
+		},
+		{
+			"trigger": "pg_reload_conf",
+			"contents": "pg_reload_conf()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "reload the server configuration"
+		},
+		{
+			"trigger": "pg_replication_origin_advance",
+			"contents": "pg_replication_origin_advance(${1:node name}, ${2:lsn})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "set the replication progress of an origin"
+		},
+		{
+			"trigger": "pg_replication_origin_create",
+			"contents": "pg_replication_origin_create(${1:node name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "create a replication origin"
+		},
+		{
+			"trigger": "pg_replication_origin_drop",
+			"contents": "pg_replication_origin_drop(${1:node name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "drop a replication origin"
+		},
+		{
+			"trigger": "pg_replication_origin_oid",
+			"contents": "pg_replication_origin_oid(${1:node name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "ID of a replication origin"
+		},
+		{
+			"trigger": "pg_replication_origin_progress",
+			"contents": "pg_replication_origin_progress(${1:node name}, ${2:flush})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "replay location of an origin"
+		},
+		{
+			"trigger": "pg_replication_origin_session_is_setup",
+			"contents": "pg_replication_origin_session_is_setup()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "whether the session has an origin"
+		},
+		{
+			"trigger": "pg_replication_origin_session_progress",
+			"contents": "pg_replication_origin_session_progress(${1:flush})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "replay location of the session origin"
+		},
+		{
+			"trigger": "pg_replication_origin_session_reset",
+			"contents": "pg_replication_origin_session_reset()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "cancel the origin of the session"
+		},
+		{
+			"trigger": "pg_replication_origin_session_setup",
+			"contents": "pg_replication_origin_session_setup(${1:node name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "replay from an origin in this session"
+		},
+		{
+			"trigger": "pg_replication_origin_xact_reset",
+			"contents": "pg_replication_origin_xact_reset()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "cancel the transaction origin"
+		},
+		{
+			"trigger": "pg_replication_origin_xact_setup",
+			"contents": "pg_replication_origin_xact_setup(${1:lsn}, ${2:timestamp})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "mark the transaction as replayed"
+		},
+		{
+			"trigger": "pg_replication_slot_advance",
+			"contents": "pg_replication_slot_advance(${1:slot name}, ${2:upto lsn})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "advance the position of a slot"
+		},
+		{
+			"trigger": "pg_restore_attribute_stats",
+			"contents": "pg_restore_attribute_stats(${1:name value pairs})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "set column statistics"
+		},
+		{
+			"trigger": "pg_restore_extended_stats",
+			"contents": "pg_restore_extended_stats(${1:name value pairs})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "set extended statistics"
+		},
+		{
+			"trigger": "pg_restore_relation_stats",
+			"contents": "pg_restore_relation_stats(${1:name value pairs})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "set table statistics"
+		},
+		{
+			"trigger": "pg_rotate_logfile",
+			"contents": "pg_rotate_logfile()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "switch to a new log file"
+		},
+		{
+			"trigger": "pg_size_bytes",
+			"contents": "pg_size_bytes(${1:size text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "bytes of a size such as '10 GB'"
+		},
+		{
+			"trigger": "pg_size_pretty",
+			"contents": "pg_size_pretty(${1:bytes})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "size in human readable units"
+		},
+		{
+			"trigger": "pg_split_walfile_name",
+			"contents": "pg_split_walfile_name(${1:file name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "sequence number and timeline of a WAL file"
+		},
+		{
+			"trigger": "pg_stat_file",
+			"contents": "pg_stat_file(${1:file name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "size and times of a file"
+		},
+		{
+			"trigger": "pg_switch_wal",
+			"contents": "pg_switch_wal()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "switch to a new WAL file"
+		},
+		{
+			"trigger": "pg_sync_replication_slots",
+			"contents": "pg_sync_replication_slots()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "synchronize failover slots to the standby"
+		},
+		{
+			"trigger": "pg_table_size",
+			"contents": "pg_table_size(${1:table})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "table size without indexes"
+		},
+		{
+			"trigger": "pg_tablespace_size",
+			"contents": "pg_tablespace_size(${1:tablespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "disk space of a tablespace"
+		},
+		{
+			"trigger": "pg_terminate_backend",
+			"contents": "pg_terminate_backend(${1:pid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "terminate a session [, timeout ms]"
+		},
+		{
+			"trigger": "pg_total_relation_size",
+			"contents": "pg_total_relation_size(${1:table})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "table size including indexes and TOAST"
+		},
+		{
+			"trigger": "pg_try_advisory_lock",
+			"contents": "pg_try_advisory_lock(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "try an exclusive lock, do not wait"
+		},
+		{
+			"trigger": "pg_try_advisory_lock_shared",
+			"contents": "pg_try_advisory_lock_shared(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "try a shared lock, do not wait"
+		},
+		{
+			"trigger": "pg_try_advisory_xact_lock",
+			"contents": "pg_try_advisory_xact_lock(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "try an exclusive transaction lock"
+		},
+		{
+			"trigger": "pg_try_advisory_xact_lock_shared",
+			"contents": "pg_try_advisory_xact_lock_shared(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "try a shared transaction lock"
+		},
+		{
+			"trigger": "pg_wal_lsn_diff",
+			"contents": "pg_wal_lsn_diff(${1:lsn1}, ${2:lsn2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "difference of WAL locations in bytes"
+		},
+		{
+			"trigger": "pg_wal_replay_pause",
+			"contents": "pg_wal_replay_pause()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "pause recovery"
+		},
+		{
+			"trigger": "pg_wal_replay_resume",
+			"contents": "pg_wal_replay_resume()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "resume recovery"
+		},
+		{
+			"trigger": "pg_walfile_name",
+			"contents": "pg_walfile_name(${1:lsn})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "WAL file name of a location"
+		},
+		{
+			"trigger": "pg_walfile_name_offset",
+			"contents": "pg_walfile_name_offset(${1:lsn})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "WAL file name and byte offset"
+		},
+		{
+			"trigger": "set_config",
+			"contents": "set_config(${1:setting name}, ${2:value}, ${3:is local})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "administration",
+			"details": "set a parameter and return the value"
+		}
+	]
+}

@@ -1,0 +1,42 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CURRENT_DATE",
+			"kind": ["function", "f", "Function"],
+			"annotation": "datetime",
+			"details": "Current date"
+		},
+		{
+			"trigger": "CURRENT_TIME",
+			"kind": ["function", "f", "Function"],
+			"annotation": "datetime",
+			"details": "Current time with time zone; optional (precision)"
+		},
+		{
+			"trigger": "CURRENT_TIMESTAMP",
+			"kind": ["function", "f", "Function"],
+			"annotation": "datetime",
+			"details": "Current date and time with zone; optional (precision)"
+		},
+		{
+			"trigger": "EXTRACT",
+			"contents": "EXTRACT(${1:YEAR} FROM ${2:source})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "datetime",
+			"details": "One field of a datetime or interval as number"
+		},
+		{
+			"trigger": "LOCALTIME",
+			"kind": ["function", "f", "Function"],
+			"annotation": "datetime",
+			"details": "Current time without time zone; optional (precision)"
+		},
+		{
+			"trigger": "LOCALTIMESTAMP",
+			"kind": ["function", "f", "Function"],
+			"annotation": "datetime",
+			"details": "Current date and time without zone; optional (precision)"
+		}
+	]
+}

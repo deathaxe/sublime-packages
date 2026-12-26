@@ -1,0 +1,446 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AGAINST",
+			"contents": "AGAINST (${1:expr}${2: IN NATURAL LANGUAGE MODE})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "full-text",
+			"details": "Search expression of MATCH ... AGAINST"
+		},
+		{
+			"trigger": "ASCII",
+			"contents": "ASCII(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Numeric value of the leftmost byte"
+		},
+		{
+			"trigger": "BIN",
+			"contents": "BIN(${1:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Binary representation of a number as string"
+		},
+		{
+			"trigger": "BIT_LENGTH",
+			"contents": "BIT_LENGTH(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Length in bits"
+		},
+		{
+			"trigger": "CHAR",
+			"contents": "CHAR(${1:N}, ${2:N}${3: USING ${4:utf8mb4}})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Characters of the integer codes; CHAR(N, ... [USING charset])"
+		},
+		{
+			"trigger": "CHAR_LENGTH",
+			"contents": "CHAR_LENGTH(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Number of characters"
+		},
+		{
+			"trigger": "CHARACTER_LENGTH",
+			"contents": "CHARACTER_LENGTH(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Number of characters"
+		},
+		{
+			"trigger": "CHR",
+			"contents": "CHR(${1:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Character with the code N"
+		},
+		{
+			"trigger": "COMPRESS",
+			"contents": "COMPRESS(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "zlib compressed binary string"
+		},
+		{
+			"trigger": "CONCAT",
+			"contents": "CONCAT(${1:str1}, ${2:str2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Concatenation; CONCAT(str1, str2, ...)"
+		},
+		{
+			"trigger": "CONCAT_WS",
+			"contents": "CONCAT_WS(${1:separator}, ${2:str1}, ${3:str2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Concatenation with separator, skipping NULL"
+		},
+		{
+			"trigger": "ELT",
+			"contents": "ELT(${1:N}, ${2:str1}, ${3:str2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "N-th string of the list; ELT(N, str1, str2, ...)"
+		},
+		{
+			"trigger": "EXPORT_SET",
+			"contents": "EXPORT_SET(${1:bits}, ${2:on}, ${3:off})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String per bit of a number; EXPORT_SET(bits, on, off[, sep[, count]])"
+		},
+		{
+			"trigger": "FIELD",
+			"contents": "FIELD(${1:str}, ${2:str1}, ${3:str2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Index of str in the following strings, 0 if absent"
+		},
+		{
+			"trigger": "FIND_IN_SET",
+			"contents": "FIND_IN_SET(${1:str}, ${2:strlist})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Position of str in a comma separated list"
+		},
+		{
+			"trigger": "FORMAT",
+			"contents": "FORMAT(${1:X}, ${2:D})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Number with D decimals and group separators; FORMAT(X, D[, locale])"
+		},
+		{
+			"trigger": "FROM_BASE64",
+			"contents": "FROM_BASE64(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Decoded base64 string"
+		},
+		{
+			"trigger": "HEX",
+			"contents": "HEX(${1:str_or_number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Hexadecimal representation"
+		},
+		{
+			"trigger": "INSERT",
+			"contents": "INSERT(${1:str}, ${2:pos}, ${3:len}, ${4:newstr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String with a substring at pos of len replaced"
+		},
+		{
+			"trigger": "INSTR",
+			"contents": "INSTR(${1:str}, ${2:substr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Position of the first occurrence, 0 if absent"
+		},
+		{
+			"trigger": "LCASE",
+			"contents": "LCASE(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Lower case string"
+		},
+		{
+			"trigger": "LEFT",
+			"contents": "LEFT(${1:str}, ${2:len})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Leftmost len characters"
+		},
+		{
+			"trigger": "LENGTH",
+			"contents": "LENGTH(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Length in bytes"
+		},
+		{
+			"trigger": "LOAD_FILE",
+			"contents": "LOAD_FILE(${1:file_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Content of a file on the server"
+		},
+		{
+			"trigger": "LOCATE",
+			"contents": "LOCATE(${1:substr}, ${2:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Position of substr; LOCATE(substr, str[, pos])"
+		},
+		{
+			"trigger": "LOWER",
+			"contents": "LOWER(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Lower case string"
+		},
+		{
+			"trigger": "LPAD",
+			"contents": "LPAD(${1:str}, ${2:len}, ${3:padstr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String padded on the left to len characters"
+		},
+		{
+			"trigger": "LTRIM",
+			"contents": "LTRIM(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String without leading spaces"
+		},
+		{
+			"trigger": "MAKE_SET",
+			"contents": "MAKE_SET(${1:bits}, ${2:str1}, ${3:str2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Comma list of the strings whose bit is set"
+		},
+		{
+			"trigger": "MATCH",
+			"contents": "MATCH (${1:col1, col2}) AGAINST (${2:expr}${3: IN BOOLEAN MODE})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "full-text",
+			"details": "Relevance of a full-text search; MATCH (cols) AGAINST (expr [modifier])"
+		},
+		{
+			"trigger": "MID",
+			"contents": "MID(${1:str}, ${2:pos}, ${3:len})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Substring; MID(str, pos[, len]) or MID(str FROM pos FOR len)"
+		},
+		{
+			"trigger": "NATURAL_SORT_KEY",
+			"contents": "NATURAL_SORT_KEY(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Key to sort strings with numbers naturally"
+		},
+		{
+			"trigger": "OCT",
+			"contents": "OCT(${1:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Octal representation as string"
+		},
+		{
+			"trigger": "OCTET_LENGTH",
+			"contents": "OCTET_LENGTH(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Length in bytes"
+		},
+		{
+			"trigger": "ORD",
+			"contents": "ORD(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Code of the leftmost character"
+		},
+		{
+			"trigger": "POSITION",
+			"contents": "POSITION(${1:substr} IN ${2:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Position of the first occurrence of substr"
+		},
+		{
+			"trigger": "QUOTE",
+			"contents": "QUOTE(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String quoted and escaped for use in SQL"
+		},
+		{
+			"trigger": "REGEXP_INSTR",
+			"contents": "REGEXP_INSTR(${1:expr}, ${2:pat})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "regexp",
+			"details": "Start of a match; REGEXP_INSTR(expr, pat[, pos[, occur[, ret[, flags]]]])"
+		},
+		{
+			"trigger": "REGEXP_LIKE",
+			"contents": "REGEXP_LIKE(${1:expr}, ${2:pat})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "regexp",
+			"details": "1 if the string matches; REGEXP_LIKE(expr, pat[, match_type])"
+		},
+		{
+			"trigger": "REGEXP_REPLACE",
+			"contents": "REGEXP_REPLACE(${1:expr}, ${2:pat}, ${3:repl})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "regexp",
+			"details": "Replace matches; REGEXP_REPLACE(expr, pat, repl[, pos[, occur[, flags]]])"
+		},
+		{
+			"trigger": "REGEXP_SUBSTR",
+			"contents": "REGEXP_SUBSTR(${1:expr}, ${2:pat})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "regexp",
+			"details": "Matching substring; REGEXP_SUBSTR(expr, pat[, pos[, occur[, flags]]])"
+		},
+		{
+			"trigger": "REPEAT",
+			"contents": "REPEAT(${1:str}, ${2:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String repeated count times"
+		},
+		{
+			"trigger": "REPLACE",
+			"contents": "REPLACE(${1:str}, ${2:from_str}, ${3:to_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String with all occurrences replaced"
+		},
+		{
+			"trigger": "REVERSE",
+			"contents": "REVERSE(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Characters in reverse order"
+		},
+		{
+			"trigger": "RIGHT",
+			"contents": "RIGHT(${1:str}, ${2:len})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Rightmost len characters"
+		},
+		{
+			"trigger": "RPAD",
+			"contents": "RPAD(${1:str}, ${2:len}, ${3:padstr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String padded on the right to len characters"
+		},
+		{
+			"trigger": "RTRIM",
+			"contents": "RTRIM(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String without trailing spaces"
+		},
+		{
+			"trigger": "SFORMAT",
+			"contents": "SFORMAT(${1:format}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Format arguments by a format string; SFORMAT(format, value, ...)"
+		},
+		{
+			"trigger": "SOUNDEX",
+			"contents": "SOUNDEX(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Soundex key of the pronunciation"
+		},
+		{
+			"trigger": "SPACE",
+			"contents": "SPACE(${1:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String of N spaces"
+		},
+		{
+			"trigger": "STRCMP",
+			"contents": "STRCMP(${1:expr1}, ${2:expr2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "-1, 0 or 1 by comparison of two strings"
+		},
+		{
+			"trigger": "SUBSTR",
+			"contents": "SUBSTR(${1:str}, ${2:pos}${3:, ${4:len}})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Substring; SUBSTR(str, pos[, len]) or (str FROM pos FOR len)"
+		},
+		{
+			"trigger": "SUBSTRING",
+			"contents": "SUBSTRING(${1:str}, ${2:pos}${3:, ${4:len}})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Substring; SUBSTRING(str, pos[, len]) or (str FROM pos FOR len)"
+		},
+		{
+			"trigger": "SUBSTRING_INDEX",
+			"contents": "SUBSTRING_INDEX(${1:str}, ${2:delim}, ${3:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Part before the count-th delimiter (negative: from the end)"
+		},
+		{
+			"trigger": "TO_BASE64",
+			"contents": "TO_BASE64(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Base64 encoded string"
+		},
+		{
+			"trigger": "TO_CHAR",
+			"contents": "TO_CHAR(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Format a date, time or number; TO_CHAR(expr[, fmt])"
+		},
+		{
+			"trigger": "TRIM",
+			"contents": "TRIM(${1:BOTH} ${2:remstr} FROM ${3:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "String without prefixes or suffixes; TRIM([[BOTH|LEADING|TRAILING] [rem] FROM] str)"
+		},
+		{
+			"trigger": "UCASE",
+			"contents": "UCASE(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Upper case string"
+		},
+		{
+			"trigger": "UNCOMPRESS",
+			"contents": "UNCOMPRESS(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Uncompressed string"
+		},
+		{
+			"trigger": "UNCOMPRESSED_LENGTH",
+			"contents": "UNCOMPRESSED_LENGTH(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Length of a compressed string before compression"
+		},
+		{
+			"trigger": "UNHEX",
+			"contents": "UNHEX(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Bytes of a hexadecimal string"
+		},
+		{
+			"trigger": "UPPER",
+			"contents": "UPPER(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Upper case string"
+		},
+		{
+			"trigger": "WEIGHT_STRING",
+			"contents": "WEIGHT_STRING(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Weight string used for sorting; WEIGHT_STRING(str [AS {CHAR|BINARY}(N)])"
+		}
+	]
+}

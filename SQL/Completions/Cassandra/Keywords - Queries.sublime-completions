@@ -1,0 +1,46 @@
+{
+	"scope": "source.sql.cql & (meta.statement.select) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ALLOW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of ALLOW FILTERING"
+		},
+		{
+			"trigger": "ANN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Approximate nearest neighbor search"
+		},
+		{
+			"trigger": "ANN OF",
+			"contents": "ANN OF ${1:vector}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Order by vector similarity to a vector (SAI index)"
+		},
+		{
+			"trigger": "DISTINCT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Read partition keys or static columns only once per partition"
+		},
+		{
+			"trigger": "FILTERING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of ALLOW FILTERING"
+		},
+		{
+			"trigger": "PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of PER PARTITION LIMIT"
+		},
+		{
+			"trigger": "PER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of PER PARTITION LIMIT"
+		},
+		{
+			"trigger": "PER PARTITION LIMIT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Maximum number of rows returned of each partition"
+		}
+	]
+}

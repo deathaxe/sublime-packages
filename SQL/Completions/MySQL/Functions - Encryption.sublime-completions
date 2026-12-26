@@ -1,0 +1,187 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AES_DECRYPT",
+			"contents": "AES_DECRYPT(${1:crypt_str}, ${2:key_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "Decrypted bytes; [, iv[, kdf_name[, salt[, info]]]]"
+		},
+		{
+			"trigger": "AES_ENCRYPT",
+			"contents": "AES_ENCRYPT(${1:str}, ${2:key_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "AES encrypted bytes; [, iv[, kdf_name[, salt[, info]]]]"
+		},
+		{
+			"trigger": "asymmetric_decrypt",
+			"contents": "asymmetric_decrypt(${1:algorithm}, ${2:data_str}, ${3:priv_key_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Decrypt with a private or public key"
+		},
+		{
+			"trigger": "asymmetric_derive",
+			"contents": "asymmetric_derive(${1:pub_key_str}, ${2:priv_key_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Derive a shared symmetric key"
+		},
+		{
+			"trigger": "asymmetric_encrypt",
+			"contents": "asymmetric_encrypt(${1:algorithm}, ${2:data_str}, ${3:pub_key_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Encrypt with a public or private key"
+		},
+		{
+			"trigger": "asymmetric_sign",
+			"contents": "asymmetric_sign(${1:algorithm}, ${2:text}, ${3:priv_key_str}, ${4:digest_type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Sign a text"
+		},
+		{
+			"trigger": "asymmetric_verify",
+			"contents": "asymmetric_verify(${1:algorithm}, ${2:text}, ${3:sig_str}, ${4:pub_key_str}, ${5:digest_type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "1 if the signature matches"
+		},
+		{
+			"trigger": "create_asymmetric_priv_key",
+			"contents": "create_asymmetric_priv_key(${1:algorithm}, ${2:key_length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "New private key"
+		},
+		{
+			"trigger": "create_asymmetric_pub_key",
+			"contents": "create_asymmetric_pub_key(${1:algorithm}, ${2:priv_key_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Public key of a private key"
+		},
+		{
+			"trigger": "create_dh_parameters",
+			"contents": "create_dh_parameters(${1:key_length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Shared Diffie-Hellman parameters"
+		},
+		{
+			"trigger": "create_digest",
+			"contents": "create_digest(${1:digest_type}, ${2:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Digest of a string"
+		},
+		{
+			"trigger": "DES_DECRYPT",
+			"contents": "DES_DECRYPT(${1:crypt_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Triple DES decryption; [, key_str]"
+		},
+		{
+			"trigger": "DES_ENCRYPT",
+			"contents": "DES_ENCRYPT(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Triple DES encryption; [, key]"
+		},
+		{
+			"trigger": "ENCODE",
+			"contents": "ENCODE(${1:str}, ${2:pass_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Weakly encrypted bytes"
+		},
+		{
+			"trigger": "ENCRYPT",
+			"contents": "ENCRYPT(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Unix crypt() of a string; ENCRYPT(str[, salt])"
+		},
+		{
+			"trigger": "KDF",
+			"contents": "KDF(${1:key_str}, ${2:salt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "iterations[, name[, width]]])",
+			"details": "Derived key; KDF(key, salt[, info"
+		},
+		{
+			"trigger": "MD5",
+			"contents": "MD5(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "MD5 checksum, 32 hex digits; MySQL 9.6+ needs the classic_hashing component"
+		},
+		{
+			"trigger": "OLD_PASSWORD",
+			"contents": "OLD_PASSWORD(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Pre 4.1 password hash"
+		},
+		{
+			"trigger": "PASSWORD",
+			"contents": "PASSWORD(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Password hash of the account format"
+		},
+		{
+			"trigger": "RANDOM_BYTES",
+			"contents": "RANDOM_BYTES(${1:len})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "Cryptographically random bytes"
+		},
+		{
+			"trigger": "SHA",
+			"contents": "SHA(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "Synonym of SHA1(); MySQL 9.6+ needs the classic_hashing component"
+		},
+		{
+			"trigger": "SHA1",
+			"contents": "SHA1(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "SHA-1 checksum; MySQL 9.6+ needs the classic_hashing component"
+		},
+		{
+			"trigger": "SHA2",
+			"contents": "SHA2(${1:str}, ${2:hash_length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "SHA-2 checksum; hash_length 224, 256, 384 or 512"
+		},
+		{
+			"trigger": "STATEMENT_DIGEST",
+			"contents": "STATEMENT_DIGEST(${1:statement})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "Digest hash of a statement"
+		},
+		{
+			"trigger": "STATEMENT_DIGEST_TEXT",
+			"contents": "STATEMENT_DIGEST_TEXT(${1:statement})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "Normalized text of a statement"
+		},
+		{
+			"trigger": "VALIDATE_PASSWORD_STRENGTH",
+			"contents": "VALIDATE_PASSWORD_STRENGTH(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "encryption",
+			"details": "Password strength from 0 to 100"
+		}
+	]
+}

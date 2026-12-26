@@ -1,0 +1,27 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "to_char",
+			"contents": "to_char(${1:value}, ${2:format})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "formatting",
+			"details": "number or date/time formatted as text"
+		},
+		{
+			"trigger": "to_date",
+			"contents": "to_date(${1:string}, ${2:format})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "formatting",
+			"details": "date parsed from text"
+		},
+		{
+			"trigger": "to_number",
+			"contents": "to_number(${1:string}, ${2:format})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "formatting",
+			"details": "numeric parsed from text"
+		}
+	]
+}

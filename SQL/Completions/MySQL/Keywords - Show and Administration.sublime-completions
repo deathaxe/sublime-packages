@@ -1,0 +1,615 @@
+{
+	// SHOW targets, FLUSH, table maintenance, EXPLAIN, KILL, HANDLER
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.show | meta.statement.flush | meta.statement.analyze | meta.statement.check | meta.statement.optimize | meta.statement.repair | meta.statement.checksum | meta.statement.cache | meta.statement.load | meta.statement.kill | meta.statement.install | meta.statement.uninstall | meta.statement.handler | meta.statement.help | meta.statement.binlog | meta.statement.restart | meta.statement.shutdown | meta.statement.reset | meta.statement.explain | meta.statement.import | meta.statement.drop | meta.statement.truncate) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AUTHORS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "MariaDB authors"
+		},
+		{
+			"trigger": "AUTO UPDATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Refresh histograms with statistics"
+		},
+		{
+			"trigger": "BINARY LOG STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Current position of the binary log"
+		},
+		{
+			"trigger": "BINLOG CACHE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Binary log cache"
+		},
+		{
+			"trigger": "BINLOG EVENTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Events of the binary log"
+		},
+		{
+			"trigger": "BLOCK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Block operations"
+		},
+		{
+			"trigger": "BLOCK IO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Block input and output"
+		},
+		{
+			"trigger": "BLOCK_COMMIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Block commits"
+		},
+		{
+			"trigger": "BLOCK_DDL",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Block DDL statements"
+		},
+		{
+			"trigger": "BUCKETS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number of histogram buckets"
+		},
+		{
+			"trigger": "CHANGED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Check only changed tables"
+		},
+		{
+			"trigger": "CHARACTER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of CHARACTER SET"
+		},
+		{
+			"trigger": "CLIENT_STATISTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Statistics per client"
+		},
+		{
+			"trigger": "CODE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Compiled routine code"
+		},
+		{
+			"trigger": "COLLATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Collations"
+		},
+		{
+			"trigger": "COLLATIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Collations"
+		},
+		{
+			"trigger": "CONNECTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Kill the whole connection"
+		},
+		{
+			"trigger": "CONTEXT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Context switches"
+		},
+		{
+			"trigger": "CONTEXT SWITCHES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Voluntary and involuntary switches"
+		},
+		{
+			"trigger": "CONTRIBUTORS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "MariaDB contributors"
+		},
+		{
+			"trigger": "COUNT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number of errors or warnings"
+		},
+		{
+			"trigger": "CPU",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "User and system time"
+		},
+		{
+			"trigger": "DROP HISTOGRAM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Remove histograms"
+		},
+		{
+			"trigger": "ENGINE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Storage engine status"
+		},
+		{
+			"trigger": "ENGINE INNODB STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "InnoDB monitor output"
+		},
+		{
+			"trigger": "ENGINE LOGS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Flush storage engine logs"
+		},
+		{
+			"trigger": "ENGINES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Storage engines"
+		},
+		{
+			"trigger": "ERROR LOGS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Reopen error logs"
+		},
+		{
+			"trigger": "ERRORS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Errors"
+		},
+		{
+			"trigger": "EVENTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Scheduled events or log events"
+		},
+		{
+			"trigger": "EXPORT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of FOR EXPORT"
+		},
+		{
+			"trigger": "EXTENDED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Include hidden columns and more information"
+		},
+		{
+			"trigger": "FAST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Check only tables not closed properly"
+		},
+		{
+			"trigger": "FAULTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Page faults"
+		},
+		{
+			"trigger": "FIELDS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Synonym of COLUMNS"
+		},
+		{
+			"trigger": "FOR CONNECTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Explain a running statement"
+		},
+		{
+			"trigger": "FOR DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Database of the explained statement"
+		},
+		{
+			"trigger": "FOR EXPORT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Prepare tables for file copy"
+		},
+		{
+			"trigger": "FOR QUERY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Profile of a statement number"
+		},
+		{
+			"trigger": "FOR SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Database of the explained statement"
+		},
+		{
+			"trigger": "FOR UPGRADE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Check compatibility with the server version"
+		},
+		{
+			"trigger": "FUNCTION CODE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Compiled code of a function (debug builds)"
+		},
+		{
+			"trigger": "GENERAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "General query log"
+		},
+		{
+			"trigger": "GENERAL LOGS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Reopen the general query log"
+		},
+		{
+			"trigger": "GLOBAL STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Server wide status variables"
+		},
+		{
+			"trigger": "GLOBAL VARIABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Server wide system variables"
+		},
+		{
+			"trigger": "GRANTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Privileges of an account"
+		},
+		{
+			"trigger": "HARD",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Abort operations including critical ones"
+		},
+		{
+			"trigger": "HOSTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Clear the host cache"
+		},
+		{
+			"trigger": "ID",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Query id"
+		},
+		{
+			"trigger": "IGNORE LEAVES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Load only nonleaf nodes"
+		},
+		{
+			"trigger": "INDEX_STATISTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Statistics per index"
+		},
+		{
+			"trigger": "INNODB",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "InnoDB engine"
+		},
+		{
+			"trigger": "IO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Block input and output"
+		},
+		{
+			"trigger": "IPC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Messages sent and received"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "JSON output"
+		},
+		{
+			"trigger": "LEAVES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Load only leaf nodes"
+		},
+		{
+			"trigger": "LIBRARY STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Stored libraries"
+		},
+		{
+			"trigger": "LOCALES",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Available locales"
+		},
+		{
+			"trigger": "MANUAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Refresh on request"
+		},
+		{
+			"trigger": "MANUAL UPDATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Refresh histograms only on request"
+		},
+		{
+			"trigger": "MASKING POLICY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Masking policy"
+		},
+		{
+			"trigger": "MASTER STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Current position of the binary log"
+		},
+		{
+			"trigger": "MEDIUM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Check links of rows"
+		},
+		{
+			"trigger": "MUTEX",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Mutex status"
+		},
+		{
+			"trigger": "NO_WRITE_TO_BINLOG",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Do not replicate the statement"
+		},
+		{
+			"trigger": "OPEN TABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Tables in the table cache"
+		},
+		{
+			"trigger": "OPTIMIZER_COSTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Reread the optimizer cost model"
+		},
+		{
+			"trigger": "PACKAGE BODY STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Package bodies (Oracle mode)"
+		},
+		{
+			"trigger": "PACKAGE STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Packages (Oracle mode)"
+		},
+		{
+			"trigger": "PAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Page faults"
+		},
+		{
+			"trigger": "PAGE FAULTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Page faults"
+		},
+		{
+			"trigger": "PARSE_TREE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Show the parse tree of a statement"
+		},
+		{
+			"trigger": "PERFORMANCE_SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Performance Schema engine"
+		},
+		{
+			"trigger": "PERSISTENT FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Collect engine independent statistics"
+		},
+		{
+			"trigger": "PLUGINS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Server plugins"
+		},
+		{
+			"trigger": "PROCEDURE CODE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Compiled code of a procedure (debug builds)"
+		},
+		{
+			"trigger": "PROCESSLIST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Running threads"
+		},
+		{
+			"trigger": "PROFILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Resource usage of a statement"
+		},
+		{
+			"trigger": "PROFILES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Profiled statements"
+		},
+		{
+			"trigger": "QUERY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Kill only the running statement"
+		},
+		{
+			"trigger": "QUERY CACHE",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Defragment the query cache"
+		},
+		{
+			"trigger": "QUERY ID",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Kill the query with this id"
+		},
+		{
+			"trigger": "QUERY_RESPONSE_TIME",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Response time histogram"
+		},
+		{
+			"trigger": "QUICK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Quick check or repair without reading rows"
+		},
+		{
+			"trigger": "RELAY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Relay logs"
+		},
+		{
+			"trigger": "RELAY LOGS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Close and reopen relay logs"
+		},
+		{
+			"trigger": "RELAYLOG",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Relay log"
+		},
+		{
+			"trigger": "RELAYLOG EVENTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Events of the relay log"
+		},
+		{
+			"trigger": "SESSION STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Status variables of the session"
+		},
+		{
+			"trigger": "SESSION VARIABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "System variables of the session"
+		},
+		{
+			"trigger": "SLAVE STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Replica state"
+		},
+		{
+			"trigger": "SLOW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Slow query log"
+		},
+		{
+			"trigger": "SLOW LOGS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Reopen the slow query log"
+		},
+		{
+			"trigger": "SOFT",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Skip critical operations"
+		},
+		{
+			"trigger": "STAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Part of BACKUP STAGE"
+		},
+		{
+			"trigger": "START",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Start the backup"
+		},
+		{
+			"trigger": "STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Status information"
+		},
+		{
+			"trigger": "STORAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of STORAGE ENGINES"
+		},
+		{
+			"trigger": "STORAGE ENGINES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Storage engines"
+		},
+		{
+			"trigger": "SWAPS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Swap counts"
+		},
+		{
+			"trigger": "SWITCHES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Context switches"
+		},
+		{
+			"trigger": "TABLE_STATISTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Statistics per table"
+		},
+		{
+			"trigger": "TRADITIONAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Tabular format of EXPLAIN"
+		},
+		{
+			"trigger": "TREE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Tree format of EXPLAIN"
+		},
+		{
+			"trigger": "TRIGGERS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Triggers"
+		},
+		{
+			"trigger": "UPDATE HISTOGRAM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Build histograms"
+		},
+		{
+			"trigger": "UPGRADE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of FOR UPGRADE"
+		},
+		{
+			"trigger": "USE_FRM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Repair from the .frm file (MyISAM)"
+		},
+		{
+			"trigger": "USER_RESOURCES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Reset per hour resource limits"
+		},
+		{
+			"trigger": "USER_STATISTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Statistics per account"
+		},
+		{
+			"trigger": "USING DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Histogram from JSON data"
+		},
+		{
+			"trigger": "VARIABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "System variables"
+		},
+		{
+			"trigger": "WARNINGS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Warnings"
+		},
+		{
+			"trigger": "WITH READ LOCK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Keep tables locked read only"
+		},
+		{
+			"trigger": "WSREP_MEMBERSHIP",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Galera cluster members"
+		},
+		{
+			"trigger": "WSREP_STATUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Galera cluster status"
+		}
+	]
+}

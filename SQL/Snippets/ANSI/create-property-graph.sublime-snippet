@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[CREATE PROPERTY GRAPH ${1:graph}
+	VERTEX TABLES (${2:vertices} KEY (${3:id}))
+	EDGE TABLES (${4:edges}
+		KEY (${5:id})
+		SOURCE KEY (${6:from_id}) REFERENCES ${2:vertices} (${3:id})
+		DESTINATION KEY (${7:to_id}) REFERENCES ${2:vertices} (${3:id}))$0;]]></content>
+	<tabTrigger>cgraph</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Property graph over vertex and edge tables</description>
+</snippet>

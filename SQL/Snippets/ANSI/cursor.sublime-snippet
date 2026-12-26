@@ -1,0 +1,10 @@
+<snippet>
+	<content><![CDATA[DECLARE ${1:cursor} CURSOR FOR
+	SELECT ${2:column} FROM ${3:table};
+OPEN ${1:cursor};
+FETCH ${1:cursor} INTO ${4:variable};$0
+CLOSE ${1:cursor};]]></content>
+	<tabTrigger>crs</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Cursor declared, read and closed</description>
+</snippet>

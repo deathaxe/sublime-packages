@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[DECLARE @${1:i} INT = 1;
+WHILE @${1:i} <= ${2:10}
+BEGIN
+	$0
+	SET @${1:i} += 1;
+END;]]></content>
+	<tabTrigger>whl</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>WHILE loop with counter</description>
+</snippet>

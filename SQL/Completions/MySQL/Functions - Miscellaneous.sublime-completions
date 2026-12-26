@@ -1,0 +1,292 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ANY_VALUE",
+			"contents": "ANY_VALUE(${1:arg})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Any value of a group, accepted by ONLY_FULL_GROUP_BY"
+		},
+		{
+			"trigger": "BIN_TO_UUID",
+			"contents": "BIN_TO_UUID(${1:binary_uuid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Text of a binary UUID; [, swap_flag]"
+		},
+		{
+			"trigger": "COLUMN_ADD",
+			"contents": "COLUMN_ADD(${1:blob}, ${2:name}, ${3:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Blob with columns added or updated"
+		},
+		{
+			"trigger": "COLUMN_CHECK",
+			"contents": "COLUMN_CHECK(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if the dynamic column blob is valid"
+		},
+		{
+			"trigger": "COLUMN_CREATE",
+			"contents": "COLUMN_CREATE(${1:name}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Dynamic column blob of name value pairs"
+		},
+		{
+			"trigger": "COLUMN_DELETE",
+			"contents": "COLUMN_DELETE(${1:blob}, ${2:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Blob without the named columns"
+		},
+		{
+			"trigger": "COLUMN_EXISTS",
+			"contents": "COLUMN_EXISTS(${1:blob}, ${2:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if the dynamic column exists"
+		},
+		{
+			"trigger": "COLUMN_GET",
+			"contents": "COLUMN_GET(${1:blob}, ${2:name} AS ${3:CHAR})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Value of a dynamic column"
+		},
+		{
+			"trigger": "COLUMN_JSON",
+			"contents": "COLUMN_JSON(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "JSON text of the dynamic columns"
+		},
+		{
+			"trigger": "COLUMN_LIST",
+			"contents": "COLUMN_LIST(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Comma list of the column names"
+		},
+		{
+			"trigger": "DEFAULT",
+			"contents": "DEFAULT(${1:col_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Default value of a column"
+		},
+		{
+			"trigger": "ETAG",
+			"contents": "ETAG(${1:col})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Hash of column values of a row; ETAG(col[, col] ...)"
+		},
+		{
+			"trigger": "FORMAT_BYTES",
+			"contents": "FORMAT_BYTES(${1:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Byte count with unit"
+		},
+		{
+			"trigger": "FORMAT_PICO_TIME",
+			"contents": "FORMAT_PICO_TIME(${1:time_val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Picoseconds with unit"
+		},
+		{
+			"trigger": "GROUPING",
+			"contents": "GROUPING(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "1 for super aggregate rows of ROLLUP"
+		},
+		{
+			"trigger": "INET6_ATON",
+			"contents": "INET6_ATON(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Binary IPv6 or IPv4 address"
+		},
+		{
+			"trigger": "INET6_NTOA",
+			"contents": "INET6_NTOA(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Text of a binary IP address"
+		},
+		{
+			"trigger": "INET_ATON",
+			"contents": "INET_ATON(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "IPv4 address as number"
+		},
+		{
+			"trigger": "INET_NTOA",
+			"contents": "INET_NTOA(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "IPv4 address of a number"
+		},
+		{
+			"trigger": "IS_IPV4",
+			"contents": "IS_IPV4(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "1 if a valid IPv4 address"
+		},
+		{
+			"trigger": "IS_IPV4_COMPAT",
+			"contents": "IS_IPV4_COMPAT(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "1 if an IPv4 compatible IPv6 address"
+		},
+		{
+			"trigger": "IS_IPV4_MAPPED",
+			"contents": "IS_IPV4_MAPPED(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "1 if an IPv4 mapped IPv6 address"
+		},
+		{
+			"trigger": "IS_IPV6",
+			"contents": "IS_IPV6(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "1 if a valid IPv6 address"
+		},
+		{
+			"trigger": "IS_UUID",
+			"contents": "IS_UUID(${1:string_uuid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "1 if a valid UUID"
+		},
+		{
+			"trigger": "MASTER_GTID_WAIT",
+			"contents": "MASTER_GTID_WAIT(${1:gtid_list})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Wait until the replica reaches the GTID; [, timeout]"
+		},
+		{
+			"trigger": "NAME_CONST",
+			"contents": "NAME_CONST(${1:name}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Column of the given name, used by replication"
+		},
+		{
+			"trigger": "PS_CURRENT_THREAD_ID",
+			"contents": "PS_CURRENT_THREAD_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Performance Schema thread id of this session"
+		},
+		{
+			"trigger": "PS_THREAD_ID",
+			"contents": "PS_THREAD_ID(${1:connection_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Performance Schema thread id of a connection"
+		},
+		{
+			"trigger": "SPIDER_BG_DIRECT_SQL",
+			"contents": "SPIDER_BG_DIRECT_SQL(${1:sql}, ${2:tmp_table_list}, ${3:parameters})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Run SQL on remote servers in background"
+		},
+		{
+			"trigger": "SPIDER_COPY_TABLES",
+			"contents": "SPIDER_COPY_TABLES(${1:spider_table_name}, ${2:source_link_id}, ${3:destination_link_id_list})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Copy Spider table data"
+		},
+		{
+			"trigger": "SPIDER_DIRECT_SQL",
+			"contents": "SPIDER_DIRECT_SQL(${1:sql}, ${2:tmp_table_list}, ${3:parameters})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Run SQL on a remote server"
+		},
+		{
+			"trigger": "SPIDER_FLUSH_TABLE_MON_CACHE",
+			"contents": "SPIDER_FLUSH_TABLE_MON_CACHE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Refresh Spider monitoring information"
+		},
+		{
+			"trigger": "SYS_GUID",
+			"contents": "SYS_GUID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "16 byte globally unique identifier"
+		},
+		{
+			"trigger": "UUID",
+			"contents": "UUID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Universally unique identifier"
+		},
+		{
+			"trigger": "UUID_SHORT",
+			"contents": "UUID_SHORT()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Short unique 64 bit identifier"
+		},
+		{
+			"trigger": "UUID_TO_BIN",
+			"contents": "UUID_TO_BIN(${1:string_uuid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "miscellaneous",
+			"details": "Binary form of a UUID; [, swap_flag]"
+		},
+		{
+			"trigger": "UUID_v4",
+			"contents": "UUID_v4()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Random UUID version 4"
+		},
+		{
+			"trigger": "UUID_v7",
+			"contents": "UUID_v7()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Time ordered UUID version 7"
+		},
+		{
+			"trigger": "WSREP_LAST_SEEN_GTID",
+			"contents": "WSREP_LAST_SEEN_GTID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "GTID of the last write seen by the client"
+		},
+		{
+			"trigger": "WSREP_LAST_WRITTEN_GTID",
+			"contents": "WSREP_LAST_WRITTEN_GTID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "GTID of the last write of this client"
+		},
+		{
+			"trigger": "WSREP_SYNC_WAIT_UPTO_GTID",
+			"contents": "WSREP_SYNC_WAIT_UPTO_GTID(${1:gtid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Wait until the node applied the GTID; [, timeout]"
+		}
+	]
+}

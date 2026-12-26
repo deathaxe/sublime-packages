@@ -1,0 +1,1428 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADD SENSITIVITY CLASSIFICATION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "attach sensitivity metadata to columns"
+		},
+		{
+			"trigger": "ADD SIGNATURE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "sign a module with a certificate or asymmetric key"
+		},
+		{
+			"trigger": "ALL",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "true if all values compare true, or keep duplicates"
+		},
+		{
+			"trigger": "ALTER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "change an existing object"
+		},
+		{
+			"trigger": "ALTER AUTHORIZATION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "change the owner of a securable"
+		},
+		{
+			"trigger": "AND",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "both conditions are true"
+		},
+		{
+			"trigger": "ANY",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "true if any value compares true"
+		},
+		{
+			"trigger": "APPLY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "invoke a table source for each row of the left side"
+		},
+		{
+			"trigger": "AS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "alias, type or definition introducer"
+		},
+		{
+			"trigger": "ASC",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "sort ascending"
+		},
+		{
+			"trigger": "ASSEMBLY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": ".NET assembly registered in a database"
+		},
+		{
+			"trigger": "AT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "execute on a linked server or specify a time zone"
+		},
+		{
+			"trigger": "AT TIME ZONE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "convert a value to datetimeoffset of a time zone"
+		},
+		{
+			"trigger": "BACKUP DATABASE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "back up a database"
+		},
+		{
+			"trigger": "BACKUP LOG",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "back up the transaction log"
+		},
+		{
+			"trigger": "BEGIN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "start a statement block"
+		},
+		{
+			"trigger": "BEGIN CATCH",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "start the error handler of TRY"
+		},
+		{
+			"trigger": "BEGIN CONVERSATION TIMER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "start a Service Broker conversation timer"
+		},
+		{
+			"trigger": "BEGIN DIALOG CONVERSATION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "open a Service Broker dialog"
+		},
+		{
+			"trigger": "BEGIN DISTRIBUTED TRANSACTION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "start a transaction coordinated by MS DTC"
+		},
+		{
+			"trigger": "BEGIN TRANSACTION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "start an explicit transaction"
+		},
+		{
+			"trigger": "BEGIN TRY",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "start a block with error handling"
+		},
+		{
+			"trigger": "BETWEEN",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "value within an inclusive range"
+		},
+		{
+			"trigger": "BREAK",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "leave the innermost WHILE loop"
+		},
+		{
+			"trigger": "BROWSE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "FOR BROWSE mode"
+		},
+		{
+			"trigger": "BULK INSERT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "load a data file into a table or view"
+		},
+		{
+			"trigger": "BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "part of GROUP BY, ORDER BY and PARTITION BY"
+		},
+		{
+			"trigger": "CASCADE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "apply to dependent objects or principals"
+		},
+		{
+			"trigger": "CASE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "expression choosing a result by conditions"
+		},
+		{
+			"trigger": "CATCH",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "error handling block following TRY"
+		},
+		{
+			"trigger": "CHECK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "constraint condition"
+		},
+		{
+			"trigger": "CHECKPOINT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "write dirty pages of the current database to disk"
+		},
+		{
+			"trigger": "CLOSE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "close a cursor or key"
+		},
+		{
+			"trigger": "CLUSTERED",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "rows are stored in key order"
+		},
+		{
+			"trigger": "COLLATE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "apply a collation to an expression or column"
+		},
+		{
+			"trigger": "COLUMN",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "column of a table"
+		},
+		{
+			"trigger": "COMMIT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "make the changes of the transaction permanent"
+		},
+		{
+			"trigger": "COMMIT TRANSACTION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "commit the named or current transaction"
+		},
+		{
+			"trigger": "COMPUTE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "compute nodes (compute clause removed)"
+		},
+		{
+			"trigger": "CONFIGURATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "back up server configuration"
+		},
+		{
+			"trigger": "CONNECTION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "allowed node pairs of an edge constraint"
+		},
+		{
+			"trigger": "CONSTRAINT",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "named constraint of a table"
+		},
+		{
+			"trigger": "CONTINUE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "restart the innermost WHILE loop"
+		},
+		{
+			"trigger": "COPY INTO",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "load files into a table (Synapse, Fabric)"
+		},
+		{
+			"trigger": "CREATE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "create an object"
+		},
+		{
+			"trigger": "CREATE OR ALTER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "create a module or alter it if it exists"
+		},
+		{
+			"trigger": "CROSS APPLY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "apply a table function, keep rows with results only"
+		},
+		{
+			"trigger": "CROSS JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Cartesian product of two tables"
+		},
+		{
+			"trigger": "CURRENT OF",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "row at the position of a cursor"
+		},
+		{
+			"trigger": "CURRENT OF GLOBAL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "row at the position of a global cursor"
+		},
+		{
+			"trigger": "CURSOR",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "row by row result set"
+		},
+		{
+			"trigger": "DATA SOURCE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "external data source"
+		},
+		{
+			"trigger": "DATABASE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "database"
+		},
+		{
+			"trigger": "DATABASE_DEFAULT",
+			"kind": ["variable", "c", "Constant"],
+			"details": "collation of the database"
+		},
+		{
+			"trigger": "DBCC",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "run a database console command"
+		},
+		{
+			"trigger": "DEALLOCATE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "release a cursor"
+		},
+		{
+			"trigger": "DECLARE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "declare variables, cursors or table variables"
+		},
+		{
+			"trigger": "DEFAULT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "default value"
+		},
+		{
+			"trigger": "DELAYED_DURABILITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "commit without waiting for the log flush"
+		},
+		{
+			"trigger": "DELETE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "remove rows from a table or view"
+		},
+		{
+			"trigger": "DENY",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "deny a permission to a principal"
+		},
+		{
+			"trigger": "DESC",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "sort descending"
+		},
+		{
+			"trigger": "DISABLE TRIGGER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "disable a DML, DDL or logon trigger"
+		},
+		{
+			"trigger": "DISK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "disk device"
+		},
+		{
+			"trigger": "DISTINCT",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "remove duplicate rows or values"
+		},
+		{
+			"trigger": "DOUBLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "DOUBLE PRECISION"
+		},
+		{
+			"trigger": "DROP",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "remove an object"
+		},
+		{
+			"trigger": "DUMP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "backup (discontinued syntax)"
+		},
+		{
+			"trigger": "ELSE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "alternative branch of IF or CASE"
+		},
+		{
+			"trigger": "ENABLE TRIGGER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "enable a DML, DDL or logon trigger"
+		},
+		{
+			"trigger": "END",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "end a block or CASE expression"
+		},
+		{
+			"trigger": "END CATCH",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "end the CATCH block"
+		},
+		{
+			"trigger": "END CONVERSATION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "end one side of a Service Broker conversation"
+		},
+		{
+			"trigger": "END TRY",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "end the TRY block"
+		},
+		{
+			"trigger": "ERRLVL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "reserved word"
+		},
+		{
+			"trigger": "ESCAPE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "escape character of a LIKE pattern"
+		},
+		{
+			"trigger": "EXCEPT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rows of the left query missing in the right one"
+		},
+		{
+			"trigger": "EXEC",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "execute a procedure or command string"
+		},
+		{
+			"trigger": "EXECUTE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "execute a procedure or command string"
+		},
+		{
+			"trigger": "EXECUTE AS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "switch the execution context to another login or user"
+		},
+		{
+			"trigger": "EXISTS",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "true if the subquery returns a row"
+		},
+		{
+			"trigger": "EXIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "reserved word"
+		},
+		{
+			"trigger": "EXPLAIN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "show the plan of a statement (Synapse)"
+		},
+		{
+			"trigger": "EXPLAIN WITH_RECOMMENDATIONS",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "plan with statistics recommendations (Synapse)"
+		},
+		{
+			"trigger": "EXTERNAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "external object"
+		},
+		{
+			"trigger": "FETCH",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "retrieve a row from a cursor"
+		},
+		{
+			"trigger": "FETCH FIRST",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "number of rows to return after OFFSET"
+		},
+		{
+			"trigger": "FETCH NEXT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "number of rows to return after OFFSET"
+		},
+		{
+			"trigger": "FETCH NEXT FROM",
+			"contents": "FETCH NEXT FROM ${1:cursor} INTO ${2:@variable}$0",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "read the next row of a cursor"
+		},
+		{
+			"trigger": "FILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "file"
+		},
+		{
+			"trigger": "FILLFACTOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "fill percentage of index pages"
+		},
+		{
+			"trigger": "FIRST",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "FETCH FIRST or first row of a cursor"
+		},
+		{
+			"trigger": "FOR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "FOR XML, FOR JSON, FOR SYSTEM_TIME and more"
+		},
+		{
+			"trigger": "FOR JSON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "return the result as JSON"
+		},
+		{
+			"trigger": "FOR SYSTEM_TIME",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "query a system-versioned temporal table"
+		},
+		{
+			"trigger": "FOR UPDATE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "columns updatable through a cursor"
+		},
+		{
+			"trigger": "FOR XML",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "return the result as XML"
+		},
+		{
+			"trigger": "FOREIGN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "foreign key"
+		},
+		{
+			"trigger": "FROM",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "tables, views and joins to query"
+		},
+		{
+			"trigger": "FULL JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "matched rows and unmatched rows of both sides"
+		},
+		{
+			"trigger": "FULL OUTER JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "matched rows and unmatched rows of both sides"
+		},
+		{
+			"trigger": "FUNCTION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "scalar or table valued function"
+		},
+		{
+			"trigger": "GET CONVERSATION GROUP",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "receive the conversation group of the next message"
+		},
+		{
+			"trigger": "GLOBAL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "cursor known to the connection"
+		},
+		{
+			"trigger": "GO",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "batch separator of SQL Server tools"
+		},
+		{
+			"trigger": "GOTO",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "jump to a label"
+		},
+		{
+			"trigger": "GRANT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "grant a permission to a principal"
+		},
+		{
+			"trigger": "GROUP BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "group rows for aggregation"
+		},
+		{
+			"trigger": "HAVING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "filter groups"
+		},
+		{
+			"trigger": "HOLDLOCK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "table hint holding shared locks"
+		},
+		{
+			"trigger": "IDENTITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "auto-incrementing number column"
+		},
+		{
+			"trigger": "IDENTITY_INSERT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "allow explicit identity values"
+		},
+		{
+			"trigger": "IDENTITYCOL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "identity column of a table"
+		},
+		{
+			"trigger": "IF",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "conditional execution"
+		},
+		{
+			"trigger": "IF EXISTS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "skip the DROP if the object does not exist"
+		},
+		{
+			"trigger": "IF NOT EXISTS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "run only if the query returns no row"
+		},
+		{
+			"trigger": "IN",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "value in a list or subquery"
+		},
+		{
+			"trigger": "INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "index of a table or view"
+		},
+		{
+			"trigger": "INNER JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rows matching in both tables"
+		},
+		{
+			"trigger": "INSERT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "add rows to a table or view"
+		},
+		{
+			"trigger": "INSERT INTO",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "add rows to a table"
+		},
+		{
+			"trigger": "INTERSECT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rows returned by both queries"
+		},
+		{
+			"trigger": "INTO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "target of INSERT, SELECT ... INTO or FETCH"
+		},
+		{
+			"trigger": "IS",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "compare with NULL or distinct values"
+		},
+		{
+			"trigger": "IS DISTINCT FROM",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "NULL safe inequality"
+		},
+		{
+			"trigger": "IS NOT DISTINCT FROM",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "NULL safe equality"
+		},
+		{
+			"trigger": "IS NOT NULL",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "value is not NULL"
+		},
+		{
+			"trigger": "IS NULL",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "value is NULL"
+		},
+		{
+			"trigger": "JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "combine rows of two tables"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["variable", "c", "Constant"],
+			"details": "JSON files"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["type", "t", "Data Type"],
+			"details": "native JSON document"
+		},
+		{
+			"trigger": "JSON INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "index on a json column"
+		},
+		{
+			"trigger": "KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "key"
+		},
+		{
+			"trigger": "KILL",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "end a session or distributed transaction"
+		},
+		{
+			"trigger": "LEFT JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "all rows of the left table and matches of the right"
+		},
+		{
+			"trigger": "LEFT OUTER JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "all rows of the left table and matches of the right"
+		},
+		{
+			"trigger": "LEVEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "compression level"
+		},
+		{
+			"trigger": "LIKE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "pattern match with %, _ and [ ]"
+		},
+		{
+			"trigger": "LINENO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "reserved word"
+		},
+		{
+			"trigger": "LOAD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "reserved word"
+		},
+		{
+			"trigger": "LOGIN",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "server principal"
+		},
+		{
+			"trigger": "MATCH",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "graph search pattern in WHERE"
+		},
+		{
+			"trigger": "MERGE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "insert, update or delete depending on a join with a source"
+		},
+		{
+			"trigger": "MOVE CONVERSATION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "move a conversation to another conversation group"
+		},
+		{
+			"trigger": "NATIONAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NATIONAL CHAR or TEXT"
+		},
+		{
+			"trigger": "NEXT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "next rows or values"
+		},
+		{
+			"trigger": "NEXT VALUE FOR",
+			"contents": "NEXT VALUE FOR ${1:sequence}$0",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "next number of a sequence object"
+		},
+		{
+			"trigger": "NO ACTION",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "referential action: fail if rows reference the key"
+		},
+		{
+			"trigger": "NOCHECK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "skip constraint validation"
+		},
+		{
+			"trigger": "NONCLUSTERED",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "index separate from the data rows"
+		},
+		{
+			"trigger": "NOT",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "negate a condition"
+		},
+		{
+			"trigger": "NOT BETWEEN",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "value outside a range"
+		},
+		{
+			"trigger": "NOT EXISTS",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "true if the subquery returns no row"
+		},
+		{
+			"trigger": "NOT IN",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "value not in a list or subquery"
+		},
+		{
+			"trigger": "NOT LIKE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "value not matching a pattern"
+		},
+		{
+			"trigger": "NOWAIT",
+			"kind": ["markup", "h", "Hint"],
+			"details": "fail at once if a lock is held"
+		},
+		{
+			"trigger": "OFFSET",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "number of rows to skip after ORDER BY"
+		},
+		{
+			"trigger": "OFFSETS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "keyword offsets"
+		},
+		{
+			"trigger": "ON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "join condition, filegroup or event scope"
+		},
+		{
+			"trigger": "ONLY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "end of a FETCH clause"
+		},
+		{
+			"trigger": "OPEN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "open a cursor or key"
+		},
+		{
+			"trigger": "OPTION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "query hints of the statement"
+		},
+		{
+			"trigger": "OR",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "one of the conditions is true"
+		},
+		{
+			"trigger": "ORDER BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "sort the result"
+		},
+		{
+			"trigger": "OUTER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "outer join or apply"
+		},
+		{
+			"trigger": "OUTER APPLY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "apply a table function, keep all left rows"
+		},
+		{
+			"trigger": "OUTER JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "join keeping unmatched rows"
+		},
+		{
+			"trigger": "OUTPUT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "return rows affected by DML, or an output parameter"
+		},
+		{
+			"trigger": "OVER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "window of an aggregate or ranking function"
+		},
+		{
+			"trigger": "PARTITION BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "divide the result into partitions of a window"
+		},
+		{
+			"trigger": "PATH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "shape defined by column names"
+		},
+		{
+			"trigger": "PERCENT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "TOP or TABLESAMPLE as a percentage"
+		},
+		{
+			"trigger": "PIVOT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rotate unique values into columns"
+		},
+		{
+			"trigger": "PLAN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "query plan"
+		},
+		{
+			"trigger": "PRECISION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "DOUBLE PRECISION"
+		},
+		{
+			"trigger": "PRIMARY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "primary key, filegroup or replica"
+		},
+		{
+			"trigger": "PRINT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "send a message to the client"
+		},
+		{
+			"trigger": "PROC",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "abbreviation of PROCEDURE"
+		},
+		{
+			"trigger": "PROCEDURE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "stored procedure"
+		},
+		{
+			"trigger": "PUBLIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "role of every principal"
+		},
+		{
+			"trigger": "RAISERROR",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "raise an error with message, severity and state"
+		},
+		{
+			"trigger": "READ",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read access"
+		},
+		{
+			"trigger": "READTEXT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "read text, ntext or image data (deprecated)"
+		},
+		{
+			"trigger": "RECEIVE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "receive messages from a Service Broker queue"
+		},
+		{
+			"trigger": "RECOMPILE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "do not reuse the cached plan"
+		},
+		{
+			"trigger": "RECONFIGURE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "apply configuration values set with sp_configure"
+		},
+		{
+			"trigger": "RECONFIGURE WITH OVERRIDE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "apply values failing the validity check"
+		},
+		{
+			"trigger": "REFERENCES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "referenced table of a key"
+		},
+		{
+			"trigger": "RENAME OBJECT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "rename a table (Synapse)"
+		},
+		{
+			"trigger": "REPLICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "replication"
+		},
+		{
+			"trigger": "RESTORE DATABASE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "restore a database from a backup"
+		},
+		{
+			"trigger": "RESTORE LOG",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "restore a transaction log backup"
+		},
+		{
+			"trigger": "RESTRICT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "reserved word"
+		},
+		{
+			"trigger": "RETURN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "leave a procedure, function, trigger or batch"
+		},
+		{
+			"trigger": "REVERT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "switch back to the previous execution context"
+		},
+		{
+			"trigger": "REVOKE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "remove a granted or denied permission"
+		},
+		{
+			"trigger": "RIGHT JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "all rows of the right table and matches of the left"
+		},
+		{
+			"trigger": "RIGHT OUTER JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "all rows of the right table and matches of the left"
+		},
+		{
+			"trigger": "ROLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "group of principals"
+		},
+		{
+			"trigger": "ROLLBACK",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "undo the changes of the transaction"
+		},
+		{
+			"trigger": "ROLLBACK TRANSACTION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "roll back to the beginning or a savepoint"
+		},
+		{
+			"trigger": "ROW",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "single row of OFFSET or FETCH"
+		},
+		{
+			"trigger": "ROWGUIDCOL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "column holding the row GUID"
+		},
+		{
+			"trigger": "ROWS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "rows of OFFSET, FETCH or a window frame"
+		},
+		{
+			"trigger": "RULE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "rule object (deprecated)"
+		},
+		{
+			"trigger": "SAVE TRANSACTION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "set a savepoint within a transaction"
+		},
+		{
+			"trigger": "SCHEMA",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "namespace of objects"
+		},
+		{
+			"trigger": "SECURITYAUDIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "reserved word"
+		},
+		{
+			"trigger": "SELECT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "retrieve rows"
+		},
+		{
+			"trigger": "SEND ON CONVERSATION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "send a message on a Service Broker conversation"
+		},
+		{
+			"trigger": "SEQUENCE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "generator of numbers"
+		},
+		{
+			"trigger": "SET",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "set a variable, SET option or column value"
+		},
+		{
+			"trigger": "SET NOCOUNT ON",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "no row count messages"
+		},
+		{
+			"trigger": "SET ROWCOUNT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "stop processing after a number of rows"
+		},
+		{
+			"trigger": "SET TRANSACTION ISOLATION LEVEL",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "locking and row versioning of the session"
+		},
+		{
+			"trigger": "SET XACT_ABORT ON",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "roll back the transaction on errors"
+		},
+		{
+			"trigger": "SETUSER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "impersonate a user (deprecated)"
+		},
+		{
+			"trigger": "SHUTDOWN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "stop the SQL Server instance"
+		},
+		{
+			"trigger": "SOME",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "same as ANY"
+		},
+		{
+			"trigger": "STATISTICS",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "optimizer statistics of columns"
+		},
+		{
+			"trigger": "STOPLIST",
+			"kind": ["variable", "o", "Option"],
+			"details": "stoplist of a full-text index"
+		},
+		{
+			"trigger": "SYMMETRIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "symmetric key"
+		},
+		{
+			"trigger": "SYMMETRIC KEY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "key used for symmetric encryption"
+		},
+		{
+			"trigger": "SYMMETRIC KEYS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all open symmetric keys"
+		},
+		{
+			"trigger": "SYNONYM",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "alternative name of an object"
+		},
+		{
+			"trigger": "TABLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "table"
+		},
+		{
+			"trigger": "TABLESAMPLE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "return a sample of the rows of a table"
+		},
+		{
+			"trigger": "TARGET",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "target collecting events"
+		},
+		{
+			"trigger": "TEMPORARY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "lives until the session or transaction ends"
+		},
+		{
+			"trigger": "TEXTSIZE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "size of returned large values"
+		},
+		{
+			"trigger": "THEN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "result of a CASE or MERGE branch"
+		},
+		{
+			"trigger": "THROW",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "raise an exception and transfer to CATCH"
+		},
+		{
+			"trigger": "TIME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "time statistics"
+		},
+		{
+			"trigger": "TIME",
+			"kind": ["type", "t", "Data Type"],
+			"details": "time of day"
+		},
+		{
+			"trigger": "TIME ZONE",
+			"kind": ["variable", "o", "Option"],
+			"details": "time zone of the session"
+		},
+		{
+			"trigger": "TOP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "limit the number of affected or returned rows"
+		},
+		{
+			"trigger": "TRAN",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "abbreviation of TRANSACTION"
+		},
+		{
+			"trigger": "TRANSACTION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "unit of work"
+		},
+		{
+			"trigger": "TRIGGER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "code run on DML, DDL or logon events"
+		},
+		{
+			"trigger": "TRUNCATE TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "remove all rows of a table or partitions"
+		},
+		{
+			"trigger": "TRY",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "block with error handling"
+		},
+		{
+			"trigger": "TSEQUAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "compare timestamps (deprecated)"
+		},
+		{
+			"trigger": "TYPE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "alias data type or table type"
+		},
+		{
+			"trigger": "UNION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "combine results without duplicates"
+		},
+		{
+			"trigger": "UNION ALL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "combine results keeping duplicates"
+		},
+		{
+			"trigger": "UNIQUE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "no two rows with equal keys"
+		},
+		{
+			"trigger": "UNPIVOT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rotate columns into rows"
+		},
+		{
+			"trigger": "UPDATE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "change column values of rows"
+		},
+		{
+			"trigger": "UPDATE STATISTICS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "update query optimization statistics"
+		},
+		{
+			"trigger": "UPDATETEXT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "change part of a text, ntext or image value (deprecated)"
+		},
+		{
+			"trigger": "URL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "storage URL device"
+		},
+		{
+			"trigger": "USE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "change the current database"
+		},
+		{
+			"trigger": "USER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "database principal"
+		},
+		{
+			"trigger": "USING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "source of MERGE and more"
+		},
+		{
+			"trigger": "VALUES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "row constructor"
+		},
+		{
+			"trigger": "VARYING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "cursor parameter or varying type"
+		},
+		{
+			"trigger": "VIEW",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "stored query"
+		},
+		{
+			"trigger": "WAITFOR",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "delay execution until a time or a message"
+		},
+		{
+			"trigger": "WAITFOR DELAY",
+			"contents": "WAITFOR DELAY '${1:00:00:01}';$0",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "wait for a period of time"
+		},
+		{
+			"trigger": "WAITFOR TIME",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "wait until a time of day"
+		},
+		{
+			"trigger": "WHEN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "condition of a CASE or MERGE branch"
+		},
+		{
+			"trigger": "WHEN MATCHED THEN",
+			"contents": "WHEN MATCHED THEN\n\t$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "MERGE action for matching rows"
+		},
+		{
+			"trigger": "WHEN NOT MATCHED BY SOURCE THEN",
+			"contents": "WHEN NOT MATCHED BY SOURCE THEN\n\t$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "MERGE action for target rows without source"
+		},
+		{
+			"trigger": "WHEN NOT MATCHED BY TARGET THEN",
+			"contents": "WHEN NOT MATCHED BY TARGET THEN\n\t$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "MERGE action for source rows without target"
+		},
+		{
+			"trigger": "WHEN NOT MATCHED THEN",
+			"contents": "WHEN NOT MATCHED THEN\n\t$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "MERGE action for source rows without target"
+		},
+		{
+			"trigger": "WHERE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "filter rows"
+		},
+		{
+			"trigger": "WHILE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "loop while a condition is true"
+		},
+		{
+			"trigger": "WINDOW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "named window definitions"
+		},
+		{
+			"trigger": "WITH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "common table expressions, hints or options"
+		},
+		{
+			"trigger": "WITH COOKIE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "revert to the context saved in a cookie"
+		},
+		{
+			"trigger": "WITH LOG",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "RAISERROR also writes the error log"
+		},
+		{
+			"trigger": "WITH MARK",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "mark the transaction in the log"
+		},
+		{
+			"trigger": "WITH NO REVERT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "the context switch cannot be reverted"
+		},
+		{
+			"trigger": "WITH NORESET",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "SETUSER cannot be reset"
+		},
+		{
+			"trigger": "WITH NOWAIT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "send messages at once, or do not wait"
+		},
+		{
+			"trigger": "WITH SETERROR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "RAISERROR sets @@ERROR"
+		},
+		{
+			"trigger": "WITH TIES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "TOP also returns rows tied with the last one"
+		},
+		{
+			"trigger": "WITH XMLNAMESPACES",
+			"contents": "WITH XMLNAMESPACES (${1:'uri'} AS ${2:prefix})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "declare XML namespaces for a query"
+		},
+		{
+			"trigger": "WITHIN GROUP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "order of an ordered set aggregate"
+		},
+		{
+			"trigger": "WORK",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "COMMIT WORK or ROLLBACK WORK"
+		},
+		{
+			"trigger": "WRITETEXT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "overwrite a text, ntext or image value (deprecated)"
+		},
+		{
+			"trigger": "XMLNAMESPACES",
+			"kind": ["variable", "o", "Option"],
+			"details": "namespaces of a selective xml index"
+		},
+		{
+			"trigger": "ZONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "TIME ZONE"
+		}
+	]
+}

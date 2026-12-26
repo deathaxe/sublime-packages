@@ -1,0 +1,494 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.declare | meta.statement.revoke) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add a column, constraint or other part of an object"
+		},
+		{
+			"trigger": "ADD COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add a column to a table"
+		},
+		{
+			"trigger": "ADD CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add a named table constraint"
+		},
+		{
+			"trigger": "ADD PERIOD FOR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add a period definition"
+		},
+		{
+			"trigger": "ADD SCOPE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Set the referenced table of a reference column"
+		},
+		{
+			"trigger": "ADD SYSTEM VERSIONING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keep the history of rows"
+		},
+		{
+			"trigger": "ALTER COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Change a column"
+		},
+		{
+			"trigger": "ALWAYS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "GENERATED ALWAYS"
+		},
+		{
+			"trigger": "AS ASSIGNMENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Cast applies implicitly on assignment"
+		},
+		{
+			"trigger": "AS IMPLICIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Cast applies implicitly"
+		},
+		{
+			"trigger": "CASCADE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Apply to dependent objects or rows too"
+		},
+		{
+			"trigger": "DEFAULT CHARACTER SET",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Character set of the objects of a schema"
+		},
+		{
+			"trigger": "DEFERRABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint check may be postponed to commit"
+		},
+		{
+			"trigger": "DERIVED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "References are derived from columns"
+		},
+		{
+			"trigger": "DROP COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove a column"
+		},
+		{
+			"trigger": "DROP CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove a constraint"
+		},
+		{
+			"trigger": "DROP DEFAULT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove the default value"
+		},
+		{
+			"trigger": "DROP EXPRESSION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Turn a generated column into a plain one"
+		},
+		{
+			"trigger": "DROP IDENTITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Turn an identity column into a plain one"
+		},
+		{
+			"trigger": "DROP NOT NULL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Allow NULL in a column"
+		},
+		{
+			"trigger": "DROP PERIOD FOR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove a period definition"
+		},
+		{
+			"trigger": "DROP SCOPE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove the referenced table of a reference column"
+		},
+		{
+			"trigger": "DROP SYSTEM VERSIONING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Stop keeping the history of rows"
+		},
+		{
+			"trigger": "ENFORCED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint is checked"
+		},
+		{
+			"trigger": "EQUALS ONLY BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Type only compares for equality"
+		},
+		{
+			"trigger": "EXCLUDING DEFAULTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "LIKE does not copy the column defaults"
+		},
+		{
+			"trigger": "EXCLUDING GENERATED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "LIKE does not copy the generation expressions"
+		},
+		{
+			"trigger": "EXCLUDING IDENTITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "LIKE does not copy the identity properties"
+		},
+		{
+			"trigger": "FINAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Type without subtypes"
+		},
+		{
+			"trigger": "FOREIGN KEY",
+			"contents": "FOREIGN KEY (${1:columns}) REFERENCES ${2:table} (${3:columns})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Columns referring to the key of a table"
+		},
+		{
+			"trigger": "FROM SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transform of a value into a host type"
+		},
+		{
+			"trigger": "FROM SQL WITH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine converting from the SQL type"
+		},
+		{
+			"trigger": "GENERATED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Generated column or reference"
+		},
+		{
+			"trigger": "GENERATED ALWAYS AS",
+			"contents": "GENERATED ALWAYS AS (${1:expression})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Column computed from an expression"
+		},
+		{
+			"trigger": "GENERATED ALWAYS AS IDENTITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Numbers generated by the database"
+		},
+		{
+			"trigger": "GENERATED ALWAYS AS ROW END",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "End column of a system time period"
+		},
+		{
+			"trigger": "GENERATED ALWAYS AS ROW START",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Start column of a system time period"
+		},
+		{
+			"trigger": "GENERATED BY DEFAULT AS IDENTITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Numbers generated unless a value is given"
+		},
+		{
+			"trigger": "INCLUDING DEFAULTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "LIKE copies the column defaults"
+		},
+		{
+			"trigger": "INCLUDING GENERATED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "LIKE copies the generation expressions"
+		},
+		{
+			"trigger": "INCLUDING IDENTITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "LIKE copies the identity properties"
+		},
+		{
+			"trigger": "INITIALLY DEFERRED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint is checked at commit"
+		},
+		{
+			"trigger": "INITIALLY IMMEDIATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint is checked by each statement"
+		},
+		{
+			"trigger": "INSTANTIABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Type which has values of its own"
+		},
+		{
+			"trigger": "MAP WITH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Compare the results of a mapping function"
+		},
+		{
+			"trigger": "NO ACTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Referential action failing at the end of the statement"
+		},
+		{
+			"trigger": "NO PAD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Collation keeps trailing spaces significant"
+		},
+		{
+			"trigger": "NOT DEFERRABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint is checked by each statement"
+		},
+		{
+			"trigger": "NOT ENFORCED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint is documented but not checked"
+		},
+		{
+			"trigger": "NOT FINAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Type which may have subtypes"
+		},
+		{
+			"trigger": "NOT INSTANTIABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Abstract type"
+		},
+		{
+			"trigger": "NOT NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Column must have a value"
+		},
+		{
+			"trigger": "ON COMMIT DELETE ROWS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Temporary table is emptied at commit"
+		},
+		{
+			"trigger": "ON COMMIT PRESERVE ROWS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Temporary table keeps its rows at commit"
+		},
+		{
+			"trigger": "ON DELETE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Referential action if the referenced row is deleted"
+		},
+		{
+			"trigger": "ON UPDATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Referential action if the referenced key changes"
+		},
+		{
+			"trigger": "ORDER FULL BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Type supports all comparisons"
+		},
+		{
+			"trigger": "OVERRIDING METHOD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Method redefining a method of a supertype"
+		},
+		{
+			"trigger": "PAD SPACE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Collation ignores trailing spaces"
+		},
+		{
+			"trigger": "PERIOD FOR",
+			"contents": "PERIOD FOR ${1:name} (${2:start}, ${3:end})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Application time period of a table"
+		},
+		{
+			"trigger": "PERIOD FOR SYSTEM_TIME",
+			"contents": "PERIOD FOR SYSTEM_TIME (${1:start}, ${2:end})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "System time period of a table"
+		},
+		{
+			"trigger": "PRIMARY KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Unique and not null columns identifying a row"
+		},
+		{
+			"trigger": "REF FROM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "References are derived from attributes"
+		},
+		{
+			"trigger": "REF IS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Self-referencing column of a typed table"
+		},
+		{
+			"trigger": "REF USING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "References are represented by a predefined type"
+		},
+		{
+			"trigger": "RELATIVE WITH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Compare by a function of two values"
+		},
+		{
+			"trigger": "RESTRICT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Refuse if something depends on it"
+		},
+		{
+			"trigger": "ROW END",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Generated end of a period"
+		},
+		{
+			"trigger": "ROW START",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Generated start of a period"
+		},
+		{
+			"trigger": "SCOPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Table referenced by a reference type"
+		},
+		{
+			"trigger": "SCOPE CASCADE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Scope applies to dependent objects"
+		},
+		{
+			"trigger": "SCOPE RESTRICT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Scope change refused if something depends on it"
+		},
+		{
+			"trigger": "SELF AS LOCATOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Value is passed to a method as locator"
+		},
+		{
+			"trigger": "SELF AS RESULT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Method preserves the type of the value it is called on"
+		},
+		{
+			"trigger": "SET DATA TYPE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Change the type of a column"
+		},
+		{
+			"trigger": "SET DEFAULT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Default value; referential action"
+		},
+		{
+			"trigger": "SET GENERATED ALWAYS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Identity values are always generated"
+		},
+		{
+			"trigger": "SET GENERATED BY DEFAULT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Identity values may be given explicitly"
+		},
+		{
+			"trigger": "SET NOT NULL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Reject NULL in a column"
+		},
+		{
+			"trigger": "SET NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Referential action setting the columns to NULL"
+		},
+		{
+			"trigger": "STATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Compare attribute by attribute"
+		},
+		{
+			"trigger": "SYSTEM GENERATED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "References are generated by the database"
+		},
+		{
+			"trigger": "SYSTEM VERSIONING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "History of the rows of a table"
+		},
+		{
+			"trigger": "TO SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transform of a host value into the type"
+		},
+		{
+			"trigger": "TO SQL WITH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine converting to the SQL type"
+		},
+		{
+			"trigger": "UNIQUE NULLS DISTINCT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Unique constraint treating NULLs as different"
+		},
+		{
+			"trigger": "UNIQUE NULLS NOT DISTINCT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Unique constraint allowing only one NULL"
+		},
+		{
+			"trigger": "USER GENERATED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "References are given by the user"
+		},
+		{
+			"trigger": "VERSIONING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "SYSTEM VERSIONING"
+		},
+		{
+			"trigger": "WITH CASCADED CHECK OPTION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Check the conditions of all underlying views"
+		},
+		{
+			"trigger": "WITH CHECK OPTION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Changes through a view must stay visible in it"
+		},
+		{
+			"trigger": "WITH DATA",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Fill the new table with the rows of the query"
+		},
+		{
+			"trigger": "WITH LOCAL CHECK OPTION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Check the condition of this view only"
+		},
+		{
+			"trigger": "WITH NO DATA",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Create the table without rows"
+		},
+		{
+			"trigger": "WITH OPTIONS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Column options of a typed table"
+		},
+		{
+			"trigger": "WITH SYSTEM VERSIONING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keep the history of rows"
+		},
+		{
+			"trigger": "WITHOUT OVERLAPS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Key whose periods must not overlap"
+		}
+	]
+}

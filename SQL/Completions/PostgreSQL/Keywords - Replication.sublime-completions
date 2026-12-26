@@ -1,0 +1,150 @@
+{
+	"scope": "source.sql.psql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.psql & (meta.statement.create | meta.statement.alter | meta.statement.drop) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADD PUBLICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "subscribe to further publications"
+		},
+		{
+			"trigger": "connect",
+			"kind": ["variable", "o", "Option"],
+			"details": "connect to the publisher at creation"
+		},
+		{
+			"trigger": "copy_data",
+			"kind": ["variable", "o", "Option"],
+			"details": "copy existing data"
+		},
+		{
+			"trigger": "create_slot",
+			"kind": ["variable", "o", "Option"],
+			"details": "create the replication slot"
+		},
+		{
+			"trigger": "disable_on_error",
+			"kind": ["variable", "o", "Option"],
+			"details": "disable on replication errors"
+		},
+		{
+			"trigger": "DROP PUBLICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "unsubscribe from publications"
+		},
+		{
+			"trigger": "enabled",
+			"kind": ["variable", "o", "Option"],
+			"details": "subscription replicates actively"
+		},
+		{
+			"trigger": "failover",
+			"kind": ["variable", "o", "Option"],
+			"details": "synchronize the slot to standbys"
+		},
+		{
+			"trigger": "FOR ALL SEQUENCES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all sequences of the database"
+		},
+		{
+			"trigger": "FOR ALL TABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all tables of the database"
+		},
+		{
+			"trigger": "FOR TABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "tables of a publication"
+		},
+		{
+			"trigger": "FOR TABLES IN SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all tables of schemas"
+		},
+		{
+			"trigger": "max_retention_duration",
+			"kind": ["variable", "o", "Option"],
+			"details": "limit for keeping dead tuples"
+		},
+		{
+			"trigger": "origin",
+			"kind": ["variable", "o", "Option"],
+			"details": "replicate changes of this origin only"
+		},
+		{
+			"trigger": "password_required",
+			"kind": ["variable", "o", "Option"],
+			"details": "require password authentication"
+		},
+		{
+			"trigger": "publish",
+			"kind": ["variable", "o", "Option"],
+			"details": "DML operations published"
+		},
+		{
+			"trigger": "publish_generated_columns",
+			"kind": ["variable", "o", "Option"],
+			"details": "replicate generated columns"
+		},
+		{
+			"trigger": "publish_via_partition_root",
+			"kind": ["variable", "o", "Option"],
+			"details": "publish changes as the partitioned table"
+		},
+		{
+			"trigger": "REFRESH PUBLICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "fetch the table list of the publisher"
+		},
+		{
+			"trigger": "REFRESH SEQUENCES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy sequence values again"
+		},
+		{
+			"trigger": "retain_dead_tuples",
+			"kind": ["variable", "o", "Option"],
+			"details": "keep information for conflict detection"
+		},
+		{
+			"trigger": "run_as_owner",
+			"kind": ["variable", "o", "Option"],
+			"details": "apply as subscription owner"
+		},
+		{
+			"trigger": "SET PUBLICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "replace the publications"
+		},
+		{
+			"trigger": "SKIP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "skip a failed transaction"
+		},
+		{
+			"trigger": "slot_name",
+			"kind": ["variable", "o", "Option"],
+			"details": "name of the replication slot"
+		},
+		{
+			"trigger": "streaming",
+			"kind": ["variable", "o", "Option"],
+			"details": "stream transactions in progress"
+		},
+		{
+			"trigger": "synchronous_commit",
+			"kind": ["variable", "o", "Option"],
+			"details": "commit setting of the apply worker"
+		},
+		{
+			"trigger": "TABLES IN SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all tables of schemas"
+		},
+		{
+			"trigger": "two_phase",
+			"kind": ["variable", "o", "Option"],
+			"details": "replicate two-phase commit"
+		}
+	]
+}

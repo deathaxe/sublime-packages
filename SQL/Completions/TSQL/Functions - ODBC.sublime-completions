@@ -1,0 +1,117 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "BIT_LENGTH",
+			"contents": "BIT_LENGTH(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: length of a string in bits"
+		},
+		{
+			"trigger": "CURDATE",
+			"contents": "CURDATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: current date"
+		},
+		{
+			"trigger": "CURRENT_TIME",
+			"contents": "CURRENT_TIME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: current time ([precision])"
+		},
+		{
+			"trigger": "CURTIME",
+			"contents": "CURTIME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: current time"
+		},
+		{
+			"trigger": "DAYNAME",
+			"contents": "DAYNAME(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: name of the day"
+		},
+		{
+			"trigger": "DAYOFMONTH",
+			"contents": "DAYOFMONTH(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: day of the month"
+		},
+		{
+			"trigger": "DAYOFWEEK",
+			"contents": "DAYOFWEEK(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: day of the week, 1 is Sunday"
+		},
+		{
+			"trigger": "DAYOFYEAR",
+			"contents": "DAYOFYEAR(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: day of the year"
+		},
+		{
+			"trigger": "HOUR",
+			"contents": "HOUR(${1:time})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: hour 0..23"
+		},
+		{
+			"trigger": "MINUTE",
+			"contents": "MINUTE(${1:time})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: minute 0..59"
+		},
+		{
+			"trigger": "MONTHNAME",
+			"contents": "MONTHNAME(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: name of the month"
+		},
+		{
+			"trigger": "OCTET_LENGTH",
+			"contents": "OCTET_LENGTH(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: length of a string in bytes"
+		},
+		{
+			"trigger": "QUARTER",
+			"contents": "QUARTER(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: quarter 1..4"
+		},
+		{
+			"trigger": "SECOND",
+			"contents": "SECOND(${1:time})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: second 0..59"
+		},
+		{
+			"trigger": "TRUNCATE",
+			"contents": "TRUNCATE(${1:numeric}, ${2:digits})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: number truncated to digits"
+		},
+		{
+			"trigger": "WEEK",
+			"contents": "WEEK(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ODBC {fn}",
+			"details": "only in {fn ...}: week of the year"
+		}
+	]
+}

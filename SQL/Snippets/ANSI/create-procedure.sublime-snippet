@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[CREATE PROCEDURE ${1:name} (IN ${2:parameter} ${3:INTEGER})
+	LANGUAGE SQL
+	MODIFIES SQL DATA
+BEGIN ATOMIC
+	$0
+END;]]></content>
+	<tabTrigger>cproc</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>SQL procedure with compound body</description>
+</snippet>

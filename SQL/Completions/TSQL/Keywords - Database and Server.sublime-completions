@@ -1,0 +1,1390 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABOVE_NORMAL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "above normal importance"
+		},
+		{
+			"trigger": "ACCELERATED_DATABASE_RECOVERY",
+			"kind": ["variable", "o", "Option"],
+			"details": "fast recovery using a persisted version store"
+		},
+		{
+			"trigger": "ACCELERATED_PLAN_FORCING",
+			"kind": ["variable", "o", "Option"],
+			"details": "optimized forcing of query plans"
+		},
+		{
+			"trigger": "ACTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "actions executed with an event"
+		},
+		{
+			"trigger": "ACTIVE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "state is active"
+		},
+		{
+			"trigger": "ADD DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a database to an availability group"
+		},
+		{
+			"trigger": "ADD EVENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add an event to a session"
+		},
+		{
+			"trigger": "ADD FILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a data file"
+		},
+		{
+			"trigger": "ADD FILEGROUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a filegroup"
+		},
+		{
+			"trigger": "ADD IP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add an IP address to a listener"
+		},
+		{
+			"trigger": "ADD LISTENER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a listener to an availability group"
+		},
+		{
+			"trigger": "ADD LOG FILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a log file"
+		},
+		{
+			"trigger": "ADD REPLICA ON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a replica to an availability group"
+		},
+		{
+			"trigger": "ADD TARGET",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a target to a session"
+		},
+		{
+			"trigger": "AFFINITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "bind to processors or schedulers"
+		},
+		{
+			"trigger": "ALLOW_BUILTIN_TVF_IN_ALL_COMPAT_LEVELS",
+			"kind": ["variable", "o", "Option"],
+			"details": "built-in table functions in all compatibility levels"
+		},
+		{
+			"trigger": "ALLOW_CONNECTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "connections allowed to a secondary database"
+		},
+		{
+			"trigger": "ALLOW_MULTIPLE_EVENT_LOSS",
+			"kind": ["variable", "o", "Option"],
+			"details": "event retention may lose full buffers"
+		},
+		{
+			"trigger": "ALLOW_SINGLE_EVENT_LOSS",
+			"kind": ["variable", "o", "Option"],
+			"details": "event retention may lose single events"
+		},
+		{
+			"trigger": "ALLOW_SNAPSHOT_ISOLATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "allow snapshot isolation transactions"
+		},
+		{
+			"trigger": "ALLOW_STALE_VECTOR_INDEX",
+			"kind": ["variable", "o", "Option"],
+			"details": "allow queries on stale vector indexes"
+		},
+		{
+			"trigger": "ALLOWED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "delayed durability allowed per transaction"
+		},
+		{
+			"trigger": "ANSI_NULL_DEFAULT",
+			"kind": ["variable", "o", "Option"],
+			"details": "columns are nullable by default"
+		},
+		{
+			"trigger": "AS COPY OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy a database (Azure)"
+		},
+		{
+			"trigger": "AS SNAPSHOT OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create a database snapshot"
+		},
+		{
+			"trigger": "ASYNC_STATS_UPDATE_WAIT_AT_LOW_PRIORITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "async statistics update waits at low priority"
+		},
+		{
+			"trigger": "ASYNCHRONOUS_COMMIT",
+			"kind": ["variable", "c", "Constant"],
+			"details": "commit without waiting for the replica"
+		},
+		{
+			"trigger": "ATTACH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create a database from existing files"
+		},
+		{
+			"trigger": "ATTACH_REBUILD_LOG",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "attach data files and build a new log"
+		},
+		{
+			"trigger": "AUTO_CLEANUP",
+			"kind": ["variable", "o", "Option"],
+			"details": "remove old change tracking data"
+		},
+		{
+			"trigger": "AUTO_CLOSE",
+			"kind": ["variable", "o", "Option"],
+			"details": "close the database when the last user exits"
+		},
+		{
+			"trigger": "AUTO_CREATE_STATISTICS",
+			"kind": ["variable", "o", "Option"],
+			"details": "create statistics automatically"
+		},
+		{
+			"trigger": "AUTO_SHRINK",
+			"kind": ["variable", "o", "Option"],
+			"details": "shrink files periodically"
+		},
+		{
+			"trigger": "AUTO_UPDATE_STATISTICS",
+			"kind": ["variable", "o", "Option"],
+			"details": "update outdated statistics"
+		},
+		{
+			"trigger": "AUTO_UPDATE_STATISTICS_ASYNC",
+			"kind": ["variable", "o", "Option"],
+			"details": "update statistics in the background"
+		},
+		{
+			"trigger": "AUTOGROW_ALL_FILES",
+			"kind": ["variable", "c", "Constant"],
+			"details": "grow all files of the filegroup"
+		},
+		{
+			"trigger": "AUTOGROW_SINGLE_FILE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "grow only the full file"
+		},
+		{
+			"trigger": "AUTOMATED_BACKUP_PREFERENCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "replica preferred for backups"
+		},
+		{
+			"trigger": "AUTOMATIC",
+			"kind": ["variable", "c", "Constant"],
+			"details": "automatic failover or seeding"
+		},
+		{
+			"trigger": "AUTOMATIC_TUNING",
+			"kind": ["variable", "o", "Option"],
+			"details": "automatic plan correction and index management"
+		},
+		{
+			"trigger": "AUTOSEEDING_SYSTEM_DATABASES",
+			"kind": ["variable", "o", "Option"],
+			"details": "seed system databases of a contained group"
+		},
+		{
+			"trigger": "AVAILABILITY_MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "synchronous or asynchronous commit"
+		},
+		{
+			"trigger": "BACKUP_PRIORITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "priority of a replica for backups"
+		},
+		{
+			"trigger": "BACKUP_STORAGE_REDUNDANCY",
+			"kind": ["variable", "o", "Option"],
+			"details": "redundancy of automated backups (Azure)"
+		},
+		{
+			"trigger": "BASIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "availability group of one database"
+		},
+		{
+			"trigger": "BATCH_MODE_ADAPTIVE_JOINS",
+			"kind": ["variable", "o", "Option"],
+			"details": "adaptive joins in batch mode"
+		},
+		{
+			"trigger": "BATCH_MODE_MEMORY_GRANT_FEEDBACK",
+			"kind": ["variable", "o", "Option"],
+			"details": "memory grant feedback in batch mode"
+		},
+		{
+			"trigger": "BATCH_MODE_ON_ROWSTORE",
+			"kind": ["variable", "o", "Option"],
+			"details": "batch mode on rowstore data"
+		},
+		{
+			"trigger": "BELOW_NORMAL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "below normal importance"
+		},
+		{
+			"trigger": "BULK_LOGGED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "bulk logged recovery model"
+		},
+		{
+			"trigger": "CAP_CPU_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "hard cap of CPU usage"
+		},
+		{
+			"trigger": "CAP_PERCENTAGE_RESOURCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "resource cap of a workload group"
+		},
+		{
+			"trigger": "CATALOG_COLLATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "collation of catalog metadata"
+		},
+		{
+			"trigger": "CE_FEEDBACK",
+			"kind": ["variable", "o", "Option"],
+			"details": "cardinality estimation feedback"
+		},
+		{
+			"trigger": "CLASSIFIER_FUNCTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "function assigning sessions to workload groups"
+		},
+		{
+			"trigger": "CLEANUP_POLICY",
+			"kind": ["variable", "o", "Option"],
+			"details": "query store data retention"
+		},
+		{
+			"trigger": "CLUSTER_CONNECTION_OPTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "connection options between replicas"
+		},
+		{
+			"trigger": "CLUSTER_TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "cluster technology of the availability group"
+		},
+		{
+			"trigger": "COMPATIBILITY_LEVEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "engine behaviour of a SQL Server version"
+		},
+		{
+			"trigger": "CONFIGURATION_ONLY",
+			"kind": ["variable", "o", "Option"],
+			"details": "replica holding configuration only"
+		},
+		{
+			"trigger": "CONTAINED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "group with its own system databases"
+		},
+		{
+			"trigger": "CONTAINMENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "contained database level"
+		},
+		{
+			"trigger": "CONTAINS FILESTREAM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "FILESTREAM filegroup"
+		},
+		{
+			"trigger": "CONTAINS MEMORY_OPTIMIZED_DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "filegroup of memory-optimized data"
+		},
+		{
+			"trigger": "CPU",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "CPU numbers of the affinity"
+		},
+		{
+			"trigger": "CPU_ID",
+			"kind": ["variable", "o", "Option"],
+			"details": "processors by number"
+		},
+		{
+			"trigger": "CURSOR_DEFAULT",
+			"kind": ["variable", "o", "Option"],
+			"details": "default scope of cursors"
+		},
+		{
+			"trigger": "CUSTOM",
+			"kind": ["variable", "c", "Constant"],
+			"details": "custom capture mode"
+		},
+		{
+			"trigger": "DATA_FLUSH_INTERVAL_SECONDS",
+			"kind": ["variable", "o", "Option"],
+			"details": "query store flush interval"
+		},
+		{
+			"trigger": "DATA_LAKE_LOG_PUBLISHING",
+			"kind": ["variable", "o", "Option"],
+			"details": "Delta log publishing of warehouse tables"
+		},
+		{
+			"trigger": "DATA_RETENTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "enable temporal data retention"
+		},
+		{
+			"trigger": "DATE_CORRELATION_OPTIMIZATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "optimize correlated datetime columns"
+		},
+		{
+			"trigger": "DB",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "database health option"
+		},
+		{
+			"trigger": "DB_CHAINING",
+			"kind": ["variable", "o", "Option"],
+			"details": "cross database ownership chaining"
+		},
+		{
+			"trigger": "DB_FAILOVER",
+			"kind": ["variable", "o", "Option"],
+			"details": "database health triggers failover"
+		},
+		{
+			"trigger": "DEFAULT_FULLTEXT_LANGUAGE",
+			"kind": ["variable", "o", "Option"],
+			"details": "default language of full-text indexes"
+		},
+		{
+			"trigger": "DEFERRED_COMPILATION_TV",
+			"kind": ["variable", "o", "Option"],
+			"details": "deferred compilation of table variables"
+		},
+		{
+			"trigger": "DENY CREATE ANY DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "forbid automatic seeding"
+		},
+		{
+			"trigger": "DHCP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "listener address by DHCP"
+		},
+		{
+			"trigger": "DIAGNOSTICS LOG",
+			"kind": ["variable", "o", "Option"],
+			"details": "failover cluster diagnostic log"
+		},
+		{
+			"trigger": "DISABLE_BROKER",
+			"kind": ["variable", "o", "Option"],
+			"details": "turn Service Broker off"
+		},
+		{
+			"trigger": "DISTRIBUTED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "group spanning two availability groups"
+		},
+		{
+			"trigger": "DOP_FEEDBACK",
+			"kind": ["variable", "o", "Option"],
+			"details": "degree of parallelism feedback"
+		},
+		{
+			"trigger": "DTC_SUPPORT",
+			"kind": ["variable", "o", "Option"],
+			"details": "distributed transaction support"
+		},
+		{
+			"trigger": "DW_COMPATIBILITY_LEVEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "compatibility level of a Synapse pool"
+		},
+		{
+			"trigger": "EDITION",
+			"kind": ["variable", "o", "Option"],
+			"details": "service tier (Azure)"
+		},
+		{
+			"trigger": "ELASTIC_POOL",
+			"kind": ["variable", "o", "Option"],
+			"details": "elastic pool of the database (Azure)"
+		},
+		{
+			"trigger": "ELEVATE_ONLINE",
+			"kind": ["variable", "o", "Option"],
+			"details": "run index operations online by default"
+		},
+		{
+			"trigger": "ELEVATE_RESUMABLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "run index operations resumable by default"
+		},
+		{
+			"trigger": "EMERGENCY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "read only access for repairs"
+		},
+		{
+			"trigger": "END_TIME",
+			"kind": ["variable", "o", "Option"],
+			"details": "end of a classifier time window"
+		},
+		{
+			"trigger": "ENDPOINT_URL",
+			"kind": ["variable", "o", "Option"],
+			"details": "mirroring endpoint of a replica"
+		},
+		{
+			"trigger": "EVENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Extended Events event"
+		},
+		{
+			"trigger": "EVENT_RETENTION_MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "event loss behaviour of a session"
+		},
+		{
+			"trigger": "EXEC_QUERY_STATS_FOR_SCALAR_FUNCTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "statistics of scalar functions"
+		},
+		{
+			"trigger": "EXECUTION_COUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "execution count of the capture policy"
+		},
+		{
+			"trigger": "FAIL_UNSUPPORTED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "fail if not supported"
+		},
+		{
+			"trigger": "FAILOVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "fail over to the partner or replica"
+		},
+		{
+			"trigger": "FAILOVER CLUSTER PROPERTY",
+			"kind": ["variable", "o", "Option"],
+			"details": "failover cluster instance properties"
+		},
+		{
+			"trigger": "FAILOVER_MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "automatic or manual failover"
+		},
+		{
+			"trigger": "FAILURE_CONDITION_LEVEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "conditions triggering failover"
+		},
+		{
+			"trigger": "FEDERATED_SERVICE_ACCOUNT",
+			"kind": ["variable", "c", "Constant"],
+			"details": "authentication of stretch database"
+		},
+		{
+			"trigger": "FILEGROWTH",
+			"kind": ["variable", "o", "Option"],
+			"details": "growth increment of a file"
+		},
+		{
+			"trigger": "FILENAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "path of a database file"
+		},
+		{
+			"trigger": "FORCE_FAILOVER_ALLOW_DATA_LOSS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "force failover with data loss"
+		},
+		{
+			"trigger": "FORCE_LAST_GOOD_PLAN",
+			"kind": ["variable", "o", "Option"],
+			"details": "force the last good plan on regressions"
+		},
+		{
+			"trigger": "FORCE_SERVICE_ALLOW_DATA_LOSS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "force service to the mirror"
+		},
+		{
+			"trigger": "FORCE_SHOWPLAN_RUNTIME_PARAMETER_COLLECTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "collect runtime parameters in plans"
+		},
+		{
+			"trigger": "FULL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "full level or recovery model"
+		},
+		{
+			"trigger": "FULLTEXT_INDEX_VERSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "version of new full-text indexes"
+		},
+		{
+			"trigger": "GEO",
+			"kind": ["variable", "c", "Constant"],
+			"details": "geo redundant secondary"
+		},
+		{
+			"trigger": "GLOBAL_TEMPORARY_TABLE_AUTO_DROP",
+			"kind": ["variable", "o", "Option"],
+			"details": "drop global temporary tables automatically"
+		},
+		{
+			"trigger": "GRANT CREATE ANY DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "allow automatic seeding"
+		},
+		{
+			"trigger": "GROUP_MAX_REQUESTS",
+			"kind": ["variable", "o", "Option"],
+			"details": "concurrent requests of a workload group"
+		},
+		{
+			"trigger": "GROUP_MAX_TEMPDB_DATA_MB",
+			"kind": ["variable", "o", "Option"],
+			"details": "tempdb limit of a workload group"
+		},
+		{
+			"trigger": "GROUP_MAX_TEMPDB_DATA_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "tempdb limit of a workload group"
+		},
+		{
+			"trigger": "HADR CLUSTER CONTEXT",
+			"kind": ["variable", "o", "Option"],
+			"details": "cluster of availability replicas"
+		},
+		{
+			"trigger": "HARDWARE_OFFLOAD",
+			"kind": ["variable", "o", "Option"],
+			"details": "hardware accelerated operations"
+		},
+		{
+			"trigger": "HEALTH_CHECK_TIMEOUT",
+			"kind": ["variable", "o", "Option"],
+			"details": "wait time of the health check"
+		},
+		{
+			"trigger": "HONOR_BROKER_PRIORITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "apply conversation priorities"
+		},
+		{
+			"trigger": "HYBRID_BUFFER_POOL",
+			"kind": ["variable", "o", "Option"],
+			"details": "buffer pool on persistent memory"
+		},
+		{
+			"trigger": "IDENTITY_CACHE",
+			"kind": ["variable", "o", "Option"],
+			"details": "cache identity values"
+		},
+		{
+			"trigger": "IMMEDIATE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "roll back without waiting"
+		},
+		{
+			"trigger": "IMPORTANCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "importance of requests of a workload group"
+		},
+		{
+			"trigger": "INHERIT",
+			"kind": ["variable", "c", "Constant"],
+			"details": "inherit the server setting"
+		},
+		{
+			"trigger": "INTERLEAVED_EXECUTION_TVF",
+			"kind": ["variable", "o", "Option"],
+			"details": "interleaved execution of table functions"
+		},
+		{
+			"trigger": "INTERVAL_LENGTH_MINUTES",
+			"kind": ["variable", "o", "Option"],
+			"details": "query store aggregation interval"
+		},
+		{
+			"trigger": "IP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "listener IP addresses"
+		},
+		{
+			"trigger": "ISOLATE_SECURITY_POLICY_CARDINALITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "ignore security policies in estimates"
+		},
+		{
+			"trigger": "LAST_QUERY_PLAN_STATS",
+			"kind": ["variable", "o", "Option"],
+			"details": "keep statistics of the last actual plan"
+		},
+		{
+			"trigger": "LEDGER_DIGEST_STORAGE_ENDPOINT",
+			"kind": ["variable", "o", "Option"],
+			"details": "storage of ledger digests"
+		},
+		{
+			"trigger": "LEGACY_CARDINALITY_ESTIMATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "use the legacy cardinality estimator"
+		},
+		{
+			"trigger": "LIGHTWEIGHT_QUERY_PROFILING",
+			"kind": ["variable", "o", "Option"],
+			"details": "lightweight query profiling"
+		},
+		{
+			"trigger": "LISTENER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "availability group listener"
+		},
+		{
+			"trigger": "LISTENER_URL",
+			"kind": ["variable", "o", "Option"],
+			"details": "listener of a distributed availability group"
+		},
+		{
+			"trigger": "LOG ON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "log files of the database"
+		},
+		{
+			"trigger": "MANUAL_CUTOVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "cut over on request"
+		},
+		{
+			"trigger": "MAX_CPU_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum CPU bandwidth"
+		},
+		{
+			"trigger": "MAX_DISPATCH_LATENCY",
+			"kind": ["variable", "o", "Option"],
+			"details": "seconds events are buffered"
+		},
+		{
+			"trigger": "MAX_DOP",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum degree of parallelism of a workload group"
+		},
+		{
+			"trigger": "MAX_EVENT_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "largest event of a session"
+		},
+		{
+			"trigger": "MAX_IOPS_PER_VOLUME",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum I/O operations per volume"
+		},
+		{
+			"trigger": "MAX_MEMORY",
+			"kind": ["variable", "o", "Option"],
+			"details": "memory of event session buffers"
+		},
+		{
+			"trigger": "MAX_MEMORY_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum memory percentage"
+		},
+		{
+			"trigger": "MAX_OUTSTANDING_IO_PER_VOLUME",
+			"kind": ["variable", "o", "Option"],
+			"details": "queued I/O per volume"
+		},
+		{
+			"trigger": "MAX_PLANS_PER_QUERY",
+			"kind": ["variable", "o", "Option"],
+			"details": "plans stored per query"
+		},
+		{
+			"trigger": "MAX_PROCESSES",
+			"kind": ["variable", "o", "Option"],
+			"details": "external processes of a pool"
+		},
+		{
+			"trigger": "MAX_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum log file size"
+		},
+		{
+			"trigger": "MAX_STORAGE_SIZE_MB",
+			"kind": ["variable", "o", "Option"],
+			"details": "query store size limit"
+		},
+		{
+			"trigger": "MEMBERNAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "user or role of a workload classifier"
+		},
+		{
+			"trigger": "MEMORY_GRANT_FEEDBACK_PERCENTILE_GRANT",
+			"kind": ["variable", "o", "Option"],
+			"details": "percentile based memory grant feedback"
+		},
+		{
+			"trigger": "MEMORY_GRANT_FEEDBACK_PERSISTENCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "persist memory grant feedback"
+		},
+		{
+			"trigger": "MEMORY_OPTIMIZED_ELEVATE_TO_SNAPSHOT",
+			"kind": ["variable", "o", "Option"],
+			"details": "access memory tables under snapshot isolation"
+		},
+		{
+			"trigger": "MEMORY_PARTITION_MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "partitioning of event buffers"
+		},
+		{
+			"trigger": "MIN_CPU_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "guaranteed CPU bandwidth"
+		},
+		{
+			"trigger": "MIN_IOPS_PER_VOLUME",
+			"kind": ["variable", "o", "Option"],
+			"details": "reserved I/O operations per volume"
+		},
+		{
+			"trigger": "MIN_MEMORY_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "reserved memory percentage"
+		},
+		{
+			"trigger": "MIN_PERCENTAGE_RESOURCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "reserved resources of a workload group"
+		},
+		{
+			"trigger": "MIXED_PAGE_ALLOCATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "allow mixed extents"
+		},
+		{
+			"trigger": "MODE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "mode of a snapshot backup freeze"
+		},
+		{
+			"trigger": "MODIFY FILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change a database file"
+		},
+		{
+			"trigger": "MODIFY FILEGROUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change a filegroup"
+		},
+		{
+			"trigger": "MODIFY NAME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "rename the database"
+		},
+		{
+			"trigger": "MODIFY REPLICA ON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change a replica"
+		},
+		{
+			"trigger": "MULTI_USER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "all permitted users"
+		},
+		{
+			"trigger": "NAMED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "named replica"
+		},
+		{
+			"trigger": "NESTED_TRIGGERS",
+			"kind": ["variable", "o", "Option"],
+			"details": "allow triggers to fire triggers"
+		},
+		{
+			"trigger": "NEWNAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "new logical name of a file"
+		},
+		{
+			"trigger": "NO_EVENT_LOSS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "block tasks instead of losing events"
+		},
+		{
+			"trigger": "NO_WAIT",
+			"kind": ["variable", "c", "Constant"],
+			"details": "do not wait"
+		},
+		{
+			"trigger": "NON_TRANSACTED_ACCESS",
+			"kind": ["variable", "o", "Option"],
+			"details": "FILESTREAM access without a transaction"
+		},
+		{
+			"trigger": "NUMANODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "NUMA nodes to bind"
+		},
+		{
+			"trigger": "OFFLINE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database or file is offline"
+		},
+		{
+			"trigger": "ON PRIMARY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "files of the primary filegroup"
+		},
+		{
+			"trigger": "ON SERVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "server scoped object"
+		},
+		{
+			"trigger": "ONLINE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database is available"
+		},
+		{
+			"trigger": "OPERATION_MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "read write or read only query store"
+		},
+		{
+			"trigger": "OPTIMIZE_FOR_AD_HOC_WORKLOADS",
+			"kind": ["variable", "o", "Option"],
+			"details": "cache plan stubs of ad hoc batches"
+		},
+		{
+			"trigger": "OPTIMIZED_LOCKING",
+			"kind": ["variable", "o", "Option"],
+			"details": "transaction ID based locking"
+		},
+		{
+			"trigger": "OPTIMIZED_PLAN_FORCING",
+			"kind": ["variable", "o", "Option"],
+			"details": "reduce compile time of forced plans"
+		},
+		{
+			"trigger": "OPTIMIZED_SP_EXECUTESQL",
+			"kind": ["variable", "o", "Option"],
+			"details": "share compilation of sp_executesql batches"
+		},
+		{
+			"trigger": "OPTIONAL_PARAMETER_OPTIMIZATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "plans for optional parameters"
+		},
+		{
+			"trigger": "PAGE_VERIFY",
+			"kind": ["variable", "o", "Option"],
+			"details": "detect damaged pages"
+		},
+		{
+			"trigger": "PARAMETER_SENSITIVE_PLAN_OPTIMIZATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "multiple plans per parameter range"
+		},
+		{
+			"trigger": "PARAMETER_SNIFFING",
+			"kind": ["variable", "o", "Option"],
+			"details": "use parameter values when compiling"
+		},
+		{
+			"trigger": "PARAMETERIZATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "simple or forced parameterization"
+		},
+		{
+			"trigger": "PAUSED_RESUMABLE_INDEX_ABORT_DURATION_MINUTES",
+			"kind": ["variable", "o", "Option"],
+			"details": "abort paused index operations after"
+		},
+		{
+			"trigger": "PER_CPU",
+			"kind": ["variable", "c", "Constant"],
+			"details": "buffers per CPU"
+		},
+		{
+			"trigger": "PER_DB",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "distributed transactions per database"
+		},
+		{
+			"trigger": "PER_NODE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "buffers per NUMA node"
+		},
+		{
+			"trigger": "PERFORM_CUTOVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "switch to the new service tier now"
+		},
+		{
+			"trigger": "PERSISTENT_LOG_BUFFER",
+			"kind": ["variable", "o", "Option"],
+			"details": "log buffer in persistent memory"
+		},
+		{
+			"trigger": "PERSISTENT_VERSION_STORE_FILEGROUP",
+			"kind": ["variable", "o", "Option"],
+			"details": "filegroup of the version store"
+		},
+		{
+			"trigger": "PORT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "port of the listener"
+		},
+		{
+			"trigger": "PREVIEW_FEATURES",
+			"kind": ["variable", "o", "Option"],
+			"details": "enable preview features"
+		},
+		{
+			"trigger": "PRIMARY_ROLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "settings of a replica acting as primary"
+		},
+		{
+			"trigger": "PROACTIVE_STATISTICS_REFRESH",
+			"kind": ["variable", "o", "Option"],
+			"details": "refresh statistics proactively"
+		},
+		{
+			"trigger": "PROCEDURE_CACHE",
+			"kind": ["variable", "o", "Option"],
+			"details": "plan cache of the database"
+		},
+		{
+			"trigger": "PROCESS AFFINITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "processor binding of the instance"
+		},
+		{
+			"trigger": "QUERY_CAPTURE_MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "which queries the query store captures"
+		},
+		{
+			"trigger": "QUERY_CAPTURE_POLICY",
+			"kind": ["variable", "o", "Option"],
+			"details": "thresholds of custom query capture"
+		},
+		{
+			"trigger": "QUERY_EXECUTION_TIMEOUT_SEC",
+			"kind": ["variable", "o", "Option"],
+			"details": "query timeout of a workload group"
+		},
+		{
+			"trigger": "QUERY_OPTIMIZER_HOTFIXES",
+			"kind": ["variable", "o", "Option"],
+			"details": "enable optimizer hotfixes"
+		},
+		{
+			"trigger": "QUERY_STORE",
+			"kind": ["variable", "o", "Option"],
+			"details": "history of queries, plans and statistics"
+		},
+		{
+			"trigger": "READ_COMMITTED_SNAPSHOT",
+			"kind": ["variable", "o", "Option"],
+			"details": "row versioning for read committed"
+		},
+		{
+			"trigger": "READ_ONLY_ROUTING_LIST",
+			"kind": ["variable", "o", "Option"],
+			"details": "secondaries for read intent connections"
+		},
+		{
+			"trigger": "READ_ONLY_ROUTING_URL",
+			"kind": ["variable", "o", "Option"],
+			"details": "URL of a readable secondary"
+		},
+		{
+			"trigger": "READ_WRITE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "read and write"
+		},
+		{
+			"trigger": "READ_WRITE_ROUTING_URL",
+			"kind": ["variable", "o", "Option"],
+			"details": "URL for read write routing"
+		},
+		{
+			"trigger": "READABLE_SECONDARY_TEMPORARY_STATS_AUTO_CREATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "temporary statistics on secondaries"
+		},
+		{
+			"trigger": "READABLE_SECONDARY_TEMPORARY_STATS_AUTO_UPDATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "update temporary statistics on secondaries"
+		},
+		{
+			"trigger": "READWRITE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "filegroup is writable"
+		},
+		{
+			"trigger": "RECURSIVE_TRIGGERS",
+			"kind": ["variable", "o", "Option"],
+			"details": "allow triggers to fire recursively"
+		},
+		{
+			"trigger": "REMOVE FILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "delete a database file"
+		},
+		{
+			"trigger": "REMOVE FILEGROUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "delete a filegroup"
+		},
+		{
+			"trigger": "REMOVE REPLICA ON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "remove a replica"
+		},
+		{
+			"trigger": "REPLICA ON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "replicas of an availability group"
+		},
+		{
+			"trigger": "REQUEST_MAX_CPU_TIME_SEC",
+			"kind": ["variable", "o", "Option"],
+			"details": "CPU time limit of a request"
+		},
+		{
+			"trigger": "REQUEST_MAX_MEMORY_GRANT_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "memory grant limit of a request"
+		},
+		{
+			"trigger": "REQUEST_MAX_RESOURCE_GRANT_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum resources of a request"
+		},
+		{
+			"trigger": "REQUEST_MEMORY_GRANT_TIMEOUT_SEC",
+			"kind": ["variable", "o", "Option"],
+			"details": "wait time for a memory grant"
+		},
+		{
+			"trigger": "REQUEST_MIN_RESOURCE_GRANT_PERCENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "minimum resources of a request"
+		},
+		{
+			"trigger": "REQUIRED_SYNCHRONIZED_SECONDARIES_TO_COMMIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "secondaries to wait for on commit"
+		},
+		{
+			"trigger": "RESET STATISTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "reset Resource Governor statistics"
+		},
+		{
+			"trigger": "RESOURCE_POOL",
+			"kind": ["variable", "o", "Option"],
+			"details": "resource pool used"
+		},
+		{
+			"trigger": "RESTART LISTENER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "restart the listener"
+		},
+		{
+			"trigger": "REUSE_SYSTEM_DATABASES",
+			"kind": ["variable", "o", "Option"],
+			"details": "reuse system databases of a contained group"
+		},
+		{
+			"trigger": "ROW_MODE_MEMORY_GRANT_FEEDBACK",
+			"kind": ["variable", "o", "Option"],
+			"details": "memory grant feedback in row mode"
+		},
+		{
+			"trigger": "SAFETY",
+			"kind": ["variable", "o", "Option"],
+			"details": "synchronous or asynchronous mirroring"
+		},
+		{
+			"trigger": "SCHEDULER",
+			"kind": ["variable", "o", "Option"],
+			"details": "schedulers of a resource pool"
+		},
+		{
+			"trigger": "SECONDARY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "back up on secondaries preferred"
+		},
+		{
+			"trigger": "SECONDARY_ONLY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "back up on secondaries only"
+		},
+		{
+			"trigger": "SECONDARY_ROLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "settings of a replica acting as secondary"
+		},
+		{
+			"trigger": "SECONDARY_TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "type of a secondary database (Azure)"
+		},
+		{
+			"trigger": "SEEDING_MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "automatic or manual database seeding"
+		},
+		{
+			"trigger": "SERVICE_OBJECTIVE",
+			"kind": ["variable", "o", "Option"],
+			"details": "compute size (Azure)"
+		},
+		{
+			"trigger": "SESSION_TIMEOUT",
+			"kind": ["variable", "o", "Option"],
+			"details": "seconds without ping before disconnect"
+		},
+		{
+			"trigger": "SINGLE_USER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "one user only"
+		},
+		{
+			"trigger": "SIZE_BASED_CLEANUP_MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "clean the query store when nearly full"
+		},
+		{
+			"trigger": "SOFTNUMA",
+			"kind": ["variable", "o", "Option"],
+			"details": "automatic soft NUMA"
+		},
+		{
+			"trigger": "STALE_CAPTURE_POLICY_THRESHOLD",
+			"kind": ["variable", "o", "Option"],
+			"details": "evaluation period of the capture policy"
+		},
+		{
+			"trigger": "STALE_QUERY_THRESHOLD_DAYS",
+			"kind": ["variable", "o", "Option"],
+			"details": "days query store data is kept"
+		},
+		{
+			"trigger": "START",
+			"kind": ["variable", "c", "Constant"],
+			"details": "start the session"
+		},
+		{
+			"trigger": "START_TIME",
+			"kind": ["variable", "o", "Option"],
+			"details": "begin of a classifier time window"
+		},
+		{
+			"trigger": "STARTUP_STATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "start the session with the instance"
+		},
+		{
+			"trigger": "STOP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "stop the session"
+		},
+		{
+			"trigger": "SUSPEND",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "pause mirroring or data movement"
+		},
+		{
+			"trigger": "SUSPEND_FOR_SNAPSHOT_BACKUP",
+			"kind": ["variable", "o", "Option"],
+			"details": "freeze writes for a snapshot backup"
+		},
+		{
+			"trigger": "SYNCHRONOUS_COMMIT",
+			"kind": ["variable", "c", "Constant"],
+			"details": "wait for the replica to harden the log"
+		},
+		{
+			"trigger": "TARGET_RECOVERY_TIME",
+			"kind": ["variable", "o", "Option"],
+			"details": "target recovery time of indirect checkpoints"
+		},
+		{
+			"trigger": "TEMPDB_METADATA",
+			"kind": ["variable", "o", "Option"],
+			"details": "memory-optimized tempdb metadata"
+		},
+		{
+			"trigger": "TEMPORAL_HISTORY_RETENTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "enable temporal history cleanup"
+		},
+		{
+			"trigger": "TIME_TRAVEL_RETENTION_PERIOD",
+			"kind": ["variable", "o", "Option"],
+			"details": "retention of time travel (Fabric)"
+		},
+		{
+			"trigger": "TIME_ZONE",
+			"kind": ["variable", "o", "Option"],
+			"details": "time zone of the database (Azure)"
+		},
+		{
+			"trigger": "TORN_PAGE_DETECTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "detect incomplete page writes"
+		},
+		{
+			"trigger": "TOTAL_COMPILE_CPU_TIME_MS",
+			"kind": ["variable", "o", "Option"],
+			"details": "compile time of the capture policy"
+		},
+		{
+			"trigger": "TOTAL_EXECUTION_CPU_TIME_MS",
+			"kind": ["variable", "o", "Option"],
+			"details": "execution time of the capture policy"
+		},
+		{
+			"trigger": "TRACK_CAUSALITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "track causality of events"
+		},
+		{
+			"trigger": "TRANSFORM_NOISE_WORDS",
+			"kind": ["variable", "o", "Option"],
+			"details": "full-text noise word handling"
+		},
+		{
+			"trigger": "TRUSTWORTHY",
+			"kind": ["variable", "o", "Option"],
+			"details": "trust modules of the database"
+		},
+		{
+			"trigger": "TSQL_SCALAR_UDF_INLINING",
+			"kind": ["variable", "o", "Option"],
+			"details": "inline scalar functions"
+		},
+		{
+			"trigger": "TWO_DIGIT_YEAR_CUTOFF",
+			"kind": ["variable", "o", "Option"],
+			"details": "century cutoff of two digit years"
+		},
+		{
+			"trigger": "VERBOSE_TRUNCATION_WARNINGS",
+			"kind": ["variable", "o", "Option"],
+			"details": "detailed truncation errors"
+		},
+		{
+			"trigger": "VORDER",
+			"kind": ["variable", "o", "Option"],
+			"details": "V-Order optimization (Fabric)"
+		},
+		{
+			"trigger": "WAIT_STATS_CAPTURE_MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "capture wait statistics in the query store"
+		},
+		{
+			"trigger": "WHEN_SUPPORTED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "apply where supported"
+		},
+		{
+			"trigger": "WITH DHCP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "listener address by DHCP"
+		},
+		{
+			"trigger": "WITH IP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "static listener addresses"
+		},
+		{
+			"trigger": "WITH NO_WAIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "fail if the change cannot be made at once"
+		},
+		{
+			"trigger": "WITH ROLLBACK IMMEDIATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "roll back open transactions immediately"
+		},
+		{
+			"trigger": "WLM_CONTEXT",
+			"kind": ["variable", "o", "Option"],
+			"details": "session context matched by a classifier"
+		},
+		{
+			"trigger": "WLM_LABEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "query label matched by a classifier"
+		},
+		{
+			"trigger": "WORKLOAD_GROUP",
+			"kind": ["variable", "o", "Option"],
+			"details": "workload group of a classifier"
+		},
+		{
+			"trigger": "WRITE_LEASE_VALIDITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "write lease of a distributed group"
+		},
+		{
+			"trigger": "WSFC",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Windows Server Failover Cluster"
+		},
+		{
+			"trigger": "XTP_PROCEDURE_EXECUTION_STATISTICS",
+			"kind": ["variable", "o", "Option"],
+			"details": "statistics of native procedures"
+		},
+		{
+			"trigger": "XTP_QUERY_EXECUTION_STATISTICS",
+			"kind": ["variable", "o", "Option"],
+			"details": "statistics of native queries"
+		}
+	]
+}

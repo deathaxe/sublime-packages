@@ -1,0 +1,14 @@
+<snippet>
+	<content><![CDATA[CREATE OR ALTER PROCEDURE ${1:dbo}.${2:procedure}
+	@${3:param} ${4:INT}
+AS
+BEGIN
+	SET NOCOUNT ON;
+
+	$0
+END;
+GO]]></content>
+	<tabTrigger>cproc</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Stored procedure with error handling</description>
+</snippet>

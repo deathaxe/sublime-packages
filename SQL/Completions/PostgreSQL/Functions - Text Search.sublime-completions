@@ -1,0 +1,188 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "array_to_tsvector",
+			"contents": "array_to_tsvector(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "tsvector from lexemes of a text[]"
+		},
+		{
+			"trigger": "get_current_ts_config",
+			"contents": "get_current_ts_config()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "default text search configuration"
+		},
+		{
+			"trigger": "json_to_tsvector",
+			"contents": "json_to_tsvector(${1:document}, ${2:filter})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "tsvector of selected JSON items: ([config,] doc, filter)"
+		},
+		{
+			"trigger": "jsonb_to_tsvector",
+			"contents": "jsonb_to_tsvector(${1:document}, ${2:filter})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "tsvector of selected jsonb items: ([config,] doc, filter)"
+		},
+		{
+			"trigger": "numnode",
+			"contents": "numnode(${1:tsquery})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "number of lexemes and operators"
+		},
+		{
+			"trigger": "phraseto_tsquery",
+			"contents": "phraseto_tsquery(${1:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "tsquery matching a phrase: ([config,] query)"
+		},
+		{
+			"trigger": "plainto_tsquery",
+			"contents": "plainto_tsquery(${1:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "tsquery from plain text, words ANDed: ([config,] query)"
+		},
+		{
+			"trigger": "querytree",
+			"contents": "querytree(${1:tsquery})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "indexable part of a tsquery"
+		},
+		{
+			"trigger": "setweight",
+			"contents": "setweight(${1:tsvector}, ${2:weight})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "assign weight A, B, C or D to lexemes"
+		},
+		{
+			"trigger": "strip",
+			"contents": "strip(${1:tsvector})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "tsvector without positions and weights"
+		},
+		{
+			"trigger": "to_tsquery",
+			"contents": "to_tsquery(${1:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "normalized tsquery: to_tsquery([config,] query)"
+		},
+		{
+			"trigger": "to_tsvector",
+			"contents": "to_tsvector(${1:document})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "normalized tsvector: to_tsvector([config,] document)"
+		},
+		{
+			"trigger": "ts_debug",
+			"contents": "ts_debug(${1:document})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "text search",
+			"details": "tokens and dictionaries used: ([config,] document)"
+		},
+		{
+			"trigger": "ts_delete",
+			"contents": "ts_delete(${1:tsvector}, ${2:lexeme})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "remove lexemes from a tsvector"
+		},
+		{
+			"trigger": "ts_filter",
+			"contents": "ts_filter(${1:tsvector}, ${2:weights})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "keep only lexemes with the given weights"
+		},
+		{
+			"trigger": "ts_headline",
+			"contents": "ts_headline(${1:document}, ${2:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "highlighted excerpt: ([config,] doc, query [, options])"
+		},
+		{
+			"trigger": "ts_lexize",
+			"contents": "ts_lexize(${1:dictionary}, ${2:token})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "lexemes a dictionary yields for a token"
+		},
+		{
+			"trigger": "ts_parse",
+			"contents": "ts_parse(${1:parser}, ${2:document})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "text search",
+			"details": "tokens of a document as rows"
+		},
+		{
+			"trigger": "ts_rank",
+			"contents": "ts_rank(${1:vector}, ${2:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "relevance rank: ([weights,] vector, query [, normalization])"
+		},
+		{
+			"trigger": "ts_rank_cd",
+			"contents": "ts_rank_cd(${1:vector}, ${2:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "cover density rank: ([weights,] vector, query [, norm])"
+		},
+		{
+			"trigger": "ts_rewrite",
+			"contents": "ts_rewrite(${1:query}, ${2:target}, ${3:substitute})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "replace parts of a tsquery"
+		},
+		{
+			"trigger": "ts_stat",
+			"contents": "ts_stat(${1:query})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "text search",
+			"details": "statistics of the lexemes of a tsvector query"
+		},
+		{
+			"trigger": "ts_token_type",
+			"contents": "ts_token_type(${1:parser})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "text search",
+			"details": "token types a parser recognizes"
+		},
+		{
+			"trigger": "tsquery_phrase",
+			"contents": "tsquery_phrase(${1:query1}, ${2:query2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "phrase query of two queries [, distance]"
+		},
+		{
+			"trigger": "tsvector_to_array",
+			"contents": "tsvector_to_array(${1:tsvector})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "lexemes as text[]"
+		},
+		{
+			"trigger": "websearch_to_tsquery",
+			"contents": "websearch_to_tsquery(${1:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "text search",
+			"details": "tsquery from web search syntax: ([config,] query)"
+		}
+	]
+}

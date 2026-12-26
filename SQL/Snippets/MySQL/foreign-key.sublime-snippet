@@ -1,0 +1,9 @@
+<snippet>
+	<content><![CDATA[CONSTRAINT ${1:fk_name}
+	FOREIGN KEY (${2:column})
+	REFERENCES ${3:table_name} (${4:id})
+	ON DELETE ${5:CASCADE}$0]]></content>
+	<tabTrigger>fkey</tabTrigger>
+	<scope>source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Foreign key constraint</description>
+</snippet>

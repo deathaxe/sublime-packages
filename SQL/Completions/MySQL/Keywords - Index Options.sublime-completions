@@ -1,0 +1,43 @@
+{
+	// values of ALGORITHM and LOCK, vector index options
+	"scope": "source.sql - meta.statement - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.create | meta.statement.alter | meta.statement.drop) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "COPY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Change by copying the table"
+		},
+		{
+			"trigger": "EXCLUSIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Lock which blocks reads and writes"
+		},
+		{
+			"trigger": "INPLACE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Change in place, without copying the table"
+		},
+		{
+			"trigger": "INSTANT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Change only metadata"
+		},
+		{
+			"trigger": "M",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Neighbors per node of a vector index"
+		},
+		{
+			"trigger": "NOCOPY",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Change without rebuilding the clustered index"
+		},
+		{
+			"trigger": "SHARED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Lock which allows reads but no writes"
+		}
+	]
+}

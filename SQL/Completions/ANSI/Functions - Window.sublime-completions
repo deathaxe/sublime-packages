@@ -1,0 +1,89 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CUME_DIST",
+			"contents": "CUME_DIST()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Fraction of rows before or peer of the current row"
+		},
+		{
+			"trigger": "DENSE_RANK",
+			"contents": "DENSE_RANK()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Rank of the row without gaps"
+		},
+		{
+			"trigger": "FIRST_VALUE",
+			"contents": "FIRST_VALUE(${1:expression})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of the first row of the frame"
+		},
+		{
+			"trigger": "LAG",
+			"contents": "LAG(${1:expression})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of an earlier row: LAG(value[, offset[, default]])"
+		},
+		{
+			"trigger": "LAST_VALUE",
+			"contents": "LAST_VALUE(${1:expression})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of the last row of the frame"
+		},
+		{
+			"trigger": "LEAD",
+			"contents": "LEAD(${1:expression})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of a later row: LEAD(value[, offset[, default]])"
+		},
+		{
+			"trigger": "NTH_VALUE",
+			"contents": "NTH_VALUE(${1:expression}, ${2:n})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of the n-th row of the frame"
+		},
+		{
+			"trigger": "NTILE",
+			"contents": "NTILE(${1:n})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Bucket number, the partition split into n parts"
+		},
+		{
+			"trigger": "PERCENT_RANK",
+			"contents": "PERCENT_RANK()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Relative rank from 0 to 1"
+		},
+		{
+			"trigger": "RANK",
+			"contents": "RANK()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Rank of the row with gaps after ties"
+		},
+		{
+			"trigger": "ROW_NUMBER",
+			"contents": "ROW_NUMBER()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Number of the row within its partition"
+		},
+		{
+			"trigger": "VALUE_OF",
+			"contents": "VALUE_OF(${1:expression} AT ${2:CURRENT_ROW})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "Value of an expression at a marked row of the window"
+		}
+	]
+}

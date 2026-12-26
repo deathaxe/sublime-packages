@@ -1,0 +1,292 @@
+{
+	// procedures of the sys and mysql schemas
+	"scope": "source.sql & (meta.statement.call | meta.block) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AddGeometryColumn",
+			"contents": "AddGeometryColumn('${1:catalog}', '${2:schema}', '${3:table}', '${4:column}', ${5:srid})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "MariaDB",
+			"details": "Add a spatial column to a table"
+		},
+		{
+			"trigger": "create_synonym_db",
+			"contents": "create_synonym_db('${1:db_name}', '${2:synonym}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Schema of views mirroring another schema"
+		},
+		{
+			"trigger": "DBMS_OUTPUT",
+			"kind": ["namespace", "s", "System Schema"],
+			"annotation": "MariaDB",
+			"details": "Oracle compatible output buffer (Oracle mode)"
+		},
+		{
+			"trigger": "diagnostics",
+			"contents": "diagnostics(${1:120}, ${2:30}, '${3:current}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Collect a diagnostics report"
+		},
+		{
+			"trigger": "DropGeometryColumn",
+			"contents": "DropGeometryColumn('${1:catalog}', '${2:schema}', '${3:table}', '${4:column}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "MariaDB",
+			"details": "Remove a spatial column of a table"
+		},
+		{
+			"trigger": "execute_prepared_stmt",
+			"contents": "execute_prepared_stmt('${1:query}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Prepare and run a statement string"
+		},
+		{
+			"trigger": "GET_LINE",
+			"contents": "GET_LINE(${1:line}, ${2:status})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "MariaDB",
+			"details": "DBMS_OUTPUT: read a buffered line"
+		},
+		{
+			"trigger": "NEW_LINE",
+			"contents": "NEW_LINE()$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "MariaDB",
+			"details": "DBMS_OUTPUT: end the buffered line"
+		},
+		{
+			"trigger": "ps_setup_disable_background_threads",
+			"contents": "ps_setup_disable_background_threads()$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Stop instrumenting background threads"
+		},
+		{
+			"trigger": "ps_setup_disable_consumer",
+			"contents": "ps_setup_disable_consumer('${1:pattern}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Disable matching consumers"
+		},
+		{
+			"trigger": "ps_setup_disable_instrument",
+			"contents": "ps_setup_disable_instrument('${1:pattern}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Disable matching instruments"
+		},
+		{
+			"trigger": "ps_setup_disable_thread",
+			"contents": "ps_setup_disable_thread(${1:connection_id})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Stop instrumenting a connection"
+		},
+		{
+			"trigger": "ps_setup_enable_background_threads",
+			"contents": "ps_setup_enable_background_threads()$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Instrument background threads"
+		},
+		{
+			"trigger": "ps_setup_enable_consumer",
+			"contents": "ps_setup_enable_consumer('${1:pattern}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Enable matching consumers"
+		},
+		{
+			"trigger": "ps_setup_enable_instrument",
+			"contents": "ps_setup_enable_instrument('${1:pattern}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Enable matching instruments"
+		},
+		{
+			"trigger": "ps_setup_enable_thread",
+			"contents": "ps_setup_enable_thread(${1:connection_id})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Instrument a connection"
+		},
+		{
+			"trigger": "ps_setup_reload_saved",
+			"contents": "ps_setup_reload_saved()$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Restore the saved Performance Schema setup"
+		},
+		{
+			"trigger": "ps_setup_reset_to_default",
+			"contents": "ps_setup_reset_to_default(${1:FALSE})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Reset the Performance Schema setup"
+		},
+		{
+			"trigger": "ps_setup_save",
+			"contents": "ps_setup_save(${1:timeout})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Save the Performance Schema setup"
+		},
+		{
+			"trigger": "ps_setup_show_disabled",
+			"contents": "ps_setup_show_disabled(${1:TRUE}, ${2:TRUE})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "List disabled setup"
+		},
+		{
+			"trigger": "ps_setup_show_disabled_consumers",
+			"contents": "ps_setup_show_disabled_consumers()$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "List disabled consumers"
+		},
+		{
+			"trigger": "ps_setup_show_disabled_instruments",
+			"contents": "ps_setup_show_disabled_instruments()$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "List disabled instruments"
+		},
+		{
+			"trigger": "ps_setup_show_enabled",
+			"contents": "ps_setup_show_enabled(${1:TRUE}, ${2:TRUE})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "List enabled setup"
+		},
+		{
+			"trigger": "ps_setup_show_enabled_consumers",
+			"contents": "ps_setup_show_enabled_consumers()$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "List enabled consumers"
+		},
+		{
+			"trigger": "ps_setup_show_enabled_instruments",
+			"contents": "ps_setup_show_enabled_instruments()$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "List enabled instruments"
+		},
+		{
+			"trigger": "ps_statement_avg_latency_histogram",
+			"contents": "ps_statement_avg_latency_histogram()$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Histogram of statement latencies"
+		},
+		{
+			"trigger": "ps_trace_statement_digest",
+			"contents": "ps_trace_statement_digest('${1:digest}', ${2:runtime}, ${3:interval}, ${4:TRUE}, ${5:TRUE})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Trace instrumentation of a statement digest"
+		},
+		{
+			"trigger": "ps_trace_thread",
+			"contents": "ps_trace_thread(${1:thread_id}, '${2:outfile}', ${3:NULL}, ${4:NULL}, ${5:TRUE}, ${6:TRUE}, ${7:FALSE})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Dump the events of a thread to a file"
+		},
+		{
+			"trigger": "ps_truncate_all_tables",
+			"contents": "ps_truncate_all_tables(${1:FALSE})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Truncate all summary tables"
+		},
+		{
+			"trigger": "PUT",
+			"contents": "PUT('${1:text}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "MariaDB",
+			"details": "DBMS_OUTPUT: buffer a part of a line"
+		},
+		{
+			"trigger": "PUT_LINE",
+			"contents": "PUT_LINE('${1:text}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "MariaDB",
+			"details": "DBMS_OUTPUT: buffer a line"
+		},
+		{
+			"trigger": "sp_firewall_group_delist",
+			"contents": "sp_firewall_group_delist('${1:group}', '${2:user@host}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "mysql",
+			"details": "Remove an account from a firewall group"
+		},
+		{
+			"trigger": "sp_firewall_group_enlist",
+			"contents": "sp_firewall_group_enlist('${1:group}', '${2:user@host}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "mysql",
+			"details": "Add an account to a firewall group"
+		},
+		{
+			"trigger": "sp_migrate_firewall_user_to_group",
+			"contents": "sp_migrate_firewall_user_to_group('${1:user@host}', '${2:group}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "mysql",
+			"details": "Convert an account profile into a group profile"
+		},
+		{
+			"trigger": "sp_reload_firewall_group_rules",
+			"contents": "sp_reload_firewall_group_rules('${1:group}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "mysql",
+			"details": "Reload the rules of a firewall group"
+		},
+		{
+			"trigger": "sp_reload_firewall_rules",
+			"contents": "sp_reload_firewall_rules('${1:user@host}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "mysql",
+			"details": "Reload account profiles of the firewall (deprecated)"
+		},
+		{
+			"trigger": "sp_set_firewall_group_mode",
+			"contents": "sp_set_firewall_group_mode('${1:group}', '${2:mode}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "mysql",
+			"details": "Set the mode of a firewall group"
+		},
+		{
+			"trigger": "sp_set_firewall_group_mode_and_user",
+			"contents": "sp_set_firewall_group_mode_and_user('${1:group}', '${2:mode}', '${3:user@host}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "mysql",
+			"details": "Set mode and training account of a group"
+		},
+		{
+			"trigger": "sp_set_firewall_mode",
+			"contents": "sp_set_firewall_mode('${1:user@host}', '${2:mode}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "mysql",
+			"details": "Set the mode of an account profile (deprecated)"
+		},
+		{
+			"trigger": "statement_performance_analyzer",
+			"contents": "statement_performance_analyzer('${1:action}', '${2:table}', '${3:views}')$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Report statements between two snapshots"
+		},
+		{
+			"trigger": "table_exists",
+			"contents": "table_exists('${1:db}', '${2:table}', ${3:@exists})$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "sys",
+			"details": "Type of a table if it exists"
+		}
+	]
+}

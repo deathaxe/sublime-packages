@@ -1,0 +1,31 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "information_schema",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Metadata of databases, tables and other objects"
+		},
+		{
+			"trigger": "mysql",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Grant tables and other system tables"
+		},
+		{
+			"trigger": "ndbinfo",
+			"kind": ["namespace", "s", "System Schema"],
+			"annotation": "MySQL",
+			"details": "Information tables of NDB Cluster"
+		},
+		{
+			"trigger": "performance_schema",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Instrumentation of server execution"
+		},
+		{
+			"trigger": "sys",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Readable views on Performance Schema data"
+		}
+	]
+}

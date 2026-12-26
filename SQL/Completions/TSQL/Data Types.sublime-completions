@@ -1,0 +1,300 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.declare | meta.statement.execute | meta.function-call.arguments | meta.function.parameters | meta.function.return-value | meta.statement.select meta.group) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "BIGINT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "8 byte integer"
+		},
+		{
+			"trigger": "BINARY",
+			"contents": "BINARY(${1:16})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "fixed length binary data"
+		},
+		{
+			"trigger": "BINARY VARYING",
+			"contents": "BINARY VARYING(${1:50})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of VARBINARY"
+		},
+		{
+			"trigger": "BIT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "integer 0, 1 or NULL"
+		},
+		{
+			"trigger": "CHAR",
+			"contents": "CHAR(${1:10})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "fixed length non-Unicode string"
+		},
+		{
+			"trigger": "CHAR VARYING",
+			"contents": "CHAR VARYING(${1:50})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of VARCHAR"
+		},
+		{
+			"trigger": "CHARACTER",
+			"contents": "CHARACTER(${1:10})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of CHAR"
+		},
+		{
+			"trigger": "CHARACTER VARYING",
+			"contents": "CHARACTER VARYING(${1:50})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of VARCHAR"
+		},
+		{
+			"trigger": "CURSOR",
+			"kind": ["type", "t", "Data Type"],
+			"details": "reference to a cursor (variables, output parameters)"
+		},
+		{
+			"trigger": "DATE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "date without time"
+		},
+		{
+			"trigger": "DATETIME",
+			"kind": ["type", "t", "Data Type"],
+			"details": "date and time, 3.33 ms precision"
+		},
+		{
+			"trigger": "DATETIME2",
+			"kind": ["type", "t", "Data Type"],
+			"details": "date and time, up to 100 ns precision"
+		},
+		{
+			"trigger": "DATETIMEOFFSET",
+			"kind": ["type", "t", "Data Type"],
+			"details": "date and time with time zone offset"
+		},
+		{
+			"trigger": "DEC",
+			"contents": "DEC(${1:18}, ${2:2})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of DECIMAL"
+		},
+		{
+			"trigger": "DECIMAL",
+			"contents": "DECIMAL(${1:18}, ${2:2})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "exact number with precision and scale"
+		},
+		{
+			"trigger": "DOUBLE PRECISION",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of FLOAT(53)"
+		},
+		{
+			"trigger": "FLOAT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "approximate number"
+		},
+		{
+			"trigger": "GEOGRAPHY",
+			"kind": ["type", "t", "Data Type"],
+			"details": "ellipsoidal (round earth) spatial data"
+		},
+		{
+			"trigger": "GEOMETRY",
+			"kind": ["type", "t", "Data Type"],
+			"details": "planar spatial data"
+		},
+		{
+			"trigger": "HIERARCHYID",
+			"kind": ["type", "t", "Data Type"],
+			"details": "position in a tree"
+		},
+		{
+			"trigger": "IMAGE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "deprecated",
+			"details": "large binary data (deprecated)"
+		},
+		{
+			"trigger": "INT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "4 byte integer"
+		},
+		{
+			"trigger": "INTEGER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of INT"
+		},
+		{
+			"trigger": "MONEY",
+			"kind": ["type", "t", "Data Type"],
+			"details": "8 byte currency amount"
+		},
+		{
+			"trigger": "NATIONAL CHAR",
+			"contents": "NATIONAL CHAR(${1:10})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of NCHAR"
+		},
+		{
+			"trigger": "NATIONAL CHAR VARYING",
+			"contents": "NATIONAL CHAR VARYING(${1:50})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of NVARCHAR"
+		},
+		{
+			"trigger": "NATIONAL CHARACTER",
+			"contents": "NATIONAL CHARACTER(${1:10})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of NCHAR"
+		},
+		{
+			"trigger": "NATIONAL CHARACTER VARYING",
+			"contents": "NATIONAL CHARACTER VARYING(${1:50})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of NVARCHAR"
+		},
+		{
+			"trigger": "NATIONAL TEXT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "synonym",
+			"details": "synonym of NTEXT"
+		},
+		{
+			"trigger": "NCHAR",
+			"contents": "NCHAR(${1:10})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "fixed length Unicode string"
+		},
+		{
+			"trigger": "NTEXT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "deprecated",
+			"details": "large Unicode text (deprecated)"
+		},
+		{
+			"trigger": "NUMERIC",
+			"contents": "NUMERIC(${1:18}, ${2:2})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "exact number with precision and scale"
+		},
+		{
+			"trigger": "NVARCHAR",
+			"contents": "NVARCHAR(${1:50})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "variable length Unicode string"
+		},
+		{
+			"trigger": "NVARCHAR(MAX)",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Unicode string up to 2 GB"
+		},
+		{
+			"trigger": "REAL",
+			"kind": ["type", "t", "Data Type"],
+			"details": "approximate number, FLOAT(24)"
+		},
+		{
+			"trigger": "ROWVERSION",
+			"kind": ["type", "t", "Data Type"],
+			"details": "automatically changing binary number of a row"
+		},
+		{
+			"trigger": "SMALLDATETIME",
+			"kind": ["type", "t", "Data Type"],
+			"details": "date and time, minute precision"
+		},
+		{
+			"trigger": "SMALLINT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "2 byte integer"
+		},
+		{
+			"trigger": "SMALLMONEY",
+			"kind": ["type", "t", "Data Type"],
+			"details": "4 byte currency amount"
+		},
+		{
+			"trigger": "SQL_VARIANT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "value of various data types"
+		},
+		{
+			"trigger": "SYSNAME",
+			"kind": ["type", "t", "Data Type"],
+			"details": "type of object names, nvarchar(128)"
+		},
+		{
+			"trigger": "TABLE",
+			"contents": "TABLE (\n\t${1:column} ${2:type}\n)$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "table variable or table valued return"
+		},
+		{
+			"trigger": "TEXT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "deprecated",
+			"details": "large non-Unicode text (deprecated)"
+		},
+		{
+			"trigger": "TIMESTAMP",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "deprecated",
+			"details": "synonym of ROWVERSION (deprecated)"
+		},
+		{
+			"trigger": "TINYINT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "1 byte integer 0..255"
+		},
+		{
+			"trigger": "UNIQUEIDENTIFIER",
+			"kind": ["type", "t", "Data Type"],
+			"details": "GUID"
+		},
+		{
+			"trigger": "VARBINARY",
+			"contents": "VARBINARY(${1:50})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "variable length binary data"
+		},
+		{
+			"trigger": "VARBINARY(MAX)",
+			"kind": ["type", "t", "Data Type"],
+			"details": "binary data up to 2 GB"
+		},
+		{
+			"trigger": "VARCHAR",
+			"contents": "VARCHAR(${1:50})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "variable length non-Unicode string"
+		},
+		{
+			"trigger": "VARCHAR(MAX)",
+			"kind": ["type", "t", "Data Type"],
+			"details": "string up to 2 GB"
+		},
+		{
+			"trigger": "VECTOR",
+			"contents": "VECTOR(${1:1536})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "vector of floating point numbers"
+		},
+		{
+			"trigger": "XML",
+			"kind": ["type", "t", "Data Type"],
+			"details": "XML document or fragment"
+		}
+	]
+}

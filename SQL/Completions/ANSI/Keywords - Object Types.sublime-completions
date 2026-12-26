@@ -1,0 +1,162 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.declare | meta.statement.grant | meta.statement.revoke | meta.statement.set) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ASSERTION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Integrity constraint of a schema"
+		},
+		{
+			"trigger": "ATTRIBUTE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Attribute of a structured type"
+		},
+		{
+			"trigger": "CAST",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "User-defined cast between two types"
+		},
+		{
+			"trigger": "CHARACTER SET",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Named set of characters and their encoding"
+		},
+		{
+			"trigger": "CONSTRUCTOR METHOD",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Method creating values of a structured type"
+		},
+		{
+			"trigger": "DOMAIN",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Named data type with default and constraints"
+		},
+		{
+			"trigger": "FUNCTION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "SQL-invoked function"
+		},
+		{
+			"trigger": "GLOBAL TEMPORARY TABLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Table whose rows are private to a session"
+		},
+		{
+			"trigger": "INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"annotation": "extension",
+			"details": "Index of a table (not part of ISO SQL)"
+		},
+		{
+			"trigger": "INSTANCE METHOD",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Method called on a value of a type"
+		},
+		{
+			"trigger": "LOCAL TEMPORARY TABLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Temporary table private to a module"
+		},
+		{
+			"trigger": "METHOD",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Method of a user-defined type"
+		},
+		{
+			"trigger": "ORDERING",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "How values of a user-defined type compare"
+		},
+		{
+			"trigger": "ORDERING FOR",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Ordering of a user-defined type"
+		},
+		{
+			"trigger": "PROCEDURE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Stored procedure"
+		},
+		{
+			"trigger": "PROPERTY GRAPH",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Graph view of vertex and edge tables"
+		},
+		{
+			"trigger": "RECURSIVE VIEW",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "View which refers to itself"
+		},
+		{
+			"trigger": "ROLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Named set of privileges"
+		},
+		{
+			"trigger": "ROUTINE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Function or procedure"
+		},
+		{
+			"trigger": "SCHEMA",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Namespace of database objects"
+		},
+		{
+			"trigger": "SEQUENCE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Generator of numbers"
+		},
+		{
+			"trigger": "SPECIFIC",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Routine designated by its specific name"
+		},
+		{
+			"trigger": "STATIC METHOD",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Method called on a type"
+		},
+		{
+			"trigger": "TRANSFORM",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Conversion between a user-defined and a host type"
+		},
+		{
+			"trigger": "TRANSFORM FOR",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Transforms of a user-defined type"
+		},
+		{
+			"trigger": "TRANSFORMS",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Conversions between a user-defined and a host type"
+		},
+		{
+			"trigger": "TRANSLATION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Transliteration between character sets"
+		},
+		{
+			"trigger": "TRIGGER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Action run on changes of a table"
+		},
+		{
+			"trigger": "TYPE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "User-defined type"
+		},
+		{
+			"trigger": "UNIQUE INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"annotation": "extension",
+			"details": "Index rejecting duplicate keys (not part of ISO SQL)"
+		},
+		{
+			"trigger": "VIEW",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Named query"
+		}
+	]
+}

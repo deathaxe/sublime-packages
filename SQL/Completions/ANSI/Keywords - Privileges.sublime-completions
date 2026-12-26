@@ -1,0 +1,85 @@
+{
+	"scope": "source.sql.ansi & (meta.statement.grant | meta.statement.revoke | meta.statement.create) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Role administrator of CREATE ROLE ... WITH ADMIN"
+		},
+		{
+			"trigger": "ADMIN OPTION FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Revoke only the right to grant the role"
+		},
+		{
+			"trigger": "ALL PRIVILEGES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All privileges on the object"
+		},
+		{
+			"trigger": "GRANT OPTION FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Revoke only the right to grant"
+		},
+		{
+			"trigger": "GRANTED BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Grantor: CURRENT_USER or CURRENT_ROLE"
+		},
+		{
+			"trigger": "HIERARCHY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "HIERARCHY OPTION"
+		},
+		{
+			"trigger": "HIERARCHY OPTION FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Revoke only the hierarchy option"
+		},
+		{
+			"trigger": "OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "WITH GRANT, HIERARCHY or ADMIN OPTION"
+		},
+		{
+			"trigger": "PRIVILEGES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ALL PRIVILEGES"
+		},
+		{
+			"trigger": "PUBLIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All users"
+		},
+		{
+			"trigger": "UNDER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Privilege to create subtypes and subtables"
+		},
+		{
+			"trigger": "USAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Privilege to use a domain, type, sequence, ..."
+		},
+		{
+			"trigger": "WITH ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Administrator of a new role"
+		},
+		{
+			"trigger": "WITH ADMIN OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Grantee may grant the role"
+		},
+		{
+			"trigger": "WITH GRANT OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Grantee may grant the privilege"
+		},
+		{
+			"trigger": "WITH HIERARCHY OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Privilege includes the subtables"
+		}
+	]
+}

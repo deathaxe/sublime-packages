@@ -1,0 +1,187 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ASYMKEY_ID",
+			"contents": "ASYMKEY_ID(${1:'key_name'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "id of an asymmetric key"
+		},
+		{
+			"trigger": "ASYMKEYPROPERTY",
+			"contents": "ASYMKEYPROPERTY(${1:key_id}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "property of an asymmetric key"
+		},
+		{
+			"trigger": "CERT_ID",
+			"contents": "CERT_ID(${1:'certificate_name'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "id of a certificate"
+		},
+		{
+			"trigger": "CERTENCODED",
+			"contents": "CERTENCODED(${1:certificate_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "public part of a certificate as binary"
+		},
+		{
+			"trigger": "CERTPRIVATEKEY",
+			"contents": "CERTPRIVATEKEY(${1:certificate_id}, ${2:'password'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "private key of a certificate as binary"
+		},
+		{
+			"trigger": "CERTPROPERTY",
+			"contents": "CERTPROPERTY(${1:certificate_id}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "property of a certificate"
+		},
+		{
+			"trigger": "CRYPT_GEN_RANDOM",
+			"contents": "CRYPT_GEN_RANDOM(${1:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "cryptographic random bytes ([, seed])"
+		},
+		{
+			"trigger": "DECRYPTBYASYMKEY",
+			"contents": "DECRYPTBYASYMKEY(${1:key_id}, ${2:ciphertext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "data decrypted with an asymmetric key"
+		},
+		{
+			"trigger": "DECRYPTBYCERT",
+			"contents": "DECRYPTBYCERT(${1:certificate_id}, ${2:ciphertext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "data decrypted with a certificate"
+		},
+		{
+			"trigger": "DECRYPTBYKEY",
+			"contents": "DECRYPTBYKEY(${1:ciphertext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "data decrypted with an open symmetric key"
+		},
+		{
+			"trigger": "DECRYPTBYKEYAUTOASYMKEY",
+			"contents": "DECRYPTBYKEYAUTOASYMKEY(${1:key_id}, ${2:password}, ${3:ciphertext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "decrypt, opening the key automatically"
+		},
+		{
+			"trigger": "DECRYPTBYKEYAUTOCERT",
+			"contents": "DECRYPTBYKEYAUTOCERT(${1:certificate_id}, ${2:password}, ${3:ciphertext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "decrypt, opening the key automatically"
+		},
+		{
+			"trigger": "DECRYPTBYPASSPHRASE",
+			"contents": "DECRYPTBYPASSPHRASE(${1:passphrase}, ${2:ciphertext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "data decrypted with a passphrase"
+		},
+		{
+			"trigger": "ENCRYPTBYASYMKEY",
+			"contents": "ENCRYPTBYASYMKEY(${1:key_id}, ${2:plaintext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "data encrypted with an asymmetric key"
+		},
+		{
+			"trigger": "ENCRYPTBYCERT",
+			"contents": "ENCRYPTBYCERT(${1:certificate_id}, ${2:cleartext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "data encrypted with a certificate"
+		},
+		{
+			"trigger": "ENCRYPTBYKEY",
+			"contents": "ENCRYPTBYKEY(${1:key_guid}, ${2:cleartext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "data encrypted with a symmetric key"
+		},
+		{
+			"trigger": "ENCRYPTBYPASSPHRASE",
+			"contents": "ENCRYPTBYPASSPHRASE(${1:passphrase}, ${2:cleartext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "data encrypted with a passphrase"
+		},
+		{
+			"trigger": "HASHBYTES",
+			"contents": "HASHBYTES(${1:'SHA2_256'}, ${2:input})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "hash value of the input"
+		},
+		{
+			"trigger": "KEY_GUID",
+			"contents": "KEY_GUID(${1:'key_name'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "GUID of a symmetric key"
+		},
+		{
+			"trigger": "KEY_ID",
+			"contents": "KEY_ID(${1:'key_name'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "id of a symmetric key"
+		},
+		{
+			"trigger": "KEY_NAME",
+			"contents": "KEY_NAME(${1:ciphertext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "name of the key that encrypted data"
+		},
+		{
+			"trigger": "SIGNBYASYMKEY",
+			"contents": "SIGNBYASYMKEY(${1:key_id}, ${2:plaintext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "signature by an asymmetric key"
+		},
+		{
+			"trigger": "SIGNBYCERT",
+			"contents": "SIGNBYCERT(${1:certificate_id}, ${2:cleartext})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "signature by a certificate"
+		},
+		{
+			"trigger": "SYMKEYPROPERTY",
+			"contents": "SYMKEYPROPERTY(${1:key_id}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "property of a symmetric key"
+		},
+		{
+			"trigger": "VERIFYSIGNEDBYASYMKEY",
+			"contents": "VERIFYSIGNEDBYASYMKEY(${1:key_id}, ${2:text}, ${3:signature})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "1 if the signature is valid"
+		},
+		{
+			"trigger": "VERIFYSIGNEDBYCERT",
+			"contents": "VERIFYSIGNEDBYCERT(${1:certificate_id}, ${2:data}, ${3:signature})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cryptographic",
+			"details": "1 if the signature is valid"
+		}
+	]
+}

@@ -1,0 +1,158 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.create | meta.statement.alter | meta.statement.drop) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADD EDGE TABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Add edge tables to a graph"
+		},
+		{
+			"trigger": "ADD LABEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Add a label to an element table"
+		},
+		{
+			"trigger": "ADD PROPERTIES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Add properties to a label"
+		},
+		{
+			"trigger": "ADD VERTEX TABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Add vertex tables to a graph"
+		},
+		{
+			"trigger": "ALL COLUMNS EXCEPT",
+			"contents": "ALL COLUMNS EXCEPT (${1:columns})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All columns but the listed ones"
+		},
+		{
+			"trigger": "ALTER EDGE TABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Change labels of an edge table"
+		},
+		{
+			"trigger": "ALTER VERTEX TABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Change labels of a vertex table"
+		},
+		{
+			"trigger": "DEFAULT LABEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Label named like the table"
+		},
+		{
+			"trigger": "DESTINATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Destination vertex of edges"
+		},
+		{
+			"trigger": "DESTINATION KEY",
+			"contents": "DESTINATION KEY (${1:columns}) REFERENCES ${2:vertex} (${3:columns})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Columns referring to the destination vertex"
+		},
+		{
+			"trigger": "DROP EDGE TABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Remove edge tables from a graph"
+		},
+		{
+			"trigger": "DROP LABEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Remove a label from an element table"
+		},
+		{
+			"trigger": "DROP PROPERTIES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Remove properties from a label"
+		},
+		{
+			"trigger": "DROP VERTEX TABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Remove vertex tables from a graph"
+		},
+		{
+			"trigger": "EDGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Edge of a graph"
+		},
+		{
+			"trigger": "EDGE TABLES",
+			"contents": "EDGE TABLES (\n\t${1:table}$0\n)",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Tables of the edges"
+		},
+		{
+			"trigger": "LABEL",
+			"contents": "LABEL ${1:name}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Label of graph elements"
+		},
+		{
+			"trigger": "NO PROPERTIES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Element without properties"
+		},
+		{
+			"trigger": "NODE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Vertex of a graph"
+		},
+		{
+			"trigger": "NODE TABLES",
+			"contents": "NODE TABLES (\n\t${1:table}$0\n)",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Tables of the vertices"
+		},
+		{
+			"trigger": "PROPERTIES",
+			"contents": "PROPERTIES (${1:columns})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Columns visible as properties"
+		},
+		{
+			"trigger": "PROPERTIES ALL COLUMNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All columns are properties"
+		},
+		{
+			"trigger": "PROPERTIES ARE ALL COLUMNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All columns are properties"
+		},
+		{
+			"trigger": "PROPERTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "PROPERTY GRAPH"
+		},
+		{
+			"trigger": "RELATIONSHIP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Edge of a graph"
+		},
+		{
+			"trigger": "RELATIONSHIP TABLES",
+			"contents": "RELATIONSHIP TABLES (\n\t${1:table}$0\n)",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Tables of the edges"
+		},
+		{
+			"trigger": "SOURCE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Source vertex of edges"
+		},
+		{
+			"trigger": "SOURCE KEY",
+			"contents": "SOURCE KEY (${1:columns}) REFERENCES ${2:vertex} (${3:columns})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Columns referring to the source vertex"
+		},
+		{
+			"trigger": "TABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Element tables of a graph"
+		}
+	]
+}

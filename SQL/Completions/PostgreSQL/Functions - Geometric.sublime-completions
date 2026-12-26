@@ -1,0 +1,153 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "area",
+			"contents": "area(${1:object})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "area of a box, path or circle"
+		},
+		{
+			"trigger": "bound_box",
+			"contents": "bound_box(${1:box1}, ${2:box2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "smallest box containing both boxes"
+		},
+		{
+			"trigger": "box",
+			"contents": "box(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "box from corner points, circle, polygon or point"
+		},
+		{
+			"trigger": "center",
+			"contents": "center(${1:object})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "center point of a box or circle"
+		},
+		{
+			"trigger": "circle",
+			"contents": "circle(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "circle from center and radius, box or polygon"
+		},
+		{
+			"trigger": "diagonal",
+			"contents": "diagonal(${1:box})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "diagonal of a box as lseg"
+		},
+		{
+			"trigger": "diameter",
+			"contents": "diameter(${1:circle})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "diameter of a circle"
+		},
+		{
+			"trigger": "height",
+			"contents": "height(${1:box})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "vertical size of a box"
+		},
+		{
+			"trigger": "isclosed",
+			"contents": "isclosed(${1:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "whether the path is closed"
+		},
+		{
+			"trigger": "isopen",
+			"contents": "isopen(${1:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "whether the path is open"
+		},
+		{
+			"trigger": "line",
+			"contents": "line(${1:point1}, ${2:point2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "line through two points"
+		},
+		{
+			"trigger": "lseg",
+			"contents": "lseg(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "line segment from two points or a box diagonal"
+		},
+		{
+			"trigger": "npoints",
+			"contents": "npoints(${1:object})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "number of points of a path or polygon"
+		},
+		{
+			"trigger": "path",
+			"contents": "path(${1:polygon})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "closed path of a polygon"
+		},
+		{
+			"trigger": "pclose",
+			"contents": "pclose(${1:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "path converted to a closed one"
+		},
+		{
+			"trigger": "point",
+			"contents": "point(${1:x}, ${2:y})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "point from coordinates or center of a geometric object"
+		},
+		{
+			"trigger": "polygon",
+			"contents": "polygon(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "polygon from box, path or circle"
+		},
+		{
+			"trigger": "popen",
+			"contents": "popen(${1:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "path converted to an open one"
+		},
+		{
+			"trigger": "radius",
+			"contents": "radius(${1:circle})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "radius of a circle"
+		},
+		{
+			"trigger": "slope",
+			"contents": "slope(${1:point1}, ${2:point2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "slope of the line through two points"
+		},
+		{
+			"trigger": "width",
+			"contents": "width(${1:box})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "geometric",
+			"details": "horizontal size of a box"
+		}
+	]
+}

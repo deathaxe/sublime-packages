@@ -1,0 +1,145 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "asynchronous_connection_failover_add_managed",
+			"contents": "asynchronous_connection_failover_add_managed(${1:channel}, ${2:managed_type}, ${3:managed_name}, ${4:host}, ${5:port}, ${6:network_namespace}, ${7:primary_weight}, ${8:secondary_weight})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Add a managed group of sources"
+		},
+		{
+			"trigger": "asynchronous_connection_failover_add_source",
+			"contents": "asynchronous_connection_failover_add_source(${1:channel}, ${2:host}, ${3:port}, ${4:network_namespace}, ${5:weight})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Add a source to the failover list"
+		},
+		{
+			"trigger": "asynchronous_connection_failover_delete_managed",
+			"contents": "asynchronous_connection_failover_delete_managed(${1:channel}, ${2:managed_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Remove a managed group of sources"
+		},
+		{
+			"trigger": "asynchronous_connection_failover_delete_source",
+			"contents": "asynchronous_connection_failover_delete_source(${1:channel}, ${2:host}, ${3:port}, ${4:network_namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Remove a source from the failover list"
+		},
+		{
+			"trigger": "asynchronous_connection_failover_reset",
+			"contents": "asynchronous_connection_failover_reset()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Remove all asynchronous failover settings"
+		},
+		{
+			"trigger": "group_replication_disable_member_action",
+			"contents": "group_replication_disable_member_action(${1:name}, ${2:event})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Disable a member action"
+		},
+		{
+			"trigger": "group_replication_enable_member_action",
+			"contents": "group_replication_enable_member_action(${1:name}, ${2:event})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Enable a member action"
+		},
+		{
+			"trigger": "group_replication_get_communication_protocol",
+			"contents": "group_replication_get_communication_protocol()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Group communication protocol version"
+		},
+		{
+			"trigger": "group_replication_get_write_concurrency",
+			"contents": "group_replication_get_write_concurrency()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Maximum parallel consensus instances"
+		},
+		{
+			"trigger": "group_replication_reset_member_actions",
+			"contents": "group_replication_reset_member_actions()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Restore default member actions"
+		},
+		{
+			"trigger": "group_replication_set_as_primary",
+			"contents": "group_replication_set_as_primary(${1:member_uuid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Make a member the primary; [, timeout]"
+		},
+		{
+			"trigger": "group_replication_set_communication_protocol",
+			"contents": "group_replication_set_communication_protocol(${1:version})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Set the group communication protocol"
+		},
+		{
+			"trigger": "group_replication_set_write_concurrency",
+			"contents": "group_replication_set_write_concurrency(${1:instances})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Set maximum parallel consensus instances"
+		},
+		{
+			"trigger": "group_replication_switch_to_multi_primary_mode",
+			"contents": "group_replication_switch_to_multi_primary_mode()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Switch the group to multi primary mode"
+		},
+		{
+			"trigger": "group_replication_switch_to_single_primary_mode",
+			"contents": "group_replication_switch_to_single_primary_mode()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Switch to single primary; [member_uuid]"
+		},
+		{
+			"trigger": "GTID_SUBSET",
+			"contents": "GTID_SUBSET(${1:set1}, ${2:set2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "1 if all GTIDs of set1 are in set2"
+		},
+		{
+			"trigger": "GTID_SUBTRACT",
+			"contents": "GTID_SUBTRACT(${1:set1}, ${2:set2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "GTIDs of set1 not in set2"
+		},
+		{
+			"trigger": "MASTER_POS_WAIT",
+			"contents": "MASTER_POS_WAIT(${1:log_name}, ${2:log_pos})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Old name of SOURCE_POS_WAIT(); [, timeout[, channel]]"
+		},
+		{
+			"trigger": "SOURCE_POS_WAIT",
+			"contents": "SOURCE_POS_WAIT(${1:log_name}, ${2:log_pos})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Wait until the replica reaches a position; [, timeout[, channel]]"
+		},
+		{
+			"trigger": "WAIT_FOR_EXECUTED_GTID_SET",
+			"contents": "WAIT_FOR_EXECUTED_GTID_SET(${1:gtid_set})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "replication",
+			"details": "Wait until GTIDs are executed; [, timeout]"
+		}
+	]
+}

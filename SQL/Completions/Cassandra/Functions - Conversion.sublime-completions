@@ -1,0 +1,320 @@
+{
+	"scope": "source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ascii_as_blob",
+			"contents": "ascii_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the ascii value as blob"
+		},
+		{
+			"trigger": "bigint_as_blob",
+			"contents": "bigint_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the bigint value as blob"
+		},
+		{
+			"trigger": "blob_as_ascii",
+			"contents": "blob_as_ascii(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as ascii"
+		},
+		{
+			"trigger": "blob_as_bigint",
+			"contents": "blob_as_bigint(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as bigint"
+		},
+		{
+			"trigger": "blob_as_boolean",
+			"contents": "blob_as_boolean(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as boolean"
+		},
+		{
+			"trigger": "blob_as_counter",
+			"contents": "blob_as_counter(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as counter"
+		},
+		{
+			"trigger": "blob_as_date",
+			"contents": "blob_as_date(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as date"
+		},
+		{
+			"trigger": "blob_as_decimal",
+			"contents": "blob_as_decimal(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as decimal"
+		},
+		{
+			"trigger": "blob_as_double",
+			"contents": "blob_as_double(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as double"
+		},
+		{
+			"trigger": "blob_as_duration",
+			"contents": "blob_as_duration(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as duration"
+		},
+		{
+			"trigger": "blob_as_float",
+			"contents": "blob_as_float(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as float"
+		},
+		{
+			"trigger": "blob_as_inet",
+			"contents": "blob_as_inet(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as inet"
+		},
+		{
+			"trigger": "blob_as_int",
+			"contents": "blob_as_int(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as int"
+		},
+		{
+			"trigger": "blob_as_smallint",
+			"contents": "blob_as_smallint(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as smallint"
+		},
+		{
+			"trigger": "blob_as_text",
+			"contents": "blob_as_text(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as text"
+		},
+		{
+			"trigger": "blob_as_time",
+			"contents": "blob_as_time(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as time"
+		},
+		{
+			"trigger": "blob_as_timestamp",
+			"contents": "blob_as_timestamp(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as timestamp"
+		},
+		{
+			"trigger": "blob_as_timeuuid",
+			"contents": "blob_as_timeuuid(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as timeuuid"
+		},
+		{
+			"trigger": "blob_as_tinyint",
+			"contents": "blob_as_tinyint(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as tinyint"
+		},
+		{
+			"trigger": "blob_as_uuid",
+			"contents": "blob_as_uuid(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as uuid"
+		},
+		{
+			"trigger": "blob_as_varchar",
+			"contents": "blob_as_varchar(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as varchar"
+		},
+		{
+			"trigger": "blob_as_varint",
+			"contents": "blob_as_varint(${1:blob})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of a blob read as varint"
+		},
+		{
+			"trigger": "boolean_as_blob",
+			"contents": "boolean_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the boolean value as blob"
+		},
+		{
+			"trigger": "CAST",
+			"contents": "CAST(${1:column} AS ${2:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "Convert a selected value to another native type"
+		},
+		{
+			"trigger": "counter_as_blob",
+			"contents": "counter_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the counter value as blob"
+		},
+		{
+			"trigger": "date_as_blob",
+			"contents": "date_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the date value as blob"
+		},
+		{
+			"trigger": "decimal_as_blob",
+			"contents": "decimal_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the decimal value as blob"
+		},
+		{
+			"trigger": "double_as_blob",
+			"contents": "double_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the double value as blob"
+		},
+		{
+			"trigger": "duration_as_blob",
+			"contents": "duration_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the duration value as blob"
+		},
+		{
+			"trigger": "float_as_blob",
+			"contents": "float_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the float value as blob"
+		},
+		{
+			"trigger": "from_json",
+			"contents": "from_json(${1:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Value of a JSON string, in INSERT and UPDATE"
+		},
+		{
+			"trigger": "fromJson",
+			"contents": "fromJson(${1:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Old name of from_json"
+		},
+		{
+			"trigger": "inet_as_blob",
+			"contents": "inet_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the inet value as blob"
+		},
+		{
+			"trigger": "int_as_blob",
+			"contents": "int_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the int value as blob"
+		},
+		{
+			"trigger": "smallint_as_blob",
+			"contents": "smallint_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the smallint value as blob"
+		},
+		{
+			"trigger": "text_as_blob",
+			"contents": "text_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the text value as blob"
+		},
+		{
+			"trigger": "time_as_blob",
+			"contents": "time_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the time value as blob"
+		},
+		{
+			"trigger": "timestamp_as_blob",
+			"contents": "timestamp_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the timestamp value as blob"
+		},
+		{
+			"trigger": "timeuuid_as_blob",
+			"contents": "timeuuid_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the timeuuid value as blob"
+		},
+		{
+			"trigger": "tinyint_as_blob",
+			"contents": "tinyint_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the tinyint value as blob"
+		},
+		{
+			"trigger": "to_json",
+			"contents": "to_json(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON string of a value"
+		},
+		{
+			"trigger": "toJson",
+			"contents": "toJson(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Old name of to_json"
+		},
+		{
+			"trigger": "uuid_as_blob",
+			"contents": "uuid_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the uuid value as blob"
+		},
+		{
+			"trigger": "varchar_as_blob",
+			"contents": "varchar_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the varchar value as blob"
+		},
+		{
+			"trigger": "varint_as_blob",
+			"contents": "varint_as_blob(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "blob",
+			"details": "Bytes of the varint value as blob"
+		}
+	]
+}

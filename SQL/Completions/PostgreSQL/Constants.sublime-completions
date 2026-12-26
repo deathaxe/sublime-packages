@@ -1,0 +1,35 @@
+{
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "FALSE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "boolean false"
+		},
+		{
+			"trigger": "NONE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "no role, no operand or no value"
+		},
+		{
+			"trigger": "NULL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "missing or unknown value"
+		},
+		{
+			"trigger": "OFF",
+			"kind": ["variable", "c", "Constant"],
+			"details": "boolean or parameter value off"
+		},
+		{
+			"trigger": "TRUE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "boolean true"
+		},
+		{
+			"trigger": "UNKNOWN",
+			"kind": ["variable", "c", "Constant"],
+			"details": "third truth value, the boolean NULL"
+		}
+	]
+}

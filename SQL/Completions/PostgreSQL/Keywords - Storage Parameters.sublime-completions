@@ -1,0 +1,372 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql & (meta.table | meta.index | meta.view | meta.tablespace) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "autosummarize",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "BRIN: summarize ranges automatically"
+		},
+		{
+			"trigger": "autovacuum_analyze_scale_factor",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "table fraction added to the analyze threshold"
+		},
+		{
+			"trigger": "autovacuum_analyze_threshold",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "changed rows triggering an analyze"
+		},
+		{
+			"trigger": "autovacuum_enabled",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "autovacuum of the table"
+		},
+		{
+			"trigger": "autovacuum_freeze_max_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "transaction age forcing a vacuum"
+		},
+		{
+			"trigger": "autovacuum_freeze_min_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "age at which row versions are frozen"
+		},
+		{
+			"trigger": "autovacuum_freeze_table_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "age making vacuum aggressive"
+		},
+		{
+			"trigger": "autovacuum_multixact_freeze_max_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "multixact age forcing a vacuum"
+		},
+		{
+			"trigger": "autovacuum_multixact_freeze_min_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "multixact age at which to freeze"
+		},
+		{
+			"trigger": "autovacuum_multixact_freeze_table_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "multixact age of aggressive vacuums"
+		},
+		{
+			"trigger": "autovacuum_parallel_workers",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "parallel autovacuum workers of the table"
+		},
+		{
+			"trigger": "autovacuum_vacuum_cost_delay",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "cost delay of autovacuum"
+		},
+		{
+			"trigger": "autovacuum_vacuum_cost_limit",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "cost limit of autovacuum"
+		},
+		{
+			"trigger": "autovacuum_vacuum_insert_scale_factor",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "fraction added to the insert threshold"
+		},
+		{
+			"trigger": "autovacuum_vacuum_insert_threshold",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "inserted rows triggering a vacuum"
+		},
+		{
+			"trigger": "autovacuum_vacuum_max_threshold",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "upper limit of the vacuum threshold"
+		},
+		{
+			"trigger": "autovacuum_vacuum_scale_factor",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "table fraction added to the vacuum threshold"
+		},
+		{
+			"trigger": "autovacuum_vacuum_threshold",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "changed rows triggering a vacuum"
+		},
+		{
+			"trigger": "buffering",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "GiST: buffered index build"
+		},
+		{
+			"trigger": "check_option",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "view: local or cascaded check option"
+		},
+		{
+			"trigger": "deduplicate_items",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "B-tree: merge duplicate keys"
+		},
+		{
+			"trigger": "ef_construction",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "HNSW: candidate list size of builds (pgvector)"
+		},
+		{
+			"trigger": "effective_io_concurrency",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "tablespace: concurrent I/O operations"
+		},
+		{
+			"trigger": "fastupdate",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "GIN: pending list of insertions"
+		},
+		{
+			"trigger": "fillfactor",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "percentage a page is filled with"
+		},
+		{
+			"trigger": "gin_pending_list_limit",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "GIN: size of the pending list"
+		},
+		{
+			"trigger": "lists",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "IVFFlat: number of lists (pgvector)"
+		},
+		{
+			"trigger": "log_autoanalyze_min_duration",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "log auto-analyze runs taking longer"
+		},
+		{
+			"trigger": "log_autovacuum_min_duration",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "log autovacuum runs taking longer"
+		},
+		{
+			"trigger": "maintenance_io_concurrency",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "tablespace: concurrent maintenance I/O"
+		},
+		{
+			"trigger": "n_distinct",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "column: assumed number of distinct values"
+		},
+		{
+			"trigger": "n_distinct_inherited",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "column: distinct values including child tables"
+		},
+		{
+			"trigger": "pages_per_range",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "BRIN: table pages per index entry"
+		},
+		{
+			"trigger": "parallel_workers",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "workers of parallel scans of the table"
+		},
+		{
+			"trigger": "random_page_cost",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "tablespace: cost of a random page fetch"
+		},
+		{
+			"trigger": "security_barrier",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "view: row level security barrier"
+		},
+		{
+			"trigger": "security_invoker",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "view: check privileges of the invoker"
+		},
+		{
+			"trigger": "seq_page_cost",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "tablespace: cost of a sequential page fetch"
+		},
+		{
+			"trigger": "toast.autovacuum_enabled",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: autovacuum of the table"
+		},
+		{
+			"trigger": "toast.autovacuum_freeze_max_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: transaction age forcing a vacuum"
+		},
+		{
+			"trigger": "toast.autovacuum_freeze_min_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: age at which row versions are frozen"
+		},
+		{
+			"trigger": "toast.autovacuum_freeze_table_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: age making vacuum aggressive"
+		},
+		{
+			"trigger": "toast.autovacuum_multixact_freeze_max_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: multixact age forcing a vacuum"
+		},
+		{
+			"trigger": "toast.autovacuum_multixact_freeze_min_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: multixact age at which to freeze"
+		},
+		{
+			"trigger": "toast.autovacuum_multixact_freeze_table_age",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: multixact age of aggressive vacuums"
+		},
+		{
+			"trigger": "toast.autovacuum_vacuum_cost_delay",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: cost delay of autovacuum"
+		},
+		{
+			"trigger": "toast.autovacuum_vacuum_cost_limit",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: cost limit of autovacuum"
+		},
+		{
+			"trigger": "toast.autovacuum_vacuum_insert_scale_factor",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: fraction added to the insert threshold"
+		},
+		{
+			"trigger": "toast.autovacuum_vacuum_insert_threshold",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: inserted rows triggering a vacuum"
+		},
+		{
+			"trigger": "toast.autovacuum_vacuum_max_threshold",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: upper limit of the vacuum threshold"
+		},
+		{
+			"trigger": "toast.autovacuum_vacuum_scale_factor",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: table fraction added to the vacuum threshold"
+		},
+		{
+			"trigger": "toast.autovacuum_vacuum_threshold",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: changed rows triggering a vacuum"
+		},
+		{
+			"trigger": "toast.log_autovacuum_min_duration",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: log autovacuum runs taking longer"
+		},
+		{
+			"trigger": "toast.vacuum_index_cleanup",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: index cleanup of VACUUM"
+		},
+		{
+			"trigger": "toast.vacuum_max_eager_freeze_failure_rate",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: failure limit of eager freezing"
+		},
+		{
+			"trigger": "toast.vacuum_truncate",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "TOAST table: truncate empty pages at the end of the table"
+		},
+		{
+			"trigger": "toast_tuple_target",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "row size above which values are toasted"
+		},
+		{
+			"trigger": "user_catalog_table",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "additional catalog table of logical decoding"
+		},
+		{
+			"trigger": "vacuum_index_cleanup",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "index cleanup of VACUUM"
+		},
+		{
+			"trigger": "vacuum_max_eager_freeze_failure_rate",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "failure limit of eager freezing"
+		},
+		{
+			"trigger": "vacuum_truncate",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "storage",
+			"details": "truncate empty pages at the end of the table"
+		}
+	]
+}

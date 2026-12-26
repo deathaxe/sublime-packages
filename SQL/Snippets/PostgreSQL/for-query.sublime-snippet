@@ -1,0 +1,10 @@
+<snippet>
+	<content><![CDATA[FOR ${1:r} IN
+	${2:SELECT * FROM table}
+LOOP
+	$0
+END LOOP;]]></content>
+	<tabTrigger>frq</tabTrigger>
+	<scope>source.sql.psql &amp; (meta.block) - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Loop over the rows of a query</description>
+</snippet>

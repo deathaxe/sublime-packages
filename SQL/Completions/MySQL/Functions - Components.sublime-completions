@@ -1,0 +1,558 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "audit_api_message_emit_udf",
+			"contents": "audit_api_message_emit_udf(${1:component}, ${2:producer}, ${3:message})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Add a message to the audit log"
+		},
+		{
+			"trigger": "audit_log_encryption_password_get",
+			"contents": "audit_log_encryption_password_get()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Audit log encryption password"
+		},
+		{
+			"trigger": "audit_log_encryption_password_set",
+			"contents": "audit_log_encryption_password_set(${1:password})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Set the audit log encryption password"
+		},
+		{
+			"trigger": "audit_log_filter_flush",
+			"contents": "audit_log_filter_flush()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Reload the audit log filter tables"
+		},
+		{
+			"trigger": "audit_log_filter_remove_filter",
+			"contents": "audit_log_filter_remove_filter(${1:filter_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Remove an audit log filter"
+		},
+		{
+			"trigger": "audit_log_filter_remove_user",
+			"contents": "audit_log_filter_remove_user(${1:user_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Unassign the filter of a user"
+		},
+		{
+			"trigger": "audit_log_filter_set_filter",
+			"contents": "audit_log_filter_set_filter(${1:filter_name}, ${2:definition})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Define an audit log filter"
+		},
+		{
+			"trigger": "audit_log_filter_set_user",
+			"contents": "audit_log_filter_set_user(${1:user_name}, ${2:filter_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Assign a filter to a user"
+		},
+		{
+			"trigger": "audit_log_read",
+			"contents": "audit_log_read()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Read audit log records"
+		},
+		{
+			"trigger": "audit_log_read_bookmark",
+			"contents": "audit_log_read_bookmark()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Bookmark of the last audit event"
+		},
+		{
+			"trigger": "audit_log_rotate",
+			"contents": "audit_log_rotate()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Rotate the audit log file"
+		},
+		{
+			"trigger": "firewall_group_delist",
+			"contents": "firewall_group_delist(${1:group}, ${2:user})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Remove an account from a firewall group"
+		},
+		{
+			"trigger": "firewall_group_enlist",
+			"contents": "firewall_group_enlist(${1:group}, ${2:user})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Add an account to a firewall group"
+		},
+		{
+			"trigger": "firewall_group_remove",
+			"contents": "firewall_group_remove(${1:group})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Remove a firewall group"
+		},
+		{
+			"trigger": "firewall_group_rename",
+			"contents": "firewall_group_rename(${1:old_name}, ${2:new_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Rename a firewall group"
+		},
+		{
+			"trigger": "flush_rewrite_rules",
+			"contents": "flush_rewrite_rules()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Reload query rewrite rules"
+		},
+		{
+			"trigger": "gen_blacklist",
+			"contents": "gen_blacklist(${1:str}, ${2:dictionary_name}, ${3:replacement_dictionary_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Replace dictionary terms (deprecated plugin)"
+		},
+		{
+			"trigger": "gen_blocklist",
+			"contents": "gen_blocklist(${1:str}, ${2:from_dictionary}, ${3:to_dictionary})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Replace dictionary terms"
+		},
+		{
+			"trigger": "gen_dictionary",
+			"contents": "gen_dictionary(${1:dictionary})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random term of a dictionary"
+		},
+		{
+			"trigger": "gen_dictionary_drop",
+			"contents": "gen_dictionary_drop(${1:dictionary})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Remove a dictionary"
+		},
+		{
+			"trigger": "gen_dictionary_load",
+			"contents": "gen_dictionary_load(${1:path}, ${2:dictionary})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Load a dictionary"
+		},
+		{
+			"trigger": "gen_range",
+			"contents": "gen_range(${1:lower}, ${2:upper})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random number in a range"
+		},
+		{
+			"trigger": "gen_rnd_canada_sin",
+			"contents": "gen_rnd_canada_sin()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random Canada Social Insurance Number"
+		},
+		{
+			"trigger": "gen_rnd_email",
+			"contents": "gen_rnd_email()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random email address"
+		},
+		{
+			"trigger": "gen_rnd_iban",
+			"contents": "gen_rnd_iban()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random International Bank Account Number"
+		},
+		{
+			"trigger": "gen_rnd_pan",
+			"contents": "gen_rnd_pan()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random payment card number"
+		},
+		{
+			"trigger": "gen_rnd_ssn",
+			"contents": "gen_rnd_ssn()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random US Social Security Number"
+		},
+		{
+			"trigger": "gen_rnd_uk_nin",
+			"contents": "gen_rnd_uk_nin()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random UK National Insurance Number"
+		},
+		{
+			"trigger": "gen_rnd_us_phone",
+			"contents": "gen_rnd_us_phone()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random US phone number"
+		},
+		{
+			"trigger": "gen_rnd_uuid",
+			"contents": "gen_rnd_uuid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Random UUID"
+		},
+		{
+			"trigger": "keyring_aws_rotate_cmk",
+			"contents": "keyring_aws_rotate_cmk()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Rotate the AWS customer master key"
+		},
+		{
+			"trigger": "keyring_aws_rotate_keys",
+			"contents": "keyring_aws_rotate_keys()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Rotate keys of the AWS keyring"
+		},
+		{
+			"trigger": "keyring_hashicorp_update_config",
+			"contents": "keyring_hashicorp_update_config()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Reconfigure the HashiCorp keyring at runtime (deprecated)"
+		},
+		{
+			"trigger": "keyring_key_fetch",
+			"contents": "keyring_key_fetch(${1:key_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Value of a keyring key"
+		},
+		{
+			"trigger": "keyring_key_generate",
+			"contents": "keyring_key_generate(${1:key_id}, ${2:key_type}, ${3:key_length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Generate a random keyring key"
+		},
+		{
+			"trigger": "keyring_key_length_fetch",
+			"contents": "keyring_key_length_fetch(${1:key_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Length of a keyring key"
+		},
+		{
+			"trigger": "keyring_key_remove",
+			"contents": "keyring_key_remove(${1:key_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Remove a keyring key"
+		},
+		{
+			"trigger": "keyring_key_store",
+			"contents": "keyring_key_store(${1:key_id}, ${2:key_type}, ${3:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Store a key in the keyring"
+		},
+		{
+			"trigger": "keyring_key_type_fetch",
+			"contents": "keyring_key_type_fetch(${1:key_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Type of a keyring key"
+		},
+		{
+			"trigger": "load_rewrite_rules",
+			"contents": "load_rewrite_rules()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Helper of the query rewriter plugin"
+		},
+		{
+			"trigger": "mask_canada_sin",
+			"contents": "mask_canada_sin(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Mask a Canada Social Insurance Number"
+		},
+		{
+			"trigger": "mask_iban",
+			"contents": "mask_iban(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Mask an International Bank Account Number"
+		},
+		{
+			"trigger": "mask_inner",
+			"contents": "mask_inner(${1:str}, ${2:margin1}, ${3:margin2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Mask the interior of a string"
+		},
+		{
+			"trigger": "mask_outer",
+			"contents": "mask_outer(${1:str}, ${2:margin1}, ${3:margin2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Mask both ends of a string"
+		},
+		{
+			"trigger": "mask_pan",
+			"contents": "mask_pan(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Mask a payment card number"
+		},
+		{
+			"trigger": "mask_pan_relaxed",
+			"contents": "mask_pan_relaxed(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Mask a card number keeping the issuer digits"
+		},
+		{
+			"trigger": "mask_ssn",
+			"contents": "mask_ssn(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Mask a US Social Security Number"
+		},
+		{
+			"trigger": "mask_uk_nin",
+			"contents": "mask_uk_nin(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Mask a UK National Insurance Number"
+		},
+		{
+			"trigger": "mask_uuid",
+			"contents": "mask_uuid(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Mask a UUID"
+		},
+		{
+			"trigger": "masking_dictionaries_flush",
+			"contents": "masking_dictionaries_flush()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Reload the masking dictionary cache"
+		},
+		{
+			"trigger": "masking_dictionary_remove",
+			"contents": "masking_dictionary_remove(${1:dictionary})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Remove a dictionary from the table"
+		},
+		{
+			"trigger": "masking_dictionary_term_add",
+			"contents": "masking_dictionary_term_add(${1:dictionary}, ${2:term})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Add a term to a dictionary"
+		},
+		{
+			"trigger": "masking_dictionary_term_remove",
+			"contents": "masking_dictionary_term_remove(${1:dictionary}, ${2:term})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Remove a term from a dictionary"
+		},
+		{
+			"trigger": "mle_session_reset",
+			"contents": "mle_session_reset()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Reset JavaScript execution state"
+		},
+		{
+			"trigger": "mle_session_state",
+			"contents": "mle_session_state(${1:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "State of the last JavaScript program"
+		},
+		{
+			"trigger": "mle_set_session_state",
+			"contents": "mle_set_session_state(${1:key}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Set JavaScript conversion rules"
+		},
+		{
+			"trigger": "mysql_firewall_flush_status",
+			"contents": "mysql_firewall_flush_status()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Reset firewall status variables"
+		},
+		{
+			"trigger": "mysql_query_attribute_string",
+			"contents": "mysql_query_attribute_string(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Value of a query attribute"
+		},
+		{
+			"trigger": "mysql_rest_service_restart",
+			"contents": "mysql_rest_service_restart()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Restart the REST service"
+		},
+		{
+			"trigger": "mysql_rest_service_start",
+			"contents": "mysql_rest_service_start()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Start the REST service"
+		},
+		{
+			"trigger": "mysql_rest_service_stop",
+			"contents": "mysql_rest_service_stop()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Stop the REST service"
+		},
+		{
+			"trigger": "normalize_statement",
+			"contents": "normalize_statement(${1:stmt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Statement in digest form, for the firewall (deprecated)"
+		},
+		{
+			"trigger": "option_tracker_option_register",
+			"contents": "option_tracker_option_register(${1:name}, ${2:version})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Register an option with the Option Tracker"
+		},
+		{
+			"trigger": "option_tracker_option_unregister",
+			"contents": "option_tracker_option_unregister(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Deregister an Option Tracker option"
+		},
+		{
+			"trigger": "option_tracker_usage_get",
+			"contents": "option_tracker_usage_get(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Usage data of a tracked option"
+		},
+		{
+			"trigger": "option_tracker_usage_set",
+			"contents": "option_tracker_usage_set(${1:name}, ${2:usage_data})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Set usage data of a tracked option"
+		},
+		{
+			"trigger": "read_firewall_group_allowlist",
+			"contents": "read_firewall_group_allowlist(${1:group}, ${2:rule})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Update the statement cache of a firewall group"
+		},
+		{
+			"trigger": "read_firewall_groups",
+			"contents": "read_firewall_groups(${1:group}, ${2:mode}, ${3:user})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Update the firewall group profile cache"
+		},
+		{
+			"trigger": "read_firewall_users",
+			"contents": "read_firewall_users(${1:user}, ${2:mode})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Update the firewall account profile cache (deprecated)"
+		},
+		{
+			"trigger": "read_firewall_whitelist",
+			"contents": "read_firewall_whitelist(${1:user}, ${2:rule})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Update the statement cache of an account (deprecated)"
+		},
+		{
+			"trigger": "set_firewall_group_mode",
+			"contents": "set_firewall_group_mode(${1:group}, ${2:mode})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Set the mode of a firewall group"
+		},
+		{
+			"trigger": "set_firewall_mode",
+			"contents": "set_firewall_mode(${1:user}, ${2:mode})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Set the mode of a firewall account profile (deprecated)"
+		},
+		{
+			"trigger": "version_tokens_delete",
+			"contents": "version_tokens_delete(${1:name_list})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Delete version tokens (deprecated)"
+		},
+		{
+			"trigger": "version_tokens_edit",
+			"contents": "version_tokens_edit(${1:token_list})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Modify version tokens (deprecated)"
+		},
+		{
+			"trigger": "version_tokens_lock_exclusive",
+			"contents": "version_tokens_lock_exclusive(${1:token_name}, ${2:timeout})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Lock version tokens exclusively (deprecated)"
+		},
+		{
+			"trigger": "version_tokens_lock_shared",
+			"contents": "version_tokens_lock_shared(${1:token_name}, ${2:timeout})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Lock version tokens shared (deprecated)"
+		},
+		{
+			"trigger": "version_tokens_set",
+			"contents": "version_tokens_set(${1:token_list})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Set the list of version tokens (deprecated)"
+		},
+		{
+			"trigger": "version_tokens_show",
+			"contents": "version_tokens_show()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "List the version tokens (deprecated)"
+		},
+		{
+			"trigger": "version_tokens_unlock",
+			"contents": "version_tokens_unlock()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Release version token locks (deprecated)"
+		}
+	]
+}

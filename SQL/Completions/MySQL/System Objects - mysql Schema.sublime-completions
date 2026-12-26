@@ -1,0 +1,269 @@
+{
+	"scope": "source.sql & (meta.statement.select | meta.statement.insert | meta.statement.replace | meta.statement.update | meta.statement.delete | meta.statement.table | meta.statement.create | meta.statement.show | meta.statement.explain | meta.statement.truncate | meta.statement.declare | meta.statement.set | meta.statement.handler | meta.statement.with | meta.group | meta.function-call.arguments) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "audit_log_filter",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Audit log filters"
+		},
+		{
+			"trigger": "audit_log_user",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Audit log filters of users"
+		},
+		{
+			"trigger": "column_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Column statistics"
+		},
+		{
+			"trigger": "columns_priv",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Column privileges"
+		},
+		{
+			"trigger": "db",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Database privileges"
+		},
+		{
+			"trigger": "default_roles",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Default roles of accounts"
+		},
+		{
+			"trigger": "engine_cost",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Cost estimates of storage engines"
+		},
+		{
+			"trigger": "event",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Scheduled events"
+		},
+		{
+			"trigger": "func",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Loadable functions"
+		},
+		{
+			"trigger": "general_log",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "General query log"
+		},
+		{
+			"trigger": "global_grants",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Dynamic global privileges"
+		},
+		{
+			"trigger": "global_priv",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Accounts and global privileges"
+		},
+		{
+			"trigger": "gtid_executed",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Executed GTIDs"
+		},
+		{
+			"trigger": "gtid_slave_pos",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "GTID positions of the replica"
+		},
+		{
+			"trigger": "help_category",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Help categories"
+		},
+		{
+			"trigger": "help_keyword",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Help keywords"
+		},
+		{
+			"trigger": "help_relation",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Keywords of help topics"
+		},
+		{
+			"trigger": "help_topic",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Help topics"
+		},
+		{
+			"trigger": "index_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Index statistics"
+		},
+		{
+			"trigger": "innodb_index_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Persistent index statistics"
+		},
+		{
+			"trigger": "innodb_table_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Persistent table statistics"
+		},
+		{
+			"trigger": "ndb_binlog_index",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Binary log index of NDB"
+		},
+		{
+			"trigger": "password_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Previous password hashes"
+		},
+		{
+			"trigger": "password_reuse_check_history",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Previous password hashes"
+		},
+		{
+			"trigger": "proc",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Stored routines"
+		},
+		{
+			"trigger": "procs_priv",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Routine privileges"
+		},
+		{
+			"trigger": "proxies_priv",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Proxy privileges"
+		},
+		{
+			"trigger": "role_edges",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Grants of roles"
+		},
+		{
+			"trigger": "roles_mapping",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Grants of roles"
+		},
+		{
+			"trigger": "server_cost",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Cost estimates of server operations"
+		},
+		{
+			"trigger": "servers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Foreign server definitions"
+		},
+		{
+			"trigger": "slave_master_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Source connection metadata"
+		},
+		{
+			"trigger": "slave_relay_log_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Relay log metadata"
+		},
+		{
+			"trigger": "slave_worker_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Applier worker metadata"
+		},
+		{
+			"trigger": "slow_log",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Slow query log"
+		},
+		{
+			"trigger": "table_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Table statistics"
+		},
+		{
+			"trigger": "tables_priv",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Table privileges"
+		},
+		{
+			"trigger": "time_zone",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Time zone ids"
+		},
+		{
+			"trigger": "time_zone_leap_second",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Leap seconds"
+		},
+		{
+			"trigger": "time_zone_name",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Time zone names"
+		},
+		{
+			"trigger": "time_zone_transition",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Transitions of time zones"
+		},
+		{
+			"trigger": "time_zone_transition_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Kinds of transitions"
+		},
+		{
+			"trigger": "transaction_registry",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Transaction timestamps"
+		},
+		{
+			"trigger": "user",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Accounts and privileges"
+		}
+	]
+}

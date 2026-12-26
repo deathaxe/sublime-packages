@@ -1,0 +1,159 @@
+{
+	"scope": "source.sql.cql & (meta.statement.create meta.schema | meta.statement.create meta.table | meta.statement.create meta.view | meta.statement.create meta.index | meta.statement.alter meta.schema | meta.statement.alter meta.table | meta.statement.alter meta.view | meta.statement.alter meta.index) - meta.group - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "99PERCENTILE",
+			"contents": "'99PERCENTILE'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "speculative_retry",
+			"details": "Retry if slower than 99 % of the reads"
+		},
+		{
+			"trigger": "ALL",
+			"contents": "'ALL'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "caching",
+			"details": "Cache all keys or all rows of a partition"
+		},
+		{
+			"trigger": "ALWAYS",
+			"contents": "'ALWAYS'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "speculative_retry",
+			"details": "Always ask an additional replica"
+		},
+		{
+			"trigger": "BLOCKING",
+			"contents": "'BLOCKING'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "read_repair",
+			"details": "Read repair blocks until the replicas are repaired"
+		},
+		{
+			"trigger": "COSINE",
+			"contents": "'COSINE'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "similarity_function",
+			"details": "Cosine similarity (default)"
+		},
+		{
+			"trigger": "DeflateCompressor",
+			"contents": "'DeflateCompressor'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "compression",
+			"details": "Small but slow compression"
+		},
+		{
+			"trigger": "DOT_PRODUCT",
+			"contents": "'DOT_PRODUCT'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "similarity_function",
+			"details": "Dot product similarity"
+		},
+		{
+			"trigger": "EUCLIDEAN",
+			"contents": "'EUCLIDEAN'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "similarity_function",
+			"details": "Euclidean distance similarity"
+		},
+		{
+			"trigger": "full",
+			"contents": "'full'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "transactional_mode",
+			"details": "All reads and writes through Accord"
+		},
+		{
+			"trigger": "LeveledCompactionStrategy",
+			"contents": "'LeveledCompactionStrategy'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "compaction",
+			"details": "LCS: non-overlapping levels, for reads and updates"
+		},
+		{
+			"trigger": "LZ4Compressor",
+			"contents": "'LZ4Compressor'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "compression",
+			"details": "Fast compression (default)"
+		},
+		{
+			"trigger": "mixed_reads",
+			"contents": "'mixed_reads'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "transactional_mode",
+			"details": "Accord writes, plain reads allowed"
+		},
+		{
+			"trigger": "NetworkTopologyStrategy",
+			"contents": "'NetworkTopologyStrategy'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "replication",
+			"details": "Replication factor per datacenter (production)"
+		},
+		{
+			"trigger": "NEVER",
+			"contents": "'NEVER'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "speculative_retry",
+			"details": "Never ask an additional replica"
+		},
+		{
+			"trigger": "NONE",
+			"contents": "'NONE'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "caching",
+			"details": "No caching or no read repair"
+		},
+		{
+			"trigger": "off",
+			"contents": "'off'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "transactional_mode",
+			"details": "No Accord transactions"
+		},
+		{
+			"trigger": "SimpleStrategy",
+			"contents": "'SimpleStrategy'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "replication",
+			"details": "One replication factor for the whole cluster"
+		},
+		{
+			"trigger": "SizeTieredCompactionStrategy",
+			"contents": "'SizeTieredCompactionStrategy'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "compaction",
+			"details": "STCS: compact SSTables of similar size"
+		},
+		{
+			"trigger": "SnappyCompressor",
+			"contents": "'SnappyCompressor'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "compression",
+			"details": "Snappy compression"
+		},
+		{
+			"trigger": "TimeWindowCompactionStrategy",
+			"contents": "'TimeWindowCompactionStrategy'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "compaction",
+			"details": "TWCS: one SSTable per time window, for TTL time series"
+		},
+		{
+			"trigger": "UnifiedCompactionStrategy",
+			"contents": "'UnifiedCompactionStrategy'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "compaction",
+			"details": "UCS: tiered or leveled, sharded (5.0)"
+		},
+		{
+			"trigger": "ZstdCompressor",
+			"contents": "'ZstdCompressor'",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "compression",
+			"details": "Zstandard with configurable level"
+		}
+	]
+}

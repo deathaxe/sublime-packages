@@ -1,0 +1,9 @@
+<snippet>
+	<content><![CDATA[IF ${1:condition}
+BEGIN
+	$0
+END]]></content>
+	<tabTrigger>cond</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>IF block</description>
+</snippet>

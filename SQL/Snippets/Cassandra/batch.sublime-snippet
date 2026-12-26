@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[BEGIN BATCH
+	${0}
+APPLY BATCH;]]></content>
+	<tabTrigger>bat</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Logged batch</description>
+</snippet>

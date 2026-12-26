@@ -1,0 +1,295 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.backup | meta.statement.restore) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "BLOCKSIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "physical block size in bytes"
+		},
+		{
+			"trigger": "BUFFERCOUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "number of I/O buffers"
+		},
+		{
+			"trigger": "CONTINUE_AFTER_ERROR",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "continue on checksum errors"
+		},
+		{
+			"trigger": "DATABASE_SNAPSHOT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "revert to a database snapshot"
+		},
+		{
+			"trigger": "DBNAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "database name in restore information"
+		},
+		{
+			"trigger": "DECRYPTION BY PASSWORD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "password decrypting the file"
+		},
+		{
+			"trigger": "DIFFERENTIAL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "changes since the last full backup"
+		},
+		{
+			"trigger": "ENCRYPTION BY PASSWORD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "password encrypting the file"
+		},
+		{
+			"trigger": "EXPIREDATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "date the backup may be overwritten"
+		},
+		{
+			"trigger": "FILE_SNAPSHOT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "file snapshot backup in Azure storage"
+		},
+		{
+			"trigger": "FILELISTONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "list the files of a backup set"
+		},
+		{
+			"trigger": "FROM DISK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read from disk files"
+		},
+		{
+			"trigger": "FROM TAPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read from tape devices"
+		},
+		{
+			"trigger": "FROM URL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read from storage"
+		},
+		{
+			"trigger": "HEADERONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "list the backup sets of a device"
+		},
+		{
+			"trigger": "INIT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "overwrite the backup sets of the media"
+		},
+		{
+			"trigger": "KEEP_CDC",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "keep change data capture settings"
+		},
+		{
+			"trigger": "KEEP_REPLICATION",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "keep replication settings"
+		},
+		{
+			"trigger": "LABELONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "information about the media"
+		},
+		{
+			"trigger": "LOADHISTORY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "add information to the history tables"
+		},
+		{
+			"trigger": "MAXTRANSFERSIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "largest unit of transfer in bytes"
+		},
+		{
+			"trigger": "MEDIADESCRIPTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "text describing the media set"
+		},
+		{
+			"trigger": "MEDIANAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "name of the media set"
+		},
+		{
+			"trigger": "MEDIAPASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "password of the media set (deprecated)"
+		},
+		{
+			"trigger": "METADATA_ONLY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "restore of a snapshot backup"
+		},
+		{
+			"trigger": "MIRROR TO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "additional copies of the media set"
+		},
+		{
+			"trigger": "MOVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "restore a file to another path"
+		},
+		{
+			"trigger": "MS_XPRESS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "default compression algorithm"
+		},
+		{
+			"trigger": "NO_CHECKSUM",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "no page checksums"
+		},
+		{
+			"trigger": "NO_COMPRESSION",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "no backup compression"
+		},
+		{
+			"trigger": "NO_TRUNCATE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "back up the log of a damaged database"
+		},
+		{
+			"trigger": "NOFORMAT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "keep the media header"
+		},
+		{
+			"trigger": "NOINIT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "append to the media"
+		},
+		{
+			"trigger": "NORECOVERY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "keep restoring, database not usable"
+		},
+		{
+			"trigger": "NOREWIND",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "leave the tape positioned"
+		},
+		{
+			"trigger": "NOSKIP",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "check expiration of backup sets"
+		},
+		{
+			"trigger": "NOUNLOAD",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "keep the tape loaded"
+		},
+		{
+			"trigger": "READ_WRITE_FILEGROUPS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all read write filegroups"
+		},
+		{
+			"trigger": "REPLACE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "overwrite an existing database"
+		},
+		{
+			"trigger": "RESTART",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "continue an interrupted operation"
+		},
+		{
+			"trigger": "RETAINDAYS",
+			"kind": ["variable", "o", "Option"],
+			"details": "days before the backup may be overwritten"
+		},
+		{
+			"trigger": "REWIND",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "rewind the tape"
+		},
+		{
+			"trigger": "REWINDONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "rewind and close tape devices"
+		},
+		{
+			"trigger": "SERVER ASYMMETRIC KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "key protecting the backup"
+		},
+		{
+			"trigger": "SERVER CERTIFICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "certificate protecting the backup"
+		},
+		{
+			"trigger": "SKIP",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "skip expiration checks"
+		},
+		{
+			"trigger": "STANDBY",
+			"kind": ["variable", "o", "Option"],
+			"details": "restore to a read only standby state"
+		},
+		{
+			"trigger": "STATS",
+			"kind": ["variable", "o", "Option"],
+			"details": "report progress every n percent"
+		},
+		{
+			"trigger": "STOP_ON_ERROR",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "stop on checksum errors"
+		},
+		{
+			"trigger": "STOPAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "restore up to a point in time"
+		},
+		{
+			"trigger": "STOPATMARK",
+			"kind": ["variable", "o", "Option"],
+			"details": "restore up to and including a marked transaction"
+		},
+		{
+			"trigger": "STOPBEFOREMARK",
+			"kind": ["variable", "o", "Option"],
+			"details": "restore up to a marked transaction"
+		},
+		{
+			"trigger": "TAPE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "tape device"
+		},
+		{
+			"trigger": "TO DISK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "write to disk files"
+		},
+		{
+			"trigger": "TO TAPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "write to tape devices"
+		},
+		{
+			"trigger": "UNLOAD",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "rewind and unload the tape"
+		},
+		{
+			"trigger": "VERIFYONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "check that the backup is readable"
+		},
+		{
+			"trigger": "ZSTD",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Zstandard compression"
+		}
+	]
+}

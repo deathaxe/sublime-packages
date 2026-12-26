@@ -1,0 +1,30 @@
+{
+	"scope": "source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "FALSE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Boolean false"
+		},
+		{
+			"trigger": "INFINITY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Positive infinity (float, double)"
+		},
+		{
+			"trigger": "NAN",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Not a number (float, double)"
+		},
+		{
+			"trigger": "NULL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "No value"
+		},
+		{
+			"trigger": "TRUE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Boolean true"
+		}
+	]
+}

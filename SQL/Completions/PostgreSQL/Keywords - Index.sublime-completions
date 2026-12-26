@@ -1,0 +1,190 @@
+{
+	"scope": "source.sql.psql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.psql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.comment) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "array_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "GIN operators of arrays"
+		},
+		{
+			"trigger": "bloom",
+			"kind": ["variable", "c", "Constant"],
+			"details": "bloom filter index (extension)"
+		},
+		{
+			"trigger": "box_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "box operators"
+		},
+		{
+			"trigger": "bpchar_pattern_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "B-tree operators for LIKE on character"
+		},
+		{
+			"trigger": "brin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "block range index for large ordered tables"
+		},
+		{
+			"trigger": "btree",
+			"kind": ["variable", "c", "Constant"],
+			"details": "B-tree index for equality and ranges"
+		},
+		{
+			"trigger": "circle_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "circle operators"
+		},
+		{
+			"trigger": "gin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "inverted index for composite values"
+		},
+		{
+			"trigger": "gin_hstore_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "GIN operators of hstore"
+		},
+		{
+			"trigger": "gin_trgm_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "trigram GIN operators (pg_trgm)"
+		},
+		{
+			"trigger": "gist",
+			"kind": ["variable", "c", "Constant"],
+			"details": "generalized search tree"
+		},
+		{
+			"trigger": "gist_hstore_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "GiST operators of hstore"
+		},
+		{
+			"trigger": "gist_ltree_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "GiST operators of ltree"
+		},
+		{
+			"trigger": "gist_trgm_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "trigram GiST operators (pg_trgm)"
+		},
+		{
+			"trigger": "hash",
+			"kind": ["variable", "c", "Constant"],
+			"details": "equality only index"
+		},
+		{
+			"trigger": "hnsw",
+			"kind": ["variable", "c", "Constant"],
+			"details": "graph index of pgvector"
+		},
+		{
+			"trigger": "inet_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "network address operators"
+		},
+		{
+			"trigger": "int4_minmax_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "BRIN minmax of integers"
+		},
+		{
+			"trigger": "int8_minmax_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "BRIN minmax of bigint"
+		},
+		{
+			"trigger": "ivfflat",
+			"kind": ["variable", "c", "Constant"],
+			"details": "inverted list index of pgvector"
+		},
+		{
+			"trigger": "jsonb_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "default GIN operators of jsonb"
+		},
+		{
+			"trigger": "jsonb_path_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "smaller GIN operators of jsonb containment"
+		},
+		{
+			"trigger": "kd_point_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "k-d tree of points"
+		},
+		{
+			"trigger": "multirange_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "multirange operators"
+		},
+		{
+			"trigger": "point_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "point operators"
+		},
+		{
+			"trigger": "poly_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "polygon operators"
+		},
+		{
+			"trigger": "quad_point_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "quad tree of points"
+		},
+		{
+			"trigger": "range_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "range operators"
+		},
+		{
+			"trigger": "spgist",
+			"kind": ["variable", "c", "Constant"],
+			"details": "space partitioned GiST"
+		},
+		{
+			"trigger": "text_pattern_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "B-tree operators for LIKE on text"
+		},
+		{
+			"trigger": "timestamp_minmax_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "BRIN minmax of timestamps"
+		},
+		{
+			"trigger": "tsvector_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "GIN or GiST operators of tsvector"
+		},
+		{
+			"trigger": "uuid_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "uuid operators"
+		},
+		{
+			"trigger": "varchar_pattern_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "B-tree operators for LIKE on varchar"
+		},
+		{
+			"trigger": "vector_cosine_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "cosine distance (pgvector)"
+		},
+		{
+			"trigger": "vector_ip_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "inner product (pgvector)"
+		},
+		{
+			"trigger": "vector_l2_ops",
+			"kind": ["variable", "o", "Option"],
+			"details": "Euclidean distance (pgvector)"
+		}
+	]
+}

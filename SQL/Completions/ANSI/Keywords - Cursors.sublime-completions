@@ -1,0 +1,60 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.declare | meta.statement.cursor | meta.statement.loop.for | meta.statement.prepare | meta.statement.allocate | meta.statement.describe | meta.function.body) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CURSOR FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Query of a cursor"
+		},
+		{
+			"trigger": "HOLD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "WITH HOLD"
+		},
+		{
+			"trigger": "INSENSITIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Cursor does not see later changes"
+		},
+		{
+			"trigger": "NO SCROLL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Cursor only moves forward"
+		},
+		{
+			"trigger": "SCROLL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Cursor may move in any direction"
+		},
+		{
+			"trigger": "SENSITIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Cursor sees changes of the transaction"
+		},
+		{
+			"trigger": "STRUCTURE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "DESCRIBE CURSOR ... STRUCTURE"
+		},
+		{
+			"trigger": "WITH HOLD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Cursor stays open after commit"
+		},
+		{
+			"trigger": "WITH RETURN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result set is returned to the caller"
+		},
+		{
+			"trigger": "WITHOUT HOLD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Cursor is closed at commit"
+		},
+		{
+			"trigger": "WITHOUT RETURN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result set is not returned"
+		}
+	]
+}

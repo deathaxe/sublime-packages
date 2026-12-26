@@ -1,0 +1,10 @@
+<snippet>
+	<content><![CDATA[CREATE TABLE ${1:dbo}.${2:table} (
+	${3:Id} INT IDENTITY(1, 1) NOT NULL,
+	${4:Name} NVARCHAR(${5:100}) NOT NULL,
+	CONSTRAINT PK_${2:table} PRIMARY KEY CLUSTERED (${3:Id})
+);$0]]></content>
+	<tabTrigger>ctable</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Table with identity primary key</description>
+</snippet>

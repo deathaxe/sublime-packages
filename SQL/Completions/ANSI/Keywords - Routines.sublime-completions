@@ -1,0 +1,318 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.create | meta.statement.alter | meta.statement.declare | meta.function.body) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AS LOCATOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Pass a large value as locator"
+		},
+		{
+			"trigger": "CALLED ON NULL INPUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine is called with NULL arguments, too"
+		},
+		{
+			"trigger": "CAST FROM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Type the result is converted from"
+		},
+		{
+			"trigger": "CONDITION FOR",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "SQLSTATE of a condition name"
+		},
+		{
+			"trigger": "CONTAINS SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine neither reads nor writes SQL data"
+		},
+		{
+			"trigger": "CONTINUE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Resume after the failed statement"
+		},
+		{
+			"trigger": "CONTINUE HANDLER FOR",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Handler resuming after the failed statement"
+		},
+		{
+			"trigger": "DESCRIBE WITH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Procedure describing the result of a table function"
+		},
+		{
+			"trigger": "DETERMINISTIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Same arguments give the same result"
+		},
+		{
+			"trigger": "DYNAMIC RESULT SETS",
+			"contents": "DYNAMIC RESULT SETS ${1:1}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number of result sets of a procedure"
+		},
+		{
+			"trigger": "EXIT",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Leave the compound statement"
+		},
+		{
+			"trigger": "EXIT HANDLER FOR",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Handler leaving the compound statement"
+		},
+		{
+			"trigger": "EXTERNAL NAME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Name of the routine in the host language"
+		},
+		{
+			"trigger": "EXTERNAL SECURITY DEFINER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "External code runs as the owner"
+		},
+		{
+			"trigger": "EXTERNAL SECURITY IMPLEMENTATION DEFINED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Security chosen by the implementation"
+		},
+		{
+			"trigger": "EXTERNAL SECURITY INVOKER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "External code runs as the caller"
+		},
+		{
+			"trigger": "FINISH WITH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Procedure cleaning up a table function"
+		},
+		{
+			"trigger": "FOUND",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "NOT FOUND condition"
+		},
+		{
+			"trigger": "FULFILL WITH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Procedure producing the result of a table function"
+		},
+		{
+			"trigger": "HANDLER",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Statement run if a condition is raised"
+		},
+		{
+			"trigger": "HANDLER FOR",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Conditions of a handler"
+		},
+		{
+			"trigger": "KEEP ON EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Function runs for an empty table argument, too"
+		},
+		{
+			"trigger": "LANGUAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Language of a routine"
+		},
+		{
+			"trigger": "LANGUAGE ADA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine written in Ada"
+		},
+		{
+			"trigger": "LANGUAGE COBOL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine written in COBOL"
+		},
+		{
+			"trigger": "LANGUAGE FORTRAN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine written in Fortran"
+		},
+		{
+			"trigger": "LANGUAGE JAVA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine written in Java (SQL/JRT)"
+		},
+		{
+			"trigger": "LANGUAGE MUMPS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine written in MUMPS"
+		},
+		{
+			"trigger": "LANGUAGE PASCAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine written in Pascal"
+		},
+		{
+			"trigger": "LANGUAGE PLI",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine written in PL/I"
+		},
+		{
+			"trigger": "LANGUAGE SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine written in SQL"
+		},
+		{
+			"trigger": "MODIFIES SQL DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine changes SQL data"
+		},
+		{
+			"trigger": "NAME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "External name of a routine"
+		},
+		{
+			"trigger": "NEW SAVEPOINT LEVEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Procedure has its own savepoints"
+		},
+		{
+			"trigger": "NO PASS THROUGH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Input columns are not passed on"
+		},
+		{
+			"trigger": "NO SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine contains no SQL statements"
+		},
+		{
+			"trigger": "NOT DETERMINISTIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result may differ for the same arguments"
+		},
+		{
+			"trigger": "NOT FOUND",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "No data condition"
+		},
+		{
+			"trigger": "OLD SAVEPOINT LEVEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Procedure shares the savepoints of the caller"
+		},
+		{
+			"trigger": "ONLY PASS THROUGH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Table function returns its input columns only"
+		},
+		{
+			"trigger": "PARAMETER STYLE GENERAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Plain conventions for passing parameters"
+		},
+		{
+			"trigger": "PARAMETER STYLE JAVA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Java conventions for passing parameters (SQL/JRT)"
+		},
+		{
+			"trigger": "PARAMETER STYLE SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "SQL conventions for passing parameters"
+		},
+		{
+			"trigger": "PASS THROUGH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All input columns are available in the result"
+		},
+		{
+			"trigger": "PRIVATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Private parameters of a table function"
+		},
+		{
+			"trigger": "PRIVATE DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Private parameters of a table function"
+		},
+		{
+			"trigger": "PRUNE ON EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "No result rows for an empty table argument"
+		},
+		{
+			"trigger": "READS SQL DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine only reads SQL data"
+		},
+		{
+			"trigger": "RESULT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Parameter which is the result of the function"
+		},
+		{
+			"trigger": "RETURNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result type of a function"
+		},
+		{
+			"trigger": "RETURNS NULL ON NULL INPUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NULL argument gives NULL without a call"
+		},
+		{
+			"trigger": "RETURNS TABLE",
+			"contents": "RETURNS TABLE (${1:column} ${2:type})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Function returning rows"
+		},
+		{
+			"trigger": "SQL SECURITY DEFINER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine runs with the privileges of its owner"
+		},
+		{
+			"trigger": "SQL SECURITY IMPLEMENTATION DEFINED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Security chosen by the implementation"
+		},
+		{
+			"trigger": "SQL SECURITY INVOKER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine runs with the privileges of the caller"
+		},
+		{
+			"trigger": "SQLSTATE VALUE",
+			"contents": "SQLSTATE VALUE '${1:45000}'$0",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Condition given by its status code"
+		},
+		{
+			"trigger": "STATIC DISPATCH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Function is chosen by the declared types"
+		},
+		{
+			"trigger": "TRANSFORM GROUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transforms used for user-defined types"
+		},
+		{
+			"trigger": "UNDO",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Undo the changes of the compound statement"
+		},
+		{
+			"trigger": "UNDO HANDLER FOR",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Handler undoing the changes of the compound statement"
+		},
+		{
+			"trigger": "WITH ROW SEMANTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Table parameter processed row by row"
+		},
+		{
+			"trigger": "WITH SET SEMANTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Table parameter processed as a whole"
+		}
+	]
+}

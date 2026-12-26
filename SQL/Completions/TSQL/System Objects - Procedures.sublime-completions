@@ -1,0 +1,963 @@
+{
+	"scope": "source.sql.tsql & (meta.statement.execute) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "sp_add_alert",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "add an alert"
+		},
+		{
+			"trigger": "sp_add_job",
+			"contents": "sp_add_job @job_name = N'${1:job}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "add a SQL Server Agent job"
+		},
+		{
+			"trigger": "sp_add_jobschedule",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "add a schedule to a job"
+		},
+		{
+			"trigger": "sp_add_jobserver",
+			"contents": "sp_add_jobserver @job_name = N'${1:job}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "target a job to a server"
+		},
+		{
+			"trigger": "sp_add_jobstep",
+			"contents": "sp_add_jobstep @job_name = N'${1:job}', @step_name = N'${2:step}', @command = N'${3:command}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "add a step to a job"
+		},
+		{
+			"trigger": "sp_add_notification",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "notify an operator about an alert"
+		},
+		{
+			"trigger": "sp_add_operator",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "add an operator"
+		},
+		{
+			"trigger": "sp_add_schedule",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "create a schedule"
+		},
+		{
+			"trigger": "sp_addextendedproperty",
+			"contents": "sp_addextendedproperty @name = N'${1:MS_Description}', @value = N'${2:text}', @level0type = N'SCHEMA', @level0name = N'${3:dbo}', @level1type = N'TABLE', @level1name = N'${4:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "add a property to a database object"
+		},
+		{
+			"trigger": "sp_addlinkedserver",
+			"contents": "sp_addlinkedserver @server = N'${1:server}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "define a linked server"
+		},
+		{
+			"trigger": "sp_addlinkedsrvlogin",
+			"contents": "sp_addlinkedsrvlogin @rmtsrvname = N'${1:server}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "map a login to a linked server"
+		},
+		{
+			"trigger": "sp_addlogin",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "create a login (deprecated)"
+		},
+		{
+			"trigger": "sp_addmessage",
+			"contents": "sp_addmessage @msgnum = ${1:50001}, @severity = ${2:16}, @msgtext = N'${3:message}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "add a user-defined error message"
+		},
+		{
+			"trigger": "sp_addrole",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "create a database role (deprecated)"
+		},
+		{
+			"trigger": "sp_addrolemember",
+			"contents": "sp_addrolemember N'${1:role}', N'${2:member}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "add a member to a database role"
+		},
+		{
+			"trigger": "sp_addserver",
+			"contents": "sp_addserver N'${1:server}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "register a server"
+		},
+		{
+			"trigger": "sp_addsrvrolemember",
+			"contents": "sp_addsrvrolemember N'${1:login}', N'${2:role}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "add a login to a server role"
+		},
+		{
+			"trigger": "sp_addumpdevice",
+			"contents": "sp_addumpdevice N'${1:disk}', N'${2:name}', N'${3:path}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "define a backup device"
+		},
+		{
+			"trigger": "sp_adduser",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "add a database user (deprecated)"
+		},
+		{
+			"trigger": "sp_altermessage",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "change a user-defined message"
+		},
+		{
+			"trigger": "sp_attach_db",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "attach a database (deprecated)"
+		},
+		{
+			"trigger": "sp_attach_schedule",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "attach a schedule to a job"
+		},
+		{
+			"trigger": "sp_audit_write",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "write a user-defined audit event"
+		},
+		{
+			"trigger": "sp_autostats",
+			"contents": "sp_autostats N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "show or change automatic statistics"
+		},
+		{
+			"trigger": "sp_bindefault",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "bind a default object (deprecated)"
+		},
+		{
+			"trigger": "sp_bindrule",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "bind a rule (deprecated)"
+		},
+		{
+			"trigger": "sp_catalogs",
+			"contents": "sp_catalogs N'${1:server}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "catalogs of a linked server"
+		},
+		{
+			"trigger": "sp_change_users_login",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "map orphaned users to logins (deprecated)"
+		},
+		{
+			"trigger": "sp_changedbowner",
+			"contents": "sp_changedbowner N'${1:login}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "change the owner of the database"
+		},
+		{
+			"trigger": "sp_column_privileges",
+			"contents": "sp_column_privileges N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "column privileges of a table"
+		},
+		{
+			"trigger": "sp_columns",
+			"contents": "sp_columns N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "columns of a table or view"
+		},
+		{
+			"trigger": "sp_configure",
+			"contents": "sp_configure '${1:show advanced options}', ${2:1}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "view or change server options"
+		},
+		{
+			"trigger": "sp_control_plan_guide",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "enable, disable or drop plan guides"
+		},
+		{
+			"trigger": "sp_create_plan_guide",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "create a plan guide"
+		},
+		{
+			"trigger": "sp_createstats",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "create single column statistics"
+		},
+		{
+			"trigger": "sp_cycle_errorlog",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "start a new error log"
+		},
+		{
+			"trigger": "sp_databases",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "list databases"
+		},
+		{
+			"trigger": "sp_datatype_info",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "supported data types"
+		},
+		{
+			"trigger": "sp_dbcmptlevel",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "set the compatibility level (deprecated)"
+		},
+		{
+			"trigger": "sp_delete_backuphistory",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "delete old backup history"
+		},
+		{
+			"trigger": "sp_delete_job",
+			"contents": "sp_delete_job @job_name = N'${1:job}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "delete a job"
+		},
+		{
+			"trigger": "sp_depends",
+			"contents": "sp_depends N'${1:object}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "dependencies of an object (deprecated)"
+		},
+		{
+			"trigger": "sp_describe_first_result_set",
+			"contents": "sp_describe_first_result_set @tsql = N'${1:query}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "metadata of the first result set"
+		},
+		{
+			"trigger": "sp_describe_undeclared_parameters",
+			"contents": "sp_describe_undeclared_parameters @tsql = N'${1:query}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "undeclared parameters of a batch"
+		},
+		{
+			"trigger": "sp_detach_db",
+			"contents": "sp_detach_db N'${1:database}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "detach a database"
+		},
+		{
+			"trigger": "sp_dropdevice",
+			"contents": "sp_dropdevice N'${1:name}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "drop a device"
+		},
+		{
+			"trigger": "sp_dropextendedproperty",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "drop an extended property"
+		},
+		{
+			"trigger": "sp_droplinkedsrvlogin",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "remove a linked server login mapping"
+		},
+		{
+			"trigger": "sp_dropmessage",
+			"contents": "sp_dropmessage ${1:50001}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "drop a user-defined message"
+		},
+		{
+			"trigger": "sp_droprolemember",
+			"contents": "sp_droprolemember N'${1:role}', N'${2:member}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "remove a member of a database role"
+		},
+		{
+			"trigger": "sp_dropserver",
+			"contents": "sp_dropserver N'${1:server}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "remove a linked or remote server"
+		},
+		{
+			"trigger": "sp_dropsrvrolemember",
+			"contents": "sp_dropsrvrolemember N'${1:login}', N'${2:role}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "remove a login from a server role"
+		},
+		{
+			"trigger": "sp_estimate_data_compression_savings",
+			"contents": "sp_estimate_data_compression_savings N'${1:dbo}', N'${2:table}', NULL, NULL, '${3:PAGE}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "estimated size with compression"
+		},
+		{
+			"trigger": "sp_execute",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "execute a prepared statement"
+		},
+		{
+			"trigger": "sp_execute_external_script",
+			"contents": "sp_execute_external_script @language = N'${1:Python}', @script = N'${2:code}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "run an R or Python script"
+		},
+		{
+			"trigger": "sp_executesql",
+			"contents": "sp_executesql N'${1:statement}', N'${2:@param int}', @${3:param} = ${4:value}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "execute a parameterized statement string"
+		},
+		{
+			"trigger": "sp_fkeys",
+			"contents": "sp_fkeys N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "foreign keys referencing a table"
+		},
+		{
+			"trigger": "sp_getapplock",
+			"contents": "sp_getapplock @Resource = N'${1:resource}', @LockMode = N'${2:Exclusive}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "lock an application resource"
+		},
+		{
+			"trigger": "sp_grantdbaccess",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "add a database user (deprecated)"
+		},
+		{
+			"trigger": "sp_help",
+			"contents": "sp_help N'${1:object}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "information about an object"
+		},
+		{
+			"trigger": "sp_help_job",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "information about jobs"
+		},
+		{
+			"trigger": "sp_help_jobhistory",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "history of jobs"
+		},
+		{
+			"trigger": "sp_helpconstraint",
+			"contents": "sp_helpconstraint N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "constraints of a table"
+		},
+		{
+			"trigger": "sp_helpdb",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "information about databases"
+		},
+		{
+			"trigger": "sp_helpfile",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "files of the database"
+		},
+		{
+			"trigger": "sp_helpfilegroup",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "filegroups of the database"
+		},
+		{
+			"trigger": "sp_helpindex",
+			"contents": "sp_helpindex N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "indexes of a table or view"
+		},
+		{
+			"trigger": "sp_helplanguage",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "available languages"
+		},
+		{
+			"trigger": "sp_helplogins",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "logins and their users"
+		},
+		{
+			"trigger": "sp_helprole",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "database roles"
+		},
+		{
+			"trigger": "sp_helprolemember",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "members of database roles"
+		},
+		{
+			"trigger": "sp_helpserver",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "information about servers"
+		},
+		{
+			"trigger": "sp_helpsort",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "sort order and character set"
+		},
+		{
+			"trigger": "sp_helpsrvrolemember",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "members of server roles"
+		},
+		{
+			"trigger": "sp_helpstats",
+			"contents": "sp_helpstats N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "statistics of a table (deprecated)"
+		},
+		{
+			"trigger": "sp_helptext",
+			"contents": "sp_helptext N'${1:object}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "source of a module, rule or default"
+		},
+		{
+			"trigger": "sp_helptrigger",
+			"contents": "sp_helptrigger N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "triggers of a table"
+		},
+		{
+			"trigger": "sp_helpuser",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "database principals"
+		},
+		{
+			"trigger": "sp_indexes",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "indexes of a linked server table"
+		},
+		{
+			"trigger": "sp_invoke_external_rest_endpoint",
+			"contents": "sp_invoke_external_rest_endpoint @url = N'${1:url}', @response = @${2:response} OUTPUT$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "call an HTTPS REST endpoint"
+		},
+		{
+			"trigger": "sp_linkedservers",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "list linked servers"
+		},
+		{
+			"trigger": "sp_lock",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "held locks (deprecated)"
+		},
+		{
+			"trigger": "sp_monitor",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "server activity statistics"
+		},
+		{
+			"trigger": "sp_OACreate",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "OLE automation",
+			"details": "create an OLE object"
+		},
+		{
+			"trigger": "sp_OADestroy",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "OLE automation",
+			"details": "destroy an OLE object"
+		},
+		{
+			"trigger": "sp_OAGetErrorInfo",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "OLE automation",
+			"details": "error of OLE automation"
+		},
+		{
+			"trigger": "sp_OAGetProperty",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "OLE automation",
+			"details": "get a property of an OLE object"
+		},
+		{
+			"trigger": "sp_OAMethod",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "OLE automation",
+			"details": "call a method of an OLE object"
+		},
+		{
+			"trigger": "sp_OASetProperty",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "OLE automation",
+			"details": "set a property of an OLE object"
+		},
+		{
+			"trigger": "sp_password",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "change a password (deprecated)"
+		},
+		{
+			"trigger": "sp_pkeys",
+			"contents": "sp_pkeys N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "primary key of a table"
+		},
+		{
+			"trigger": "sp_prepare",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "prepare a parameterized statement"
+		},
+		{
+			"trigger": "sp_prepexec",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "prepare and execute a statement"
+		},
+		{
+			"trigger": "sp_primarykeys",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "primary keys of a linked server table"
+		},
+		{
+			"trigger": "sp_procoption",
+			"contents": "sp_procoption @ProcName = N'${1:procedure}', @OptionName = 'startup', @OptionValue = '${2:on}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "run a procedure at startup"
+		},
+		{
+			"trigger": "sp_query_store_flush_db",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "flush the query store to disk"
+		},
+		{
+			"trigger": "sp_query_store_force_plan",
+			"contents": "sp_query_store_force_plan ${1:query_id}, ${2:plan_id}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "force a plan for a query"
+		},
+		{
+			"trigger": "sp_query_store_remove_plan",
+			"contents": "sp_query_store_remove_plan ${1:plan_id}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "remove a plan from the query store"
+		},
+		{
+			"trigger": "sp_query_store_remove_query",
+			"contents": "sp_query_store_remove_query ${1:query_id}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "remove a query from the query store"
+		},
+		{
+			"trigger": "sp_query_store_reset_exec_stats",
+			"contents": "sp_query_store_reset_exec_stats ${1:plan_id}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "reset runtime statistics of a plan"
+		},
+		{
+			"trigger": "sp_query_store_unforce_plan",
+			"contents": "sp_query_store_unforce_plan ${1:query_id}, ${2:plan_id}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "stop forcing a plan"
+		},
+		{
+			"trigger": "sp_readerrorlog",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "undocumented",
+			"details": "read the SQL Server error log"
+		},
+		{
+			"trigger": "sp_recompile",
+			"contents": "sp_recompile N'${1:object}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "recompile modules of an object on next use"
+		},
+		{
+			"trigger": "sp_refreshsqlmodule",
+			"contents": "sp_refreshsqlmodule N'${1:module}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "update the metadata of a module"
+		},
+		{
+			"trigger": "sp_refreshview",
+			"contents": "sp_refreshview N'${1:view}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "update the metadata of a view"
+		},
+		{
+			"trigger": "sp_releaseapplock",
+			"contents": "sp_releaseapplock @Resource = N'${1:resource}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "release an application lock"
+		},
+		{
+			"trigger": "sp_rename",
+			"contents": "sp_rename N'${1:old_name}', N'${2:new_name}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "rename an object, column or index"
+		},
+		{
+			"trigger": "sp_renamedb",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "rename a database (deprecated)"
+		},
+		{
+			"trigger": "sp_send_dbmail",
+			"contents": "sp_send_dbmail @profile_name = N'${1:profile}', @recipients = N'${2:address}', @subject = N'${3:subject}', @body = N'${4:body}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "send a mail by Database Mail"
+		},
+		{
+			"trigger": "sp_sequence_get_range",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "reserve a range of sequence values"
+		},
+		{
+			"trigger": "sp_server_diagnostics",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "health diagnostics of the server"
+		},
+		{
+			"trigger": "sp_server_info",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "attributes of the server"
+		},
+		{
+			"trigger": "sp_serveroption",
+			"contents": "sp_serveroption N'${1:server}', '${2:option}', '${3:value}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "set options of a linked server"
+		},
+		{
+			"trigger": "sp_set_session_context",
+			"contents": "sp_set_session_context N'${1:key}', ${2:value}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "set a value of the session context"
+		},
+		{
+			"trigger": "sp_setapprole",
+			"contents": "sp_setapprole N'${1:role}', N'${2:password}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "activate an application role"
+		},
+		{
+			"trigger": "sp_settriggerorder",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "set the first or last trigger"
+		},
+		{
+			"trigger": "sp_spaceused",
+			"contents": "sp_spaceused N'${1:object}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "disk space used by a table or database"
+		},
+		{
+			"trigger": "sp_special_columns",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "columns identifying rows"
+		},
+		{
+			"trigger": "sp_sproc_columns",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "parameters of procedures"
+		},
+		{
+			"trigger": "sp_start_job",
+			"contents": "sp_start_job @job_name = N'${1:job}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "start a job"
+		},
+		{
+			"trigger": "sp_statistics",
+			"contents": "sp_statistics N'${1:table}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "indexes and statistics of a table"
+		},
+		{
+			"trigger": "sp_stop_job",
+			"contents": "sp_stop_job @job_name = N'${1:job}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "stop a running job"
+		},
+		{
+			"trigger": "sp_stored_procedures",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "list stored procedures"
+		},
+		{
+			"trigger": "sp_table_privileges",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "privileges of tables"
+		},
+		{
+			"trigger": "sp_tableoption",
+			"contents": "sp_tableoption N'${1:table}', '${2:option}', '${3:value}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "set table options"
+		},
+		{
+			"trigger": "sp_tables",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "list tables and views"
+		},
+		{
+			"trigger": "sp_testlinkedserver",
+			"contents": "sp_testlinkedserver N'${1:server}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "test the connection of a linked server"
+		},
+		{
+			"trigger": "sp_trace_create",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "create a trace (deprecated)"
+		},
+		{
+			"trigger": "sp_trace_setevent",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "add an event to a trace (deprecated)"
+		},
+		{
+			"trigger": "sp_trace_setfilter",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "filter a trace (deprecated)"
+		},
+		{
+			"trigger": "sp_trace_setstatus",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "start or stop a trace (deprecated)"
+		},
+		{
+			"trigger": "sp_unbindefault",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "unbind a default object (deprecated)"
+		},
+		{
+			"trigger": "sp_unbindrule",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "unbind a rule (deprecated)"
+		},
+		{
+			"trigger": "sp_unprepare",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "discard a prepared statement"
+		},
+		{
+			"trigger": "sp_unsetapprole",
+			"contents": "sp_unsetapprole @${1:cookie}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "deactivate an application role"
+		},
+		{
+			"trigger": "sp_update_job",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "change a job"
+		},
+		{
+			"trigger": "sp_updateextendedproperty",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "change an extended property"
+		},
+		{
+			"trigger": "sp_updatestats",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "update all statistics of the database"
+		},
+		{
+			"trigger": "sp_validatelogins",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "logins without Windows account"
+		},
+		{
+			"trigger": "sp_who",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "current users and processes"
+		},
+		{
+			"trigger": "sp_who2",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "undocumented",
+			"details": "processes with more details"
+		},
+		{
+			"trigger": "sp_xml_preparedocument",
+			"contents": "sp_xml_preparedocument @${1:handle} OUTPUT, @${2:xml}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "parse XML for OPENXML"
+		},
+		{
+			"trigger": "sp_xml_removedocument",
+			"contents": "sp_xml_removedocument @${1:handle}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "release a parsed XML document"
+		},
+		{
+			"trigger": "sys.sp_add_trusted_assembly",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "trust an assembly by its hash"
+		},
+		{
+			"trigger": "sys.sp_cdc_disable_db",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "disable change data capture of the database"
+		},
+		{
+			"trigger": "sys.sp_cdc_disable_table",
+			"contents": "sys.sp_cdc_disable_table @source_schema = N'${1:dbo}', @source_name = N'${2:table}', @capture_instance = N'${3:all}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "disable change data capture of a table"
+		},
+		{
+			"trigger": "sys.sp_cdc_enable_db",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "enable change data capture of the database"
+		},
+		{
+			"trigger": "sys.sp_cdc_enable_table",
+			"contents": "sys.sp_cdc_enable_table @source_schema = N'${1:dbo}', @source_name = N'${2:table}', @role_name = ${3:NULL}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "enable change data capture of a table"
+		},
+		{
+			"trigger": "sys.sp_drop_trusted_assembly",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "remove a trusted assembly"
+		},
+		{
+			"trigger": "sys.sp_flush_log",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "harden delayed durable transactions"
+		},
+		{
+			"trigger": "sys.sp_query_store_clear_hints",
+			"contents": "sys.sp_query_store_clear_hints @query_id = ${1:id}$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "remove query store hints"
+		},
+		{
+			"trigger": "sys.sp_query_store_set_hints",
+			"contents": "sys.sp_query_store_set_hints @query_id = ${1:id}, @query_hints = N'${2:OPTION (RECOMPILE)}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "set query store hints"
+		},
+		{
+			"trigger": "sys.sp_xtp_bind_db_resource_pool",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "bind a database to a resource pool"
+		},
+		{
+			"trigger": "sysmail_add_account_sp",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "add a Database Mail account"
+		},
+		{
+			"trigger": "sysmail_add_profile_sp",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "msdb",
+			"details": "add a Database Mail profile"
+		},
+		{
+			"trigger": "xp_cmdshell",
+			"contents": "xp_cmdshell N'${1:command}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "run an operating system command"
+		},
+		{
+			"trigger": "xp_enumgroups",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "list Windows groups"
+		},
+		{
+			"trigger": "xp_fixeddrives",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "undocumented",
+			"details": "free space of drives"
+		},
+		{
+			"trigger": "xp_grantlogin",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "grant a Windows login (deprecated)"
+		},
+		{
+			"trigger": "xp_logevent",
+			"contents": "xp_logevent ${1:50001}, N'${2:message}'$0",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "log a user-defined message"
+		},
+		{
+			"trigger": "xp_loginconfig",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "login security configuration"
+		},
+		{
+			"trigger": "xp_logininfo",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "information about Windows logins"
+		},
+		{
+			"trigger": "xp_msver",
+			"kind": ["function", "p", "Stored Procedure"],
+			"details": "version information"
+		},
+		{
+			"trigger": "xp_readerrorlog",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "undocumented",
+			"details": "read error log files"
+		},
+		{
+			"trigger": "xp_revokelogin",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "deprecated",
+			"details": "revoke a Windows login (deprecated)"
+		},
+		{
+			"trigger": "xp_sprintf",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "extended",
+			"details": "format a string"
+		},
+		{
+			"trigger": "xp_sscanf",
+			"kind": ["function", "p", "Stored Procedure"],
+			"annotation": "extended",
+			"details": "read values from a string"
+		}
+	]
+}

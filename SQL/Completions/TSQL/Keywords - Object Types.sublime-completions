@@ -1,0 +1,260 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.grant | meta.statement.deny | meta.statement.revoke | meta.statement.add | meta.statement.backup | meta.statement.restore | meta.statement.open | meta.statement.close | meta.statement.truncate | meta.statement.enable | meta.statement.disable) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AGGREGATE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "user-defined aggregate of an assembly"
+		},
+		{
+			"trigger": "APPLICATION ROLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "role activated by an application with a password"
+		},
+		{
+			"trigger": "ASYMMETRIC KEY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "public and private key pair"
+		},
+		{
+			"trigger": "AUDIT",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "server or database audit"
+		},
+		{
+			"trigger": "AVAILABILITY GROUP",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Always On group of databases failing over together"
+		},
+		{
+			"trigger": "BROKER PRIORITY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "priority of Service Broker conversations"
+		},
+		{
+			"trigger": "COLUMN ENCRYPTION KEY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Always Encrypted key encrypting column data"
+		},
+		{
+			"trigger": "COLUMN MASTER KEY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Always Encrypted key protecting column keys"
+		},
+		{
+			"trigger": "COLUMNSTORE INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "column-wise compressed index"
+		},
+		{
+			"trigger": "CRYPTOGRAPHIC PROVIDER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "extensible key management provider"
+		},
+		{
+			"trigger": "DATABASE AUDIT SPECIFICATION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "database-level actions collected by an audit"
+		},
+		{
+			"trigger": "DATABASE ENCRYPTION KEY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "key of transparent data encryption"
+		},
+		{
+			"trigger": "DATABASE SCOPED CONFIGURATION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "configuration of the current database"
+		},
+		{
+			"trigger": "DATABASE SCOPED CREDENTIAL",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "credential stored in a database"
+		},
+		{
+			"trigger": "EDGE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "graph edge table"
+		},
+		{
+			"trigger": "ENDPOINT",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "network endpoint for TDS, Service Broker or mirroring"
+		},
+		{
+			"trigger": "EVENT SESSION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Extended Events session"
+		},
+		{
+			"trigger": "EXTERNAL DATA SOURCE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "connection to external storage or server"
+		},
+		{
+			"trigger": "EXTERNAL FILE FORMAT",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "layout of external files"
+		},
+		{
+			"trigger": "EXTERNAL LANGUAGE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "language runtime for external scripts"
+		},
+		{
+			"trigger": "EXTERNAL LIBRARY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "package for an external language"
+		},
+		{
+			"trigger": "EXTERNAL MODEL",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "AI model inference endpoint"
+		},
+		{
+			"trigger": "EXTERNAL RESOURCE POOL",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "resources of external processes"
+		},
+		{
+			"trigger": "EXTERNAL STREAM",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "input or output of a streaming job"
+		},
+		{
+			"trigger": "EXTERNAL STREAMING JOB",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "T-SQL streaming job"
+		},
+		{
+			"trigger": "EXTERNAL TABLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "table over external data"
+		},
+		{
+			"trigger": "FULLTEXT CATALOG",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "container of full-text indexes"
+		},
+		{
+			"trigger": "FULLTEXT INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "word-based index of text columns"
+		},
+		{
+			"trigger": "FULLTEXT STOPLIST",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "words ignored by full-text indexes"
+		},
+		{
+			"trigger": "MATERIALIZED VIEW",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "view storing its result (Synapse)"
+		},
+		{
+			"trigger": "NODE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "graph node table"
+		},
+		{
+			"trigger": "PARTITION FUNCTION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "boundaries mapping values to partitions"
+		},
+		{
+			"trigger": "PARTITION SCHEME",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "mapping of partitions to filegroups"
+		},
+		{
+			"trigger": "QUEUE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Service Broker message queue"
+		},
+		{
+			"trigger": "REMOTE SERVICE BINDING",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "security of conversations with a remote service"
+		},
+		{
+			"trigger": "RESOURCE GOVERNOR",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "workload management of the instance"
+		},
+		{
+			"trigger": "RESOURCE POOL",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "server resources of Resource Governor"
+		},
+		{
+			"trigger": "ROUTE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "location of a Service Broker service"
+		},
+		{
+			"trigger": "SECURITY POLICY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "row-level security predicates"
+		},
+		{
+			"trigger": "SELECTIVE XML INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "index on chosen paths of an xml column"
+		},
+		{
+			"trigger": "SENSITIVITY CLASSIFICATION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "sensitivity label of columns"
+		},
+		{
+			"trigger": "SERVER AUDIT",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "audit of the server"
+		},
+		{
+			"trigger": "SERVER AUDIT SPECIFICATION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "server-level actions collected by an audit"
+		},
+		{
+			"trigger": "SERVER CONFIGURATION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "instance wide process settings"
+		},
+		{
+			"trigger": "SERVER ROLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "server-level role"
+		},
+		{
+			"trigger": "SPATIAL INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "index on geometry or geography columns"
+		},
+		{
+			"trigger": "VECTOR INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "approximate nearest neighbor index"
+		},
+		{
+			"trigger": "WORKLOAD CLASSIFIER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "assigns requests to workload groups"
+		},
+		{
+			"trigger": "WORKLOAD GROUP",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "resource limits of a group of requests"
+		},
+		{
+			"trigger": "XML INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "index of an xml column"
+		},
+		{
+			"trigger": "XML SCHEMA COLLECTION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "XSD schemas typing xml values"
+		}
+	]
+}

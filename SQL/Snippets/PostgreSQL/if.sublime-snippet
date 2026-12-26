@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[IF ${1:condition} THEN
+	$0
+END IF;]]></content>
+	<tabTrigger>cond</tabTrigger>
+	<scope>source.sql.psql &amp; (meta.block) - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Conditional statement</description>
+</snippet>

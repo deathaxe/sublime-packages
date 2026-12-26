@@ -1,0 +1,825 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.grant | meta.statement.deny | meta.statement.revoke | meta.statement.create | meta.statement.alter | meta.statement.execute) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACCESS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "access of audit actions"
+		},
+		{
+			"trigger": "ADMINISTER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "administer permission"
+		},
+		{
+			"trigger": "ADMINISTER BULK OPERATIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "run BULK INSERT"
+		},
+		{
+			"trigger": "ADMINISTER DATABASE BULK OPERATIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "run bulk operations in a database"
+		},
+		{
+			"trigger": "ALL PRIVILEGES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all permissions applicable (deprecated)"
+		},
+		{
+			"trigger": "ALTER ANY APPLICATION ROLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any application role"
+		},
+		{
+			"trigger": "ALTER ANY ASSEMBLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any assembly"
+		},
+		{
+			"trigger": "ALTER ANY ASYMMETRIC KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any asymmetric key"
+		},
+		{
+			"trigger": "ALTER ANY AVAILABILITY GROUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any availability group"
+		},
+		{
+			"trigger": "ALTER ANY CERTIFICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any certificate"
+		},
+		{
+			"trigger": "ALTER ANY COLUMN ENCRYPTION KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change column encryption keys"
+		},
+		{
+			"trigger": "ALTER ANY COLUMN MASTER KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change column master keys"
+		},
+		{
+			"trigger": "ALTER ANY CONNECTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "end any session"
+		},
+		{
+			"trigger": "ALTER ANY CONTRACT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any contract"
+		},
+		{
+			"trigger": "ALTER ANY CREDENTIAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any credential"
+		},
+		{
+			"trigger": "ALTER ANY DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create, change or drop any database"
+		},
+		{
+			"trigger": "ALTER ANY DATABASE AUDIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change database audits"
+		},
+		{
+			"trigger": "ALTER ANY DATABASE DDL TRIGGER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change database DDL triggers"
+		},
+		{
+			"trigger": "ALTER ANY DATABASE EVENT NOTIFICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change database event notifications"
+		},
+		{
+			"trigger": "ALTER ANY DATABASE EVENT SESSION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change database event sessions"
+		},
+		{
+			"trigger": "ALTER ANY DATASPACE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change filegroups and partition schemes"
+		},
+		{
+			"trigger": "ALTER ANY ENDPOINT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any endpoint"
+		},
+		{
+			"trigger": "ALTER ANY EVENT NOTIFICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change server event notifications"
+		},
+		{
+			"trigger": "ALTER ANY EVENT SESSION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change server event sessions"
+		},
+		{
+			"trigger": "ALTER ANY EXTERNAL DATA SOURCE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change external data sources"
+		},
+		{
+			"trigger": "ALTER ANY EXTERNAL FILE FORMAT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change external file formats"
+		},
+		{
+			"trigger": "ALTER ANY EXTERNAL LANGUAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change external languages"
+		},
+		{
+			"trigger": "ALTER ANY EXTERNAL LIBRARY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change external libraries"
+		},
+		{
+			"trigger": "ALTER ANY FULLTEXT CATALOG",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change full-text catalogs"
+		},
+		{
+			"trigger": "ALTER ANY LINKED SERVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change linked servers"
+		},
+		{
+			"trigger": "ALTER ANY LOGIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any login"
+		},
+		{
+			"trigger": "ALTER ANY MASK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change data masks"
+		},
+		{
+			"trigger": "ALTER ANY MESSAGE TYPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change message types"
+		},
+		{
+			"trigger": "ALTER ANY REMOTE SERVICE BINDING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change remote service bindings"
+		},
+		{
+			"trigger": "ALTER ANY ROLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change database roles"
+		},
+		{
+			"trigger": "ALTER ANY ROUTE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change routes"
+		},
+		{
+			"trigger": "ALTER ANY SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any schema"
+		},
+		{
+			"trigger": "ALTER ANY SECURITY POLICY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change security policies"
+		},
+		{
+			"trigger": "ALTER ANY SENSITIVITY CLASSIFICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change sensitivity classifications"
+		},
+		{
+			"trigger": "ALTER ANY SERVER AUDIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change server audits"
+		},
+		{
+			"trigger": "ALTER ANY SERVER ROLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change server roles"
+		},
+		{
+			"trigger": "ALTER ANY SERVICE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change services"
+		},
+		{
+			"trigger": "ALTER ANY SYMMETRIC KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change symmetric keys"
+		},
+		{
+			"trigger": "ALTER ANY USER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change any user"
+		},
+		{
+			"trigger": "ALTER RESOURCES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "bulk and resource settings"
+		},
+		{
+			"trigger": "ALTER SERVER STATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "run DBCC FREE commands and similar"
+		},
+		{
+			"trigger": "ALTER SETTINGS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "change server settings"
+		},
+		{
+			"trigger": "ALTER TRACE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "run traces"
+		},
+		{
+			"trigger": "AUTHENTICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "trust signatures of a database"
+		},
+		{
+			"trigger": "AUTHENTICATE SERVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "trust signatures of the server"
+		},
+		{
+			"trigger": "bulkadmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server role: run BULK INSERT"
+		},
+		{
+			"trigger": "CONNECT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "access the database or endpoint"
+		},
+		{
+			"trigger": "CONNECT ANY DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "connect to all databases"
+		},
+		{
+			"trigger": "CONNECT REPLICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "connect as replication agent"
+		},
+		{
+			"trigger": "CONNECT SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "connect to the instance"
+		},
+		{
+			"trigger": "CONTROL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "full control of the securable"
+		},
+		{
+			"trigger": "CONTROL SERVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "full control of the instance"
+		},
+		{
+			"trigger": "CREATE AGGREGATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create aggregates"
+		},
+		{
+			"trigger": "CREATE ANY DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create databases"
+		},
+		{
+			"trigger": "CREATE ASSEMBLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create assemblies"
+		},
+		{
+			"trigger": "CREATE ASYMMETRIC KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create asymmetric keys"
+		},
+		{
+			"trigger": "CREATE CERTIFICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create certificates"
+		},
+		{
+			"trigger": "CREATE CONTRACT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create contracts"
+		},
+		{
+			"trigger": "CREATE DATABASE DDL EVENT NOTIFICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "database event notifications"
+		},
+		{
+			"trigger": "CREATE DEFAULT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create defaults"
+		},
+		{
+			"trigger": "CREATE FULLTEXT CATALOG",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create full-text catalogs"
+		},
+		{
+			"trigger": "CREATE FUNCTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create functions"
+		},
+		{
+			"trigger": "CREATE PROCEDURE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create procedures"
+		},
+		{
+			"trigger": "CREATE QUEUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create queues"
+		},
+		{
+			"trigger": "CREATE REMOTE SERVICE BINDING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create remote service bindings"
+		},
+		{
+			"trigger": "CREATE ROLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create roles"
+		},
+		{
+			"trigger": "CREATE ROUTE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create routes"
+		},
+		{
+			"trigger": "CREATE RULE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create rules"
+		},
+		{
+			"trigger": "CREATE SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create schemas"
+		},
+		{
+			"trigger": "CREATE SERVICE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create services"
+		},
+		{
+			"trigger": "CREATE SYMMETRIC KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create symmetric keys"
+		},
+		{
+			"trigger": "CREATE SYNONYM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create synonyms"
+		},
+		{
+			"trigger": "CREATE TABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create tables"
+		},
+		{
+			"trigger": "CREATE TYPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create types"
+		},
+		{
+			"trigger": "CREATE VIEW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create views"
+		},
+		{
+			"trigger": "CREATE XML SCHEMA COLLECTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create XML schema collections"
+		},
+		{
+			"trigger": "DATABASE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "class of databases"
+		},
+		{
+			"trigger": "db_accessadmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role: manage access of principals"
+		},
+		{
+			"trigger": "db_backupoperator",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role: back up the database"
+		},
+		{
+			"trigger": "db_datareader",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role: read all tables"
+		},
+		{
+			"trigger": "db_datawriter",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role: change data of all tables"
+		},
+		{
+			"trigger": "db_ddladmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role: run DDL statements"
+		},
+		{
+			"trigger": "db_denydatareader",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role: may not read data"
+		},
+		{
+			"trigger": "db_denydatawriter",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role: may not change data"
+		},
+		{
+			"trigger": "db_owner",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role: any database activity"
+		},
+		{
+			"trigger": "db_securityadmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role: manage role membership and permissions"
+		},
+		{
+			"trigger": "dbcreator",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server role: create and restore databases"
+		},
+		{
+			"trigger": "DDL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "database level DDL events"
+		},
+		{
+			"trigger": "DEFINITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "metadata of a securable"
+		},
+		{
+			"trigger": "diskadmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server role: manage disk files"
+		},
+		{
+			"trigger": "EXECUTE ANY EXTERNAL SCRIPT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "run external scripts"
+		},
+		{
+			"trigger": "EXTERNAL ACCESS ASSEMBLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create EXTERNAL_ACCESS assemblies"
+		},
+		{
+			"trigger": "GRANT OPTION FOR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "revoke only the right to grant"
+		},
+		{
+			"trigger": "IMPERSONATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "act as another principal"
+		},
+		{
+			"trigger": "IMPERSONATE ANY LOGIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "act as any login"
+		},
+		{
+			"trigger": "JOB",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "job permissions"
+		},
+		{
+			"trigger": "KILL DATABASE CONNECTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "end database sessions"
+		},
+		{
+			"trigger": "MASK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "data masks"
+		},
+		{
+			"trigger": "NOTIFICATIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "query notifications"
+		},
+		{
+			"trigger": "OBJECT::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "class of tables, views and modules"
+		},
+		{
+			"trigger": "ON APPLICATION ROLE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is an application role"
+		},
+		{
+			"trigger": "ON ASSEMBLY::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is an assembly"
+		},
+		{
+			"trigger": "ON ASYMMETRIC KEY::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is an asymmetric key"
+		},
+		{
+			"trigger": "ON AVAILABILITY GROUP::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is an availability group"
+		},
+		{
+			"trigger": "ON CERTIFICATE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a certificate"
+		},
+		{
+			"trigger": "ON CONTRACT::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a contract"
+		},
+		{
+			"trigger": "ON DATABASE SCOPED CREDENTIAL::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a database credential"
+		},
+		{
+			"trigger": "ON DATABASE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a database"
+		},
+		{
+			"trigger": "ON ENDPOINT::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is an endpoint"
+		},
+		{
+			"trigger": "ON FULLTEXT CATALOG::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a full-text catalog"
+		},
+		{
+			"trigger": "ON FULLTEXT STOPLIST::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a stoplist"
+		},
+		{
+			"trigger": "ON LOGIN::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a login"
+		},
+		{
+			"trigger": "ON MESSAGE TYPE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a message type"
+		},
+		{
+			"trigger": "ON OBJECT::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a table, view or module"
+		},
+		{
+			"trigger": "ON REMOTE SERVICE BINDING::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a remote service binding"
+		},
+		{
+			"trigger": "ON ROLE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a database role"
+		},
+		{
+			"trigger": "ON ROUTE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a route"
+		},
+		{
+			"trigger": "ON SCHEMA::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a schema"
+		},
+		{
+			"trigger": "ON SEARCH PROPERTY LIST::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a search property list"
+		},
+		{
+			"trigger": "ON SERVER ROLE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a server role"
+		},
+		{
+			"trigger": "ON SERVICE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a service"
+		},
+		{
+			"trigger": "ON SYMMETRIC KEY::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a symmetric key"
+		},
+		{
+			"trigger": "ON TYPE::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a type"
+		},
+		{
+			"trigger": "ON USER::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is a user"
+		},
+		{
+			"trigger": "ON XML SCHEMA COLLECTION::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "securable is an XML schema collection"
+		},
+		{
+			"trigger": "OPERATIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "bulk operations"
+		},
+		{
+			"trigger": "OWNERSHIP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ownership of a securable"
+		},
+		{
+			"trigger": "PRIVILEGES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ALL PRIVILEGES"
+		},
+		{
+			"trigger": "processadmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server role: end processes"
+		},
+		{
+			"trigger": "QUERY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "query notifications"
+		},
+		{
+			"trigger": "SCHEMA OWNER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "owner taken from the schema"
+		},
+		{
+			"trigger": "SCHEMA::",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "class of schemas"
+		},
+		{
+			"trigger": "SCRIPT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "external scripts"
+		},
+		{
+			"trigger": "SECURABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "user securables"
+		},
+		{
+			"trigger": "securityadmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server role: manage logins and permissions"
+		},
+		{
+			"trigger": "SELECT ALL USER SECURABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read all user tables"
+		},
+		{
+			"trigger": "SEND",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "send messages"
+		},
+		{
+			"trigger": "SERVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "server scope"
+		},
+		{
+			"trigger": "serveradmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server role: configure the server and shut down"
+		},
+		{
+			"trigger": "setupadmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server role: manage linked servers"
+		},
+		{
+			"trigger": "SHOWPLAN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "display execution plans"
+		},
+		{
+			"trigger": "STREAM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "streaming permissions"
+		},
+		{
+			"trigger": "SUBSCRIBE QUERY NOTIFICATIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "subscribe to query notifications"
+		},
+		{
+			"trigger": "sysadmin",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server role: any activity"
+		},
+		{
+			"trigger": "TAKE OWNERSHIP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "become the owner"
+		},
+		{
+			"trigger": "TO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "grantees of the permission"
+		},
+		{
+			"trigger": "TRACE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "SQL Trace"
+		},
+		{
+			"trigger": "UNMASK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "see unmasked data"
+		},
+		{
+			"trigger": "UNSAFE ASSEMBLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create UNSAFE assemblies"
+		},
+		{
+			"trigger": "VIEW ANY COLUMN ENCRYPTION KEY DEFINITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "see column encryption key metadata"
+		},
+		{
+			"trigger": "VIEW ANY COLUMN MASTER KEY DEFINITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "see column master key metadata"
+		},
+		{
+			"trigger": "VIEW ANY DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "see all databases"
+		},
+		{
+			"trigger": "VIEW ANY DEFINITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "see metadata of all securables"
+		},
+		{
+			"trigger": "VIEW ANY SENSITIVITY CLASSIFICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "see sensitivity classifications"
+		},
+		{
+			"trigger": "VIEW CHANGE TRACKING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read change tracking data"
+		},
+		{
+			"trigger": "VIEW DATABASE STATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "see database state views"
+		},
+		{
+			"trigger": "VIEW DEFINITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "see metadata of a securable"
+		},
+		{
+			"trigger": "VIEW SERVER STATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "see server state views"
+		},
+		{
+			"trigger": "WITH GRANT OPTION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "grantee may grant the permission to others"
+		}
+	]
+}

@@ -1,0 +1,203 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "@@CONNECTIONS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "connection attempts since start"
+		},
+		{
+			"trigger": "@@CPU_BUSY",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "ticks the CPU was busy"
+		},
+		{
+			"trigger": "@@CURSOR_ROWS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "rows of the last opened cursor"
+		},
+		{
+			"trigger": "@@DATEFIRST",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "first day of the week"
+		},
+		{
+			"trigger": "@@DBTS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "last used rowversion of the database"
+		},
+		{
+			"trigger": "@@ERROR",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "error number of the last statement, 0 if none"
+		},
+		{
+			"trigger": "@@FETCH_STATUS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "0 if the last FETCH returned a row"
+		},
+		{
+			"trigger": "@@IDENTITY",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "last inserted identity value of the session"
+		},
+		{
+			"trigger": "@@IDLE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "ticks the server was idle"
+		},
+		{
+			"trigger": "@@IO_BUSY",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "ticks spent on I/O"
+		},
+		{
+			"trigger": "@@LANGID",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "id of the session language"
+		},
+		{
+			"trigger": "@@LANGUAGE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "name of the session language"
+		},
+		{
+			"trigger": "@@LOCK_TIMEOUT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "lock timeout in milliseconds"
+		},
+		{
+			"trigger": "@@MAX_CONNECTIONS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "maximum number of connections"
+		},
+		{
+			"trigger": "@@MAX_PRECISION",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "precision level of decimal and numeric"
+		},
+		{
+			"trigger": "@@NESTLEVEL",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "nesting level of the procedure"
+		},
+		{
+			"trigger": "@@OPTIONS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "bitmap of the SET options"
+		},
+		{
+			"trigger": "@@PACK_RECEIVED",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "network packets read"
+		},
+		{
+			"trigger": "@@PACK_SENT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "network packets written"
+		},
+		{
+			"trigger": "@@PACKET_ERRORS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "network packet errors"
+		},
+		{
+			"trigger": "@@PROCID",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "object id of the current module"
+		},
+		{
+			"trigger": "@@REMSERVER",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "name of the remote server (deprecated)"
+		},
+		{
+			"trigger": "@@ROWCOUNT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "rows affected by the last statement"
+		},
+		{
+			"trigger": "@@SERVERNAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "name of the local server"
+		},
+		{
+			"trigger": "@@SERVICENAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "name of the service of the instance"
+		},
+		{
+			"trigger": "@@SPID",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "session id of the current process"
+		},
+		{
+			"trigger": "@@TEXTSIZE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "current TEXTSIZE setting"
+		},
+		{
+			"trigger": "@@TIMETICKS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "microseconds per tick"
+		},
+		{
+			"trigger": "@@TOTAL_ERRORS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "disk write errors"
+		},
+		{
+			"trigger": "@@TOTAL_READ",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "disk reads"
+		},
+		{
+			"trigger": "@@TOTAL_WRITE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "disk writes"
+		},
+		{
+			"trigger": "@@TRANCOUNT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "nesting level of transactions"
+		},
+		{
+			"trigger": "@@VERSION",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "function",
+			"details": "version, build and operating system"
+		}
+	]
+}

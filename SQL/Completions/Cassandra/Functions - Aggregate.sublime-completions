@@ -1,0 +1,40 @@
+{
+	"scope": "source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "avg",
+			"contents": "avg(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Average of the values, same type as the input"
+		},
+		{
+			"trigger": "count",
+			"contents": "count(*)$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Number of rows, or of non-null values: count(*|column)"
+		},
+		{
+			"trigger": "max",
+			"contents": "max(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Largest value"
+		},
+		{
+			"trigger": "min",
+			"contents": "min(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Smallest value"
+		},
+		{
+			"trigger": "sum",
+			"contents": "sum(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "Sum of the values, same type as the input"
+		}
+	]
+}

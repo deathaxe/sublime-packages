@@ -1,0 +1,180 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ANY_VALUE",
+			"contents": "ANY_VALUE(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "any non-NULL value of the group"
+		},
+		{
+			"trigger": "APPROX_COUNT_DISTINCT",
+			"contents": "APPROX_COUNT_DISTINCT(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "approximate number of distinct values"
+		},
+		{
+			"trigger": "APPROX_MEDIAN",
+			"contents": "APPROX_MEDIAN(${1:numeric})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "approximate median"
+		},
+		{
+			"trigger": "APPROX_PERCENTILE_CONT",
+			"contents": "APPROX_PERCENTILE_CONT(${1:0.5}) WITHIN GROUP (ORDER BY ${2:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "approximate interpolated percentile"
+		},
+		{
+			"trigger": "APPROX_PERCENTILE_DISC",
+			"contents": "APPROX_PERCENTILE_DISC(${1:0.5}) WITHIN GROUP (ORDER BY ${2:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "approximate percentile taken from the values"
+		},
+		{
+			"trigger": "APPROX_QUANTILE",
+			"contents": "APPROX_QUANTILE(${1:quantile}, ${2:numeric})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "approximate continuous quantile"
+		},
+		{
+			"trigger": "AVG",
+			"contents": "AVG(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "average of the values"
+		},
+		{
+			"trigger": "CHECKSUM_AGG",
+			"contents": "CHECKSUM_AGG(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "checksum of the values of a group"
+		},
+		{
+			"trigger": "COUNT",
+			"contents": "COUNT(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "number of values as int"
+		},
+		{
+			"trigger": "COUNT(*)",
+			"contents": "COUNT(*)$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "number of rows as int"
+		},
+		{
+			"trigger": "COUNT_BIG",
+			"contents": "COUNT_BIG(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "number of values as bigint"
+		},
+		{
+			"trigger": "COUNT_BIG(*)",
+			"contents": "COUNT_BIG(*)$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "number of rows as bigint"
+		},
+		{
+			"trigger": "GROUPING",
+			"contents": "GROUPING(${1:column})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "1 if NULL is caused by ROLLUP or CUBE"
+		},
+		{
+			"trigger": "GROUPING_ID",
+			"contents": "GROUPING_ID(${1:columns})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "level of grouping as integer"
+		},
+		{
+			"trigger": "MAX",
+			"contents": "MAX(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "largest value"
+		},
+		{
+			"trigger": "MEDIAN",
+			"contents": "MEDIAN(${1:numeric})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "exact median"
+		},
+		{
+			"trigger": "MIN",
+			"contents": "MIN(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "smallest value"
+		},
+		{
+			"trigger": "PRODUCT",
+			"contents": "PRODUCT(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "product of all values"
+		},
+		{
+			"trigger": "QUANTILE",
+			"contents": "QUANTILE(${1:quantile}, ${2:numeric})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "exact continuous quantile"
+		},
+		{
+			"trigger": "STDEV",
+			"contents": "STDEV(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "statistical standard deviation"
+		},
+		{
+			"trigger": "STDEVP",
+			"contents": "STDEVP(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "standard deviation of the population"
+		},
+		{
+			"trigger": "STRING_AGG",
+			"contents": "STRING_AGG(${1:expression}, ${2:separator})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "concatenate the values of a group"
+		},
+		{
+			"trigger": "SUM",
+			"contents": "SUM(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "sum of the values"
+		},
+		{
+			"trigger": "VAR",
+			"contents": "VAR(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "statistical variance"
+		},
+		{
+			"trigger": "VARP",
+			"contents": "VARP(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "aggregate",
+			"details": "variance of the population"
+		}
+	]
+}

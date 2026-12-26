@@ -1,0 +1,41 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "gen_random_uuid",
+			"contents": "gen_random_uuid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid",
+			"details": "random (version 4) UUID"
+		},
+		{
+			"trigger": "uuid_extract_timestamp",
+			"contents": "uuid_extract_timestamp(${1:uuid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid",
+			"details": "timestamp of a version 1 or 7 UUID"
+		},
+		{
+			"trigger": "uuid_extract_version",
+			"contents": "uuid_extract_version(${1:uuid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid",
+			"details": "version number of a UUID"
+		},
+		{
+			"trigger": "uuidv4",
+			"contents": "uuidv4()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid",
+			"details": "random (version 4) UUID"
+		},
+		{
+			"trigger": "uuidv7",
+			"contents": "uuidv7()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid",
+			"details": "time ordered (version 7) UUID: uuidv7([shift])"
+		}
+	]
+}

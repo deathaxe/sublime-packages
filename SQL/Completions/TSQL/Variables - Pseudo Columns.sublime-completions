@@ -1,0 +1,66 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "$action",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pseudo column",
+			"details": "action of a MERGE OUTPUT row: INSERT, UPDATE or DELETE"
+		},
+		{
+			"trigger": "deleted",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pseudo table",
+			"details": "old rows of DML in OUTPUT clauses and triggers"
+		},
+		{
+			"trigger": "$edge_id",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "graph",
+			"details": "identifier column of a graph edge table"
+		},
+		{
+			"trigger": "$from_id",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "graph",
+			"details": "node an edge starts at"
+		},
+		{
+			"trigger": "$IDENTITY",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pseudo column",
+			"details": "identity column of the table"
+		},
+		{
+			"trigger": "inserted",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pseudo table",
+			"details": "new rows of DML in OUTPUT clauses and triggers"
+		},
+		{
+			"trigger": "$node_id",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "graph",
+			"details": "identifier column of a graph node table"
+		},
+		{
+			"trigger": "$PARTITION",
+			"contents": "PARTITION.${1:partition_function}(${2:value})$0",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "partition",
+			"details": "partition number of a value"
+		},
+		{
+			"trigger": "$ROWGUID",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pseudo column",
+			"details": "ROWGUIDCOL column of the table"
+		},
+		{
+			"trigger": "$to_id",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "graph",
+			"details": "node an edge ends at"
+		}
+	]
+}

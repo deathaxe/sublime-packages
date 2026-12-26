@@ -1,0 +1,235 @@
+{
+	"scope": "source.sql.psql & (meta.function-call | meta.group) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABSENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ABSENT ON NULL"
+		},
+		{
+			"trigger": "ABSENT ON NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "leave out NULL values"
+		},
+		{
+			"trigger": "BY REF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "pass XML by reference"
+		},
+		{
+			"trigger": "BY VALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "pass XML by value"
+		},
+		{
+			"trigger": "CONDITIONAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "WITH CONDITIONAL WRAPPER"
+		},
+		{
+			"trigger": "EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ON EMPTY behaviour"
+		},
+		{
+			"trigger": "EMPTY ARRAY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "yield an empty array"
+		},
+		{
+			"trigger": "EMPTY OBJECT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "yield an empty object"
+		},
+		{
+			"trigger": "ENCODING UTF8",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "encoding of JSON bytes"
+		},
+		{
+			"trigger": "ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ERROR ON EMPTY or ON ERROR"
+		},
+		{
+			"trigger": "EXISTS PATH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "column telling whether the path matches"
+		},
+		{
+			"trigger": "FOR ORDINALITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "row number column"
+		},
+		{
+			"trigger": "FORMAT JSON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "input or output is JSON"
+		},
+		{
+			"trigger": "INDENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "indent the output"
+		},
+		{
+			"trigger": "KEEP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "KEEP QUOTES"
+		},
+		{
+			"trigger": "KEEP QUOTES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "keep quotes of JSON strings"
+		},
+		{
+			"trigger": "like_regex",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "jsonpath regular expression test"
+		},
+		{
+			"trigger": "NAME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "name of an XML element"
+		},
+		{
+			"trigger": "NESTED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "nested path of JSON_TABLE"
+		},
+		{
+			"trigger": "NESTED PATH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "columns of nested arrays"
+		},
+		{
+			"trigger": "NO INDENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "do not indent"
+		},
+		{
+			"trigger": "NO VALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "no version or standalone declaration"
+		},
+		{
+			"trigger": "NULL ON NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "include NULL values"
+		},
+		{
+			"trigger": "OMIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "OMIT QUOTES"
+		},
+		{
+			"trigger": "OMIT QUOTES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "remove quotes of scalar strings"
+		},
+		{
+			"trigger": "ON EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "behaviour if the path returns nothing"
+		},
+		{
+			"trigger": "ON ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "behaviour if evaluation fails"
+		},
+		{
+			"trigger": "ON SCALAR STRING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "applies to scalar strings"
+		},
+		{
+			"trigger": "PASSING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "values passed to a path expression"
+		},
+		{
+			"trigger": "PATH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "path expression of a column"
+		},
+		{
+			"trigger": "PRESERVE WHITESPACE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "keep whitespace"
+		},
+		{
+			"trigger": "QUOTES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "quotes of JSON strings"
+		},
+		{
+			"trigger": "REF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "BY REF"
+		},
+		{
+			"trigger": "STANDALONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "standalone property of XML"
+		},
+		{
+			"trigger": "STRING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ON SCALAR STRING"
+		},
+		{
+			"trigger": "STRIP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "STRIP WHITESPACE"
+		},
+		{
+			"trigger": "STRIP WHITESPACE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "drop insignificant whitespace"
+		},
+		{
+			"trigger": "UNCONDITIONAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "WITH UNCONDITIONAL WRAPPER"
+		},
+		{
+			"trigger": "VERSION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "XML version"
+		},
+		{
+			"trigger": "WHITESPACE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "XML whitespace handling"
+		},
+		{
+			"trigger": "WITH ARRAY WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "wrap results in an array"
+		},
+		{
+			"trigger": "WITH CONDITIONAL WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "wrap unless a single value"
+		},
+		{
+			"trigger": "WITH UNCONDITIONAL WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "always wrap"
+		},
+		{
+			"trigger": "WITH WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "wrap results in an array"
+		},
+		{
+			"trigger": "WITHOUT WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "do not wrap the result"
+		},
+		{
+			"trigger": "YES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "STANDALONE YES"
+		}
+	]
+}

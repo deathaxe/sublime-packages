@@ -1,0 +1,610 @@
+{
+	"scope": "source.sql.psql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.psql & (meta.statement.create | meta.statement.alter | meta.statement.import) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADD ATTRIBUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "add an attribute to a composite type"
+		},
+		{
+			"trigger": "ADD MAPPING FOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "add token type mappings"
+		},
+		{
+			"trigger": "ADD VALUE",
+			"kind": ["variable", "o", "Option"],
+			"details": "add a label to an enum"
+		},
+		{
+			"trigger": "ALIGNMENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "storage alignment of the type"
+		},
+		{
+			"trigger": "ALLOW_CONNECTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "whether connections are possible"
+		},
+		{
+			"trigger": "ALTER ATTRIBUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "change an attribute"
+		},
+		{
+			"trigger": "ALTER MAPPING",
+			"kind": ["variable", "o", "Option"],
+			"details": "change token type mappings"
+		},
+		{
+			"trigger": "AS ASSIGNMENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "cast applied on assignment"
+		},
+		{
+			"trigger": "AS ENUM",
+			"kind": ["variable", "o", "Option"],
+			"details": "enumerated type"
+		},
+		{
+			"trigger": "AS IMPLICIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "cast applied anywhere"
+		},
+		{
+			"trigger": "AS RANGE",
+			"kind": ["variable", "o", "Option"],
+			"details": "range type"
+		},
+		{
+			"trigger": "ASSIGNMENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "cast applied on assignment"
+		},
+		{
+			"trigger": "ATTRIBUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "attribute of a composite type"
+		},
+		{
+			"trigger": "BASETYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "input type (old syntax)"
+		},
+		{
+			"trigger": "BUILTIN_LOCALE",
+			"kind": ["variable", "o", "Option"],
+			"details": "locale of the builtin provider"
+		},
+		{
+			"trigger": "CACHE",
+			"kind": ["variable", "o", "Option"],
+			"details": "number of preallocated values"
+		},
+		{
+			"trigger": "CANONICAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "canonicalization function"
+		},
+		{
+			"trigger": "CATEGORY",
+			"kind": ["variable", "o", "Option"],
+			"details": "type category code"
+		},
+		{
+			"trigger": "COLLATABLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "type supports collations"
+		},
+		{
+			"trigger": "COLLATION_VERSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "version of the collation"
+		},
+		{
+			"trigger": "COMBINEFUNC",
+			"kind": ["variable", "o", "Option"],
+			"details": "combine function of partial aggregation"
+		},
+		{
+			"trigger": "COMMUTATOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "commutator operator"
+		},
+		{
+			"trigger": "CONNECTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "connection function of a foreign data wrapper"
+		},
+		{
+			"trigger": "CONNECTION_LIMIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum concurrent connections"
+		},
+		{
+			"trigger": "DEFAULT FOR TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "default operator class of a type"
+		},
+		{
+			"trigger": "dependencies",
+			"kind": ["variable", "o", "Option"],
+			"details": "statistics: functional dependencies"
+		},
+		{
+			"trigger": "DESERIALFUNC",
+			"kind": ["variable", "o", "Option"],
+			"details": "state deserialization function"
+		},
+		{
+			"trigger": "DETERMINISTIC",
+			"kind": ["variable", "o", "Option"],
+			"details": "equal strings are byte equal"
+		},
+		{
+			"trigger": "DROP ATTRIBUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "remove an attribute"
+		},
+		{
+			"trigger": "DROP MAPPING",
+			"kind": ["variable", "o", "Option"],
+			"details": "remove token type mappings"
+		},
+		{
+			"trigger": "ELEMENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "element type of an array like type"
+		},
+		{
+			"trigger": "FINALFUNC",
+			"kind": ["variable", "o", "Option"],
+			"details": "final function"
+		},
+		{
+			"trigger": "FINALFUNC_EXTRA",
+			"kind": ["variable", "o", "Option"],
+			"details": "pass extra arguments to the final function"
+		},
+		{
+			"trigger": "FINALFUNC_MODIFY",
+			"kind": ["variable", "o", "Option"],
+			"details": "whether the final function modifies the state"
+		},
+		{
+			"trigger": "FOR ORDER BY",
+			"kind": ["variable", "o", "Option"],
+			"details": "operator used for ordering"
+		},
+		{
+			"trigger": "FOR SEARCH",
+			"kind": ["variable", "o", "Option"],
+			"details": "operator used for searches"
+		},
+		{
+			"trigger": "FOR TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "data type of an operator class"
+		},
+		{
+			"trigger": "FROM SERVER",
+			"kind": ["variable", "o", "Option"],
+			"details": "foreign server to import from"
+		},
+		{
+			"trigger": "FROM SQL WITH FUNCTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "conversion from SQL values"
+		},
+		{
+			"trigger": "GETTOKEN",
+			"kind": ["variable", "o", "Option"],
+			"details": "token function of a parser"
+		},
+		{
+			"trigger": "HANDLER",
+			"kind": ["variable", "o", "Option"],
+			"details": "handler function of a language or wrapper"
+		},
+		{
+			"trigger": "HASHES",
+			"kind": ["variable", "o", "Option"],
+			"details": "operator supports hash joins"
+		},
+		{
+			"trigger": "HEADLINE",
+			"kind": ["variable", "o", "Option"],
+			"details": "headline function of a parser"
+		},
+		{
+			"trigger": "HYPOTHETICAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "hypothetical-set aggregate"
+		},
+		{
+			"trigger": "ICU_LOCALE",
+			"kind": ["variable", "o", "Option"],
+			"details": "locale of the ICU provider"
+		},
+		{
+			"trigger": "ICU_RULES",
+			"kind": ["variable", "o", "Option"],
+			"details": "additional ICU collation rules"
+		},
+		{
+			"trigger": "IMPLICIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "implicit cast"
+		},
+		{
+			"trigger": "IMPORT",
+			"kind": ["variable", "o", "Option"],
+			"details": "import a foreign schema"
+		},
+		{
+			"trigger": "INCREMENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "step of the sequence"
+		},
+		{
+			"trigger": "INCREMENT BY",
+			"kind": ["variable", "o", "Option"],
+			"details": "step of the sequence"
+		},
+		{
+			"trigger": "INIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "init function of a dictionary template"
+		},
+		{
+			"trigger": "INITCOND",
+			"kind": ["variable", "o", "Option"],
+			"details": "initial state value"
+		},
+		{
+			"trigger": "INLINE",
+			"kind": ["variable", "o", "Option"],
+			"details": "handler of anonymous code blocks"
+		},
+		{
+			"trigger": "INTERNALLENGTH",
+			"kind": ["variable", "o", "Option"],
+			"details": "internal size or VARIABLE"
+		},
+		{
+			"trigger": "IS_TEMPLATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "database can be cloned by any user"
+		},
+		{
+			"trigger": "LC_COLLATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "collation order of the database"
+		},
+		{
+			"trigger": "LC_CTYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "character classification of the database"
+		},
+		{
+			"trigger": "LEFTARG",
+			"kind": ["variable", "o", "Option"],
+			"details": "left operand type"
+		},
+		{
+			"trigger": "LEXIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "lexize function of a dictionary template"
+		},
+		{
+			"trigger": "LEXTYPES",
+			"kind": ["variable", "o", "Option"],
+			"details": "token type function of a parser"
+		},
+		{
+			"trigger": "LIMIT TO",
+			"kind": ["variable", "o", "Option"],
+			"details": "import only the listed tables"
+		},
+		{
+			"trigger": "LOCALE",
+			"kind": ["variable", "o", "Option"],
+			"details": "locale settings"
+		},
+		{
+			"trigger": "LOCALE_PROVIDER",
+			"kind": ["variable", "o", "Option"],
+			"details": "libc, icu or builtin"
+		},
+		{
+			"trigger": "mcv",
+			"kind": ["variable", "o", "Option"],
+			"details": "statistics: most common value combinations"
+		},
+		{
+			"trigger": "MERGES",
+			"kind": ["variable", "o", "Option"],
+			"details": "operator supports merge joins"
+		},
+		{
+			"trigger": "MFINALFUNC",
+			"kind": ["variable", "o", "Option"],
+			"details": "moving aggregate final function"
+		},
+		{
+			"trigger": "MFINALFUNC_EXTRA",
+			"kind": ["variable", "o", "Option"],
+			"details": "extra arguments of the moving final function"
+		},
+		{
+			"trigger": "MFINALFUNC_MODIFY",
+			"kind": ["variable", "o", "Option"],
+			"details": "whether the moving final function modifies the state"
+		},
+		{
+			"trigger": "MINITCOND",
+			"kind": ["variable", "o", "Option"],
+			"details": "initial moving aggregate state"
+		},
+		{
+			"trigger": "MINVFUNC",
+			"kind": ["variable", "o", "Option"],
+			"details": "moving aggregate inverse transition function"
+		},
+		{
+			"trigger": "MSFUNC",
+			"kind": ["variable", "o", "Option"],
+			"details": "moving aggregate transition function"
+		},
+		{
+			"trigger": "MSSPACE",
+			"kind": ["variable", "o", "Option"],
+			"details": "average moving state size"
+		},
+		{
+			"trigger": "MSTYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "moving aggregate state type"
+		},
+		{
+			"trigger": "MULTIRANGE_TYPE_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "name of the multirange type"
+		},
+		{
+			"trigger": "ndistinct",
+			"kind": ["variable", "o", "Option"],
+			"details": "statistics: number of distinct value combinations"
+		},
+		{
+			"trigger": "NEGATOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "negator operator"
+		},
+		{
+			"trigger": "NO CYCLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "fail when the sequence is exhausted"
+		},
+		{
+			"trigger": "NO DEPENDS ON EXTENSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "remove the extension dependency"
+		},
+		{
+			"trigger": "NO HANDLER",
+			"kind": ["variable", "o", "Option"],
+			"details": "no handler function"
+		},
+		{
+			"trigger": "NO MAXVALUE",
+			"kind": ["variable", "o", "Option"],
+			"details": "default maximum of a sequence"
+		},
+		{
+			"trigger": "NO MINVALUE",
+			"kind": ["variable", "o", "Option"],
+			"details": "default minimum of a sequence"
+		},
+		{
+			"trigger": "NO VALIDATOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "no validator function"
+		},
+		{
+			"trigger": "OID",
+			"kind": ["variable", "o", "Option"],
+			"details": "object identifier of the database"
+		},
+		{
+			"trigger": "OPTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "options of foreign objects"
+		},
+		{
+			"trigger": "OUTPUT",
+			"kind": ["variable", "o", "Option"],
+			"details": "output function"
+		},
+		{
+			"trigger": "PASSEDBYVALUE",
+			"kind": ["variable", "o", "Option"],
+			"details": "values are passed by value"
+		},
+		{
+			"trigger": "PREFERRED",
+			"kind": ["variable", "o", "Option"],
+			"details": "preferred type of its category"
+		},
+		{
+			"trigger": "PROVIDER",
+			"kind": ["variable", "o", "Option"],
+			"details": "provider of a collation"
+		},
+		{
+			"trigger": "READ_ONLY",
+			"kind": ["variable", "o", "Option"],
+			"details": "final function does not modify the state"
+		},
+		{
+			"trigger": "READ_WRITE",
+			"kind": ["variable", "o", "Option"],
+			"details": "final function modifies the state"
+		},
+		{
+			"trigger": "RECEIVE",
+			"kind": ["variable", "o", "Option"],
+			"details": "binary input function"
+		},
+		{
+			"trigger": "REFRESH VERSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "record the current collation version"
+		},
+		{
+			"trigger": "RENAME ATTRIBUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "rename an attribute"
+		},
+		{
+			"trigger": "RENAME VALUE",
+			"kind": ["variable", "o", "Option"],
+			"details": "rename an enum label"
+		},
+		{
+			"trigger": "RESTART WITH",
+			"kind": ["variable", "o", "Option"],
+			"details": "restart the sequence at a value"
+		},
+		{
+			"trigger": "RIGHTARG",
+			"kind": ["variable", "o", "Option"],
+			"details": "right operand type"
+		},
+		{
+			"trigger": "RULES",
+			"kind": ["variable", "o", "Option"],
+			"details": "additional ICU collation rules"
+		},
+		{
+			"trigger": "SEND",
+			"kind": ["variable", "o", "Option"],
+			"details": "binary output function"
+		},
+		{
+			"trigger": "SERIALFUNC",
+			"kind": ["variable", "o", "Option"],
+			"details": "state serialization function"
+		},
+		{
+			"trigger": "SFUNC",
+			"kind": ["variable", "o", "Option"],
+			"details": "state transition function"
+		},
+		{
+			"trigger": "SHAREABLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "state can be shared after the final call"
+		},
+		{
+			"trigger": "SORTOP",
+			"kind": ["variable", "o", "Option"],
+			"details": "sort operator of min or max like aggregates"
+		},
+		{
+			"trigger": "SSPACE",
+			"kind": ["variable", "o", "Option"],
+			"details": "average state size"
+		},
+		{
+			"trigger": "START WITH",
+			"kind": ["variable", "o", "Option"],
+			"details": "first value of the sequence"
+		},
+		{
+			"trigger": "STORAGE TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "type stored in the index"
+		},
+		{
+			"trigger": "STRATEGY",
+			"kind": ["variable", "o", "Option"],
+			"details": "method of creating the database"
+		},
+		{
+			"trigger": "STYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "state data type"
+		},
+		{
+			"trigger": "SUBSCRIPT",
+			"kind": ["variable", "o", "Option"],
+			"details": "subscripting handler"
+		},
+		{
+			"trigger": "SUBTYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "element type of a range"
+		},
+		{
+			"trigger": "SUBTYPE_DIFF",
+			"kind": ["variable", "o", "Option"],
+			"details": "difference function of a range"
+		},
+		{
+			"trigger": "SUBTYPE_OPCLASS",
+			"kind": ["variable", "o", "Option"],
+			"details": "operator class of the subtype"
+		},
+		{
+			"trigger": "TO SQL WITH FUNCTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "conversion to SQL values"
+		},
+		{
+			"trigger": "TYPMOD_IN",
+			"kind": ["variable", "o", "Option"],
+			"details": "type modifier input function"
+		},
+		{
+			"trigger": "TYPMOD_OUT",
+			"kind": ["variable", "o", "Option"],
+			"details": "type modifier output function"
+		},
+		{
+			"trigger": "UPDATE TO",
+			"kind": ["variable", "o", "Option"],
+			"details": "target version of an extension update"
+		},
+		{
+			"trigger": "VALIDATOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "validator function"
+		},
+		{
+			"trigger": "VARIABLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "variable length type (INTERNALLENGTH)"
+		},
+		{
+			"trigger": "VERSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "version of an extension or server"
+		},
+		{
+			"trigger": "WITH FUNCTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "cast by a function"
+		},
+		{
+			"trigger": "WITH INOUT",
+			"kind": ["variable", "o", "Option"],
+			"details": "cast through text input and output"
+		},
+		{
+			"trigger": "WITHOUT FUNCTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "binary coercible cast"
+		}
+	]
+}

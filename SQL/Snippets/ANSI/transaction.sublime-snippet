@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[START TRANSACTION ISOLATION LEVEL ${1:SERIALIZABLE};
+$0
+COMMIT;]]></content>
+	<tabTrigger>trx</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Transaction with commit</description>
+</snippet>

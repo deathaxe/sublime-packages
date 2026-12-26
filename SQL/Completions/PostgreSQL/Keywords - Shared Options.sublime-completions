@@ -1,0 +1,30 @@
+{
+	"scope": "source.sql.psql & (meta.statement.create | meta.statement.alter | meta.statement.copy | meta.statement.maintenance | meta.statement.explain | meta.statement.wait) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "DELIMITER",
+			"kind": ["variable", "o", "Option"],
+			"details": "column separator of COPY, or array delimiter of a type"
+		},
+		{
+			"trigger": "ENCODING",
+			"kind": ["variable", "o", "Option"],
+			"details": "character encoding of a database or file"
+		},
+		{
+			"trigger": "LSN",
+			"kind": ["variable", "o", "Option"],
+			"details": "WAL position of WAIT or of a skipped transaction"
+		},
+		{
+			"trigger": "PARALLEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "parallel safety, or number of parallel workers"
+		},
+		{
+			"trigger": "STOPWORDS",
+			"kind": ["variable", "o", "Option"],
+			"details": "stop word list of a text search dictionary"
+		}
+	]
+}

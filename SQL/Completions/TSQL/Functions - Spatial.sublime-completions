@@ -1,0 +1,327 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "geography::CollectionAggregate",
+			"contents": "geography::CollectionAggregate(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: geometry collection of a set"
+		},
+		{
+			"trigger": "geography::ConvexHullAggregate",
+			"contents": "geography::ConvexHullAggregate(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: convex hull of a set"
+		},
+		{
+			"trigger": "geography::EnvelopeAggregate",
+			"contents": "geography::EnvelopeAggregate(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: bounding object of a set"
+		},
+		{
+			"trigger": "geography::Parse",
+			"contents": "geography::Parse(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: instance from text, SRID 4326"
+		},
+		{
+			"trigger": "geography::Point",
+			"contents": "geography::Point(${1:latitude}, ${2:longitude}, ${3:srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: point from coordinates"
+		},
+		{
+			"trigger": "geography::STGeomFromText",
+			"contents": "geography::STGeomFromText(${1:wkt}, ${2:srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: instance from well-known text"
+		},
+		{
+			"trigger": "geography::STGeomFromWKB",
+			"contents": "geography::STGeomFromWKB(${1:wkb}, ${2:srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: instance from well-known binary"
+		},
+		{
+			"trigger": "geography::STLineFromText",
+			"contents": "geography::STLineFromText(${1:wkt}, ${2:srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: line from well-known text"
+		},
+		{
+			"trigger": "geography::STPointFromText",
+			"contents": "geography::STPointFromText(${1:wkt}, ${2:srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: point from well-known text"
+		},
+		{
+			"trigger": "geography::STPolyFromText",
+			"contents": "geography::STPolyFromText(${1:wkt}, ${2:srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: polygon from well-known text"
+		},
+		{
+			"trigger": "geography::UnionAggregate",
+			"contents": "geography::UnionAggregate(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: union of a set"
+		},
+		{
+			"trigger": "geometry::Parse",
+			"contents": "geometry::Parse(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: instance from text, SRID 0"
+		},
+		{
+			"trigger": "geometry::Point",
+			"contents": "geometry::Point(${1:x}, ${2:y}, ${3:srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: point from coordinates"
+		},
+		{
+			"trigger": "geometry::STGeomFromText",
+			"contents": "geometry::STGeomFromText(${1:wkt}, ${2:srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "static: instance from well-known text"
+		},
+		{
+			"trigger": "Lat",
+			"contents": "Lat()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "latitude of a point"
+		},
+		{
+			"trigger": "Long",
+			"contents": "Long()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "longitude of a point"
+		},
+		{
+			"trigger": "MakeValid",
+			"contents": "MakeValid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "valid instance of an invalid one"
+		},
+		{
+			"trigger": "Reduce",
+			"contents": "Reduce(${1:tolerance})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "simplified instance"
+		},
+		{
+			"trigger": "STArea",
+			"contents": "STArea()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "area of the instance"
+		},
+		{
+			"trigger": "STAsBinary",
+			"contents": "STAsBinary()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "well-known binary"
+		},
+		{
+			"trigger": "STAsText",
+			"contents": "STAsText()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "well-known text"
+		},
+		{
+			"trigger": "STBuffer",
+			"contents": "STBuffer(${1:distance})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "area within a distance"
+		},
+		{
+			"trigger": "STContains",
+			"contents": "STContains(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "1 if other is contained"
+		},
+		{
+			"trigger": "STDifference",
+			"contents": "STDifference(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "points not in other"
+		},
+		{
+			"trigger": "STDimension",
+			"contents": "STDimension()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "dimension of the instance"
+		},
+		{
+			"trigger": "STDisjoint",
+			"contents": "STDisjoint(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "1 if no points are shared"
+		},
+		{
+			"trigger": "STDistance",
+			"contents": "STDistance(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "shortest distance"
+		},
+		{
+			"trigger": "STEndPoint",
+			"contents": "STEndPoint()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "end point of a curve"
+		},
+		{
+			"trigger": "STEquals",
+			"contents": "STEquals(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "1 if both are equal"
+		},
+		{
+			"trigger": "STGeometryN",
+			"contents": "STGeometryN(${1:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "nth geometry of a collection"
+		},
+		{
+			"trigger": "STGeometryType",
+			"contents": "STGeometryType()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "OGC type name"
+		},
+		{
+			"trigger": "STIntersection",
+			"contents": "STIntersection(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "shared points"
+		},
+		{
+			"trigger": "STIntersects",
+			"contents": "STIntersects(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "1 if they intersect"
+		},
+		{
+			"trigger": "STIsEmpty",
+			"contents": "STIsEmpty()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "1 if empty"
+		},
+		{
+			"trigger": "STIsValid",
+			"contents": "STIsValid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "1 if the instance is valid"
+		},
+		{
+			"trigger": "STLength",
+			"contents": "STLength()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "length of the instance"
+		},
+		{
+			"trigger": "STNumGeometries",
+			"contents": "STNumGeometries()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "number of geometries"
+		},
+		{
+			"trigger": "STNumPoints",
+			"contents": "STNumPoints()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "number of points"
+		},
+		{
+			"trigger": "STPointN",
+			"contents": "STPointN(${1:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "nth point"
+		},
+		{
+			"trigger": "STSrid",
+			"contents": "STSrid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "spatial reference id"
+		},
+		{
+			"trigger": "STStartPoint",
+			"contents": "STStartPoint()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "start point of a curve"
+		},
+		{
+			"trigger": "STSymDifference",
+			"contents": "STSymDifference(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "points of exactly one instance"
+		},
+		{
+			"trigger": "STUnion",
+			"contents": "STUnion(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "union of both"
+		},
+		{
+			"trigger": "STWithin",
+			"contents": "STWithin(${1:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "1 if within other"
+		},
+		{
+			"trigger": "STX",
+			"contents": "STX()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "x coordinate of a point"
+		},
+		{
+			"trigger": "STY",
+			"contents": "STY()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial method",
+			"details": "y coordinate of a point"
+		}
+	]
+}

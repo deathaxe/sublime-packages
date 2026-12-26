@@ -1,0 +1,61 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "GetAncestor",
+			"contents": "GetAncestor(${1:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hierarchyid method",
+			"details": "nth ancestor"
+		},
+		{
+			"trigger": "GetDescendant",
+			"contents": "GetDescendant(${1:child1}, ${2:child2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hierarchyid method",
+			"details": "new child between two children"
+		},
+		{
+			"trigger": "GetLevel",
+			"contents": "GetLevel()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hierarchyid method",
+			"details": "depth of the node"
+		},
+		{
+			"trigger": "GetReparentedValue",
+			"contents": "GetReparentedValue(${1:old_root}, ${2:new_root})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hierarchyid method",
+			"details": "node moved to another parent"
+		},
+		{
+			"trigger": "hierarchyid::GetRoot",
+			"contents": "hierarchyid::GetRoot()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hierarchyid method",
+			"details": "root of the tree"
+		},
+		{
+			"trigger": "hierarchyid::Parse",
+			"contents": "hierarchyid::Parse(${1:'/1/'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hierarchyid method",
+			"details": "hierarchyid of a path text"
+		},
+		{
+			"trigger": "IsDescendantOf",
+			"contents": "IsDescendantOf(${1:parent})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hierarchyid method",
+			"details": "1 if the node is in the subtree"
+		},
+		{
+			"trigger": "ToString",
+			"contents": "ToString()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hierarchyid method",
+			"details": "path as text"
+		}
+	]
+}

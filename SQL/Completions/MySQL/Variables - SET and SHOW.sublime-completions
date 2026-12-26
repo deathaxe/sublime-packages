@@ -1,0 +1,636 @@
+{
+	// frequently set system variables without @@
+	"scope": "source.sql & (meta.statement.set | meta.statement.show | variable.language | variable.other.member) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "auto_increment_increment",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Step between AUTO_INCREMENT values"
+		},
+		{
+			"trigger": "auto_increment_offset",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Start value of AUTO_INCREMENT series"
+		},
+		{
+			"trigger": "autocommit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Commit each statement on its own"
+		},
+		{
+			"trigger": "big_tables",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Use disk temporary tables for all results"
+		},
+		{
+			"trigger": "binlog_format",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Format STATEMENT, ROW or MIXED"
+		},
+		{
+			"trigger": "binlog_row_image",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Columns logged in row events"
+		},
+		{
+			"trigger": "block_encryption_mode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Block mode of AES_ENCRYPT()"
+		},
+		{
+			"trigger": "bulk_insert_buffer_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Cache for MyISAM bulk inserts"
+		},
+		{
+			"trigger": "character_set_client",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Character set of statements from the client"
+		},
+		{
+			"trigger": "character_set_connection",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Character set of literals without introducer"
+		},
+		{
+			"trigger": "character_set_database",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Character set of the default database"
+		},
+		{
+			"trigger": "character_set_results",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Character set of results sent to the client"
+		},
+		{
+			"trigger": "character_set_server",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Default character set of the server"
+		},
+		{
+			"trigger": "collation_connection",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Collation of the connection character set"
+		},
+		{
+			"trigger": "collation_database",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Collation of the default database"
+		},
+		{
+			"trigger": "collation_server",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Default collation of the server"
+		},
+		{
+			"trigger": "completion_type",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Chaining or release after COMMIT and ROLLBACK"
+		},
+		{
+			"trigger": "connect_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Seconds to wait for a connect packet"
+		},
+		{
+			"trigger": "cte_max_recursion_depth",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Maximum recursion of common table expressions"
+		},
+		{
+			"trigger": "default_storage_engine",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Storage engine of new tables"
+		},
+		{
+			"trigger": "default_table_encryption",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Encrypt new schemas and tablespaces"
+		},
+		{
+			"trigger": "default_tmp_storage_engine",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Storage engine of temporary tables"
+		},
+		{
+			"trigger": "default_week_format",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Default mode of WEEK()"
+		},
+		{
+			"trigger": "div_precision_increment",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Extra decimals of divisions"
+		},
+		{
+			"trigger": "event_scheduler",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Run the event scheduler"
+		},
+		{
+			"trigger": "explain_format",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Default format of EXPLAIN"
+		},
+		{
+			"trigger": "explicit_defaults_for_timestamp",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Standard behavior of TIMESTAMP defaults"
+		},
+		{
+			"trigger": "foreign_key_checks",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Check foreign key constraints"
+		},
+		{
+			"trigger": "general_log",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Log all statements"
+		},
+		{
+			"trigger": "general_log_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "File of the general query log"
+		},
+		{
+			"trigger": "group_concat_max_len",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Maximum length of GROUP_CONCAT() results"
+		},
+		{
+			"trigger": "hostname",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global, read only",
+			"details": "Host name of the server"
+		},
+		{
+			"trigger": "information_schema_stats_expiry",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Seconds table statistics are cached"
+		},
+		{
+			"trigger": "innodb_buffer_pool_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Size of the data and index cache"
+		},
+		{
+			"trigger": "innodb_flush_log_at_trx_commit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Durability of commits: 0, 1 or 2"
+		},
+		{
+			"trigger": "innodb_lock_wait_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Seconds to wait for row locks"
+		},
+		{
+			"trigger": "innodb_strict_mode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Errors instead of warnings for table options"
+		},
+		{
+			"trigger": "insert_id",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "session",
+			"details": "Value of the next AUTO_INCREMENT insert"
+		},
+		{
+			"trigger": "interactive_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Idle timeout of interactive clients"
+		},
+		{
+			"trigger": "join_buffer_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Buffer of joins without indexes"
+		},
+		{
+			"trigger": "last_insert_id",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "session",
+			"details": "Value returned by LAST_INSERT_ID()"
+		},
+		{
+			"trigger": "lc_messages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Locale of error messages"
+		},
+		{
+			"trigger": "lc_time_names",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Locale of day and month names"
+		},
+		{
+			"trigger": "local_infile",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Permit LOAD DATA LOCAL"
+		},
+		{
+			"trigger": "lock_wait_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Seconds to wait for metadata locks"
+		},
+		{
+			"trigger": "log_bin",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global, read only",
+			"details": "Binary logging is on"
+		},
+		{
+			"trigger": "log_bin_trust_function_creators",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Trust functions creators with binary logging"
+		},
+		{
+			"trigger": "log_output",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Destination of query logs: FILE, TABLE or NONE"
+		},
+		{
+			"trigger": "log_queries_not_using_indexes",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Log queries without index use"
+		},
+		{
+			"trigger": "long_query_time",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Seconds after which a query is slow"
+		},
+		{
+			"trigger": "max_allowed_packet",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Largest packet or string value"
+		},
+		{
+			"trigger": "max_connections",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Maximum simultaneous clients"
+		},
+		{
+			"trigger": "max_execution_time",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Timeout of SELECT in milliseconds"
+		},
+		{
+			"trigger": "max_heap_table_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Maximum size of MEMORY tables"
+		},
+		{
+			"trigger": "max_join_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Abort joins examining more rows"
+		},
+		{
+			"trigger": "max_sp_recursion_depth",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Recursion depth of stored procedures"
+		},
+		{
+			"trigger": "max_statement_time",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "MariaDB",
+			"details": "Statement timeout in seconds"
+		},
+		{
+			"trigger": "max_user_connections",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Connections per account"
+		},
+		{
+			"trigger": "net_read_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Seconds to wait for data from a client"
+		},
+		{
+			"trigger": "net_write_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Seconds to wait when writing to a client"
+		},
+		{
+			"trigger": "offline_mode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Only privileged users may connect"
+		},
+		{
+			"trigger": "old_mode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "MariaDB",
+			"details": "Selected behaviors of old versions"
+		},
+		{
+			"trigger": "optimizer_search_depth",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Depth of the join order search"
+		},
+		{
+			"trigger": "optimizer_switch",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Flags of optimizer behaviors"
+		},
+		{
+			"trigger": "optimizer_trace",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Enable optimizer tracing"
+		},
+		{
+			"trigger": "query_cache_type",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "MariaDB",
+			"details": "Query cache mode OFF, ON or DEMAND"
+		},
+		{
+			"trigger": "read_only",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Reject writes of unprivileged users"
+		},
+		{
+			"trigger": "require_secure_transport",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Require encrypted connections"
+		},
+		{
+			"trigger": "server_id",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Unique id in replication topologies"
+		},
+		{
+			"trigger": "slow_query_log",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Log slow queries"
+		},
+		{
+			"trigger": "slow_query_log_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "File of the slow query log"
+		},
+		{
+			"trigger": "sort_buffer_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Buffer of sorting"
+		},
+		{
+			"trigger": "sql_auto_is_null",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Find the last inserted row with IS NULL"
+		},
+		{
+			"trigger": "sql_big_selects",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Permit SELECT exceeding max_join_size"
+		},
+		{
+			"trigger": "sql_buffer_result",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Force results into temporary tables"
+		},
+		{
+			"trigger": "sql_generate_invisible_primary_key",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Add invisible primary keys to new tables"
+		},
+		{
+			"trigger": "sql_log_bin",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "session",
+			"details": "Write statements of the session to the binary log"
+		},
+		{
+			"trigger": "sql_log_off",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Disable general logging of the session"
+		},
+		{
+			"trigger": "sql_mode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Modes of SQL syntax and data checks"
+		},
+		{
+			"trigger": "sql_notes",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Record notes as warnings"
+		},
+		{
+			"trigger": "sql_quote_show_create",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Quote names in SHOW CREATE"
+		},
+		{
+			"trigger": "sql_replica_skip_counter",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Events the replica skips"
+		},
+		{
+			"trigger": "sql_require_primary_key",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Require primary keys for new tables"
+		},
+		{
+			"trigger": "sql_safe_updates",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Reject UPDATE and DELETE without key or LIMIT"
+		},
+		{
+			"trigger": "sql_select_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Maximum rows returned by SELECT"
+		},
+		{
+			"trigger": "sql_slave_skip_counter",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Old name of sql_replica_skip_counter"
+		},
+		{
+			"trigger": "sql_warnings",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Report warnings of single row inserts"
+		},
+		{
+			"trigger": "super_read_only",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Reject writes even of privileged users"
+		},
+		{
+			"trigger": "system_versioning_asof",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "MariaDB",
+			"details": "Time at which system versioned tables are read"
+		},
+		{
+			"trigger": "table_open_cache",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Open tables of all threads"
+		},
+		{
+			"trigger": "thread_cache_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Threads kept for reuse"
+		},
+		{
+			"trigger": "time_zone",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Time zone of the session"
+		},
+		{
+			"trigger": "timestamp",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "session",
+			"details": "Time the session reports as now"
+		},
+		{
+			"trigger": "tmp_table_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Size of internal in-memory temporary tables"
+		},
+		{
+			"trigger": "transaction_isolation",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Isolation level of transactions"
+		},
+		{
+			"trigger": "transaction_read_only",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Read only access mode of transactions"
+		},
+		{
+			"trigger": "tx_isolation",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "MariaDB",
+			"details": "Old name of transaction_isolation"
+		},
+		{
+			"trigger": "tx_read_only",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "MariaDB",
+			"details": "Old name of transaction_read_only"
+		},
+		{
+			"trigger": "unique_checks",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Check uniqueness of secondary indexes"
+		},
+		{
+			"trigger": "updatable_views_with_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Updates of views with LIMIT"
+		},
+		{
+			"trigger": "use_stat_tables",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "MariaDB",
+			"details": "Use engine independent statistics"
+		},
+		{
+			"trigger": "validate_password.policy",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global",
+			"details": "Strength policy LOW, MEDIUM or STRONG"
+		},
+		{
+			"trigger": "version",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global, read only",
+			"details": "Server version"
+		},
+		{
+			"trigger": "wait_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "global | session",
+			"details": "Idle timeout of non-interactive clients"
+		},
+		{
+			"trigger": "warning_count",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "session, read only",
+			"details": "Errors, warnings and notes of the last statement"
+		}
+	]
+}

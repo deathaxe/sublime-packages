@@ -1,0 +1,433 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "array_to_json",
+			"contents": "array_to_json(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "SQL array as JSON array [, pretty]"
+		},
+		{
+			"trigger": "json",
+			"contents": "json(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "text or bytea as json [WITH UNIQUE KEYS]"
+		},
+		{
+			"trigger": "json_array",
+			"contents": "json_array(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "JSON array of values or of a query [NULL/ABSENT ON NULL]"
+		},
+		{
+			"trigger": "json_array_elements",
+			"contents": "json_array_elements(${1:json})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "elements of a JSON array as rows"
+		},
+		{
+			"trigger": "json_array_elements_text",
+			"contents": "json_array_elements_text(${1:json})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "array elements as rows of text"
+		},
+		{
+			"trigger": "json_array_length",
+			"contents": "json_array_length(${1:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "number of elements of the array"
+		},
+		{
+			"trigger": "json_build_array",
+			"contents": "json_build_array(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "JSON array of the arguments"
+		},
+		{
+			"trigger": "json_build_object",
+			"contents": "json_build_object(${1:key}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "JSON object from alternating keys and values"
+		},
+		{
+			"trigger": "json_each",
+			"contents": "json_each(${1:json})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "members of the top object as (key, value) rows"
+		},
+		{
+			"trigger": "json_each_text",
+			"contents": "json_each_text(${1:json})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "members as (key, text value) rows"
+		},
+		{
+			"trigger": "JSON_EXISTS",
+			"contents": "JSON_EXISTS(${1:context}, '${2:path}')$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "whether the path returns any item [PASSING ... ON ERROR]"
+		},
+		{
+			"trigger": "json_extract_path",
+			"contents": "json_extract_path(${1:json}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "value at the path of keys"
+		},
+		{
+			"trigger": "json_extract_path_text",
+			"contents": "json_extract_path_text(${1:json}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "value at the path as text"
+		},
+		{
+			"trigger": "json_object",
+			"contents": "json_object('${1:key}' : ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "JSON object from key : value pairs"
+		},
+		{
+			"trigger": "json_object_keys",
+			"contents": "json_object_keys(${1:json})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "keys of the top object as rows"
+		},
+		{
+			"trigger": "json_populate_record",
+			"contents": "json_populate_record(${1:base}, ${2:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "object fields into a row of the base type"
+		},
+		{
+			"trigger": "json_populate_recordset",
+			"contents": "json_populate_recordset(${1:base}, ${2:json})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "array of objects into rows of the base type"
+		},
+		{
+			"trigger": "JSON_QUERY",
+			"contents": "JSON_QUERY(${1:context}, '${2:path}')$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "JSON part at the path [RETURNING, WRAPPER, QUOTES, ON ...]"
+		},
+		{
+			"trigger": "json_scalar",
+			"contents": "json_scalar(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "SQL scalar as JSON scalar"
+		},
+		{
+			"trigger": "json_serialize",
+			"contents": "json_serialize(${1:expression} RETURNING ${2:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "JSON value as character string or bytea"
+		},
+		{
+			"trigger": "json_strip_nulls",
+			"contents": "json_strip_nulls(${1:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "remove object fields with null values [, strip arrays]"
+		},
+		{
+			"trigger": "JSON_TABLE",
+			"contents": "JSON_TABLE(${1:context}, '${2:path}' COLUMNS (\n\t${3:name} ${4:type} PATH '${5:\\$.field}'\n))$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "relational view of JSON data for FROM"
+		},
+		{
+			"trigger": "json_to_record",
+			"contents": "json_to_record(${1:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "object into a record: AS x(name type, ...)"
+		},
+		{
+			"trigger": "json_to_recordset",
+			"contents": "json_to_recordset(${1:json})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "array of objects into records: AS x(name type, ...)"
+		},
+		{
+			"trigger": "json_typeof",
+			"contents": "json_typeof(${1:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "type of the top value: object, array, string, ..."
+		},
+		{
+			"trigger": "JSON_VALUE",
+			"contents": "JSON_VALUE(${1:context}, '${2:path}' RETURNING ${3:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "scalar at the path as SQL value [ON EMPTY, ON ERROR]"
+		},
+		{
+			"trigger": "jsonb_array_elements",
+			"contents": "jsonb_array_elements(${1:jsonb})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "elements of a jsonb array as rows"
+		},
+		{
+			"trigger": "jsonb_array_elements_text",
+			"contents": "jsonb_array_elements_text(${1:jsonb})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "array elements as rows of text"
+		},
+		{
+			"trigger": "jsonb_array_length",
+			"contents": "jsonb_array_length(${1:jsonb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "number of elements of the array"
+		},
+		{
+			"trigger": "jsonb_build_array",
+			"contents": "jsonb_build_array(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "jsonb array of the arguments"
+		},
+		{
+			"trigger": "jsonb_build_object",
+			"contents": "jsonb_build_object(${1:key}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "jsonb object from alternating keys and values"
+		},
+		{
+			"trigger": "jsonb_each",
+			"contents": "jsonb_each(${1:jsonb})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "members of the top object as (key, value) rows"
+		},
+		{
+			"trigger": "jsonb_each_text",
+			"contents": "jsonb_each_text(${1:jsonb})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "members as (key, text value) rows"
+		},
+		{
+			"trigger": "jsonb_extract_path",
+			"contents": "jsonb_extract_path(${1:jsonb}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "value at the path of keys"
+		},
+		{
+			"trigger": "jsonb_extract_path_text",
+			"contents": "jsonb_extract_path_text(${1:jsonb}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "value at the path as text"
+		},
+		{
+			"trigger": "jsonb_insert",
+			"contents": "jsonb_insert(${1:target}, ${2:path}, ${3:new value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "insert a value [, insert_after]"
+		},
+		{
+			"trigger": "jsonb_object",
+			"contents": "jsonb_object(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "jsonb object from text array(s) of keys and values"
+		},
+		{
+			"trigger": "jsonb_object_keys",
+			"contents": "jsonb_object_keys(${1:jsonb})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "keys of the top object as rows"
+		},
+		{
+			"trigger": "jsonb_path_exists",
+			"contents": "jsonb_path_exists(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "whether the jsonpath returns any item"
+		},
+		{
+			"trigger": "jsonb_path_exists_tz",
+			"contents": "jsonb_path_exists_tz(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "jsonb_path_exists with time zone conversions"
+		},
+		{
+			"trigger": "jsonb_path_match",
+			"contents": "jsonb_path_match(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "result of a jsonpath predicate"
+		},
+		{
+			"trigger": "jsonb_path_match_tz",
+			"contents": "jsonb_path_match_tz(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "jsonb_path_match with time zone conversions"
+		},
+		{
+			"trigger": "jsonb_path_query",
+			"contents": "jsonb_path_query(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "all items of the jsonpath as rows"
+		},
+		{
+			"trigger": "jsonb_path_query_array",
+			"contents": "jsonb_path_query_array(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "all items of the jsonpath as array"
+		},
+		{
+			"trigger": "jsonb_path_query_array_tz",
+			"contents": "jsonb_path_query_array_tz(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "jsonb_path_query_array with time zone conversions"
+		},
+		{
+			"trigger": "jsonb_path_query_first",
+			"contents": "jsonb_path_query_first(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "first item of the jsonpath"
+		},
+		{
+			"trigger": "jsonb_path_query_first_tz",
+			"contents": "jsonb_path_query_first_tz(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "jsonb_path_query_first with time zone conversions"
+		},
+		{
+			"trigger": "jsonb_path_query_tz",
+			"contents": "jsonb_path_query_tz(${1:jsonb}, ${2:path})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "jsonb_path_query with time zone conversions"
+		},
+		{
+			"trigger": "jsonb_populate_record",
+			"contents": "jsonb_populate_record(${1:base}, ${2:jsonb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "object fields into a row of the base type"
+		},
+		{
+			"trigger": "jsonb_populate_record_valid",
+			"contents": "jsonb_populate_record_valid(${1:base}, ${2:jsonb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "whether jsonb_populate_record would succeed"
+		},
+		{
+			"trigger": "jsonb_populate_recordset",
+			"contents": "jsonb_populate_recordset(${1:base}, ${2:jsonb})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "array of objects into rows of the base type"
+		},
+		{
+			"trigger": "jsonb_pretty",
+			"contents": "jsonb_pretty(${1:jsonb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "indented text"
+		},
+		{
+			"trigger": "jsonb_set",
+			"contents": "jsonb_set(${1:target}, ${2:path}, ${3:new value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "replace a value [, create_if_missing]"
+		},
+		{
+			"trigger": "jsonb_set_lax",
+			"contents": "jsonb_set_lax(${1:target}, ${2:path}, ${3:new value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "jsonb_set with NULL handling options"
+		},
+		{
+			"trigger": "jsonb_strip_nulls",
+			"contents": "jsonb_strip_nulls(${1:jsonb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "remove object fields with null values [, strip arrays]"
+		},
+		{
+			"trigger": "jsonb_to_record",
+			"contents": "jsonb_to_record(${1:jsonb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "object into a record: AS x(name type, ...)"
+		},
+		{
+			"trigger": "jsonb_to_recordset",
+			"contents": "jsonb_to_recordset(${1:jsonb})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "json",
+			"details": "array of objects into records: AS x(name type, ...)"
+		},
+		{
+			"trigger": "jsonb_typeof",
+			"contents": "jsonb_typeof(${1:jsonb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "type of the top value: object, array, string, ..."
+		},
+		{
+			"trigger": "row_to_json",
+			"contents": "row_to_json(${1:record})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "composite value as JSON object [, pretty]"
+		},
+		{
+			"trigger": "to_json",
+			"contents": "to_json(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "convert a value to json"
+		},
+		{
+			"trigger": "to_jsonb",
+			"contents": "to_jsonb(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "json",
+			"details": "convert a value to jsonb"
+		}
+	]
+}

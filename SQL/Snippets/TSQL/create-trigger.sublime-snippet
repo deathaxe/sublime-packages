@@ -1,0 +1,14 @@
+<snippet>
+	<content><![CDATA[CREATE OR ALTER TRIGGER ${1:dbo}.${2:trigger}
+	ON ${3:dbo}.${4:table}
+	AFTER ${5:INSERT, UPDATE}
+AS
+BEGIN
+	SET NOCOUNT ON;
+	$0
+END;
+GO]]></content>
+	<tabTrigger>ctrg</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>AFTER trigger of a table</description>
+</snippet>

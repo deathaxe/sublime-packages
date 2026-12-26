@@ -1,0 +1,41 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "currval",
+			"contents": "currval(${1:sequence})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sequence",
+			"details": "value last returned by nextval() for the sequence"
+		},
+		{
+			"trigger": "lastval",
+			"contents": "lastval()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sequence",
+			"details": "value last returned by nextval() in this session"
+		},
+		{
+			"trigger": "nextval",
+			"contents": "nextval(${1:sequence})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sequence",
+			"details": "advance the sequence and return the value"
+		},
+		{
+			"trigger": "pg_get_sequence_data",
+			"contents": "pg_get_sequence_data(${1:sequence})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sequence",
+			"details": "last value, is_called and page LSN"
+		},
+		{
+			"trigger": "setval",
+			"contents": "setval(${1:sequence}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sequence",
+			"details": "set the sequence value [, is_called]"
+		}
+	]
+}

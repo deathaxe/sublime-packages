@@ -1,0 +1,273 @@
+{
+	// conditions, handlers, cursors and diagnostics of stored programs
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement | meta.block | meta.function) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ATOMIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Compound statement is atomic"
+		},
+		{
+			"trigger": "CATALOG_NAME",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Catalog concerned"
+		},
+		{
+			"trigger": "CLASS_ORIGIN",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Origin of the SQLSTATE class"
+		},
+		{
+			"trigger": "COLUMN_NAME",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Column concerned"
+		},
+		{
+			"trigger": "CONDITION FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Name an error code"
+		},
+		{
+			"trigger": "CONSTRAINT_CATALOG",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Catalog of the violated constraint"
+		},
+		{
+			"trigger": "CONSTRAINT_NAME",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Name of the violated constraint"
+		},
+		{
+			"trigger": "CONSTRAINT_SCHEMA",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Schema of the violated constraint"
+		},
+		{
+			"trigger": "CONTINUE HANDLER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Handle and continue"
+		},
+		{
+			"trigger": "CONTINUE WHEN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Next iteration if true"
+		},
+		{
+			"trigger": "CURRENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Current diagnostics area or history partition"
+		},
+		{
+			"trigger": "CURRENT DIAGNOSTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Diagnostics of the last statement"
+		},
+		{
+			"trigger": "CURSOR FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Query of a cursor"
+		},
+		{
+			"trigger": "CURSOR_NAME",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Cursor concerned"
+		},
+		{
+			"trigger": "DIAGNOSTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Diagnostics area"
+		},
+		{
+			"trigger": "EXIT HANDLER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Handle and leave the block"
+		},
+		{
+			"trigger": "EXIT WHEN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Leave the loop if true"
+		},
+		{
+			"trigger": "FOUND",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of NOT FOUND"
+		},
+		{
+			"trigger": "HANDLER FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Conditions a handler catches"
+		},
+		{
+			"trigger": "INDEX BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Associative array key (Oracle mode)"
+		},
+		{
+			"trigger": "MESSAGE_TEXT",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Error message"
+		},
+		{
+			"trigger": "MYSQL_ERRNO",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "MySQL error code"
+		},
+		{
+			"trigger": "NOT ATOMIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Compound statement is not atomic"
+		},
+		{
+			"trigger": "NOT FOUND",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "SQLSTATE class 02, no more rows"
+		},
+		{
+			"trigger": "NUMBER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number of conditions"
+		},
+		{
+			"trigger": "OTHERS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "All other exceptions"
+		},
+		{
+			"trigger": "RECORD",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Record type (Oracle mode)"
+		},
+		{
+			"trigger": "REF",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Cursor reference"
+		},
+		{
+			"trigger": "REF CURSOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Cursor reference type (Oracle mode)"
+		},
+		{
+			"trigger": "RESIGNAL SET",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Change the condition passed on"
+		},
+		{
+			"trigger": "RETURNED_SQLSTATE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "SQLSTATE of the condition"
+		},
+		{
+			"trigger": "ROW TYPE OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Row type of a table or cursor"
+		},
+		{
+			"trigger": "ROW_COUNT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number of affected rows"
+		},
+		{
+			"trigger": "ROWTYPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Row type attribute (Oracle mode)"
+		},
+		{
+			"trigger": "SCHEMA_NAME",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Schema concerned"
+		},
+		{
+			"trigger": "SQLEXCEPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All SQLSTATE classes except 00, 01 and 02"
+		},
+		{
+			"trigger": "SQLSTATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Five character error code"
+		},
+		{
+			"trigger": "SQLSTATE VALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Condition by SQLSTATE"
+		},
+		{
+			"trigger": "SQLWARNING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "SQLSTATE class 01"
+		},
+		{
+			"trigger": "STACKED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Diagnostics of the condition which activated the handler"
+		},
+		{
+			"trigger": "SUBCLASS_ORIGIN",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Origin of the SQLSTATE subclass"
+		},
+		{
+			"trigger": "TABLE_NAME",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "diagnostics",
+			"details": "Table concerned"
+		},
+		{
+			"trigger": "TYPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Type of an index, or type declaration"
+		},
+		{
+			"trigger": "TYPE OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Type of another column or variable"
+		},
+		{
+			"trigger": "UNDO HANDLER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Unsupported handler action"
+		},
+		{
+			"trigger": "VALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Keyword of SQLSTATE VALUE"
+		},
+		{
+			"trigger": "XAE07",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "XA error name"
+		},
+		{
+			"trigger": "XAER_RMFAIL",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "XA error name"
+		}
+	]
+}

@@ -1,0 +1,653 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.get | meta.statement.set | meta.statement.create | meta.statement.copy | meta.block | meta.function.body) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CARDINALITY",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Maximum cardinality of a collection item"
+		},
+		{
+			"trigger": "CATALOG_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Catalog of the affected object"
+		},
+		{
+			"trigger": "CHARACTER_SET_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Catalog of the character set"
+		},
+		{
+			"trigger": "CHARACTER_SET_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Name of the character set"
+		},
+		{
+			"trigger": "CHARACTER_SET_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Schema of the character set"
+		},
+		{
+			"trigger": "CLASS_ORIGIN",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Who defines the SQLSTATE class"
+		},
+		{
+			"trigger": "COLLATION_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Catalog of the collation"
+		},
+		{
+			"trigger": "COLLATION_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Name of the collation"
+		},
+		{
+			"trigger": "COLLATION_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Schema of the collation"
+		},
+		{
+			"trigger": "COLUMN_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Affected column"
+		},
+		{
+			"trigger": "COMMAND_FUNCTION",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Name of the statement"
+		},
+		{
+			"trigger": "COMMAND_FUNCTION_CODE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Code of the statement"
+		},
+		{
+			"trigger": "CONDITION_NUMBER",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Position of the condition"
+		},
+		{
+			"trigger": "CONNECTION_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Affected connection"
+		},
+		{
+			"trigger": "CONSTRAINT_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Catalog of the violated constraint"
+		},
+		{
+			"trigger": "CONSTRAINT_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Violated constraint"
+		},
+		{
+			"trigger": "CONSTRAINT_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Schema of the violated constraint"
+		},
+		{
+			"trigger": "COUNT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Number of items"
+		},
+		{
+			"trigger": "CURSOR_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Affected cursor"
+		},
+		{
+			"trigger": "DATETIME_INTERVAL_CODE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Kind of a datetime or interval type"
+		},
+		{
+			"trigger": "DATETIME_INTERVAL_PRECISION",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Leading precision of an interval"
+		},
+		{
+			"trigger": "DEGREE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Number of fields of a row item"
+		},
+		{
+			"trigger": "DESCRIBE_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Catalog of the describe component procedure"
+		},
+		{
+			"trigger": "DESCRIBE_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Name of the describe component procedure"
+		},
+		{
+			"trigger": "DESCRIBE_PROCEDURE_SPECIFIC_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Catalog of the describe component procedure, specific name"
+		},
+		{
+			"trigger": "DESCRIBE_PROCEDURE_SPECIFIC_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Name of the describe component procedure, specific name"
+		},
+		{
+			"trigger": "DESCRIBE_PROCEDURE_SPECIFIC_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Schema of the describe component procedure, specific name"
+		},
+		{
+			"trigger": "DESCRIBE_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Schema of the describe component procedure"
+		},
+		{
+			"trigger": "DYNAMIC_FUNCTION",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Name of the prepared or executed dynamic statement"
+		},
+		{
+			"trigger": "DYNAMIC_FUNCTION_CODE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Code of the dynamic statement"
+		},
+		{
+			"trigger": "FINISH_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Catalog of the finish component procedure"
+		},
+		{
+			"trigger": "FINISH_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Name of the finish component procedure"
+		},
+		{
+			"trigger": "FINISH_PROCEDURE_SPECIFIC_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Catalog of the finish component procedure, specific name"
+		},
+		{
+			"trigger": "FINISH_PROCEDURE_SPECIFIC_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Name of the finish component procedure, specific name"
+		},
+		{
+			"trigger": "FINISH_PROCEDURE_SPECIFIC_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Schema of the finish component procedure, specific name"
+		},
+		{
+			"trigger": "FINISH_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Schema of the finish component procedure"
+		},
+		{
+			"trigger": "FULFILL_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Catalog of the fulfill component procedure"
+		},
+		{
+			"trigger": "FULFILL_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Name of the fulfill component procedure"
+		},
+		{
+			"trigger": "FULFILL_PROCEDURE_SPECIFIC_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Catalog of the fulfill component procedure, specific name"
+		},
+		{
+			"trigger": "FULFILL_PROCEDURE_SPECIFIC_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Name of the fulfill component procedure, specific name"
+		},
+		{
+			"trigger": "FULFILL_PROCEDURE_SPECIFIC_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Schema of the fulfill component procedure, specific name"
+		},
+		{
+			"trigger": "FULFILL_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Schema of the fulfill component procedure"
+		},
+		{
+			"trigger": "HAS_PASS_THROUGH_COLUMNS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Whether a table parameter passes its columns through"
+		},
+		{
+			"trigger": "HAS_PASS_THRU_COLS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Short form of HAS_PASS_THROUGH_COLUMNS"
+		},
+		{
+			"trigger": "INDICATOR",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Indicator, negative for NULL"
+		},
+		{
+			"trigger": "IS_PRUNABLE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Whether empty table arguments may be pruned"
+		},
+		{
+			"trigger": "KEY_MEMBER",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Whether the column belongs to a key"
+		},
+		{
+			"trigger": "KEY_TYPE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Kind of key of the described columns"
+		},
+		{
+			"trigger": "LENGTH",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Length of a string type"
+		},
+		{
+			"trigger": "LEVEL",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Nesting depth of the item"
+		},
+		{
+			"trigger": "MESSAGE_LENGTH",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Length of the message in characters"
+		},
+		{
+			"trigger": "MESSAGE_OCTET_LENGTH",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Length of the message in octets"
+		},
+		{
+			"trigger": "MESSAGE_TEXT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Message of the condition"
+		},
+		{
+			"trigger": "MORE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Whether more conditions were raised than could be stored"
+		},
+		{
+			"trigger": "NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Name of the column or parameter"
+		},
+		{
+			"trigger": "NULL_ORDERING",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Position of NULLs in the ordering"
+		},
+		{
+			"trigger": "NULLABLE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Whether the item may be NULL"
+		},
+		{
+			"trigger": "NUMBER",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Number of conditions"
+		},
+		{
+			"trigger": "OCTET_LENGTH",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Length in octets"
+		},
+		{
+			"trigger": "PARAMETER_MODE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Mode of the affected parameter"
+		},
+		{
+			"trigger": "PARAMETER_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Affected parameter"
+		},
+		{
+			"trigger": "PARAMETER_ORDINAL_POSITION",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Position of the affected parameter"
+		},
+		{
+			"trigger": "PARAMETER_SPECIFIC_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Catalog of the routine of a parameter"
+		},
+		{
+			"trigger": "PARAMETER_SPECIFIC_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Specific name of the routine of a parameter"
+		},
+		{
+			"trigger": "PARAMETER_SPECIFIC_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Schema of the routine of a parameter"
+		},
+		{
+			"trigger": "PRECISION",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Precision of a number or datetime"
+		},
+		{
+			"trigger": "PRIVATE_PARAMETERS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Private parameters of a table function"
+		},
+		{
+			"trigger": "PRIVATE_PARAMS_S",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Short form of PRIVATE_PARAMETERS"
+		},
+		{
+			"trigger": "RET_ONLY_PASS_THRU",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Short form of RETURNS_ONLY_PASS_THROUGH"
+		},
+		{
+			"trigger": "RETURNED_CARDINALITY",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Cardinality of the returned collection"
+		},
+		{
+			"trigger": "RETURNED_LENGTH",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Length of the returned string"
+		},
+		{
+			"trigger": "RETURNED_OCTET_LENGTH",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Octet length of the returned string"
+		},
+		{
+			"trigger": "RETURNED_SQLSTATE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "SQLSTATE of the condition"
+		},
+		{
+			"trigger": "RETURNS_ONLY_PASS_THROUGH",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Whether the result has pass through columns only"
+		},
+		{
+			"trigger": "ROUTINE_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Catalog of the routine"
+		},
+		{
+			"trigger": "ROUTINE_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Name of the routine"
+		},
+		{
+			"trigger": "ROUTINE_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Schema of the routine"
+		},
+		{
+			"trigger": "ROW_COUNT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Number of rows affected"
+		},
+		{
+			"trigger": "SCALE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Scale of a number"
+		},
+		{
+			"trigger": "SCHEMA_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Schema of the affected object"
+		},
+		{
+			"trigger": "SCOPE_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Catalog of the referenced table"
+		},
+		{
+			"trigger": "SCOPE_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Referenced table of a reference type"
+		},
+		{
+			"trigger": "SCOPE_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Schema of the referenced table"
+		},
+		{
+			"trigger": "SERVER_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Server of the connection"
+		},
+		{
+			"trigger": "SORT_DIRECTION",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Ascending or descending"
+		},
+		{
+			"trigger": "SPECIFIC_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Specific name of the routine"
+		},
+		{
+			"trigger": "START_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Catalog of the start component procedure"
+		},
+		{
+			"trigger": "START_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Name of the start component procedure"
+		},
+		{
+			"trigger": "START_PROCEDURE_SPECIFIC_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Catalog of the start component procedure, specific name"
+		},
+		{
+			"trigger": "START_PROCEDURE_SPECIFIC_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Name of the start component procedure, specific name"
+		},
+		{
+			"trigger": "START_PROCEDURE_SPECIFIC_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Schema of the start component procedure, specific name"
+		},
+		{
+			"trigger": "START_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Schema of the start component procedure"
+		},
+		{
+			"trigger": "SUBCLASS_ORIGIN",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Who defines the SQLSTATE subclass"
+		},
+		{
+			"trigger": "TABLE_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Affected table"
+		},
+		{
+			"trigger": "TABLE_SEMANTICS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "table function",
+			"details": "Row or set semantics of a table parameter"
+		},
+		{
+			"trigger": "TOP_LEVEL_COUNT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Number of top level items"
+		},
+		{
+			"trigger": "TRANSACTION_ACTIVE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Whether a transaction is active"
+		},
+		{
+			"trigger": "TRANSACTIONS_COMMITTED",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Number of committed transactions"
+		},
+		{
+			"trigger": "TRANSACTIONS_ROLLED_BACK",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statement diagnostics",
+			"details": "Number of rolled back transactions"
+		},
+		{
+			"trigger": "TRIGGER_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Catalog of the trigger"
+		},
+		{
+			"trigger": "TRIGGER_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Name of the trigger"
+		},
+		{
+			"trigger": "TRIGGER_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "condition diagnostics",
+			"details": "Schema of the trigger"
+		},
+		{
+			"trigger": "TYPE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Code of the data type"
+		},
+		{
+			"trigger": "UNNAMED",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Whether the name was generated"
+		},
+		{
+			"trigger": "USER_DEFINED_TYPE_CATALOG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Catalog of a user-defined type"
+		},
+		{
+			"trigger": "USER_DEFINED_TYPE_CODE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Kind of a user-defined type"
+		},
+		{
+			"trigger": "USER_DEFINED_TYPE_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Name of a user-defined type"
+		},
+		{
+			"trigger": "USER_DEFINED_TYPE_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "descriptor",
+			"details": "Schema of a user-defined type"
+		}
+	]
+}

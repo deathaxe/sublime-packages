@@ -1,0 +1,574 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "sys.dm_db_column_store_row_group_physical_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "row groups of columnstore indexes"
+		},
+		{
+			"trigger": "sys.dm_db_file_space_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "space usage of database files"
+		},
+		{
+			"trigger": "sys.dm_db_incremental_stats_properties",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "properties of incremental statistics"
+		},
+		{
+			"trigger": "sys.dm_db_index_operational_stats",
+			"contents": "sys.dm_db_index_operational_stats(DB_ID(), ${1:NULL}, ${2:NULL}, ${3:NULL})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "DMF",
+			"details": "I/O, locking and latching of indexes"
+		},
+		{
+			"trigger": "sys.dm_db_index_physical_stats",
+			"contents": "sys.dm_db_index_physical_stats(DB_ID(), ${1:NULL}, ${2:NULL}, ${3:NULL}, '${4:LIMITED}')$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "DMF",
+			"details": "size and fragmentation of indexes"
+		},
+		{
+			"trigger": "sys.dm_db_index_usage_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "seeks, scans, lookups and updates of indexes"
+		},
+		{
+			"trigger": "sys.dm_db_log_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "virtual log files of the log"
+		},
+		{
+			"trigger": "sys.dm_db_log_space_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "log space usage"
+		},
+		{
+			"trigger": "sys.dm_db_log_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "summary attributes of the log"
+		},
+		{
+			"trigger": "sys.dm_db_missing_index_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "columns of missing indexes"
+		},
+		{
+			"trigger": "sys.dm_db_missing_index_details",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "missing index suggestions"
+		},
+		{
+			"trigger": "sys.dm_db_missing_index_group_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "benefit of missing index groups"
+		},
+		{
+			"trigger": "sys.dm_db_missing_index_groups",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "groups of missing indexes"
+		},
+		{
+			"trigger": "sys.dm_db_page_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "header information of a page"
+		},
+		{
+			"trigger": "sys.dm_db_partition_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "page and row counts per partition"
+		},
+		{
+			"trigger": "sys.dm_db_persisted_sku_features",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "edition specific features in use"
+		},
+		{
+			"trigger": "sys.dm_db_resource_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "resource usage of the database (Azure)"
+		},
+		{
+			"trigger": "sys.dm_db_session_space_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "tempdb pages per session"
+		},
+		{
+			"trigger": "sys.dm_db_stats_histogram",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "histogram of a statistics object"
+		},
+		{
+			"trigger": "sys.dm_db_stats_properties",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "properties of statistics"
+		},
+		{
+			"trigger": "sys.dm_db_task_space_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "tempdb pages per task"
+		},
+		{
+			"trigger": "sys.dm_db_tuning_recommendations",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "automatic tuning recommendations"
+		},
+		{
+			"trigger": "sys.dm_db_wait_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "waits of the database (Azure)"
+		},
+		{
+			"trigger": "sys.dm_exec_cached_plans",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "cached query plans"
+		},
+		{
+			"trigger": "sys.dm_exec_connections",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "connections of the instance"
+		},
+		{
+			"trigger": "sys.dm_exec_cursors",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "open cursors"
+		},
+		{
+			"trigger": "sys.dm_exec_describe_first_result_set",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "metadata of the first result set of a batch"
+		},
+		{
+			"trigger": "sys.dm_exec_function_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "statistics of cached functions"
+		},
+		{
+			"trigger": "sys.dm_exec_input_buffer",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "statements sent by a session"
+		},
+		{
+			"trigger": "sys.dm_exec_procedure_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "statistics of cached procedures"
+		},
+		{
+			"trigger": "sys.dm_exec_query_memory_grants",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "memory grants of running queries"
+		},
+		{
+			"trigger": "sys.dm_exec_query_plan",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "XML showplan of a plan handle"
+		},
+		{
+			"trigger": "sys.dm_exec_query_plan_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "last actual plan of a plan handle"
+		},
+		{
+			"trigger": "sys.dm_exec_query_profiles",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "live progress of running queries"
+		},
+		{
+			"trigger": "sys.dm_exec_query_statistics_xml",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "in flight plan of a session"
+		},
+		{
+			"trigger": "sys.dm_exec_query_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "statistics of cached query plans"
+		},
+		{
+			"trigger": "sys.dm_exec_requests",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "requests being executed"
+		},
+		{
+			"trigger": "sys.dm_exec_session_wait_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "waits per session"
+		},
+		{
+			"trigger": "sys.dm_exec_sessions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "sessions of the instance"
+		},
+		{
+			"trigger": "sys.dm_exec_sql_text",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "text of a sql or plan handle"
+		},
+		{
+			"trigger": "sys.dm_exec_text_query_plan",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "showplan as text"
+		},
+		{
+			"trigger": "sys.dm_exec_trigger_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "statistics of cached triggers"
+		},
+		{
+			"trigger": "sys.dm_exec_valid_use_hints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "names valid in USE HINT"
+		},
+		{
+			"trigger": "sys.dm_hadr_availability_group_states",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "health of availability groups"
+		},
+		{
+			"trigger": "sys.dm_hadr_availability_replica_states",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "state of replicas"
+		},
+		{
+			"trigger": "sys.dm_hadr_cluster",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "cluster of the availability groups"
+		},
+		{
+			"trigger": "sys.dm_hadr_database_replica_states",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "state of availability databases"
+		},
+		{
+			"trigger": "sys.dm_io_pending_io_requests",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "pending I/O requests"
+		},
+		{
+			"trigger": "sys.dm_io_virtual_file_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "I/O statistics of files"
+		},
+		{
+			"trigger": "sys.dm_os_buffer_descriptors",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "pages in the buffer pool"
+		},
+		{
+			"trigger": "sys.dm_os_host_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "operating system information"
+		},
+		{
+			"trigger": "sys.dm_os_latch_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "latch waits"
+		},
+		{
+			"trigger": "sys.dm_os_memory_clerks",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "memory clerks"
+		},
+		{
+			"trigger": "sys.dm_os_performance_counters",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "performance counters"
+		},
+		{
+			"trigger": "sys.dm_os_process_memory",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "memory of the server process"
+		},
+		{
+			"trigger": "sys.dm_os_schedulers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "schedulers"
+		},
+		{
+			"trigger": "sys.dm_os_spinlock_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "spinlock statistics"
+		},
+		{
+			"trigger": "sys.dm_os_sys_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "processor and memory information"
+		},
+		{
+			"trigger": "sys.dm_os_sys_memory",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "memory of the operating system"
+		},
+		{
+			"trigger": "sys.dm_os_tasks",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "active tasks"
+		},
+		{
+			"trigger": "sys.dm_os_threads",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "SQL OS threads"
+		},
+		{
+			"trigger": "sys.dm_os_volume_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "space of the volume of a database file"
+		},
+		{
+			"trigger": "sys.dm_os_wait_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "cumulative wait statistics"
+		},
+		{
+			"trigger": "sys.dm_os_waiting_tasks",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "tasks waiting for a resource"
+		},
+		{
+			"trigger": "sys.dm_os_workers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "worker threads"
+		},
+		{
+			"trigger": "sys.dm_resource_governor_resource_pools",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "state of resource pools"
+		},
+		{
+			"trigger": "sys.dm_resource_governor_workload_groups",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "state of workload groups"
+		},
+		{
+			"trigger": "sys.dm_server_registry",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "registry settings of the instance"
+		},
+		{
+			"trigger": "sys.dm_server_services",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "services of the instance"
+		},
+		{
+			"trigger": "sys.dm_sql_referenced_entities",
+			"contents": "sys.dm_sql_referenced_entities('${1:dbo.object}', 'OBJECT')$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "DMF",
+			"details": "entities referenced by a module"
+		},
+		{
+			"trigger": "sys.dm_sql_referencing_entities",
+			"contents": "sys.dm_sql_referencing_entities('${1:dbo.object}', 'OBJECT')$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "DMF",
+			"details": "modules referencing an entity"
+		},
+		{
+			"trigger": "sys.dm_tran_active_transactions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "active transactions"
+		},
+		{
+			"trigger": "sys.dm_tran_current_transaction",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "state of the current transaction"
+		},
+		{
+			"trigger": "sys.dm_tran_database_transactions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "transactions of databases"
+		},
+		{
+			"trigger": "sys.dm_tran_locks",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "held and requested locks"
+		},
+		{
+			"trigger": "sys.dm_tran_session_transactions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "transactions of sessions"
+		},
+		{
+			"trigger": "sys.dm_tran_version_store_space_usage",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "version store space per database"
+		},
+		{
+			"trigger": "sys.dm_xe_objects",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "objects of Extended Events"
+		},
+		{
+			"trigger": "sys.dm_xe_sessions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "DMV",
+			"details": "running event sessions"
+		},
+		{
+			"trigger": "sys.fn_builtin_permissions",
+			"contents": "sys.fn_builtin_permissions(${1:DEFAULT})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system function",
+			"details": "built-in permissions of securable classes"
+		},
+		{
+			"trigger": "sys.fn_cdc_get_max_lsn",
+			"contents": "sys.fn_cdc_get_max_lsn()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "CDC",
+			"details": "highest LSN of change data capture"
+		},
+		{
+			"trigger": "sys.fn_cdc_get_min_lsn",
+			"contents": "sys.fn_cdc_get_min_lsn('${1:capture_instance}')$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "CDC",
+			"details": "start LSN of a capture instance"
+		},
+		{
+			"trigger": "sys.fn_cdc_map_lsn_to_time",
+			"contents": "sys.fn_cdc_map_lsn_to_time(${1:lsn})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "CDC",
+			"details": "point in time of an LSN"
+		},
+		{
+			"trigger": "sys.fn_cdc_map_time_to_lsn",
+			"contents": "sys.fn_cdc_map_time_to_lsn('${1:smallest greater than or equal}', ${2:time})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "CDC",
+			"details": "LSN of a point in time"
+		},
+		{
+			"trigger": "sys.fn_get_audit_file",
+			"contents": "sys.fn_get_audit_file('${1:path}', DEFAULT, DEFAULT)$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system function",
+			"details": "records of audit files"
+		},
+		{
+			"trigger": "sys.fn_hadr_is_primary_replica",
+			"contents": "sys.fn_hadr_is_primary_replica('${1:database}')$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system function",
+			"details": "1 if the database is the primary replica"
+		},
+		{
+			"trigger": "sys.fn_helpcollations",
+			"contents": "sys.fn_helpcollations()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system function",
+			"details": "supported collations"
+		},
+		{
+			"trigger": "sys.fn_listextendedproperty",
+			"contents": "sys.fn_listextendedproperty(${1:NULL}, ${2:NULL}, ${3:NULL}, ${4:NULL}, ${5:NULL}, ${6:NULL}, ${7:NULL})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system function",
+			"details": "extended properties of an object"
+		},
+		{
+			"trigger": "sys.fn_my_permissions",
+			"contents": "sys.fn_my_permissions(${1:NULL}, '${2:DATABASE}')$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system function",
+			"details": "effective permissions on a securable"
+		},
+		{
+			"trigger": "sys.fn_trace_gettable",
+			"contents": "sys.fn_trace_gettable('${1:path}', DEFAULT)$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system function",
+			"details": "rows of trace files"
+		},
+		{
+			"trigger": "sys.fn_virtualfilestats",
+			"contents": "sys.fn_virtualfilestats(${1:NULL}, ${2:NULL})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system function",
+			"details": "I/O statistics of files (use dm_io_virtual_file_stats)"
+		},
+		{
+			"trigger": "sys.fn_xe_file_target_read_file",
+			"contents": "sys.fn_xe_file_target_read_file('${1:path}', NULL, NULL, NULL)$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system function",
+			"details": "events of an event file target"
+		}
+	]
+}

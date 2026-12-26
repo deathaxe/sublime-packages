@@ -1,0 +1,7 @@
+<snippet>
+	<content><![CDATA[CREATE DOMAIN ${1:domain} AS ${2:VARCHAR(100)}
+	CHECK (VALUE ${3:<> ''})$0;]]></content>
+	<tabTrigger>cdom</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>CREATE DOMAIN with a check constraint</description>
+</snippet>

@@ -1,0 +1,165 @@
+{
+	"scope": "source.sql.tsql & (meta.statement.dbcc) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ALL_CONSTRAINTS",
+			"kind": ["variable", "o", "Option"],
+			"details": "check all enabled and disabled constraints"
+		},
+		{
+			"trigger": "ALL_ERRORMSGS",
+			"kind": ["variable", "o", "Option"],
+			"details": "report all errors"
+		},
+		{
+			"trigger": "ALL_INDEXES",
+			"kind": ["variable", "o", "Option"],
+			"details": "all indexes of the table"
+		},
+		{
+			"trigger": "ALL_LEVELS",
+			"kind": ["variable", "o", "Option"],
+			"details": "report every index level"
+		},
+		{
+			"trigger": "BACKUP_CLONEDB",
+			"kind": ["variable", "o", "Option"],
+			"details": "back up the cloned database"
+		},
+		{
+			"trigger": "COUNT_ROWS",
+			"kind": ["variable", "o", "Option"],
+			"details": "update row counts"
+		},
+		{
+			"trigger": "DATA_PURITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "check column values are valid"
+		},
+		{
+			"trigger": "DENSITY_VECTOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "return the density vector"
+		},
+		{
+			"trigger": "EMPTYFILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "move all data out of the file"
+		},
+		{
+			"trigger": "ESTIMATEONLY",
+			"kind": ["variable", "o", "Option"],
+			"details": "estimate the tempdb space"
+		},
+		{
+			"trigger": "EXTENDED_LOGICAL_CHECKS",
+			"kind": ["variable", "o", "Option"],
+			"details": "logical checks of views and indexes"
+		},
+		{
+			"trigger": "FREE",
+			"kind": ["variable", "o", "Option"],
+			"details": "unload an extended procedure DLL"
+		},
+		{
+			"trigger": "HISTOGRAM",
+			"kind": ["variable", "o", "Option"],
+			"details": "return the histogram"
+		},
+		{
+			"trigger": "IGNORE_REPLICATED_TABLE_CACHE",
+			"kind": ["variable", "o", "Option"],
+			"details": "ignore the replicated table cache"
+		},
+		{
+			"trigger": "LOGSPACE",
+			"kind": ["variable", "o", "Option"],
+			"details": "log space usage of all databases"
+		},
+		{
+			"trigger": "MARK_IN_USE_FOR_REMOVAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "remove entries once unused"
+		},
+		{
+			"trigger": "NO_INFOMSGS",
+			"kind": ["variable", "o", "Option"],
+			"details": "suppress information messages"
+		},
+		{
+			"trigger": "NO_QUERYSTORE",
+			"kind": ["variable", "o", "Option"],
+			"details": "clone without query store data"
+		},
+		{
+			"trigger": "NO_STATISTICS",
+			"kind": ["variable", "o", "Option"],
+			"details": "clone without statistics"
+		},
+		{
+			"trigger": "NOINDEX",
+			"kind": ["variable", "o", "Option"],
+			"details": "skip checks of nonclustered indexes"
+		},
+		{
+			"trigger": "NORESEED",
+			"kind": ["variable", "o", "Option"],
+			"details": "report the identity value only"
+		},
+		{
+			"trigger": "NOTRUNCATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "move pages without releasing space"
+		},
+		{
+			"trigger": "PHYSICAL_ONLY",
+			"kind": ["variable", "o", "Option"],
+			"details": "check physical structure only"
+		},
+		{
+			"trigger": "REPAIR_ALLOW_DATA_LOSS",
+			"kind": ["variable", "o", "Option"],
+			"details": "repair, may lose data"
+		},
+		{
+			"trigger": "REPAIR_FAST",
+			"kind": ["variable", "o", "Option"],
+			"details": "syntax of older versions, no repair"
+		},
+		{
+			"trigger": "REPAIR_REBUILD",
+			"kind": ["variable", "o", "Option"],
+			"details": "repair without data loss"
+		},
+		{
+			"trigger": "RESEED",
+			"kind": ["variable", "o", "Option"],
+			"details": "set the identity value"
+		},
+		{
+			"trigger": "SERVICEBROKER",
+			"kind": ["variable", "o", "Option"],
+			"details": "enable Service Broker in the clone"
+		},
+		{
+			"trigger": "STAT_HEADER",
+			"kind": ["variable", "o", "Option"],
+			"details": "return the statistics header"
+		},
+		{
+			"trigger": "TABLERESULTS",
+			"kind": ["variable", "o", "Option"],
+			"details": "return results as a table"
+		},
+		{
+			"trigger": "TRUNCATEONLY",
+			"kind": ["variable", "o", "Option"],
+			"details": "release free space at the end only"
+		},
+		{
+			"trigger": "VERIFY_CLONEDB",
+			"kind": ["variable", "o", "Option"],
+			"details": "verify the cloned database"
+		}
+	]
+}

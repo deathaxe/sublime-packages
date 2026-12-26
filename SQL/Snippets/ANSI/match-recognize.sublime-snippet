@@ -1,0 +1,14 @@
+<snippet>
+	<content><![CDATA[MATCH_RECOGNIZE (
+	PARTITION BY ${1:column}
+	ORDER BY ${2:time}
+	MEASURES ${3:MATCH_NUMBER()} AS ${4:match_number}
+	ONE ROW PER MATCH
+	AFTER MATCH SKIP PAST LAST ROW
+	PATTERN (${5:A B+})
+	DEFINE ${6:B} AS ${7:condition}
+)$0]]></content>
+	<tabTrigger>mrec</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Row pattern recognition</description>
+</snippet>

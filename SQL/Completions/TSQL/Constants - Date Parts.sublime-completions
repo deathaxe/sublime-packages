@@ -1,0 +1,203 @@
+{
+	"scope": "source.sql.tsql & (meta.function-call.arguments) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "day",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "day of the month"
+		},
+		{
+			"trigger": "dayofyear",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "day of the year 1..366"
+		},
+		{
+			"trigger": "dd",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "day of the month"
+		},
+		{
+			"trigger": "dw",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "day of the week"
+		},
+		{
+			"trigger": "dy",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "day of the year"
+		},
+		{
+			"trigger": "hh",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "hour"
+		},
+		{
+			"trigger": "hour",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "hour 0..23"
+		},
+		{
+			"trigger": "iso_week",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "ISO 8601 week number"
+		},
+		{
+			"trigger": "isowk",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "ISO 8601 week"
+		},
+		{
+			"trigger": "isoww",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "ISO 8601 week"
+		},
+		{
+			"trigger": "mcs",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "microsecond"
+		},
+		{
+			"trigger": "mi",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "minute"
+		},
+		{
+			"trigger": "microsecond",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "microsecond"
+		},
+		{
+			"trigger": "millisecond",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "millisecond"
+		},
+		{
+			"trigger": "minute",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "minute 0..59"
+		},
+		{
+			"trigger": "mm",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "month"
+		},
+		{
+			"trigger": "month",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "month 1..12"
+		},
+		{
+			"trigger": "ms",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "millisecond"
+		},
+		{
+			"trigger": "nanosecond",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "nanosecond"
+		},
+		{
+			"trigger": "ns",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "nanosecond"
+		},
+		{
+			"trigger": "qq",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "quarter"
+		},
+		{
+			"trigger": "quarter",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "quarter 1..4"
+		},
+		{
+			"trigger": "second",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "second 0..59"
+		},
+		{
+			"trigger": "ss",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "second"
+		},
+		{
+			"trigger": "tz",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "time zone offset"
+		},
+		{
+			"trigger": "tzoffset",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "time zone offset in minutes"
+		},
+		{
+			"trigger": "week",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "week number, depends on DATEFIRST"
+		},
+		{
+			"trigger": "weekday",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "day of the week, depends on DATEFIRST"
+		},
+		{
+			"trigger": "wk",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "week number"
+		},
+		{
+			"trigger": "ww",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "week number"
+		},
+		{
+			"trigger": "year",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "year"
+		},
+		{
+			"trigger": "yy",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "year"
+		},
+		{
+			"trigger": "yyyy",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "datepart",
+			"details": "year"
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+	"scope": "source.sql.tsql & (meta.statement.update) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "WRITE",
+			"contents": "WRITE(${1:expression}, ${2:offset}, ${3:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "update",
+			"details": "UPDATE column.WRITE: replace a part of a (max) value"
+		}
+	]
+}

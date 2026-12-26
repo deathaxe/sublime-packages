@@ -1,0 +1,19 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ExtractValue",
+			"contents": "ExtractValue(${1:xml_frag}, ${2:xpath_expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "XML",
+			"details": "Text of the elements matching an XPath"
+		},
+		{
+			"trigger": "UpdateXML",
+			"contents": "UpdateXML(${1:xml_target}, ${2:xpath_expr}, ${3:new_xml})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "XML",
+			"details": "XML with the matched element replaced"
+		}
+	]
+}

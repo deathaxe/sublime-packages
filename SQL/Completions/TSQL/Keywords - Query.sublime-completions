@@ -1,0 +1,310 @@
+{
+	"scope": "source.sql.tsql & (meta.statement.select | meta.statement.update | meta.statement.delete | meta.statement.declare | meta.statement.cursor | meta.function-call.arguments) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABSENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "omit elements of NULL columns"
+		},
+		{
+			"trigger": "APPROXIMATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "approximate vector search results"
+		},
+		{
+			"trigger": "AS JSON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "the column holds a JSON object or array"
+		},
+		{
+			"trigger": "AS OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "temporal rows valid at a point in time"
+		},
+		{
+			"trigger": "BINARY BASE64",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "binary data as base64"
+		},
+		{
+			"trigger": "BOTH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "TRIM from both ends"
+		},
+		{
+			"trigger": "CHANGES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "changed rows of CHANGETABLE"
+		},
+		{
+			"trigger": "CHUNK_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "characters per chunk"
+		},
+		{
+			"trigger": "CHUNK_TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "how AI_GENERATE_CHUNKS splits the text"
+		},
+		{
+			"trigger": "CONTAINED IN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "temporal rows within a period"
+		},
+		{
+			"trigger": "CUBE",
+			"contents": "CUBE (${1:columns})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "subtotals of all grouping combinations"
+		},
+		{
+			"trigger": "CURRENT ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame boundary at the current row"
+		},
+		{
+			"trigger": "ELEMENTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "columns as subelements"
+		},
+		{
+			"trigger": "ENABLE_CHUNK_SET_ID",
+			"kind": ["variable", "o", "Option"],
+			"details": "number the chunks of one source row"
+		},
+		{
+			"trigger": "EXPLICIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "shape defined by the query"
+		},
+		{
+			"trigger": "FIXED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "chunks of a fixed size"
+		},
+		{
+			"trigger": "FOLLOWING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "rows after the current row"
+		},
+		{
+			"trigger": "GRAPH PATH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "aggregate over a graph path"
+		},
+		{
+			"trigger": "GROUPING SETS",
+			"contents": "GROUPING SETS (${1:sets})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "several groupings in one query"
+		},
+		{
+			"trigger": "IGNORE NULLS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "skip NULL values in the window"
+		},
+		{
+			"trigger": "INCLUDE_NULL_VALUES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "JSON properties for NULL values"
+		},
+		{
+			"trigger": "INNER HASH JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "inner join using hashing"
+		},
+		{
+			"trigger": "INNER LOOP JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "inner join using nested loops"
+		},
+		{
+			"trigger": "INNER MERGE JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "inner join of sorted inputs"
+		},
+		{
+			"trigger": "INNER REDISTRIBUTE JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "redistribute both tables (Synapse)"
+		},
+		{
+			"trigger": "INNER REDUCE JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "move rows of the smaller table (Synapse)"
+		},
+		{
+			"trigger": "INNER REMOTE JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "join on the server of the right table"
+		},
+		{
+			"trigger": "INNER REPLICATE JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "replicate the smaller table (Synapse)"
+		},
+		{
+			"trigger": "LAST_NODE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "last node of a graph path"
+		},
+		{
+			"trigger": "LEADING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "TRIM from the start"
+		},
+		{
+			"trigger": "LEFT HASH JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "left join using hashing"
+		},
+		{
+			"trigger": "LEFT LOOP JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "left join using nested loops"
+		},
+		{
+			"trigger": "LEFT MERGE JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "join hint",
+			"details": "left join of sorted inputs"
+		},
+		{
+			"trigger": "ONNX",
+			"kind": ["variable", "c", "Constant"],
+			"details": "ONNX model runtime"
+		},
+		{
+			"trigger": "OVERLAP",
+			"kind": ["variable", "o", "Option"],
+			"details": "overlap of chunks in percent"
+		},
+		{
+			"trigger": "PRECEDING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "rows before the current row"
+		},
+		{
+			"trigger": "QUALIFY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "filter on window function results (Fabric)"
+		},
+		{
+			"trigger": "RANGE BETWEEN",
+			"contents": "RANGE BETWEEN ${1:UNBOUNDED PRECEDING} AND ${2:CURRENT ROW}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame of peer values"
+		},
+		{
+			"trigger": "RAW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "one element or object per row"
+		},
+		{
+			"trigger": "READ ONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read only result"
+		},
+		{
+			"trigger": "RESPECT NULLS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "keep NULL values in the window"
+		},
+		{
+			"trigger": "RETURNING JSON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "return type of JSON functions"
+		},
+		{
+			"trigger": "ROLLUP",
+			"contents": "ROLLUP (${1:columns})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "subtotals of a grouping hierarchy"
+		},
+		{
+			"trigger": "ROOT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a top level element"
+		},
+		{
+			"trigger": "ROWS BETWEEN",
+			"contents": "ROWS BETWEEN ${1:UNBOUNDED PRECEDING} AND ${2:CURRENT ROW}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame of physical rows"
+		},
+		{
+			"trigger": "RUNTIME",
+			"kind": ["variable", "o", "Option"],
+			"details": "model runtime of PREDICT"
+		},
+		{
+			"trigger": "SHORTEST_PATH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "shortest path of a graph pattern"
+		},
+		{
+			"trigger": "SIMILAR_TO",
+			"kind": ["variable", "o", "Option"],
+			"details": "query vector of VECTOR_SEARCH"
+		},
+		{
+			"trigger": "TOP_N",
+			"kind": ["variable", "o", "Option"],
+			"details": "number of nearest rows of VECTOR_SEARCH"
+		},
+		{
+			"trigger": "TRAILING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "TRIM from the end"
+		},
+		{
+			"trigger": "UNBOUNDED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "frame without limit"
+		},
+		{
+			"trigger": "UNBOUNDED FOLLOWING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame ends at the partition end"
+		},
+		{
+			"trigger": "UNBOUNDED PRECEDING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "frame starts at the partition begin"
+		},
+		{
+			"trigger": "WITH ARRAY WRAPPER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "JSON_QUERY returns an array"
+		},
+		{
+			"trigger": "WITHOUT_ARRAY_WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "no square brackets around JSON"
+		},
+		{
+			"trigger": "XMLDATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "include an inline XDR schema (deprecated)"
+		},
+		{
+			"trigger": "XMLSCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "include an inline XSD schema"
+		},
+		{
+			"trigger": "XSINIL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NULL columns as nil elements"
+		}
+	]
+}

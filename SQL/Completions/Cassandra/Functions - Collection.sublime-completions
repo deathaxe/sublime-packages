@@ -1,0 +1,54 @@
+{
+	"scope": "source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "collection_avg",
+			"contents": "collection_avg(${1:collection})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Average of the elements of a numeric set or list"
+		},
+		{
+			"trigger": "collection_count",
+			"contents": "collection_count(${1:collection})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Number of elements of a map, set or list"
+		},
+		{
+			"trigger": "collection_max",
+			"contents": "collection_max(${1:collection})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Largest element of a set or list"
+		},
+		{
+			"trigger": "collection_min",
+			"contents": "collection_min(${1:collection})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Smallest element of a set or list"
+		},
+		{
+			"trigger": "collection_sum",
+			"contents": "collection_sum(${1:collection})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Sum of the elements of a numeric set or list"
+		},
+		{
+			"trigger": "map_keys",
+			"contents": "map_keys(${1:map})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Keys of a map as set"
+		},
+		{
+			"trigger": "map_values",
+			"contents": "map_values(${1:map})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Values of a map as list"
+		}
+	]
+}

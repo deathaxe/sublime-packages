@@ -1,0 +1,16 @@
+<snippet>
+	<content><![CDATA[DECLARE ${1:cur} CURSOR LOCAL FAST_FORWARD FOR
+	SELECT ${2:column} FROM ${3:table};
+OPEN ${1:cur};
+FETCH NEXT FROM ${1:cur} INTO @${4:value};
+WHILE @@FETCH_STATUS = 0
+BEGIN
+	$0
+	FETCH NEXT FROM ${1:cur} INTO @${4:value};
+END;
+CLOSE ${1:cur};
+DEALLOCATE ${1:cur};]]></content>
+	<tabTrigger>crsl</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Cursor over a query</description>
+</snippet>

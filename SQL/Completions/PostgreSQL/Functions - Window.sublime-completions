@@ -1,0 +1,83 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "cume_dist",
+			"contents": "cume_dist()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "cumulative distribution"
+		},
+		{
+			"trigger": "dense_rank",
+			"contents": "dense_rank()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "rank without gaps"
+		},
+		{
+			"trigger": "first_value",
+			"contents": "first_value(${1:value})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "value of the first row of the frame"
+		},
+		{
+			"trigger": "lag",
+			"contents": "lag(${1:value})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "value of a preceding row: lag(value [, offset [, default]])"
+		},
+		{
+			"trigger": "last_value",
+			"contents": "last_value(${1:value})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "value of the last row of the frame"
+		},
+		{
+			"trigger": "lead",
+			"contents": "lead(${1:value})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "value of a following row: lead(value [, offset [, default]])"
+		},
+		{
+			"trigger": "nth_value",
+			"contents": "nth_value(${1:value}, ${2:n})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "value of the n-th row of the frame"
+		},
+		{
+			"trigger": "ntile",
+			"contents": "ntile(${1:buckets})$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "bucket number of the partition divided equally"
+		},
+		{
+			"trigger": "percent_rank",
+			"contents": "percent_rank()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "relative rank from 0 to 1"
+		},
+		{
+			"trigger": "rank",
+			"contents": "rank()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "rank with gaps"
+		},
+		{
+			"trigger": "row_number",
+			"contents": "row_number()$0",
+			"kind": ["function", "w", "Window Function"],
+			"annotation": "window",
+			"details": "number of the row in its partition"
+		}
+	]
+}

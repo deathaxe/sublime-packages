@@ -1,0 +1,9 @@
+<snippet>
+	<content><![CDATA[CREATE TYPE IF NOT EXISTS ${1:type_name} (
+	${2:field} ${3:TEXT},
+	$0
+);]]></content>
+	<tabTrigger>ctyp</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>User-defined type</description>
+</snippet>

@@ -1,0 +1,1049 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "acldefault",
+			"contents": "acldefault(${1:type}, ${2:owner})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "default access privileges of an object type"
+		},
+		{
+			"trigger": "aclexplode",
+			"contents": "aclexplode(${1:aclitem array})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "privileges of an ACL as rows"
+		},
+		{
+			"trigger": "col_description",
+			"contents": "col_description(${1:table oid}, ${2:column number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "comment of a table column"
+		},
+		{
+			"trigger": "current_catalog",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "name of the current database"
+		},
+		{
+			"trigger": "current_database",
+			"contents": "current_database()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "name of the current database"
+		},
+		{
+			"trigger": "current_query",
+			"contents": "current_query()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "text of the query sent by the client"
+		},
+		{
+			"trigger": "current_role",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "name of the current user"
+		},
+		{
+			"trigger": "current_schema",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "first schema of the search path"
+		},
+		{
+			"trigger": "current_schemas",
+			"contents": "current_schemas(${1:include implicit})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "schemas of the search path"
+		},
+		{
+			"trigger": "current_user",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "user of the current execution context"
+		},
+		{
+			"trigger": "format_type",
+			"contents": "format_type(${1:type oid}, ${2:typemod})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "SQL name of a data type"
+		},
+		{
+			"trigger": "has_any_column_privilege",
+			"contents": "has_any_column_privilege(${1:table}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on any column: ([user,] table, privilege)"
+		},
+		{
+			"trigger": "has_column_privilege",
+			"contents": "has_column_privilege(${1:table}, ${2:column}, ${3:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a column: ([user,] ...)"
+		},
+		{
+			"trigger": "has_database_privilege",
+			"contents": "has_database_privilege(${1:database}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a database: ([user,] ...)"
+		},
+		{
+			"trigger": "has_foreign_data_wrapper_privilege",
+			"contents": "has_foreign_data_wrapper_privilege(${1:fdw}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a foreign-data wrapper"
+		},
+		{
+			"trigger": "has_function_privilege",
+			"contents": "has_function_privilege(${1:function}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a function: ([user,] ...)"
+		},
+		{
+			"trigger": "has_language_privilege",
+			"contents": "has_language_privilege(${1:language}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a language: ([user,] ...)"
+		},
+		{
+			"trigger": "has_largeobject_privilege",
+			"contents": "has_largeobject_privilege(${1:oid}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a large object: ([user,] ...)"
+		},
+		{
+			"trigger": "has_parameter_privilege",
+			"contents": "has_parameter_privilege(${1:parameter}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a configuration parameter"
+		},
+		{
+			"trigger": "has_schema_privilege",
+			"contents": "has_schema_privilege(${1:schema}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a schema: ([user,] ...)"
+		},
+		{
+			"trigger": "has_sequence_privilege",
+			"contents": "has_sequence_privilege(${1:sequence}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a sequence: ([user,] ...)"
+		},
+		{
+			"trigger": "has_server_privilege",
+			"contents": "has_server_privilege(${1:server}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a foreign server: ([user,] ...)"
+		},
+		{
+			"trigger": "has_table_privilege",
+			"contents": "has_table_privilege(${1:table}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a table: ([user,] table, privilege)"
+		},
+		{
+			"trigger": "has_tablespace_privilege",
+			"contents": "has_tablespace_privilege(${1:tablespace}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a tablespace: ([user,] ...)"
+		},
+		{
+			"trigger": "has_type_privilege",
+			"contents": "has_type_privilege(${1:type}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "privilege on a data type: ([user,] ...)"
+		},
+		{
+			"trigger": "icu_unicode_version",
+			"contents": "icu_unicode_version()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Unicode version of ICU"
+		},
+		{
+			"trigger": "inet_client_addr",
+			"contents": "inet_client_addr()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "IP address of the client"
+		},
+		{
+			"trigger": "inet_client_port",
+			"contents": "inet_client_port()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "port of the client"
+		},
+		{
+			"trigger": "inet_server_addr",
+			"contents": "inet_server_addr()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "IP address of the server"
+		},
+		{
+			"trigger": "inet_server_port",
+			"contents": "inet_server_port()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "port of the server"
+		},
+		{
+			"trigger": "makeaclitem",
+			"contents": "makeaclitem(${1:grantee}, ${2:grantor}, ${3:privileges}, ${4:is grantable})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "build an aclitem"
+		},
+		{
+			"trigger": "merge_action",
+			"contents": "merge_action()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "action of the MERGE row in RETURNING: INSERT, UPDATE, DELETE"
+		},
+		{
+			"trigger": "mxid_age",
+			"contents": "mxid_age(${1:xid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "number of multixacts created since"
+		},
+		{
+			"trigger": "obj_description",
+			"contents": "obj_description(${1:object oid}, ${2:catalog})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "comment of a database object"
+		},
+		{
+			"trigger": "pg_available_wal_summaries",
+			"contents": "pg_available_wal_summaries()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "available WAL summary files"
+		},
+		{
+			"trigger": "pg_backend_pid",
+			"contents": "pg_backend_pid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "process ID of the session"
+		},
+		{
+			"trigger": "pg_basetype",
+			"contents": "pg_basetype(${1:regtype})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "base type of a domain"
+		},
+		{
+			"trigger": "pg_blocking_pids",
+			"contents": "pg_blocking_pids(${1:pid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "sessions blocking the backend"
+		},
+		{
+			"trigger": "pg_char_to_encoding",
+			"contents": "pg_char_to_encoding(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "internal number of an encoding"
+		},
+		{
+			"trigger": "pg_collation_is_visible",
+			"contents": "pg_collation_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the collation is in the search path"
+		},
+		{
+			"trigger": "pg_conf_load_time",
+			"contents": "pg_conf_load_time()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "time the configuration was last loaded"
+		},
+		{
+			"trigger": "pg_control_checkpoint",
+			"contents": "pg_control_checkpoint()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "current checkpoint state"
+		},
+		{
+			"trigger": "pg_control_init",
+			"contents": "pg_control_init()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "cluster initialization state"
+		},
+		{
+			"trigger": "pg_control_recovery",
+			"contents": "pg_control_recovery()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "recovery state"
+		},
+		{
+			"trigger": "pg_control_system",
+			"contents": "pg_control_system()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "state of the control file"
+		},
+		{
+			"trigger": "pg_conversion_is_visible",
+			"contents": "pg_conversion_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the conversion is in the search path"
+		},
+		{
+			"trigger": "pg_current_logfile",
+			"contents": "pg_current_logfile()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "path of the current log file(s)"
+		},
+		{
+			"trigger": "pg_current_snapshot",
+			"contents": "pg_current_snapshot()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "current transaction ID snapshot"
+		},
+		{
+			"trigger": "pg_current_xact_id",
+			"contents": "pg_current_xact_id()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "ID of the current transaction (xid8)"
+		},
+		{
+			"trigger": "pg_current_xact_id_if_assigned",
+			"contents": "pg_current_xact_id_if_assigned()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "transaction ID, NULL if none assigned yet"
+		},
+		{
+			"trigger": "pg_describe_object",
+			"contents": "pg_describe_object(${1:class oid}, ${2:object oid}, ${3:sub id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "description of a database object"
+		},
+		{
+			"trigger": "pg_encoding_to_char",
+			"contents": "pg_encoding_to_char(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "name of an encoding"
+		},
+		{
+			"trigger": "pg_event_trigger_ddl_commands",
+			"contents": "pg_event_trigger_ddl_commands()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "DDL commands run (ddl_command_end trigger)"
+		},
+		{
+			"trigger": "pg_event_trigger_dropped_objects",
+			"contents": "pg_event_trigger_dropped_objects()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "objects dropped (sql_drop trigger)"
+		},
+		{
+			"trigger": "pg_event_trigger_table_rewrite_oid",
+			"contents": "pg_event_trigger_table_rewrite_oid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "table about to be rewritten (event trigger)"
+		},
+		{
+			"trigger": "pg_event_trigger_table_rewrite_reason",
+			"contents": "pg_event_trigger_table_rewrite_reason()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "reason codes of a table rewrite"
+		},
+		{
+			"trigger": "pg_function_is_visible",
+			"contents": "pg_function_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the function is in the search path"
+		},
+		{
+			"trigger": "pg_get_acl",
+			"contents": "pg_get_acl(${1:class oid}, ${2:object oid}, ${3:sub id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "ACL of a database object"
+		},
+		{
+			"trigger": "pg_get_catalog_foreign_keys",
+			"contents": "pg_get_catalog_foreign_keys()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "foreign key relations of system catalogs"
+		},
+		{
+			"trigger": "pg_get_constraintdef",
+			"contents": "pg_get_constraintdef(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "DDL of a constraint [, pretty]"
+		},
+		{
+			"trigger": "pg_get_expr",
+			"contents": "pg_get_expr(${1:node tree}, ${2:relation oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "decompile an expression of a catalog"
+		},
+		{
+			"trigger": "pg_get_function_arguments",
+			"contents": "pg_get_function_arguments(${1:function oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "argument list of a function definition"
+		},
+		{
+			"trigger": "pg_get_function_identity_arguments",
+			"contents": "pg_get_function_identity_arguments(${1:function oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "argument list identifying a function"
+		},
+		{
+			"trigger": "pg_get_function_result",
+			"contents": "pg_get_function_result(${1:function oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "RETURNS clause of a function"
+		},
+		{
+			"trigger": "pg_get_functiondef",
+			"contents": "pg_get_functiondef(${1:function oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "DDL of a function or procedure"
+		},
+		{
+			"trigger": "pg_get_indexdef",
+			"contents": "pg_get_indexdef(${1:index oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "DDL of an index [, column, pretty]"
+		},
+		{
+			"trigger": "pg_get_keywords",
+			"contents": "pg_get_keywords()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "SQL key words and their categories"
+		},
+		{
+			"trigger": "pg_get_loaded_modules",
+			"contents": "pg_get_loaded_modules()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "loaded modules with version"
+		},
+		{
+			"trigger": "pg_get_multixact_members",
+			"contents": "pg_get_multixact_members(${1:multixact id})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "member transactions of a multixact"
+		},
+		{
+			"trigger": "pg_get_multixact_stats",
+			"contents": "pg_get_multixact_stats()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "counts and sizes of multixact data"
+		},
+		{
+			"trigger": "pg_get_object_address",
+			"contents": "pg_get_object_address(${1:type}, ${2:names}, ${3:args})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "class, object and sub OIDs of an address"
+		},
+		{
+			"trigger": "pg_get_partition_constraintdef",
+			"contents": "pg_get_partition_constraintdef(${1:table oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "partition constraint of a partition"
+		},
+		{
+			"trigger": "pg_get_partkeydef",
+			"contents": "pg_get_partkeydef(${1:table oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "partition key of a partitioned table"
+		},
+		{
+			"trigger": "pg_get_ruledef",
+			"contents": "pg_get_ruledef(${1:rule oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "DDL of a rule [, pretty]"
+		},
+		{
+			"trigger": "pg_get_serial_sequence",
+			"contents": "pg_get_serial_sequence(${1:table}, ${2:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "sequence of a serial or identity column"
+		},
+		{
+			"trigger": "pg_get_statisticsobjdef",
+			"contents": "pg_get_statisticsobjdef(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "DDL of extended statistics"
+		},
+		{
+			"trigger": "pg_get_triggerdef",
+			"contents": "pg_get_triggerdef(${1:trigger oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "DDL of a trigger [, pretty]"
+		},
+		{
+			"trigger": "pg_get_userbyid",
+			"contents": "pg_get_userbyid(${1:role oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "name of a role"
+		},
+		{
+			"trigger": "pg_get_viewdef",
+			"contents": "pg_get_viewdef(${1:view})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "query of a view [, pretty | wrap column]"
+		},
+		{
+			"trigger": "pg_get_wal_summarizer_state",
+			"contents": "pg_get_wal_summarizer_state()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "progress of the WAL summarizer"
+		},
+		{
+			"trigger": "pg_has_role",
+			"contents": "pg_has_role(${1:role}, ${2:privilege})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "MEMBER, USAGE or SET on a role: ([user,] role, privilege)"
+		},
+		{
+			"trigger": "pg_identify_object",
+			"contents": "pg_identify_object(${1:class oid}, ${2:object oid}, ${3:sub id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "type, schema, name and identity of an object"
+		},
+		{
+			"trigger": "pg_identify_object_as_address",
+			"contents": "pg_identify_object_as_address(${1:class oid}, ${2:object oid}, ${3:sub id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "object address of an object"
+		},
+		{
+			"trigger": "pg_index_column_has_property",
+			"contents": "pg_index_column_has_property(${1:index}, ${2:column}, ${3:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "property of an index column"
+		},
+		{
+			"trigger": "pg_index_has_property",
+			"contents": "pg_index_has_property(${1:index}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "property of an index"
+		},
+		{
+			"trigger": "pg_indexam_has_property",
+			"contents": "pg_indexam_has_property(${1:am oid}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "property of an index access method"
+		},
+		{
+			"trigger": "pg_input_error_info",
+			"contents": "pg_input_error_info(${1:string}, ${2:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "error details of invalid input"
+		},
+		{
+			"trigger": "pg_input_is_valid",
+			"contents": "pg_input_is_valid(${1:string}, ${2:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the text is valid input of the type"
+		},
+		{
+			"trigger": "pg_is_other_temp_schema",
+			"contents": "pg_is_other_temp_schema(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether it is another session's temporary schema"
+		},
+		{
+			"trigger": "pg_jit_available",
+			"contents": "pg_jit_available()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether JIT compilation can be used"
+		},
+		{
+			"trigger": "pg_last_committed_xact",
+			"contents": "pg_last_committed_xact()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "ID, commit time and origin of the last commit"
+		},
+		{
+			"trigger": "pg_listening_channels",
+			"contents": "pg_listening_channels()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "channels the session listens on"
+		},
+		{
+			"trigger": "pg_mcv_list_items",
+			"contents": "pg_mcv_list_items(${1:mcv list})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "items of a multivariate MCV list"
+		},
+		{
+			"trigger": "pg_my_temp_schema",
+			"contents": "pg_my_temp_schema()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of the temporary schema of the session"
+		},
+		{
+			"trigger": "pg_notification_queue_usage",
+			"contents": "pg_notification_queue_usage()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "used fraction of the NOTIFY queue"
+		},
+		{
+			"trigger": "pg_numa_available",
+			"contents": "pg_numa_available()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether NUMA support is available"
+		},
+		{
+			"trigger": "pg_opclass_is_visible",
+			"contents": "pg_opclass_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the operator class is visible"
+		},
+		{
+			"trigger": "pg_operator_is_visible",
+			"contents": "pg_operator_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the operator is visible"
+		},
+		{
+			"trigger": "pg_opfamily_is_visible",
+			"contents": "pg_opfamily_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the operator family is visible"
+		},
+		{
+			"trigger": "pg_options_to_table",
+			"contents": "pg_options_to_table(${1:options})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "storage options as (name, value) rows"
+		},
+		{
+			"trigger": "pg_postmaster_start_time",
+			"contents": "pg_postmaster_start_time()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "time the server started"
+		},
+		{
+			"trigger": "pg_safe_snapshot_blocking_pids",
+			"contents": "pg_safe_snapshot_blocking_pids(${1:pid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "sessions blocking a safe snapshot"
+		},
+		{
+			"trigger": "pg_settings_get_flags",
+			"contents": "pg_settings_get_flags(${1:parameter})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "flags of a configuration parameter"
+		},
+		{
+			"trigger": "pg_snapshot_xip",
+			"contents": "pg_snapshot_xip(${1:snapshot})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "in-progress transaction IDs of a snapshot"
+		},
+		{
+			"trigger": "pg_snapshot_xmax",
+			"contents": "pg_snapshot_xmax(${1:snapshot})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "xmax of a snapshot"
+		},
+		{
+			"trigger": "pg_snapshot_xmin",
+			"contents": "pg_snapshot_xmin(${1:snapshot})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "xmin of a snapshot"
+		},
+		{
+			"trigger": "pg_statistics_obj_is_visible",
+			"contents": "pg_statistics_obj_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the statistics object is visible"
+		},
+		{
+			"trigger": "pg_table_is_visible",
+			"contents": "pg_table_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the relation is in the search path"
+		},
+		{
+			"trigger": "pg_tablespace_databases",
+			"contents": "pg_tablespace_databases(${1:tablespace oid})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "databases with objects in the tablespace"
+		},
+		{
+			"trigger": "pg_tablespace_location",
+			"contents": "pg_tablespace_location(${1:tablespace oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "file system path of a tablespace"
+		},
+		{
+			"trigger": "pg_trigger_depth",
+			"contents": "pg_trigger_depth()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "nesting level of triggers"
+		},
+		{
+			"trigger": "pg_ts_config_is_visible",
+			"contents": "pg_ts_config_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the search configuration is visible"
+		},
+		{
+			"trigger": "pg_ts_dict_is_visible",
+			"contents": "pg_ts_dict_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the search dictionary is visible"
+		},
+		{
+			"trigger": "pg_ts_parser_is_visible",
+			"contents": "pg_ts_parser_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the search parser is visible"
+		},
+		{
+			"trigger": "pg_ts_template_is_visible",
+			"contents": "pg_ts_template_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the search template is visible"
+		},
+		{
+			"trigger": "pg_type_is_visible",
+			"contents": "pg_type_is_visible(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether the type is in the search path"
+		},
+		{
+			"trigger": "pg_typeof",
+			"contents": "pg_typeof(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "data type of the value as regtype"
+		},
+		{
+			"trigger": "pg_visible_in_snapshot",
+			"contents": "pg_visible_in_snapshot(${1:xid8}, ${2:snapshot})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether a transaction is visible in the snapshot"
+		},
+		{
+			"trigger": "pg_wal_summary_contents",
+			"contents": "pg_wal_summary_contents(${1:timeline}, ${2:start LSN}, ${3:end LSN})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "content of a WAL summary file"
+		},
+		{
+			"trigger": "pg_xact_commit_timestamp",
+			"contents": "pg_xact_commit_timestamp(${1:xid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "commit time of a transaction"
+		},
+		{
+			"trigger": "pg_xact_commit_timestamp_origin",
+			"contents": "pg_xact_commit_timestamp_origin(${1:xid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "commit time and replication origin"
+		},
+		{
+			"trigger": "pg_xact_status",
+			"contents": "pg_xact_status(${1:xid8})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "status: in progress, committed or aborted"
+		},
+		{
+			"trigger": "row_security_active",
+			"contents": "row_security_active(${1:table})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "whether row level security applies"
+		},
+		{
+			"trigger": "session_user",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "user who started the session"
+		},
+		{
+			"trigger": "shobj_description",
+			"contents": "shobj_description(${1:object oid}, ${2:catalog})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "comment of a shared object"
+		},
+		{
+			"trigger": "system_user",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "authentication method and identity"
+		},
+		{
+			"trigger": "tid_block",
+			"contents": "tid_block(${1:tid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "block number of a tuple ID"
+		},
+		{
+			"trigger": "tid_offset",
+			"contents": "tid_offset(${1:tid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "offset of a tuple ID within its block"
+		},
+		{
+			"trigger": "to_regclass",
+			"contents": "to_regclass(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of a relation, NULL if unknown"
+		},
+		{
+			"trigger": "to_regcollation",
+			"contents": "to_regcollation(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of a collation, NULL if unknown"
+		},
+		{
+			"trigger": "to_regdatabase",
+			"contents": "to_regdatabase(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of a database, NULL if unknown"
+		},
+		{
+			"trigger": "to_regnamespace",
+			"contents": "to_regnamespace(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of a schema, NULL if unknown"
+		},
+		{
+			"trigger": "to_regoper",
+			"contents": "to_regoper(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of an operator name, NULL if unknown"
+		},
+		{
+			"trigger": "to_regoperator",
+			"contents": "to_regoperator(${1:signature})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of an operator with argument types"
+		},
+		{
+			"trigger": "to_regproc",
+			"contents": "to_regproc(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of a function name, NULL if unknown"
+		},
+		{
+			"trigger": "to_regprocedure",
+			"contents": "to_regprocedure(${1:signature})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of a function with argument types"
+		},
+		{
+			"trigger": "to_regrole",
+			"contents": "to_regrole(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of a role, NULL if unknown"
+		},
+		{
+			"trigger": "to_regtype",
+			"contents": "to_regtype(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "OID of a data type, NULL if unknown"
+		},
+		{
+			"trigger": "to_regtypemod",
+			"contents": "to_regtypemod(${1:type name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "type modifier of a type name"
+		},
+		{
+			"trigger": "txid_current",
+			"contents": "txid_current()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "current transaction ID (deprecated)"
+		},
+		{
+			"trigger": "txid_current_if_assigned",
+			"contents": "txid_current_if_assigned()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "transaction ID if assigned (deprecated)"
+		},
+		{
+			"trigger": "txid_current_snapshot",
+			"contents": "txid_current_snapshot()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "current snapshot (deprecated)"
+		},
+		{
+			"trigger": "txid_snapshot_xip",
+			"contents": "txid_snapshot_xip(${1:snapshot})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "system",
+			"details": "in-progress IDs (deprecated)"
+		},
+		{
+			"trigger": "txid_snapshot_xmax",
+			"contents": "txid_snapshot_xmax(${1:snapshot})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "xmax of a snapshot (deprecated)"
+		},
+		{
+			"trigger": "txid_snapshot_xmin",
+			"contents": "txid_snapshot_xmin(${1:snapshot})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "xmin of a snapshot (deprecated)"
+		},
+		{
+			"trigger": "txid_status",
+			"contents": "txid_status(${1:xid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "status of a transaction (deprecated)"
+		},
+		{
+			"trigger": "txid_visible_in_snapshot",
+			"contents": "txid_visible_in_snapshot(${1:xid}, ${2:snapshot})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "visibility in a snapshot (deprecated)"
+		},
+		{
+			"trigger": "unicode_version",
+			"contents": "unicode_version()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Unicode version used by PostgreSQL"
+		},
+		{
+			"trigger": "user",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "same as current_user"
+		},
+		{
+			"trigger": "version",
+			"contents": "version()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "server version description"
+		}
+	]
+}

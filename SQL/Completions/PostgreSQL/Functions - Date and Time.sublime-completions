@@ -1,0 +1,211 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "age",
+			"contents": "age(${1:timestamp})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "interval since current_date or between two: age(ts1 [, ts2])"
+		},
+		{
+			"trigger": "clock_timestamp",
+			"contents": "clock_timestamp()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "actual current time, changes within a statement"
+		},
+		{
+			"trigger": "current_date",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "current date at transaction start"
+		},
+		{
+			"trigger": "current_time",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "current time with time zone; optional (precision)"
+		},
+		{
+			"trigger": "current_timestamp",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "current date and time with time zone; optional (precision)"
+		},
+		{
+			"trigger": "date_add",
+			"contents": "date_add(${1:timestamp}, ${2:interval})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "add to timestamptz [in a time zone]"
+		},
+		{
+			"trigger": "date_bin",
+			"contents": "date_bin(${1:stride}, ${2:source}, ${3:origin})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "truncate a timestamp into bins of width stride"
+		},
+		{
+			"trigger": "date_part",
+			"contents": "date_part(${1:field}, ${2:source})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "subfield of a date/time value as double precision"
+		},
+		{
+			"trigger": "date_subtract",
+			"contents": "date_subtract(${1:timestamp}, ${2:interval})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "subtract from timestamptz [in a time zone]"
+		},
+		{
+			"trigger": "date_trunc",
+			"contents": "date_trunc(${1:field}, ${2:source})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "truncate to precision: date_trunc(field, source [, zone])"
+		},
+		{
+			"trigger": "extract",
+			"contents": "extract(${1:YEAR} FROM ${2:source})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "subfield such as year, month, dow or epoch as numeric"
+		},
+		{
+			"trigger": "isfinite",
+			"contents": "isfinite(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "false for infinite dates, timestamps and intervals"
+		},
+		{
+			"trigger": "justify_days",
+			"contents": "justify_days(${1:interval})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "turn 30 day periods into months"
+		},
+		{
+			"trigger": "justify_hours",
+			"contents": "justify_hours(${1:interval})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "turn 24 hour periods into days"
+		},
+		{
+			"trigger": "justify_interval",
+			"contents": "justify_interval(${1:interval})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "justify days and hours, adjusting signs"
+		},
+		{
+			"trigger": "localtime",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "current time without time zone; optional (precision)"
+		},
+		{
+			"trigger": "localtimestamp",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "current date and time without time zone; optional (precision)"
+		},
+		{
+			"trigger": "make_date",
+			"contents": "make_date(${1:year}, ${2:month}, ${3:day})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "date from parts"
+		},
+		{
+			"trigger": "make_interval",
+			"contents": "make_interval()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "interval from named parts: (years =&gt; 1, days =&gt; 2, ...)"
+		},
+		{
+			"trigger": "make_time",
+			"contents": "make_time(${1:hour}, ${2:min}, ${3:sec})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "time from parts"
+		},
+		{
+			"trigger": "make_timestamp",
+			"contents": "make_timestamp(${1:year}, ${2:month}, ${3:mday}, ${4:hour}, ${5:min}, ${6:sec})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "timestamp from parts"
+		},
+		{
+			"trigger": "make_timestamptz",
+			"contents": "make_timestamptz(${1:year}, ${2:month}, ${3:mday}, ${4:hour}, ${5:min}, ${6:sec})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "timestamptz from parts [, time zone]"
+		},
+		{
+			"trigger": "now",
+			"contents": "now()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "start time of the current transaction"
+		},
+		{
+			"trigger": "pg_sleep",
+			"contents": "pg_sleep(${1:seconds})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "pause the session for the given seconds"
+		},
+		{
+			"trigger": "pg_sleep_for",
+			"contents": "pg_sleep_for(${1:interval})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "pause the session for an interval"
+		},
+		{
+			"trigger": "pg_sleep_until",
+			"contents": "pg_sleep_until(${1:timestamp})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "pause the session until a point in time"
+		},
+		{
+			"trigger": "statement_timestamp",
+			"contents": "statement_timestamp()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "start time of the current statement"
+		},
+		{
+			"trigger": "timeofday",
+			"contents": "timeofday()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "actual current date and time as formatted text"
+		},
+		{
+			"trigger": "to_timestamp",
+			"contents": "to_timestamp(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "timestamptz from epoch seconds, or (text, format)"
+		},
+		{
+			"trigger": "transaction_timestamp",
+			"contents": "transaction_timestamp()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date/time",
+			"details": "start time of the current transaction"
+		}
+	]
+}

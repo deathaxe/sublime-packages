@@ -1,0 +1,82 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ISJSON",
+			"contents": "ISJSON(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "1 if the string is valid JSON ([, type])"
+		},
+		{
+			"trigger": "JSON_ARRAY",
+			"contents": "JSON_ARRAY(${1:values})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON array of the values ([NULL | ABSENT ON NULL])"
+		},
+		{
+			"trigger": "JSON_ARRAYAGG",
+			"contents": "JSON_ARRAYAGG(${1:expression})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "JSON",
+			"details": "JSON array of the values of a group"
+		},
+		{
+			"trigger": "JSON_CONTAINS",
+			"contents": "JSON_CONTAINS(${1:json}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "1 if the value is contained ([, path, mode])"
+		},
+		{
+			"trigger": "JSON_MODIFY",
+			"contents": "JSON_MODIFY(${1:json}, ${2:path}, ${3:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON with an updated property"
+		},
+		{
+			"trigger": "JSON_OBJECT",
+			"contents": "JSON_OBJECT(${1:'key'}: ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON object of key value pairs"
+		},
+		{
+			"trigger": "JSON_OBJECTAGG",
+			"contents": "JSON_OBJECTAGG(${1:key}: ${2:value})$0",
+			"kind": ["function", "a", "Aggregate Function"],
+			"annotation": "JSON",
+			"details": "JSON object of the pairs of a group"
+		},
+		{
+			"trigger": "JSON_PATH_EXISTS",
+			"contents": "JSON_PATH_EXISTS(${1:json}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "1 if the path exists"
+		},
+		{
+			"trigger": "JSON_QUERY",
+			"contents": "JSON_QUERY(${1:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "object or array of a path ([, path])"
+		},
+		{
+			"trigger": "JSON_VALUE",
+			"contents": "JSON_VALUE(${1:json}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "scalar value of a path"
+		},
+		{
+			"trigger": "OPENJSON",
+			"contents": "OPENJSON(${1:json})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "JSON",
+			"details": "rows of the properties or items of JSON"
+		}
+	]
+}

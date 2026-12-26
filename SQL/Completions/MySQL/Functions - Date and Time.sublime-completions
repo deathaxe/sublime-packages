@@ -1,0 +1,439 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADD_MONTHS",
+			"contents": "ADD_MONTHS(${1:date}, ${2:months})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Date plus months (Oracle compatibility)"
+		},
+		{
+			"trigger": "ADDDATE",
+			"contents": "ADDDATE(${1:date}, ${2:days})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date plus days or an interval; ADDDATE(date, INTERVAL expr unit)"
+		},
+		{
+			"trigger": "ADDTIME",
+			"contents": "ADDTIME(${1:expr1}, ${2:expr2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "expr1 plus time expr2"
+		},
+		{
+			"trigger": "CONVERT_TZ",
+			"contents": "CONVERT_TZ(${1:dt}, ${2:from_tz}, ${3:to_tz})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Datetime converted between time zones"
+		},
+		{
+			"trigger": "CURDATE",
+			"contents": "CURDATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current date"
+		},
+		{
+			"trigger": "CURRENT_DATE",
+			"contents": "CURRENT_DATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current date (parentheses optional)"
+		},
+		{
+			"trigger": "CURRENT_TIME",
+			"contents": "CURRENT_TIME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current time; CURRENT_TIME[([fsp])]"
+		},
+		{
+			"trigger": "CURRENT_TIMESTAMP",
+			"contents": "CURRENT_TIMESTAMP()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current date and time; CURRENT_TIMESTAMP[([fsp])]"
+		},
+		{
+			"trigger": "CURTIME",
+			"contents": "CURTIME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current time; CURTIME([fsp])"
+		},
+		{
+			"trigger": "DATE",
+			"contents": "DATE(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date part of a datetime"
+		},
+		{
+			"trigger": "DATE_ADD",
+			"contents": "DATE_ADD(${1:date}, INTERVAL ${2:1} ${3:DAY})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date plus an interval"
+		},
+		{
+			"trigger": "DATE_FORMAT",
+			"contents": "DATE_FORMAT(${1:date}, ${2:format})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date formatted by a format string"
+		},
+		{
+			"trigger": "DATE_SUB",
+			"contents": "DATE_SUB(${1:date}, INTERVAL ${2:1} ${3:DAY})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date minus an interval"
+		},
+		{
+			"trigger": "DATEDIFF",
+			"contents": "DATEDIFF(${1:expr1}, ${2:expr2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Number of days from expr2 to expr1"
+		},
+		{
+			"trigger": "DAY",
+			"contents": "DAY(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Day of the month"
+		},
+		{
+			"trigger": "DAYNAME",
+			"contents": "DAYNAME(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Name of the weekday"
+		},
+		{
+			"trigger": "DAYOFMONTH",
+			"contents": "DAYOFMONTH(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Day of the month 1-31"
+		},
+		{
+			"trigger": "DAYOFWEEK",
+			"contents": "DAYOFWEEK(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Weekday index, 1 = Sunday"
+		},
+		{
+			"trigger": "DAYOFYEAR",
+			"contents": "DAYOFYEAR(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Day of the year 1-366"
+		},
+		{
+			"trigger": "EXTRACT",
+			"contents": "EXTRACT(${1:YEAR} FROM ${2:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Part of a date, such as YEAR or HOUR_MINUTE"
+		},
+		{
+			"trigger": "FROM_DAYS",
+			"contents": "FROM_DAYS(${1:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date of a day number"
+		},
+		{
+			"trigger": "FROM_UNIXTIME",
+			"contents": "FROM_UNIXTIME(${1:unix_timestamp})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Datetime of a Unix timestamp; FROM_UNIXTIME(ts[, format])"
+		},
+		{
+			"trigger": "GET_FORMAT",
+			"contents": "GET_FORMAT(${1:DATE}, '${2:ISO}')$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Format string of DATE, TIME or DATETIME for 'EUR', 'USA', 'JIS', 'ISO', 'INTERNAL'"
+		},
+		{
+			"trigger": "HOUR",
+			"contents": "HOUR(${1:time})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Hour of a time"
+		},
+		{
+			"trigger": "LAST_DAY",
+			"contents": "LAST_DAY(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Last day of the month"
+		},
+		{
+			"trigger": "LOCALTIME",
+			"contents": "LOCALTIME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Same as NOW()"
+		},
+		{
+			"trigger": "LOCALTIMESTAMP",
+			"contents": "LOCALTIMESTAMP()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Same as NOW()"
+		},
+		{
+			"trigger": "MAKEDATE",
+			"contents": "MAKEDATE(${1:year}, ${2:dayofyear})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date of year and day of year"
+		},
+		{
+			"trigger": "MAKETIME",
+			"contents": "MAKETIME(${1:hour}, ${2:minute}, ${3:second})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Time of hour, minute and second"
+		},
+		{
+			"trigger": "MICROSECOND",
+			"contents": "MICROSECOND(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Microseconds of a time or datetime"
+		},
+		{
+			"trigger": "MINUTE",
+			"contents": "MINUTE(${1:time})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Minute of a time"
+		},
+		{
+			"trigger": "MONTH",
+			"contents": "MONTH(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Month number 1-12"
+		},
+		{
+			"trigger": "MONTHNAME",
+			"contents": "MONTHNAME(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Name of the month"
+		},
+		{
+			"trigger": "NOW",
+			"contents": "NOW()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current date and time when the statement started; NOW([fsp])"
+		},
+		{
+			"trigger": "PERIOD_ADD",
+			"contents": "PERIOD_ADD(${1:P}, ${2:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Add N months to a YYYYMM period"
+		},
+		{
+			"trigger": "PERIOD_DIFF",
+			"contents": "PERIOD_DIFF(${1:P1}, ${2:P2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Months between two YYYYMM periods"
+		},
+		{
+			"trigger": "QUARTER",
+			"contents": "QUARTER(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Quarter 1-4"
+		},
+		{
+			"trigger": "SEC_TO_TIME",
+			"contents": "SEC_TO_TIME(${1:seconds})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Time of a number of seconds"
+		},
+		{
+			"trigger": "SECOND",
+			"contents": "SECOND(${1:time})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Second 0-59"
+		},
+		{
+			"trigger": "STR_TO_DATE",
+			"contents": "STR_TO_DATE(${1:str}, ${2:format})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date or time parsed by a format string"
+		},
+		{
+			"trigger": "SUBDATE",
+			"contents": "SUBDATE(${1:date}, ${2:days})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date minus days or interval; SUBDATE(date, INTERVAL expr unit)"
+		},
+		{
+			"trigger": "SUBTIME",
+			"contents": "SUBTIME(${1:expr1}, ${2:expr2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "expr1 minus time expr2"
+		},
+		{
+			"trigger": "SYSDATE",
+			"contents": "SYSDATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current date and time at execution; SYSDATE([fsp])"
+		},
+		{
+			"trigger": "TIME",
+			"contents": "TIME(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Time part of an expression"
+		},
+		{
+			"trigger": "TIME_FORMAT",
+			"contents": "TIME_FORMAT(${1:time}, ${2:format})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Time formatted by a format string"
+		},
+		{
+			"trigger": "TIME_TO_SEC",
+			"contents": "TIME_TO_SEC(${1:time})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Time as seconds"
+		},
+		{
+			"trigger": "TIMEDIFF",
+			"contents": "TIMEDIFF(${1:expr1}, ${2:expr2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Difference of two times"
+		},
+		{
+			"trigger": "TIMESTAMP",
+			"contents": "TIMESTAMP(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Datetime value; TIMESTAMP(expr[, time_to_add])"
+		},
+		{
+			"trigger": "TIMESTAMPADD",
+			"contents": "TIMESTAMPADD(${1:DAY}, ${2:interval}, ${3:datetime_expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Datetime plus interval units"
+		},
+		{
+			"trigger": "TIMESTAMPDIFF",
+			"contents": "TIMESTAMPDIFF(${1:DAY}, ${2:datetime_expr1}, ${3:datetime_expr2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Difference of datetimes in units"
+		},
+		{
+			"trigger": "TO_DAYS",
+			"contents": "TO_DAYS(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Day number of a date"
+		},
+		{
+			"trigger": "TO_SECONDS",
+			"contents": "TO_SECONDS(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Seconds since year 0"
+		},
+		{
+			"trigger": "TRUNC",
+			"contents": "TRUNC(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Date truncated by a format; TRUNC(date[, fmt])"
+		},
+		{
+			"trigger": "UNIX_TIMESTAMP",
+			"contents": "UNIX_TIMESTAMP()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Unix timestamp; UNIX_TIMESTAMP([date])"
+		},
+		{
+			"trigger": "UTC_DATE",
+			"contents": "UTC_DATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current UTC date"
+		},
+		{
+			"trigger": "UTC_TIME",
+			"contents": "UTC_TIME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current UTC time; UTC_TIME([fsp])"
+		},
+		{
+			"trigger": "UTC_TIMESTAMP",
+			"contents": "UTC_TIMESTAMP()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current UTC date and time; UTC_TIMESTAMP([fsp])"
+		},
+		{
+			"trigger": "WEEK",
+			"contents": "WEEK(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Week number; WEEK(date[, mode])"
+		},
+		{
+			"trigger": "WEEKDAY",
+			"contents": "WEEKDAY(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Weekday index, 0 = Monday"
+		},
+		{
+			"trigger": "WEEKOFYEAR",
+			"contents": "WEEKOFYEAR(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Calendar week 1-53"
+		},
+		{
+			"trigger": "YEAR",
+			"contents": "YEAR(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Year of a date"
+		},
+		{
+			"trigger": "YEARWEEK",
+			"contents": "YEARWEEK(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Year and week; YEARWEEK(date[, mode])"
+		}
+	]
+}

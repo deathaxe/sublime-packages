@@ -1,0 +1,86 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.allocate | meta.statement.deallocate | meta.statement.describe | meta.statement.execute | meta.statement.get | meta.statement.set | meta.statement.prepare | meta.statement.copy | meta.statement.pipe | meta.statement.cursor | meta.statement.declare | meta.function-call.arguments) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ALL CONDITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All information about a condition"
+		},
+		{
+			"trigger": "ALL STATEMENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All information about the statement"
+		},
+		{
+			"trigger": "ATTRIBUTES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Attributes of a prepared cursor"
+		},
+		{
+			"trigger": "DESCRIPTOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Area describing parameters or columns"
+		},
+		{
+			"trigger": "DIAGNOSTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Information about statements"
+		},
+		{
+			"trigger": "EXCEPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Information of one condition: EXCEPTION n"
+		},
+		{
+			"trigger": "INTO SQL DESCRIPTOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result goes into a descriptor"
+		},
+		{
+			"trigger": "NESTING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Fields of nested types"
+		},
+		{
+			"trigger": "OUTPUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Describe the columns of a statement"
+		},
+		{
+			"trigger": "PTF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Descriptor or cursor of a polymorphic table function"
+		},
+		{
+			"trigger": "SQL DESCRIPTOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Descriptor area"
+		},
+		{
+			"trigger": "STACKED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Diagnostics of the condition being handled"
+		},
+		{
+			"trigger": "USING SQL DESCRIPTOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Parameters or result are described by a descriptor"
+		},
+		{
+			"trigger": "WITH MAX",
+			"contents": "WITH MAX ${1:10}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number of items of a descriptor"
+		},
+		{
+			"trigger": "WITH NESTING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Describe fields of nested types"
+		},
+		{
+			"trigger": "WITHOUT NESTING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Describe top level items only"
+		}
+	]
+}

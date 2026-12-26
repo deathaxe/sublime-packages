@@ -1,0 +1,68 @@
+{
+	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.create meta.role | meta.statement.alter meta.role) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACCESS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Datacenter or CIDR restriction of a role"
+		},
+		{
+			"trigger": "ACCESS FROM ALL CIDRS",
+			"kind": ["variable", "o", "Option"],
+			"details": "No network restriction"
+		},
+		{
+			"trigger": "ACCESS FROM CIDRS",
+			"contents": "ACCESS FROM CIDRS {'${1:group}'}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "CIDR groups the role may connect from"
+		},
+		{
+			"trigger": "ACCESS TO ALL DATACENTERS",
+			"kind": ["variable", "o", "Option"],
+			"details": "No datacenter restriction"
+		},
+		{
+			"trigger": "ACCESS TO DATACENTERS",
+			"contents": "ACCESS TO DATACENTERS {'${1:dc1}'}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Datacenters the role may connect to"
+		},
+		{
+			"trigger": "GENERATED PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "6.0",
+			"details": "Let the server generate a password"
+		},
+		{
+			"trigger": "HASHED",
+			"kind": ["variable", "o", "Option"],
+			"details": "Part of HASHED PASSWORD"
+		},
+		{
+			"trigger": "HASHED PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "bcrypt hash of the password (tool hash_password)"
+		},
+		{
+			"trigger": "LOGIN",
+			"kind": ["variable", "o", "Option"],
+			"details": "Whether clients may connect as the role"
+		},
+		{
+			"trigger": "NOSUPERUSER",
+			"kind": ["variable", "o", "Option"],
+			"details": "USER without superuser status"
+		},
+		{
+			"trigger": "PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Password of internal authentication"
+		},
+		{
+			"trigger": "SUPERUSER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Superuser status, or the USER option granting it"
+		}
+	]
+}

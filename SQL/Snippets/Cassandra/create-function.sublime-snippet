@@ -1,0 +1,10 @@
+<snippet>
+	<content><![CDATA[CREATE OR REPLACE FUNCTION ${1:name} (${2:argument} ${3:INT})
+	${4:RETURNS NULL} ON NULL INPUT
+	RETURNS ${5:INT}
+	LANGUAGE ${6:java}
+	AS \$\$ ${0:return ${2:argument};} \$\$;]]></content>
+	<tabTrigger>cfunc</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>User-defined function</description>
+</snippet>

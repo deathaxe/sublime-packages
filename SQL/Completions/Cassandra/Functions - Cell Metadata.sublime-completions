@@ -1,0 +1,26 @@
+{
+	"scope": "source.sql.cql & (meta.statement.select) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "maxwritetime",
+			"contents": "maxwritetime(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cell metadata",
+			"details": "Largest write timestamp of a multi-cell column (5.0)"
+		},
+		{
+			"trigger": "ttl",
+			"contents": "ttl(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cell metadata",
+			"details": "Remaining seconds to live of a column value, or null"
+		},
+		{
+			"trigger": "writetime",
+			"contents": "writetime(${1:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cell metadata",
+			"details": "Write timestamp of a column value in microseconds"
+		}
+	]
+}

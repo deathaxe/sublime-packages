@@ -1,0 +1,54 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CHOOSE",
+			"contents": "CHOOSE(${1:index}, ${2:value1}, ${3:value2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "logical",
+			"details": "value at a 1 based index"
+		},
+		{
+			"trigger": "COALESCE",
+			"contents": "COALESCE(${1:expression1}, ${2:expression2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "logical",
+			"details": "first non-NULL argument"
+		},
+		{
+			"trigger": "GREATEST",
+			"contents": "GREATEST(${1:expression1}, ${2:expression2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "logical",
+			"details": "largest of the arguments"
+		},
+		{
+			"trigger": "IIF",
+			"contents": "IIF(${1:condition}, ${2:true_value}, ${3:false_value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "logical",
+			"details": "one of two values by a condition"
+		},
+		{
+			"trigger": "ISNULL",
+			"contents": "ISNULL(${1:expression}, ${2:replacement})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "logical",
+			"details": "replacement if the expression is NULL"
+		},
+		{
+			"trigger": "LEAST",
+			"contents": "LEAST(${1:expression1}, ${2:expression2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "logical",
+			"details": "smallest of the arguments"
+		},
+		{
+			"trigger": "NULLIF",
+			"contents": "NULLIF(${1:expression1}, ${2:expression2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "logical",
+			"details": "NULL if both are equal"
+		}
+	]
+}

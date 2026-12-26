@@ -1,0 +1,185 @@
+{
+	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.create | meta.statement.alter) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add columns or fields"
+		},
+		{
+			"trigger": "CALLED",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Part of CALLED ON NULL INPUT"
+		},
+		{
+			"trigger": "CALLED ON NULL INPUT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Function is run even if arguments are null"
+		},
+		{
+			"trigger": "CHECK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Column constraint checked on writes"
+		},
+		{
+			"trigger": "CHECK JSON",
+			"contents": "CHECK JSON()$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint requiring valid JSON"
+		},
+		{
+			"trigger": "CHECK LENGTH",
+			"contents": "CHECK LENGTH() ${1:<} ${2:256}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint on the length of a text or blob"
+		},
+		{
+			"trigger": "CHECK NOT NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Every write has to set the column"
+		},
+		{
+			"trigger": "CHECK OCTET_LENGTH",
+			"contents": "CHECK OCTET_LENGTH() ${1:<} ${2:256}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint on the size in bytes"
+		},
+		{
+			"trigger": "CHECK REGEXP",
+			"contents": "CHECK REGEXP() ${1:=} '${2:pattern}'$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Constraint requiring a match of a regular expression"
+		},
+		{
+			"trigger": "CLUSTERING ORDER BY",
+			"contents": "CLUSTERING ORDER BY (${1:column} ${2:DESC})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Order of the clustering columns on disk"
+		},
+		{
+			"trigger": "COMPACT STORAGE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Legacy Thrift compatible layout, removed in 4.0"
+		},
+		{
+			"trigger": "DROP CHECK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Remove the constraints of a column"
+		},
+		{
+			"trigger": "DROP COMPACT STORAGE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Convert a legacy compact table to a CQL table"
+		},
+		{
+			"trigger": "DROP MASKED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Remove the data mask of a column"
+		},
+		{
+			"trigger": "FINALFUNC",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Function computing the result of an aggregate from the state"
+		},
+		{
+			"trigger": "INITCOND",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Initial state of an aggregate"
+		},
+		{
+			"trigger": "INPUT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Part of ON NULL INPUT"
+		},
+		{
+			"trigger": "LANGUAGE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Language of a user-defined function, e.g. java"
+		},
+		{
+			"trigger": "MASKED",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Part of MASKED WITH and DROP MASKED"
+		},
+		{
+			"trigger": "MASKED WITH",
+			"contents": "MASKED WITH ${1:mask_default}(${2})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Dynamic data mask of a column"
+		},
+		{
+			"trigger": "MASKED WITH DEFAULT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Mask a column by the default value of its type"
+		},
+		{
+			"trigger": "NOT NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Column has to be set by every write"
+		},
+		{
+			"trigger": "ON NULL INPUT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Null argument behaviour of a function"
+		},
+		{
+			"trigger": "RENAME",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rename primary key columns or type fields"
+		},
+		{
+			"trigger": "RETURNS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Result type of a function"
+		},
+		{
+			"trigger": "RETURNS NULL ON NULL INPUT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Function returns null if an argument is null"
+		},
+		{
+			"trigger": "SFUNC",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "State function of an aggregate"
+		},
+		{
+			"trigger": "STATIC",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Column shared by all rows of a partition"
+		},
+		{
+			"trigger": "STYPE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "State type of an aggregate"
+		},
+		{
+			"trigger": "USING 'sai'",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Storage-attached index"
+		},
+		{
+			"trigger": "WITH COMMENTS",
+			"kind": ["keyword", "m", "Modifier"],
+			"annotation": "6.0",
+			"details": "CREATE TABLE LIKE: copy the comments, too"
+		},
+		{
+			"trigger": "WITH INDEXES",
+			"kind": ["keyword", "m", "Modifier"],
+			"annotation": "6.0",
+			"details": "CREATE TABLE LIKE: copy the indexes, too"
+		},
+		{
+			"trigger": "WITH OPTIONS =",
+			"contents": "WITH OPTIONS = {${1}}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Options of a custom or SAI index"
+		},
+		{
+			"trigger": "WITH SECURITY LABELS",
+			"kind": ["keyword", "m", "Modifier"],
+			"annotation": "6.0",
+			"details": "CREATE TABLE LIKE: copy the security labels, too"
+		}
+	]
+}

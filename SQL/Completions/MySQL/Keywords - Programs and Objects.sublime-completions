@@ -1,0 +1,499 @@
+{
+	// views, routines, triggers, events, servers, sequences, resource groups
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.show) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AFTER DELETE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Trigger fires after deleting a row"
+		},
+		{
+			"trigger": "AFTER INSERT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Trigger fires after inserting a row"
+		},
+		{
+			"trigger": "AFTER UPDATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Trigger fires after updating a row"
+		},
+		{
+			"trigger": "BEFORE DELETE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Trigger fires before deleting a row"
+		},
+		{
+			"trigger": "BEFORE INSERT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Trigger fires before inserting a row"
+		},
+		{
+			"trigger": "BEFORE UPDATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Trigger fires before updating a row"
+		},
+		{
+			"trigger": "BLOB_INLINE_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB: inline blob size"
+		},
+		{
+			"trigger": "CACHE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Values preallocated by a sequence"
+		},
+		{
+			"trigger": "CASCADED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Check option of underlying views too"
+		},
+		{
+			"trigger": "CHECK OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Reject rows the view would not show"
+		},
+		{
+			"trigger": "COMPLETION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of ON COMPLETION"
+		},
+		{
+			"trigger": "CONTAINS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine contains SQL"
+		},
+		{
+			"trigger": "CONTAINS SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Body neither reads nor writes data"
+		},
+		{
+			"trigger": "DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of the SQL data access characteristic"
+		},
+		{
+			"trigger": "DECIMAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result type of a loadable function"
+		},
+		{
+			"trigger": "DEFINER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Account whose privileges are checked"
+		},
+		{
+			"trigger": "DETERMINISTIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Same result for same arguments"
+		},
+		{
+			"trigger": "DISABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Deactivate the event"
+		},
+		{
+			"trigger": "DISABLE ON REPLICA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Run only on the source"
+		},
+		{
+			"trigger": "DISABLE ON SLAVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Run only on the source"
+		},
+		{
+			"trigger": "ENABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Activate the event"
+		},
+		{
+			"trigger": "ENDS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "End of a recurring event"
+		},
+		{
+			"trigger": "EVERY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Run repeatedly with this interval"
+		},
+		{
+			"trigger": "FOLLOWS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Run the trigger after another one"
+		},
+		{
+			"trigger": "FOR_RA_BY_LDM",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB partition balance per LDM, read any"
+		},
+		{
+			"trigger": "FOR_RA_BY_LDM_X_2",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB partition balance, twice per LDM"
+		},
+		{
+			"trigger": "FOR_RA_BY_LDM_X_3",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB partition balance, three per LDM"
+		},
+		{
+			"trigger": "FOR_RA_BY_LDM_X_4",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB partition balance, four per LDM"
+		},
+		{
+			"trigger": "FOR_RA_BY_NODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB partition balance per node, read any"
+		},
+		{
+			"trigger": "FOR_RP_BY_LDM",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB partition balance per LDM"
+		},
+		{
+			"trigger": "FOR_RP_BY_NODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB partition balance per node"
+		},
+		{
+			"trigger": "FOREIGN DATA WRAPPER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Protocol of a foreign server"
+		},
+		{
+			"trigger": "FULLY_REPLICATED",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB: replicate table on all nodes"
+		},
+		{
+			"trigger": "HOST",
+			"kind": ["variable", "o", "Option"],
+			"details": "Host of the server connection"
+		},
+		{
+			"trigger": "INCREMENT",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Step of a sequence"
+		},
+		{
+			"trigger": "INCREMENT BY",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Step of a sequence"
+		},
+		{
+			"trigger": "INOUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Input and output parameter"
+		},
+		{
+			"trigger": "INTEGER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result type of a loadable function"
+		},
+		{
+			"trigger": "INVOKER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Check privileges of the calling account"
+		},
+		{
+			"trigger": "LANGUAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Language of the routine body"
+		},
+		{
+			"trigger": "LANGUAGE JAVASCRIPT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Body is JavaScript"
+		},
+		{
+			"trigger": "LANGUAGE SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Body is SQL"
+		},
+		{
+			"trigger": "LANGUAGE WASM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Body is WebAssembly"
+		},
+		{
+			"trigger": "MASKING_POLICY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Masking policy of a column"
+		},
+		{
+			"trigger": "MAX_BLOB_PART_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB: maximum blob part size"
+		},
+		{
+			"trigger": "MAXVALUE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Largest value of a sequence"
+		},
+		{
+			"trigger": "MERGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Merge the view into the query"
+		},
+		{
+			"trigger": "MINVALUE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Smallest value of a sequence"
+		},
+		{
+			"trigger": "MODIFIES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine modifies data"
+		},
+		{
+			"trigger": "MODIFIES SQL DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Body writes data"
+		},
+		{
+			"trigger": "NDB_TABLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB options in a table comment"
+		},
+		{
+			"trigger": "NO MAXVALUE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "No maximum value"
+		},
+		{
+			"trigger": "NO MINVALUE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "No minimum value"
+		},
+		{
+			"trigger": "NO SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Body contains no SQL statements"
+		},
+		{
+			"trigger": "NOCACHE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "No preallocated values"
+		},
+		{
+			"trigger": "NOCYCLE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Stop after the last value"
+		},
+		{
+			"trigger": "NOLOGGING",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB: table without logging"
+		},
+		{
+			"trigger": "NOMAXVALUE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "No maximum value"
+		},
+		{
+			"trigger": "NOMINVALUE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "No minimum value"
+		},
+		{
+			"trigger": "NOT DETERMINISTIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result may differ between calls"
+		},
+		{
+			"trigger": "NOT PRESERVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Drop the event after completion"
+		},
+		{
+			"trigger": "ON COMPLETION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "What happens after the last run"
+		},
+		{
+			"trigger": "ON COMPLETION NOT PRESERVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Drop the event after completion"
+		},
+		{
+			"trigger": "ON COMPLETION PRESERVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Keep the event after completion"
+		},
+		{
+			"trigger": "ON SCHEDULE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "When the event runs"
+		},
+		{
+			"trigger": "OPTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Connection options of a server"
+		},
+		{
+			"trigger": "ORGANIZATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Organization defining the system"
+		},
+		{
+			"trigger": "OUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Output parameter"
+		},
+		{
+			"trigger": "OWNER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Owner option of a server connection"
+		},
+		{
+			"trigger": "PARTITION_BALANCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB: partition distribution"
+		},
+		{
+			"trigger": "PORT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Port of the server connection"
+		},
+		{
+			"trigger": "PRECEDES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Run the trigger before another one"
+		},
+		{
+			"trigger": "PRESERVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Keep the event after completion"
+		},
+		{
+			"trigger": "READ_BACKUP",
+			"kind": ["variable", "o", "Option"],
+			"details": "NDB: read from backup replicas"
+		},
+		{
+			"trigger": "READS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Routine reads data"
+		},
+		{
+			"trigger": "READS SQL DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Body reads data"
+		},
+		{
+			"trigger": "REAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result type of a loadable function"
+		},
+		{
+			"trigger": "REFERENCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Part of SPATIAL REFERENCE SYSTEM"
+		},
+		{
+			"trigger": "RESTART WITH",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Restart a sequence at a value"
+		},
+		{
+			"trigger": "RETURNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result type of a function"
+		},
+		{
+			"trigger": "SCHEDULE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of ON SCHEDULE"
+		},
+		{
+			"trigger": "SECURITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of SQL SECURITY"
+		},
+		{
+			"trigger": "SOCKET",
+			"kind": ["variable", "o", "Option"],
+			"details": "Socket of the server connection"
+		},
+		{
+			"trigger": "SQL SECURITY DEFINER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Run with the privileges of the definer"
+		},
+		{
+			"trigger": "SQL SECURITY INVOKER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Run with the privileges of the caller"
+		},
+		{
+			"trigger": "START WITH",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "First value of a sequence"
+		},
+		{
+			"trigger": "STARTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "First execution of a recurring event"
+		},
+		{
+			"trigger": "STRING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result type of a loadable function"
+		},
+		{
+			"trigger": "SYSTEM",
+			"kind": ["variable", "o", "Option"],
+			"details": "System or user resource group type"
+		},
+		{
+			"trigger": "TEMPTABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Materialize the view in a temporary table"
+		},
+		{
+			"trigger": "THREAD_PRIORITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "CPU priority of the group"
+		},
+		{
+			"trigger": "UNDEFINED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Server chooses the view algorithm"
+		},
+		{
+			"trigger": "USER_RESOURCES",
+			"kind": ["variable", "o", "Option"],
+			"details": "User resource type"
+		},
+		{
+			"trigger": "VCPU",
+			"kind": ["variable", "o", "Option"],
+			"details": "CPUs of the resource group"
+		},
+		{
+			"trigger": "WITH CHECK OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Reject rows the view would not show"
+		},
+		{
+			"trigger": "WRAPPER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Part of FOREIGN DATA WRAPPER"
+		}
+	]
+}

@@ -1,0 +1,809 @@
+{
+	"scope": "source.sql & (meta.statement.select | meta.statement.insert | meta.statement.replace | meta.statement.update | meta.statement.delete | meta.statement.table | meta.statement.create | meta.statement.show | meta.statement.explain | meta.statement.truncate | meta.statement.declare | meta.statement.set | meta.statement.handler | meta.statement.with | meta.group | meta.function-call.arguments) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADMINISTRABLE_ROLE_AUTHORIZATIONS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Grantable users or roles for current user or role"
+		},
+		{
+			"trigger": "ALL_PLUGINS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Installed and available plugins"
+		},
+		{
+			"trigger": "APPLICABLE_ROLES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Applicable roles for current user"
+		},
+		{
+			"trigger": "CATALOG",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Catalog of the server"
+		},
+		{
+			"trigger": "CHARACTER_SETS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Available character sets"
+		},
+		{
+			"trigger": "CHECK_CONSTRAINTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Table and column CHECK constraints"
+		},
+		{
+			"trigger": "CLIENT_STATISTICS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Statistics per client"
+		},
+		{
+			"trigger": "COLLATION_CHARACTER_SET_APPLICABILITY",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Character set applicable to each collation"
+		},
+		{
+			"trigger": "COLLATIONS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Collations for each character set"
+		},
+		{
+			"trigger": "COLUMN_PRIVILEGES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Privileges defined on columns"
+		},
+		{
+			"trigger": "COLUMN_STATISTICS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Histogram statistics for column values"
+		},
+		{
+			"trigger": "COLUMNS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Columns in each table"
+		},
+		{
+			"trigger": "COLUMNS_EXTENSIONS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Column attributes for primary and secondary storage engines"
+		},
+		{
+			"trigger": "DISKS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Disk space of the server"
+		},
+		{
+			"trigger": "ENABLED_ROLES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Roles enabled within current session"
+		},
+		{
+			"trigger": "ENGINES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Storage engine properties"
+		},
+		{
+			"trigger": "EVENTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Event Manager events"
+		},
+		{
+			"trigger": "FEEDBACK",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Data collected by the feedback plugin"
+		},
+		{
+			"trigger": "FILE_KEY_MANAGEMENT_KEYS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Keys of the file key management plugin"
+		},
+		{
+			"trigger": "FILES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Files that store tablespace data"
+		},
+		{
+			"trigger": "GEOMETRY_COLUMNS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Spatial columns"
+		},
+		{
+			"trigger": "HASHICORP_KEY_MANAGEMENT_CACHE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Cached keys of HashiCorp key management"
+		},
+		{
+			"trigger": "INDEX_STATISTICS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Index usage statistics"
+		},
+		{
+			"trigger": "INNODB_BUFFER_PAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Pages in InnoDB buffer pool"
+		},
+		{
+			"trigger": "INNODB_BUFFER_PAGE_LRU",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "LRU ordering of pages in InnoDB buffer pool"
+		},
+		{
+			"trigger": "INNODB_BUFFER_POOL_STATS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "InnoDB buffer pool statistics"
+		},
+		{
+			"trigger": "INNODB_CACHED_INDEXES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Number of index pages cached per index in InnoDB buffer pool"
+		},
+		{
+			"trigger": "INNODB_CMP",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Status for operations related to compressed InnoDB tables"
+		},
+		{
+			"trigger": "INNODB_CMP_PER_INDEX",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Status for operations related to compressed InnoDB tables and indexes"
+		},
+		{
+			"trigger": "INNODB_CMP_PER_INDEX_RESET",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Status for operations related to compressed InnoDB tables and indexes"
+		},
+		{
+			"trigger": "INNODB_CMP_RESET",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Status for operations related to compressed InnoDB tables"
+		},
+		{
+			"trigger": "INNODB_CMPMEM",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Status for compressed pages within InnoDB buffer pool"
+		},
+		{
+			"trigger": "INNODB_CMPMEM_RESET",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Status for compressed pages within InnoDB buffer pool"
+		},
+		{
+			"trigger": "INNODB_COLUMNS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Columns in each InnoDB table"
+		},
+		{
+			"trigger": "INNODB_DATAFILES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Data file path information for InnoDB file-per-table and general tablespaces"
+		},
+		{
+			"trigger": "INNODB_FIELDS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Key columns of InnoDB indexes"
+		},
+		{
+			"trigger": "INNODB_FOREIGN",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "InnoDB foreign-key metadata"
+		},
+		{
+			"trigger": "INNODB_FOREIGN_COLS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "InnoDB foreign-key column status information"
+		},
+		{
+			"trigger": "INNODB_FT_BEING_DELETED",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Snapshot of INNODB_FT_DELETED table"
+		},
+		{
+			"trigger": "INNODB_FT_CONFIG",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Metadata for InnoDB table FULLTEXT index and associated processing"
+		},
+		{
+			"trigger": "INNODB_FT_DEFAULT_STOPWORD",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Default list of stopwords for InnoDB FULLTEXT indexes"
+		},
+		{
+			"trigger": "INNODB_FT_DELETED",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Rows deleted from InnoDB table FULLTEXT index"
+		},
+		{
+			"trigger": "INNODB_FT_INDEX_CACHE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Token information for newly inserted rows in InnoDB FULLTEXT index"
+		},
+		{
+			"trigger": "INNODB_FT_INDEX_TABLE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Inverted index information for processing text searches against InnoDB table FULLTEXT index"
+		},
+		{
+			"trigger": "INNODB_INDEXES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "InnoDB index metadata"
+		},
+		{
+			"trigger": "INNODB_LOCK_WAITS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "I_S / sys",
+			"details": "Blocked InnoDB transactions"
+		},
+		{
+			"trigger": "INNODB_LOCKS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Requested InnoDB locks which block"
+		},
+		{
+			"trigger": "INNODB_METRICS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "InnoDB performance information"
+		},
+		{
+			"trigger": "INNODB_SESSION_TEMP_TABLESPACES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Session temporary-tablespace metadata"
+		},
+		{
+			"trigger": "INNODB_SYS_COLUMNS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Columns of InnoDB tables"
+		},
+		{
+			"trigger": "INNODB_SYS_DATAFILES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Data files of InnoDB tablespaces"
+		},
+		{
+			"trigger": "INNODB_SYS_FIELDS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Key columns of InnoDB indexes"
+		},
+		{
+			"trigger": "INNODB_SYS_FOREIGN",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "InnoDB foreign keys"
+		},
+		{
+			"trigger": "INNODB_SYS_FOREIGN_COLS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Columns of InnoDB foreign keys"
+		},
+		{
+			"trigger": "INNODB_SYS_INDEXES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "InnoDB indexes"
+		},
+		{
+			"trigger": "INNODB_SYS_TABLES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "InnoDB tables"
+		},
+		{
+			"trigger": "INNODB_SYS_TABLESPACES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "InnoDB tablespaces"
+		},
+		{
+			"trigger": "INNODB_SYS_TABLESTATS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Status of InnoDB tables"
+		},
+		{
+			"trigger": "INNODB_SYS_VIRTUAL",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Virtual columns of InnoDB"
+		},
+		{
+			"trigger": "INNODB_TABLES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "InnoDB table metadata"
+		},
+		{
+			"trigger": "INNODB_TABLESPACES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "InnoDB file-per-table, general, and undo tablespace metadata"
+		},
+		{
+			"trigger": "INNODB_TABLESPACES_BRIEF",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Brief file-per-table, general, undo, and system tablespace metadata"
+		},
+		{
+			"trigger": "INNODB_TABLESPACES_ENCRYPTION",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Encryption state of tablespaces"
+		},
+		{
+			"trigger": "INNODB_TABLESTATS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "InnoDB table low-level status information"
+		},
+		{
+			"trigger": "INNODB_TEMP_TABLE_INFO",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Information about active user-created InnoDB temporary tables"
+		},
+		{
+			"trigger": "INNODB_TRX",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Active InnoDB transaction information"
+		},
+		{
+			"trigger": "INNODB_VIRTUAL",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "InnoDB virtual generated column metadata"
+		},
+		{
+			"trigger": "JSON_DUALITY_VIEW_COLUMNS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Columns referenced by JSON duality views"
+		},
+		{
+			"trigger": "JSON_DUALITY_VIEW_LINKS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Parent-child relationships between tables referenced by JSON duality views"
+		},
+		{
+			"trigger": "JSON_DUALITY_VIEW_TABLES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Tables referenced by JSON duality views"
+		},
+		{
+			"trigger": "JSON_DUALITY_VIEWS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "JSON duality views"
+		},
+		{
+			"trigger": "KEY_CACHES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Key cache statistics"
+		},
+		{
+			"trigger": "KEY_COLUMN_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Which key columns have constraints"
+		},
+		{
+			"trigger": "KEY_PERIOD_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Keys using time periods"
+		},
+		{
+			"trigger": "KEYWORDS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "MySQL keywords"
+		},
+		{
+			"trigger": "LIBRARIES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Information about JavaScript libraries"
+		},
+		{
+			"trigger": "LOCALES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Available locales"
+		},
+		{
+			"trigger": "METADATA_LOCK_INFO",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Active metadata locks"
+		},
+		{
+			"trigger": "MROONGA_STATS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Statistics of Mroonga"
+		},
+		{
+			"trigger": "MYSQL_FIREWALL_USERS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "deprecated",
+			"details": "Firewall in-memory data for account profiles"
+		},
+		{
+			"trigger": "MYSQL_FIREWALL_WHITELIST",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "deprecated",
+			"details": "Firewall in-memory data for account profile allowlists"
+		},
+		{
+			"trigger": "NDB_TRANSID_MYSQL_CONNECTION_MAP",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "NDB transaction information"
+		},
+		{
+			"trigger": "OPTIMIZER_TRACE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Information produced by optimizer trace activity"
+		},
+		{
+			"trigger": "PARAMETERS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Stored routine parameters and stored function return values"
+		},
+		{
+			"trigger": "PARTITIONS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Table partition information"
+		},
+		{
+			"trigger": "PERIODS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Time periods of tables"
+		},
+		{
+			"trigger": "PLUGINS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Plugin information"
+		},
+		{
+			"trigger": "PROFILING",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Statement profiling information"
+		},
+		{
+			"trigger": "QUERY_CACHE_INFO",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Content of the query cache"
+		},
+		{
+			"trigger": "QUERY_RESPONSE_TIME",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Response time histogram"
+		},
+		{
+			"trigger": "REFERENTIAL_CONSTRAINTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Foreign key information"
+		},
+		{
+			"trigger": "RESOURCE_GROUPS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Resource group information"
+		},
+		{
+			"trigger": "ROLE_COLUMN_GRANTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Column privileges for roles available to or granted by currently enabled roles"
+		},
+		{
+			"trigger": "ROLE_ROUTINE_GRANTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Routine privileges for roles available to or granted by currently enabled roles"
+		},
+		{
+			"trigger": "ROLE_TABLE_GRANTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Table privileges for roles available to or granted by currently enabled roles"
+		},
+		{
+			"trigger": "ROUTINE_LIBRARIES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Information about libraries used in JavaScript stored routines"
+		},
+		{
+			"trigger": "ROUTINES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Stored routine information"
+		},
+		{
+			"trigger": "SCHEMA_PRIVILEGES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Privileges defined on schemas"
+		},
+		{
+			"trigger": "SCHEMATA",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Schema information"
+		},
+		{
+			"trigger": "SCHEMATA_EXTENSIONS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Schema options"
+		},
+		{
+			"trigger": "SEQUENCES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Sequences"
+		},
+		{
+			"trigger": "SLAVE_STATUS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "State of replica connections"
+		},
+		{
+			"trigger": "SPATIAL_REF_SYS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Spatial reference systems"
+		},
+		{
+			"trigger": "SPIDER_ALLOC_MEM",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Memory allocation of Spider"
+		},
+		{
+			"trigger": "SQL_FUNCTIONS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Functions of the server"
+		},
+		{
+			"trigger": "ST_GEOMETRY_COLUMNS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Columns in each table that store spatial data"
+		},
+		{
+			"trigger": "ST_SPATIAL_REFERENCE_SYSTEMS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Available spatial reference systems"
+		},
+		{
+			"trigger": "ST_UNITS_OF_MEASURE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Acceptable units for ST_Distance()"
+		},
+		{
+			"trigger": "STATISTICS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Table index statistics"
+		},
+		{
+			"trigger": "SYSTEM_VARIABLES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "System variables with their metadata"
+		},
+		{
+			"trigger": "TABLE_CONSTRAINTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Which tables have constraints"
+		},
+		{
+			"trigger": "TABLE_CONSTRAINTS_EXTENSIONS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Table constraint attributes for primary and secondary storage engines"
+		},
+		{
+			"trigger": "TABLE_PRIVILEGES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Privileges defined on tables"
+		},
+		{
+			"trigger": "TABLE_STATISTICS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Table usage statistics"
+		},
+		{
+			"trigger": "TABLES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Table information"
+		},
+		{
+			"trigger": "TABLES_EXTENSIONS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Table attributes for primary and secondary storage engines"
+		},
+		{
+			"trigger": "TABLESPACES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Active tablespaces"
+		},
+		{
+			"trigger": "TABLESPACES_EXTENSIONS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Tablespace attributes for primary storage engines"
+		},
+		{
+			"trigger": "TEMP_TABLES_INFO",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Temporary tables of InnoDB"
+		},
+		{
+			"trigger": "THREAD_POOL_GROUPS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Thread pool groups"
+		},
+		{
+			"trigger": "THREAD_POOL_QUEUES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Thread pool queues"
+		},
+		{
+			"trigger": "THREAD_POOL_STATS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Thread pool statistics"
+		},
+		{
+			"trigger": "THREAD_POOL_WAITS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Thread pool waits"
+		},
+		{
+			"trigger": "TRIGGERS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Trigger information"
+		},
+		{
+			"trigger": "USER_ATTRIBUTES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "User comments and attributes"
+		},
+		{
+			"trigger": "USER_PRIVILEGES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Privileges defined globally per user"
+		},
+		{
+			"trigger": "USER_STATISTICS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Statistics per account"
+		},
+		{
+			"trigger": "USER_VARIABLES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "User defined variables"
+		},
+		{
+			"trigger": "VECTOR_INDEXES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Vector indexes"
+		},
+		{
+			"trigger": "VIEW_ROUTINE_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Stored functions used in views"
+		},
+		{
+			"trigger": "VIEW_TABLE_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "Tables and views used in views"
+		},
+		{
+			"trigger": "VIEWS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information_schema",
+			"details": "View information"
+		},
+		{
+			"trigger": "WSREP_MEMBERSHIP",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Galera cluster members"
+		},
+		{
+			"trigger": "WSREP_STATUS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "MariaDB",
+			"details": "Galera cluster status"
+		}
+	]
+}

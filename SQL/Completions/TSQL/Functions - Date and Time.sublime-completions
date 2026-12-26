@@ -1,0 +1,206 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CURRENT_DATE",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "current database system date"
+		},
+		{
+			"trigger": "CURRENT_TIMESTAMP",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "current date and time as datetime"
+		},
+		{
+			"trigger": "CURRENT_TIMEZONE",
+			"contents": "CURRENT_TIMEZONE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "name of the server time zone"
+		},
+		{
+			"trigger": "CURRENT_TIMEZONE_ID",
+			"contents": "CURRENT_TIMEZONE_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "id of the server time zone"
+		},
+		{
+			"trigger": "DATE_BUCKET",
+			"contents": "DATE_BUCKET(${1:datepart}, ${2:number}, ${3:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "start of the bucket a date is in ([, origin])"
+		},
+		{
+			"trigger": "DATEADD",
+			"contents": "DATEADD(${1:datepart}, ${2:number}, ${3:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "date plus a number of dateparts"
+		},
+		{
+			"trigger": "DATEDIFF",
+			"contents": "DATEDIFF(${1:datepart}, ${2:start}, ${3:end})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "int count of datepart boundaries crossed"
+		},
+		{
+			"trigger": "DATEDIFF_BIG",
+			"contents": "DATEDIFF_BIG(${1:datepart}, ${2:start}, ${3:end})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "bigint count of datepart boundaries crossed"
+		},
+		{
+			"trigger": "DATEFROMPARTS",
+			"contents": "DATEFROMPARTS(${1:year}, ${2:month}, ${3:day})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "date from its parts"
+		},
+		{
+			"trigger": "DATENAME",
+			"contents": "DATENAME(${1:datepart}, ${2:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "name of a date part"
+		},
+		{
+			"trigger": "DATEPART",
+			"contents": "DATEPART(${1:datepart}, ${2:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "integer value of a date part"
+		},
+		{
+			"trigger": "DATETIME2FROMPARTS",
+			"contents": "DATETIME2FROMPARTS(${1:year}, ${2:month}, ${3:day}, ${4:hour}, ${5:minute}, ${6:second}, ${7:fraction}, ${8:precision})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "datetime2 from parts"
+		},
+		{
+			"trigger": "DATETIMEFROMPARTS",
+			"contents": "DATETIMEFROMPARTS(${1:year}, ${2:month}, ${3:day}, ${4:hour}, ${5:minute}, ${6:second}, ${7:millisecond})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "datetime from its parts"
+		},
+		{
+			"trigger": "DATETIMEOFFSETFROMPARTS",
+			"contents": "DATETIMEOFFSETFROMPARTS(${1:year}, ${2:month}, ${3:day}, ${4:hour}, ${5:minute}, ${6:second}, ${7:fraction}, ${8:hour_offset}, ${9:minute_offset}, ${10:precision})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "datetimeoffset from parts"
+		},
+		{
+			"trigger": "DATETRUNC",
+			"contents": "DATETRUNC(${1:datepart}, ${2:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "date truncated to a datepart"
+		},
+		{
+			"trigger": "DAY",
+			"contents": "DAY(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "day of the month"
+		},
+		{
+			"trigger": "EOMONTH",
+			"contents": "EOMONTH(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "last day of the month ([, months to add])"
+		},
+		{
+			"trigger": "GETDATE",
+			"contents": "GETDATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "current date and time as datetime"
+		},
+		{
+			"trigger": "GETUTCDATE",
+			"contents": "GETUTCDATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "current UTC date and time as datetime"
+		},
+		{
+			"trigger": "ISDATE",
+			"contents": "ISDATE(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "1 if the value is a valid date or time"
+		},
+		{
+			"trigger": "MONTH",
+			"contents": "MONTH(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "month number"
+		},
+		{
+			"trigger": "SMALLDATETIMEFROMPARTS",
+			"contents": "SMALLDATETIMEFROMPARTS(${1:year}, ${2:month}, ${3:day}, ${4:hour}, ${5:minute})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "smalldatetime from its parts"
+		},
+		{
+			"trigger": "SWITCHOFFSET",
+			"contents": "SWITCHOFFSET(${1:datetimeoffset}, ${2:time_zone_offset})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "same instant in another time zone offset"
+		},
+		{
+			"trigger": "SYSDATETIME",
+			"contents": "SYSDATETIME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "current date and time as datetime2(7)"
+		},
+		{
+			"trigger": "SYSDATETIMEOFFSET",
+			"contents": "SYSDATETIMEOFFSET()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "current date, time and offset"
+		},
+		{
+			"trigger": "SYSUTCDATETIME",
+			"contents": "SYSUTCDATETIME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "current UTC date and time as datetime2(7)"
+		},
+		{
+			"trigger": "TIMEFROMPARTS",
+			"contents": "TIMEFROMPARTS(${1:hour}, ${2:minute}, ${3:second}, ${4:fraction}, ${5:precision})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "time from its parts"
+		},
+		{
+			"trigger": "TODATETIMEOFFSET",
+			"contents": "TODATETIMEOFFSET(${1:datetime}, ${2:time_zone_offset})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "datetime2 with a time zone offset"
+		},
+		{
+			"trigger": "YEAR",
+			"contents": "YEAR(${1:date})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "year number"
+		}
+	]
+}

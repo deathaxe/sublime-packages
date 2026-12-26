@@ -1,0 +1,59 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ARRAY",
+			"contents": "ARRAY[${1:values}]$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Ordered collection; constructor ARRAY[...] or ARRAY(query)"
+		},
+		{
+			"trigger": "DATE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Calendar date; literal DATE '2026-01-31'"
+		},
+		{
+			"trigger": "INTERVAL",
+			"contents": "INTERVAL '${1:1}' ${2:DAY}$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Duration, e.g. INTERVAL '1-2' YEAR TO MONTH"
+		},
+		{
+			"trigger": "MULTISET",
+			"contents": "MULTISET[${1:values}]$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Unordered collection allowing duplicates"
+		},
+		{
+			"trigger": "ROW",
+			"contents": "ROW(${1:values})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Row of fields; constructor ROW(...)"
+		},
+		{
+			"trigger": "TIME",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Time of day; literal TIME '23:59:00'"
+		},
+		{
+			"trigger": "TIME WITH TIME ZONE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Time of day with displacement"
+		},
+		{
+			"trigger": "TIMESTAMP",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Date and time; literal TIMESTAMP '2026-01-31 23:59:00'"
+		},
+		{
+			"trigger": "TIMESTAMP WITH TIME ZONE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Date and time with displacement"
+		},
+		{
+			"trigger": "TIMESTAMP WITHOUT TIME ZONE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Date and time without time zone"
+		}
+	]
+}

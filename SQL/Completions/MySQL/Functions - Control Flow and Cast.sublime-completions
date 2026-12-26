@@ -1,0 +1,110 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CASE",
+			"contents": "CASE ${1:value}\n\tWHEN ${2:compare_value} THEN ${3:result}\n\tELSE ${4:result}\nEND$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "control flow",
+			"details": "Value of the first matching branch"
+		},
+		{
+			"trigger": "CAST",
+			"contents": "CAST(${1:expression} AS ${2:CHAR})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cast",
+			"details": "Value converted to a type; CAST(expr AS type [ARRAY])"
+		},
+		{
+			"trigger": "COALESCE",
+			"contents": "COALESCE(${1:value1}, ${2:value2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "control flow",
+			"details": "First non-NULL argument"
+		},
+		{
+			"trigger": "CONVERT",
+			"contents": "CONVERT(${1:expr} USING ${2:utf8mb4})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "cast",
+			"details": "Convert charset or type; CONVERT(expr, type) or CONVERT(expr USING charset)"
+		},
+		{
+			"trigger": "DECODE",
+			"contents": "DECODE(${1:crypt_str}, ${2:pass_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Decrypt ENCODE(); in Oracle mode DECODE(expr, search, result, ...)"
+		},
+		{
+			"trigger": "DECODE_ORACLE",
+			"contents": "DECODE_ORACLE(${1:expr}, ${2:search}, ${3:result}${4:, ${5:default}})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Oracle style DECODE comparing expr with search values"
+		},
+		{
+			"trigger": "GREATEST",
+			"contents": "GREATEST(${1:value1}, ${2:value2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "control flow",
+			"details": "Largest argument"
+		},
+		{
+			"trigger": "IF",
+			"contents": "IF(${1:expr1}, ${2:expr2}, ${3:expr3})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "control flow",
+			"details": "expr2 if expr1 is true, else expr3"
+		},
+		{
+			"trigger": "IFNULL",
+			"contents": "IFNULL(${1:expr1}, ${2:expr2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "control flow",
+			"details": "expr2 if expr1 is NULL"
+		},
+		{
+			"trigger": "INTERVAL",
+			"contents": "INTERVAL(${1:N}, ${2:N1})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "control flow",
+			"details": "Index of the last bound not above N; INTERVAL(N, N1, N2, ...)"
+		},
+		{
+			"trigger": "ISNULL",
+			"contents": "ISNULL(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "control flow",
+			"details": "1 if expr is NULL"
+		},
+		{
+			"trigger": "LEAST",
+			"contents": "LEAST(${1:value1}, ${2:value2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "control flow",
+			"details": "Smallest argument"
+		},
+		{
+			"trigger": "NULLIF",
+			"contents": "NULLIF(${1:expr1}, ${2:expr2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "control flow",
+			"details": "NULL if both are equal"
+		},
+		{
+			"trigger": "NVL",
+			"contents": "NVL(${1:expr1}, ${2:expr2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of IFNULL()"
+		},
+		{
+			"trigger": "NVL2",
+			"contents": "NVL2(${1:expr1}, ${2:if_not_null}, ${3:if_null})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Choose by whether expr1 is NULL"
+		}
+	]
+}

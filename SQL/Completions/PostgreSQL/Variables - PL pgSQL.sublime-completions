@@ -1,0 +1,173 @@
+{
+	"scope": "source.sql.psql & (meta.block | meta.statement.raise | meta.statement.conditional.when) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "COLUMN_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: column of the error"
+		},
+		{
+			"trigger": "CONSTRAINT_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: constraint of the error"
+		},
+		{
+			"trigger": "FOUND",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "whether the last statement affected or returned a row"
+		},
+		{
+			"trigger": "MESSAGE_TEXT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: message"
+		},
+		{
+			"trigger": "PG_CONTEXT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "GET DIAGNOSTICS: current call stack"
+		},
+		{
+			"trigger": "PG_DATATYPE_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: data type of the error"
+		},
+		{
+			"trigger": "PG_EXCEPTION_CONTEXT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: call stack of the error"
+		},
+		{
+			"trigger": "PG_EXCEPTION_DETAIL",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: detail message"
+		},
+		{
+			"trigger": "PG_EXCEPTION_HINT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: hint message"
+		},
+		{
+			"trigger": "PG_ROUTINE_OID",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "GET DIAGNOSTICS: OID of the current function"
+		},
+		{
+			"trigger": "RETURNED_SQLSTATE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: error code"
+		},
+		{
+			"trigger": "ROW_COUNT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "GET DIAGNOSTICS: rows of the last command"
+		},
+		{
+			"trigger": "SCHEMA_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: schema of the error"
+		},
+		{
+			"trigger": "SQLERRM",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "error message of the exception, in handlers"
+		},
+		{
+			"trigger": "SQLSTATE",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "error code of the exception, in handlers"
+		},
+		{
+			"trigger": "TABLE_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "stacked diagnostics: table of the error"
+		},
+		{
+			"trigger": "TG_ARGV",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: arguments of CREATE TRIGGER as text[]"
+		},
+		{
+			"trigger": "TG_EVENT",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "event trigger: name of the event"
+		},
+		{
+			"trigger": "TG_LEVEL",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: ROW or STATEMENT"
+		},
+		{
+			"trigger": "TG_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: name of the trigger"
+		},
+		{
+			"trigger": "TG_NARGS",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: number of arguments"
+		},
+		{
+			"trigger": "TG_OP",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: INSERT, UPDATE, DELETE or TRUNCATE"
+		},
+		{
+			"trigger": "TG_RELID",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: OID of the table"
+		},
+		{
+			"trigger": "TG_RELNAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: table name (deprecated)"
+		},
+		{
+			"trigger": "TG_TABLE_NAME",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: name of the table"
+		},
+		{
+			"trigger": "TG_TABLE_SCHEMA",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: schema of the table"
+		},
+		{
+			"trigger": "TG_TAG",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "event trigger: command tag"
+		},
+		{
+			"trigger": "TG_WHEN",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "PL/pgSQL",
+			"details": "trigger: BEFORE, AFTER or INSTEAD OF"
+		}
+	]
+}

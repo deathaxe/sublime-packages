@@ -1,0 +1,153 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "datemultirange",
+			"contents": "datemultirange(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "multirange of date"
+		},
+		{
+			"trigger": "daterange",
+			"contents": "daterange(${1:lower}, ${2:upper})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "range of date"
+		},
+		{
+			"trigger": "int4multirange",
+			"contents": "int4multirange(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "multirange of integer"
+		},
+		{
+			"trigger": "int4range",
+			"contents": "int4range(${1:lower}, ${2:upper})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "range of integer: int4range(lower, upper [, '[)'])"
+		},
+		{
+			"trigger": "int8multirange",
+			"contents": "int8multirange(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "multirange of bigint"
+		},
+		{
+			"trigger": "int8range",
+			"contents": "int8range(${1:lower}, ${2:upper})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "range of bigint"
+		},
+		{
+			"trigger": "isempty",
+			"contents": "isempty(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "whether the range or multirange is empty"
+		},
+		{
+			"trigger": "lower_inc",
+			"contents": "lower_inc(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "whether the lower bound is inclusive"
+		},
+		{
+			"trigger": "lower_inf",
+			"contents": "lower_inf(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "whether there is no lower bound"
+		},
+		{
+			"trigger": "multirange",
+			"contents": "multirange(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "multirange containing just the range"
+		},
+		{
+			"trigger": "multirange_minus_multi",
+			"contents": "multirange_minus_multi(${1:multirange1}, ${2:multirange2})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "range",
+			"details": "difference of multiranges as rows"
+		},
+		{
+			"trigger": "nummultirange",
+			"contents": "nummultirange(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "multirange of numeric"
+		},
+		{
+			"trigger": "numrange",
+			"contents": "numrange(${1:lower}, ${2:upper})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "range of numeric"
+		},
+		{
+			"trigger": "range_merge",
+			"contents": "range_merge(${1:range}, ${2:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "smallest range including both, or all of a multirange"
+		},
+		{
+			"trigger": "range_minus_multi",
+			"contents": "range_minus_multi(${1:range1}, ${2:range2})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "range",
+			"details": "difference of ranges as rows of ranges"
+		},
+		{
+			"trigger": "tsmultirange",
+			"contents": "tsmultirange(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "multirange of timestamp"
+		},
+		{
+			"trigger": "tsrange",
+			"contents": "tsrange(${1:lower}, ${2:upper})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "range of timestamp without time zone"
+		},
+		{
+			"trigger": "tstzmultirange",
+			"contents": "tstzmultirange(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "multirange of timestamptz"
+		},
+		{
+			"trigger": "tstzrange",
+			"contents": "tstzrange(${1:lower}, ${2:upper})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "range of timestamp with time zone"
+		},
+		{
+			"trigger": "upper_inc",
+			"contents": "upper_inc(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "whether the upper bound is inclusive"
+		},
+		{
+			"trigger": "upper_inf",
+			"contents": "upper_inf(${1:range})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "range",
+			"details": "whether there is no upper bound"
+		}
+	]
+}

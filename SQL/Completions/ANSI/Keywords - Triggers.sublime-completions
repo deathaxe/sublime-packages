@@ -1,0 +1,70 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.create) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AFTER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Trigger runs after the change"
+		},
+		{
+			"trigger": "BEFORE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Trigger runs before the change"
+		},
+		{
+			"trigger": "EACH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "FOR EACH ROW or STATEMENT"
+		},
+		{
+			"trigger": "FOR EACH ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Trigger runs for every changed row"
+		},
+		{
+			"trigger": "FOR EACH STATEMENT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Trigger runs once per statement"
+		},
+		{
+			"trigger": "INSTEAD OF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Trigger replaces the change of a view"
+		},
+		{
+			"trigger": "NEW ROW AS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Name of the row after the change"
+		},
+		{
+			"trigger": "NEW TABLE AS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Name of the table of rows after the change"
+		},
+		{
+			"trigger": "OLD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Row or table before the change"
+		},
+		{
+			"trigger": "OLD ROW AS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Name of the row before the change"
+		},
+		{
+			"trigger": "OLD TABLE AS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Name of the table of rows before the change"
+		},
+		{
+			"trigger": "REFERENCING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Names of the old and new rows or tables"
+		},
+		{
+			"trigger": "UPDATE OF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Trigger on changes of the listed columns"
+		}
+	]
+}

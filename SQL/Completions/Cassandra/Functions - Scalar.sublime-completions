@@ -1,0 +1,82 @@
+{
+	"scope": "source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "abs",
+			"contents": "abs(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Absolute value"
+		},
+		{
+			"trigger": "exp",
+			"contents": "exp(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "e raised to the power of the number"
+		},
+		{
+			"trigger": "format_bytes",
+			"contents": "format_bytes(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "readable",
+			"details": "Readable size: format_bytes(value[, [source_unit,] target_unit])"
+		},
+		{
+			"trigger": "format_time",
+			"contents": "format_time(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "readable",
+			"details": "Readable duration of ms: format_time(value[, [source,] target])"
+		},
+		{
+			"trigger": "length",
+			"contents": "length(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Number of UTF-8 code units of a text"
+		},
+		{
+			"trigger": "log",
+			"contents": "log(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Natural logarithm"
+		},
+		{
+			"trigger": "log10",
+			"contents": "log10(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Base 10 logarithm"
+		},
+		{
+			"trigger": "octet_length",
+			"contents": "octet_length(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Size of a value in bytes"
+		},
+		{
+			"trigger": "round",
+			"contents": "round(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Nearest whole number (half up)"
+		},
+		{
+			"trigger": "token",
+			"contents": "token(${1:columns})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "scalar",
+			"details": "Partitioner token of the partition key columns"
+		},
+		{
+			"trigger": "uuid",
+			"contents": "uuid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "scalar",
+			"details": "Random (type 4) UUID: uuid()"
+		}
+	]
+}

@@ -1,0 +1,271 @@
+{
+	"scope": "source.sql.tsql & (meta.statement.dbcc) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CHECKALLOC",
+			"contents": "CHECKALLOC(${1:database})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "consistency of page allocation"
+		},
+		{
+			"trigger": "CHECKCATALOG",
+			"contents": "CHECKCATALOG(${1:database})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "catalog consistency"
+		},
+		{
+			"trigger": "CHECKCONSTRAINTS",
+			"contents": "CHECKCONSTRAINTS(${1:table})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "integrity of constraints"
+		},
+		{
+			"trigger": "CHECKDB",
+			"contents": "CHECKDB(${1:database})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "integrity of all objects of a database"
+		},
+		{
+			"trigger": "CHECKFILEGROUP",
+			"contents": "CHECKFILEGROUP(${1:filegroup})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "integrity of a filegroup"
+		},
+		{
+			"trigger": "CHECKIDENT",
+			"contents": "CHECKIDENT(${1:'table'})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "check or reseed an identity value"
+		},
+		{
+			"trigger": "CHECKTABLE",
+			"contents": "CHECKTABLE(${1:'table'})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "integrity of a table or indexed view"
+		},
+		{
+			"trigger": "CLEANTABLE",
+			"contents": "CLEANTABLE(${1:database}, ${2:table})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "reclaim space of dropped columns"
+		},
+		{
+			"trigger": "CLONEDATABASE",
+			"contents": "CLONEDATABASE(${1:source_database}, ${2:target_database})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "schema only clone of a database"
+		},
+		{
+			"trigger": "DBREINDEX",
+			"contents": "DBREINDEX(${1:'table'})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "rebuild indexes (deprecated)"
+		},
+		{
+			"trigger": "DROPCLEANBUFFERS",
+			"contents": "DROPCLEANBUFFERS()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "remove clean buffers from the buffer pool"
+		},
+		{
+			"trigger": "DROPRESULTSETCACHE",
+			"contents": "DROPRESULTSETCACHE()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "clear the result set cache (Synapse)"
+		},
+		{
+			"trigger": "FLUSHAUTHCACHE",
+			"contents": "FLUSHAUTHCACHE()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "empty the authentication cache (Azure)"
+		},
+		{
+			"trigger": "FREEPROCCACHE",
+			"contents": "FREEPROCCACHE()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "remove plans from the plan cache"
+		},
+		{
+			"trigger": "FREESESSIONCACHE",
+			"contents": "FREESESSIONCACHE()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "flush distributed query connections"
+		},
+		{
+			"trigger": "FREESYSTEMCACHE",
+			"contents": "FREESYSTEMCACHE(${1:'ALL'})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "release unused cache entries"
+		},
+		{
+			"trigger": "HELP",
+			"contents": "HELP(${1:'dbcc_command'})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "syntax of a DBCC command"
+		},
+		{
+			"trigger": "INDEXDEFRAG",
+			"contents": "INDEXDEFRAG(${1:database}, ${2:table})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "defragment indexes (deprecated)"
+		},
+		{
+			"trigger": "INPUTBUFFER",
+			"contents": "INPUTBUFFER(${1:session_id})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "last statement of a session"
+		},
+		{
+			"trigger": "OPENTRAN",
+			"contents": "OPENTRAN()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "oldest active transaction"
+		},
+		{
+			"trigger": "OUTPUTBUFFER",
+			"contents": "OUTPUTBUFFER(${1:session_id})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "output buffer of a session"
+		},
+		{
+			"trigger": "PDW_SHOWEXECUTIONPLAN",
+			"contents": "PDW_SHOWEXECUTIONPLAN(${1:distribution_id}, ${2:spid})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "plan of a compute node (Synapse)"
+		},
+		{
+			"trigger": "PDW_SHOWMATERIALIZEDVIEWOVERHEAD",
+			"contents": "PDW_SHOWMATERIALIZEDVIEWOVERHEAD(${1:'view'})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "overhead of a materialized view (Synapse)"
+		},
+		{
+			"trigger": "PDW_SHOWPARTITIONSTATS",
+			"contents": "PDW_SHOWPARTITIONSTATS(${1:'table'})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "partition sizes (Synapse)"
+		},
+		{
+			"trigger": "PDW_SHOWSPACEUSED",
+			"contents": "PDW_SHOWSPACEUSED(${1:'table'})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "space used by distributions (Synapse)"
+		},
+		{
+			"trigger": "PROCCACHE",
+			"contents": "PROCCACHE()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "procedure cache usage"
+		},
+		{
+			"trigger": "SHOW_STATISTICS",
+			"contents": "SHOW_STATISTICS(${1:'table'}, ${2:index})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "optimizer statistics"
+		},
+		{
+			"trigger": "SHOWCONTIG",
+			"contents": "SHOWCONTIG(${1:'table'})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "fragmentation (deprecated)"
+		},
+		{
+			"trigger": "SHOWRESULTCACHESPACEUSED",
+			"contents": "SHOWRESULTCACHESPACEUSED()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "space of the result set cache (Synapse)"
+		},
+		{
+			"trigger": "SHRINKDATABASE",
+			"contents": "SHRINKDATABASE(${1:database})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "shrink all files"
+		},
+		{
+			"trigger": "SHRINKFILE",
+			"contents": "SHRINKFILE(${1:file}, ${2:target_size})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "shrink one file"
+		},
+		{
+			"trigger": "SHRINKLOG",
+			"contents": "SHRINKLOG()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "shrink the transaction log (Synapse)"
+		},
+		{
+			"trigger": "SQLPERF",
+			"contents": "SQLPERF(${1:LOGSPACE})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "log space or wait statistics"
+		},
+		{
+			"trigger": "TRACEOFF",
+			"contents": "TRACEOFF(${1:trace_flag})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "disable trace flags"
+		},
+		{
+			"trigger": "TRACEON",
+			"contents": "TRACEON(${1:trace_flag})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "enable trace flags"
+		},
+		{
+			"trigger": "TRACESTATUS",
+			"contents": "TRACESTATUS()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "status of trace flags"
+		},
+		{
+			"trigger": "UPDATEUSAGE",
+			"contents": "UPDATEUSAGE(${1:database})$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "correct space usage counts"
+		},
+		{
+			"trigger": "USEROPTIONS",
+			"contents": "USEROPTIONS()$0",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "DBCC",
+			"details": "SET options of the session"
+		}
+	]
+}

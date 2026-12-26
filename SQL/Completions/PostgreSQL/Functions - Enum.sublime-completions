@@ -1,0 +1,27 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "enum_first",
+			"contents": "enum_first(${1:NULL::type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "enum",
+			"details": "first value of the enum type"
+		},
+		{
+			"trigger": "enum_last",
+			"contents": "enum_last(${1:NULL::type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "enum",
+			"details": "last value of the enum type"
+		},
+		{
+			"trigger": "enum_range",
+			"contents": "enum_range(${1:NULL::type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "enum",
+			"details": "enum values as array, optionally (first, last)"
+		}
+	]
+}

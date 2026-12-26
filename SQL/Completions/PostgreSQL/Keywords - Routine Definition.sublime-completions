@@ -1,0 +1,165 @@
+{
+	"scope": "source.sql.psql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.grant | meta.statement.revoke | meta.statement.comment | meta.statement.security-label) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ATOMIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "SQL function body block"
+		},
+		{
+			"trigger": "BEGIN ATOMIC",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "SQL standard function body"
+		},
+		{
+			"trigger": "CALLED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "CALLED ON NULL INPUT"
+		},
+		{
+			"trigger": "CALLED ON NULL INPUT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "call the function with NULL arguments too"
+		},
+		{
+			"trigger": "COST",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "estimated execution cost"
+		},
+		{
+			"trigger": "DEFINER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "run with the privileges of the owner"
+		},
+		{
+			"trigger": "EXTERNAL SECURITY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "optional word before SECURITY"
+		},
+		{
+			"trigger": "IMMUTABLE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "same result for same arguments, no database access"
+		},
+		{
+			"trigger": "INOUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "input and output argument"
+		},
+		{
+			"trigger": "INPUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NULL INPUT clause or type input function"
+		},
+		{
+			"trigger": "INVOKER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "run with the privileges of the caller"
+		},
+		{
+			"trigger": "LEAKPROOF",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "reveals nothing about its arguments"
+		},
+		{
+			"trigger": "NOT LEAKPROOF",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "may leak information about arguments"
+		},
+		{
+			"trigger": "OUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "output argument"
+		},
+		{
+			"trigger": "PARALLEL RESTRICTED",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "only in the parallel group leader"
+		},
+		{
+			"trigger": "PARALLEL SAFE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "may run in parallel workers"
+		},
+		{
+			"trigger": "PARALLEL UNSAFE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "disables parallel plans"
+		},
+		{
+			"trigger": "RESTRICTED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "parallel restricted"
+		},
+		{
+			"trigger": "RETURNS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "result type of a function"
+		},
+		{
+			"trigger": "RETURNS NULL ON NULL INPUT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "return NULL for NULL arguments (STRICT)"
+		},
+		{
+			"trigger": "RETURNS SETOF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "function returning rows"
+		},
+		{
+			"trigger": "RETURNS TABLE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "result columns of a set-returning function"
+		},
+		{
+			"trigger": "SAFE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "parallel safe"
+		},
+		{
+			"trigger": "SECURITY DEFINER",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "run with the privileges of the owner"
+		},
+		{
+			"trigger": "SECURITY INVOKER",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "run with the privileges of the caller"
+		},
+		{
+			"trigger": "SET FROM CURRENT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "keep the current value of a parameter"
+		},
+		{
+			"trigger": "SETOF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "set of rows of a type"
+		},
+		{
+			"trigger": "STABLE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "same result within a statement"
+		},
+		{
+			"trigger": "SUPPORT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "planner support function"
+		},
+		{
+			"trigger": "TRANSFORM FOR TYPE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "apply transforms of types"
+		},
+		{
+			"trigger": "UNSAFE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "parallel unsafe"
+		},
+		{
+			"trigger": "VOLATILE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "result may change at any time"
+		}
+	]
+}

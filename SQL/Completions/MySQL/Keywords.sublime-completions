@@ -1,0 +1,2077 @@
+{
+	// statements, clauses, operators and keywords of many statements
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ADD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add a column, index, partition or other element"
+		},
+		{
+			"trigger": "AFTER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Place a column behind another one, or fire a trigger after a change"
+		},
+		{
+			"trigger": "ALGORITHM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Algorithm of ALTER TABLE, views or bulk loading"
+		},
+		{
+			"trigger": "ALL",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "All rows or all values of a subquery"
+		},
+		{
+			"trigger": "ALTER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change the definition of a database object"
+		},
+		{
+			"trigger": "ALTER DATABASE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change options of a database"
+		},
+		{
+			"trigger": "ALTER EVENT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change schedule, state or body of a scheduled event"
+		},
+		{
+			"trigger": "ALTER FUNCTION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change characteristics of a stored function"
+		},
+		{
+			"trigger": "ALTER INSTANCE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Reload keys, TLS or redo log settings of the server"
+		},
+		{
+			"trigger": "ALTER PROCEDURE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change characteristics of a stored procedure"
+		},
+		{
+			"trigger": "ALTER SEQUENCE",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Change a sequence"
+		},
+		{
+			"trigger": "ALTER TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change columns, indexes, constraints or options of a table"
+		},
+		{
+			"trigger": "ALTER USER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change authentication, limits or lock state of accounts"
+		},
+		{
+			"trigger": "ALTER VIEW",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Redefine a view"
+		},
+		{
+			"trigger": "ANALYZE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Refresh index statistics of tables or profile a statement"
+		},
+		{
+			"trigger": "ANALYZE TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Refresh key distribution and histograms of tables"
+		},
+		{
+			"trigger": "AND",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Logical conjunction"
+		},
+		{
+			"trigger": "ANY",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Comparison true for any value of a subquery"
+		},
+		{
+			"trigger": "AS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Introduce an alias, a query or a type"
+		},
+		{
+			"trigger": "ASC",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Sort ascending"
+		},
+		{
+			"trigger": "AT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Run an event once at a time"
+		},
+		{
+			"trigger": "AT TIME ZONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Time zone conversion within CAST()"
+		},
+		{
+			"trigger": "AUTO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Create or refresh automatically"
+		},
+		{
+			"trigger": "AUTO_INCREMENT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Column value generated as ascending number"
+		},
+		{
+			"trigger": "BACKUP LOCK",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Block DDL on a table while it is backed up"
+		},
+		{
+			"trigger": "BACKUP STAGE",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Coordinate a physical backup"
+		},
+		{
+			"trigger": "BACKUP UNLOCK",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Release the BACKUP LOCK"
+		},
+		{
+			"trigger": "BEFORE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Fire a trigger before a change"
+		},
+		{
+			"trigger": "BEGIN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Start a transaction or a compound statement"
+		},
+		{
+			"trigger": "BEGIN NOT ATOMIC",
+			"kind": ["keyword", "f", "Control Flow"],
+			"annotation": "MariaDB",
+			"details": "Compound statement outside stored programs"
+		},
+		{
+			"trigger": "BETWEEN",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Range test, inclusive"
+		},
+		{
+			"trigger": "BETWEEN AND",
+			"contents": "BETWEEN ${1:min} AND ${2:max}$0",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Range test with both bounds"
+		},
+		{
+			"trigger": "BINARY",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Cast to a binary string"
+		},
+		{
+			"trigger": "BINLOG",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Execute base64 encoded binary log events"
+		},
+		{
+			"trigger": "BOTH",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Trim both ends"
+		},
+		{
+			"trigger": "BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Introduce the list of GROUP, ORDER, PARTITION or similar"
+		},
+		{
+			"trigger": "CACHE INDEX",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Assign MyISAM indexes to a key cache"
+		},
+		{
+			"trigger": "CALL",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Invoke a stored procedure"
+		},
+		{
+			"trigger": "CASE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Conditional expression or statement"
+		},
+		{
+			"trigger": "CHANGE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rename and redefine a column"
+		},
+		{
+			"trigger": "CHANGE MASTER TO",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Configure the replication source (before MySQL 8.4)"
+		},
+		{
+			"trigger": "CHANGE REPLICATION FILTER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Set replication filtering rules"
+		},
+		{
+			"trigger": "CHANGE REPLICATION SOURCE TO",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Configure connection to the replication source"
+		},
+		{
+			"trigger": "CHANNEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replication channel"
+		},
+		{
+			"trigger": "CHARACTER SET",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Character set of text data"
+		},
+		{
+			"trigger": "CHARSET",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Synonym of CHARACTER SET"
+		},
+		{
+			"trigger": "CHECK",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Condition every row has to satisfy"
+		},
+		{
+			"trigger": "CHECK TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Verify tables for errors"
+		},
+		{
+			"trigger": "CHECKSUM TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Report a checksum of table contents"
+		},
+		{
+			"trigger": "CLONE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Copy the data of a MySQL instance"
+		},
+		{
+			"trigger": "CLOSE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Close a cursor or handler"
+		},
+		{
+			"trigger": "COLLATE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Apply a collation"
+		},
+		{
+			"trigger": "COLUMN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Column of a table"
+		},
+		{
+			"trigger": "COLUMNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Columns of a table or result"
+		},
+		{
+			"trigger": "COMMENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Comment of a table, column, routine, account or other object"
+		},
+		{
+			"trigger": "COMMIT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Make changes of the transaction permanent"
+		},
+		{
+			"trigger": "component",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Installed components"
+		},
+		{
+			"trigger": "CONDITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Named condition or part of the diagnostics area"
+		},
+		{
+			"trigger": "CONSISTENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of CONSISTENT SNAPSHOT"
+		},
+		{
+			"trigger": "CONSISTENT SNAPSHOT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Consistent read view"
+		},
+		{
+			"trigger": "CONSTRAINT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Name a constraint"
+		},
+		{
+			"trigger": "CONTINUE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Handler action resuming behind the failed statement"
+		},
+		{
+			"trigger": "CONVERT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Convert to another type or character set"
+		},
+		{
+			"trigger": "CREATE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a database object"
+		},
+		{
+			"trigger": "CREATE DATABASE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a database"
+		},
+		{
+			"trigger": "CREATE EVENT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a scheduled event"
+		},
+		{
+			"trigger": "CREATE FUNCTION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a stored or loadable function"
+		},
+		{
+			"trigger": "CREATE INDEX",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Add an index to a table"
+		},
+		{
+			"trigger": "CREATE OR REPLACE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create an object, replacing an existing one"
+		},
+		{
+			"trigger": "CREATE PACKAGE",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Create a package (Oracle mode)"
+		},
+		{
+			"trigger": "CREATE PROCEDURE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a stored procedure"
+		},
+		{
+			"trigger": "CREATE ROLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create roles"
+		},
+		{
+			"trigger": "CREATE SEQUENCE",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Create a sequence"
+		},
+		{
+			"trigger": "CREATE SERVER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Define a connection to a foreign server"
+		},
+		{
+			"trigger": "CREATE TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a table"
+		},
+		{
+			"trigger": "CREATE TABLESPACE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a tablespace"
+		},
+		{
+			"trigger": "CREATE TEMPORARY TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a table dropped at the end of the session"
+		},
+		{
+			"trigger": "CREATE TRIGGER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a trigger of a table"
+		},
+		{
+			"trigger": "CREATE USER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create accounts"
+		},
+		{
+			"trigger": "CREATE VIEW",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a stored query"
+		},
+		{
+			"trigger": "CROSS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Cross join"
+		},
+		{
+			"trigger": "CROSS JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Join every row with every row"
+		},
+		{
+			"trigger": "CURSOR",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Named query read row by row"
+		},
+		{
+			"trigger": "CYCLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Recursion cycle columns or restarting sequence"
+		},
+		{
+			"trigger": "DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Database (schema) object"
+		},
+		{
+			"trigger": "DATABASES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All databases"
+		},
+		{
+			"trigger": "DEALLOCATE PREPARE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Release a prepared statement"
+		},
+		{
+			"trigger": "DECLARE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Declare a local variable, condition, cursor or handler"
+		},
+		{
+			"trigger": "DEFAULT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Default value or setting"
+		},
+		{
+			"trigger": "DELETE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Remove rows"
+		},
+		{
+			"trigger": "DELETE HISTORY",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Remove history rows of system versioned tables"
+		},
+		{
+			"trigger": "DELIMITER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Client command changing the statement delimiter"
+		},
+		{
+			"trigger": "DENY",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Deny privileges to an account"
+		},
+		{
+			"trigger": "DESC",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show the columns of a table or explain a statement"
+		},
+		{
+			"trigger": "DESCRIBE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show the columns of a table or explain a statement"
+		},
+		{
+			"trigger": "DISTINCT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Remove duplicate rows"
+		},
+		{
+			"trigger": "DISTINCTROW",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Synonym of DISTINCT"
+		},
+		{
+			"trigger": "DIV",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Integer division"
+		},
+		{
+			"trigger": "DO",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Evaluate expressions without returning a result"
+		},
+		{
+			"trigger": "DROP",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Remove a database object"
+		},
+		{
+			"trigger": "DROP DATABASE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Remove a database with all its objects"
+		},
+		{
+			"trigger": "DROP PREPARE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Release a prepared statement"
+		},
+		{
+			"trigger": "DROP TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Remove tables"
+		},
+		{
+			"trigger": "DUAL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Dummy table for queries without tables"
+		},
+		{
+			"trigger": "DUPLICATE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Part of ON DUPLICATE KEY UPDATE"
+		},
+		{
+			"trigger": "EACH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of FOR EACH ROW"
+		},
+		{
+			"trigger": "ELSE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Fallback branch of IF or CASE"
+		},
+		{
+			"trigger": "ELSEIF",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Further branch of IF"
+		},
+		{
+			"trigger": "ELSIF",
+			"kind": ["keyword", "f", "Control Flow"],
+			"annotation": "MariaDB",
+			"details": "Further branch of IF (Oracle mode)"
+		},
+		{
+			"trigger": "END",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "End of a block, CASE or control statement"
+		},
+		{
+			"trigger": "END CASE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "End of a CASE statement"
+		},
+		{
+			"trigger": "END FOR",
+			"kind": ["keyword", "f", "Control Flow"],
+			"annotation": "MariaDB",
+			"details": "End of a FOR loop"
+		},
+		{
+			"trigger": "END IF",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "End of an IF statement"
+		},
+		{
+			"trigger": "END LOOP",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "End of a LOOP"
+		},
+		{
+			"trigger": "END REPEAT",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "End of a REPEAT loop"
+		},
+		{
+			"trigger": "END WHILE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "End of a WHILE loop"
+		},
+		{
+			"trigger": "ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Errors, or the error log"
+		},
+		{
+			"trigger": "ESCAPE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Escape character of a LIKE pattern"
+		},
+		{
+			"trigger": "EXCEPT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows of the first query not returned by the second"
+		},
+		{
+			"trigger": "EXCEPTION",
+			"kind": ["keyword", "f", "Control Flow"],
+			"annotation": "MariaDB",
+			"details": "Exception handlers of a block (Oracle mode)"
+		},
+		{
+			"trigger": "EXECUTE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Run a prepared statement"
+		},
+		{
+			"trigger": "EXECUTE IMMEDIATE",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Prepare and run a statement in one step"
+		},
+		{
+			"trigger": "EXISTS",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "True if the subquery returns rows"
+		},
+		{
+			"trigger": "EXIT",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Handler action leaving the block, or loop exit (Oracle mode)"
+		},
+		{
+			"trigger": "EXPLAIN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show the execution plan of a statement"
+		},
+		{
+			"trigger": "FETCH",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Read the next row of a cursor"
+		},
+		{
+			"trigger": "FIRST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "First row, first position or first element"
+		},
+		{
+			"trigger": "FLUSH",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Reload or clear internal caches and logs"
+		},
+		{
+			"trigger": "FLUSH PRIVILEGES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Reload the grant tables"
+		},
+		{
+			"trigger": "FLUSH TABLES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Close all or the given tables"
+		},
+		{
+			"trigger": "FOR",
+			"kind": ["keyword", "f", "Control Flow"],
+			"annotation": "MariaDB",
+			"details": "Loop over a range or a cursor"
+		},
+		{
+			"trigger": "FOR EACH ROW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Trigger body runs for every changed row"
+		},
+		{
+			"trigger": "FOR PORTION OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Restrict a change to a time period"
+		},
+		{
+			"trigger": "FOR SHARE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Lock selected rows in shared mode"
+		},
+		{
+			"trigger": "FOR SYSTEM_TIME",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Query or delete history rows"
+		},
+		{
+			"trigger": "FOR UPDATE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Lock selected rows exclusively"
+		},
+		{
+			"trigger": "FORCE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Force an index or an operation"
+		},
+		{
+			"trigger": "FOREIGN KEY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Columns referencing rows of another table"
+		},
+		{
+			"trigger": "FORMAT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Output format of EXPLAIN, XA RECOVER and others"
+		},
+		{
+			"trigger": "FROM",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Source tables of a query or delete"
+		},
+		{
+			"trigger": "FULL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Include all columns or details"
+		},
+		{
+			"trigger": "FULLTEXT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Index for text search"
+		},
+		{
+			"trigger": "FUNCTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Stored or loadable function"
+		},
+		{
+			"trigger": "GET DIAGNOSTICS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Read information about the last statement or condition"
+		},
+		{
+			"trigger": "GLOBAL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Server wide scope"
+		},
+		{
+			"trigger": "GOTO",
+			"kind": ["keyword", "f", "Control Flow"],
+			"annotation": "MariaDB",
+			"details": "Jump to a label (Oracle mode)"
+		},
+		{
+			"trigger": "GRANT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Give privileges or roles to accounts"
+		},
+		{
+			"trigger": "GRANT OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Allow passing on privileges"
+		},
+		{
+			"trigger": "GROUP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Part of GROUP BY"
+		},
+		{
+			"trigger": "GROUP BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Group rows for aggregation"
+		},
+		{
+			"trigger": "HANDLER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Read rows through the storage engine interface"
+		},
+		{
+			"trigger": "HAVING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Filter groups"
+		},
+		{
+			"trigger": "HELP",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Look up the server side help tables"
+		},
+		{
+			"trigger": "HIGH_PRIORITY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Run before waiting writers"
+		},
+		{
+			"trigger": "HISTOGRAM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Histogram statistics"
+		},
+		{
+			"trigger": "HISTORY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Password history, history rows or partitions"
+		},
+		{
+			"trigger": "IDENTIFIED",
+			"kind": ["variable", "o", "Option"],
+			"details": "Authentication of the account"
+		},
+		{
+			"trigger": "IDENTIFIED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Authority or authentication of an object"
+		},
+		{
+			"trigger": "IDENTIFIED BY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Authenticate with a password"
+		},
+		{
+			"trigger": "IDENTIFIED BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Authority code of a spatial reference system"
+		},
+		{
+			"trigger": "IDENTIFIED BY PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Set a password hash"
+		},
+		{
+			"trigger": "IDENTIFIED BY RANDOM PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Generate a random password"
+		},
+		{
+			"trigger": "IDENTIFIED VIA",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Authenticate with a plugin"
+		},
+		{
+			"trigger": "IDENTIFIED WITH",
+			"kind": ["variable", "o", "Option"],
+			"details": "Authenticate with a plugin"
+		},
+		{
+			"trigger": "IF",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Conditional statement"
+		},
+		{
+			"trigger": "IF EXISTS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Ignore a missing object"
+		},
+		{
+			"trigger": "IF NOT EXISTS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Ignore an existing object"
+		},
+		{
+			"trigger": "IGNORE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Turn errors of rows into warnings or skip an index"
+		},
+		{
+			"trigger": "IMPORT TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Import MyISAM tables from .sdi files"
+		},
+		{
+			"trigger": "IN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Membership test or database of SHOW"
+		},
+		{
+			"trigger": "INDEX",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Index of a table"
+		},
+		{
+			"trigger": "INDEXES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Indexes of a table"
+		},
+		{
+			"trigger": "INNER",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Inner join"
+		},
+		{
+			"trigger": "INNER JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Join rows matching the condition"
+		},
+		{
+			"trigger": "INSERT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Add rows"
+		},
+		{
+			"trigger": "INSTALL COMPONENT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Load server components"
+		},
+		{
+			"trigger": "INSTALL PLUGIN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Load a server plugin"
+		},
+		{
+			"trigger": "INSTALL SONAME",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Load all plugins of a library"
+		},
+		{
+			"trigger": "INSTANCE FROM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Donor of a clone"
+		},
+		{
+			"trigger": "INTERSECT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows returned by both queries"
+		},
+		{
+			"trigger": "INTERVAL",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Time span literal for date arithmetic"
+		},
+		{
+			"trigger": "INTO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Target of INSERT, SELECT ... INTO or FETCH"
+		},
+		{
+			"trigger": "IS",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Test against NULL, TRUE, FALSE or UNKNOWN"
+		},
+		{
+			"trigger": "IS NOT NULL",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Value is not NULL"
+		},
+		{
+			"trigger": "IS NULL",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Value is NULL"
+		},
+		{
+			"trigger": "ITERATE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Continue with the next iteration of a loop"
+		},
+		{
+			"trigger": "JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Join tables"
+		},
+		{
+			"trigger": "KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Index or key definition"
+		},
+		{
+			"trigger": "KEYS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Indexes of a table"
+		},
+		{
+			"trigger": "KILL",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Terminate a connection or its running statement"
+		},
+		{
+			"trigger": "LAST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Last row or position"
+		},
+		{
+			"trigger": "LEADING",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Trim the start"
+		},
+		{
+			"trigger": "LEAVE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Exit a labeled block or loop"
+		},
+		{
+			"trigger": "LEFT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Left outer join"
+		},
+		{
+			"trigger": "LEFT JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keep all rows of the left table"
+		},
+		{
+			"trigger": "LEFT OUTER JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keep all rows of the left table"
+		},
+		{
+			"trigger": "LIKE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Match a wildcard pattern"
+		},
+		{
+			"trigger": "LIMIT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Restrict the number of rows"
+		},
+		{
+			"trigger": "LOAD DATA",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Import rows from a text file"
+		},
+		{
+			"trigger": "LOAD INDEX INTO CACHE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Preload MyISAM indexes into the key cache"
+		},
+		{
+			"trigger": "LOAD XML",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Import rows from an XML file"
+		},
+		{
+			"trigger": "LOCAL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Session scope, client side file or no binary logging"
+		},
+		{
+			"trigger": "LOCK IN SHARE MODE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Lock selected rows in shared mode"
+		},
+		{
+			"trigger": "LOCK INSTANCE FOR BACKUP",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Block operations which would spoil an online backup"
+		},
+		{
+			"trigger": "LOCK TABLES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Lock tables for the session"
+		},
+		{
+			"trigger": "LOOP",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Loop until left explicitly"
+		},
+		{
+			"trigger": "LOW_PRIORITY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Wait until no one reads the table"
+		},
+		{
+			"trigger": "MEMBER OF",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Value is an element of a JSON array"
+		},
+		{
+			"trigger": "MEMORY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Memory storage or memory usage"
+		},
+		{
+			"trigger": "MINUS",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Oracle mode spelling of EXCEPT"
+		},
+		{
+			"trigger": "MOD",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Remainder of a division"
+		},
+		{
+			"trigger": "MODIFY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Redefine a column"
+		},
+		{
+			"trigger": "NAMES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Character set of the connection, as in SET NAMES"
+		},
+		{
+			"trigger": "NATURAL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Join on equally named columns"
+		},
+		{
+			"trigger": "NATURAL JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Join on all equally named columns"
+		},
+		{
+			"trigger": "NATURAL LEFT JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Outer join on equally named columns, keeping the left"
+		},
+		{
+			"trigger": "NATURAL RIGHT JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Outer join on equally named columns, keeping the right"
+		},
+		{
+			"trigger": "NEVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Never expires or happens"
+		},
+		{
+			"trigger": "NEXT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Following row or value"
+		},
+		{
+			"trigger": "NO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Negate an option"
+		},
+		{
+			"trigger": "NONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "No lock, no role or nothing"
+		},
+		{
+			"trigger": "NOT",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Logical negation"
+		},
+		{
+			"trigger": "NOT EXISTS",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "True if the subquery returns no rows"
+		},
+		{
+			"trigger": "NOT IN",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Value is none of a list or subquery"
+		},
+		{
+			"trigger": "NOT LIKE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Value does not match the pattern"
+		},
+		{
+			"trigger": "NOT NULL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Column must have a value"
+		},
+		{
+			"trigger": "NOWAIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Fail instead of waiting for a lock"
+		},
+		{
+			"trigger": "NULLS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "NULL handling words"
+		},
+		{
+			"trigger": "OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of the named element"
+		},
+		{
+			"trigger": "OFFSET",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Skip leading rows"
+		},
+		{
+			"trigger": "ON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Join condition or target object"
+		},
+		{
+			"trigger": "ON DELETE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Action when a referenced row is deleted"
+		},
+		{
+			"trigger": "ON DUPLICATE KEY UPDATE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Update the row on a unique key conflict"
+		},
+		{
+			"trigger": "ON UPDATE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Action on update of a referenced row or of the row itself"
+		},
+		{
+			"trigger": "ONLINE",
+			"kind": ["keyword", "m", "Modifier"],
+			"annotation": "MariaDB",
+			"details": "Run without blocking other sessions"
+		},
+		{
+			"trigger": "ONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Restrict to the named behavior"
+		},
+		{
+			"trigger": "OPEN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Open a cursor or handler"
+		},
+		{
+			"trigger": "OPTIMIZE TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Defragment tables and refresh statistics"
+		},
+		{
+			"trigger": "OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Option word of grants and views"
+		},
+		{
+			"trigger": "OR",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Logical disjunction"
+		},
+		{
+			"trigger": "OR REPLACE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Replace an existing object"
+		},
+		{
+			"trigger": "ORDER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Part of ORDER BY"
+		},
+		{
+			"trigger": "ORDER BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Sort rows"
+		},
+		{
+			"trigger": "ORDINALITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number rows of JSON_TABLE"
+		},
+		{
+			"trigger": "OUTER",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Optional word of outer joins"
+		},
+		{
+			"trigger": "PARTITION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Restrict to partitions or define partitioning"
+		},
+		{
+			"trigger": "PARTITION BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Divide rows into partitions"
+		},
+		{
+			"trigger": "PARTITIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Number or list of partitions"
+		},
+		{
+			"trigger": "PERIOD",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Time period of a temporal table"
+		},
+		{
+			"trigger": "PERIOD FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Define a time period"
+		},
+		{
+			"trigger": "PERSIST",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Set and persist a global variable"
+		},
+		{
+			"trigger": "PERSIST_ONLY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Persist a variable without changing its value"
+		},
+		{
+			"trigger": "PERSISTENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Stored generated column or persistent statistics"
+		},
+		{
+			"trigger": "plugin",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "mysql",
+			"details": "Installed plugins"
+		},
+		{
+			"trigger": "PORTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Change only a portion of a time period"
+		},
+		{
+			"trigger": "PREPARE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Create a prepared statement from a string"
+		},
+		{
+			"trigger": "PREV",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Previous row of a HANDLER"
+		},
+		{
+			"trigger": "PRIMARY KEY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Unique, not null row identifier"
+		},
+		{
+			"trigger": "PRIVILEGES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Privileges of accounts, or reload of grant tables"
+		},
+		{
+			"trigger": "PROCEDURE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Stored procedure"
+		},
+		{
+			"trigger": "PURGE BINARY LOGS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Delete old binary log files"
+		},
+		{
+			"trigger": "RECURSIVE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Common table expression referencing itself"
+		},
+		{
+			"trigger": "REFERENCES",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Referenced table and columns of a foreign key"
+		},
+		{
+			"trigger": "REGEXP",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Match a regular expression"
+		},
+		{
+			"trigger": "RELEASE SAVEPOINT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Forget a savepoint, keeping the changes"
+		},
+		{
+			"trigger": "RENAME",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rename an object or element"
+		},
+		{
+			"trigger": "RENAME TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Rename tables"
+		},
+		{
+			"trigger": "RENAME USER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Rename accounts"
+		},
+		{
+			"trigger": "REPAIR TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Repair corrupted tables"
+		},
+		{
+			"trigger": "REPEAT",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Loop until a condition is true"
+		},
+		{
+			"trigger": "REPLACE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Insert rows, deleting those with duplicate keys first"
+		},
+		{
+			"trigger": "REPLICA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replica server"
+		},
+		{
+			"trigger": "REPLICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replication of data"
+		},
+		{
+			"trigger": "RESET",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Clear server state such as binary logs or persisted variables"
+		},
+		{
+			"trigger": "RESET BINARY LOGS AND GTIDS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Delete binary logs and the GTID history"
+		},
+		{
+			"trigger": "RESET MASTER",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Delete binary logs"
+		},
+		{
+			"trigger": "RESET PERSIST",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Remove persisted system variables"
+		},
+		{
+			"trigger": "RESET REPLICA",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Forget the replication position"
+		},
+		{
+			"trigger": "RESIGNAL",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Pass on or change the handled condition"
+		},
+		{
+			"trigger": "RESOURCE GROUP",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Threads sharing CPU resources"
+		},
+		{
+			"trigger": "RESTART",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Restart the server"
+		},
+		{
+			"trigger": "RESTRICT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Refuse dependent changes, or stop recursion cycles"
+		},
+		{
+			"trigger": "RETURN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Return the value of a stored function"
+		},
+		{
+			"trigger": "RETURNING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Return affected rows or choose a result type"
+		},
+		{
+			"trigger": "REVERSE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"annotation": "MariaDB",
+			"details": "Count a FOR range downwards"
+		},
+		{
+			"trigger": "REVOKE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Take privileges or roles from accounts"
+		},
+		{
+			"trigger": "RIGHT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Right outer join"
+		},
+		{
+			"trigger": "RIGHT JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keep all rows of the right table"
+		},
+		{
+			"trigger": "RIGHT OUTER JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keep all rows of the right table"
+		},
+		{
+			"trigger": "RLIKE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Match a regular expression"
+		},
+		{
+			"trigger": "ROLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Named set of privileges"
+		},
+		{
+			"trigger": "ROLLBACK",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Undo the changes of the transaction"
+		},
+		{
+			"trigger": "ROLLBACK TO SAVEPOINT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Undo changes made after a savepoint"
+		},
+		{
+			"trigger": "ROW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Row constructor, row type or row unit of frames"
+		},
+		{
+			"trigger": "ROWS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Row count unit of frames, limits and replication"
+		},
+		{
+			"trigger": "SAVEPOINT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Set a named point within the transaction"
+		},
+		{
+			"trigger": "SCHEMA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Synonym of DATABASE"
+		},
+		{
+			"trigger": "SCHEMAS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Synonym of DATABASES"
+		},
+		{
+			"trigger": "SELECT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Query rows"
+		},
+		{
+			"trigger": "SESSION",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Scope of the current connection"
+		},
+		{
+			"trigger": "SET",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Assign variables or session settings"
+		},
+		{
+			"trigger": "SET CHARACTER SET",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Set the character set of client and results"
+		},
+		{
+			"trigger": "SET DEFAULT ROLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Set the roles activated at login"
+		},
+		{
+			"trigger": "SET NAMES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Set the character sets of the client connection"
+		},
+		{
+			"trigger": "SET PASSWORD",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change the password of an account"
+		},
+		{
+			"trigger": "SET RESOURCE GROUP",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Assign threads to a resource group"
+		},
+		{
+			"trigger": "SET ROLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change the active roles of the session"
+		},
+		{
+			"trigger": "SET STATEMENT",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Set variables for one statement only"
+		},
+		{
+			"trigger": "SET TRANSACTION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Set isolation level or access mode"
+		},
+		{
+			"trigger": "SHOW",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Display server, database or object information"
+		},
+		{
+			"trigger": "SHOW BINARY LOG STATUS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show the current binary log position"
+		},
+		{
+			"trigger": "SHOW BINARY LOGS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List binary log files"
+		},
+		{
+			"trigger": "SHOW BINLOG EVENTS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List events of a binary log"
+		},
+		{
+			"trigger": "SHOW CHARACTER SET",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List available character sets"
+		},
+		{
+			"trigger": "SHOW COLLATION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List available collations"
+		},
+		{
+			"trigger": "SHOW COLUMNS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List columns of a table"
+		},
+		{
+			"trigger": "SHOW CREATE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show the statement which creates an object"
+		},
+		{
+			"trigger": "SHOW CREATE TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show the CREATE TABLE statement of a table"
+		},
+		{
+			"trigger": "SHOW DATABASES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List databases"
+		},
+		{
+			"trigger": "SHOW ENGINE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show status of a storage engine"
+		},
+		{
+			"trigger": "SHOW ENGINES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List storage engines"
+		},
+		{
+			"trigger": "SHOW ERRORS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List errors of the last statement"
+		},
+		{
+			"trigger": "SHOW EVENTS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List scheduled events"
+		},
+		{
+			"trigger": "SHOW FUNCTION STATUS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List stored functions"
+		},
+		{
+			"trigger": "SHOW GRANTS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List privileges of an account"
+		},
+		{
+			"trigger": "SHOW INDEX",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List indexes of a table"
+		},
+		{
+			"trigger": "SHOW OPEN TABLES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List tables open in the table cache"
+		},
+		{
+			"trigger": "SHOW PLUGINS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List server plugins"
+		},
+		{
+			"trigger": "SHOW PRIVILEGES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List privileges the server supports"
+		},
+		{
+			"trigger": "SHOW PROCEDURE STATUS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List stored procedures"
+		},
+		{
+			"trigger": "SHOW PROCESSLIST",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List running threads"
+		},
+		{
+			"trigger": "SHOW PROFILE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show resource usage of a statement"
+		},
+		{
+			"trigger": "SHOW PROFILES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List profiled statements"
+		},
+		{
+			"trigger": "SHOW RELAYLOG EVENTS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List events of a relay log"
+		},
+		{
+			"trigger": "SHOW REPLICA STATUS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show state of the replication threads"
+		},
+		{
+			"trigger": "SHOW REPLICAS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List registered replicas"
+		},
+		{
+			"trigger": "SHOW STATUS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List server status variables"
+		},
+		{
+			"trigger": "SHOW TABLE STATUS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Show details of the tables of a database"
+		},
+		{
+			"trigger": "SHOW TABLES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List tables of a database"
+		},
+		{
+			"trigger": "SHOW TRIGGERS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List triggers"
+		},
+		{
+			"trigger": "SHOW VARIABLES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List system variables"
+		},
+		{
+			"trigger": "SHOW WARNINGS",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List warnings of the last statement"
+		},
+		{
+			"trigger": "SHUTDOWN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Stop the server"
+		},
+		{
+			"trigger": "SIGNAL",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Raise a condition or error"
+		},
+		{
+			"trigger": "SIGNAL SQLSTATE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Raise an error with a SQLSTATE value"
+		},
+		{
+			"trigger": "SLAVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Old name of REPLICA"
+		},
+		{
+			"trigger": "SOME",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Synonym of ANY"
+		},
+		{
+			"trigger": "SONAME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Library file of a plugin or loadable function"
+		},
+		{
+			"trigger": "SOUNDS LIKE",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Compare the soundex codes of two strings"
+		},
+		{
+			"trigger": "SPATIAL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Index for geometry values"
+		},
+		{
+			"trigger": "SQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of routine characteristics"
+		},
+		{
+			"trigger": "SSL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require TLS"
+		},
+		{
+			"trigger": "START ALL SLAVES",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Start all replication connections"
+		},
+		{
+			"trigger": "START GROUP_REPLICATION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Start group replication"
+		},
+		{
+			"trigger": "START REPLICA",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Start the replication threads"
+		},
+		{
+			"trigger": "START SLAVE",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Start the replication threads"
+		},
+		{
+			"trigger": "START TRANSACTION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Begin a new transaction"
+		},
+		{
+			"trigger": "STOP ALL SLAVES",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Stop all replication connections"
+		},
+		{
+			"trigger": "STOP GROUP_REPLICATION",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Stop group replication"
+		},
+		{
+			"trigger": "STOP REPLICA",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Stop the replication threads"
+		},
+		{
+			"trigger": "STOP SLAVE",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Stop the replication threads"
+		},
+		{
+			"trigger": "STRAIGHT_JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Join in the order the tables are written"
+		},
+		{
+			"trigger": "SYSTEM_TIME",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "History period of system versioned tables"
+		},
+		{
+			"trigger": "TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Return all rows and columns of a table"
+		},
+		{
+			"trigger": "TABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Several tables"
+		},
+		{
+			"trigger": "TEMPORARY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Object exists for the session only"
+		},
+		{
+			"trigger": "THEN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Branch of IF or CASE"
+		},
+		{
+			"trigger": "TO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "New name or grantee"
+		},
+		{
+			"trigger": "TRAILING",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Trim the end"
+		},
+		{
+			"trigger": "TRANSACTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Transaction characteristics or object"
+		},
+		{
+			"trigger": "TRIGGER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Statement run on table changes"
+		},
+		{
+			"trigger": "TRUNCATE TABLE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Delete all rows by recreating the table"
+		},
+		{
+			"trigger": "UNINSTALL COMPONENT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Unload server components"
+		},
+		{
+			"trigger": "UNINSTALL PLUGIN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Unload a server plugin"
+		},
+		{
+			"trigger": "UNINSTALL SONAME",
+			"kind": ["keyword", "s", "Statement"],
+			"annotation": "MariaDB",
+			"details": "Unload all plugins of a library"
+		},
+		{
+			"trigger": "UNION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Combine query results, removing duplicates"
+		},
+		{
+			"trigger": "UNION ALL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Combine query results, keeping duplicates"
+		},
+		{
+			"trigger": "UNIQUE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "No duplicate values"
+		},
+		{
+			"trigger": "UNIQUE KEY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Index without duplicate values"
+		},
+		{
+			"trigger": "UNLOCK INSTANCE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Release the backup lock of the instance"
+		},
+		{
+			"trigger": "UNLOCK TABLES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Release table locks of the session"
+		},
+		{
+			"trigger": "UNTIL",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "End condition of REPEAT"
+		},
+		{
+			"trigger": "UPDATE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Change column values of rows"
+		},
+		{
+			"trigger": "USE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Select the default database"
+		},
+		{
+			"trigger": "USER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Account or current user"
+		},
+		{
+			"trigger": "USING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Join columns, index method or conversion character set"
+		},
+		{
+			"trigger": "VALUES",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Construct rows, as a query or row source of INSERT"
+		},
+		{
+			"trigger": "VIEW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Stored query"
+		},
+		{
+			"trigger": "WAIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Wait at most the given seconds for a lock"
+		},
+		{
+			"trigger": "WHEN",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Condition branch of CASE"
+		},
+		{
+			"trigger": "WHERE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Filter rows"
+		},
+		{
+			"trigger": "WHILE",
+			"kind": ["keyword", "f", "Control Flow"],
+			"details": "Loop while a condition is true"
+		},
+		{
+			"trigger": "WINDOW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Name window specifications"
+		},
+		{
+			"trigger": "WITH",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Name subqueries as common table expressions"
+		},
+		{
+			"trigger": "WITH ROLLUP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Add super-aggregate rows to GROUP BY"
+		},
+		{
+			"trigger": "WITHOUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Exclude a feature"
+		},
+		{
+			"trigger": "WORK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Optional word of COMMIT and ROLLBACK"
+		},
+		{
+			"trigger": "XA",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Manage an XA (two phase commit) transaction"
+		},
+		{
+			"trigger": "XA BEGIN",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Start an XA transaction"
+		},
+		{
+			"trigger": "XA COMMIT",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Commit a prepared XA transaction"
+		},
+		{
+			"trigger": "XA END",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "End the work of an XA transaction"
+		},
+		{
+			"trigger": "XA PREPARE",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Prepare an XA transaction for commit"
+		},
+		{
+			"trigger": "XA RECOVER",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "List prepared XA transactions"
+		},
+		{
+			"trigger": "XA ROLLBACK",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Roll back an XA transaction"
+		},
+		{
+			"trigger": "XA START",
+			"kind": ["keyword", "s", "Statement"],
+			"details": "Start an XA transaction"
+		},
+		{
+			"trigger": "XOR",
+			"kind": ["keyword", "o", "Operator"],
+			"details": "Logical exclusive or"
+		}
+	]
+}

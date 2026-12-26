@@ -1,0 +1,54 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "REGEXP_COUNT",
+			"contents": "REGEXP_COUNT(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "regexp",
+			"details": "number of matches ([, start [, flags]])"
+		},
+		{
+			"trigger": "REGEXP_INSTR",
+			"contents": "REGEXP_INSTR(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "regexp",
+			"details": "position of a match ([, start, occurrence, option, flags, group])"
+		},
+		{
+			"trigger": "REGEXP_LIKE",
+			"contents": "REGEXP_LIKE(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "regexp",
+			"details": "true if the pattern matches ([, flags])"
+		},
+		{
+			"trigger": "REGEXP_MATCHES",
+			"contents": "REGEXP_MATCHES(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "regexp",
+			"details": "table of captured substrings ([, flags])"
+		},
+		{
+			"trigger": "REGEXP_REPLACE",
+			"contents": "REGEXP_REPLACE(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "regexp",
+			"details": "replace matches ([, replacement, start, occurrence, flags])"
+		},
+		{
+			"trigger": "REGEXP_SPLIT_TO_TABLE",
+			"contents": "REGEXP_SPLIT_TO_TABLE(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "regexp",
+			"details": "table of parts split at matches ([, flags])"
+		},
+		{
+			"trigger": "REGEXP_SUBSTR",
+			"contents": "REGEXP_SUBSTR(${1:string}, ${2:pattern})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "regexp",
+			"details": "matched substring ([, start, occurrence, flags, group])"
+		}
+	]
+}

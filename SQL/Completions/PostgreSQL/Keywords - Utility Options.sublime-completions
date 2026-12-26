@@ -1,0 +1,310 @@
+{
+	"scope": "source.sql.psql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.psql & (meta.statement.maintenance | meta.statement.explain | meta.statement.copy | meta.statement.wait | meta.statement.lock) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACCESS EXCLUSIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "lock blocking every access"
+		},
+		{
+			"trigger": "ACCESS SHARE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "weakest table lock, of SELECT"
+		},
+		{
+			"trigger": "ANALYZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "run the statement, or update statistics"
+		},
+		{
+			"trigger": "BUFFER_USAGE_LIMIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "size of the buffer access ring"
+		},
+		{
+			"trigger": "BUFFERS",
+			"kind": ["variable", "o", "Option"],
+			"details": "report buffer usage"
+		},
+		{
+			"trigger": "COSTS",
+			"kind": ["variable", "o", "Option"],
+			"details": "report estimated costs"
+		},
+		{
+			"trigger": "CSV",
+			"kind": ["variable", "o", "Option"],
+			"details": "comma separated values"
+		},
+		{
+			"trigger": "DELIMITERS",
+			"kind": ["variable", "o", "Option"],
+			"details": "column separator (old syntax)"
+		},
+		{
+			"trigger": "DISABLE_PAGE_SKIPPING",
+			"kind": ["variable", "o", "Option"],
+			"details": "vacuum all pages"
+		},
+		{
+			"trigger": "EXCLUSIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "lock allowing only readers"
+		},
+		{
+			"trigger": "FAST",
+			"kind": ["variable", "o", "Option"],
+			"details": "immediate checkpoint mode"
+		},
+		{
+			"trigger": "FLUSH_UNLOGGED",
+			"kind": ["variable", "o", "Option"],
+			"details": "also flush unlogged buffers"
+		},
+		{
+			"trigger": "FORCE NOT NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "old spelling of FORCE_NOT_NULL"
+		},
+		{
+			"trigger": "FORCE NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "old spelling of FORCE_NULL"
+		},
+		{
+			"trigger": "FORCE QUOTE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "old spelling of FORCE_QUOTE"
+		},
+		{
+			"trigger": "FORCE_ARRAY",
+			"kind": ["variable", "o", "Option"],
+			"details": "wrap JSON output in an array"
+		},
+		{
+			"trigger": "FORCE_NOT_NULL",
+			"kind": ["variable", "o", "Option"],
+			"details": "columns never read as NULL"
+		},
+		{
+			"trigger": "FORCE_NULL",
+			"kind": ["variable", "o", "Option"],
+			"details": "columns read as NULL even if quoted"
+		},
+		{
+			"trigger": "FORCE_QUOTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "columns always quoted on output"
+		},
+		{
+			"trigger": "FORMAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "output or file format"
+		},
+		{
+			"trigger": "FREEZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "freeze tuples aggressively"
+		},
+		{
+			"trigger": "FREEZE ON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "load rows already frozen"
+		},
+		{
+			"trigger": "FULL",
+			"kind": ["variable", "o", "Option"],
+			"details": "compact the whole table (VACUUM FULL)"
+		},
+		{
+			"trigger": "GENERIC_PLAN",
+			"kind": ["variable", "o", "Option"],
+			"details": "plan with parameter placeholders"
+		},
+		{
+			"trigger": "HEADER",
+			"kind": ["variable", "o", "Option"],
+			"details": "file has a header line"
+		},
+		{
+			"trigger": "ignore",
+			"kind": ["variable", "o", "Option"],
+			"details": "ON_ERROR: skip invalid rows"
+		},
+		{
+			"trigger": "INDEX_CLEANUP",
+			"kind": ["variable", "o", "Option"],
+			"details": "vacuum indexes: AUTO, ON or OFF"
+		},
+		{
+			"trigger": "IO",
+			"kind": ["variable", "o", "Option"],
+			"details": "report asynchronous I/O usage"
+		},
+		{
+			"trigger": "LOG_VERBOSITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "amount of messages"
+		},
+		{
+			"trigger": "MATCH",
+			"kind": ["variable", "o", "Option"],
+			"details": "HEADER MATCH: column names have to match"
+		},
+		{
+			"trigger": "MEMORY",
+			"kind": ["variable", "o", "Option"],
+			"details": "report planner memory usage"
+		},
+		{
+			"trigger": "MODE",
+			"kind": ["variable", "o", "Option"],
+			"details": "LOCK ... IN mode MODE, or WAIT mode"
+		},
+		{
+			"trigger": "NO_THROW",
+			"kind": ["variable", "o", "Option"],
+			"details": "return a status instead of an error"
+		},
+		{
+			"trigger": "ON_ERROR",
+			"kind": ["variable", "o", "Option"],
+			"details": "reaction to invalid input: stop or ignore"
+		},
+		{
+			"trigger": "ONLY_DATABASE_STATS",
+			"kind": ["variable", "o", "Option"],
+			"details": "only update database-wide statistics"
+		},
+		{
+			"trigger": "primary_flush",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "wait until flushed on the primary"
+		},
+		{
+			"trigger": "PROCESS_MAIN",
+			"kind": ["variable", "o", "Option"],
+			"details": "process the main relation"
+		},
+		{
+			"trigger": "PROCESS_TOAST",
+			"kind": ["variable", "o", "Option"],
+			"details": "process the TOAST table"
+		},
+		{
+			"trigger": "PROGRAM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read from or write to a command"
+		},
+		{
+			"trigger": "QUOTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "quoting character of CSV"
+		},
+		{
+			"trigger": "REJECT_LIMIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum number of ignored rows"
+		},
+		{
+			"trigger": "ROW EXCLUSIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "table lock of data changes"
+		},
+		{
+			"trigger": "ROW SHARE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "table lock of SELECT FOR UPDATE"
+		},
+		{
+			"trigger": "SERIALIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "measure the output conversion"
+		},
+		{
+			"trigger": "SETTINGS",
+			"kind": ["variable", "o", "Option"],
+			"details": "report modified planner settings"
+		},
+		{
+			"trigger": "silent",
+			"kind": ["variable", "o", "Option"],
+			"details": "LOG_VERBOSITY: no messages"
+		},
+		{
+			"trigger": "SKIP_DATABASE_STATS",
+			"kind": ["variable", "o", "Option"],
+			"details": "do not update database-wide statistics"
+		},
+		{
+			"trigger": "SKIP_LOCKED",
+			"kind": ["variable", "o", "Option"],
+			"details": "skip relations which cannot be locked"
+		},
+		{
+			"trigger": "SPREAD",
+			"kind": ["variable", "o", "Option"],
+			"details": "checkpoint spread over time"
+		},
+		{
+			"trigger": "standby_flush",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "wait until flushed on the standby"
+		},
+		{
+			"trigger": "standby_replay",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "wait until replayed on the standby"
+		},
+		{
+			"trigger": "standby_write",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "wait until written on the standby"
+		},
+		{
+			"trigger": "STDIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "data from the client"
+		},
+		{
+			"trigger": "STDOUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "data to the client"
+		},
+		{
+			"trigger": "stop",
+			"kind": ["variable", "o", "Option"],
+			"details": "ON_ERROR: stop at invalid input"
+		},
+		{
+			"trigger": "SUMMARY",
+			"kind": ["variable", "o", "Option"],
+			"details": "report summary lines"
+		},
+		{
+			"trigger": "TIMEOUT",
+			"kind": ["variable", "o", "Option"],
+			"details": "how long to wait"
+		},
+		{
+			"trigger": "TIMING",
+			"kind": ["variable", "o", "Option"],
+			"details": "report actual timings"
+		},
+		{
+			"trigger": "VERBOSE",
+			"kind": ["variable", "o", "Option"],
+			"details": "report progress details"
+		},
+		{
+			"trigger": "WAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "report WAL usage"
+		},
+		{
+			"trigger": "YAML",
+			"kind": ["variable", "o", "Option"],
+			"details": "YAML output format"
+		}
+	]
+}

@@ -1,0 +1,251 @@
+{
+	"scope": "source.sql.ansi & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.declare | meta.statement.grant | meta.statement.revoke | meta.function-call.arguments | meta.function.parameters | meta.function.return-value | meta.function.body) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "BIGINT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Large integer"
+		},
+		{
+			"trigger": "BINARY",
+			"contents": "BINARY(${1:16})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Fixed length binary string"
+		},
+		{
+			"trigger": "BINARY LARGE OBJECT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Large binary string (BLOB)"
+		},
+		{
+			"trigger": "BINARY VARYING",
+			"contents": "BINARY VARYING(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Variable length binary string"
+		},
+		{
+			"trigger": "BLOB",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Binary large object"
+		},
+		{
+			"trigger": "BOOLEAN",
+			"kind": ["type", "t", "Data Type"],
+			"details": "TRUE, FALSE or unknown"
+		},
+		{
+			"trigger": "CHAR",
+			"contents": "CHAR(${1:10})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Fixed length character string"
+		},
+		{
+			"trigger": "CHAR LARGE OBJECT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Large character string (CLOB)"
+		},
+		{
+			"trigger": "CHAR VARYING",
+			"contents": "CHAR VARYING(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Variable length character string"
+		},
+		{
+			"trigger": "CHARACTER",
+			"contents": "CHARACTER(${1:10})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Fixed length character string"
+		},
+		{
+			"trigger": "CHARACTER LARGE OBJECT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Large character string (CLOB)"
+		},
+		{
+			"trigger": "CHARACTER SET",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Character set of a string type"
+		},
+		{
+			"trigger": "CHARACTER VARYING",
+			"contents": "CHARACTER VARYING(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Variable length character string"
+		},
+		{
+			"trigger": "CLOB",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Character large object"
+		},
+		{
+			"trigger": "COLLATE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Collation of a column"
+		},
+		{
+			"trigger": "DEC",
+			"contents": "DEC(${1:10}, ${2:2})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Exact number"
+		},
+		{
+			"trigger": "DECFLOAT",
+			"contents": "DECFLOAT(${1:34})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Decimal floating point number"
+		},
+		{
+			"trigger": "DECIMAL",
+			"contents": "DECIMAL(${1:10}, ${2:2})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Exact number with at least the given precision"
+		},
+		{
+			"trigger": "DESCRIPTOR",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Descriptor parameter of a table function"
+		},
+		{
+			"trigger": "DOUBLE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "DOUBLE PRECISION"
+		},
+		{
+			"trigger": "DOUBLE PRECISION",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Double precision floating point number"
+		},
+		{
+			"trigger": "FLOAT",
+			"contents": "FLOAT(${1:53})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Floating point number of a given precision"
+		},
+		{
+			"trigger": "INT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Integer"
+		},
+		{
+			"trigger": "INTEGER",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Integer"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["type", "t", "Data Type"],
+			"details": "JSON value"
+		},
+		{
+			"trigger": "LARGE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "CHARACTER or BINARY LARGE OBJECT"
+		},
+		{
+			"trigger": "LARGE OBJECT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Large character or binary string"
+		},
+		{
+			"trigger": "NATIONAL",
+			"kind": ["type", "t", "Data Type"],
+			"details": "NATIONAL CHARACTER"
+		},
+		{
+			"trigger": "NATIONAL CHARACTER",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Fixed length national character string"
+		},
+		{
+			"trigger": "NATIONAL CHARACTER LARGE OBJECT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Large national character string"
+		},
+		{
+			"trigger": "NATIONAL CHARACTER VARYING",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Variable length national character string"
+		},
+		{
+			"trigger": "NCHAR",
+			"contents": "NCHAR(${1:10})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Fixed length national character string"
+		},
+		{
+			"trigger": "NCHAR LARGE OBJECT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Large national character string"
+		},
+		{
+			"trigger": "NCHAR VARYING",
+			"contents": "NCHAR VARYING(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Variable length national character string"
+		},
+		{
+			"trigger": "NCLOB",
+			"kind": ["type", "t", "Data Type"],
+			"details": "National character large object"
+		},
+		{
+			"trigger": "NUMERIC",
+			"contents": "NUMERIC(${1:10}, ${2:2})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Exact number with the given precision"
+		},
+		{
+			"trigger": "PRECISION",
+			"kind": ["type", "t", "Data Type"],
+			"details": "DOUBLE PRECISION"
+		},
+		{
+			"trigger": "REAL",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Single precision floating point number"
+		},
+		{
+			"trigger": "REF",
+			"contents": "REF(${1:type})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Reference to a row of a typed table"
+		},
+		{
+			"trigger": "SMALLINT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Small integer"
+		},
+		{
+			"trigger": "VARBINARY",
+			"contents": "VARBINARY(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Variable length binary string"
+		},
+		{
+			"trigger": "VARCHAR",
+			"contents": "VARCHAR(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Variable length character string"
+		},
+		{
+			"trigger": "VARYING",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Variable length"
+		},
+		{
+			"trigger": "WITH TIME ZONE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Datetime with time zone displacement"
+		},
+		{
+			"trigger": "WITHOUT TIME ZONE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Datetime without time zone"
+		},
+		{
+			"trigger": "XML",
+			"kind": ["type", "t", "Data Type"],
+			"details": "XML value (SQL/XML)"
+		}
+	]
+}

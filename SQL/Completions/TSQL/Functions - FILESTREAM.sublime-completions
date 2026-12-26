@@ -1,0 +1,33 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "FILETABLEROOTPATH",
+			"contents": "FILETABLEROOTPATH()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "filestream",
+			"details": "root UNC path of a FileTable ([name])"
+		},
+		{
+			"trigger": "GETFILENAMESPACEPATH",
+			"contents": "GETFILENAMESPACEPATH()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "filestream",
+			"details": "UNC path of a FileTable row"
+		},
+		{
+			"trigger": "GETPATHLOCATOR",
+			"contents": "GETPATHLOCATOR(${1:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "filestream",
+			"details": "hierarchyid of a FileTable path"
+		},
+		{
+			"trigger": "PATHNAME",
+			"contents": "PATHNAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "filestream",
+			"details": "path of a FILESTREAM value (method)"
+		}
+	]
+}

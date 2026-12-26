@@ -1,0 +1,39 @@
+{
+	// words behind the opening brace of ODBC escapes
+	"scope": "source.sql & (meta.braces) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "d",
+			"contents": "d '${1:2000-01-01}'$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "ODBC",
+			"details": "ODBC date literal {d 'YYYY-MM-DD'}"
+		},
+		{
+			"trigger": "fn",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "ODBC",
+			"details": "ODBC scalar function escape {fn name()}"
+		},
+		{
+			"trigger": "OJ",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "ODBC",
+			"details": "ODBC outer join escape {OJ ...}"
+		},
+		{
+			"trigger": "t",
+			"contents": "t '${1:00:00:00}'$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "ODBC",
+			"details": "ODBC time literal {t 'HH:MM:SS'}"
+		},
+		{
+			"trigger": "ts",
+			"contents": "ts '${1:2000-01-01 00:00:00}'$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "ODBC",
+			"details": "ODBC timestamp literal {ts 'YYYY-MM-DD HH:MM:SS'}"
+		}
+	]
+}

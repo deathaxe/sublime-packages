@@ -1,0 +1,61 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "JSON",
+			"contents": "JSON(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON value parsed from a string"
+		},
+		{
+			"trigger": "JSON_ARRAY",
+			"contents": "JSON_ARRAY(${1:values})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON array of values or of a query"
+		},
+		{
+			"trigger": "JSON_EXISTS",
+			"contents": "JSON_EXISTS(${1:json}, '${2:\\$.path}')$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Whether a path matches in a JSON value"
+		},
+		{
+			"trigger": "JSON_OBJECT",
+			"contents": "JSON_OBJECT(KEY ${1:key} VALUE ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON object of key/value pairs"
+		},
+		{
+			"trigger": "JSON_QUERY",
+			"contents": "JSON_QUERY(${1:json}, '${2:\\$.path}')$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON object or array found by a path"
+		},
+		{
+			"trigger": "JSON_SCALAR",
+			"contents": "JSON_SCALAR(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON scalar of an SQL value"
+		},
+		{
+			"trigger": "JSON_SERIALIZE",
+			"contents": "JSON_SERIALIZE(${1:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "String of a JSON value"
+		},
+		{
+			"trigger": "JSON_VALUE",
+			"contents": "JSON_VALUE(${1:json}, '${2:\\$.path}' RETURNING ${3:VARCHAR(100)})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Scalar found by a path as SQL value"
+		}
+	]
+}

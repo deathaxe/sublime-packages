@@ -1,0 +1,179 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.create | meta.statement.alter | meta.statement.set | meta.statement.show) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ARCHIVE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Compressed, insert only storage"
+		},
+		{
+			"trigger": "Aria",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Crash safe successor of MyISAM"
+		},
+		{
+			"trigger": "BLACKHOLE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Discards all data"
+		},
+		{
+			"trigger": "ColumnStore",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Columnar analytics engine"
+		},
+		{
+			"trigger": "CONNECT",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Access to external data sources"
+		},
+		{
+			"trigger": "CSV",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Comma separated value files"
+		},
+		{
+			"trigger": "DuckDB",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Columnar analytics engine"
+		},
+		{
+			"trigger": "EXAMPLE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MySQL",
+			"details": "Stub engine for developers"
+		},
+		{
+			"trigger": "FEDERATED",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Access to tables of remote servers"
+		},
+		{
+			"trigger": "FederatedX",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Access to tables of remote servers"
+		},
+		{
+			"trigger": "HEAP",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Synonym of MEMORY"
+		},
+		{
+			"trigger": "InnoDB",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Transactional default engine with row locks"
+		},
+		{
+			"trigger": "MEMORY",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Tables kept in memory"
+		},
+		{
+			"trigger": "MERGE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Union of identical MyISAM tables"
+		},
+		{
+			"trigger": "MRG_MyISAM",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Union of identical MyISAM tables"
+		},
+		{
+			"trigger": "Mroonga",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Full-text search engine"
+		},
+		{
+			"trigger": "MyISAM",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Nontransactional engine with table locks"
+		},
+		{
+			"trigger": "MyRocks",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "LSM tree engine based on RocksDB"
+		},
+		{
+			"trigger": "NDB",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MySQL",
+			"details": "NDB Cluster"
+		},
+		{
+			"trigger": "NDBCLUSTER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MySQL",
+			"details": "NDB Cluster"
+		},
+		{
+			"trigger": "OQGRAPH",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Graph computation engine"
+		},
+		{
+			"trigger": "PERFORMANCE_SCHEMA",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "engine",
+			"details": "Instrumentation tables"
+		},
+		{
+			"trigger": "RAPID",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MySQL",
+			"details": "HeatWave secondary engine"
+		},
+		{
+			"trigger": "ROCKSDB",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "LSM tree engine"
+		},
+		{
+			"trigger": "S3",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Read only tables in S3 storage"
+		},
+		{
+			"trigger": "SEQUENCE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Virtual tables of number sequences"
+		},
+		{
+			"trigger": "SPHINX",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Access to Sphinx full-text indexes"
+		},
+		{
+			"trigger": "SPIDER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Sharding across servers"
+		},
+		{
+			"trigger": "VIDEX",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB",
+			"details": "Virtual engine for index advice"
+		}
+	]
+}

@@ -1,0 +1,538 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "akeys",
+			"contents": "akeys(${1:hstore})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "keys as array"
+		},
+		{
+			"trigger": "armor",
+			"contents": "armor(${1:data})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "ASCII armor of binary data"
+		},
+		{
+			"trigger": "avals",
+			"contents": "avals(${1:hstore})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "values as array"
+		},
+		{
+			"trigger": "connectby",
+			"contents": "connectby(${1:relation}, ${2:key column}, ${3:parent column}, ${4:start with}, ${5:max depth})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "tablefunc",
+			"details": "tree from a parent key"
+		},
+		{
+			"trigger": "crosstab",
+			"contents": "crosstab(${1:source sql})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "tablefunc",
+			"details": "pivot rows into columns; needs AS (column type, ...)"
+		},
+		{
+			"trigger": "crypt",
+			"contents": "crypt(${1:password}, ${2:salt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "password hash"
+		},
+		{
+			"trigger": "daitch_mokotoff",
+			"contents": "daitch_mokotoff(${1:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "fuzzystrmatch",
+			"details": "Daitch-Mokotoff Soundex codes"
+		},
+		{
+			"trigger": "dearmor",
+			"contents": "dearmor(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "binary data of ASCII armor"
+		},
+		{
+			"trigger": "decrypt",
+			"contents": "decrypt(${1:data}, ${2:key}, ${3:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "raw decryption"
+		},
+		{
+			"trigger": "decrypt_iv",
+			"contents": "decrypt_iv(${1:data}, ${2:key}, ${3:iv}, ${4:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "decryption with initialization vector"
+		},
+		{
+			"trigger": "defined",
+			"contents": "defined(${1:hstore}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "whether the key has a non-NULL value"
+		},
+		{
+			"trigger": "delete",
+			"contents": "delete(${1:hstore}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "hstore without the key(s)"
+		},
+		{
+			"trigger": "difference",
+			"contents": "difference(${1:text1}, ${2:text2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "fuzzystrmatch",
+			"details": "matching positions of Soundex codes (0 to 4)"
+		},
+		{
+			"trigger": "digest",
+			"contents": "digest(${1:data}, ${2:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "binary hash: md5, sha1, sha256, ..."
+		},
+		{
+			"trigger": "dmetaphone",
+			"contents": "dmetaphone(${1:source})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "fuzzystrmatch",
+			"details": "primary Double Metaphone code"
+		},
+		{
+			"trigger": "dmetaphone_alt",
+			"contents": "dmetaphone_alt(${1:source})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "fuzzystrmatch",
+			"details": "alternate Double Metaphone code"
+		},
+		{
+			"trigger": "each",
+			"contents": "each(${1:hstore})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "hstore",
+			"details": "keys and values as rows"
+		},
+		{
+			"trigger": "encrypt",
+			"contents": "encrypt(${1:data}, ${2:key}, ${3:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "raw encryption"
+		},
+		{
+			"trigger": "encrypt_iv",
+			"contents": "encrypt_iv(${1:data}, ${2:key}, ${3:iv}, ${4:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "encryption with initialization vector"
+		},
+		{
+			"trigger": "exist",
+			"contents": "exist(${1:hstore}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "whether the key exists"
+		},
+		{
+			"trigger": "fips_mode",
+			"contents": "fips_mode()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "whether OpenSSL runs in FIPS mode"
+		},
+		{
+			"trigger": "gen_random_bytes",
+			"contents": "gen_random_bytes(${1:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "cryptographically strong random bytes"
+		},
+		{
+			"trigger": "gen_salt",
+			"contents": "gen_salt(${1:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "random salt for crypt [, iterations]"
+		},
+		{
+			"trigger": "hmac",
+			"contents": "hmac(${1:data}, ${2:key}, ${3:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "keyed hash"
+		},
+		{
+			"trigger": "hstore",
+			"contents": "hstore(${1:record})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "hstore of a row, of arrays or of a key and a value"
+		},
+		{
+			"trigger": "hstore_to_array",
+			"contents": "hstore_to_array(${1:hstore})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "alternating keys and values as array"
+		},
+		{
+			"trigger": "hstore_to_json",
+			"contents": "hstore_to_json(${1:hstore})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "json with string values"
+		},
+		{
+			"trigger": "hstore_to_json_loose",
+			"contents": "hstore_to_json_loose(${1:hstore})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "json, numbers and booleans unquoted"
+		},
+		{
+			"trigger": "hstore_to_jsonb",
+			"contents": "hstore_to_jsonb(${1:hstore})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "jsonb with string values"
+		},
+		{
+			"trigger": "hstore_to_jsonb_loose",
+			"contents": "hstore_to_jsonb_loose(${1:hstore})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "jsonb, numbers and booleans unquoted"
+		},
+		{
+			"trigger": "hstore_to_matrix",
+			"contents": "hstore_to_matrix(${1:hstore})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "keys and values as 2D array"
+		},
+		{
+			"trigger": "index",
+			"contents": "index(${1:ltree}, ${2:ltree})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ltree",
+			"details": "position of the second path in the first [, offset]"
+		},
+		{
+			"trigger": "lca",
+			"contents": "lca(${1:ltree}, ${2:ltree})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ltree",
+			"details": "longest common ancestor"
+		},
+		{
+			"trigger": "levenshtein",
+			"contents": "levenshtein(${1:source}, ${2:target})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "fuzzystrmatch",
+			"details": "edit distance [, ins, del, sub costs]"
+		},
+		{
+			"trigger": "levenshtein_less_equal",
+			"contents": "levenshtein_less_equal(${1:source}, ${2:target}, ${3:max distance})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "fuzzystrmatch",
+			"details": "edit distance bounded by a maximum"
+		},
+		{
+			"trigger": "ltree2text",
+			"contents": "ltree2text(${1:ltree})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ltree",
+			"details": "convert ltree to text"
+		},
+		{
+			"trigger": "metaphone",
+			"contents": "metaphone(${1:source}, ${2:max length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "fuzzystrmatch",
+			"details": "Metaphone code"
+		},
+		{
+			"trigger": "nlevel",
+			"contents": "nlevel(${1:ltree})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ltree",
+			"details": "number of labels"
+		},
+		{
+			"trigger": "normal_rand",
+			"contents": "normal_rand(${1:count}, ${2:mean}, ${3:stddev})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "tablefunc",
+			"details": "normally distributed random rows"
+		},
+		{
+			"trigger": "pg_stat_statements",
+			"contents": "pg_stat_statements(${1:show text})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "pg_stat_statements",
+			"details": "statistics of executed statements"
+		},
+		{
+			"trigger": "pg_stat_statements_reset",
+			"contents": "pg_stat_statements_reset()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pg_stat_statements",
+			"details": "reset statement statistics [userid, dbid, queryid]"
+		},
+		{
+			"trigger": "pgp_armor_headers",
+			"contents": "pgp_armor_headers(${1:data})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "armor headers as (key, value) rows"
+		},
+		{
+			"trigger": "pgp_key_id",
+			"contents": "pgp_key_id(${1:data})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "key ID of a PGP key or message"
+		},
+		{
+			"trigger": "pgp_pub_decrypt",
+			"contents": "pgp_pub_decrypt(${1:message}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "PGP secret key decryption [, password]"
+		},
+		{
+			"trigger": "pgp_pub_decrypt_bytea",
+			"contents": "pgp_pub_decrypt_bytea(${1:message}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "PGP secret key decryption to bytea"
+		},
+		{
+			"trigger": "pgp_pub_encrypt",
+			"contents": "pgp_pub_encrypt(${1:data}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "PGP public key encryption [, options]"
+		},
+		{
+			"trigger": "pgp_pub_encrypt_bytea",
+			"contents": "pgp_pub_encrypt_bytea(${1:data}, ${2:key})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "PGP public key encryption of bytea"
+		},
+		{
+			"trigger": "pgp_sym_decrypt",
+			"contents": "pgp_sym_decrypt(${1:message}, ${2:password})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "PGP symmetric decryption [, options]"
+		},
+		{
+			"trigger": "pgp_sym_decrypt_bytea",
+			"contents": "pgp_sym_decrypt_bytea(${1:message}, ${2:password})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "PGP symmetric decryption to bytea"
+		},
+		{
+			"trigger": "pgp_sym_encrypt",
+			"contents": "pgp_sym_encrypt(${1:data}, ${2:password})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "PGP symmetric encryption [, options]"
+		},
+		{
+			"trigger": "pgp_sym_encrypt_bytea",
+			"contents": "pgp_sym_encrypt_bytea(${1:data}, ${2:password})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pgcrypto",
+			"details": "PGP symmetric encryption of bytea"
+		},
+		{
+			"trigger": "populate_record",
+			"contents": "populate_record(${1:record}, ${2:hstore})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "fill fields of a composite value"
+		},
+		{
+			"trigger": "set_limit",
+			"contents": "set_limit(${1:limit})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pg_trgm",
+			"details": "set the threshold of % (deprecated)"
+		},
+		{
+			"trigger": "show_limit",
+			"contents": "show_limit()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pg_trgm",
+			"details": "threshold of the % operator (deprecated)"
+		},
+		{
+			"trigger": "show_trgm",
+			"contents": "show_trgm(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pg_trgm",
+			"details": "trigrams of a string"
+		},
+		{
+			"trigger": "similarity",
+			"contents": "similarity(${1:text1}, ${2:text2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pg_trgm",
+			"details": "trigram similarity from 0 to 1"
+		},
+		{
+			"trigger": "skeys",
+			"contents": "skeys(${1:hstore})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "hstore",
+			"details": "keys as rows"
+		},
+		{
+			"trigger": "slice",
+			"contents": "slice(${1:hstore}, ${2:keys})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "hstore",
+			"details": "subset with the given keys"
+		},
+		{
+			"trigger": "soundex",
+			"contents": "soundex(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "fuzzystrmatch",
+			"details": "Soundex code"
+		},
+		{
+			"trigger": "strict_word_similarity",
+			"contents": "strict_word_similarity(${1:text1}, ${2:text2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pg_trgm",
+			"details": "like word_similarity, on word boundaries"
+		},
+		{
+			"trigger": "subltree",
+			"contents": "subltree(${1:ltree}, ${2:start}, ${3:end})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ltree",
+			"details": "labels start to end-1"
+		},
+		{
+			"trigger": "subpath",
+			"contents": "subpath(${1:ltree}, ${2:offset})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ltree",
+			"details": "subpath from offset [, length]"
+		},
+		{
+			"trigger": "svals",
+			"contents": "svals(${1:hstore})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "hstore",
+			"details": "values as rows"
+		},
+		{
+			"trigger": "text2ltree",
+			"contents": "text2ltree(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "ltree",
+			"details": "convert text to ltree"
+		},
+		{
+			"trigger": "unaccent",
+			"contents": "unaccent(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "unaccent",
+			"details": "remove accents: unaccent([dictionary,] string)"
+		},
+		{
+			"trigger": "uuid_generate_v1",
+			"contents": "uuid_generate_v1()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "version 1 UUID (MAC address and time)"
+		},
+		{
+			"trigger": "uuid_generate_v1mc",
+			"contents": "uuid_generate_v1mc()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "version 1 UUID with random MAC address"
+		},
+		{
+			"trigger": "uuid_generate_v3",
+			"contents": "uuid_generate_v3(${1:namespace}, ${2:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "MD5 based UUID of a name"
+		},
+		{
+			"trigger": "uuid_generate_v4",
+			"contents": "uuid_generate_v4()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "random UUID"
+		},
+		{
+			"trigger": "uuid_generate_v5",
+			"contents": "uuid_generate_v5(${1:namespace}, ${2:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "SHA-1 based UUID of a name"
+		},
+		{
+			"trigger": "uuid_nil",
+			"contents": "uuid_nil()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "the nil UUID"
+		},
+		{
+			"trigger": "uuid_ns_dns",
+			"contents": "uuid_ns_dns()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "namespace UUID for DNS names"
+		},
+		{
+			"trigger": "uuid_ns_oid",
+			"contents": "uuid_ns_oid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "namespace UUID for ISO object identifiers"
+		},
+		{
+			"trigger": "uuid_ns_url",
+			"contents": "uuid_ns_url()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "namespace UUID for URLs"
+		},
+		{
+			"trigger": "uuid_ns_x500",
+			"contents": "uuid_ns_x500()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "uuid-ossp",
+			"details": "namespace UUID for X.500 names"
+		},
+		{
+			"trigger": "word_similarity",
+			"contents": "word_similarity(${1:text1}, ${2:text2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "pg_trgm",
+			"details": "best similarity of text1 with a part of text2"
+		}
+	]
+}

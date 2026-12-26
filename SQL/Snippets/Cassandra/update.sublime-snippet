@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[UPDATE ${1:table}
+SET ${2:column} = ${3:value}
+WHERE ${4:id} = ${5:?}$0;]]></content>
+	<tabTrigger>upd</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>UPDATE a row by its primary key</description>
+</snippet>

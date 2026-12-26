@@ -1,0 +1,47 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "DESCRIPTOR",
+			"contents": "DESCRIPTOR(${1:columns})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "table",
+			"details": "Column list passed to a table function"
+		},
+		{
+			"trigger": "GRAPH_TABLE",
+			"contents": "GRAPH_TABLE (${1:graph}\n\tMATCH ${2:(a)-[e]->(b)}\n\tCOLUMNS (${3:a.name})\n)$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "table",
+			"details": "Rows of the matches of a graph pattern (SQL/PGQ)"
+		},
+		{
+			"trigger": "JSON_TABLE",
+			"contents": "JSON_TABLE(${1:json}, '${2:\\$.path}' COLUMNS (\n\t${3:column} ${4:type} PATH '${5:\\$.name}'\n))$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "table",
+			"details": "Rows and columns of a JSON value"
+		},
+		{
+			"trigger": "JSON_TABLE_PRIMITIVE",
+			"contents": "JSON_TABLE_PRIMITIVE(${1:json}, '${2:\\$.path}' COLUMNS (\n\t${3:column} ${4:type}\n) ${5:ERROR} ON ERROR)$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "table",
+			"details": "Rows of a JSON value without plan clause"
+		},
+		{
+			"trigger": "TABLE",
+			"contents": "TABLE(${1:function}($2))$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "table",
+			"details": "Table from a table function or collection"
+		},
+		{
+			"trigger": "UNNEST",
+			"contents": "UNNEST(${1:collection})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "table",
+			"details": "Rows of the elements of arrays or multisets"
+		}
+	]
+}

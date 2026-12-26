@@ -1,0 +1,7 @@
+<snippet>
+	<content><![CDATA[CREATE ROLE IF NOT EXISTS ${1:role}
+	WITH PASSWORD = '${2:password}' AND LOGIN = ${3:true}$0;]]></content>
+	<tabTrigger>crole</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Role with password which may log in</description>
+</snippet>

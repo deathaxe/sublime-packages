@@ -1,0 +1,68 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "EDGE_ID_FROM_PARTS",
+			"contents": "EDGE_ID_FROM_PARTS(${1:object_id}, ${2:graph_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "graph",
+			"details": "$edge_id of its parts"
+		},
+		{
+			"trigger": "GRAPH_ID_FROM_EDGE_ID",
+			"contents": "GRAPH_ID_FROM_EDGE_ID(${1:edge_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "graph",
+			"details": "graph id of an $edge_id"
+		},
+		{
+			"trigger": "GRAPH_ID_FROM_NODE_ID",
+			"contents": "GRAPH_ID_FROM_NODE_ID(${1:node_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "graph",
+			"details": "graph id of a $node_id"
+		},
+		{
+			"trigger": "LAST_NODE",
+			"contents": "LAST_NODE(${1:node})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "graph",
+			"details": "last node of a graph path"
+		},
+		{
+			"trigger": "MATCH",
+			"contents": "MATCH(${1:node1}-(${2:edge})->${3:node2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "graph",
+			"details": "graph pattern in WHERE"
+		},
+		{
+			"trigger": "NODE_ID_FROM_PARTS",
+			"contents": "NODE_ID_FROM_PARTS(${1:object_id}, ${2:graph_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "graph",
+			"details": "$node_id of its parts"
+		},
+		{
+			"trigger": "OBJECT_ID_FROM_EDGE_ID",
+			"contents": "OBJECT_ID_FROM_EDGE_ID(${1:edge_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "graph",
+			"details": "object id of an $edge_id"
+		},
+		{
+			"trigger": "OBJECT_ID_FROM_NODE_ID",
+			"contents": "OBJECT_ID_FROM_NODE_ID(${1:node_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "graph",
+			"details": "object id of a $node_id"
+		},
+		{
+			"trigger": "SHORTEST_PATH",
+			"contents": "SHORTEST_PATH(${1:node}(-(${2:edge})->${3:node2})+)$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "graph",
+			"details": "shortest path of a repeated pattern"
+		}
+	]
+}

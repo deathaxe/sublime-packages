@@ -1,0 +1,80 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AI_ANALYZE_SENTIMENT",
+			"contents": "AI_ANALYZE_SENTIMENT(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "AI",
+			"details": "sentiment of a text"
+		},
+		{
+			"trigger": "AI_CLASSIFY",
+			"contents": "AI_CLASSIFY(${1:text}, ${2:label1}, ${3:label2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "AI",
+			"details": "best matching label"
+		},
+		{
+			"trigger": "AI_EXTRACT",
+			"contents": "AI_EXTRACT(${1:text}, ${2:entity1}, ${3:entity2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "AI",
+			"details": "extracted values as JSON"
+		},
+		{
+			"trigger": "AI_FIX_GRAMMAR",
+			"contents": "AI_FIX_GRAMMAR(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "AI",
+			"details": "text with corrected grammar"
+		},
+		{
+			"trigger": "AI_GENERATE_CHUNKS",
+			"contents": "AI_GENERATE_CHUNKS(SOURCE = ${1:column}, CHUNK_TYPE = FIXED, CHUNK_SIZE = ${2:100})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "AI",
+			"details": "chunks of a text"
+		},
+		{
+			"trigger": "AI_GENERATE_EMBEDDINGS",
+			"contents": "AI_GENERATE_EMBEDDINGS(${1:text} USE MODEL ${2:model})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "AI",
+			"details": "embedding vector of a text"
+		},
+		{
+			"trigger": "AI_GENERATE_RESPONSE",
+			"contents": "AI_GENERATE_RESPONSE(${1:prompt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "AI",
+			"details": "response of a model ([, data])"
+		},
+		{
+			"trigger": "AI_SUMMARIZE",
+			"contents": "AI_SUMMARIZE(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "AI",
+			"details": "summary of a text"
+		},
+		{
+			"trigger": "AI_TRANSLATE",
+			"contents": "AI_TRANSLATE(${1:text}, ${2:lang_code})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "AI",
+			"details": "translated text"
+		},
+		{
+			"trigger": "ERROR ON ERROR",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "AI",
+			"details": "AI functions raise errors"
+		},
+		{
+			"trigger": "NULL ON ERROR",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "AI",
+			"details": "AI functions return NULL on errors"
+		}
+	]
+}

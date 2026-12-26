@@ -1,0 +1,375 @@
+{
+	"scope": "source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "system",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Local node data: peers, build and compaction state"
+		},
+		{
+			"trigger": "system.\"IndexInfo\"",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Built secondary indexes"
+		},
+		{
+			"trigger": "system.batches",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Batch log"
+		},
+		{
+			"trigger": "system.built_views",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Completely built materialized views"
+		},
+		{
+			"trigger": "system.compaction_history",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Finished compactions"
+		},
+		{
+			"trigger": "system.local",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Properties of the connected node"
+		},
+		{
+			"trigger": "system.paxos",
+			"kind": ["namespace", "v", "System View"],
+			"details": "State of lightweight transactions"
+		},
+		{
+			"trigger": "system.peers",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Other nodes of the cluster"
+		},
+		{
+			"trigger": "system.peers_v2",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Other nodes of the cluster, including ports"
+		},
+		{
+			"trigger": "system.prepared_statements",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Cached prepared statements"
+		},
+		{
+			"trigger": "system.size_estimates",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Estimated partition counts per token range (old)"
+		},
+		{
+			"trigger": "system.sstable_activity_v2",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Read rates of SSTables"
+		},
+		{
+			"trigger": "system.table_estimates",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Estimated partition counts per token range"
+		},
+		{
+			"trigger": "system.view_builds_in_progress",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Progress of view builds"
+		},
+		{
+			"trigger": "system_auth",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Roles, role members and permissions"
+		},
+		{
+			"trigger": "system_auth.cidr_groups",
+			"kind": ["namespace", "v", "System View"],
+			"details": "CIDR groups"
+		},
+		{
+			"trigger": "system_auth.cidr_permissions",
+			"kind": ["namespace", "v", "System View"],
+			"details": "CIDR groups a role may connect from"
+		},
+		{
+			"trigger": "system_auth.identity_to_role",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Certificate identities of roles"
+		},
+		{
+			"trigger": "system_auth.network_permissions",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Datacenters a role may access"
+		},
+		{
+			"trigger": "system_auth.role_members",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Members of roles"
+		},
+		{
+			"trigger": "system_auth.role_permissions",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Granted permissions"
+		},
+		{
+			"trigger": "system_auth.roles",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Roles with their flags and password hashes"
+		},
+		{
+			"trigger": "system_distributed",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Repair and view build history shared by the cluster"
+		},
+		{
+			"trigger": "system_distributed.parent_repair_history",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Repair sessions"
+		},
+		{
+			"trigger": "system_distributed.partition_denylist",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Partitions denied for access"
+		},
+		{
+			"trigger": "system_distributed.repair_history",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Repairs of token ranges"
+		},
+		{
+			"trigger": "system_distributed.view_build_status",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Build state of views per node"
+		},
+		{
+			"trigger": "system_metrics",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Virtual tables of metrics"
+		},
+		{
+			"trigger": "system_schema",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Schema of keyspaces, tables, types and functions"
+		},
+		{
+			"trigger": "system_schema.aggregates",
+			"kind": ["namespace", "v", "System View"],
+			"details": "User-defined aggregates"
+		},
+		{
+			"trigger": "system_schema.column_masks",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Data masks of columns"
+		},
+		{
+			"trigger": "system_schema.columns",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Columns of tables and views"
+		},
+		{
+			"trigger": "system_schema.dropped_columns",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Dropped columns still present in SSTables"
+		},
+		{
+			"trigger": "system_schema.functions",
+			"kind": ["namespace", "v", "System View"],
+			"details": "User-defined functions"
+		},
+		{
+			"trigger": "system_schema.indexes",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Secondary indexes"
+		},
+		{
+			"trigger": "system_schema.keyspaces",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Keyspaces and their replication"
+		},
+		{
+			"trigger": "system_schema.tables",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Tables and their options"
+		},
+		{
+			"trigger": "system_schema.triggers",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Triggers of tables"
+		},
+		{
+			"trigger": "system_schema.types",
+			"kind": ["namespace", "v", "System View"],
+			"details": "User-defined types"
+		},
+		{
+			"trigger": "system_schema.views",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Materialized views"
+		},
+		{
+			"trigger": "system_traces",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Tracing sessions and events"
+		},
+		{
+			"trigger": "system_traces.events",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Events of traced requests"
+		},
+		{
+			"trigger": "system_traces.sessions",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Traced requests"
+		},
+		{
+			"trigger": "system_views",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Virtual tables of node state and metrics"
+		},
+		{
+			"trigger": "system_views.batch_metrics",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Batch size metrics"
+		},
+		{
+			"trigger": "system_views.caches",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Sizes and hit rates of caches"
+		},
+		{
+			"trigger": "system_views.clients",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Connected clients"
+		},
+		{
+			"trigger": "system_views.coordinator_read_latency",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Coordinator read latency per table"
+		},
+		{
+			"trigger": "system_views.coordinator_write_latency",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Coordinator write latency per table"
+		},
+		{
+			"trigger": "system_views.cql_metrics",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Prepared statement metrics"
+		},
+		{
+			"trigger": "system_views.disk_usage",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Disk space used per table"
+		},
+		{
+			"trigger": "system_views.gossip_info",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Gossip state of nodes"
+		},
+		{
+			"trigger": "system_views.internode_inbound",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Inbound internode messaging"
+		},
+		{
+			"trigger": "system_views.internode_outbound",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Outbound internode messaging"
+		},
+		{
+			"trigger": "system_views.local_read_latency",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Replica read latency per table"
+		},
+		{
+			"trigger": "system_views.local_write_latency",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Replica write latency per table"
+		},
+		{
+			"trigger": "system_views.max_partition_size",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Largest partition per table"
+		},
+		{
+			"trigger": "system_views.partition_key_statistics",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Partition keys of the SSTables of a table"
+		},
+		{
+			"trigger": "system_views.pending_hints",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Hints waiting for delivery"
+		},
+		{
+			"trigger": "system_views.queries",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Running queries"
+		},
+		{
+			"trigger": "system_views.rows_per_read",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Rows scanned per read"
+		},
+		{
+			"trigger": "system_views.sai_column_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"details": "State of SAI indexes"
+		},
+		{
+			"trigger": "system_views.sai_sstable_index_segments",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Segments of SAI index files"
+		},
+		{
+			"trigger": "system_views.sai_sstable_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"details": "SAI index files of SSTables"
+		},
+		{
+			"trigger": "system_views.settings",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Effective cassandra.yaml settings"
+		},
+		{
+			"trigger": "system_views.slow_queries",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Slow queries"
+		},
+		{
+			"trigger": "system_views.snapshots",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Snapshots on the node"
+		},
+		{
+			"trigger": "system_views.sstable_tasks",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Running compactions and similar tasks"
+		},
+		{
+			"trigger": "system_views.streaming",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Streaming operations"
+		},
+		{
+			"trigger": "system_views.system_logs",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Log messages"
+		},
+		{
+			"trigger": "system_views.system_properties",
+			"kind": ["namespace", "v", "System View"],
+			"details": "JVM system properties"
+		},
+		{
+			"trigger": "system_views.thread_pools",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Thread pool statistics"
+		},
+		{
+			"trigger": "system_views.tombstones_per_read",
+			"kind": ["namespace", "v", "System View"],
+			"details": "Tombstones scanned per read"
+		},
+		{
+			"trigger": "system_virtual_schema",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "Schema of the virtual keyspaces"
+		}
+	]
+}

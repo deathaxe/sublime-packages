@@ -1,0 +1,145 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.declare | meta.statement.truncate | meta.statement.update | meta.statement.dbcc | meta.statement.insert meta.group | meta.statement.merge meta.group | meta.statement.readtext | meta.statement.select | meta.statement.delete | meta.statement.cursor | meta.function-call.arguments | meta.statement.conversation | meta.statement.send | meta.statement.receive | meta.statement.get | meta.statement.end | meta.statement.move | meta.statement.add | meta.statement.open | meta.statement.close | meta.statement.backup | meta.statement.restore | meta.statement.set | meta.statement.deallocate | meta.statement.bulk-insert | meta.statement.copy) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABORT_AFTER_WAIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "action after the low priority wait"
+		},
+		{
+			"trigger": "AUTO",
+			"kind": ["variable", "c", "Constant"],
+			"details": "automatic"
+		},
+		{
+			"trigger": "BLOCKERS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "kill the blocking transactions"
+		},
+		{
+			"trigger": "CLEAR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "reset or empty the stored data"
+		},
+		{
+			"trigger": "CURRENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "the current database or row"
+		},
+		{
+			"trigger": "DATEFORMAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "order of the date parts"
+		},
+		{
+			"trigger": "FAST",
+			"kind": ["markup", "h", "Hint"],
+			"details": "fast mode, or first n rows"
+		},
+		{
+			"trigger": "FOR PATH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "graph table of a path, or xml index for paths"
+		},
+		{
+			"trigger": "GB",
+			"kind": ["variable", "c", "Constant"],
+			"details": "gigabytes"
+		},
+		{
+			"trigger": "HIGH",
+			"kind": ["variable", "c", "Constant"],
+			"details": "high level or priority"
+		},
+		{
+			"trigger": "INFINITE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "no limit"
+		},
+		{
+			"trigger": "LOW",
+			"kind": ["variable", "c", "Constant"],
+			"details": "low level or priority"
+		},
+		{
+			"trigger": "MAXDOP",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum degree of parallelism"
+		},
+		{
+			"trigger": "MB",
+			"kind": ["variable", "c", "Constant"],
+			"details": "megabytes"
+		},
+		{
+			"trigger": "METRIC",
+			"kind": ["variable", "o", "Option"],
+			"details": "distance metric of vectors"
+		},
+		{
+			"trigger": "RANGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "range of values or rows"
+		},
+		{
+			"trigger": "REPEATABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "repeatable reads or samples"
+		},
+		{
+			"trigger": "ROWCOUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "number of rows"
+		},
+		{
+			"trigger": "SELF",
+			"kind": ["variable", "c", "Constant"],
+			"details": "the own session, operation or user"
+		},
+		{
+			"trigger": "SERIALIZABLE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "highest isolation, no phantom rows"
+		},
+		{
+			"trigger": "SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "size of a file or log"
+		},
+		{
+			"trigger": "SNAPSHOT",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "snapshot of the data"
+		},
+		{
+			"trigger": "STATS_STREAM",
+			"kind": ["variable", "o", "Option"],
+			"details": "statistics as binary stream"
+		},
+		{
+			"trigger": "SYSTEM",
+			"kind": ["variable", "c", "Constant"],
+			"details": "provided by the system"
+		},
+		{
+			"trigger": "TABLOCK",
+			"kind": ["variable", "o", "Option"],
+			"details": "lock the whole table"
+		},
+		{
+			"trigger": "TB",
+			"kind": ["variable", "c", "Constant"],
+			"details": "terabytes"
+		},
+		{
+			"trigger": "UNLIMITED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "no limit"
+		},
+		{
+			"trigger": "WAIT_AT_LOW_PRIORITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "wait for locks at low priority"
+		}
+	]
+}

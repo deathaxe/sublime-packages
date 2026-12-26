@@ -1,0 +1,91 @@
+{
+	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.describe | meta.statement.grant | meta.statement.revoke | meta.statement.list | meta.statement.truncate) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AGGREGATE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "User-defined aggregate function"
+		},
+		{
+			"trigger": "COLUMNFAMILY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Old name of TABLE"
+		},
+		{
+			"trigger": "CUSTOM",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Part of CREATE CUSTOM INDEX"
+		},
+		{
+			"trigger": "CUSTOM INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Index implemented by a class, e.g. SAI or SASI"
+		},
+		{
+			"trigger": "FUNCTION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "User-defined function"
+		},
+		{
+			"trigger": "GENERATED ROLE",
+			"kind": ["keyword", "m", "Modifier"],
+			"annotation": "6.0",
+			"details": "Create a role with a generated name"
+		},
+		{
+			"trigger": "INDEX",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Secondary index"
+		},
+		{
+			"trigger": "KEYSPACE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Namespace of tables defining their replication"
+		},
+		{
+			"trigger": "MATERIALIZED",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Part of MATERIALIZED VIEW"
+		},
+		{
+			"trigger": "MATERIALIZED VIEW",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Table maintained from a query of a base table"
+		},
+		{
+			"trigger": "ROLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "User or group of permissions"
+		},
+		{
+			"trigger": "SCHEMA",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Synonym of KEYSPACE (DESCRIBE SCHEMA: all keyspaces)"
+		},
+		{
+			"trigger": "TABLE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Table"
+		},
+		{
+			"trigger": "TRIGGER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Java class run before writes to a table"
+		},
+		{
+			"trigger": "TYPE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "User-defined type"
+		},
+		{
+			"trigger": "USER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Role which may log in (legacy syntax)"
+		},
+		{
+			"trigger": "VIEW",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Part of MATERIALIZED VIEW"
+		}
+	]
+}

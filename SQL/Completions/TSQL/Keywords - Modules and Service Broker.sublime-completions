@@ -1,0 +1,1026 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.conversation | meta.statement.send | meta.statement.receive | meta.statement.get | meta.statement.end | meta.statement.move) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACCENT_SENSITIVITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "accent sensitivity of a full-text catalog"
+		},
+		{
+			"trigger": "ACTIVATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "start a procedure when messages arrive"
+		},
+		{
+			"trigger": "ADD VALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a value of a column encryption key"
+		},
+		{
+			"trigger": "ADDRESS",
+			"kind": ["variable", "o", "Option"],
+			"details": "network address of the route"
+		},
+		{
+			"trigger": "AES",
+			"kind": ["variable", "c", "Constant"],
+			"details": "AES encryption"
+		},
+		{
+			"trigger": "ALL TO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "put all partitions on one filegroup"
+		},
+		{
+			"trigger": "ALTER_DATABASE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of ALTER DATABASE"
+		},
+		{
+			"trigger": "ALTER_FUNCTION",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of ALTER FUNCTION"
+		},
+		{
+			"trigger": "ALTER_INDEX",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of ALTER INDEX"
+		},
+		{
+			"trigger": "ALTER_PROCEDURE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of ALTER PROCEDURE"
+		},
+		{
+			"trigger": "ALTER_TABLE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of ALTER TABLE"
+		},
+		{
+			"trigger": "ALTER_TRIGGER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of ALTER TRIGGER"
+		},
+		{
+			"trigger": "ALTER_VIEW",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of ALTER VIEW"
+		},
+		{
+			"trigger": "ANONYMOUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "connect as public of the remote database"
+		},
+		{
+			"trigger": "API_FORMAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "API of an external model"
+		},
+		{
+			"trigger": "APPEND",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a trigger to existing ones (legacy)"
+		},
+		{
+			"trigger": "AS TCP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "endpoint over TCP"
+		},
+		{
+			"trigger": "ATOMIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "atomic block of a natively compiled module"
+		},
+		{
+			"trigger": "BATCH_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "rows per batch of the load"
+		},
+		{
+			"trigger": "BEGIN ATOMIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "block running as one transaction"
+		},
+		{
+			"trigger": "BLOB_STORAGE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Azure blob storage data source"
+		},
+		{
+			"trigger": "BROKER_INSTANCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "broker of the target database"
+		},
+		{
+			"trigger": "BROKER_QUEUE_DISABLED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "a queue was disabled"
+		},
+		{
+			"trigger": "BY ANY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "message sent by either side"
+		},
+		{
+			"trigger": "BY INITIATOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "message sent by the initiator"
+		},
+		{
+			"trigger": "BY TARGET",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "message sent by the target"
+		},
+		{
+			"trigger": "CACHE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "number of preallocated sequence values"
+		},
+		{
+			"trigger": "CALLED ON NULL INPUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "run the function for NULL arguments"
+		},
+		{
+			"trigger": "CALLER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "execute as the caller of the module"
+		},
+		{
+			"trigger": "CONNECTION_OPTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "options of an external connection"
+		},
+		{
+			"trigger": "CONTRACT_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "contract a priority applies to"
+		},
+		{
+			"trigger": "CONVERSATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "a conversation"
+		},
+		{
+			"trigger": "CONVERSATION GROUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "group of related conversations"
+		},
+		{
+			"trigger": "CREATE_DATABASE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE DATABASE"
+		},
+		{
+			"trigger": "CREATE_FUNCTION",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE FUNCTION"
+		},
+		{
+			"trigger": "CREATE_INDEX",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE INDEX"
+		},
+		{
+			"trigger": "CREATE_LOGIN",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE LOGIN"
+		},
+		{
+			"trigger": "CREATE_PROCEDURE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE PROCEDURE"
+		},
+		{
+			"trigger": "CREATE_SCHEMA",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE SCHEMA"
+		},
+		{
+			"trigger": "CREATE_TABLE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE TABLE"
+		},
+		{
+			"trigger": "CREATE_TRIGGER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE TRIGGER"
+		},
+		{
+			"trigger": "CREATE_USER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE USER"
+		},
+		{
+			"trigger": "CREATE_VIEW",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of CREATE VIEW"
+		},
+		{
+			"trigger": "CYCLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "sequence restarts when exhausted"
+		},
+		{
+			"trigger": "DATABASE_MIRRORING",
+			"kind": ["variable", "c", "Constant"],
+			"details": "mirroring payload"
+		},
+		{
+			"trigger": "DATE_FORMAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "date format of external files"
+		},
+		{
+			"trigger": "DDL_DATABASE_LEVEL_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "all database level DDL events"
+		},
+		{
+			"trigger": "DDL_FUNCTION_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "function events"
+		},
+		{
+			"trigger": "DDL_INDEX_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "index events"
+		},
+		{
+			"trigger": "DDL_LOGIN_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "login events"
+		},
+		{
+			"trigger": "DDL_PROCEDURE_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "procedure events"
+		},
+		{
+			"trigger": "DDL_ROLE_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "role events"
+		},
+		{
+			"trigger": "DDL_SCHEMA_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "schema events"
+		},
+		{
+			"trigger": "DDL_SERVER_LEVEL_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "all server level DDL events"
+		},
+		{
+			"trigger": "DDL_TABLE_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "table events"
+		},
+		{
+			"trigger": "DDL_TABLE_VIEW_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "table, view, index and statistics events"
+		},
+		{
+			"trigger": "DDL_TRIGGER_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "trigger events"
+		},
+		{
+			"trigger": "DDL_USER_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "user events"
+		},
+		{
+			"trigger": "DDL_VIEW_EVENTS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "view events"
+		},
+		{
+			"trigger": "DELIMITEDTEXT",
+			"kind": ["variable", "c", "Constant"],
+			"details": "delimited text files"
+		},
+		{
+			"trigger": "DELTA",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Delta Lake tables"
+		},
+		{
+			"trigger": "DIALOG",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "dialog conversation"
+		},
+		{
+			"trigger": "DROP VALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "remove a value of a column encryption key"
+		},
+		{
+			"trigger": "DROP_DATABASE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of DROP DATABASE"
+		},
+		{
+			"trigger": "DROP_FUNCTION",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of DROP FUNCTION"
+		},
+		{
+			"trigger": "DROP_INDEX",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of DROP INDEX"
+		},
+		{
+			"trigger": "DROP_LOGIN",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of DROP LOGIN"
+		},
+		{
+			"trigger": "DROP_PROCEDURE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of DROP PROCEDURE"
+		},
+		{
+			"trigger": "DROP_TABLE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of DROP TABLE"
+		},
+		{
+			"trigger": "DROP_TRIGGER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of DROP TRIGGER"
+		},
+		{
+			"trigger": "DROP_VIEW",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DDL event of DROP VIEW"
+		},
+		{
+			"trigger": "EMBEDDINGS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "embedding model"
+		},
+		{
+			"trigger": "EMPTY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "message body is empty"
+		},
+		{
+			"trigger": "ENABLED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "feature is on"
+		},
+		{
+			"trigger": "ENVIRONMENT_VARIABLES",
+			"kind": ["variable", "o", "Option"],
+			"details": "variables of an external language"
+		},
+		{
+			"trigger": "ERROR",
+			"kind": ["variable", "o", "Option"],
+			"details": "end the conversation with an error"
+		},
+		{
+			"trigger": "EXTERNAL NAME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "CLR method of the module"
+		},
+		{
+			"trigger": "EXTERNAL_ACCESS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "assembly may access external resources"
+		},
+		{
+			"trigger": "FALSE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "disabled"
+		},
+		{
+			"trigger": "FAN_IN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "combine notifications to one message"
+		},
+		{
+			"trigger": "FIELD_TERMINATOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "field separator of external files"
+		},
+		{
+			"trigger": "FILE FORMAT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "external file format"
+		},
+		{
+			"trigger": "FILE_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "library file of an external language"
+		},
+		{
+			"trigger": "FIRST_ROW",
+			"kind": ["variable", "o", "Option"],
+			"details": "first data row of external files"
+		},
+		{
+			"trigger": "FOR CONVERSATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "broker priority of conversations"
+		},
+		{
+			"trigger": "FOR DATABASE_MIRRORING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "mirroring endpoint"
+		},
+		{
+			"trigger": "FOR PROPERTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "secondary xml index for properties"
+		},
+		{
+			"trigger": "FOR REPLICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "only run by replication"
+		},
+		{
+			"trigger": "FOR SERVICE_BROKER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Service Broker endpoint"
+		},
+		{
+			"trigger": "FOR TSQL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "TDS endpoint"
+		},
+		{
+			"trigger": "FOR VALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "secondary xml index for values"
+		},
+		{
+			"trigger": "FORMAT_OPTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "options of a delimited file format"
+		},
+		{
+			"trigger": "FORMAT_TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "type of external files"
+		},
+		{
+			"trigger": "FROM SERVICE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "initiating service"
+		},
+		{
+			"trigger": "HADOOP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Hadoop data source"
+		},
+		{
+			"trigger": "HTTP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "HTTP endpoint (removed)"
+		},
+		{
+			"trigger": "INCREMENT BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "step of a sequence"
+		},
+		{
+			"trigger": "INLINE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "inlineable scalar function"
+		},
+		{
+			"trigger": "INPUT",
+			"kind": ["variable", "c", "Constant"],
+			"details": "input parameter"
+		},
+		{
+			"trigger": "INSTEAD OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "trigger replacing the event"
+		},
+		{
+			"trigger": "JAVA",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Java external language"
+		},
+		{
+			"trigger": "KERBEROS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Kerberos authentication"
+		},
+		{
+			"trigger": "LIFETIME",
+			"kind": ["variable", "o", "Option"],
+			"details": "seconds the dialog or route is valid"
+		},
+		{
+			"trigger": "LINUX",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Linux platform"
+		},
+		{
+			"trigger": "LISTENER_IP",
+			"kind": ["variable", "o", "Option"],
+			"details": "IP address the endpoint listens on"
+		},
+		{
+			"trigger": "LISTENER_PORT",
+			"kind": ["variable", "o", "Option"],
+			"details": "port of the endpoint"
+		},
+		{
+			"trigger": "LOCAL_RUNTIME_PATH",
+			"kind": ["variable", "o", "Option"],
+			"details": "local path of the model runtime"
+		},
+		{
+			"trigger": "LOCAL_SERVICE_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "local service a priority applies to"
+		},
+		{
+			"trigger": "LOGON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "trigger on logon events"
+		},
+		{
+			"trigger": "MATERIALIZED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "materialized view"
+		},
+		{
+			"trigger": "MAX_QUEUE_READERS",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum instances of the activation procedure"
+		},
+		{
+			"trigger": "MAXVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "largest value of a sequence"
+		},
+		{
+			"trigger": "MESSAGE_FORWARD_SIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "storage for forwarded messages"
+		},
+		{
+			"trigger": "MESSAGE_FORWARDING",
+			"kind": ["variable", "o", "Option"],
+			"details": "forward messages of other instances"
+		},
+		{
+			"trigger": "MINVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "smallest value of a sequence"
+		},
+		{
+			"trigger": "MIRROR_ADDRESS",
+			"kind": ["variable", "o", "Option"],
+			"details": "address of the mirror instance"
+		},
+		{
+			"trigger": "MODEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "name of the model"
+		},
+		{
+			"trigger": "MODEL_TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "kind of model"
+		},
+		{
+			"trigger": "NATIVE_COMPILATION",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "compile to native code"
+		},
+		{
+			"trigger": "NEGOTIATE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "negotiated Windows authentication"
+		},
+		{
+			"trigger": "NEGOTIATED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "encryption is negotiated"
+		},
+		{
+			"trigger": "NEXT USED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "filegroup of the next partition"
+		},
+		{
+			"trigger": "NO CACHE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "allocate sequence values one by one"
+		},
+		{
+			"trigger": "NO CYCLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "fail when the sequence is exhausted"
+		},
+		{
+			"trigger": "NO DEPENDENTS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "drop only the assembly itself"
+		},
+		{
+			"trigger": "NO MAXVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "default maximum of the type"
+		},
+		{
+			"trigger": "NO MINVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "default minimum of the type"
+		},
+		{
+			"trigger": "NO POPULATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "do not populate the index"
+		},
+		{
+			"trigger": "NTLM",
+			"kind": ["variable", "c", "Constant"],
+			"details": "NTLM authentication"
+		},
+		{
+			"trigger": "OBJECT_ALTERED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "trace event of altered objects"
+		},
+		{
+			"trigger": "OBJECT_CREATED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "trace event of created objects"
+		},
+		{
+			"trigger": "OBJECT_DELETED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "trace event of dropped objects"
+		},
+		{
+			"trigger": "ON ALL SERVER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "server scoped trigger"
+		},
+		{
+			"trigger": "ON CONTRACT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "contract used by the dialog"
+		},
+		{
+			"trigger": "ON CONVERSATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "conversation to send on"
+		},
+		{
+			"trigger": "ON QUEUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "queue of the service"
+		},
+		{
+			"trigger": "ORC",
+			"kind": ["variable", "c", "Constant"],
+			"details": "ORC files"
+		},
+		{
+			"trigger": "PARAMETERS",
+			"kind": ["variable", "o", "Option"],
+			"details": "parameters of a language or model"
+		},
+		{
+			"trigger": "PARQUET",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Parquet files"
+		},
+		{
+			"trigger": "PAUSE POPULATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "pause the running population"
+		},
+		{
+			"trigger": "PERMISSION_SET",
+			"kind": ["variable", "o", "Option"],
+			"details": "code access of an assembly"
+		},
+		{
+			"trigger": "PLATFORM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "operating system of the file"
+		},
+		{
+			"trigger": "POISON_MESSAGE_HANDLING",
+			"kind": ["variable", "o", "Option"],
+			"details": "disable the queue on repeated rollbacks"
+		},
+		{
+			"trigger": "PRIORITY_LEVEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "priority from 1 to 10"
+		},
+		{
+			"trigger": "PROCEDURE_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "procedure run on activation"
+		},
+		{
+			"trigger": "PROPERTY_DESCRIPTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "description of a search property"
+		},
+		{
+			"trigger": "PROPERTY_INT_ID",
+			"kind": ["variable", "o", "Option"],
+			"details": "integer id of a search property"
+		},
+		{
+			"trigger": "PROPERTY_SET_GUID",
+			"kind": ["variable", "o", "Option"],
+			"details": "property set of a search property"
+		},
+		{
+			"trigger": "PUSHDOWN",
+			"kind": ["variable", "o", "Option"],
+			"details": "push computation to the external source"
+		},
+		{
+			"trigger": "QUEUE_ACTIVATION",
+			"kind": ["variable", "c", "Constant"],
+			"details": "a queue waits for activation"
+		},
+		{
+			"trigger": "RANGE LEFT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "boundary values belong to the left partition"
+		},
+		{
+			"trigger": "RANGE RIGHT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "boundary values belong to the right partition"
+		},
+		{
+			"trigger": "RCFILE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Hive RC files"
+		},
+		{
+			"trigger": "RDBMS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "remote database data source"
+		},
+		{
+			"trigger": "RELATED_CONVERSATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "conversation of the same group"
+		},
+		{
+			"trigger": "RELATED_CONVERSATION_GROUP",
+			"kind": ["variable", "o", "Option"],
+			"details": "group of the new conversation"
+		},
+		{
+			"trigger": "REMOTE_SERVICE_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "remote service a priority applies to"
+		},
+		{
+			"trigger": "REQUIRED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "encryption is required"
+		},
+		{
+			"trigger": "RESOURCE_MANAGER_LOCATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Hadoop resource manager"
+		},
+		{
+			"trigger": "RESTART WITH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "restart a sequence at a value"
+		},
+		{
+			"trigger": "RESUME POPULATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "resume a paused population"
+		},
+		{
+			"trigger": "RETENTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "keep messages until the conversation ends"
+		},
+		{
+			"trigger": "RETURNS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "return type of a function"
+		},
+		{
+			"trigger": "RETURNS NULL ON NULL INPUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "return NULL for NULL arguments"
+		},
+		{
+			"trigger": "RETURNS TABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "table valued function"
+		},
+		{
+			"trigger": "SAFE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "restricted assembly"
+		},
+		{
+			"trigger": "SENT BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "sender of a message type"
+		},
+		{
+			"trigger": "SERDE_METHOD",
+			"kind": ["variable", "o", "Option"],
+			"details": "serializer of Hive files"
+		},
+		{
+			"trigger": "SERVICE_BROKER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Service Broker payload"
+		},
+		{
+			"trigger": "SERVICE_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "remote service of the route"
+		},
+		{
+			"trigger": "SHARD_MAP_MANAGER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "sharded data source"
+		},
+		{
+			"trigger": "SHARD_MAP_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "shard map of a sharded source"
+		},
+		{
+			"trigger": "START FULL POPULATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "rebuild the full-text index content"
+		},
+		{
+			"trigger": "START INCREMENTAL POPULATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "index changed rows"
+		},
+		{
+			"trigger": "START UPDATE POPULATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "index tracked changes"
+		},
+		{
+			"trigger": "START WITH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "first value of a sequence"
+		},
+		{
+			"trigger": "STARTED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "endpoint listens"
+		},
+		{
+			"trigger": "STATISTICAL_SEMANTICS",
+			"kind": ["variable", "o", "Option"],
+			"details": "semantic indexing of a column"
+		},
+		{
+			"trigger": "STATUS",
+			"kind": ["variable", "o", "Option"],
+			"details": "queue is available"
+		},
+		{
+			"trigger": "STOP POPULATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "stop the running population"
+		},
+		{
+			"trigger": "STOPPED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "endpoint returns errors"
+		},
+		{
+			"trigger": "STRICT",
+			"kind": ["variable", "c", "Constant"],
+			"details": "strict encryption"
+		},
+		{
+			"trigger": "STRING_DELIMITER",
+			"kind": ["variable", "o", "Option"],
+			"details": "quote character of external files"
+		},
+		{
+			"trigger": "SUPPORTED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "encryption is supported"
+		},
+		{
+			"trigger": "TCP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "TCP protocol"
+		},
+		{
+			"trigger": "TIMEOUT",
+			"kind": ["variable", "o", "Option"],
+			"details": "seconds or milliseconds to wait"
+		},
+		{
+			"trigger": "TIMER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "conversation timer"
+		},
+		{
+			"trigger": "TO SERVICE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "target service"
+		},
+		{
+			"trigger": "TRANSFER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "move a securable to another schema"
+		},
+		{
+			"trigger": "TRUE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "enabled"
+		},
+		{
+			"trigger": "TSQL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "T-SQL payload"
+		},
+		{
+			"trigger": "TYPE COLUMN",
+			"kind": ["variable", "o", "Option"],
+			"details": "column holding the document type"
+		},
+		{
+			"trigger": "UNCHECKED DATA",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "do not check existing data of CLR types"
+		},
+		{
+			"trigger": "USE_TYPE_DEFAULT",
+			"contents": "USE_TYPE_DEFAULT = ${1:TRUE}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "store missing values as type default"
+		},
+		{
+			"trigger": "VALID_XML",
+			"kind": ["variable", "c", "Constant"],
+			"details": "body valid against a schema collection"
+		},
+		{
+			"trigger": "VALIDATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "how message bodies are validated"
+		},
+		{
+			"trigger": "VIEW_METADATA",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "return view metadata to clients"
+		},
+		{
+			"trigger": "VIEWS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "views"
+		},
+		{
+			"trigger": "VISIBILITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "assembly usable for modules"
+		},
+		{
+			"trigger": "WELL_FORMED_XML",
+			"kind": ["variable", "c", "Constant"],
+			"details": "body is well formed XML"
+		},
+		{
+			"trigger": "WITH CHECK OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "changes through the view stay visible"
+		},
+		{
+			"trigger": "WITH CLEANUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "remove messages of a failed conversation"
+		},
+		{
+			"trigger": "WITH SCHEMA COLLECTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "validate with XML schemas"
+		},
+		{
+			"trigger": "XML NAMESPACES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "namespaces of an index"
+		}
+	]
+}

@@ -1,0 +1,13 @@
+<snippet>
+	<content><![CDATA[DELIMITER \$\$
+CREATE FUNCTION ${1:name}(${2:param} ${3:INT})
+RETURNS ${4:INT}
+${5:DETERMINISTIC}
+BEGIN
+	RETURN ${6:expression};
+END\$\$
+DELIMITER ;$0]]></content>
+	<tabTrigger>cfunc</tabTrigger>
+	<scope>source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>CREATE FUNCTION with delimiter</description>
+</snippet>

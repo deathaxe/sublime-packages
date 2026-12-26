@@ -1,0 +1,236 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABS",
+			"contents": "ABS(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Absolute value"
+		},
+		{
+			"trigger": "ACOS",
+			"contents": "ACOS(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Arc cosine"
+		},
+		{
+			"trigger": "ASIN",
+			"contents": "ASIN(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Arc sine"
+		},
+		{
+			"trigger": "ATAN",
+			"contents": "ATAN(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Arc tangent; ATAN(X) or ATAN(Y, X)"
+		},
+		{
+			"trigger": "ATAN2",
+			"contents": "ATAN2(${1:Y}, ${2:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Arc tangent of Y / X"
+		},
+		{
+			"trigger": "BIT_COUNT",
+			"contents": "BIT_COUNT(${1:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "bit",
+			"details": "Number of bits set"
+		},
+		{
+			"trigger": "CEIL",
+			"contents": "CEIL(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Smallest integer not less than X"
+		},
+		{
+			"trigger": "CEILING",
+			"contents": "CEILING(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Smallest integer not less than X"
+		},
+		{
+			"trigger": "CONV",
+			"contents": "CONV(${1:N}, ${2:from_base}, ${3:to_base})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Number converted between bases"
+		},
+		{
+			"trigger": "COS",
+			"contents": "COS(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Cosine"
+		},
+		{
+			"trigger": "COT",
+			"contents": "COT(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Cotangent"
+		},
+		{
+			"trigger": "CRC32",
+			"contents": "CRC32(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "CRC32 checksum"
+		},
+		{
+			"trigger": "CRC32C",
+			"contents": "CRC32C(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "CRC-32C checksum; CRC32C([par,] expr)"
+		},
+		{
+			"trigger": "DEGREES",
+			"contents": "DEGREES(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Radians converted to degrees"
+		},
+		{
+			"trigger": "EXP",
+			"contents": "EXP(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "e raised to the power of X"
+		},
+		{
+			"trigger": "FLOOR",
+			"contents": "FLOOR(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Largest integer not greater than X"
+		},
+		{
+			"trigger": "LN",
+			"contents": "LN(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Natural logarithm"
+		},
+		{
+			"trigger": "LOG",
+			"contents": "LOG(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Logarithm; LOG(X) natural or LOG(B, X) to base B"
+		},
+		{
+			"trigger": "LOG10",
+			"contents": "LOG10(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Base 10 logarithm"
+		},
+		{
+			"trigger": "LOG2",
+			"contents": "LOG2(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Base 2 logarithm"
+		},
+		{
+			"trigger": "MOD",
+			"contents": "MOD(${1:N}, ${2:M})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Remainder of N / M"
+		},
+		{
+			"trigger": "PI",
+			"contents": "PI()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Value of pi"
+		},
+		{
+			"trigger": "POW",
+			"contents": "POW(${1:X}, ${2:Y})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "X raised to the power of Y"
+		},
+		{
+			"trigger": "POWER",
+			"contents": "POWER(${1:X}, ${2:Y})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "X raised to the power of Y"
+		},
+		{
+			"trigger": "RADIANS",
+			"contents": "RADIANS(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Degrees converted to radians"
+		},
+		{
+			"trigger": "RAND",
+			"contents": "RAND()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Random number in [0, 1); RAND([seed])"
+		},
+		{
+			"trigger": "ROUND",
+			"contents": "ROUND(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Rounded value; ROUND(X[, D])"
+		},
+		{
+			"trigger": "SIGN",
+			"contents": "SIGN(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "-1, 0 or 1 according to the sign"
+		},
+		{
+			"trigger": "SIN",
+			"contents": "SIN(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Sine"
+		},
+		{
+			"trigger": "SQRT",
+			"contents": "SQRT(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Square root"
+		},
+		{
+			"trigger": "TAN",
+			"contents": "TAN(${1:X})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Tangent"
+		},
+		{
+			"trigger": "TO_NUMBER",
+			"contents": "TO_NUMBER(${1:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Number from a string; TO_NUMBER(str[, format])"
+		},
+		{
+			"trigger": "TRUNCATE",
+			"contents": "TRUNCATE(${1:X}, ${2:D})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Number truncated to D decimals"
+		}
+	]
+}

@@ -1,0 +1,10 @@
+<snippet>
+	<content><![CDATA[CREATE OR REPLACE FUNCTION ${1:name}(${2:a integer})
+RETURNS ${3:integer}
+LANGUAGE sql
+${4:IMMUTABLE}
+RETURN ${5:a + 1};$0]]></content>
+	<tabTrigger>cfuncsql</tabTrigger>
+	<scope>source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Function with an SQL body</description>
+</snippet>

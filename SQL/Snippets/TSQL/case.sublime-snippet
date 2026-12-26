@@ -1,0 +1,9 @@
+<snippet>
+	<content><![CDATA[CASE
+	WHEN ${1:condition} THEN ${2:result}
+	ELSE ${3:other}
+END$0]]></content>
+	<tabTrigger>cas</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>CASE expression</description>
+</snippet>

@@ -1,0 +1,947 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "sys.all_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "columns of user and system objects"
+		},
+		{
+			"trigger": "sys.all_objects",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "user and system schema scoped objects"
+		},
+		{
+			"trigger": "sys.all_parameters",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "parameters of user and system objects"
+		},
+		{
+			"trigger": "sys.all_sql_modules",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "definitions of user and system SQL modules"
+		},
+		{
+			"trigger": "sys.all_views",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "user and system views"
+		},
+		{
+			"trigger": "sys.allocation_units",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "allocation units of the database"
+		},
+		{
+			"trigger": "sys.assemblies",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "assemblies"
+		},
+		{
+			"trigger": "sys.assembly_files",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "files of assemblies"
+		},
+		{
+			"trigger": "sys.assembly_modules",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "CLR modules"
+		},
+		{
+			"trigger": "sys.asymmetric_keys",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "asymmetric keys"
+		},
+		{
+			"trigger": "sys.availability_databases_cluster",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "databases of availability groups"
+		},
+		{
+			"trigger": "sys.availability_group_listeners",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "listeners of availability groups"
+		},
+		{
+			"trigger": "sys.availability_groups",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "availability groups"
+		},
+		{
+			"trigger": "sys.availability_replicas",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "replicas of availability groups"
+		},
+		{
+			"trigger": "sys.backup_devices",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "backup devices"
+		},
+		{
+			"trigger": "sys.certificates",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "certificates of the database"
+		},
+		{
+			"trigger": "sys.check_constraints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "CHECK constraints"
+		},
+		{
+			"trigger": "sys.column_encryption_keys",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "column encryption keys"
+		},
+		{
+			"trigger": "sys.column_master_keys",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "column master keys"
+		},
+		{
+			"trigger": "sys.column_store_dictionaries",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "dictionaries of columnstore indexes"
+		},
+		{
+			"trigger": "sys.column_store_row_groups",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "row groups of clustered columnstore indexes"
+		},
+		{
+			"trigger": "sys.column_store_segments",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "column segments of columnstore indexes"
+		},
+		{
+			"trigger": "sys.columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "columns of tables, views and functions"
+		},
+		{
+			"trigger": "sys.computed_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "computed columns"
+		},
+		{
+			"trigger": "sys.configurations",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "server configuration options"
+		},
+		{
+			"trigger": "sys.conversation_endpoints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "Service Broker conversation endpoints"
+		},
+		{
+			"trigger": "sys.conversation_groups",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "conversation groups"
+		},
+		{
+			"trigger": "sys.conversation_priorities",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "broker priorities"
+		},
+		{
+			"trigger": "sys.credentials",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "server credentials"
+		},
+		{
+			"trigger": "sys.cryptographic_providers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "cryptographic providers"
+		},
+		{
+			"trigger": "sys.data_spaces",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "filegroups and partition schemes"
+		},
+		{
+			"trigger": "sys.database_audit_specifications",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "database audit specifications"
+		},
+		{
+			"trigger": "sys.database_credentials",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "database scoped credentials"
+		},
+		{
+			"trigger": "sys.database_files",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "files of the current database"
+		},
+		{
+			"trigger": "sys.database_firewall_rules",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "database firewall rules (Azure)"
+		},
+		{
+			"trigger": "sys.database_mirroring",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "mirroring state of databases"
+		},
+		{
+			"trigger": "sys.database_permissions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "permissions granted in the database"
+		},
+		{
+			"trigger": "sys.database_principals",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "users and roles of the database"
+		},
+		{
+			"trigger": "sys.database_query_store_options",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "query store options"
+		},
+		{
+			"trigger": "sys.database_role_members",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "members of database roles"
+		},
+		{
+			"trigger": "sys.database_scoped_configurations",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "database scoped configuration options"
+		},
+		{
+			"trigger": "sys.database_scoped_credentials",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "database scoped credentials"
+		},
+		{
+			"trigger": "sys.databases",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "databases of the instance"
+		},
+		{
+			"trigger": "sys.default_constraints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "DEFAULT constraints"
+		},
+		{
+			"trigger": "sys.destination_data_spaces",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "filegroups of partition schemes"
+		},
+		{
+			"trigger": "sys.edge_constraints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "edge constraints"
+		},
+		{
+			"trigger": "sys.endpoints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "endpoints"
+		},
+		{
+			"trigger": "sys.event_notifications",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "event notifications"
+		},
+		{
+			"trigger": "sys.events",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "events of triggers and notifications"
+		},
+		{
+			"trigger": "sys.extended_procedures",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "extended stored procedures"
+		},
+		{
+			"trigger": "sys.extended_properties",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "extended properties of objects"
+		},
+		{
+			"trigger": "sys.external_data_sources",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "external data sources"
+		},
+		{
+			"trigger": "sys.external_file_formats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "external file formats"
+		},
+		{
+			"trigger": "sys.external_languages",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "external languages"
+		},
+		{
+			"trigger": "sys.external_libraries",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "external libraries"
+		},
+		{
+			"trigger": "sys.external_models",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "external AI models"
+		},
+		{
+			"trigger": "sys.external_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "external tables"
+		},
+		{
+			"trigger": "sys.filegroups",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "filegroups"
+		},
+		{
+			"trigger": "sys.filetables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "FileTables"
+		},
+		{
+			"trigger": "sys.foreign_key_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "columns of foreign keys"
+		},
+		{
+			"trigger": "sys.foreign_keys",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "FOREIGN KEY constraints"
+		},
+		{
+			"trigger": "sys.fulltext_catalogs",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "full-text catalogs"
+		},
+		{
+			"trigger": "sys.fulltext_index_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "columns of full-text indexes"
+		},
+		{
+			"trigger": "sys.fulltext_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "full-text indexes"
+		},
+		{
+			"trigger": "sys.fulltext_languages",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "languages of full-text search"
+		},
+		{
+			"trigger": "sys.fulltext_stoplists",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "stoplists"
+		},
+		{
+			"trigger": "sys.fulltext_stopwords",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "stopwords of stoplists"
+		},
+		{
+			"trigger": "sys.hash_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "hash indexes of memory-optimized tables"
+		},
+		{
+			"trigger": "sys.identity_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "identity columns"
+		},
+		{
+			"trigger": "sys.index_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "columns of indexes"
+		},
+		{
+			"trigger": "sys.index_resumable_operations",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "state of resumable index operations"
+		},
+		{
+			"trigger": "sys.indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "indexes and heaps"
+		},
+		{
+			"trigger": "sys.internal_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "internal tables"
+		},
+		{
+			"trigger": "sys.json_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "JSON indexes"
+		},
+		{
+			"trigger": "sys.key_constraints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "primary key and unique constraints"
+		},
+		{
+			"trigger": "sys.linked_logins",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "login mappings of linked servers"
+		},
+		{
+			"trigger": "sys.login_token",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "server principals of the login token"
+		},
+		{
+			"trigger": "sys.masked_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "masked columns"
+		},
+		{
+			"trigger": "sys.master_files",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "files of all databases"
+		},
+		{
+			"trigger": "sys.messages",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "system and user defined error messages"
+		},
+		{
+			"trigger": "sys.numbered_procedures",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "numbered procedures (deprecated)"
+		},
+		{
+			"trigger": "sys.objects",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "schema scoped objects of the database"
+		},
+		{
+			"trigger": "sys.openkeys",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "keys opened in the session"
+		},
+		{
+			"trigger": "sys.parameters",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "parameters of modules"
+		},
+		{
+			"trigger": "sys.partition_functions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "partition functions"
+		},
+		{
+			"trigger": "sys.partition_range_values",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "boundary values of partition functions"
+		},
+		{
+			"trigger": "sys.partition_schemes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "partition schemes"
+		},
+		{
+			"trigger": "sys.partitions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "partitions of tables and indexes"
+		},
+		{
+			"trigger": "sys.periods",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "system time periods of temporal tables"
+		},
+		{
+			"trigger": "sys.plan_guides",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "plan guides"
+		},
+		{
+			"trigger": "sys.procedures",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "stored procedures"
+		},
+		{
+			"trigger": "sys.query_store_plan",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "plans of the query store"
+		},
+		{
+			"trigger": "sys.query_store_query",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "queries of the query store"
+		},
+		{
+			"trigger": "sys.query_store_query_hints",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "query store hints"
+		},
+		{
+			"trigger": "sys.query_store_query_text",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "query texts of the query store"
+		},
+		{
+			"trigger": "sys.query_store_runtime_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "runtime statistics of plans"
+		},
+		{
+			"trigger": "sys.query_store_runtime_stats_interval",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "intervals of runtime statistics"
+		},
+		{
+			"trigger": "sys.query_store_wait_stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "wait statistics of the query store"
+		},
+		{
+			"trigger": "sys.registered_search_properties",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "search properties"
+		},
+		{
+			"trigger": "sys.resource_governor_configuration",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "Resource Governor settings"
+		},
+		{
+			"trigger": "sys.resource_governor_resource_pools",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "resource pools"
+		},
+		{
+			"trigger": "sys.resource_governor_workload_groups",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "workload groups"
+		},
+		{
+			"trigger": "sys.routes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "Service Broker routes"
+		},
+		{
+			"trigger": "sys.schemas",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "schemas of the database"
+		},
+		{
+			"trigger": "sys.securable_classes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "securable classes"
+		},
+		{
+			"trigger": "sys.security_policies",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "security policies"
+		},
+		{
+			"trigger": "sys.security_predicates",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "predicates of security policies"
+		},
+		{
+			"trigger": "sys.sensitivity_classifications",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "sensitivity classifications of columns"
+		},
+		{
+			"trigger": "sys.sequences",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "sequence objects"
+		},
+		{
+			"trigger": "sys.server_audit_specifications",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "server audit specifications"
+		},
+		{
+			"trigger": "sys.server_audits",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "server audits"
+		},
+		{
+			"trigger": "sys.server_event_sessions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "Extended Events sessions"
+		},
+		{
+			"trigger": "sys.server_permissions",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "server level permissions"
+		},
+		{
+			"trigger": "sys.server_principals",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "logins and server roles"
+		},
+		{
+			"trigger": "sys.server_role_members",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "members of server roles"
+		},
+		{
+			"trigger": "sys.server_triggers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "server scoped DDL and logon triggers"
+		},
+		{
+			"trigger": "sys.servers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "linked and remote servers"
+		},
+		{
+			"trigger": "sys.service_contracts",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "contracts"
+		},
+		{
+			"trigger": "sys.service_message_types",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "message types"
+		},
+		{
+			"trigger": "sys.service_queues",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "queues"
+		},
+		{
+			"trigger": "sys.services",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "Service Broker services"
+		},
+		{
+			"trigger": "sys.spatial_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "spatial indexes"
+		},
+		{
+			"trigger": "sys.spatial_reference_systems",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "spatial reference identifiers"
+		},
+		{
+			"trigger": "sys.sql_expression_dependencies",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "dependencies on names of expressions"
+		},
+		{
+			"trigger": "sys.sql_logins",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "SQL Server authentication logins"
+		},
+		{
+			"trigger": "sys.sql_modules",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "definitions of SQL modules"
+		},
+		{
+			"trigger": "sys.stats",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "statistics objects"
+		},
+		{
+			"trigger": "sys.stats_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "columns of statistics"
+		},
+		{
+			"trigger": "sys.symmetric_keys",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "symmetric keys"
+		},
+		{
+			"trigger": "sys.synonyms",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "synonyms"
+		},
+		{
+			"trigger": "sys.syscolumns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "compatibility",
+			"details": "columns, use sys.columns"
+		},
+		{
+			"trigger": "sys.syscomments",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "compatibility",
+			"details": "module definitions, use sys.sql_modules"
+		},
+		{
+			"trigger": "sys.sysdatabases",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "compatibility",
+			"details": "databases, use sys.databases"
+		},
+		{
+			"trigger": "sys.sysindexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "compatibility",
+			"details": "indexes, use sys.indexes"
+		},
+		{
+			"trigger": "sys.syslogins",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "compatibility",
+			"details": "logins, use sys.server_principals"
+		},
+		{
+			"trigger": "sys.sysobjects",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "compatibility",
+			"details": "objects, use sys.objects"
+		},
+		{
+			"trigger": "sys.sysprocesses",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "compatibility",
+			"details": "processes, use sys.dm_exec_sessions"
+		},
+		{
+			"trigger": "sys.system_objects",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "system objects"
+		},
+		{
+			"trigger": "sys.system_views",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "system views"
+		},
+		{
+			"trigger": "sys.systypes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "compatibility",
+			"details": "types, use sys.types"
+		},
+		{
+			"trigger": "sys.sysusers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "compatibility",
+			"details": "users, use sys.database_principals"
+		},
+		{
+			"trigger": "sys.table_types",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "table types"
+		},
+		{
+			"trigger": "sys.tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "user tables"
+		},
+		{
+			"trigger": "sys.time_zone_info",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "time zones of the server"
+		},
+		{
+			"trigger": "sys.traces",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "running traces"
+		},
+		{
+			"trigger": "sys.transmission_queue",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "messages waiting to be sent"
+		},
+		{
+			"trigger": "sys.trigger_events",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "events of triggers"
+		},
+		{
+			"trigger": "sys.triggers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "DML and database triggers"
+		},
+		{
+			"trigger": "sys.trusted_assemblies",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "trusted assemblies"
+		},
+		{
+			"trigger": "sys.types",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "system and user data types"
+		},
+		{
+			"trigger": "sys.user_token",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "database principals of the user token"
+		},
+		{
+			"trigger": "sys.vector_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "vector indexes"
+		},
+		{
+			"trigger": "sys.views",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "views of the database"
+		},
+		{
+			"trigger": "sys.workload_management_workload_classifiers",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "workload classifiers (Synapse)"
+		},
+		{
+			"trigger": "sys.workload_management_workload_groups",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "workload groups (Synapse)"
+		},
+		{
+			"trigger": "sys.xml_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "XML indexes"
+		},
+		{
+			"trigger": "sys.xml_schema_collections",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "catalog",
+			"details": "XML schema collections"
+		}
+	]
+}

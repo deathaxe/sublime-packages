@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[CREATE FUNCTION ${1:name} (${2:parameter} ${3:INTEGER})
+	RETURNS ${4:INTEGER}
+	LANGUAGE SQL
+	DETERMINISTIC
+	CONTAINS SQL
+	RETURN ${5:expression};$0]]></content>
+	<tabTrigger>cfunc</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>SQL function</description>
+</snippet>

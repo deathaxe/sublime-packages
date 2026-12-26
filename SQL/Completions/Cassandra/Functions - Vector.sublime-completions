@@ -1,0 +1,26 @@
+{
+	"scope": "source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "similarity_cosine",
+			"contents": "similarity_cosine(${1:vector}, ${2:vector})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Cosine similarity of two float vectors (0..1)"
+		},
+		{
+			"trigger": "similarity_dot_product",
+			"contents": "similarity_dot_product(${1:vector}, ${2:vector})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Dot product similarity of two float vectors"
+		},
+		{
+			"trigger": "similarity_euclidean",
+			"contents": "similarity_euclidean(${1:vector}, ${2:vector})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Euclidean similarity of two float vectors"
+		}
+	]
+}

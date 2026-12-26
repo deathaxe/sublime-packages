@@ -1,0 +1,82 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CHANGE_TRACKING_CURRENT_VERSION",
+			"contents": "CHANGE_TRACKING_CURRENT_VERSION()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "change tracking",
+			"details": "version of the last committed transaction"
+		},
+		{
+			"trigger": "CHANGE_TRACKING_IS_COLUMN_IN_MASK",
+			"contents": "CHANGE_TRACKING_IS_COLUMN_IN_MASK(${1:column_id}, ${2:change_columns})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "change tracking",
+			"details": "1 if a column changed"
+		},
+		{
+			"trigger": "CHANGE_TRACKING_MIN_VALID_VERSION",
+			"contents": "CHANGE_TRACKING_MIN_VALID_VERSION(${1:object_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "change tracking",
+			"details": "oldest usable version of a table"
+		},
+		{
+			"trigger": "CHANGETABLE",
+			"contents": "CHANGETABLE(CHANGES ${1:table}, ${2:last_version}) AS ${3:c}$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "change tracking",
+			"details": "changes of a table tracked by change tracking"
+		},
+		{
+			"trigger": "GENERATE_SERIES",
+			"contents": "GENERATE_SERIES(${1:start}, ${2:stop})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "rowset",
+			"details": "rows of a number series ([, step])"
+		},
+		{
+			"trigger": "OPENDATASOURCE",
+			"contents": "OPENDATASOURCE(${1:'provider'}, ${2:'init_string'})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "rowset",
+			"details": "ad hoc connection used as server name"
+		},
+		{
+			"trigger": "OPENQUERY",
+			"contents": "OPENQUERY(${1:linked_server}, ${2:'query'})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "rowset",
+			"details": "rows of a pass through query"
+		},
+		{
+			"trigger": "OPENROWSET",
+			"contents": "OPENROWSET('${1:provider}', '${2:connection}', '${3:query}')$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "rowset",
+			"details": "ad hoc remote data through OLE DB"
+		},
+		{
+			"trigger": "OPENROWSET BULK",
+			"contents": "OPENROWSET(BULK '${1:path}', ${2:SINGLE_CLOB}) AS ${3:data}$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "rowset",
+			"details": "rows of a data file"
+		},
+		{
+			"trigger": "PREDICT",
+			"contents": "PREDICT(MODEL = ${1:@model}, DATA = ${2:table} AS ${3:d}) WITH (${4:columns})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "ML",
+			"details": "predictions of a model for rows"
+		},
+		{
+			"trigger": "STRING_SPLIT",
+			"contents": "STRING_SPLIT(${1:string}, ${2:separator})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "rowset",
+			"details": "rows of the parts ([, enable_ordinal])"
+		}
+	]
+}

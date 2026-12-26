@@ -1,0 +1,97 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "abbrev",
+			"contents": "abbrev(${1:address})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "abbreviated text form of inet or cidr"
+		},
+		{
+			"trigger": "broadcast",
+			"contents": "broadcast(${1:inet})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "broadcast address of the network"
+		},
+		{
+			"trigger": "family",
+			"contents": "family(${1:inet})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "address family: 4 or 6"
+		},
+		{
+			"trigger": "host",
+			"contents": "host(${1:inet})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "IP address as text without netmask"
+		},
+		{
+			"trigger": "hostmask",
+			"contents": "hostmask(${1:inet})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "host mask of the network"
+		},
+		{
+			"trigger": "inet_merge",
+			"contents": "inet_merge(${1:inet1}, ${2:inet2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "smallest network containing both"
+		},
+		{
+			"trigger": "inet_same_family",
+			"contents": "inet_same_family(${1:inet1}, ${2:inet2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "whether both have the same address family"
+		},
+		{
+			"trigger": "macaddr8_set7bit",
+			"contents": "macaddr8_set7bit(${1:macaddr8})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "set the 7th bit (modified EUI-64)"
+		},
+		{
+			"trigger": "masklen",
+			"contents": "masklen(${1:inet})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "netmask length in bits"
+		},
+		{
+			"trigger": "netmask",
+			"contents": "netmask(${1:inet})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "netmask of the network"
+		},
+		{
+			"trigger": "network",
+			"contents": "network(${1:inet})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "network part of the address"
+		},
+		{
+			"trigger": "set_masklen",
+			"contents": "set_masklen(${1:address}, ${2:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "change the netmask length"
+		},
+		{
+			"trigger": "text",
+			"contents": "text(${1:inet})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "network",
+			"details": "address and netmask length as text"
+		}
+	]
+}

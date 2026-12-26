@@ -1,0 +1,257 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ASCII",
+			"contents": "ASCII(${1:character})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "code of the first character"
+		},
+		{
+			"trigger": "BASE64_DECODE",
+			"contents": "BASE64_DECODE(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "varbinary decoded from Base64 text"
+		},
+		{
+			"trigger": "BASE64_ENCODE",
+			"contents": "BASE64_ENCODE(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Base64 text of binary data ([, url_safe])"
+		},
+		{
+			"trigger": "CHAR",
+			"contents": "CHAR(${1:integer})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "single byte character of a code"
+		},
+		{
+			"trigger": "CHARINDEX",
+			"contents": "CHARINDEX(${1:find}, ${2:search})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "start position of a substring ([, start])"
+		},
+		{
+			"trigger": "CONCAT",
+			"contents": "CONCAT(${1:value1}, ${2:value2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "strings joined, NULL as empty"
+		},
+		{
+			"trigger": "CONCAT_WS",
+			"contents": "CONCAT_WS(${1:separator}, ${2:value1}, ${3:value2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "strings joined with a separator, NULLs skipped"
+		},
+		{
+			"trigger": "DIFFERENCE",
+			"contents": "DIFFERENCE(${1:string1}, ${2:string2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "similarity 0..4 of SOUNDEX values"
+		},
+		{
+			"trigger": "EDIT_DISTANCE",
+			"contents": "EDIT_DISTANCE(${1:string1}, ${2:string2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "number of edits between strings ([, maximum])"
+		},
+		{
+			"trigger": "EDIT_DISTANCE_SIMILARITY",
+			"contents": "EDIT_DISTANCE_SIMILARITY(${1:string1}, ${2:string2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "similarity 0..100 by edit distance"
+		},
+		{
+			"trigger": "FORMAT",
+			"contents": "FORMAT(${1:value}, ${2:format})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "value formatted by a .NET format ([, culture])"
+		},
+		{
+			"trigger": "JARO_WINKLER_DISTANCE",
+			"contents": "JARO_WINKLER_DISTANCE(${1:string1}, ${2:string2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Jaro-Winkler distance 0..1"
+		},
+		{
+			"trigger": "JARO_WINKLER_SIMILARITY",
+			"contents": "JARO_WINKLER_SIMILARITY(${1:string1}, ${2:string2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Jaro-Winkler similarity 0..100"
+		},
+		{
+			"trigger": "LEFT",
+			"contents": "LEFT(${1:string}, ${2:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "leftmost characters"
+		},
+		{
+			"trigger": "LEN",
+			"contents": "LEN(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "number of characters without trailing blanks"
+		},
+		{
+			"trigger": "LOWER",
+			"contents": "LOWER(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "lower case string"
+		},
+		{
+			"trigger": "LTRIM",
+			"contents": "LTRIM(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "remove leading blanks ([, characters])"
+		},
+		{
+			"trigger": "NCHAR",
+			"contents": "NCHAR(${1:integer})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "Unicode character of a code point"
+		},
+		{
+			"trigger": "PATINDEX",
+			"contents": "PATINDEX(${1:'%pattern%'}, ${2:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "start position of a pattern match"
+		},
+		{
+			"trigger": "QUOTENAME",
+			"contents": "QUOTENAME(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "delimited identifier ([, quote character])"
+		},
+		{
+			"trigger": "REPLACE",
+			"contents": "REPLACE(${1:string}, ${2:pattern}, ${3:replacement})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "replace all occurrences"
+		},
+		{
+			"trigger": "REPLICATE",
+			"contents": "REPLICATE(${1:string}, ${2:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "string repeated count times"
+		},
+		{
+			"trigger": "REVERSE",
+			"contents": "REVERSE(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "string with characters in reverse order"
+		},
+		{
+			"trigger": "RIGHT",
+			"contents": "RIGHT(${1:string}, ${2:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "rightmost characters"
+		},
+		{
+			"trigger": "RTRIM",
+			"contents": "RTRIM(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "remove trailing blanks ([, characters])"
+		},
+		{
+			"trigger": "SOUNDEX",
+			"contents": "SOUNDEX(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "four character phonetic code"
+		},
+		{
+			"trigger": "SPACE",
+			"contents": "SPACE(${1:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "string of blanks"
+		},
+		{
+			"trigger": "STR",
+			"contents": "STR(${1:float})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "number as string ([, length [, decimals]])"
+		},
+		{
+			"trigger": "STRING_ESCAPE",
+			"contents": "STRING_ESCAPE(${1:text}, ${2:'json'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "text with special characters escaped"
+		},
+		{
+			"trigger": "STUFF",
+			"contents": "STUFF(${1:string}, ${2:start}, ${3:length}, ${4:replacement})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "delete and insert a part of a string"
+		},
+		{
+			"trigger": "SUBSTRING",
+			"contents": "SUBSTRING(${1:expression}, ${2:start}, ${3:length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "part of a string or binary value"
+		},
+		{
+			"trigger": "TRANSLATE",
+			"contents": "TRANSLATE(${1:input}, ${2:characters}, ${3:translations})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "replace characters one for one"
+		},
+		{
+			"trigger": "TRIM",
+			"contents": "TRIM(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "remove blanks or characters ([characters FROM])"
+		},
+		{
+			"trigger": "UNICODE",
+			"contents": "UNICODE(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "code point of the first character"
+		},
+		{
+			"trigger": "UNISTR",
+			"contents": "UNISTR(${1:'string'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "string with Unicode escapes ([, escape character])"
+		},
+		{
+			"trigger": "UPPER",
+			"contents": "UPPER(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "string",
+			"details": "upper case string"
+		}
+	]
+}

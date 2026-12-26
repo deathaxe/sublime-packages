@@ -1,0 +1,12 @@
+<snippet>
+	<content><![CDATA[CREATE OR REPLACE PROCEDURE ${1:name}(${2:p_id integer})
+LANGUAGE plpgsql
+AS \$\$
+BEGIN
+	$0
+END;
+\$\$;]]></content>
+	<tabTrigger>cproc</tabTrigger>
+	<scope>source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>PL/pgSQL procedure</description>
+</snippet>

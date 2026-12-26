@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[INSERT INTO ${1:table} (${2:columns})
+VALUES (${3:values})
+USING TTL ${4:86400}$0;]]></content>
+	<tabTrigger>ins</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>INSERT with TTL</description>
+</snippet>

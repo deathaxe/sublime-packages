@@ -1,0 +1,462 @@
+{
+	// keyspace, table, view and index options; map keys are inserted quoted
+	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.create meta.schema | meta.statement.create meta.table | meta.statement.create meta.view | meta.statement.create meta.index | meta.statement.alter meta.schema | meta.statement.alter meta.table | meta.statement.alter meta.view | meta.statement.alter meta.index) - meta.group - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "additional_write_policy",
+			"contents": "additional_write_policy = '${1:99PERCENTILE}'$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "When to write to extra transient replicas"
+		},
+		{
+			"trigger": "allow_auto_snapshot",
+			"contents": "allow_auto_snapshot = ${1:true}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Snapshot before DROP or TRUNCATE"
+		},
+		{
+			"trigger": "ascii",
+			"contents": "'ascii': '${1:true}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "index",
+			"details": "Match non-ASCII characters by their ASCII equivalent"
+		},
+		{
+			"trigger": "auto_repair",
+			"contents": "auto_repair = {'full_enabled': '${1:true}'}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "6.0",
+			"details": "Settings of the automatic repair scheduler"
+		},
+		{
+			"trigger": "base_shard_count",
+			"contents": "'base_shard_count': ${1:4}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "UCS: number of shards of the lowest level"
+		},
+		{
+			"trigger": "bloom_filter_fp_chance",
+			"contents": "bloom_filter_fp_chance = ${1:0.01}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Target false positive rate of bloom filters"
+		},
+		{
+			"trigger": "bucket_high",
+			"contents": "'bucket_high': ${1:1.5}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "STCS: upper bound of a size bucket relative to its average"
+		},
+		{
+			"trigger": "bucket_low",
+			"contents": "'bucket_low': ${1:0.5}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "STCS: lower bound of a size bucket relative to its average"
+		},
+		{
+			"trigger": "caching",
+			"contents": "caching = {'keys': '${1:ALL}', 'rows_per_partition': '${2:NONE}'}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Key and row cache settings"
+		},
+		{
+			"trigger": "case_sensitive",
+			"contents": "'case_sensitive': '${1:false}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "index",
+			"details": "Whether string matching is case sensitive"
+		},
+		{
+			"trigger": "cdc",
+			"contents": "cdc = ${1:true}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Create a change data capture log"
+		},
+		{
+			"trigger": "chunk_length_in_kb",
+			"contents": "'chunk_length_in_kb': ${1:16}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compression",
+			"details": "Size of compressed blocks, a power of 2"
+		},
+		{
+			"trigger": "class",
+			"contents": "'class': '${1:class}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "map key",
+			"details": "Strategy or compressor class of the map"
+		},
+		{
+			"trigger": "comment",
+			"contents": "comment = '${1:comment}'$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Free-form description"
+		},
+		{
+			"trigger": "compaction",
+			"contents": "compaction = {'class': '${1:UnifiedCompactionStrategy}'}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Compaction strategy and its options"
+		},
+		{
+			"trigger": "compaction_window_size",
+			"contents": "'compaction_window_size': ${1:1}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "TWCS: number of units of a time window"
+		},
+		{
+			"trigger": "compaction_window_unit",
+			"contents": "'compaction_window_unit': '${1:DAYS}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "TWCS: MINUTES, HOURS or DAYS"
+		},
+		{
+			"trigger": "compression",
+			"contents": "compression = {'class': '${1:LZ4Compressor}', 'chunk_length_in_kb': ${2:16}}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "SSTable compression and its options"
+		},
+		{
+			"trigger": "compression_level",
+			"contents": "'compression_level': ${1:3}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compression",
+			"details": "Level of ZstdCompressor"
+		},
+		{
+			"trigger": "construction_beam_width",
+			"contents": "'construction_beam_width': '${1:100}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "index",
+			"details": "Vector index: candidates considered while building"
+		},
+		{
+			"trigger": "crc_check_chance",
+			"contents": "crc_check_chance = ${1:1.0}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Probability of checksum verification on reads"
+		},
+		{
+			"trigger": "default_time_to_live",
+			"contents": "default_time_to_live = ${1:0}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Default TTL of written values in seconds, 0: none"
+		},
+		{
+			"trigger": "durable_writes",
+			"contents": "durable_writes = ${1:true}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Keyspace: use the commit log for writes"
+		},
+		{
+			"trigger": "enabled",
+			"contents": "'enabled': ${1:'false'}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "map key",
+			"details": "Whether compaction or compression is active"
+		},
+		{
+			"trigger": "expired_sstable_check_frequency_seconds",
+			"contents": "'expired_sstable_check_frequency_seconds': ${1:600}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "How often expired SSTables are dropped"
+		},
+		{
+			"trigger": "extensions",
+			"contents": "extensions = {${1}}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Map of custom extensions"
+		},
+		{
+			"trigger": "fanout_size",
+			"contents": "'fanout_size': ${1:10}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "LCS: size ratio between levels"
+		},
+		{
+			"trigger": "fast_path",
+			"contents": "fast_path = '${1:simple}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "6.0",
+			"details": "Fast path strategy of Accord transactions"
+		},
+		{
+			"trigger": "flush_size_override",
+			"contents": "'flush_size_override': '${1:100MiB}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "UCS: expected size of flushed SSTables"
+		},
+		{
+			"trigger": "gc_grace_seconds",
+			"contents": "gc_grace_seconds = ${1:864000}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Time before tombstones may be removed"
+		},
+		{
+			"trigger": "incremental_backups",
+			"contents": "incremental_backups = ${1:true}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Hard link new SSTables into backups"
+		},
+		{
+			"trigger": "index_analyzer",
+			"contents": "'index_analyzer': '${1:standard}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "index",
+			"details": "Analyzer of text columns"
+		},
+		{
+			"trigger": "keys",
+			"contents": "'keys': '${1:ALL}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "caching",
+			"details": "Key cache: ALL or NONE"
+		},
+		{
+			"trigger": "log_all",
+			"contents": "'log_all': '${1:true}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "Log all compaction events to a file"
+		},
+		{
+			"trigger": "max_index_interval",
+			"contents": "max_index_interval = ${1:2048}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Maximum gap between index summary entries"
+		},
+		{
+			"trigger": "max_sstables_per_shard_factor",
+			"contents": "'max_sstables_per_shard_factor': ${1:10}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "UCS: limit of SSTables per shard of a compaction"
+		},
+		{
+			"trigger": "max_sstables_to_compact",
+			"contents": "'max_sstables_to_compact': ${1:32}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "UCS: maximum SSTables of one compaction"
+		},
+		{
+			"trigger": "max_threshold",
+			"contents": "'max_threshold': ${1:32}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "STCS: maximum SSTables of one compaction"
+		},
+		{
+			"trigger": "maximum_node_connections",
+			"contents": "'maximum_node_connections': '${1:16}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "index",
+			"details": "Vector index: connections per node"
+		},
+		{
+			"trigger": "memtable",
+			"contents": "memtable = '${1:default}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "4.1",
+			"details": "Memtable configuration of cassandra.yaml"
+		},
+		{
+			"trigger": "memtable_flush_period_in_ms",
+			"contents": "memtable_flush_period_in_ms = ${1:0}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Flush memtables periodically, 0: never"
+		},
+		{
+			"trigger": "min_compress_ratio",
+			"contents": "'min_compress_ratio': ${1:1.1}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compression",
+			"details": "Store chunks compressing worse than this uncompressed"
+		},
+		{
+			"trigger": "min_index_interval",
+			"contents": "min_index_interval = ${1:128}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Minimum gap between index summary entries"
+		},
+		{
+			"trigger": "min_sstable_size",
+			"contents": "'min_sstable_size': '${1:100MiB}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "STCS, UCS: smaller SSTables are treated alike"
+		},
+		{
+			"trigger": "min_threshold",
+			"contents": "'min_threshold': ${1:4}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "STCS: SSTables of a bucket starting a compaction"
+		},
+		{
+			"trigger": "normalize",
+			"contents": "'normalize': '${1:true}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "index",
+			"details": "Apply Unicode NFC normalization"
+		},
+		{
+			"trigger": "only_purge_repaired_tombstones",
+			"contents": "'only_purge_repaired_tombstones': '${1:true}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "Remove tombstones of repaired data only"
+		},
+		{
+			"trigger": "optimize_for",
+			"contents": "'optimize_for': '${1:RECALL}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "index",
+			"details": "Vector index: RECALL or LATENCY"
+		},
+		{
+			"trigger": "overlap_inclusion_method",
+			"contents": "'overlap_inclusion_method': '${1:TRANSITIVE}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "UCS: which overlapping SSTables are compacted"
+		},
+		{
+			"trigger": "parallelize_output_shards",
+			"contents": "'parallelize_output_shards': '${1:true}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "UCS: compact output shards in parallel"
+		},
+		{
+			"trigger": "read_repair",
+			"contents": "read_repair = '${1:BLOCKING}'$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Read repair behaviour: BLOCKING or NONE"
+		},
+		{
+			"trigger": "replication",
+			"contents": "replication = {'class': '${1:NetworkTopologyStrategy}', '${2:dc1}': ${3:3}}$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "Keyspace: replication strategy and factors (required)"
+		},
+		{
+			"trigger": "replication_factor",
+			"contents": "'replication_factor': ${1:3}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "replication",
+			"details": "Number of replicas (NetworkTopologyStrategy: default per dc)"
+		},
+		{
+			"trigger": "rows_per_partition",
+			"contents": "'rows_per_partition': '${1:NONE}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "caching",
+			"details": "Rows cached per partition: ALL, NONE or a number"
+		},
+		{
+			"trigger": "scaling_parameters",
+			"contents": "'scaling_parameters': '${1:T4}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "UCS: tiered (T4) or leveled (L10) behaviour per level"
+		},
+		{
+			"trigger": "similarity_function",
+			"contents": "'similarity_function': '${1:COSINE}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "index",
+			"details": "Vector index: COSINE, DOT_PRODUCT or EUCLIDEAN"
+		},
+		{
+			"trigger": "single_sstable_uplevel",
+			"contents": "'single_sstable_uplevel': '${1:true}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "LCS: move a single SSTable up without rewriting"
+		},
+		{
+			"trigger": "speculative_retry",
+			"contents": "speculative_retry = '${1:99PERCENTILE}'$0",
+			"kind": ["variable", "o", "Option"],
+			"details": "When to ask additional replicas on reads"
+		},
+		{
+			"trigger": "sstable_growth",
+			"contents": "'sstable_growth': ${1:0.333}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "UCS: how SSTable size grows with density"
+		},
+		{
+			"trigger": "sstable_size_in_mb",
+			"contents": "'sstable_size_in_mb': ${1:160}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "LCS: target SSTable size"
+		},
+		{
+			"trigger": "target_sstable_size",
+			"contents": "'target_sstable_size': '${1:1GiB}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "UCS: target SSTable size"
+		},
+		{
+			"trigger": "timestamp_resolution",
+			"contents": "'timestamp_resolution': '${1:MICROSECONDS}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "TWCS: unit of write timestamps"
+		},
+		{
+			"trigger": "tombstone_compaction_interval",
+			"contents": "'tombstone_compaction_interval': ${1:86400}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "Age of an SSTable before tombstone compaction"
+		},
+		{
+			"trigger": "tombstone_threshold",
+			"contents": "'tombstone_threshold': ${1:0.2}$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "Ratio of droppable tombstones triggering compaction"
+		},
+		{
+			"trigger": "transactional_migration_from",
+			"contents": "transactional_migration_from = '${1:none}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "6.0",
+			"details": "Mode the table is migrated from"
+		},
+		{
+			"trigger": "transactional_mode",
+			"contents": "transactional_mode = '${1:full}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "6.0",
+			"details": "Accord transaction support: off, mixed_reads, full"
+		},
+		{
+			"trigger": "unchecked_tombstone_compaction",
+			"contents": "'unchecked_tombstone_compaction': '${1:true}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "Tombstone compaction without overlap check"
+		},
+		{
+			"trigger": "unsafe_aggressive_sstable_expiration",
+			"contents": "'unsafe_aggressive_sstable_expiration': '${1:true}'$0",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "compaction",
+			"details": "TWCS: drop expired SSTables despite overlaps"
+		}
+	]
+}

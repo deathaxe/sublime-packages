@@ -1,0 +1,153 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "array_append",
+			"contents": "array_append(${1:array}, ${2:element})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "append an element to the end"
+		},
+		{
+			"trigger": "array_cat",
+			"contents": "array_cat(${1:array1}, ${2:array2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "concatenate two arrays"
+		},
+		{
+			"trigger": "array_dims",
+			"contents": "array_dims(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "dimensions as text"
+		},
+		{
+			"trigger": "array_fill",
+			"contents": "array_fill(${1:value}, ${2:dimensions})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "array of the value: array_fill(value, int[] [, int[]])"
+		},
+		{
+			"trigger": "array_length",
+			"contents": "array_length(${1:array}, ${2:dimension})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "length of the dimension"
+		},
+		{
+			"trigger": "array_lower",
+			"contents": "array_lower(${1:array}, ${2:dimension})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "lower bound of the dimension"
+		},
+		{
+			"trigger": "array_ndims",
+			"contents": "array_ndims(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "number of dimensions"
+		},
+		{
+			"trigger": "array_position",
+			"contents": "array_position(${1:array}, ${2:element})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "subscript of the first occurrence [, start]"
+		},
+		{
+			"trigger": "array_positions",
+			"contents": "array_positions(${1:array}, ${2:element})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "subscripts of all occurrences"
+		},
+		{
+			"trigger": "array_prepend",
+			"contents": "array_prepend(${1:element}, ${2:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "insert an element at the beginning"
+		},
+		{
+			"trigger": "array_remove",
+			"contents": "array_remove(${1:array}, ${2:element})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "remove all elements equal to the value"
+		},
+		{
+			"trigger": "array_replace",
+			"contents": "array_replace(${1:array}, ${2:from}, ${3:to})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "replace elements"
+		},
+		{
+			"trigger": "array_reverse",
+			"contents": "array_reverse(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "first dimension reversed"
+		},
+		{
+			"trigger": "array_sample",
+			"contents": "array_sample(${1:array}, ${2:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "n random elements"
+		},
+		{
+			"trigger": "array_shuffle",
+			"contents": "array_shuffle(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "elements of the first dimension shuffled"
+		},
+		{
+			"trigger": "array_sort",
+			"contents": "array_sort(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "sorted first dimension [, descending [, nulls_first]]"
+		},
+		{
+			"trigger": "array_to_string",
+			"contents": "array_to_string(${1:array}, ${2:delimiter})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "join elements: (array, delimiter [, null_string])"
+		},
+		{
+			"trigger": "array_upper",
+			"contents": "array_upper(${1:array}, ${2:dimension})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "upper bound of the dimension"
+		},
+		{
+			"trigger": "cardinality",
+			"contents": "cardinality(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "total number of elements"
+		},
+		{
+			"trigger": "trim_array",
+			"contents": "trim_array(${1:array}, ${2:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "array",
+			"details": "remove the last n elements"
+		},
+		{
+			"trigger": "unnest",
+			"contents": "unnest(${1:array})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "array",
+			"details": "elements of an array, multirange or tsvector as rows"
+		}
+	]
+}

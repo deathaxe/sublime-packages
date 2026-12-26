@@ -1,0 +1,83 @@
+{
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "DAY",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "days"
+		},
+		{
+			"trigger": "DAY TO HOUR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "interval of days and hours"
+		},
+		{
+			"trigger": "DAY TO MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "interval of days to minutes"
+		},
+		{
+			"trigger": "DAY TO SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "interval of days to seconds"
+		},
+		{
+			"trigger": "HOUR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "hours"
+		},
+		{
+			"trigger": "HOUR TO MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "interval of hours and minutes"
+		},
+		{
+			"trigger": "HOUR TO SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "interval of hours to seconds"
+		},
+		{
+			"trigger": "MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "minutes"
+		},
+		{
+			"trigger": "MINUTE TO SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "interval of minutes and seconds"
+		},
+		{
+			"trigger": "MONTH",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "months"
+		},
+		{
+			"trigger": "SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "seconds"
+		},
+		{
+			"trigger": "YEAR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "years"
+		},
+		{
+			"trigger": "YEAR TO MONTH",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"annotation": "interval",
+			"details": "interval of years and months"
+		}
+	]
+}

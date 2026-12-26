@@ -1,0 +1,180 @@
+{
+	"scope": "source.sql.psql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.psql & (meta.statement.create | meta.statement.alter | meta.statement.drop) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AFTER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "fire after the operation"
+		},
+		{
+			"trigger": "ALSO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "rule action in addition to the query"
+		},
+		{
+			"trigger": "BEFORE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "fire before the operation"
+		},
+		{
+			"trigger": "CONSTRAINT TRIGGER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "trigger with deferrable timing"
+		},
+		{
+			"trigger": "ddl_command_end",
+			"kind": ["variable", "c", "Constant"],
+			"details": "event after a DDL command"
+		},
+		{
+			"trigger": "ddl_command_start",
+			"kind": ["variable", "c", "Constant"],
+			"details": "event before a DDL command"
+		},
+		{
+			"trigger": "DO ALSO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "run the rule action in addition"
+		},
+		{
+			"trigger": "DO INSTEAD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "run the rule action instead"
+		},
+		{
+			"trigger": "DO INSTEAD NOTHING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "suppress the operation"
+		},
+		{
+			"trigger": "EACH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "FOR EACH ROW or STATEMENT"
+		},
+		{
+			"trigger": "EXECUTE FUNCTION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "function called by the trigger"
+		},
+		{
+			"trigger": "EXECUTE PROCEDURE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "function called by the trigger (old spelling)"
+		},
+		{
+			"trigger": "FOR ALL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "policy applies to all commands"
+		},
+		{
+			"trigger": "FOR DELETE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "policy applies to DELETE"
+		},
+		{
+			"trigger": "FOR EACH ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "fire once per affected row"
+		},
+		{
+			"trigger": "FOR EACH STATEMENT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "fire once per statement"
+		},
+		{
+			"trigger": "FOR INSERT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "policy applies to INSERT"
+		},
+		{
+			"trigger": "FOR SELECT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "policy applies to SELECT"
+		},
+		{
+			"trigger": "FOR UPDATE OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "columns or tables of a clause"
+		},
+		{
+			"trigger": "INSTEAD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "INSTEAD OF trigger or rule"
+		},
+		{
+			"trigger": "INSTEAD OF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "replace the operation on a view"
+		},
+		{
+			"trigger": "login",
+			"kind": ["variable", "c", "Constant"],
+			"details": "event of a session being authenticated"
+		},
+		{
+			"trigger": "ON SELECT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rule of queries"
+		},
+		{
+			"trigger": "PERMISSIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "policy is combined with OR"
+		},
+		{
+			"trigger": "REFERENCING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "name the transition tables"
+		},
+		{
+			"trigger": "REFERENCING NEW TABLE AS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "transition table of new rows"
+		},
+		{
+			"trigger": "REFERENCING OLD TABLE AS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "transition table of old rows"
+		},
+		{
+			"trigger": "RESTRICTIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "policy is combined with AND"
+		},
+		{
+			"trigger": "sql_drop",
+			"kind": ["variable", "c", "Constant"],
+			"details": "event after objects were dropped"
+		},
+		{
+			"trigger": "STATEMENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "once per statement"
+		},
+		{
+			"trigger": "table_rewrite",
+			"kind": ["variable", "c", "Constant"],
+			"details": "event before a table rewrite"
+		},
+		{
+			"trigger": "TAG",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "command tag filter of event triggers"
+		},
+		{
+			"trigger": "UPDATE OF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "fire if the listed columns are updated"
+		},
+		{
+			"trigger": "WHEN TAG IN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "command tags of an event trigger"
+		},
+		{
+			"trigger": "WITH CHECK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "condition new rows must satisfy"
+		}
+	]
+}

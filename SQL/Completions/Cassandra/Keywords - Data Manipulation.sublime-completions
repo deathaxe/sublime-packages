@@ -1,0 +1,47 @@
+{
+	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.select | meta.statement.insert | meta.statement.update | meta.statement.delete | meta.statement.batch) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "DEFAULT NULL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "INSERT JSON: set omitted columns to null (default)"
+		},
+		{
+			"trigger": "DEFAULT UNSET",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "INSERT JSON: keep the values of omitted columns"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Rows as JSON: SELECT JSON, INSERT INTO ... JSON"
+		},
+		{
+			"trigger": "TIMESTAMP",
+			"kind": ["variable", "o", "Option"],
+			"details": "Write timestamp in microseconds since the epoch"
+		},
+		{
+			"trigger": "TTL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Time to live of the written values in seconds"
+		},
+		{
+			"trigger": "UNSET",
+			"kind": ["variable", "c", "Constant"],
+			"details": "No value: the column is not written"
+		},
+		{
+			"trigger": "USING TIMESTAMP",
+			"contents": "USING TIMESTAMP ${1:microseconds}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Set the write timestamp (microseconds)"
+		},
+		{
+			"trigger": "USING TTL",
+			"contents": "USING TTL ${1:86400}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Let the written values expire after some seconds"
+		}
+	]
+}

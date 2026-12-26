@@ -1,0 +1,290 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.set | meta.statement.declare | meta.statement.cursor | meta.statement.open | meta.statement.close | meta.statement.deallocate) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABSOLUTE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "row by position from the start or end"
+		},
+		{
+			"trigger": "ANSI_DEFAULTS",
+			"kind": ["variable", "o", "Option"],
+			"details": "set the ISO standard options"
+		},
+		{
+			"trigger": "ANSI_NULL_DFLT_OFF",
+			"kind": ["variable", "o", "Option"],
+			"details": "new columns are not nullable"
+		},
+		{
+			"trigger": "ANSI_NULL_DFLT_ON",
+			"kind": ["variable", "o", "Option"],
+			"details": "new columns are nullable"
+		},
+		{
+			"trigger": "ARITHIGNORE",
+			"kind": ["variable", "o", "Option"],
+			"details": "no message on overflow or divide by zero"
+		},
+		{
+			"trigger": "AUTOCOMMIT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "commit every statement (Synapse)"
+		},
+		{
+			"trigger": "CLOSE ALL SYMMETRIC KEYS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "close the open symmetric keys"
+		},
+		{
+			"trigger": "COMMITTED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "committed reads"
+		},
+		{
+			"trigger": "CONTEXT_INFO",
+			"kind": ["variable", "o", "Option"],
+			"details": "bind binary data to the session"
+		},
+		{
+			"trigger": "CURSOR FOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "query of the cursor"
+		},
+		{
+			"trigger": "DEADLOCK_PRIORITY",
+			"kind": ["variable", "o", "Option"],
+			"details": "importance when choosing a deadlock victim"
+		},
+		{
+			"trigger": "dmy",
+			"kind": ["variable", "c", "Constant"],
+			"details": "date order day, month, year"
+		},
+		{
+			"trigger": "DYNAMIC",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "reflects all data changes"
+		},
+		{
+			"trigger": "FAST_FORWARD",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "optimized forward only, read only"
+		},
+		{
+			"trigger": "FIPS_FLAGGER",
+			"kind": ["variable", "o", "Option"],
+			"details": "report non standard syntax"
+		},
+		{
+			"trigger": "FMTONLY",
+			"kind": ["variable", "o", "Option"],
+			"details": "return metadata only (deprecated)"
+		},
+		{
+			"trigger": "FOR READ ONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "cursor is not updatable"
+		},
+		{
+			"trigger": "FOR UPDATE OF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "updatable columns"
+		},
+		{
+			"trigger": "FORCEPLAN",
+			"kind": ["variable", "o", "Option"],
+			"details": "join order as written"
+		},
+		{
+			"trigger": "FORWARD_ONLY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "fetch next only"
+		},
+		{
+			"trigger": "IMPLICIT_TRANSACTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "statements start transactions"
+		},
+		{
+			"trigger": "INSENSITIVE",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "temporary copy of the rows"
+		},
+		{
+			"trigger": "IO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "disk activity statistics"
+		},
+		{
+			"trigger": "KEYSET",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "membership and order fixed"
+		},
+		{
+			"trigger": "LAST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "last row"
+		},
+		{
+			"trigger": "LOCK_TIMEOUT",
+			"kind": ["variable", "o", "Option"],
+			"details": "milliseconds to wait for a lock"
+		},
+		{
+			"trigger": "mdy",
+			"kind": ["variable", "c", "Constant"],
+			"details": "date order month, day, year"
+		},
+		{
+			"trigger": "NOCOUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "no row count messages"
+		},
+		{
+			"trigger": "NOEXEC",
+			"kind": ["variable", "o", "Option"],
+			"details": "compile without running"
+		},
+		{
+			"trigger": "OPTIMISTIC",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "fail updates of rows changed meanwhile"
+		},
+		{
+			"trigger": "PARAM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "offset of parameters (SET OFFSETS)"
+		},
+		{
+			"trigger": "PARSEONLY",
+			"kind": ["variable", "o", "Option"],
+			"details": "check syntax only"
+		},
+		{
+			"trigger": "PRIOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "preceding row"
+		},
+		{
+			"trigger": "PROFILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "execution profile"
+		},
+		{
+			"trigger": "QUERY_GOVERNOR_COST_LIMIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "upper cost limit of queries"
+		},
+		{
+			"trigger": "READ COMMITTED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "only committed data is read"
+		},
+		{
+			"trigger": "READ UNCOMMITTED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "dirty reads allowed"
+		},
+		{
+			"trigger": "RECOMMENDATIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "show index recommendations (Fabric)"
+		},
+		{
+			"trigger": "RELATIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "row relative to the current one"
+		},
+		{
+			"trigger": "REMOTE_PROC_TRANSACTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "distributed transactions of remote calls"
+		},
+		{
+			"trigger": "SCROLL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "all fetch directions"
+		},
+		{
+			"trigger": "SCROLL_LOCKS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "lock rows as they are read"
+		},
+		{
+			"trigger": "SHOWPLAN_ALL",
+			"kind": ["variable", "o", "Option"],
+			"details": "return detailed plan without executing"
+		},
+		{
+			"trigger": "SHOWPLAN_TEXT",
+			"kind": ["variable", "o", "Option"],
+			"details": "return plan text without executing"
+		},
+		{
+			"trigger": "SHOWPLAN_XML",
+			"kind": ["variable", "o", "Option"],
+			"details": "return XML plan without executing"
+		},
+		{
+			"trigger": "STATEMENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "offset of statements (SET OFFSETS)"
+		},
+		{
+			"trigger": "STATIC",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "snapshot of the rows"
+		},
+		{
+			"trigger": "STATISTICS IO",
+			"kind": ["variable", "o", "Option"],
+			"details": "report disk activity"
+		},
+		{
+			"trigger": "STATISTICS PROFILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "report the execution profile"
+		},
+		{
+			"trigger": "STATISTICS TIME",
+			"kind": ["variable", "o", "Option"],
+			"details": "report parse, compile and run times"
+		},
+		{
+			"trigger": "STATISTICS XML",
+			"kind": ["variable", "o", "Option"],
+			"details": "return the actual XML plan"
+		},
+		{
+			"trigger": "TRANSACTION ISOLATION LEVEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "locking and row versioning behaviour"
+		},
+		{
+			"trigger": "TYPE_WARNING",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "warn if the cursor type is converted"
+		},
+		{
+			"trigger": "UNCOMMITTED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "dirty reads"
+		},
+		{
+			"trigger": "XACT_ABORT",
+			"kind": ["variable", "o", "Option"],
+			"details": "roll back the transaction on errors"
+		},
+		{
+			"trigger": "XML",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "XML plan"
+		},
+		{
+			"trigger": "ymd",
+			"kind": ["variable", "c", "Constant"],
+			"details": "date order year, month, day"
+		}
+	]
+}

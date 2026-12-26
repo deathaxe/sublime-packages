@@ -1,0 +1,117 @@
+{
+	"scope": "source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "current_date",
+			"contents": "current_date()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current date: current_date()"
+		},
+		{
+			"trigger": "current_time",
+			"contents": "current_time()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current time of day: current_time()"
+		},
+		{
+			"trigger": "current_timestamp",
+			"contents": "current_timestamp()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Current timestamp: current_timestamp()"
+		},
+		{
+			"trigger": "current_timeuuid",
+			"contents": "current_timeuuid()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "New timeuuid, alias of now()"
+		},
+		{
+			"trigger": "floor",
+			"contents": "floor(${1:timestamp}, ${2:duration})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Round down to a multiple of a duration: floor(time, duration[, start])"
+		},
+		{
+			"trigger": "max_timeuuid",
+			"contents": "max_timeuuid(${1:timestamp})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Largest fake timeuuid of a timestamp, for range queries"
+		},
+		{
+			"trigger": "maxTimeuuid",
+			"contents": "maxTimeuuid(${1:timestamp})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Old name of max_timeuuid"
+		},
+		{
+			"trigger": "min_timeuuid",
+			"contents": "min_timeuuid(${1:timestamp})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Smallest fake timeuuid of a timestamp, for range queries"
+		},
+		{
+			"trigger": "minTimeuuid",
+			"contents": "minTimeuuid(${1:timestamp})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Old name of min_timeuuid"
+		},
+		{
+			"trigger": "now",
+			"contents": "now()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "New unique timeuuid of the coordinator: now()"
+		},
+		{
+			"trigger": "to_date",
+			"contents": "to_date(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Date of a timeuuid or timestamp"
+		},
+		{
+			"trigger": "to_timestamp",
+			"contents": "to_timestamp(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Timestamp of a timeuuid or date"
+		},
+		{
+			"trigger": "to_unix_timestamp",
+			"contents": "to_unix_timestamp(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "date and time",
+			"details": "Milliseconds since the epoch of a timeuuid, timestamp or date"
+		},
+		{
+			"trigger": "toDate",
+			"contents": "toDate(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Old name of to_date"
+		},
+		{
+			"trigger": "toTimestamp",
+			"contents": "toTimestamp(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Old name of to_timestamp"
+		},
+		{
+			"trigger": "toUnixTimestamp",
+			"contents": "toUnixTimestamp(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Old name of to_unix_timestamp"
+		}
+	]
+}

@@ -1,0 +1,152 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABS",
+			"contents": "ABS(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Absolute value of a number or interval"
+		},
+		{
+			"trigger": "ACOS",
+			"contents": "ACOS(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Arc cosine in radians"
+		},
+		{
+			"trigger": "ASIN",
+			"contents": "ASIN(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Arc sine in radians"
+		},
+		{
+			"trigger": "ATAN",
+			"contents": "ATAN(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Arc tangent in radians"
+		},
+		{
+			"trigger": "CEIL",
+			"contents": "CEIL(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Smallest integer not less than the number"
+		},
+		{
+			"trigger": "CEILING",
+			"contents": "CEILING(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Smallest integer not less than the number"
+		},
+		{
+			"trigger": "COS",
+			"contents": "COS(${1:angle})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Cosine of an angle in radians"
+		},
+		{
+			"trigger": "COSH",
+			"contents": "COSH(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Hyperbolic cosine"
+		},
+		{
+			"trigger": "EXP",
+			"contents": "EXP(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "e raised to the power of the number"
+		},
+		{
+			"trigger": "FLOOR",
+			"contents": "FLOOR(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Largest integer not greater than the number"
+		},
+		{
+			"trigger": "LN",
+			"contents": "LN(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Natural logarithm"
+		},
+		{
+			"trigger": "LOG",
+			"contents": "LOG(${1:base}, ${2:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Logarithm of a number for a base: LOG(base, number)"
+		},
+		{
+			"trigger": "LOG10",
+			"contents": "LOG10(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Base 10 logarithm"
+		},
+		{
+			"trigger": "MOD",
+			"contents": "MOD(${1:dividend}, ${2:divisor})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Remainder of a division"
+		},
+		{
+			"trigger": "POWER",
+			"contents": "POWER(${1:base}, ${2:exponent})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Base raised to the power of the exponent"
+		},
+		{
+			"trigger": "SIN",
+			"contents": "SIN(${1:angle})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Sine of an angle in radians"
+		},
+		{
+			"trigger": "SINH",
+			"contents": "SINH(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Hyperbolic sine"
+		},
+		{
+			"trigger": "SQRT",
+			"contents": "SQRT(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Square root"
+		},
+		{
+			"trigger": "TAN",
+			"contents": "TAN(${1:angle})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Tangent of an angle in radians"
+		},
+		{
+			"trigger": "TANH",
+			"contents": "TANH(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Hyperbolic tangent"
+		},
+		{
+			"trigger": "WIDTH_BUCKET",
+			"contents": "WIDTH_BUCKET(${1:operand}, ${2:bound1}, ${3:bound2}, ${4:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "numeric",
+			"details": "Bucket number of an equi-width histogram"
+		}
+	]
+}

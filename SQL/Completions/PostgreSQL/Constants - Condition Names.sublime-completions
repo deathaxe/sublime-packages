@@ -1,0 +1,1554 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql & (meta.block | meta.statement.raise) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "active_sql_transaction",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25001: invalid transaction state"
+		},
+		{
+			"trigger": "admin_shutdown",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 57P01: operator intervention"
+		},
+		{
+			"trigger": "ambiguous_alias",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P09: syntax error or access rule violation"
+		},
+		{
+			"trigger": "ambiguous_column",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42702: syntax error or access rule violation"
+		},
+		{
+			"trigger": "ambiguous_function",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42725: syntax error or access rule violation"
+		},
+		{
+			"trigger": "ambiguous_parameter",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P08: syntax error or access rule violation"
+		},
+		{
+			"trigger": "array_subscript_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2202E: data exception"
+		},
+		{
+			"trigger": "assert_failure",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE P0004: pl/pgsql error"
+		},
+		{
+			"trigger": "bad_copy_file_format",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22P04: data exception"
+		},
+		{
+			"trigger": "branch_transaction_already_active",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25002: invalid transaction state"
+		},
+		{
+			"trigger": "cannot_coerce",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42846: syntax error or access rule violation"
+		},
+		{
+			"trigger": "cannot_connect_now",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 57P03: operator intervention"
+		},
+		{
+			"trigger": "cant_change_runtime_param",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 55P02: object not in prerequisite state"
+		},
+		{
+			"trigger": "cardinality_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 21000: cardinality violation"
+		},
+		{
+			"trigger": "case_not_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 20000: case not found"
+		},
+		{
+			"trigger": "character_not_in_repertoire",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22021: data exception"
+		},
+		{
+			"trigger": "check_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 23514: integrity constraint violation"
+		},
+		{
+			"trigger": "collation_mismatch",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P21: syntax error or access rule violation"
+		},
+		{
+			"trigger": "config_file_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE F0000: configuration file error"
+		},
+		{
+			"trigger": "configuration_limit_exceeded",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 53400: insufficient resources"
+		},
+		{
+			"trigger": "connection_does_not_exist",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 08003: connection exception"
+		},
+		{
+			"trigger": "connection_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 08000: connection exception"
+		},
+		{
+			"trigger": "connection_failure",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 08006: connection exception"
+		},
+		{
+			"trigger": "containing_sql_not_permitted",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 38001: external routine exception"
+		},
+		{
+			"trigger": "crash_shutdown",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 57P02: operator intervention"
+		},
+		{
+			"trigger": "data_corrupted",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE XX001: internal error"
+		},
+		{
+			"trigger": "data_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22000: data exception"
+		},
+		{
+			"trigger": "database_dropped",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 57P04: operator intervention"
+		},
+		{
+			"trigger": "datatype_mismatch",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42804: syntax error or access rule violation"
+		},
+		{
+			"trigger": "datetime_field_overflow",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22008: data exception"
+		},
+		{
+			"trigger": "datum_version_mismatch",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22P07: data exception"
+		},
+		{
+			"trigger": "deadlock_detected",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 40P01: transaction rollback"
+		},
+		{
+			"trigger": "dependent_objects_still_exist",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2BP01: dependent privilege descriptors still exist"
+		},
+		{
+			"trigger": "dependent_privilege_descriptors_still_exist",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2B000: dependent privilege descriptors still exist"
+		},
+		{
+			"trigger": "deprecated_feature",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 01P01: warning"
+		},
+		{
+			"trigger": "diagnostics_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0Z000: diagnostics exception"
+		},
+		{
+			"trigger": "disk_full",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 53100: insufficient resources"
+		},
+		{
+			"trigger": "division_by_zero",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22012: data exception"
+		},
+		{
+			"trigger": "duplicate_alias",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42712: syntax error or access rule violation"
+		},
+		{
+			"trigger": "duplicate_column",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42701: syntax error or access rule violation"
+		},
+		{
+			"trigger": "duplicate_cursor",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P03: syntax error or access rule violation"
+		},
+		{
+			"trigger": "duplicate_database",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P04: syntax error or access rule violation"
+		},
+		{
+			"trigger": "duplicate_file",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 58P02: system error"
+		},
+		{
+			"trigger": "duplicate_function",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42723: syntax error or access rule violation"
+		},
+		{
+			"trigger": "duplicate_json_object_key_value",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22030: data exception"
+		},
+		{
+			"trigger": "duplicate_object",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42710: syntax error or access rule violation"
+		},
+		{
+			"trigger": "duplicate_prepared_statement",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P05: syntax error or access rule violation"
+		},
+		{
+			"trigger": "duplicate_schema",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P06: syntax error or access rule violation"
+		},
+		{
+			"trigger": "duplicate_table",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P07: syntax error or access rule violation"
+		},
+		{
+			"trigger": "dynamic_result_sets_returned",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0100C: warning"
+		},
+		{
+			"trigger": "error_in_assignment",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22005: data exception"
+		},
+		{
+			"trigger": "escape_character_conflict",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200B: data exception"
+		},
+		{
+			"trigger": "event_trigger_protocol_violated",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 39P03: external routine invocation exception"
+		},
+		{
+			"trigger": "exclusion_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 23P01: integrity constraint violation"
+		},
+		{
+			"trigger": "external_routine_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 38000: external routine exception"
+		},
+		{
+			"trigger": "external_routine_invocation_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 39000: external routine invocation exception"
+		},
+		{
+			"trigger": "fdw_column_name_not_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV005: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_dynamic_parameter_value_needed",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV002: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV000: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_function_sequence_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV010: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_inconsistent_descriptor_information",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV021: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_attribute_value",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV024: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_column_name",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV007: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_column_number",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV008: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_data_type",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV004: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_data_type_descriptors",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV006: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_descriptor_field_identifier",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV091: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_handle",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00B: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_option_index",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00C: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_option_name",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00D: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_string_format",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00A: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_string_length_or_buffer_length",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV090: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_invalid_use_of_null_pointer",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV009: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_no_schemas",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00P: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_option_name_not_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00J: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_out_of_memory",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV001: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_reply_handle",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00K: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_schema_not_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00Q: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_table_not_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00R: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_too_many_handles",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV014: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_unable_to_create_execution",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00L: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_unable_to_create_reply",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00M: foreign data wrapper error"
+		},
+		{
+			"trigger": "fdw_unable_to_establish_connection",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE HV00N: foreign data wrapper error"
+		},
+		{
+			"trigger": "feature_not_supported",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0A000: feature not supported"
+		},
+		{
+			"trigger": "file_name_too_long",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 58P03: system error"
+		},
+		{
+			"trigger": "floating_point_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22P01: data exception"
+		},
+		{
+			"trigger": "foreign_key_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 23503: integrity constraint violation"
+		},
+		{
+			"trigger": "function_executed_no_return_statement",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2F005: sql routine exception"
+		},
+		{
+			"trigger": "generated_always",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 428C9: syntax error or access rule violation"
+		},
+		{
+			"trigger": "grouping_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42803: syntax error or access rule violation"
+		},
+		{
+			"trigger": "held_cursor_requires_same_isolation_level",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25008: invalid transaction state"
+		},
+		{
+			"trigger": "idle_in_transaction_session_timeout",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25P03: invalid transaction state"
+		},
+		{
+			"trigger": "idle_session_timeout",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 57P05: operator intervention"
+		},
+		{
+			"trigger": "implicit_zero_bit_padding",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 01008: warning"
+		},
+		{
+			"trigger": "in_failed_sql_transaction",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25P02: invalid transaction state"
+		},
+		{
+			"trigger": "inappropriate_access_mode_for_branch_transaction",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25003: invalid transaction state"
+		},
+		{
+			"trigger": "inappropriate_isolation_level_for_branch_transaction",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25004: invalid transaction state"
+		},
+		{
+			"trigger": "indeterminate_collation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P22: syntax error or access rule violation"
+		},
+		{
+			"trigger": "indeterminate_datatype",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P18: syntax error or access rule violation"
+		},
+		{
+			"trigger": "index_corrupted",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE XX002: internal error"
+		},
+		{
+			"trigger": "indicator_overflow",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22022: data exception"
+		},
+		{
+			"trigger": "insufficient_privilege",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42501: syntax error or access rule violation"
+		},
+		{
+			"trigger": "insufficient_resources",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 53000: insufficient resources"
+		},
+		{
+			"trigger": "integrity_constraint_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 23000: integrity constraint violation"
+		},
+		{
+			"trigger": "internal_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE XX000: internal error"
+		},
+		{
+			"trigger": "interval_field_overflow",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22015: data exception"
+		},
+		{
+			"trigger": "invalid_argument_for_logarithm",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2201E: data exception"
+		},
+		{
+			"trigger": "invalid_argument_for_nth_value_function",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22016: data exception"
+		},
+		{
+			"trigger": "invalid_argument_for_ntile_function",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22014: data exception"
+		},
+		{
+			"trigger": "invalid_argument_for_power_function",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2201F: data exception"
+		},
+		{
+			"trigger": "invalid_argument_for_sql_json_datetime_function",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22031: data exception"
+		},
+		{
+			"trigger": "invalid_argument_for_width_bucket_function",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2201G: data exception"
+		},
+		{
+			"trigger": "invalid_argument_for_xquery",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 10608: xquery error"
+		},
+		{
+			"trigger": "invalid_authorization_specification",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 28000: invalid authorization specification"
+		},
+		{
+			"trigger": "invalid_binary_representation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22P03: data exception"
+		},
+		{
+			"trigger": "invalid_catalog_name",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 3D000: invalid catalog name"
+		},
+		{
+			"trigger": "invalid_character_value_for_cast",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22018: data exception"
+		},
+		{
+			"trigger": "invalid_column_definition",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42611: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_column_reference",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P10: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_cursor_definition",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P11: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_cursor_name",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 34000: invalid cursor name"
+		},
+		{
+			"trigger": "invalid_cursor_state",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 24000: invalid cursor state"
+		},
+		{
+			"trigger": "invalid_database_definition",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P12: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_datetime_format",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22007: data exception"
+		},
+		{
+			"trigger": "invalid_escape_character",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22019: data exception"
+		},
+		{
+			"trigger": "invalid_escape_octet",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200D: data exception"
+		},
+		{
+			"trigger": "invalid_escape_sequence",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22025: data exception"
+		},
+		{
+			"trigger": "invalid_foreign_key",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42830: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_function_definition",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P13: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_grant_operation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0LP01: invalid grantor"
+		},
+		{
+			"trigger": "invalid_grantor",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0L000: invalid grantor"
+		},
+		{
+			"trigger": "invalid_indicator_parameter_value",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22010: data exception"
+		},
+		{
+			"trigger": "invalid_json_text",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22032: data exception"
+		},
+		{
+			"trigger": "invalid_locator_specification",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0F001: locator exception"
+		},
+		{
+			"trigger": "invalid_name",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42602: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_object_definition",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P17: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_parameter_value",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22023: data exception"
+		},
+		{
+			"trigger": "invalid_password",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 28P01: invalid authorization specification"
+		},
+		{
+			"trigger": "invalid_preceding_or_following_size",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22013: data exception"
+		},
+		{
+			"trigger": "invalid_prepared_statement_definition",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P14: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_recursion",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P19: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_regular_expression",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2201B: data exception"
+		},
+		{
+			"trigger": "invalid_role_specification",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0P000: invalid role specification"
+		},
+		{
+			"trigger": "invalid_row_count_in_limit_clause",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2201W: data exception"
+		},
+		{
+			"trigger": "invalid_row_count_in_result_offset_clause",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2201X: data exception"
+		},
+		{
+			"trigger": "invalid_savepoint_specification",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 3B001: savepoint exception"
+		},
+		{
+			"trigger": "invalid_schema_definition",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P15: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_schema_name",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 3F000: invalid schema name"
+		},
+		{
+			"trigger": "invalid_sql_json_subscript",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22033: data exception"
+		},
+		{
+			"trigger": "invalid_sql_statement_name",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 26000: invalid sql statement name"
+		},
+		{
+			"trigger": "invalid_sqlstate_returned",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 39001: external routine invocation exception"
+		},
+		{
+			"trigger": "invalid_table_definition",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P16: syntax error or access rule violation"
+		},
+		{
+			"trigger": "invalid_tablesample_argument",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2202H: data exception"
+		},
+		{
+			"trigger": "invalid_tablesample_repeat",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2202G: data exception"
+		},
+		{
+			"trigger": "invalid_text_representation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22P02: data exception"
+		},
+		{
+			"trigger": "invalid_time_zone_displacement_value",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22009: data exception"
+		},
+		{
+			"trigger": "invalid_transaction_initiation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0B000: invalid transaction initiation"
+		},
+		{
+			"trigger": "invalid_transaction_state",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25000: invalid transaction state"
+		},
+		{
+			"trigger": "invalid_transaction_termination",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2D000: invalid transaction termination"
+		},
+		{
+			"trigger": "invalid_use_of_escape_character",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200C: data exception"
+		},
+		{
+			"trigger": "invalid_xml_comment",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200S: data exception"
+		},
+		{
+			"trigger": "invalid_xml_content",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200N: data exception"
+		},
+		{
+			"trigger": "invalid_xml_document",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200M: data exception"
+		},
+		{
+			"trigger": "invalid_xml_processing_instruction",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200T: data exception"
+		},
+		{
+			"trigger": "io_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 58030: system error"
+		},
+		{
+			"trigger": "locator_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0F000: locator exception"
+		},
+		{
+			"trigger": "lock_file_exists",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE F0001: configuration file error"
+		},
+		{
+			"trigger": "lock_not_available",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 55P03: object not in prerequisite state"
+		},
+		{
+			"trigger": "modifying_sql_data_not_permitted",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2F002: sql routine exception"
+		},
+		{
+			"trigger": "more_than_one_sql_json_item",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22034: data exception"
+		},
+		{
+			"trigger": "most_specific_type_mismatch",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200G: data exception"
+		},
+		{
+			"trigger": "name_too_long",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42622: syntax error or access rule violation"
+		},
+		{
+			"trigger": "no_active_sql_transaction",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25P01: invalid transaction state"
+		},
+		{
+			"trigger": "no_active_sql_transaction_for_branch_transaction",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25005: invalid transaction state"
+		},
+		{
+			"trigger": "no_additional_dynamic_result_sets_returned",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 02001: no data"
+		},
+		{
+			"trigger": "no_data",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 02000: no data"
+		},
+		{
+			"trigger": "no_data_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE P0002: pl/pgsql error"
+		},
+		{
+			"trigger": "no_sql_json_item",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22035: data exception"
+		},
+		{
+			"trigger": "non_numeric_sql_json_item",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22036: data exception"
+		},
+		{
+			"trigger": "non_unique_keys_in_a_json_object",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22037: data exception"
+		},
+		{
+			"trigger": "nonstandard_use_of_escape_character",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22P06: data exception"
+		},
+		{
+			"trigger": "not_an_xml_document",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200L: data exception"
+		},
+		{
+			"trigger": "not_null_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 23502: integrity constraint violation"
+		},
+		{
+			"trigger": "null_value_eliminated_in_set_function",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 01003: warning"
+		},
+		{
+			"trigger": "null_value_no_indicator_parameter",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22002: data exception"
+		},
+		{
+			"trigger": "null_value_not_allowed",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22004: data exception"
+		},
+		{
+			"trigger": "numeric_value_out_of_range",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22003: data exception"
+		},
+		{
+			"trigger": "object_in_use",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 55006: object not in prerequisite state"
+		},
+		{
+			"trigger": "object_not_in_prerequisite_state",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 55000: object not in prerequisite state"
+		},
+		{
+			"trigger": "operator_intervention",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 57000: operator intervention"
+		},
+		{
+			"trigger": "OTHERS",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "any error except QUERY_CANCELED and ASSERT_FAILURE"
+		},
+		{
+			"trigger": "out_of_memory",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 53200: insufficient resources"
+		},
+		{
+			"trigger": "plpgsql_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE P0000: pl/pgsql error"
+		},
+		{
+			"trigger": "privilege_not_granted",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 01007: warning"
+		},
+		{
+			"trigger": "privilege_not_revoked",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 01006: warning"
+		},
+		{
+			"trigger": "program_limit_exceeded",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 54000: program limit exceeded"
+		},
+		{
+			"trigger": "prohibited_sql_statement_attempted",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2F003: sql routine exception"
+		},
+		{
+			"trigger": "protocol_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 08P01: connection exception"
+		},
+		{
+			"trigger": "query_canceled",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 57014: operator intervention"
+		},
+		{
+			"trigger": "raise_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE P0001: pl/pgsql error"
+		},
+		{
+			"trigger": "read_only_sql_transaction",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25006: invalid transaction state"
+		},
+		{
+			"trigger": "reading_sql_data_not_permitted",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2F004: sql routine exception"
+		},
+		{
+			"trigger": "reserved_name",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42939: syntax error or access rule violation"
+		},
+		{
+			"trigger": "restrict_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 23001: integrity constraint violation"
+		},
+		{
+			"trigger": "savepoint_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 3B000: savepoint exception"
+		},
+		{
+			"trigger": "schema_and_data_statement_mixing_not_supported",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25007: invalid transaction state"
+		},
+		{
+			"trigger": "sequence_generator_limit_exceeded",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200H: data exception"
+		},
+		{
+			"trigger": "serialization_failure",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 40001: transaction rollback"
+		},
+		{
+			"trigger": "singleton_sql_json_item_required",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22038: data exception"
+		},
+		{
+			"trigger": "sql_json_array_not_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22039: data exception"
+		},
+		{
+			"trigger": "sql_json_item_cannot_be_cast_to_target_type",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2203G: data exception"
+		},
+		{
+			"trigger": "sql_json_member_not_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2203A: data exception"
+		},
+		{
+			"trigger": "sql_json_number_not_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2203B: data exception"
+		},
+		{
+			"trigger": "sql_json_object_not_found",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2203C: data exception"
+		},
+		{
+			"trigger": "sql_json_scalar_required",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2203F: data exception"
+		},
+		{
+			"trigger": "sql_routine_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2F000: sql routine exception"
+		},
+		{
+			"trigger": "sql_statement_not_yet_complete",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 03000: sql statement not yet complete"
+		},
+		{
+			"trigger": "sqlclient_unable_to_establish_sqlconnection",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 08001: connection exception"
+		},
+		{
+			"trigger": "sqlserver_rejected_establishment_of_sqlconnection",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 08004: connection exception"
+		},
+		{
+			"trigger": "srf_protocol_violated",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 39P02: external routine invocation exception"
+		},
+		{
+			"trigger": "stacked_diagnostics_accessed_without_active_handler",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 0Z002: diagnostics exception"
+		},
+		{
+			"trigger": "statement_completion_unknown",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 40003: transaction rollback"
+		},
+		{
+			"trigger": "statement_too_complex",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 54001: program limit exceeded"
+		},
+		{
+			"trigger": "string_data_length_mismatch",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22026: data exception"
+		},
+		{
+			"trigger": "string_data_right_truncation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 01004: warning"
+		},
+		{
+			"trigger": "substring_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22011: data exception"
+		},
+		{
+			"trigger": "successful_completion",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 00000: successful completion"
+		},
+		{
+			"trigger": "syntax_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42601: syntax error or access rule violation"
+		},
+		{
+			"trigger": "syntax_error_or_access_rule_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42000: syntax error or access rule violation"
+		},
+		{
+			"trigger": "system_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 58000: system error"
+		},
+		{
+			"trigger": "too_many_arguments",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 54023: program limit exceeded"
+		},
+		{
+			"trigger": "too_many_columns",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 54011: program limit exceeded"
+		},
+		{
+			"trigger": "too_many_connections",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 53300: insufficient resources"
+		},
+		{
+			"trigger": "too_many_json_array_elements",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2203D: data exception"
+		},
+		{
+			"trigger": "too_many_json_object_members",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2203E: data exception"
+		},
+		{
+			"trigger": "too_many_rows",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE P0003: pl/pgsql error"
+		},
+		{
+			"trigger": "transaction_integrity_constraint_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 40002: transaction rollback"
+		},
+		{
+			"trigger": "transaction_resolution_unknown",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 08007: connection exception"
+		},
+		{
+			"trigger": "transaction_rollback",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 40000: transaction rollback"
+		},
+		{
+			"trigger": "transaction_timeout",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 25P04: invalid transaction state"
+		},
+		{
+			"trigger": "trigger_protocol_violated",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 39P01: external routine invocation exception"
+		},
+		{
+			"trigger": "triggered_action_exception",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 09000: triggered action exception"
+		},
+		{
+			"trigger": "triggered_data_change_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 27000: triggered data change violation"
+		},
+		{
+			"trigger": "trim_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22027: data exception"
+		},
+		{
+			"trigger": "undefined_column",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42703: syntax error or access rule violation"
+		},
+		{
+			"trigger": "undefined_file",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 58P01: system error"
+		},
+		{
+			"trigger": "undefined_function",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42883: syntax error or access rule violation"
+		},
+		{
+			"trigger": "undefined_object",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42704: syntax error or access rule violation"
+		},
+		{
+			"trigger": "undefined_parameter",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P02: syntax error or access rule violation"
+		},
+		{
+			"trigger": "undefined_table",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P01: syntax error or access rule violation"
+		},
+		{
+			"trigger": "unique_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 23505: integrity constraint violation"
+		},
+		{
+			"trigger": "unsafe_new_enum_value_usage",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 55P04: object not in prerequisite state"
+		},
+		{
+			"trigger": "unterminated_c_string",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22024: data exception"
+		},
+		{
+			"trigger": "untranslatable_character",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 22P05: data exception"
+		},
+		{
+			"trigger": "windowing_error",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42P20: syntax error or access rule violation"
+		},
+		{
+			"trigger": "with_check_option_violation",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 44000: with check option violation"
+		},
+		{
+			"trigger": "wrong_object_type",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 42809: syntax error or access rule violation"
+		},
+		{
+			"trigger": "zero_length_character_string",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "condition",
+			"details": "SQLSTATE 2200F: data exception"
+		}
+	]
+}

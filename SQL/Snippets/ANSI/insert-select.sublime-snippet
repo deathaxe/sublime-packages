@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[INSERT INTO ${1:table} (${2:columns})
+SELECT ${2:columns}
+FROM ${3:source}$0;]]></content>
+	<tabTrigger>inssel</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>INSERT of a query result</description>
+</snippet>

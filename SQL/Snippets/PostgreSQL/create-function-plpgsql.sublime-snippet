@@ -1,0 +1,15 @@
+<snippet>
+	<content><![CDATA[CREATE OR REPLACE FUNCTION ${1:name}(${2:p_id integer})
+RETURNS ${3:void}
+LANGUAGE plpgsql
+AS \$\$
+DECLARE
+${4:v_count integer;}
+BEGIN
+	$0
+END;
+\$\$;]]></content>
+	<tabTrigger>cfunc</tabTrigger>
+	<scope>source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>PL/pgSQL function</description>
+</snippet>

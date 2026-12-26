@@ -1,0 +1,210 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "BEGIN_FRAME",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "row marker",
+			"details": "First row of the frame"
+		},
+		{
+			"trigger": "BEGIN_PARTITION",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "row marker",
+			"details": "First row of the partition"
+		},
+		{
+			"trigger": "CURRENT_ROW",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "row marker",
+			"details": "Current row"
+		},
+		{
+			"trigger": "DAY",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Day field"
+		},
+		{
+			"trigger": "DAY TO HOUR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Interval of days and hours"
+		},
+		{
+			"trigger": "DAY TO MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Interval of days, hours and minutes"
+		},
+		{
+			"trigger": "DAY TO SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Interval of days down to seconds"
+		},
+		{
+			"trigger": "END_FRAME",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "row marker",
+			"details": "Last row of the frame"
+		},
+		{
+			"trigger": "END_PARTITION",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "row marker",
+			"details": "Last row of the partition"
+		},
+		{
+			"trigger": "FALSE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Boolean false"
+		},
+		{
+			"trigger": "FRAME_ROW",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "row marker",
+			"details": "Row of the frame"
+		},
+		{
+			"trigger": "GRAPHIC_IRV",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "character set",
+			"details": "ASCII graphic characters"
+		},
+		{
+			"trigger": "HOUR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Hour field"
+		},
+		{
+			"trigger": "HOUR TO MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Interval of hours and minutes"
+		},
+		{
+			"trigger": "HOUR TO SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Interval of hours down to seconds"
+		},
+		{
+			"trigger": "ISO8BIT",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "character set",
+			"details": "All 8 bit characters of ISO 8859"
+		},
+		{
+			"trigger": "LATIN1",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "character set",
+			"details": "ISO 8859-1"
+		},
+		{
+			"trigger": "MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Minute field"
+		},
+		{
+			"trigger": "MINUTE TO SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Interval of minutes and seconds"
+		},
+		{
+			"trigger": "MONTH",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Month field"
+		},
+		{
+			"trigger": "NFC",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Unicode normal form C (canonical composition)"
+		},
+		{
+			"trigger": "NFD",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Unicode normal form D (canonical decomposition)"
+		},
+		{
+			"trigger": "NFKC",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Unicode normal form KC (compatibility composition)"
+		},
+		{
+			"trigger": "NFKD",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Unicode normal form KD (compatibility decomposition)"
+		},
+		{
+			"trigger": "NULL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "No value"
+		},
+		{
+			"trigger": "SECOND",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Second field, with optional fraction precision"
+		},
+		{
+			"trigger": "SQL_CHARACTER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "character set",
+			"details": "Characters of the SQL language"
+		},
+		{
+			"trigger": "SQL_IDENTIFIER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "character set",
+			"details": "Characters of identifiers"
+		},
+		{
+			"trigger": "SQL_TEXT",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "character set",
+			"details": "Character set covering all characters of the implementation"
+		},
+		{
+			"trigger": "TIMEZONE_HOUR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Hours of the time zone displacement (EXTRACT)"
+		},
+		{
+			"trigger": "TIMEZONE_MINUTE",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Minutes of the time zone displacement (EXTRACT)"
+		},
+		{
+			"trigger": "TRUE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Boolean true"
+		},
+		{
+			"trigger": "UNKNOWN",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Boolean unknown"
+		},
+		{
+			"trigger": "UTF16",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "character set",
+			"details": "Unicode, UTF-16 encoded"
+		},
+		{
+			"trigger": "UTF32",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "character set",
+			"details": "Unicode, UTF-32 encoded"
+		},
+		{
+			"trigger": "UTF8",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "character set",
+			"details": "Unicode, UTF-8 encoded"
+		},
+		{
+			"trigger": "YEAR",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Year field of datetimes and intervals"
+		},
+		{
+			"trigger": "YEAR TO MONTH",
+			"kind": ["variable", "u", "Date/Time Unit"],
+			"details": "Interval of years and months"
+		}
+	]
+}

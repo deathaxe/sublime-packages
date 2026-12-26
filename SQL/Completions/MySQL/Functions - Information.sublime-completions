@@ -1,0 +1,201 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "BENCHMARK",
+			"contents": "BENCHMARK(${1:count}, ${2:expr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Evaluate expr repeatedly, to time it"
+		},
+		{
+			"trigger": "BINLOG_GTID_POS",
+			"contents": "BINLOG_GTID_POS(${1:binlog_filename}, ${2:binlog_offset})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "GTID position of a binlog position"
+		},
+		{
+			"trigger": "CHARSET",
+			"contents": "CHARSET(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Character set of the argument"
+		},
+		{
+			"trigger": "COERCIBILITY",
+			"contents": "COERCIBILITY(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Collation coercibility of the argument"
+		},
+		{
+			"trigger": "COLLATION",
+			"contents": "COLLATION(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Collation of the argument"
+		},
+		{
+			"trigger": "CONNECTION_ID",
+			"contents": "CONNECTION_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Id of the connection"
+		},
+		{
+			"trigger": "CURRENT_ROLE",
+			"contents": "CURRENT_ROLE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Active roles of the session"
+		},
+		{
+			"trigger": "current_role_in",
+			"contents": "current_role_in(${1:role})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "True if an active role is one of the list (component)"
+		},
+		{
+			"trigger": "CURRENT_USER",
+			"contents": "CURRENT_USER()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Account used to authorize the session"
+		},
+		{
+			"trigger": "current_user_in",
+			"contents": "current_user_in(${1:account})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "True if the current user is one of the list (component)"
+		},
+		{
+			"trigger": "DATABASE",
+			"contents": "DATABASE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Default database"
+		},
+		{
+			"trigger": "DECODE_HISTOGRAM",
+			"contents": "DECODE_HISTOGRAM(${1:hist_type}, ${2:histogram})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Readable form of a column histogram"
+		},
+		{
+			"trigger": "FOUND_ROWS",
+			"contents": "FOUND_ROWS()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Rows of the last SELECT without LIMIT (deprecated)"
+		},
+		{
+			"trigger": "ICU_VERSION",
+			"contents": "ICU_VERSION()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Version of the ICU library"
+		},
+		{
+			"trigger": "LAST_INSERT_ID",
+			"contents": "LAST_INSERT_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Last generated AUTO_INCREMENT value; LAST_INSERT_ID([expr])"
+		},
+		{
+			"trigger": "LASTVAL",
+			"contents": "LASTVAL(${1:sequence_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Last value of a sequence in this session"
+		},
+		{
+			"trigger": "NEXT VALUE FOR",
+			"contents": "NEXT VALUE FOR ${1:sequence}$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Next value of a sequence"
+		},
+		{
+			"trigger": "NEXTVAL",
+			"contents": "NEXTVAL(${1:sequence_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Next value of a sequence"
+		},
+		{
+			"trigger": "PREVIOUS VALUE FOR",
+			"contents": "PREVIOUS VALUE FOR ${1:sequence}$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Last value of a sequence in this session"
+		},
+		{
+			"trigger": "ROLES_GRAPHML",
+			"contents": "ROLES_GRAPHML()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "GraphML document of the role graph"
+		},
+		{
+			"trigger": "ROW_COUNT",
+			"contents": "ROW_COUNT()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Rows affected by the last statement"
+		},
+		{
+			"trigger": "SCHEMA",
+			"contents": "SCHEMA()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Default database"
+		},
+		{
+			"trigger": "SESSION_USER",
+			"contents": "SESSION_USER()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "User and host given by the client"
+		},
+		{
+			"trigger": "SETVAL",
+			"contents": "SETVAL(${1:sequence_name}, ${2:next_value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Set the next value of a sequence; [, is_used[, round]]"
+		},
+		{
+			"trigger": "SYSTEM_USER",
+			"contents": "SYSTEM_USER()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "User and host given by the client"
+		},
+		{
+			"trigger": "USER",
+			"contents": "USER()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "User and host given by the client"
+		},
+		{
+			"trigger": "VERSION",
+			"contents": "VERSION()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Server version string"
+		},
+		{
+			"trigger": "VERSION_WITH_UPDATE",
+			"contents": "VERSION_WITH_UPDATE()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "information",
+			"details": "Server version with four parts"
+		}
+	]
+}

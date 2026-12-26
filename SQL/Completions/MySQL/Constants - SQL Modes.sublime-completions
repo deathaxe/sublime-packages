@@ -1,0 +1,228 @@
+{
+	// values of sql_mode
+	"scope": "source.sql & (meta.statement.set) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ALLOW_INVALID_DATES",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Accept dates such as February 30"
+		},
+		{
+			"trigger": "ANSI",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Combination of modes closer to standard SQL"
+		},
+		{
+			"trigger": "ANSI_QUOTES",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Double quotes delimit identifiers"
+		},
+		{
+			"trigger": "DB2",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "DB2 compatibility"
+		},
+		{
+			"trigger": "EMPTY_STRING_IS_NULL",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "Empty strings are NULL"
+		},
+		{
+			"trigger": "ERROR_FOR_DIVISION_BY_ZERO",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Warn or fail on division by zero"
+		},
+		{
+			"trigger": "HIGH_NOT_PRECEDENCE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "NOT binds as strongly as !"
+		},
+		{
+			"trigger": "IGNORE_BAD_TABLE_OPTIONS",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "Ignore unknown table options"
+		},
+		{
+			"trigger": "IGNORE_SPACE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Permit space between function name and bracket"
+		},
+		{
+			"trigger": "INTERPRET_UTF8_AS_UTF8MB4",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "utf8 means utf8mb4"
+		},
+		{
+			"trigger": "MAXDB",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "MaxDB compatibility"
+		},
+		{
+			"trigger": "MSSQL",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "SQL Server compatibility"
+		},
+		{
+			"trigger": "MYSQL323",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "Compatibility with MySQL 3.23"
+		},
+		{
+			"trigger": "MYSQL40",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "Compatibility with MySQL 4.0"
+		},
+		{
+			"trigger": "NO_AUTO_CREATE_USER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "GRANT may not create accounts"
+		},
+		{
+			"trigger": "NO_AUTO_VALUE_ON_ZERO",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Inserting 0 does not generate a value"
+		},
+		{
+			"trigger": "NO_BACKSLASH_ESCAPES",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Backslash is no escape character"
+		},
+		{
+			"trigger": "NO_DIR_IN_CREATE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Ignore DATA and INDEX DIRECTORY"
+		},
+		{
+			"trigger": "NO_ENGINE_SUBSTITUTION",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Fail for unavailable storage engines"
+		},
+		{
+			"trigger": "NO_FIELD_OPTIONS",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "Omit column options in SHOW CREATE TABLE"
+		},
+		{
+			"trigger": "NO_KEY_OPTIONS",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "Omit index options in SHOW CREATE TABLE"
+		},
+		{
+			"trigger": "NO_TABLE_OPTIONS",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "Omit table options in SHOW CREATE TABLE"
+		},
+		{
+			"trigger": "NO_UNSIGNED_SUBTRACTION",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Subtraction of unsigned values may be negative"
+		},
+		{
+			"trigger": "NO_ZERO_DATE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Restrict '0000-00-00'"
+		},
+		{
+			"trigger": "NO_ZERO_IN_DATE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Restrict zero months and days"
+		},
+		{
+			"trigger": "ONLY_FULL_GROUP_BY",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Reject nonaggregated columns missing in GROUP BY"
+		},
+		{
+			"trigger": "ORACLE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "Oracle compatibility including PL/SQL syntax"
+		},
+		{
+			"trigger": "PAD_CHAR_TO_FULL_LENGTH",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Keep trailing spaces of CHAR values"
+		},
+		{
+			"trigger": "PIPES_AS_CONCAT",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "|| concatenates strings"
+		},
+		{
+			"trigger": "POSTGRESQL",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "PostgreSQL compatibility"
+		},
+		{
+			"trigger": "REAL_AS_FLOAT",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "REAL means FLOAT"
+		},
+		{
+			"trigger": "SIMULTANEOUS_ASSIGNMENT",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "UPDATE assigns all columns at once"
+		},
+		{
+			"trigger": "STRICT_ALL_TABLES",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Strict mode for all storage engines"
+		},
+		{
+			"trigger": "STRICT_TRANS_TABLES",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Strict mode for transactional engines"
+		},
+		{
+			"trigger": "TIME_ROUND_FRACTIONAL",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "MariaDB SQL mode",
+			"details": "Round fractional seconds"
+		},
+		{
+			"trigger": "TIME_TRUNCATE_FRACTIONAL",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Truncate instead of round fractional seconds"
+		},
+		{
+			"trigger": "TRADITIONAL",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "SQL mode",
+			"details": "Errors instead of warnings, like other systems"
+		}
+	]
+}

@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[WITH ${1:cte} (${2:columns}) AS (
+	SELECT ${3:columns}
+	FROM ${4:table}
+)
+SELECT *
+FROM ${1:cte};$0]]></content>
+	<tabTrigger>cte</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Common table expression</description>
+</snippet>

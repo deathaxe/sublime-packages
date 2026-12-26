@@ -1,0 +1,47 @@
+{
+	"scope": "source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "mask_default",
+			"contents": "mask_default(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "masking",
+			"details": "Fixed default value of the type, e.g. ****"
+		},
+		{
+			"trigger": "mask_hash",
+			"contents": "mask_hash(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "masking",
+			"details": "Hash of the value as blob: (value[, algorithm])"
+		},
+		{
+			"trigger": "mask_inner",
+			"contents": "mask_inner(${1:value}, ${2:begin}, ${3:end})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "masking",
+			"details": "Mask all but a prefix and suffix: (value, begin, end[, padding])"
+		},
+		{
+			"trigger": "mask_null",
+			"contents": "mask_null(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "masking",
+			"details": "null instead of the value"
+		},
+		{
+			"trigger": "mask_outer",
+			"contents": "mask_outer(${1:value}, ${2:begin}, ${3:end})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "masking",
+			"details": "Mask a prefix and suffix: (value, begin, end[, padding])"
+		},
+		{
+			"trigger": "mask_replace",
+			"contents": "mask_replace(${1:value}, ${2:replacement})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "masking",
+			"details": "The replacement instead of the value"
+		}
+	]
+}

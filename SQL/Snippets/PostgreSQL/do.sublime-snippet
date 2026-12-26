@@ -1,0 +1,12 @@
+<snippet>
+	<content><![CDATA[DO \$\$
+DECLARE
+${1:v_record record;}
+BEGIN
+	$0
+END;
+\$\$;]]></content>
+	<tabTrigger>anon</tabTrigger>
+	<scope>source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Anonymous PL/pgSQL block</description>
+</snippet>

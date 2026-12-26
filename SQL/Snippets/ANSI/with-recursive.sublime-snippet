@@ -1,0 +1,13 @@
+<snippet>
+	<content><![CDATA[WITH RECURSIVE ${1:tree} (${2:id}, ${3:level}) AS (
+	SELECT ${2:id}, 1 FROM ${4:table} WHERE ${5:parent_id} IS NULL
+	UNION ALL
+	SELECT c.${2:id}, p.${3:level} + 1
+	FROM ${4:table} AS c
+	JOIN ${1:tree} AS p ON c.${5:parent_id} = p.${2:id}
+)
+SELECT * FROM ${1:tree}$0;]]></content>
+	<tabTrigger>cterec</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Recursive common table expression</description>
+</snippet>

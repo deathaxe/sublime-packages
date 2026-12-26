@@ -1,0 +1,70 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.dbcc | meta.statement.backup | meta.statement.restore) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "DAY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: day"
+		},
+		{
+			"trigger": "DAYS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: days"
+		},
+		{
+			"trigger": "HOURS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: hours"
+		},
+		{
+			"trigger": "KB",
+			"kind": ["variable", "c", "Constant"],
+			"details": "kilobytes"
+		},
+		{
+			"trigger": "MAX",
+			"kind": ["variable", "c", "Constant"],
+			"details": "largest possible size"
+		},
+		{
+			"trigger": "MINUTES",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: minutes"
+		},
+		{
+			"trigger": "MONTH",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: month"
+		},
+		{
+			"trigger": "MONTHS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: months"
+		},
+		{
+			"trigger": "SECONDS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: seconds"
+		},
+		{
+			"trigger": "WEEK",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: week"
+		},
+		{
+			"trigger": "WEEKS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: weeks"
+		},
+		{
+			"trigger": "YEAR",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: year"
+		},
+		{
+			"trigger": "YEARS",
+			"kind": ["variable", "c", "Constant"],
+			"details": "unit: years"
+		}
+	]
+}

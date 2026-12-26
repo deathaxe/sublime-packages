@@ -1,0 +1,12 @@
+{
+	"scope": "source.sql & (meta.statement.insert) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "VALUES",
+			"contents": "VALUES(${1:col_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "upsert",
+			"details": "Value the failed INSERT had for a column (deprecated in MySQL)"
+		}
+	]
+}

@@ -1,0 +1,556 @@
+{
+	// column, parameter, variable and CAST types
+	"scope": "source.sql - meta.statement - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.declare | meta.function-call.arguments | meta.function.parameters | meta.function.return-value | meta.function.body | meta.block | meta.statement.set) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ARRAY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "JSON and vector",
+			"details": "Array of CAST for multi-valued indexes"
+		},
+		{
+			"trigger": "ASCII",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Shorthand of CHARACTER SET latin1"
+		},
+		{
+			"trigger": "BIGINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "8 byte integer"
+		},
+		{
+			"trigger": "BINARY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Fixed length byte string; BINARY(M)"
+		},
+		{
+			"trigger": "BIT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Bit field of 1 to 64 bits; BIT(M)"
+		},
+		{
+			"trigger": "BLOB",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Binary data up to 64 KB"
+		},
+		{
+			"trigger": "BOOL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of TINYINT(1)"
+		},
+		{
+			"trigger": "BOOLEAN",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of TINYINT(1)"
+		},
+		{
+			"trigger": "BYTE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Part of CHAR BYTE"
+		},
+		{
+			"trigger": "CHAR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Fixed length character string; CHAR(M)"
+		},
+		{
+			"trigger": "CHAR BYTE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Synonym of BINARY"
+		},
+		{
+			"trigger": "CHARACTER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Synonym of CHAR"
+		},
+		{
+			"trigger": "CHARACTER VARYING",
+			"contents": "CHARACTER VARYING(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Synonym of VARCHAR"
+		},
+		{
+			"trigger": "CLOB",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "LONGTEXT of Oracle mode"
+		},
+		{
+			"trigger": "DATE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date and time",
+			"details": "Calendar date"
+		},
+		{
+			"trigger": "DATETIME",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date and time",
+			"details": "Date and time; DATETIME(fsp)"
+		},
+		{
+			"trigger": "DEC",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of DECIMAL"
+		},
+		{
+			"trigger": "DECIMAL",
+			"contents": "DECIMAL(${1:10}, ${2:2})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Exact fixed point number; DECIMAL(M,D)"
+		},
+		{
+			"trigger": "DOUBLE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Double precision floating point number"
+		},
+		{
+			"trigger": "DOUBLE PRECISION",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of DOUBLE"
+		},
+		{
+			"trigger": "ENUM",
+			"contents": "ENUM(${1:'a', 'b'})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "One value of a list"
+		},
+		{
+			"trigger": "FIXED",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of DECIMAL"
+		},
+		{
+			"trigger": "FLOAT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Single precision floating point number"
+		},
+		{
+			"trigger": "FLOAT4",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of FLOAT"
+		},
+		{
+			"trigger": "FLOAT8",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of DOUBLE"
+		},
+		{
+			"trigger": "GEOMCOLLECTION",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "spatial",
+			"details": "Synonym of GEOMETRYCOLLECTION"
+		},
+		{
+			"trigger": "GEOMETRY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "spatial",
+			"details": "Any geometry value"
+		},
+		{
+			"trigger": "GEOMETRYCOLLECTION",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "spatial",
+			"details": "Collection of geometries"
+		},
+		{
+			"trigger": "INET4",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "IPv4 address"
+		},
+		{
+			"trigger": "INET6",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "IPv6 address"
+		},
+		{
+			"trigger": "INT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "4 byte integer"
+		},
+		{
+			"trigger": "INT1",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of TINYINT"
+		},
+		{
+			"trigger": "INT2",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of SMALLINT"
+		},
+		{
+			"trigger": "INT3",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of MEDIUMINT"
+		},
+		{
+			"trigger": "INT4",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of INT"
+		},
+		{
+			"trigger": "INT8",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of BIGINT"
+		},
+		{
+			"trigger": "INTEGER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "4 byte integer"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "JSON and vector",
+			"details": "JSON document"
+		},
+		{
+			"trigger": "LINESTRING",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "spatial",
+			"details": "Curve of points"
+		},
+		{
+			"trigger": "LONG",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Synonym of MEDIUMTEXT"
+		},
+		{
+			"trigger": "LONG VARBINARY",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Synonym of MEDIUMBLOB"
+		},
+		{
+			"trigger": "LONG VARCHAR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Synonym of MEDIUMTEXT"
+		},
+		{
+			"trigger": "LONGBLOB",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Binary data up to 4 GB"
+		},
+		{
+			"trigger": "LONGTEXT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Text up to 4 GB"
+		},
+		{
+			"trigger": "MEDIUMBLOB",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Binary data up to 16 MB"
+		},
+		{
+			"trigger": "MEDIUMINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "3 byte integer"
+		},
+		{
+			"trigger": "MEDIUMTEXT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Text up to 16 MB"
+		},
+		{
+			"trigger": "MIDDLEINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of MEDIUMINT"
+		},
+		{
+			"trigger": "MULTILINESTRING",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "spatial",
+			"details": "Collection of line strings"
+		},
+		{
+			"trigger": "MULTIPOINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "spatial",
+			"details": "Collection of points"
+		},
+		{
+			"trigger": "MULTIPOLYGON",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "spatial",
+			"details": "Collection of polygons"
+		},
+		{
+			"trigger": "NATIONAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Use the national character set"
+		},
+		{
+			"trigger": "NATIONAL CHAR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "CHAR of the national character set"
+		},
+		{
+			"trigger": "NATIONAL VARCHAR",
+			"contents": "NATIONAL VARCHAR(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "VARCHAR of the national character set"
+		},
+		{
+			"trigger": "NCHAR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "CHAR of the national character set (utf8mb3)"
+		},
+		{
+			"trigger": "NUMBER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "Numeric type of Oracle mode"
+		},
+		{
+			"trigger": "NUMERIC",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of DECIMAL"
+		},
+		{
+			"trigger": "NVARCHAR",
+			"contents": "NVARCHAR(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "VARCHAR of the national character set"
+		},
+		{
+			"trigger": "PLS_INTEGER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "Integer key type of associative arrays (Oracle mode)"
+		},
+		{
+			"trigger": "POINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "spatial",
+			"details": "Single location"
+		},
+		{
+			"trigger": "POLYGON",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "spatial",
+			"details": "Surface bounded by rings"
+		},
+		{
+			"trigger": "PRECISION",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Part of DOUBLE PRECISION"
+		},
+		{
+			"trigger": "RAW",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "VARBINARY of Oracle mode"
+		},
+		{
+			"trigger": "REAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Synonym of DOUBLE (FLOAT with REAL_AS_FLOAT)"
+		},
+		{
+			"trigger": "ROW",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "Composite variable type"
+		},
+		{
+			"trigger": "SERIAL",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "BIGINT UNSIGNED NOT NULL AUTO_INCREMENT UNIQUE"
+		},
+		{
+			"trigger": "SET",
+			"contents": "SET(${1:'a', 'b'})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Any number of values of a list"
+		},
+		{
+			"trigger": "SIGNED",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Signed 64 bit integer of CAST"
+		},
+		{
+			"trigger": "SIGNED INTEGER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Signed 64 bit integer of CAST"
+		},
+		{
+			"trigger": "SMALLINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "2 byte integer"
+		},
+		{
+			"trigger": "STRING",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "loadable function",
+			"details": "Result type of a loadable function"
+		},
+		{
+			"trigger": "TEXT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Text up to 64 KB"
+		},
+		{
+			"trigger": "TIME",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date and time",
+			"details": "Time of day or duration; TIME(fsp)"
+		},
+		{
+			"trigger": "TIMESTAMP",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date and time",
+			"details": "UTC converted point in time; TIMESTAMP(fsp)"
+		},
+		{
+			"trigger": "TINYBLOB",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Binary data up to 255 bytes"
+		},
+		{
+			"trigger": "TINYINT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "1 byte integer, -128 to 127 or 0 to 255"
+		},
+		{
+			"trigger": "TINYTEXT",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Text up to 255 bytes"
+		},
+		{
+			"trigger": "UNICODE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Shorthand of CHARACTER SET ucs2"
+		},
+		{
+			"trigger": "UNSIGNED",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Unsigned integer of CAST or column"
+		},
+		{
+			"trigger": "UNSIGNED INTEGER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "numeric",
+			"details": "Unsigned 64 bit integer of CAST"
+		},
+		{
+			"trigger": "UUID",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "128 bit unique identifier"
+		},
+		{
+			"trigger": "VARBINARY",
+			"contents": "VARBINARY(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Variable length byte string"
+		},
+		{
+			"trigger": "VARCHAR",
+			"contents": "VARCHAR(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Variable length character string"
+		},
+		{
+			"trigger": "VARCHAR2",
+			"contents": "VARCHAR2(${1:255})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "VARCHAR of Oracle mode"
+		},
+		{
+			"trigger": "VARCHARACTER",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Synonym of VARCHAR"
+		},
+		{
+			"trigger": "VARYING",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "string",
+			"details": "Part of CHARACTER VARYING"
+		},
+		{
+			"trigger": "VECTOR",
+			"contents": "VECTOR(${1:3})$0",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "JSON and vector",
+			"details": "Array of floats; VECTOR(N)"
+		},
+		{
+			"trigger": "XMLTYPE",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "MariaDB",
+			"details": "XML document"
+		},
+		{
+			"trigger": "YEAR",
+			"kind": ["type", "t", "Data Type"],
+			"annotation": "date and time",
+			"details": "Year 1901 to 2155"
+		},
+		{
+			"trigger": "ZEROFILL",
+			"kind": ["keyword", "m", "Modifier"],
+			"annotation": "numeric",
+			"details": "Pad numbers with zeros (deprecated in MySQL)"
+		}
+	]
+}

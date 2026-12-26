@@ -1,0 +1,391 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "abs",
+			"contents": "abs(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "absolute value"
+		},
+		{
+			"trigger": "acos",
+			"contents": "acos(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse cosine in radians"
+		},
+		{
+			"trigger": "acosd",
+			"contents": "acosd(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse cosine in degrees"
+		},
+		{
+			"trigger": "acosh",
+			"contents": "acosh(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse hyperbolic cosine"
+		},
+		{
+			"trigger": "asin",
+			"contents": "asin(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse sine in radians"
+		},
+		{
+			"trigger": "asind",
+			"contents": "asind(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse sine in degrees"
+		},
+		{
+			"trigger": "asinh",
+			"contents": "asinh(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse hyperbolic sine"
+		},
+		{
+			"trigger": "atan",
+			"contents": "atan(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse tangent in radians"
+		},
+		{
+			"trigger": "atan2",
+			"contents": "atan2(${1:y}, ${2:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse tangent of y / x in radians"
+		},
+		{
+			"trigger": "atan2d",
+			"contents": "atan2d(${1:y}, ${2:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse tangent of y / x in degrees"
+		},
+		{
+			"trigger": "atand",
+			"contents": "atand(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse tangent in degrees"
+		},
+		{
+			"trigger": "atanh",
+			"contents": "atanh(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "inverse hyperbolic tangent"
+		},
+		{
+			"trigger": "cbrt",
+			"contents": "cbrt(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "cube root"
+		},
+		{
+			"trigger": "ceil",
+			"contents": "ceil(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "nearest integer greater or equal"
+		},
+		{
+			"trigger": "ceiling",
+			"contents": "ceiling(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "nearest integer greater or equal (same as ceil)"
+		},
+		{
+			"trigger": "cos",
+			"contents": "cos(${1:radians})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "cosine"
+		},
+		{
+			"trigger": "cosd",
+			"contents": "cosd(${1:degrees})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "cosine of degrees"
+		},
+		{
+			"trigger": "cosh",
+			"contents": "cosh(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "hyperbolic cosine"
+		},
+		{
+			"trigger": "cot",
+			"contents": "cot(${1:radians})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "cotangent"
+		},
+		{
+			"trigger": "cotd",
+			"contents": "cotd(${1:degrees})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "cotangent of degrees"
+		},
+		{
+			"trigger": "degrees",
+			"contents": "degrees(${1:radians})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "radians to degrees"
+		},
+		{
+			"trigger": "div",
+			"contents": "div(${1:y}, ${2:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "integer quotient of y / x, truncated towards zero"
+		},
+		{
+			"trigger": "erf",
+			"contents": "erf(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "error function"
+		},
+		{
+			"trigger": "erfc",
+			"contents": "erfc(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "complementary error function"
+		},
+		{
+			"trigger": "exp",
+			"contents": "exp(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "e raised to the power"
+		},
+		{
+			"trigger": "factorial",
+			"contents": "factorial(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "factorial"
+		},
+		{
+			"trigger": "floor",
+			"contents": "floor(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "nearest integer less or equal"
+		},
+		{
+			"trigger": "gamma",
+			"contents": "gamma(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "gamma function"
+		},
+		{
+			"trigger": "gcd",
+			"contents": "gcd(${1:a}, ${2:b})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "greatest common divisor"
+		},
+		{
+			"trigger": "lcm",
+			"contents": "lcm(${1:a}, ${2:b})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "least common multiple"
+		},
+		{
+			"trigger": "lgamma",
+			"contents": "lgamma(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "natural logarithm of the absolute gamma value"
+		},
+		{
+			"trigger": "ln",
+			"contents": "ln(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "natural logarithm"
+		},
+		{
+			"trigger": "log",
+			"contents": "log(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "base 10 logarithm; log(base, number) for other bases"
+		},
+		{
+			"trigger": "log10",
+			"contents": "log10(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "base 10 logarithm"
+		},
+		{
+			"trigger": "min_scale",
+			"contents": "min_scale(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "minimum number of fractional digits needed"
+		},
+		{
+			"trigger": "mod",
+			"contents": "mod(${1:y}, ${2:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "remainder of y / x"
+		},
+		{
+			"trigger": "pi",
+			"contents": "pi()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "the constant pi"
+		},
+		{
+			"trigger": "power",
+			"contents": "power(${1:base}, ${2:exponent})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "base raised to the power of exponent"
+		},
+		{
+			"trigger": "radians",
+			"contents": "radians(${1:degrees})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "degrees to radians"
+		},
+		{
+			"trigger": "random",
+			"contents": "random()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "random value in [0, 1); random(min, max) for a range"
+		},
+		{
+			"trigger": "random_normal",
+			"contents": "random_normal()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "normally distributed random value: ([mean [, stddev]])"
+		},
+		{
+			"trigger": "round",
+			"contents": "round(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "round half away from zero: round(number [, digits])"
+		},
+		{
+			"trigger": "scale",
+			"contents": "scale(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "number of digits after the decimal point"
+		},
+		{
+			"trigger": "setseed",
+			"contents": "setseed(${1:seed})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "seed (-1 to 1) of following random() calls"
+		},
+		{
+			"trigger": "sign",
+			"contents": "sign(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "-1, 0 or +1"
+		},
+		{
+			"trigger": "sin",
+			"contents": "sin(${1:radians})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "sine"
+		},
+		{
+			"trigger": "sind",
+			"contents": "sind(${1:degrees})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "sine of degrees"
+		},
+		{
+			"trigger": "sinh",
+			"contents": "sinh(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "hyperbolic sine"
+		},
+		{
+			"trigger": "sqrt",
+			"contents": "sqrt(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "square root"
+		},
+		{
+			"trigger": "tan",
+			"contents": "tan(${1:radians})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "tangent"
+		},
+		{
+			"trigger": "tand",
+			"contents": "tand(${1:degrees})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "tangent of degrees"
+		},
+		{
+			"trigger": "tanh",
+			"contents": "tanh(${1:x})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "hyperbolic tangent"
+		},
+		{
+			"trigger": "trim_scale",
+			"contents": "trim_scale(${1:number})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "numeric without trailing zeros"
+		},
+		{
+			"trigger": "trunc",
+			"contents": "trunc(${1:number or macaddr})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "truncate towards zero [to digits]; clear low bytes of a MAC"
+		},
+		{
+			"trigger": "width_bucket",
+			"contents": "width_bucket(${1:operand}, ${2:low}, ${3:high}, ${4:count})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "math",
+			"details": "histogram bucket number; or (operand, thresholds[])"
+		}
+	]
+}

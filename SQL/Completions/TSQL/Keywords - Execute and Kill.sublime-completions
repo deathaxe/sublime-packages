@@ -1,0 +1,81 @@
+{
+	"scope": "source.sql.tsql & (meta.statement.execute | meta.statement.kill) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AS FOR XML",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "result set is XML"
+		},
+		{
+			"trigger": "AS LOGIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "execute as a login"
+		},
+		{
+			"trigger": "AS OBJECT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "result set shaped like a table, view or function"
+		},
+		{
+			"trigger": "AS TYPE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "result set shaped like a table type"
+		},
+		{
+			"trigger": "AS USER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "execute as a database user"
+		},
+		{
+			"trigger": "AT DATA_SOURCE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "execute on an external data source"
+		},
+		{
+			"trigger": "QUERY NOTIFICATION SUBSCRIPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "end query notification subscriptions"
+		},
+		{
+			"trigger": "STATS JOB",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "end an asynchronous statistics job"
+		},
+		{
+			"trigger": "STATUSONLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "report the rollback progress"
+		},
+		{
+			"trigger": "SUBSCRIPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "a query notification subscription"
+		},
+		{
+			"trigger": "UOW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "unit of work id of a distributed transaction"
+		},
+		{
+			"trigger": "WITH RECOMPILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "compile a new plan for this execution"
+		},
+		{
+			"trigger": "WITH RESULT SETS",
+			"contents": "WITH RESULT SETS ((\n\t${1:column} ${2:type}\n))$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "describe the returned result sets"
+		},
+		{
+			"trigger": "WITH RESULT SETS NONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "the procedure returns no result"
+		},
+		{
+			"trigger": "WITH RESULT SETS UNDEFINED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "no check of the result sets"
+		}
+	]
+}

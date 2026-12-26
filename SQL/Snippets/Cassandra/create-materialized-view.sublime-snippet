@@ -1,0 +1,9 @@
+<snippet>
+	<content><![CDATA[CREATE MATERIALIZED VIEW IF NOT EXISTS ${1:view} AS
+	SELECT ${2:*} FROM ${3:table}
+	WHERE ${4:column} IS NOT NULL AND ${5:key} IS NOT NULL
+	PRIMARY KEY (${4:column}, ${5:key})$0;]]></content>
+	<tabTrigger>cmview</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>View of a table with another primary key</description>
+</snippet>

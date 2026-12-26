@@ -1,0 +1,539 @@
+{
+	// replication source, filters, replica threads, binary logs, clone
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.change | meta.statement.start | meta.statement.stop | meta.statement.reset | meta.statement.purge | meta.statement.clone | meta.statement.show | meta.statement.flush) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ALL REPLICAS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All replication connections"
+		},
+		{
+			"trigger": "ALL SLAVES",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "All replication connections"
+		},
+		{
+			"trigger": "APPLIER_EVENT_MEMORY_LIMIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Memory limit of the applier"
+		},
+		{
+			"trigger": "APPLIER_VERSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Version of the applier"
+		},
+		{
+			"trigger": "APPLIER_WORKER_COUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Number of applier workers"
+		},
+		{
+			"trigger": "ASSIGN_GTIDS_TO_ANONYMOUS_TRANSACTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Give anonymous transactions GTIDs"
+		},
+		{
+			"trigger": "BINARY LOGS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Binary log files"
+		},
+		{
+			"trigger": "BINARY LOGS AND GTIDS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Delete binary logs and GTID history"
+		},
+		{
+			"trigger": "DATA DIRECTORY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Target directory of the clone"
+		},
+		{
+			"trigger": "DEFAULT_AUTH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Client side authentication plugin"
+		},
+		{
+			"trigger": "DO_DOMAIN_IDS",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Replicate only these GTID domains"
+		},
+		{
+			"trigger": "FILTER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replication filter"
+		},
+		{
+			"trigger": "FOR CHANNEL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Apply to one replication channel"
+		},
+		{
+			"trigger": "GENERATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Generate an UUID"
+		},
+		{
+			"trigger": "GET_SOURCE_PUBLIC_KEY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Request the RSA public key from the source"
+		},
+		{
+			"trigger": "GROUP_REPLICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Group replication"
+		},
+		{
+			"trigger": "GTID_ONLY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Track positions by GTIDs only"
+		},
+		{
+			"trigger": "GTIDS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Global transaction identifiers"
+		},
+		{
+			"trigger": "IGNORE_DOMAIN_IDS",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Skip these GTID domains"
+		},
+		{
+			"trigger": "IGNORE_SERVER_IDS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Skip events of these servers"
+		},
+		{
+			"trigger": "IO_THREAD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Receiver thread"
+		},
+		{
+			"trigger": "LOCAL DATA DIRECTORY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Clone into a local directory"
+		},
+		{
+			"trigger": "LOGS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Log files"
+		},
+		{
+			"trigger": "MASTER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Old name of the replication source"
+		},
+		{
+			"trigger": "MASTER_BIND",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Network interface connecting to the primary"
+		},
+		{
+			"trigger": "MASTER_CONNECT_RETRY",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Seconds between reconnection attempts"
+		},
+		{
+			"trigger": "MASTER_DELAY",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Seconds the replica lags behind on purpose"
+		},
+		{
+			"trigger": "MASTER_DEMOTE_TO_SLAVE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Turn a primary into a replica"
+		},
+		{
+			"trigger": "MASTER_GTID_POS",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "GTID position to stop at"
+		},
+		{
+			"trigger": "MASTER_HEARTBEAT_PERIOD",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Heartbeat interval in seconds"
+		},
+		{
+			"trigger": "MASTER_HOST",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Host name of the primary"
+		},
+		{
+			"trigger": "MASTER_LOG_FILE",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Binary log file to start reading at"
+		},
+		{
+			"trigger": "MASTER_LOG_POS",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Position in the primary binary log"
+		},
+		{
+			"trigger": "MASTER_PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Password of the replication account"
+		},
+		{
+			"trigger": "MASTER_PORT",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "TCP port of the primary"
+		},
+		{
+			"trigger": "MASTER_RETRY_COUNT",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Number of reconnection attempts"
+		},
+		{
+			"trigger": "MASTER_SSL",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Use TLS"
+		},
+		{
+			"trigger": "MASTER_SSL_CA",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Certificate authority file"
+		},
+		{
+			"trigger": "MASTER_SSL_CAPATH",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Directory of CA certificates"
+		},
+		{
+			"trigger": "MASTER_SSL_CERT",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Client certificate file"
+		},
+		{
+			"trigger": "MASTER_SSL_CIPHER",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Permitted ciphers"
+		},
+		{
+			"trigger": "MASTER_SSL_CRL",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Certificate revocation list file"
+		},
+		{
+			"trigger": "MASTER_SSL_CRLPATH",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Directory of revocation lists"
+		},
+		{
+			"trigger": "MASTER_SSL_KEY",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Client private key file"
+		},
+		{
+			"trigger": "MASTER_SSL_VERIFY_SERVER_CERT",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Verify the certificate of the primary"
+		},
+		{
+			"trigger": "MASTER_USE_GTID",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Position by GTIDs"
+		},
+		{
+			"trigger": "MASTER_USER",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Replication account"
+		},
+		{
+			"trigger": "NETWORK_NAMESPACE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Network namespace of the connection"
+		},
+		{
+			"trigger": "OFF",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Disabled"
+		},
+		{
+			"trigger": "PASSWORD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Password of the account"
+		},
+		{
+			"trigger": "PLUGIN_DIR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Directory of client side plugins"
+		},
+		{
+			"trigger": "PRIVILEGE_CHECKS_USER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Account whose privileges the applier checks"
+		},
+		{
+			"trigger": "RELAY_LOG_FILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Relay log file to start applying at"
+		},
+		{
+			"trigger": "RELAY_LOG_POS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Position in the relay log"
+		},
+		{
+			"trigger": "REPLICA HOSTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Registered replicas"
+		},
+		{
+			"trigger": "REPLICAS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replica servers"
+		},
+		{
+			"trigger": "REPLICATE_DO_DB",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replicate only these databases"
+		},
+		{
+			"trigger": "REPLICATE_DO_TABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replicate only these tables"
+		},
+		{
+			"trigger": "REPLICATE_IGNORE_DB",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Skip these databases"
+		},
+		{
+			"trigger": "REPLICATE_IGNORE_TABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Skip these tables"
+		},
+		{
+			"trigger": "REPLICATE_REWRITE_DB",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Rewrite database names"
+		},
+		{
+			"trigger": "REPLICATE_WILD_DO_TABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replicate tables matching patterns"
+		},
+		{
+			"trigger": "REPLICATE_WILD_IGNORE_TABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Skip tables matching patterns"
+		},
+		{
+			"trigger": "REQUIRE NO SSL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Clone without TLS"
+		},
+		{
+			"trigger": "REQUIRE SSL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Clone using TLS"
+		},
+		{
+			"trigger": "REQUIRE_ROW_FORMAT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Accept only row based events"
+		},
+		{
+			"trigger": "REQUIRE_TABLE_PRIMARY_KEY_CHECK",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require primary keys on replicated tables"
+		},
+		{
+			"trigger": "SLAVES",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Replica servers"
+		},
+		{
+			"trigger": "SOURCE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replication source"
+		},
+		{
+			"trigger": "SOURCE_AUTO_POSITION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Position by GTIDs"
+		},
+		{
+			"trigger": "SOURCE_BIND",
+			"kind": ["variable", "o", "Option"],
+			"details": "Network interface connecting to the source"
+		},
+		{
+			"trigger": "SOURCE_COMPRESSION_ALGORITHMS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Permitted compression algorithms"
+		},
+		{
+			"trigger": "SOURCE_CONNECT_RETRY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Seconds between reconnection attempts"
+		},
+		{
+			"trigger": "SOURCE_CONNECTION_AUTO_FAILOVER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Fail over to another source automatically"
+		},
+		{
+			"trigger": "SOURCE_DELAY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Seconds the replica lags behind on purpose"
+		},
+		{
+			"trigger": "SOURCE_HEARTBEAT_PERIOD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Heartbeat interval in seconds"
+		},
+		{
+			"trigger": "SOURCE_HOST",
+			"kind": ["variable", "o", "Option"],
+			"details": "Host name of the source"
+		},
+		{
+			"trigger": "SOURCE_LOG_FILE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Binary log file to start reading at"
+		},
+		{
+			"trigger": "SOURCE_LOG_POS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Position in the source binary log"
+		},
+		{
+			"trigger": "SOURCE_PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Password of the replication account"
+		},
+		{
+			"trigger": "SOURCE_PORT",
+			"kind": ["variable", "o", "Option"],
+			"details": "TCP port of the source"
+		},
+		{
+			"trigger": "SOURCE_PUBLIC_KEY_PATH",
+			"kind": ["variable", "o", "Option"],
+			"details": "RSA public key file of the source"
+		},
+		{
+			"trigger": "SOURCE_RETRY_COUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Number of reconnection attempts"
+		},
+		{
+			"trigger": "SOURCE_SSL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Use TLS"
+		},
+		{
+			"trigger": "SOURCE_SSL_CA",
+			"kind": ["variable", "o", "Option"],
+			"details": "Certificate authority file"
+		},
+		{
+			"trigger": "SOURCE_SSL_CAPATH",
+			"kind": ["variable", "o", "Option"],
+			"details": "Directory of CA certificates"
+		},
+		{
+			"trigger": "SOURCE_SSL_CERT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Client certificate file"
+		},
+		{
+			"trigger": "SOURCE_SSL_CIPHER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Permitted ciphers"
+		},
+		{
+			"trigger": "SOURCE_SSL_CRL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Certificate revocation list file"
+		},
+		{
+			"trigger": "SOURCE_SSL_CRLPATH",
+			"kind": ["variable", "o", "Option"],
+			"details": "Directory of revocation lists"
+		},
+		{
+			"trigger": "SOURCE_SSL_KEY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Client private key file"
+		},
+		{
+			"trigger": "SOURCE_SSL_VERIFY_SERVER_CERT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Verify the host name of the certificate"
+		},
+		{
+			"trigger": "SOURCE_TLS_CIPHERSUITES",
+			"kind": ["variable", "o", "Option"],
+			"details": "Permitted TLS 1.3 ciphersuites"
+		},
+		{
+			"trigger": "SOURCE_TLS_VERSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Permitted TLS versions"
+		},
+		{
+			"trigger": "SOURCE_USER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Replication account"
+		},
+		{
+			"trigger": "SOURCE_ZSTD_COMPRESSION_LEVEL",
+			"kind": ["variable", "o", "Option"],
+			"details": "zstd compression level"
+		},
+		{
+			"trigger": "SQL_AFTER_GTIDS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Stop after these GTIDs"
+		},
+		{
+			"trigger": "SQL_AFTER_MTS_GAPS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Stop after filling applier gaps"
+		},
+		{
+			"trigger": "SQL_BEFORE_GTIDS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Stop before these GTIDs"
+		},
+		{
+			"trigger": "SQL_THREAD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Applier thread"
+		},
+		{
+			"trigger": "STREAM",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Stream anonymous transactions"
+		}
+	]
+}

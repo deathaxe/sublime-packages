@@ -1,0 +1,335 @@
+{
+	"scope": "source.sql.ansi & (meta.function-call.arguments | meta.graph) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABSENT ON NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Omit NULL values"
+		},
+		{
+			"trigger": "ARRAY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "JSON array"
+		},
+		{
+			"trigger": "BOTH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "TRIM both ends (default)"
+		},
+		{
+			"trigger": "CHARACTERS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Unit of lengths and positions"
+		},
+		{
+			"trigger": "COLUMNS",
+			"contents": "COLUMNS (\n\t$0\n)",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Columns of JSON_TABLE or GRAPH_TABLE"
+		},
+		{
+			"trigger": "CONDITIONAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "WITH CONDITIONAL WRAPPER"
+		},
+		{
+			"trigger": "COPARTITION",
+			"contents": "COPARTITION (${1:tables})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Partition several table arguments together"
+		},
+		{
+			"trigger": "COUNT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "WITH or WITHOUT COUNT"
+		},
+		{
+			"trigger": "DEFAULT ON EMPTY",
+			"contents": "DEFAULT ${1:value} ON EMPTY$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Value if the path matches nothing"
+		},
+		{
+			"trigger": "DEFAULT ON ERROR",
+			"contents": "DEFAULT ${1:value} ON ERROR$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Value if the evaluation fails"
+		},
+		{
+			"trigger": "EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Empty JSON array or object"
+		},
+		{
+			"trigger": "EMPTY ARRAY ON EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Empty array if the path matches nothing"
+		},
+		{
+			"trigger": "EMPTY ARRAY ON ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Empty array if the evaluation fails"
+		},
+		{
+			"trigger": "EMPTY OBJECT ON EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Empty object if the path matches nothing"
+		},
+		{
+			"trigger": "EMPTY OBJECT ON ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Empty object if the evaluation fails"
+		},
+		{
+			"trigger": "ENCODING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Encoding of binary JSON"
+		},
+		{
+			"trigger": "ENCODING UTF16",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Binary JSON encoded in UTF-16"
+		},
+		{
+			"trigger": "ENCODING UTF32",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Binary JSON encoded in UTF-32"
+		},
+		{
+			"trigger": "ENCODING UTF8",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Binary JSON encoded in UTF-8"
+		},
+		{
+			"trigger": "ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Fail: ON EMPTY, ON ERROR or ON OVERFLOW"
+		},
+		{
+			"trigger": "ERROR ON EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Fail if the path matches nothing"
+		},
+		{
+			"trigger": "ERROR ON ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Fail if the evaluation fails"
+		},
+		{
+			"trigger": "FALSE ON ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "JSON_EXISTS is false on errors (default)"
+		},
+		{
+			"trigger": "FOR CHAINING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Column passed to a chained JSON_TABLE"
+		},
+		{
+			"trigger": "FOR ORDINALITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Column numbering the rows"
+		},
+		{
+			"trigger": "FORMAT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Representation of a value or CAST template"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "JSON representation"
+		},
+		{
+			"trigger": "KEEP QUOTES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Keep quotes of a string result"
+		},
+		{
+			"trigger": "KEEP WHEN EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Run a table function for an empty partition"
+		},
+		{
+			"trigger": "LEADING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "TRIM the start"
+		},
+		{
+			"trigger": "NESTED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NESTED PATH columns"
+		},
+		{
+			"trigger": "NESTED PATH",
+			"contents": "NESTED PATH '${1:\\$.name}' COLUMNS (\n\t$0\n)",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Columns of nested objects or arrays"
+		},
+		{
+			"trigger": "NULL ON EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NULL if the path matches nothing"
+		},
+		{
+			"trigger": "NULL ON ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NULL if the evaluation fails"
+		},
+		{
+			"trigger": "NULL ON NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Keep NULL values as JSON null"
+		},
+		{
+			"trigger": "OCCURRENCE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Which match of a regular expression"
+		},
+		{
+			"trigger": "OCTETS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Unit of lengths and positions"
+		},
+		{
+			"trigger": "OMIT QUOTES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Return a string without quotes"
+		},
+		{
+			"trigger": "ON EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result if the path matches nothing"
+		},
+		{
+			"trigger": "ON ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result if the evaluation fails"
+		},
+		{
+			"trigger": "ON OVERFLOW ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "LISTAGG fails if the result is too long"
+		},
+		{
+			"trigger": "ON OVERFLOW TRUNCATE",
+			"contents": "ON OVERFLOW TRUNCATE '${1:...}' ${2:WITH COUNT}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "LISTAGG truncates a too long result"
+		},
+		{
+			"trigger": "ON SCALAR STRING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Quotes behaviour of scalar strings"
+		},
+		{
+			"trigger": "OVERFLOW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ON OVERFLOW of LISTAGG"
+		},
+		{
+			"trigger": "PASSING",
+			"contents": "PASSING ${1:value} AS ${2:name}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Variables of a JSON path"
+		},
+		{
+			"trigger": "PLACING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Replacement string of OVERLAY"
+		},
+		{
+			"trigger": "PLAN",
+			"contents": "PLAN (${1:plan})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "How rows of nested paths are combined"
+		},
+		{
+			"trigger": "PLAN DEFAULT",
+			"contents": "PLAN DEFAULT (${1:OUTER}, ${2:UNION})$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Default plan of all nested paths"
+		},
+		{
+			"trigger": "PRUNE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "PRUNE WHEN EMPTY"
+		},
+		{
+			"trigger": "PRUNE WHEN EMPTY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "No rows for an empty table argument"
+		},
+		{
+			"trigger": "RETURNING",
+			"contents": "RETURNING ${1:type}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Data type of the result"
+		},
+		{
+			"trigger": "TRAILING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "TRIM the end"
+		},
+		{
+			"trigger": "TRUE ON ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "JSON_EXISTS is true on errors"
+		},
+		{
+			"trigger": "UNCONDITIONAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "WITH UNCONDITIONAL WRAPPER"
+		},
+		{
+			"trigger": "UNKNOWN ON ERROR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "JSON_EXISTS is unknown on errors"
+		},
+		{
+			"trigger": "USING CHARACTERS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Positions count characters"
+		},
+		{
+			"trigger": "USING OCTETS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Positions count octets"
+		},
+		{
+			"trigger": "WITH ARRAY WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Wrap the result in a JSON array"
+		},
+		{
+			"trigger": "WITH CONDITIONAL ARRAY WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Wrap unless the result is a single value"
+		},
+		{
+			"trigger": "WITH COUNT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Append the number of omitted values"
+		},
+		{
+			"trigger": "WITH UNCONDITIONAL ARRAY WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Always wrap the result in an array"
+		},
+		{
+			"trigger": "WITHOUT ARRAY WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Result is not wrapped in an array (default)"
+		},
+		{
+			"trigger": "WITHOUT COUNT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Do not append the number of omitted values"
+		},
+		{
+			"trigger": "WRAPPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Array wrapper of JSON_QUERY"
+		}
+	]
+}

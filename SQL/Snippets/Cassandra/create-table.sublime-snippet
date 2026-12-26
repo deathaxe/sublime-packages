@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[CREATE TABLE IF NOT EXISTS ${1:table} (
+	${2:id} ${3:UUID},
+	${4:created} ${5:TIMESTAMP},
+	${6:data} ${7:TEXT},
+	PRIMARY KEY ((${2:id}), ${4:created})
+) WITH CLUSTERING ORDER BY (${4:created} ${8:DESC})$0;]]></content>
+	<tabTrigger>ctable</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>CREATE TABLE with partition and clustering key</description>
+</snippet>

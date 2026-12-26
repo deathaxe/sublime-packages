@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[CREATE TRIGGER IF NOT EXISTS ${1:name} ON ${2:table} USING '${3:class}'$0;]]></content>
+	<tabTrigger>ctrg</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Trigger class on a table</description>
+</snippet>

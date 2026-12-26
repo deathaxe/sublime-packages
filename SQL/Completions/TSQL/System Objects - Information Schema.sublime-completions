@@ -1,0 +1,131 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "INFORMATION_SCHEMA.CHECK_CONSTRAINTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "CHECK constraints"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.COLUMN_DOMAIN_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "columns with an alias data type"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.COLUMN_PRIVILEGES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "column privileges"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.COLUMNS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "columns of tables and views"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "columns with a constraint"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.CONSTRAINT_TABLE_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "tables with a constraint"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.DOMAIN_CONSTRAINTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "alias types with rules"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.DOMAINS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "alias data types"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.KEY_COLUMN_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "columns of keys"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.PARAMETERS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "parameters of functions and procedures"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.REFERENTIAL_CONSTRAINTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "foreign keys"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.ROUTINE_COLUMNS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "columns of table valued functions"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.ROUTINES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "procedures and functions"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.SCHEMATA",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "schemas of the database"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.SEQUENCES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "sequences"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.TABLE_CONSTRAINTS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "table constraints"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.TABLE_PRIVILEGES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "table privileges"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.TABLES",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "tables and views"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.VIEW_COLUMN_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "columns used by views"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.VIEW_TABLE_USAGE",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "tables used by views"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA.VIEWS",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "information schema",
+			"details": "views"
+		}
+	]
+}

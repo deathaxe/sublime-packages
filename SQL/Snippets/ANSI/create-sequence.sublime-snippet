@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[CREATE SEQUENCE ${1:sequence} AS ${2:BIGINT}
+	START WITH ${3:1}
+	INCREMENT BY ${4:1}$0;]]></content>
+	<tabTrigger>cseq</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>CREATE SEQUENCE with start and increment</description>
+</snippet>

@@ -1,0 +1,612 @@
+{
+	// select options, index hints, windows, JSON_TABLE, file formats
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.select | meta.statement.insert | meta.statement.replace | meta.statement.update | meta.statement.delete | meta.statement.table | meta.statement.values | meta.statement.create | meta.statement.declare | meta.statement.set | meta.statement.explain | meta.statement.load | meta.statement.do | meta.statement.prepare | meta.statement.execute | meta.statement.with | meta.group | meta.function-call.arguments) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ABSENT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Omit NULL values"
+		},
+		{
+			"trigger": "ABSENT ON NULL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Omit NULL values"
+		},
+		{
+			"trigger": "AGAINST",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Search string of MATCH"
+		},
+		{
+			"trigger": "ARRAY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "JSON array or multi-valued index"
+		},
+		{
+			"trigger": "BERNOULLI",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Sample rows one by one"
+		},
+		{
+			"trigger": "BOOLEAN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Boolean search mode"
+		},
+		{
+			"trigger": "BULK",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Bulk load algorithm"
+		},
+		{
+			"trigger": "COLUMNS TERMINATED BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Column separator of the file"
+		},
+		{
+			"trigger": "CONCURRENT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Let others read while loading"
+		},
+		{
+			"trigger": "CURRENT ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame bound at the current row"
+		},
+		{
+			"trigger": "DATA",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "File with rows"
+		},
+		{
+			"trigger": "DEFAULT ON EMPTY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Fallback for a missing value"
+		},
+		{
+			"trigger": "DEFAULT ON ERROR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Fallback on errors"
+		},
+		{
+			"trigger": "DELAYED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Return before the rows are written"
+		},
+		{
+			"trigger": "DUMPFILE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Target file without formatting"
+		},
+		{
+			"trigger": "EMPTY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "No value at the path"
+		},
+		{
+			"trigger": "ENCLOSED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Quote character of values"
+		},
+		{
+			"trigger": "ENCLOSED BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Quote character of values"
+		},
+		{
+			"trigger": "ERROR ON EMPTY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Error if the path matches nothing"
+		},
+		{
+			"trigger": "ERROR ON ERROR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Error on bad values"
+		},
+		{
+			"trigger": "ESCAPED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Escape character of the file"
+		},
+		{
+			"trigger": "ESCAPED BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Escape character of the file"
+		},
+		{
+			"trigger": "EXAMINED",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Part of ROWS EXAMINED"
+		},
+		{
+			"trigger": "EXCLUDE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Exclude rows of the frame"
+		},
+		{
+			"trigger": "EXCLUDE CURRENT ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Leave out the current row"
+		},
+		{
+			"trigger": "EXCLUDE GROUP",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Leave out the peer group"
+		},
+		{
+			"trigger": "EXCLUDE NO OTHERS",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Exclude nothing"
+		},
+		{
+			"trigger": "EXCLUDE TIES",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Leave out peers"
+		},
+		{
+			"trigger": "EXISTS PATH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Whether the path exists"
+		},
+		{
+			"trigger": "EXPANSION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Part of QUERY EXPANSION"
+		},
+		{
+			"trigger": "FETCH FIRST",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Restrict rows in standard syntax"
+		},
+		{
+			"trigger": "FIELDS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Column format of files"
+		},
+		{
+			"trigger": "FIELDS TERMINATED BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Column separator of the file"
+		},
+		{
+			"trigger": "FOLLOWING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows after the current one"
+		},
+		{
+			"trigger": "FOR GROUP BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Index hint for grouping"
+		},
+		{
+			"trigger": "FOR JOIN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Index hint for joins"
+		},
+		{
+			"trigger": "FOR ORDER BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Index hint for sorting"
+		},
+		{
+			"trigger": "FOR ORDINALITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Row number column of JSON_TABLE"
+		},
+		{
+			"trigger": "FOR SYSTEM_TIME ALL",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "All history rows"
+		},
+		{
+			"trigger": "FOR SYSTEM_TIME AS OF",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "History rows valid at a time"
+		},
+		{
+			"trigger": "FOR SYSTEM_TIME BETWEEN",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "History rows of a time range"
+		},
+		{
+			"trigger": "FOR UPDATE NOWAIT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Lock rows, failing instead of waiting"
+		},
+		{
+			"trigger": "FOR UPDATE SKIP LOCKED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Lock rows, skipping locked ones"
+		},
+		{
+			"trigger": "FORCE INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Force an index to be used"
+		},
+		{
+			"trigger": "FORCE KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Force an index to be used"
+		},
+		{
+			"trigger": "FROM FIRST",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Count from the start of the frame"
+		},
+		{
+			"trigger": "GROUPS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame defined by peer groups"
+		},
+		{
+			"trigger": "IGNORE INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Exclude an index"
+		},
+		{
+			"trigger": "IGNORE KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Exclude an index"
+		},
+		{
+			"trigger": "IGNORE LINES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Skip header lines"
+		},
+		{
+			"trigger": "IGNORE NULLS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Skip NULL values"
+		},
+		{
+			"trigger": "IN BOOLEAN MODE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Full-text search with operators"
+		},
+		{
+			"trigger": "IN NATURAL LANGUAGE MODE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Full-text search of natural language"
+		},
+		{
+			"trigger": "INFILE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "File to read"
+		},
+		{
+			"trigger": "INTO DUMPFILE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Write one row into a file without formatting"
+		},
+		{
+			"trigger": "INTO OUTFILE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Write rows into a server file"
+		},
+		{
+			"trigger": "JSON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "JSON type or format"
+		},
+		{
+			"trigger": "LANGUAGE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Part of NATURAL LANGUAGE MODE"
+		},
+		{
+			"trigger": "LATERAL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Derived table referring to preceding tables"
+		},
+		{
+			"trigger": "LINES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Line format of files"
+		},
+		{
+			"trigger": "LINES STARTING BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Prefix of each line"
+		},
+		{
+			"trigger": "LINES TERMINATED BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Line separator"
+		},
+		{
+			"trigger": "LOCAL INFILE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Read a file of the client"
+		},
+		{
+			"trigger": "LOCKED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Part of SKIP LOCKED"
+		},
+		{
+			"trigger": "MEMBER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of MEMBER OF"
+		},
+		{
+			"trigger": "MODE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Part of LOCK IN SHARE MODE"
+		},
+		{
+			"trigger": "NATURAL LANGUAGE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Natural language search"
+		},
+		{
+			"trigger": "NESTED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Unnest a nested path of JSON_TABLE"
+		},
+		{
+			"trigger": "NESTED PATH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Unnest a nested path of JSON_TABLE"
+		},
+		{
+			"trigger": "NEW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "New row of a trigger or upsert alias"
+		},
+		{
+			"trigger": "NULL ON EMPTY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "NULL if the path matches nothing"
+		},
+		{
+			"trigger": "NULL ON ERROR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "NULL on bad values"
+		},
+		{
+			"trigger": "NULL ON NULL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Keep NULL values"
+		},
+		{
+			"trigger": "OBJECT",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "JSON object"
+		},
+		{
+			"trigger": "OLD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Old row of a trigger"
+		},
+		{
+			"trigger": "OPTIONALLY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Quote strings only"
+		},
+		{
+			"trigger": "OPTIONALLY ENCLOSED BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Quote string columns only"
+		},
+		{
+			"trigger": "OUTFILE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Target file of the rows"
+		},
+		{
+			"trigger": "OVER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Window of a window function"
+		},
+		{
+			"trigger": "PATH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "JSON path of a column"
+		},
+		{
+			"trigger": "PRECEDING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Rows before the current one"
+		},
+		{
+			"trigger": "QUALIFY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Filter rows by window functions"
+		},
+		{
+			"trigger": "QUERY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Part of QUERY EXPANSION"
+		},
+		{
+			"trigger": "QUICK",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Do not merge index leaves while deleting"
+		},
+		{
+			"trigger": "RANGE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame defined by values"
+		},
+		{
+			"trigger": "RESPECT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Part of RESPECT NULLS"
+		},
+		{
+			"trigger": "RESPECT NULLS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Count NULL values"
+		},
+		{
+			"trigger": "ROW_NUMBER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Number of the row"
+		},
+		{
+			"trigger": "ROWS EXAMINED",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Stop after examining so many rows"
+		},
+		{
+			"trigger": "ROWS IDENTIFIED BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "XML element of a row"
+		},
+		{
+			"trigger": "SCALAR",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "JSON scalar value"
+		},
+		{
+			"trigger": "SEPARATOR",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Separator of GROUP_CONCAT"
+		},
+		{
+			"trigger": "SHARE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Shared lock"
+		},
+		{
+			"trigger": "SKIP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Skip locked rows"
+		},
+		{
+			"trigger": "SKIP LOCKED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Skip rows locked by others"
+		},
+		{
+			"trigger": "SQL_BIG_RESULT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Optimizer hint: large grouping result"
+		},
+		{
+			"trigger": "SQL_BUFFER_RESULT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Put the result into a temporary table"
+		},
+		{
+			"trigger": "SQL_CACHE",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Put the result into the query cache"
+		},
+		{
+			"trigger": "SQL_CALC_FOUND_ROWS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Count rows ignoring LIMIT (deprecated)"
+		},
+		{
+			"trigger": "SQL_NO_CACHE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Do not use the query cache"
+		},
+		{
+			"trigger": "SQL_SMALL_RESULT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Optimizer hint: small grouping result"
+		},
+		{
+			"trigger": "STARTING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Prefix of each line"
+		},
+		{
+			"trigger": "SYSTEM",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Sample pages"
+		},
+		{
+			"trigger": "TABLESAMPLE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Sample rows of a table"
+		},
+		{
+			"trigger": "TERMINATED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Separator of fields or lines"
+		},
+		{
+			"trigger": "TERMINATED BY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Separator string"
+		},
+		{
+			"trigger": "TIES",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Part of WITH TIES"
+		},
+		{
+			"trigger": "UNBOUNDED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "No frame bound"
+		},
+		{
+			"trigger": "UNBOUNDED FOLLOWING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame ends at the partition end"
+		},
+		{
+			"trigger": "UNBOUNDED PRECEDING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Frame starts at the partition start"
+		},
+		{
+			"trigger": "UNIQUE KEYS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Duplicate keys not allowed"
+		},
+		{
+			"trigger": "USE INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Restrict index choice"
+		},
+		{
+			"trigger": "USE KEY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Restrict index choice"
+		},
+		{
+			"trigger": "VALUE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "JSON value"
+		},
+		{
+			"trigger": "WITH QUERY EXPANSION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Search again with words of the best matches"
+		},
+		{
+			"trigger": "WITH TIES",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Include rows equal to the last one"
+		},
+		{
+			"trigger": "WITHIN GROUP",
+			"kind": ["keyword", "c", "Clause"],
+			"annotation": "MariaDB",
+			"details": "Order of an ordered set aggregate"
+		},
+		{
+			"trigger": "XML",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "XML file"
+		}
+	]
+}

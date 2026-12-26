@@ -1,0 +1,647 @@
+{
+	"scope": "source.sql & (meta.statement.select | meta.statement.insert | meta.statement.replace | meta.statement.update | meta.statement.delete | meta.statement.table | meta.statement.create | meta.statement.show | meta.statement.explain | meta.statement.truncate | meta.statement.declare | meta.statement.set | meta.statement.handler | meta.statement.with | meta.group | meta.function-call.arguments) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "host_summary",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement activity, file I/O, and connections, grouped by host"
+		},
+		{
+			"trigger": "host_summary_by_file_io",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "File I/O, grouped by host"
+		},
+		{
+			"trigger": "host_summary_by_file_io_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "File I/O, grouped by host and event type"
+		},
+		{
+			"trigger": "host_summary_by_stages",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement stages, grouped by host"
+		},
+		{
+			"trigger": "host_summary_by_statement_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement statistics, grouped by host"
+		},
+		{
+			"trigger": "host_summary_by_statement_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements executed, grouped by host and statement"
+		},
+		{
+			"trigger": "innodb_buffer_stats_by_schema",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "InnoDB buffer information, grouped by schema"
+		},
+		{
+			"trigger": "innodb_buffer_stats_by_table",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "InnoDB buffer information, grouped by schema and table"
+		},
+		{
+			"trigger": "io_by_thread_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "I/O consumers, grouped by thread"
+		},
+		{
+			"trigger": "io_global_by_file_by_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Global I/O consumers, grouped by file and bytes"
+		},
+		{
+			"trigger": "io_global_by_file_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Global I/O consumers, grouped by file and latency"
+		},
+		{
+			"trigger": "io_global_by_wait_by_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Global I/O consumers, grouped by bytes"
+		},
+		{
+			"trigger": "io_global_by_wait_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Global I/O consumers, grouped by latency"
+		},
+		{
+			"trigger": "latest_file_io",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Most recent I/O, grouped by file and thread"
+		},
+		{
+			"trigger": "memory_by_host_by_current_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Memory use, grouped by host"
+		},
+		{
+			"trigger": "memory_by_thread_by_current_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Memory use, grouped by thread"
+		},
+		{
+			"trigger": "memory_by_user_by_current_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Memory use, grouped by user"
+		},
+		{
+			"trigger": "memory_global_by_current_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Memory use, grouped by allocation type"
+		},
+		{
+			"trigger": "memory_global_total",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Total memory use"
+		},
+		{
+			"trigger": "metrics",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Server metrics"
+		},
+		{
+			"trigger": "ps_check_lost_instrumentation",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Variables that have lost instruments"
+		},
+		{
+			"trigger": "schema_auto_increment_columns",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "AUTO_INCREMENT column information"
+		},
+		{
+			"trigger": "schema_index_statistics",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Index statistics"
+		},
+		{
+			"trigger": "schema_object_overview",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Types of objects within each schema"
+		},
+		{
+			"trigger": "schema_redundant_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Duplicate or redundant indexes"
+		},
+		{
+			"trigger": "schema_table_lock_waits",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Sessions waiting for metadata locks"
+		},
+		{
+			"trigger": "schema_table_statistics",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Table statistics"
+		},
+		{
+			"trigger": "schema_table_statistics_with_buffer",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Table statistics, including InnoDB buffer pool statistics"
+		},
+		{
+			"trigger": "schema_tables_with_full_table_scans",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Tables being accessed with full scans"
+		},
+		{
+			"trigger": "schema_unused_indexes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Indexes not in active use"
+		},
+		{
+			"trigger": "session",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Processlist information for user sessions"
+		},
+		{
+			"trigger": "session_ssl_status",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Connection SSL information"
+		},
+		{
+			"trigger": "statement_analysis",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement aggregate statistics"
+		},
+		{
+			"trigger": "statements_with_errors_or_warnings",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements that have produced errors or warnings"
+		},
+		{
+			"trigger": "statements_with_full_table_scans",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements that have done full table scans"
+		},
+		{
+			"trigger": "statements_with_runtimes_in_95th_percentile",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements with highest average runtime"
+		},
+		{
+			"trigger": "statements_with_sorting",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements that performed sorts"
+		},
+		{
+			"trigger": "statements_with_temp_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements that used temporary tables"
+		},
+		{
+			"trigger": "sys_config",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "sys schema configuration options table"
+		},
+		{
+			"trigger": "user_summary",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "User statement and connection activity"
+		},
+		{
+			"trigger": "user_summary_by_file_io",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "File I/O, grouped by user"
+		},
+		{
+			"trigger": "user_summary_by_file_io_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "File I/O, grouped by user and event"
+		},
+		{
+			"trigger": "user_summary_by_stages",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Stage events, grouped by user"
+		},
+		{
+			"trigger": "user_summary_by_statement_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement statistics, grouped by user"
+		},
+		{
+			"trigger": "user_summary_by_statement_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements executed, grouped by user and statement"
+		},
+		{
+			"trigger": "version",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Current sys schema and MySQL server versions"
+		},
+		{
+			"trigger": "wait_classes_global_by_avg_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait class average latency, grouped by event class"
+		},
+		{
+			"trigger": "wait_classes_global_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait class total latency, grouped by event class"
+		},
+		{
+			"trigger": "waits_by_host_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait events, grouped by host and event"
+		},
+		{
+			"trigger": "waits_by_user_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait events, grouped by user and event"
+		},
+		{
+			"trigger": "waits_global_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait events, grouped by event"
+		},
+		{
+			"trigger": "x$host_summary",
+			"contents": "x\\$host_summary",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement activity, file I/O, and connections, grouped by host (raw numbers)"
+		},
+		{
+			"trigger": "x$host_summary_by_file_io",
+			"contents": "x\\$host_summary_by_file_io",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "File I/O, grouped by host (raw numbers)"
+		},
+		{
+			"trigger": "x$host_summary_by_file_io_type",
+			"contents": "x\\$host_summary_by_file_io_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "File I/O, grouped by host and event type (raw numbers)"
+		},
+		{
+			"trigger": "x$host_summary_by_stages",
+			"contents": "x\\$host_summary_by_stages",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement stages, grouped by host (raw numbers)"
+		},
+		{
+			"trigger": "x$host_summary_by_statement_latency",
+			"contents": "x\\$host_summary_by_statement_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement statistics, grouped by host (raw numbers)"
+		},
+		{
+			"trigger": "x$host_summary_by_statement_type",
+			"contents": "x\\$host_summary_by_statement_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements executed, grouped by host and statement (raw numbers)"
+		},
+		{
+			"trigger": "x$innodb_buffer_stats_by_schema",
+			"contents": "x\\$innodb_buffer_stats_by_schema",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "InnoDB buffer information, grouped by schema (raw numbers)"
+		},
+		{
+			"trigger": "x$innodb_buffer_stats_by_table",
+			"contents": "x\\$innodb_buffer_stats_by_table",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "InnoDB buffer information, grouped by schema and table (raw numbers)"
+		},
+		{
+			"trigger": "x$innodb_lock_waits",
+			"contents": "x\\$innodb_lock_waits",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "InnoDB lock information (raw numbers)"
+		},
+		{
+			"trigger": "x$io_by_thread_by_latency",
+			"contents": "x\\$io_by_thread_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "I/O consumers, grouped by thread (raw numbers)"
+		},
+		{
+			"trigger": "x$io_global_by_file_by_bytes",
+			"contents": "x\\$io_global_by_file_by_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Global I/O consumers, grouped by file and bytes (raw numbers)"
+		},
+		{
+			"trigger": "x$io_global_by_file_by_latency",
+			"contents": "x\\$io_global_by_file_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Global I/O consumers, grouped by file and latency (raw numbers)"
+		},
+		{
+			"trigger": "x$io_global_by_wait_by_bytes",
+			"contents": "x\\$io_global_by_wait_by_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Global I/O consumers, grouped by bytes (raw numbers)"
+		},
+		{
+			"trigger": "x$io_global_by_wait_by_latency",
+			"contents": "x\\$io_global_by_wait_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Global I/O consumers, grouped by latency (raw numbers)"
+		},
+		{
+			"trigger": "x$latest_file_io",
+			"contents": "x\\$latest_file_io",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Most recent I/O, grouped by file and thread (raw numbers)"
+		},
+		{
+			"trigger": "x$memory_by_host_by_current_bytes",
+			"contents": "x\\$memory_by_host_by_current_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Memory use, grouped by host (raw numbers)"
+		},
+		{
+			"trigger": "x$memory_by_thread_by_current_bytes",
+			"contents": "x\\$memory_by_thread_by_current_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Memory use, grouped by thread (raw numbers)"
+		},
+		{
+			"trigger": "x$memory_by_user_by_current_bytes",
+			"contents": "x\\$memory_by_user_by_current_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Memory use, grouped by user (raw numbers)"
+		},
+		{
+			"trigger": "x$memory_global_by_current_bytes",
+			"contents": "x\\$memory_global_by_current_bytes",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Memory use, grouped by allocation type (raw numbers)"
+		},
+		{
+			"trigger": "x$memory_global_total",
+			"contents": "x\\$memory_global_total",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Total memory use (raw numbers)"
+		},
+		{
+			"trigger": "x$processlist",
+			"contents": "x\\$processlist",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Processlist information (raw numbers)"
+		},
+		{
+			"trigger": "x$ps_digest_95th_percentile_by_avg_us",
+			"contents": "x\\$ps_digest_95th_percentile_by_avg_us",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Helper view for 95th-percentile views"
+		},
+		{
+			"trigger": "x$ps_digest_avg_latency_distribution",
+			"contents": "x\\$ps_digest_avg_latency_distribution",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Helper view for 95th-percentile views"
+		},
+		{
+			"trigger": "x$ps_schema_table_statistics_io",
+			"contents": "x\\$ps_schema_table_statistics_io",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Helper view for table-statistics views"
+		},
+		{
+			"trigger": "x$schema_flattened_keys",
+			"contents": "x\\$schema_flattened_keys",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Helper view for schema_redundant_indexes"
+		},
+		{
+			"trigger": "x$schema_index_statistics",
+			"contents": "x\\$schema_index_statistics",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Index statistics (raw numbers)"
+		},
+		{
+			"trigger": "x$schema_table_lock_waits",
+			"contents": "x\\$schema_table_lock_waits",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Sessions waiting for metadata locks (raw numbers)"
+		},
+		{
+			"trigger": "x$schema_table_statistics",
+			"contents": "x\\$schema_table_statistics",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Table statistics (raw numbers)"
+		},
+		{
+			"trigger": "x$schema_table_statistics_with_buffer",
+			"contents": "x\\$schema_table_statistics_with_buffer",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Table statistics, including InnoDB buffer pool statistics (raw numbers)"
+		},
+		{
+			"trigger": "x$schema_tables_with_full_table_scans",
+			"contents": "x\\$schema_tables_with_full_table_scans",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Tables being accessed with full scans (raw numbers)"
+		},
+		{
+			"trigger": "x$session",
+			"contents": "x\\$session",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Processlist information for user sessions (raw numbers)"
+		},
+		{
+			"trigger": "x$statement_analysis",
+			"contents": "x\\$statement_analysis",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement aggregate statistics (raw numbers)"
+		},
+		{
+			"trigger": "x$statements_with_errors_or_warnings",
+			"contents": "x\\$statements_with_errors_or_warnings",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements that have produced errors or warnings (raw numbers)"
+		},
+		{
+			"trigger": "x$statements_with_full_table_scans",
+			"contents": "x\\$statements_with_full_table_scans",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements that have done full table scans (raw numbers)"
+		},
+		{
+			"trigger": "x$statements_with_runtimes_in_95th_percentile",
+			"contents": "x\\$statements_with_runtimes_in_95th_percentile",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements with highest average runtime (raw numbers)"
+		},
+		{
+			"trigger": "x$statements_with_sorting",
+			"contents": "x\\$statements_with_sorting",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements that performed sorts (raw numbers)"
+		},
+		{
+			"trigger": "x$statements_with_temp_tables",
+			"contents": "x\\$statements_with_temp_tables",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements that used temporary tables (raw numbers)"
+		},
+		{
+			"trigger": "x$user_summary",
+			"contents": "x\\$user_summary",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "User statement and connection activity (raw numbers)"
+		},
+		{
+			"trigger": "x$user_summary_by_file_io",
+			"contents": "x\\$user_summary_by_file_io",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "File I/O, grouped by user (raw numbers)"
+		},
+		{
+			"trigger": "x$user_summary_by_file_io_type",
+			"contents": "x\\$user_summary_by_file_io_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "File I/O, grouped by user and event (raw numbers)"
+		},
+		{
+			"trigger": "x$user_summary_by_stages",
+			"contents": "x\\$user_summary_by_stages",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Stage events, grouped by user (raw numbers)"
+		},
+		{
+			"trigger": "x$user_summary_by_statement_latency",
+			"contents": "x\\$user_summary_by_statement_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statement statistics, grouped by user (raw numbers)"
+		},
+		{
+			"trigger": "x$user_summary_by_statement_type",
+			"contents": "x\\$user_summary_by_statement_type",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Statements executed, grouped by user and statement (raw numbers)"
+		},
+		{
+			"trigger": "x$wait_classes_global_by_avg_latency",
+			"contents": "x\\$wait_classes_global_by_avg_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait class average latency, grouped by event class (raw numbers)"
+		},
+		{
+			"trigger": "x$wait_classes_global_by_latency",
+			"contents": "x\\$wait_classes_global_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait class total latency, grouped by event class (raw numbers)"
+		},
+		{
+			"trigger": "x$waits_by_host_by_latency",
+			"contents": "x\\$waits_by_host_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait events, grouped by host and event (raw numbers)"
+		},
+		{
+			"trigger": "x$waits_by_user_by_latency",
+			"contents": "x\\$waits_by_user_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait events, grouped by user and event (raw numbers)"
+		},
+		{
+			"trigger": "x$waits_global_by_latency",
+			"contents": "x\\$waits_global_by_latency",
+			"kind": ["namespace", "v", "System View"],
+			"annotation": "sys",
+			"details": "Wait events, grouped by event (raw numbers)"
+		}
+	]
+}

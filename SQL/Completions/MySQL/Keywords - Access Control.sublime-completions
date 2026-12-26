@@ -1,0 +1,863 @@
+{
+	// privileges, account and authentication options
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql & (meta.statement.grant | meta.statement.revoke | meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.set | meta.statement.show | meta.statement.rename) - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACCOUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Account lock state"
+		},
+		{
+			"trigger": "ACCOUNT LOCK",
+			"kind": ["variable", "o", "Option"],
+			"details": "Lock the account"
+		},
+		{
+			"trigger": "ACCOUNT UNLOCK",
+			"kind": ["variable", "o", "Option"],
+			"details": "Unlock the account"
+		},
+		{
+			"trigger": "ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Part of administrative privileges"
+		},
+		{
+			"trigger": "ADMIN OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Allow passing on a role"
+		},
+		{
+			"trigger": "ALL EXCEPT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All roles but the listed ones"
+		},
+		{
+			"trigger": "ALL PRIVILEGES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All static privileges of the level"
+		},
+		{
+			"trigger": "ALLOW_NONEXISTENT_DEFINER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Create objects with definers which do not exist"
+		},
+		{
+			"trigger": "ALTER ROUTINE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Change or drop stored routines"
+		},
+		{
+			"trigger": "APPLICATION_PASSWORD_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Manage secondary passwords of accounts"
+		},
+		{
+			"trigger": "ATTRIBUTE",
+			"kind": ["variable", "o", "Option"],
+			"details": "JSON attributes of the account"
+		},
+		{
+			"trigger": "AUDIT_ABORT_EXEMPT",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Run queries the audit log filter blocks"
+		},
+		{
+			"trigger": "AUDIT_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Configure the audit log"
+		},
+		{
+			"trigger": "AUTHENTICATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Part of INITIAL AUTHENTICATION"
+		},
+		{
+			"trigger": "AUTHENTICATION_POLICY_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Bypass the authentication policy"
+		},
+		{
+			"trigger": "BACKUP_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Lock the instance for backups"
+		},
+		{
+			"trigger": "BINLOG ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Administer the binary log"
+		},
+		{
+			"trigger": "BINLOG MONITOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Ask for the binary log status"
+		},
+		{
+			"trigger": "BINLOG REPLAY",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Replay binary logs with BINLOG"
+		},
+		{
+			"trigger": "BINLOG_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Control the binary log"
+		},
+		{
+			"trigger": "BINLOG_ENCRYPTION_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Control binary log encryption"
+		},
+		{
+			"trigger": "CHALLENGE_RESPONSE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Response of the device to the challenge"
+		},
+		{
+			"trigger": "CIPHER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require a specific cipher"
+		},
+		{
+			"trigger": "CLIENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Part of REPLICATION CLIENT"
+		},
+		{
+			"trigger": "CLONE_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Use the clone plugin"
+		},
+		{
+			"trigger": "CONNECTION ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Manage connections"
+		},
+		{
+			"trigger": "CONNECTION_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Manage connections and bypass limits"
+		},
+		{
+			"trigger": "CREATE ROUTINE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Create stored routines"
+		},
+		{
+			"trigger": "CREATE TEMPORARY TABLES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Create temporary tables"
+		},
+		{
+			"trigger": "CREATE_SPATIAL_REFERENCE_SYSTEM",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Create and drop spatial reference systems"
+		},
+		{
+			"trigger": "CURRENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Current password or user"
+		},
+		{
+			"trigger": "CURRENT_ROLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Active role of the session"
+		},
+		{
+			"trigger": "CURRENT_USER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Account of the session"
+		},
+		{
+			"trigger": "CURRENT_USER()",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Account of the session"
+		},
+		{
+			"trigger": "DEFAULT ROLE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Roles activated at login"
+		},
+		{
+			"trigger": "DEFAULT ROLE ALL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Activate all granted roles at login"
+		},
+		{
+			"trigger": "DISCARD OLD PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Remove the secondary password"
+		},
+		{
+			"trigger": "DROP ROLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Drop roles"
+		},
+		{
+			"trigger": "ENCRYPTION_KEY_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Rotate the InnoDB master key"
+		},
+		{
+			"trigger": "EVENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Manage scheduled events"
+		},
+		{
+			"trigger": "EXPIRE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Password expiry"
+		},
+		{
+			"trigger": "EXPORT_QUERY_RESULTS",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Export query results"
+		},
+		{
+			"trigger": "FACTOR",
+			"kind": ["variable", "o", "Option"],
+			"details": "Further authentication factor"
+		},
+		{
+			"trigger": "FAILED_LOGIN_ATTEMPTS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Failed logins before locking temporarily"
+		},
+		{
+			"trigger": "FEDERATED",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Part of FEDERATED ADMIN"
+		},
+		{
+			"trigger": "FEDERATED ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Manage foreign servers"
+		},
+		{
+			"trigger": "FILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Read and write files on the server host"
+		},
+		{
+			"trigger": "FINISH",
+			"kind": ["variable", "o", "Option"],
+			"details": "Finish device registration"
+		},
+		{
+			"trigger": "FINISH REGISTRATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Complete device registration"
+		},
+		{
+			"trigger": "FIREWALL_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Administer the firewall"
+		},
+		{
+			"trigger": "FIREWALL_EXEMPT",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Exempt from firewall restrictions"
+		},
+		{
+			"trigger": "FIREWALL_USER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Update own firewall rules (deprecated)"
+		},
+		{
+			"trigger": "FLUSH_OPTIMIZER_COSTS",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Use FLUSH OPTIMIZER_COSTS"
+		},
+		{
+			"trigger": "FLUSH_PRIVILEGES",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Use FLUSH PRIVILEGES (deprecated)"
+		},
+		{
+			"trigger": "FLUSH_STATUS",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Use FLUSH STATUS"
+		},
+		{
+			"trigger": "FLUSH_TABLES",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Use FLUSH TABLES"
+		},
+		{
+			"trigger": "FLUSH_USER_RESOURCES",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Use FLUSH USER_RESOURCES"
+		},
+		{
+			"trigger": "GROUP_REPLICATION_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Start, stop and configure group replication"
+		},
+		{
+			"trigger": "GROUP_REPLICATION_STREAM",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Establish group communication connections"
+		},
+		{
+			"trigger": "IGNORE UNKNOWN USER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Warn instead of failing for unknown accounts"
+		},
+		{
+			"trigger": "INITIAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "First authentication of passwordless accounts"
+		},
+		{
+			"trigger": "INITIAL AUTHENTICATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Authentication of the first login"
+		},
+		{
+			"trigger": "INITIATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Start device registration"
+		},
+		{
+			"trigger": "INITIATE REGISTRATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Start device registration"
+		},
+		{
+			"trigger": "INNODB_REDO_LOG_ARCHIVE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Manage redo log archiving"
+		},
+		{
+			"trigger": "INNODB_REDO_LOG_ENABLE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Enable or disable redo logging"
+		},
+		{
+			"trigger": "ISSUER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require a certificate issuer"
+		},
+		{
+			"trigger": "LOCK",
+			"kind": ["variable", "o", "Option"],
+			"details": "Lock the account"
+		},
+		{
+			"trigger": "MANAGE_DATA_MASKING_POLICY",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Create and drop masking policies"
+		},
+		{
+			"trigger": "MASKING_DICTIONARIES_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Manage masking dictionaries"
+		},
+		{
+			"trigger": "MAX_CONNECTIONS_PER_HOUR",
+			"kind": ["variable", "o", "Option"],
+			"details": "Limit logins per hour"
+		},
+		{
+			"trigger": "MAX_QUERIES_PER_HOUR",
+			"kind": ["variable", "o", "Option"],
+			"details": "Limit queries per hour"
+		},
+		{
+			"trigger": "MAX_STATEMENT_TIME",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Limit statement run time in seconds"
+		},
+		{
+			"trigger": "MAX_UPDATES_PER_HOUR",
+			"kind": ["variable", "o", "Option"],
+			"details": "Limit updates per hour"
+		},
+		{
+			"trigger": "MAX_USER_CONNECTIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "Limit simultaneous connections"
+		},
+		{
+			"trigger": "MONITOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Part of monitoring privileges"
+		},
+		{
+			"trigger": "MYSQL_REST_SERVICE_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Control the REST service component"
+		},
+		{
+			"trigger": "NDB_STORED_USER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Share the account among NDB servers"
+		},
+		{
+			"trigger": "OLD_PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Pre 4.1 password hash"
+		},
+		{
+			"trigger": "OPTIMIZE_LOCAL_TABLE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Use OPTIMIZE LOCAL TABLE"
+		},
+		{
+			"trigger": "OPTION_TRACKER_OBSERVER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Read Option Tracker usage data"
+		},
+		{
+			"trigger": "OPTION_TRACKER_UPDATER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Write Option Tracker usage data"
+		},
+		{
+			"trigger": "OPTIONAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Current password is not required"
+		},
+		{
+			"trigger": "PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Password of an account or server connection"
+		},
+		{
+			"trigger": "PASSWORD EXPIRE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Expire the password"
+		},
+		{
+			"trigger": "PASSWORD EXPIRE DEFAULT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Use the global password lifetime"
+		},
+		{
+			"trigger": "PASSWORD EXPIRE INTERVAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Expire after some days"
+		},
+		{
+			"trigger": "PASSWORD EXPIRE NEVER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Password never expires"
+		},
+		{
+			"trigger": "PASSWORD HISTORY",
+			"kind": ["variable", "o", "Option"],
+			"details": "Passwords which may not be reused"
+		},
+		{
+			"trigger": "PASSWORD REQUIRE CURRENT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require the current password for changes"
+		},
+		{
+			"trigger": "PASSWORD REQUIRE CURRENT OPTIONAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Current password optional"
+		},
+		{
+			"trigger": "PASSWORD REUSE INTERVAL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Days before a password may be reused"
+		},
+		{
+			"trigger": "PASSWORD_LOCK_TIME",
+			"kind": ["variable", "o", "Option"],
+			"details": "Days an account stays locked"
+		},
+		{
+			"trigger": "PASSWORDLESS_USER_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Create accounts without password"
+		},
+		{
+			"trigger": "PERSIST_RO_VARIABLES_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Persist read only variables"
+		},
+		{
+			"trigger": "PROCESS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "See threads of all accounts"
+		},
+		{
+			"trigger": "PROXY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Act as another account"
+		},
+		{
+			"trigger": "PUBLIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "All accounts"
+		},
+		{
+			"trigger": "RANDOM PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Generate a random password"
+		},
+		{
+			"trigger": "READ ONLY ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Write although the server is read only"
+		},
+		{
+			"trigger": "READ_ONLY ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Write although the server is read only"
+		},
+		{
+			"trigger": "REGISTRATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "Register a WebAuthn device"
+		},
+		{
+			"trigger": "RELOAD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Use FLUSH operations"
+		},
+		{
+			"trigger": "REPLAY",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Part of BINLOG REPLAY"
+		},
+		{
+			"trigger": "REPLICA MONITOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Ask for the replica status"
+		},
+		{
+			"trigger": "REPLICATION CLIENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Ask for the status of source and replicas"
+		},
+		{
+			"trigger": "REPLICATION MASTER ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Administer the replication source"
+		},
+		{
+			"trigger": "REPLICATION REPLICA",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Read binary log events as a replica"
+		},
+		{
+			"trigger": "REPLICATION SLAVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Read binary log events as a replica"
+		},
+		{
+			"trigger": "REPLICATION SLAVE ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Administer replicas"
+		},
+		{
+			"trigger": "REPLICATION_APPLIER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Apply events as PRIVILEGE_CHECKS_USER"
+		},
+		{
+			"trigger": "REPLICATION_SLAVE_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Configure and control replication"
+		},
+		{
+			"trigger": "REQUIRE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require an encrypted connection"
+		},
+		{
+			"trigger": "REQUIRE NONE",
+			"kind": ["variable", "o", "Option"],
+			"details": "No TLS required"
+		},
+		{
+			"trigger": "REQUIRE SSL",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require TLS"
+		},
+		{
+			"trigger": "REQUIRE X509",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require a valid client certificate"
+		},
+		{
+			"trigger": "RESOURCE_GROUP_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Manage resource groups"
+		},
+		{
+			"trigger": "RESOURCE_GROUP_USER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Assign threads to resource groups"
+		},
+		{
+			"trigger": "RETAIN",
+			"kind": ["variable", "o", "Option"],
+			"details": "Keep the current password"
+		},
+		{
+			"trigger": "RETAIN CURRENT PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "Keep the old password as secondary one"
+		},
+		{
+			"trigger": "REUSE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Password reuse"
+		},
+		{
+			"trigger": "ROLE_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Grant and revoke any role"
+		},
+		{
+			"trigger": "ROUTINE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Stored routine"
+		},
+		{
+			"trigger": "SENSITIVE_VARIABLES_OBSERVER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Read sensitive system variables"
+		},
+		{
+			"trigger": "SERVICE_CONNECTION_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Connect to the administrative interface"
+		},
+		{
+			"trigger": "SESSION_VARIABLES_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Set restricted session variables"
+		},
+		{
+			"trigger": "SET CHALLENGE_RESPONSE",
+			"kind": ["variable", "o", "Option"],
+			"details": "Submit the device response"
+		},
+		{
+			"trigger": "SET USER",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Set another account as definer"
+		},
+		{
+			"trigger": "SET_ANY_DEFINER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Create objects with any definer"
+		},
+		{
+			"trigger": "SHOW CREATE ROUTINE",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Read definitions of routines"
+		},
+		{
+			"trigger": "SHOW VIEW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Use SHOW CREATE VIEW"
+		},
+		{
+			"trigger": "SHOW_ROUTINE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Read definitions of all routines"
+		},
+		{
+			"trigger": "SKIP_QUERY_REWRITE",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Exempt from query rewriting"
+		},
+		{
+			"trigger": "SLAVE MONITOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Ask for the replica status"
+		},
+		{
+			"trigger": "SUBJECT",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require a certificate subject"
+		},
+		{
+			"trigger": "SUPER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Various administrative operations"
+		},
+		{
+			"trigger": "SYSTEM_USER",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Account is a system account"
+		},
+		{
+			"trigger": "SYSTEM_VARIABLES_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Set global system variables"
+		},
+		{
+			"trigger": "TABLE_ENCRYPTION_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Override encryption defaults"
+		},
+		{
+			"trigger": "TELEMETRY_LOG_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Administer telemetry logs"
+		},
+		{
+			"trigger": "TP_CONNECTION_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Administer the thread pool connections"
+		},
+		{
+			"trigger": "TRANSACTION_GTID_TAG",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Set tagged GTIDs"
+		},
+		{
+			"trigger": "UNBOUNDED",
+			"kind": ["variable", "o", "Option"],
+			"details": "Lock until unlocked"
+		},
+		{
+			"trigger": "UNKNOWN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Account which does not exist"
+		},
+		{
+			"trigger": "UNLOCK",
+			"kind": ["variable", "o", "Option"],
+			"details": "Unlock the account"
+		},
+		{
+			"trigger": "UNREGISTER",
+			"kind": ["variable", "o", "Option"],
+			"details": "Remove a registered device"
+		},
+		{
+			"trigger": "USAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "No privileges"
+		},
+		{
+			"trigger": "VERSION_TOKEN_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Manage version tokens (deprecated)"
+		},
+		{
+			"trigger": "VIA",
+			"kind": ["variable", "o", "Option"],
+			"annotation": "MariaDB",
+			"details": "Authentication plugin"
+		},
+		{
+			"trigger": "WITH ADMIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"annotation": "MariaDB",
+			"details": "Creator of a role"
+		},
+		{
+			"trigger": "WITH ADMIN OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Allow passing on the role"
+		},
+		{
+			"trigger": "WITH GRANT OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Allow passing on the privileges"
+		},
+		{
+			"trigger": "WITH MAX_QUERIES_PER_HOUR",
+			"kind": ["variable", "o", "Option"],
+			"details": "Limit queries per hour"
+		},
+		{
+			"trigger": "WITH ROLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Activate roles with AS"
+		},
+		{
+			"trigger": "X509",
+			"kind": ["variable", "o", "Option"],
+			"details": "Require a client certificate"
+		},
+		{
+			"trigger": "XA_RECOVER_ADMIN",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "privilege",
+			"details": "Use XA RECOVER"
+		}
+	]
+}

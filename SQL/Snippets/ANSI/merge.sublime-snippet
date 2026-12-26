@@ -1,0 +1,12 @@
+<snippet>
+	<content><![CDATA[MERGE INTO ${1:target} AS t
+USING ${2:source} AS s
+	ON t.${3:id} = s.${3:id}
+WHEN MATCHED THEN
+	UPDATE SET ${4:column} = s.${4:column}
+WHEN NOT MATCHED THEN
+	INSERT (${3:id}, ${4:column}) VALUES (s.${3:id}, s.${4:column})$0;]]></content>
+	<tabTrigger>mrg</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>MERGE inserting or updating rows</description>
+</snippet>

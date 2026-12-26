@@ -1,0 +1,83 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CAST",
+			"contents": "CAST(${1:expression} AS ${2:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "convert to another data type"
+		},
+		{
+			"trigger": "COALESCE",
+			"contents": "COALESCE(${1:value}, ${2:fallback})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "first argument which is not NULL"
+		},
+		{
+			"trigger": "COLLATION FOR",
+			"contents": "COLLATION FOR (${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "name of the collation of the value"
+		},
+		{
+			"trigger": "error_on_null",
+			"contents": "error_on_null(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "the value, or an error if it is NULL"
+		},
+		{
+			"trigger": "GREATEST",
+			"contents": "GREATEST(${1:value}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "largest argument, NULLs ignored"
+		},
+		{
+			"trigger": "LEAST",
+			"contents": "LEAST(${1:value}, ${2:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "smallest argument, NULLs ignored"
+		},
+		{
+			"trigger": "NULLIF",
+			"contents": "NULLIF(${1:value1}, ${2:value2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "NULL if both values are equal, else the first"
+		},
+		{
+			"trigger": "num_nonnulls",
+			"contents": "num_nonnulls(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "number of arguments which are not NULL"
+		},
+		{
+			"trigger": "num_nulls",
+			"contents": "num_nulls(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "number of NULL arguments"
+		},
+		{
+			"trigger": "ROW",
+			"contents": "ROW(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "composite row value constructor"
+		},
+		{
+			"trigger": "TREAT",
+			"contents": "TREAT(${1:expression} AS ${2:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "convert an expression to the declared type"
+		}
+	]
+}

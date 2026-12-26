@@ -1,0 +1,10 @@
+<snippet>
+	<content><![CDATA[CREATE OR REPLACE AGGREGATE ${1:name} (${2:INT})
+	SFUNC ${3:state_function}
+	STYPE ${4:INT}
+	FINALFUNC ${5:final_function}
+	INITCOND ${6:0}$0;]]></content>
+	<tabTrigger>cagg</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>User-defined aggregate</description>
+</snippet>

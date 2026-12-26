@@ -1,0 +1,50 @@
+{
+	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.describe) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AGGREGATES",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "All user-defined aggregates"
+		},
+		{
+			"trigger": "CLUSTER",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Cluster name and partitioner"
+		},
+		{
+			"trigger": "FULL",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Include the system keyspaces"
+		},
+		{
+			"trigger": "FULL SCHEMA",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Schema including the system keyspaces"
+		},
+		{
+			"trigger": "INTERNALS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Include table ids and dropped columns"
+		},
+		{
+			"trigger": "ONLY",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Without contained objects"
+		},
+		{
+			"trigger": "ONLY KEYSPACE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Keyspace without its objects"
+		},
+		{
+			"trigger": "TYPES",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Names of all user-defined types"
+		},
+		{
+			"trigger": "WITH INTERNALS",
+			"kind": ["keyword", "m", "Modifier"],
+			"details": "Include table ids and dropped columns"
+		}
+	]
+}

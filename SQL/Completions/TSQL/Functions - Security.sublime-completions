@@ -1,0 +1,148 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CURRENT_USER",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "name of the current database user"
+		},
+		{
+			"trigger": "HAS_DBACCESS",
+			"contents": "HAS_DBACCESS(${1:database})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "1 if the database is accessible"
+		},
+		{
+			"trigger": "HAS_PERMS_BY_NAME",
+			"contents": "HAS_PERMS_BY_NAME(${1:securable}, ${2:securable_class}, ${3:permission})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "1 if the permission is held"
+		},
+		{
+			"trigger": "IS_MEMBER",
+			"contents": "IS_MEMBER(${1:group_or_role})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "1 if the user is a member of the role"
+		},
+		{
+			"trigger": "IS_OBJECTSIGNED",
+			"contents": "IS_OBJECTSIGNED(${1:'OBJECT'}, ${2:object_id}, ${3:class}, ${4:thumbprint})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "1 if a module is signed"
+		},
+		{
+			"trigger": "IS_ROLEMEMBER",
+			"contents": "IS_ROLEMEMBER(${1:role})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "1 if a principal is in a database role ([, principal])"
+		},
+		{
+			"trigger": "IS_SRVROLEMEMBER",
+			"contents": "IS_SRVROLEMEMBER(${1:role})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "1 if a login is in a server role ([, login])"
+		},
+		{
+			"trigger": "LOGINPROPERTY",
+			"contents": "LOGINPROPERTY(${1:login}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "password policy property of a login"
+		},
+		{
+			"trigger": "ORIGINAL_LOGIN",
+			"contents": "ORIGINAL_LOGIN()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "login that connected to the instance"
+		},
+		{
+			"trigger": "PERMISSIONS",
+			"contents": "PERMISSIONS()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "bitmap of permissions (deprecated)"
+		},
+		{
+			"trigger": "PWDCOMPARE",
+			"contents": "PWDCOMPARE(${1:password}, ${2:hash})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "1 if the password matches the hash"
+		},
+		{
+			"trigger": "PWDENCRYPT",
+			"contents": "PWDENCRYPT(${1:password})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "password hash (deprecated)"
+		},
+		{
+			"trigger": "SESSION_USER",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "user name of the current context"
+		},
+		{
+			"trigger": "SUSER_ID",
+			"contents": "SUSER_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "login id ([login])"
+		},
+		{
+			"trigger": "SUSER_NAME",
+			"contents": "SUSER_NAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "login name of a server user id"
+		},
+		{
+			"trigger": "SUSER_SID",
+			"contents": "SUSER_SID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "security identifier of a login"
+		},
+		{
+			"trigger": "SUSER_SNAME",
+			"contents": "SUSER_SNAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "login name of a security identifier"
+		},
+		{
+			"trigger": "SYSTEM_USER",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "current system login"
+		},
+		{
+			"trigger": "USER",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "database user name of the current user"
+		},
+		{
+			"trigger": "USER_ID",
+			"contents": "USER_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "id of a database user ([name])"
+		},
+		{
+			"trigger": "USER_NAME",
+			"contents": "USER_NAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "security",
+			"details": "name of a database user ([id])"
+		}
+	]
+}

@@ -1,0 +1,6 @@
+<snippet>
+	<content><![CDATA[GRANT ${1:SELECT}, ${2:INSERT} ON TABLE ${3:table} TO ${4:role}$0;]]></content>
+	<tabTrigger>grnt</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Grant privileges on a table</description>
+</snippet>

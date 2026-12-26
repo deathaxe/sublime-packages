@@ -1,0 +1,9 @@
+<snippet>
+	<content><![CDATA[SELECT ${2:*}
+FROM ${1:table}
+ORDER BY ${3:embedding} ANN OF ${4:[0.1, 0.2]}
+LIMIT ${5:10}$0;]]></content>
+	<tabTrigger>selann</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Vector similarity search</description>
+</snippet>

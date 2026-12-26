@@ -1,0 +1,14 @@
+<snippet>
+	<content><![CDATA[CREATE OR ALTER FUNCTION ${1:dbo}.${2:function} (@${3:param} ${4:INT})
+RETURNS TABLE
+AS
+RETURN (
+	SELECT ${5:columns}
+	FROM ${6:table}
+	WHERE ${7:column} = @${3:param}
+);
+GO$0]]></content>
+	<tabTrigger>ctfunc</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Inline table-valued function</description>
+</snippet>

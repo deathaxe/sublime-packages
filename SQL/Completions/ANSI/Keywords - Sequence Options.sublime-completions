@@ -1,0 +1,58 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.statement.create | meta.statement.alter) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "INCREMENT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Step of a sequence"
+		},
+		{
+			"trigger": "INCREMENT BY",
+			"contents": "INCREMENT BY ${1:1}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Step of a sequence"
+		},
+		{
+			"trigger": "MAXVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Largest value of a sequence"
+		},
+		{
+			"trigger": "MINVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Smallest value of a sequence"
+		},
+		{
+			"trigger": "NO CYCLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Fail when the sequence is exhausted"
+		},
+		{
+			"trigger": "NO MAXVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Largest value of the data type"
+		},
+		{
+			"trigger": "NO MINVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Smallest value of the data type"
+		},
+		{
+			"trigger": "RESTART",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Restart a sequence or identity column"
+		},
+		{
+			"trigger": "RESTART WITH",
+			"contents": "RESTART WITH ${1:1}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Restart a sequence with a value"
+		},
+		{
+			"trigger": "START WITH",
+			"contents": "START WITH ${1:1}$0",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "First value of a sequence"
+		}
+	]
+}

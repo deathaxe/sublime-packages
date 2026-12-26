@@ -1,0 +1,145 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "extract_schema_from_file_name",
+			"contents": "extract_schema_from_file_name(${1:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Schema part of a data file path"
+		},
+		{
+			"trigger": "extract_table_from_file_name",
+			"contents": "extract_table_from_file_name(${1:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Table part of a data file path"
+		},
+		{
+			"trigger": "format_path",
+			"contents": "format_path(${1:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Path with system variable names for directories"
+		},
+		{
+			"trigger": "format_statement",
+			"contents": "format_statement(${1:statement})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Statement shortened to a fixed length"
+		},
+		{
+			"trigger": "format_time",
+			"contents": "format_time(${1:picoseconds})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Picoseconds with units (sys schema)"
+		},
+		{
+			"trigger": "list_add",
+			"contents": "list_add(${1:in_list}, ${2:in_add_value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Comma list with a value added"
+		},
+		{
+			"trigger": "list_drop",
+			"contents": "list_drop(${1:in_list}, ${2:in_drop_value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Comma list without a value"
+		},
+		{
+			"trigger": "ps_is_account_enabled",
+			"contents": "ps_is_account_enabled(${1:in_host}, ${2:in_user})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "YES if the account is instrumented"
+		},
+		{
+			"trigger": "ps_is_consumer_enabled",
+			"contents": "ps_is_consumer_enabled(${1:in_consumer})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Whether a consumer is enabled"
+		},
+		{
+			"trigger": "ps_is_instrument_default_enabled",
+			"contents": "ps_is_instrument_default_enabled(${1:in_instrument})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Whether an instrument is enabled by default"
+		},
+		{
+			"trigger": "ps_is_instrument_default_timed",
+			"contents": "ps_is_instrument_default_timed(${1:in_instrument})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Whether an instrument is timed by default"
+		},
+		{
+			"trigger": "ps_is_thread_instrumented",
+			"contents": "ps_is_thread_instrumented(${1:in_connection_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Whether a connection is instrumented"
+		},
+		{
+			"trigger": "ps_thread_account",
+			"contents": "ps_thread_account(${1:in_thread_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Account of a thread"
+		},
+		{
+			"trigger": "ps_thread_stack",
+			"contents": "ps_thread_stack(${1:in_thread_id}, ${2:debug})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Event information of a thread as JSON"
+		},
+		{
+			"trigger": "ps_thread_trx_info",
+			"contents": "ps_thread_trx_info(${1:in_thread_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Transaction information of a thread as JSON"
+		},
+		{
+			"trigger": "quote_identifier",
+			"contents": "quote_identifier(${1:in_identifier})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Name quoted as identifier"
+		},
+		{
+			"trigger": "sys_get_config",
+			"contents": "sys_get_config(${1:in_variable_name}, ${2:in_default_value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Value of a sys_config option"
+		},
+		{
+			"trigger": "version_major",
+			"contents": "version_major()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Major server version"
+		},
+		{
+			"trigger": "version_minor",
+			"contents": "version_minor()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Minor server version"
+		},
+		{
+			"trigger": "version_patch",
+			"contents": "version_patch()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "sys schema",
+			"details": "Patch release of the server version"
+		}
+	]
+}

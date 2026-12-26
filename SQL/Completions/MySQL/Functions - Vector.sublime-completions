@@ -1,0 +1,89 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "DISTANCE",
+			"contents": "DISTANCE(${1:vector1}, ${2:vector2}, ${3:method})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Vector distance: 'COSINE', 'DOT' or 'EUCLIDEAN'"
+		},
+		{
+			"trigger": "FROM_VECTOR",
+			"contents": "FROM_VECTOR(${1:vector})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Synonym of VECTOR_TO_STRING()"
+		},
+		{
+			"trigger": "STRING_TO_VECTOR",
+			"contents": "STRING_TO_VECTOR(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Binary vector of a text like [1,2]"
+		},
+		{
+			"trigger": "TO_VECTOR",
+			"contents": "TO_VECTOR(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Synonym of STRING_TO_VECTOR()"
+		},
+		{
+			"trigger": "VEC_DISTANCE",
+			"contents": "VEC_DISTANCE(${1:vector}, ${2:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Distance by the metric of the vector index"
+		},
+		{
+			"trigger": "VEC_DISTANCE_COSINE",
+			"contents": "VEC_DISTANCE_COSINE(${1:vector1}, ${2:vector2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Cosine distance"
+		},
+		{
+			"trigger": "VEC_DISTANCE_EUCLIDEAN",
+			"contents": "VEC_DISTANCE_EUCLIDEAN(${1:vector1}, ${2:vector2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Euclidean distance"
+		},
+		{
+			"trigger": "VEC_FromText",
+			"contents": "VEC_FromText(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Vector of a JSON array text"
+		},
+		{
+			"trigger": "VEC_ToText",
+			"contents": "VEC_ToText(${1:vector})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "JSON array text of a vector"
+		},
+		{
+			"trigger": "VECTOR_DIM",
+			"contents": "VECTOR_DIM(${1:vector})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Number of dimensions"
+		},
+		{
+			"trigger": "VECTOR_DISTANCE",
+			"contents": "VECTOR_DISTANCE(${1:vector1}, ${2:vector2}, ${3:method})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Synonym of DISTANCE()"
+		},
+		{
+			"trigger": "VECTOR_TO_STRING",
+			"contents": "VECTOR_TO_STRING(${1:vector})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "Text of a vector"
+		}
+	]
+}

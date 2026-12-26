@@ -1,0 +1,2622 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql & (meta.statement.set | meta.statement.show | meta.statement.alter | meta.statement.create) - source.sql comment - source.sql string - source.sql meta.interpolation - source.sql.psql meta.statement.alter meta.table - source.sql.psql meta.statement.alter meta.index - source.sql.psql meta.statement.alter meta.view - source.sql.psql meta.statement.alter meta.tablespace - source.sql.psql meta.statement.create meta.table - source.sql.psql meta.statement.create meta.index - source.sql.psql meta.statement.create meta.view - source.sql.psql meta.statement.create meta.tablespace",
+	"completions": [
+		{
+			"trigger": "allow_alter_system",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "compatibility",
+			"details": "permit ALTER SYSTEM"
+		},
+		{
+			"trigger": "allow_in_place_tablespaces",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: tablespaces inside pg_tblspc"
+		},
+		{
+			"trigger": "allow_system_table_mods",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: allow changing system tables"
+		},
+		{
+			"trigger": "application_name",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "name of the client application"
+		},
+		{
+			"trigger": "archive_cleanup_command",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "command run at every restartpoint"
+		},
+		{
+			"trigger": "archive_command",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "shell command archiving a WAL segment"
+		},
+		{
+			"trigger": "archive_library",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "library archiving WAL segments"
+		},
+		{
+			"trigger": "archive_mode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "archive completed WAL segments"
+		},
+		{
+			"trigger": "archive_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "force a WAL switch after this time"
+		},
+		{
+			"trigger": "array_nulls",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "compatibility",
+			"details": "parse unquoted NULL in array input"
+		},
+		{
+			"trigger": "authentication_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "time limit of client authentication"
+		},
+		{
+			"trigger": "auto_explain.log_analyze",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "auto_explain",
+			"details": "log actual timings in plans"
+		},
+		{
+			"trigger": "auto_explain.log_min_duration",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "auto_explain",
+			"details": "log plans of statements running longer"
+		},
+		{
+			"trigger": "autovacuum",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "run the autovacuum launcher"
+		},
+		{
+			"trigger": "autovacuum_analyze_scale_factor",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "table fraction added to the analyze threshold"
+		},
+		{
+			"trigger": "autovacuum_analyze_score_weight",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "weight of analyze in priority"
+		},
+		{
+			"trigger": "autovacuum_analyze_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "changed rows triggering an analyze"
+		},
+		{
+			"trigger": "autovacuum_freeze_max_age",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "transaction age forcing a vacuum"
+		},
+		{
+			"trigger": "autovacuum_freeze_score_weight",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "weight of the XID age in table priority"
+		},
+		{
+			"trigger": "autovacuum_max_parallel_workers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "parallel workers of one autovacuum"
+		},
+		{
+			"trigger": "autovacuum_max_workers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "maximum autovacuum workers"
+		},
+		{
+			"trigger": "autovacuum_multixact_freeze_max_age",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "multixact age forcing a vacuum"
+		},
+		{
+			"trigger": "autovacuum_multixact_freeze_score_weight",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "weight of multixact age in priority"
+		},
+		{
+			"trigger": "autovacuum_naptime",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "delay between autovacuum runs"
+		},
+		{
+			"trigger": "autovacuum_vacuum_cost_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "cost delay of autovacuum"
+		},
+		{
+			"trigger": "autovacuum_vacuum_cost_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "cost limit of autovacuum"
+		},
+		{
+			"trigger": "autovacuum_vacuum_insert_scale_factor",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "fraction added to the insert threshold"
+		},
+		{
+			"trigger": "autovacuum_vacuum_insert_score_weight",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "weight of inserts in priority"
+		},
+		{
+			"trigger": "autovacuum_vacuum_insert_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "inserted rows triggering a vacuum"
+		},
+		{
+			"trigger": "autovacuum_vacuum_max_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "upper limit of the vacuum threshold"
+		},
+		{
+			"trigger": "autovacuum_vacuum_scale_factor",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "table fraction added to the vacuum threshold"
+		},
+		{
+			"trigger": "autovacuum_vacuum_score_weight",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "weight of the vacuum threshold in priority"
+		},
+		{
+			"trigger": "autovacuum_vacuum_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "changed rows triggering a vacuum"
+		},
+		{
+			"trigger": "autovacuum_work_mem",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "memory of each autovacuum worker"
+		},
+		{
+			"trigger": "autovacuum_worker_slots",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "slots reserved for autovacuum workers"
+		},
+		{
+			"trigger": "backend_flush_after",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "force writeback after backend writes"
+		},
+		{
+			"trigger": "backslash_quote",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "compatibility",
+			"details": "whether \\' may quote a single quote"
+		},
+		{
+			"trigger": "backtrace_functions",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: log backtraces of C functions"
+		},
+		{
+			"trigger": "bgwriter_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "pause of the background writer"
+		},
+		{
+			"trigger": "bgwriter_flush_after",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "force writeback after background writer writes"
+		},
+		{
+			"trigger": "bgwriter_lru_maxpages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "buffers written per background writer round"
+		},
+		{
+			"trigger": "bgwriter_lru_multiplier",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "estimate factor of the background writer"
+		},
+		{
+			"trigger": "block_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: size of a disk block"
+		},
+		{
+			"trigger": "bonjour",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "advertise the server with Bonjour"
+		},
+		{
+			"trigger": "bonjour_name",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "Bonjour service name"
+		},
+		{
+			"trigger": "bytea_output",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "output format of bytea: hex or escape"
+		},
+		{
+			"trigger": "check_function_bodies",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "validate function bodies at creation"
+		},
+		{
+			"trigger": "checkpoint_completion_target",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "spread of checkpoint writes"
+		},
+		{
+			"trigger": "checkpoint_flush_after",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "force writeback during checkpoints"
+		},
+		{
+			"trigger": "checkpoint_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "maximum time between checkpoints"
+		},
+		{
+			"trigger": "checkpoint_warning",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "warn about too frequent checkpoints"
+		},
+		{
+			"trigger": "client_connection_check_interval",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "check for a lost client during queries"
+		},
+		{
+			"trigger": "client_encoding",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "encoding of the client"
+		},
+		{
+			"trigger": "client_min_messages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "lowest message level sent to the client"
+		},
+		{
+			"trigger": "cluster_name",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "name of the cluster in process titles"
+		},
+		{
+			"trigger": "commit_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "delay before flushing WAL at commit"
+		},
+		{
+			"trigger": "commit_siblings",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "open transactions required for commit_delay"
+		},
+		{
+			"trigger": "commit_timestamp_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "cache of commit timestamps"
+		},
+		{
+			"trigger": "composite_type_mismatch",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: reaction to altered row types"
+		},
+		{
+			"trigger": "compute_query_id",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "compute query identifiers"
+		},
+		{
+			"trigger": "config_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "files",
+			"details": "main configuration file"
+		},
+		{
+			"trigger": "constraint_exclusion",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "use constraints to skip tables"
+		},
+		{
+			"trigger": "cpu_index_tuple_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner cost of processing an index entry"
+		},
+		{
+			"trigger": "cpu_operator_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner cost of an operator or function"
+		},
+		{
+			"trigger": "cpu_tuple_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner cost of processing a row"
+		},
+		{
+			"trigger": "createrole_self_grant",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "automatic grant to creators of roles"
+		},
+		{
+			"trigger": "cursor_tuple_fraction",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "expected fraction of cursor rows fetched"
+		},
+		{
+			"trigger": "data_checksums",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: whether data checksums are enabled"
+		},
+		{
+			"trigger": "data_directory",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "files",
+			"details": "directory of the data files"
+		},
+		{
+			"trigger": "data_directory_mode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: permissions of the data directory"
+		},
+		{
+			"trigger": "data_sync_retry",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "error handling",
+			"details": "retry failed fsync instead of panic"
+		},
+		{
+			"trigger": "DateStyle",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "output format and input order of dates"
+		},
+		{
+			"trigger": "deadlock_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "locks",
+			"details": "lock wait before checking for deadlocks"
+		},
+		{
+			"trigger": "debug_assertions",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: built with assertions"
+		},
+		{
+			"trigger": "debug_copy_parse_plan_trees",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: force copying of node trees"
+		},
+		{
+			"trigger": "debug_deadlocks",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: dump locks on deadlock timeout"
+		},
+		{
+			"trigger": "debug_discard_caches",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: discard system caches"
+		},
+		{
+			"trigger": "debug_exec_backend",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: built with EXEC_BACKEND"
+		},
+		{
+			"trigger": "debug_io_direct",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: direct I/O"
+		},
+		{
+			"trigger": "debug_logical_replication_streaming",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: force streaming of changes"
+		},
+		{
+			"trigger": "debug_parallel_query",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: force parallel plans"
+		},
+		{
+			"trigger": "debug_pretty_print",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "indent logged node trees"
+		},
+		{
+			"trigger": "debug_print_raw_parse",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log raw parse trees"
+		},
+		{
+			"trigger": "debug_raw_expression_coverage_test",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: scan raw parse trees"
+		},
+		{
+			"trigger": "debug_write_read_parse_plan_trees",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: serialize node trees"
+		},
+		{
+			"trigger": "default_statistics_target",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "default detail of column statistics"
+		},
+		{
+			"trigger": "default_table_access_method",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "access method of new tables"
+		},
+		{
+			"trigger": "default_tablespace",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "tablespace of new objects"
+		},
+		{
+			"trigger": "default_text_search_config",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "text search configuration used by default"
+		},
+		{
+			"trigger": "default_toast_compression",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "compression of new TOAST values"
+		},
+		{
+			"trigger": "default_transaction_deferrable",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "new serializable read only transactions are deferrable"
+		},
+		{
+			"trigger": "default_transaction_isolation",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "isolation level of new transactions"
+		},
+		{
+			"trigger": "default_transaction_read_only",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "new transactions are read only"
+		},
+		{
+			"trigger": "dynamic_library_path",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "search path of loadable libraries"
+		},
+		{
+			"trigger": "dynamic_shared_memory_type",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "implementation of dynamic shared memory"
+		},
+		{
+			"trigger": "effective_cache_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "assumed size of the disk cache"
+		},
+		{
+			"trigger": "effective_io_concurrency",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "concurrent I/O operations of a session"
+		},
+		{
+			"trigger": "effective_wal_level",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: WAL level actually in effect"
+		},
+		{
+			"trigger": "enable_async_append",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: async-aware append"
+		},
+		{
+			"trigger": "enable_bitmapscan",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: bitmap scans"
+		},
+		{
+			"trigger": "enable_distinct_reordering",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: reorder DISTINCT keys"
+		},
+		{
+			"trigger": "enable_eager_aggregate",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: aggregate before joins"
+		},
+		{
+			"trigger": "enable_gathermerge",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: gather merge"
+		},
+		{
+			"trigger": "enable_group_by_reordering",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: reorder GROUP BY keys"
+		},
+		{
+			"trigger": "enable_hashagg",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: hashed aggregation"
+		},
+		{
+			"trigger": "enable_hashjoin",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: hash joins"
+		},
+		{
+			"trigger": "enable_incremental_sort",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: incremental sort"
+		},
+		{
+			"trigger": "enable_indexonlyscan",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: index only scans"
+		},
+		{
+			"trigger": "enable_indexscan",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: index scans"
+		},
+		{
+			"trigger": "enable_material",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: materialization"
+		},
+		{
+			"trigger": "enable_memoize",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: memoize nodes"
+		},
+		{
+			"trigger": "enable_mergejoin",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: merge joins"
+		},
+		{
+			"trigger": "enable_nestloop",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: nested loop joins"
+		},
+		{
+			"trigger": "enable_parallel_append",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: parallel append"
+		},
+		{
+			"trigger": "enable_parallel_hash",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: parallel hash joins"
+		},
+		{
+			"trigger": "enable_partition_pruning",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: skip partitions"
+		},
+		{
+			"trigger": "enable_partitionwise_aggregate",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: aggregate per partition"
+		},
+		{
+			"trigger": "enable_partitionwise_join",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: join partitions pairwise"
+		},
+		{
+			"trigger": "enable_presorted_aggregate",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: presort input of ordered aggregates"
+		},
+		{
+			"trigger": "enable_self_join_elimination",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: remove self joins"
+		},
+		{
+			"trigger": "enable_seqscan",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: sequential scans"
+		},
+		{
+			"trigger": "enable_sort",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: explicit sorts"
+		},
+		{
+			"trigger": "enable_tidscan",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner: TID scans"
+		},
+		{
+			"trigger": "event_source",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "program name in the Windows event log"
+		},
+		{
+			"trigger": "event_triggers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "enable event triggers"
+		},
+		{
+			"trigger": "exit_on_error",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "error handling",
+			"details": "terminate the session on any error"
+		},
+		{
+			"trigger": "extension_control_path",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "search path of extension control files"
+		},
+		{
+			"trigger": "external_pid_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "files",
+			"details": "additional PID file"
+		},
+		{
+			"trigger": "extra_float_digits",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "precision of floating point output"
+		},
+		{
+			"trigger": "file_copy_method",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "how files are copied"
+		},
+		{
+			"trigger": "file_extend_method",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "how data files are extended"
+		},
+		{
+			"trigger": "from_collapse_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "FROM list size up to which subqueries are flattened"
+		},
+		{
+			"trigger": "fsync",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "force updates to disk"
+		},
+		{
+			"trigger": "full_page_writes",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "write full pages after checkpoints"
+		},
+		{
+			"trigger": "geqo",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "genetic query optimization"
+		},
+		{
+			"trigger": "geqo_effort",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planning time versus plan quality of GEQO"
+		},
+		{
+			"trigger": "geqo_generations",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "iterations of GEQO"
+		},
+		{
+			"trigger": "geqo_pool_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "population size of GEQO"
+		},
+		{
+			"trigger": "geqo_seed",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "random seed of GEQO"
+		},
+		{
+			"trigger": "geqo_selection_bias",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "selection bias of GEQO"
+		},
+		{
+			"trigger": "geqo_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "FROM items at which GEQO is used"
+		},
+		{
+			"trigger": "gin_fuzzy_search_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "soft limit of rows returned by GIN scans"
+		},
+		{
+			"trigger": "gin_pending_list_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "size of the pending list of GIN indexes"
+		},
+		{
+			"trigger": "gss_accept_delegation",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "accept delegated GSSAPI credentials"
+		},
+		{
+			"trigger": "hash_mem_multiplier",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "multiple of work_mem for hash operations"
+		},
+		{
+			"trigger": "hba_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "files",
+			"details": "host based authentication file"
+		},
+		{
+			"trigger": "hosts_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "files",
+			"details": "SSL configuration per host"
+		},
+		{
+			"trigger": "hot_standby",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "allow queries during recovery"
+		},
+		{
+			"trigger": "hot_standby_feedback",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "report running standby queries to the primary"
+		},
+		{
+			"trigger": "huge_page_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "size of huge pages"
+		},
+		{
+			"trigger": "huge_pages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "use of huge pages"
+		},
+		{
+			"trigger": "huge_pages_status",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: whether huge pages are used"
+		},
+		{
+			"trigger": "icu_validation_level",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "message level of invalid ICU locales"
+		},
+		{
+			"trigger": "ident_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "files",
+			"details": "user name mapping file"
+		},
+		{
+			"trigger": "idle_in_transaction_session_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "terminate sessions idle within a transaction"
+		},
+		{
+			"trigger": "idle_replication_slot_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "invalidate inactive replication slots"
+		},
+		{
+			"trigger": "idle_session_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "terminate idle sessions"
+		},
+		{
+			"trigger": "ignore_checksum_failure",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "continue after data checksum errors"
+		},
+		{
+			"trigger": "ignore_invalid_pages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "ignore WAL references to invalid pages"
+		},
+		{
+			"trigger": "ignore_system_indexes",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "ignore indexes of system tables"
+		},
+		{
+			"trigger": "in_hot_standby",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: server is a hot standby"
+		},
+		{
+			"trigger": "integer_datetimes",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: 64 bit integer date/time storage"
+		},
+		{
+			"trigger": "IntervalStyle",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "output format of intervals"
+		},
+		{
+			"trigger": "io_combine_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "largest combined I/O"
+		},
+		{
+			"trigger": "io_max_combine_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "upper limit of io_combine_limit"
+		},
+		{
+			"trigger": "io_max_concurrency",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "I/O operations of one process"
+		},
+		{
+			"trigger": "io_max_workers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "maximum I/O worker processes"
+		},
+		{
+			"trigger": "io_method",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "method of asynchronous I/O"
+		},
+		{
+			"trigger": "io_min_workers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "minimum I/O worker processes"
+		},
+		{
+			"trigger": "io_worker_idle_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "idle time before I/O workers exit"
+		},
+		{
+			"trigger": "io_worker_launch_interval",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "minimum time between I/O worker launches"
+		},
+		{
+			"trigger": "jit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "allow JIT compilation"
+		},
+		{
+			"trigger": "jit_above_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "query cost enabling JIT"
+		},
+		{
+			"trigger": "jit_debugging_support",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: register JIT functions for debuggers"
+		},
+		{
+			"trigger": "jit_dump_bitcode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: write LLVM bitcode files"
+		},
+		{
+			"trigger": "jit_expressions",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "JIT compile expressions"
+		},
+		{
+			"trigger": "jit_inline_above_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "query cost enabling JIT inlining"
+		},
+		{
+			"trigger": "jit_optimize_above_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "query cost enabling expensive JIT optimization"
+		},
+		{
+			"trigger": "jit_profiling_support",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: JIT data for profilers"
+		},
+		{
+			"trigger": "jit_provider",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "JIT provider library"
+		},
+		{
+			"trigger": "jit_tuple_deforming",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "JIT compile tuple deforming"
+		},
+		{
+			"trigger": "join_collapse_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "list size up to which JOINs are reordered"
+		},
+		{
+			"trigger": "krb_caseins_users",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "case insensitive GSSAPI user names"
+		},
+		{
+			"trigger": "krb_server_keyfile",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "Kerberos server key file"
+		},
+		{
+			"trigger": "lc_messages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "language of messages"
+		},
+		{
+			"trigger": "lc_monetary",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "locale of monetary formatting"
+		},
+		{
+			"trigger": "lc_numeric",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "locale of number formatting"
+		},
+		{
+			"trigger": "lc_time",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "locale of date and time formatting"
+		},
+		{
+			"trigger": "listen_addresses",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "addresses the server listens on"
+		},
+		{
+			"trigger": "lo_compat_privileges",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "compatibility",
+			"details": "no privilege checks on large objects"
+		},
+		{
+			"trigger": "local_preload_libraries",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "libraries preloaded into sessions, unprivileged"
+		},
+		{
+			"trigger": "lock_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "abort statements waiting longer for a lock"
+		},
+		{
+			"trigger": "log_autoanalyze_min_duration",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log auto-analyze runs taking longer"
+		},
+		{
+			"trigger": "log_autovacuum_min_duration",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log autovacuum runs taking longer"
+		},
+		{
+			"trigger": "log_btree_build_stats",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: statistics of B-tree builds"
+		},
+		{
+			"trigger": "log_checkpoints",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log checkpoints"
+		},
+		{
+			"trigger": "log_connections",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "aspects of connections to log"
+		},
+		{
+			"trigger": "log_destination",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "targets of the server log"
+		},
+		{
+			"trigger": "log_directory",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "directory of log files"
+		},
+		{
+			"trigger": "log_disconnections",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log session ends"
+		},
+		{
+			"trigger": "log_duration",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log the duration of every statement"
+		},
+		{
+			"trigger": "log_error_verbosity",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "detail of logged messages"
+		},
+		{
+			"trigger": "log_file_mode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "permissions of log files"
+		},
+		{
+			"trigger": "log_filename",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "name pattern of log files"
+		},
+		{
+			"trigger": "log_hostname",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log host names of clients"
+		},
+		{
+			"trigger": "log_line_prefix",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "format of the prefix of log lines"
+		},
+		{
+			"trigger": "log_lock_failures",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log failed lock acquisitions"
+		},
+		{
+			"trigger": "log_lock_waits",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log long lock waits"
+		},
+		{
+			"trigger": "log_min_duration_sample",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "sample statements running at least this long"
+		},
+		{
+			"trigger": "log_min_duration_statement",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log statements running at least this long"
+		},
+		{
+			"trigger": "log_min_error_statement",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "level at which failing statements are logged"
+		},
+		{
+			"trigger": "log_min_messages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "lowest message level written to the log"
+		},
+		{
+			"trigger": "log_parameter_max_length",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "truncate logged bind parameters"
+		},
+		{
+			"trigger": "log_parameter_max_length_on_error",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "bind parameters logged with errors"
+		},
+		{
+			"trigger": "log_recovery_conflict_waits",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log waits of recovery conflicts"
+		},
+		{
+			"trigger": "log_replication_commands",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log replication commands"
+		},
+		{
+			"trigger": "log_rotation_age",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "maximum age of a log file"
+		},
+		{
+			"trigger": "log_rotation_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "maximum size of a log file"
+		},
+		{
+			"trigger": "log_startup_progress_interval",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "report progress of long startup operations"
+		},
+		{
+			"trigger": "log_statement",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "statements to log: none, ddl, mod, all"
+		},
+		{
+			"trigger": "log_statement_sample_rate",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "fraction of sampled slow statements"
+		},
+		{
+			"trigger": "log_statement_stats",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "log performance statistics per statement"
+		},
+		{
+			"trigger": "log_temp_files",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "log temporary files above this size"
+		},
+		{
+			"trigger": "log_timezone",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "time zone of log timestamps"
+		},
+		{
+			"trigger": "log_transaction_sample_rate",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "fraction of transactions logged completely"
+		},
+		{
+			"trigger": "log_truncate_on_rotation",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "overwrite instead of appending on rotation"
+		},
+		{
+			"trigger": "logging_collector",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "capture stderr into log files"
+		},
+		{
+			"trigger": "logical_decoding_work_mem",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "memory of logical decoding"
+		},
+		{
+			"trigger": "maintenance_io_concurrency",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "concurrent I/O of maintenance work"
+		},
+		{
+			"trigger": "maintenance_work_mem",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "memory of VACUUM, CREATE INDEX and the like"
+		},
+		{
+			"trigger": "max_active_replication_origins",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "maximum tracked replication origins"
+		},
+		{
+			"trigger": "max_connections",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "maximum number of concurrent connections"
+		},
+		{
+			"trigger": "max_files_per_process",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "open files per server process"
+		},
+		{
+			"trigger": "max_function_args",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: maximum function arguments"
+		},
+		{
+			"trigger": "max_identifier_length",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: maximum identifier length"
+		},
+		{
+			"trigger": "max_index_keys",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: maximum index columns"
+		},
+		{
+			"trigger": "max_locks_per_transaction",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "locks",
+			"details": "size of the shared lock table per transaction"
+		},
+		{
+			"trigger": "max_logical_replication_workers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "maximum logical replication workers"
+		},
+		{
+			"trigger": "max_notify_queue_pages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "size limit of the NOTIFY queue"
+		},
+		{
+			"trigger": "max_parallel_apply_workers_per_subscription",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "parallel apply workers per subscription"
+		},
+		{
+			"trigger": "max_parallel_maintenance_workers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "parallel workers of a utility command"
+		},
+		{
+			"trigger": "max_parallel_workers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "maximum parallel workers in total"
+		},
+		{
+			"trigger": "max_parallel_workers_per_gather",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "parallel workers per Gather node"
+		},
+		{
+			"trigger": "max_pred_locks_per_page",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "locks",
+			"details": "predicate locks per page before promotion"
+		},
+		{
+			"trigger": "max_pred_locks_per_relation",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "locks",
+			"details": "predicate locks per relation before promotion"
+		},
+		{
+			"trigger": "max_pred_locks_per_transaction",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "locks",
+			"details": "size of the predicate lock table"
+		},
+		{
+			"trigger": "max_prepared_transactions",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "maximum prepared transactions"
+		},
+		{
+			"trigger": "max_repack_replication_slots",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "replication slots available to REPACK"
+		},
+		{
+			"trigger": "max_replication_slots",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "maximum replication slots"
+		},
+		{
+			"trigger": "max_slot_wal_keep_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "WAL replication slots may retain"
+		},
+		{
+			"trigger": "max_stack_depth",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "maximum stack depth of the server"
+		},
+		{
+			"trigger": "max_standby_archive_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "delay before cancelling standby queries (archive)"
+		},
+		{
+			"trigger": "max_standby_streaming_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "delay before cancelling standby queries (streaming)"
+		},
+		{
+			"trigger": "max_sync_workers_per_subscription",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "table sync workers per subscription"
+		},
+		{
+			"trigger": "max_wal_senders",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "maximum WAL sender processes"
+		},
+		{
+			"trigger": "max_wal_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "WAL size triggering a checkpoint"
+		},
+		{
+			"trigger": "max_worker_processes",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "maximum background processes"
+		},
+		{
+			"trigger": "md5_password_warnings",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "warn about deprecated MD5 passwords"
+		},
+		{
+			"trigger": "min_dynamic_shared_memory",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "memory preallocated for parallel queries"
+		},
+		{
+			"trigger": "min_eager_agg_group_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "group size required for eager aggregation"
+		},
+		{
+			"trigger": "min_parallel_index_scan_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "index size considered for parallel scans"
+		},
+		{
+			"trigger": "min_parallel_table_scan_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "table size considered for parallel scans"
+		},
+		{
+			"trigger": "min_wal_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "WAL size kept for recycling"
+		},
+		{
+			"trigger": "multixact_member_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "cache of multixact members"
+		},
+		{
+			"trigger": "multixact_offset_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "cache of multixact offsets"
+		},
+		{
+			"trigger": "notify_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "cache of NOTIFY queue"
+		},
+		{
+			"trigger": "num_os_semaphores",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: semaphores the server needs"
+		},
+		{
+			"trigger": "oauth_validator_libraries",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "libraries validating OAuth tokens"
+		},
+		{
+			"trigger": "output_plugin_libraries",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "libraries trusted as output plugins"
+		},
+		{
+			"trigger": "parallel_leader_participation",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "the leader executes the parallel plan too"
+		},
+		{
+			"trigger": "parallel_setup_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner cost of starting parallel workers"
+		},
+		{
+			"trigger": "parallel_tuple_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner cost of passing a row between workers"
+		},
+		{
+			"trigger": "password_encryption",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "algorithm for new passwords"
+		},
+		{
+			"trigger": "password_expiration_warning_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "warn before passwords expire"
+		},
+		{
+			"trigger": "pg_stat_statements.max",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pg_stat_statements",
+			"details": "number of tracked statements"
+		},
+		{
+			"trigger": "pg_stat_statements.track",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pg_stat_statements",
+			"details": "which statements are tracked"
+		},
+		{
+			"trigger": "pg_trgm.similarity_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pg_trgm",
+			"details": "threshold of the % operator"
+		},
+		{
+			"trigger": "pg_trgm.strict_word_similarity_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pg_trgm",
+			"details": "threshold of the &lt;&lt;% operator"
+		},
+		{
+			"trigger": "pg_trgm.word_similarity_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "pg_trgm",
+			"details": "threshold of the &lt;% operator"
+		},
+		{
+			"trigger": "plan_cache_mode",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "generic or custom plans of prepared statements"
+		},
+		{
+			"trigger": "plpgsql.check_asserts",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "plpgsql",
+			"details": "PL/pgSQL: evaluate ASSERT"
+		},
+		{
+			"trigger": "plpgsql.extra_errors",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "plpgsql",
+			"details": "PL/pgSQL: additional errors"
+		},
+		{
+			"trigger": "plpgsql.extra_warnings",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "plpgsql",
+			"details": "PL/pgSQL: additional warnings"
+		},
+		{
+			"trigger": "plpgsql.print_strict_params",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "plpgsql",
+			"details": "PL/pgSQL: show parameters of STRICT errors"
+		},
+		{
+			"trigger": "plpgsql.variable_conflict",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "plpgsql",
+			"details": "PL/pgSQL: variables or columns win"
+		},
+		{
+			"trigger": "port",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "TCP port of the server"
+		},
+		{
+			"trigger": "post_auth_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: delay after authentication"
+		},
+		{
+			"trigger": "pre_auth_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: delay before authentication"
+		},
+		{
+			"trigger": "primary_conninfo",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "connection string to the primary"
+		},
+		{
+			"trigger": "primary_slot_name",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "replication slot used on the primary"
+		},
+		{
+			"trigger": "quote_all_identifiers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "compatibility",
+			"details": "quote every identifier of generated SQL"
+		},
+		{
+			"trigger": "random_page_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner cost of a random page fetch"
+		},
+		{
+			"trigger": "recovery_end_command",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "command run at the end of recovery"
+		},
+		{
+			"trigger": "recovery_init_sync_method",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "error handling",
+			"details": "how data files are synced before recovery"
+		},
+		{
+			"trigger": "recovery_min_apply_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "delay the replay of commits"
+		},
+		{
+			"trigger": "recovery_prefetch",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "prefetch blocks during recovery"
+		},
+		{
+			"trigger": "recovery_target",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "stop recovery at the first consistent state"
+		},
+		{
+			"trigger": "recovery_target_action",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "action after reaching the target"
+		},
+		{
+			"trigger": "recovery_target_inclusive",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "whether to include the recovery target"
+		},
+		{
+			"trigger": "recovery_target_lsn",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "WAL location to recover to"
+		},
+		{
+			"trigger": "recovery_target_name",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "restore point to recover to"
+		},
+		{
+			"trigger": "recovery_target_time",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "time to recover to"
+		},
+		{
+			"trigger": "recovery_target_timeline",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "timeline to recover into"
+		},
+		{
+			"trigger": "recovery_target_xid",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "transaction to recover to"
+		},
+		{
+			"trigger": "recursive_worktable_factor",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "estimated size of recursive work tables"
+		},
+		{
+			"trigger": "remove_temp_files_after_crash",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "remove temporary files after a crash"
+		},
+		{
+			"trigger": "reserved_connections",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "connections reserved for pg_use_reserved_connections"
+		},
+		{
+			"trigger": "restart_after_crash",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "error handling",
+			"details": "restart the server after a backend crash"
+		},
+		{
+			"trigger": "restore_command",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "shell command fetching archived WAL"
+		},
+		{
+			"trigger": "restrict_nonsystem_relation_kind",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "forbid access to some non-system relations"
+		},
+		{
+			"trigger": "row_security",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "error instead of silently filtering by row security"
+		},
+		{
+			"trigger": "scram_iterations",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "iterations of SCRAM password encryption"
+		},
+		{
+			"trigger": "search_path",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "schemas searched for unqualified names"
+		},
+		{
+			"trigger": "segment_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: blocks per data file segment"
+		},
+		{
+			"trigger": "send_abort_for_crash",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: SIGABRT to backends after a crash"
+		},
+		{
+			"trigger": "send_abort_for_kill",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: SIGABRT to stuck child processes"
+		},
+		{
+			"trigger": "seq_page_cost",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "planner",
+			"details": "planner cost of a sequential page fetch"
+		},
+		{
+			"trigger": "serializable_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "cache of serializable conflicts"
+		},
+		{
+			"trigger": "server_encoding",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: encoding of the database"
+		},
+		{
+			"trigger": "server_version",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: server version"
+		},
+		{
+			"trigger": "server_version_num",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: server version as integer"
+		},
+		{
+			"trigger": "session_preload_libraries",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "libraries preloaded at connection start"
+		},
+		{
+			"trigger": "session_replication_role",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "which replication triggers and rules fire"
+		},
+		{
+			"trigger": "shared_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "memory of shared buffers"
+		},
+		{
+			"trigger": "shared_memory_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: size of main shared memory"
+		},
+		{
+			"trigger": "shared_memory_size_in_huge_pages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: huge pages of shared memory"
+		},
+		{
+			"trigger": "shared_memory_type",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "implementation of the main shared memory"
+		},
+		{
+			"trigger": "shared_preload_libraries",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "libraries preloaded at server start"
+		},
+		{
+			"trigger": "ssl",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "enable SSL connections"
+		},
+		{
+			"trigger": "ssl_ca_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "SSL certificate authority file"
+		},
+		{
+			"trigger": "ssl_cert_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "SSL server certificate file"
+		},
+		{
+			"trigger": "ssl_ciphers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "allowed ciphers of TLS 1.2 and older"
+		},
+		{
+			"trigger": "ssl_crl_dir",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "directory of SSL revocation lists"
+		},
+		{
+			"trigger": "ssl_crl_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "SSL certificate revocation list file"
+		},
+		{
+			"trigger": "ssl_dh_params_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "Diffie-Hellman parameters file"
+		},
+		{
+			"trigger": "ssl_groups",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "key exchange groups of TLS"
+		},
+		{
+			"trigger": "ssl_key_file",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "SSL server private key file"
+		},
+		{
+			"trigger": "ssl_library",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: SSL library of the build"
+		},
+		{
+			"trigger": "ssl_max_protocol_version",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "newest allowed TLS version"
+		},
+		{
+			"trigger": "ssl_min_protocol_version",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "oldest allowed TLS version"
+		},
+		{
+			"trigger": "ssl_passphrase_command",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "command returning the key passphrase"
+		},
+		{
+			"trigger": "ssl_passphrase_command_supports_reload",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "passphrase command usable on reload"
+		},
+		{
+			"trigger": "ssl_prefer_server_ciphers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "prefer the cipher order of the server"
+		},
+		{
+			"trigger": "ssl_sni",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "per host SSL configuration by SNI"
+		},
+		{
+			"trigger": "ssl_tls13_ciphers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "allowed TLS 1.3 cipher suites"
+		},
+		{
+			"trigger": "standard_conforming_strings",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "compatibility",
+			"details": "backslashes are literal in strings (always on)"
+		},
+		{
+			"trigger": "statement_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "abort statements running longer"
+		},
+		{
+			"trigger": "stats_fetch_consistency",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "consistency of statistics within a transaction"
+		},
+		{
+			"trigger": "subtransaction_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "cache of subtransactions"
+		},
+		{
+			"trigger": "summarize_wal",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "run the WAL summarizer"
+		},
+		{
+			"trigger": "superuser_reserved_connections",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "connections reserved for superusers"
+		},
+		{
+			"trigger": "sync_replication_slots",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "synchronize failover slots to the standby"
+		},
+		{
+			"trigger": "synchronize_seqscans",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "compatibility",
+			"details": "let concurrent sequential scans share reads"
+		},
+		{
+			"trigger": "synchronized_standby_slots",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "standby slots logical senders wait for"
+		},
+		{
+			"trigger": "synchronous_commit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "how far commits wait for WAL"
+		},
+		{
+			"trigger": "synchronous_standby_names",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "standbys of synchronous replication"
+		},
+		{
+			"trigger": "syslog_facility",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "syslog facility"
+		},
+		{
+			"trigger": "syslog_ident",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "program name in syslog"
+		},
+		{
+			"trigger": "syslog_sequence_numbers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "number syslog messages"
+		},
+		{
+			"trigger": "syslog_split_messages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "split long syslog messages"
+		},
+		{
+			"trigger": "tcp_keepalives_count",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "lost keepalives before the connection is dead"
+		},
+		{
+			"trigger": "tcp_keepalives_idle",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "idle time before TCP keepalives are sent"
+		},
+		{
+			"trigger": "tcp_keepalives_interval",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "time between TCP keepalive retransmissions"
+		},
+		{
+			"trigger": "tcp_user_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "time data may stay unacknowledged"
+		},
+		{
+			"trigger": "temp_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "memory of temporary tables per session"
+		},
+		{
+			"trigger": "temp_file_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "disk space of temporary files per process"
+		},
+		{
+			"trigger": "temp_tablespaces",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "tablespaces of temporary objects"
+		},
+		{
+			"trigger": "TimeZone",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "time zone of the session"
+		},
+		{
+			"trigger": "timezone_abbreviations",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "set of accepted time zone abbreviations"
+		},
+		{
+			"trigger": "timing_clock_source",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "clock used for timing measurements"
+		},
+		{
+			"trigger": "trace_lock_oidmin",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: do not trace locks below this OID"
+		},
+		{
+			"trigger": "trace_lock_table",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: always trace locks of this table"
+		},
+		{
+			"trigger": "trace_locks",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: trace lock usage"
+		},
+		{
+			"trigger": "trace_lwlocks",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: trace lightweight locks"
+		},
+		{
+			"trigger": "trace_notify",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: trace LISTEN and NOTIFY"
+		},
+		{
+			"trigger": "trace_sort",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: trace resource use of sorts"
+		},
+		{
+			"trigger": "trace_userlocks",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: trace advisory locks"
+		},
+		{
+			"trigger": "track_activities",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "collect information about running commands"
+		},
+		{
+			"trigger": "track_activity_query_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "bytes of query text kept"
+		},
+		{
+			"trigger": "track_commit_timestamp",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "record commit times"
+		},
+		{
+			"trigger": "track_cost_delay_timing",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "time vacuum cost delays"
+		},
+		{
+			"trigger": "track_counts",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "collect activity statistics"
+		},
+		{
+			"trigger": "track_functions",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "count function calls"
+		},
+		{
+			"trigger": "track_io_timing",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "time block I/O"
+		},
+		{
+			"trigger": "track_wal_io_timing",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "statistics",
+			"details": "time WAL I/O"
+		},
+		{
+			"trigger": "transaction_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "cache of transaction status"
+		},
+		{
+			"trigger": "transaction_deferrable",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "whether the current transaction is deferrable"
+		},
+		{
+			"trigger": "transaction_isolation",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "isolation level of the current transaction"
+		},
+		{
+			"trigger": "transaction_read_only",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "whether the current transaction is read only"
+		},
+		{
+			"trigger": "transaction_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "terminate sessions whose transaction runs longer"
+		},
+		{
+			"trigger": "transform_null_equals",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "compatibility",
+			"details": "treat expr = NULL as expr IS NULL"
+		},
+		{
+			"trigger": "unix_socket_directories",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "directories of Unix-domain sockets"
+		},
+		{
+			"trigger": "unix_socket_group",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "group of the Unix-domain sockets"
+		},
+		{
+			"trigger": "unix_socket_permissions",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "connection",
+			"details": "permissions of the Unix-domain sockets"
+		},
+		{
+			"trigger": "update_process_title",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "logging",
+			"details": "show the current command in process titles"
+		},
+		{
+			"trigger": "vacuum_buffer_usage_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "buffer ring size of VACUUM and ANALYZE"
+		},
+		{
+			"trigger": "vacuum_cost_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "sleep when the vacuum cost limit is reached"
+		},
+		{
+			"trigger": "vacuum_cost_limit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "accumulated cost before vacuum sleeps"
+		},
+		{
+			"trigger": "vacuum_cost_page_dirty",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "vacuum cost of dirtying a page"
+		},
+		{
+			"trigger": "vacuum_cost_page_hit",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "vacuum cost of a cached page"
+		},
+		{
+			"trigger": "vacuum_cost_page_miss",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "vacuum cost of a page read from disk"
+		},
+		{
+			"trigger": "vacuum_failsafe_age",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "age at which VACUUM drops throttling"
+		},
+		{
+			"trigger": "vacuum_freeze_min_age",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "age at which row versions are frozen"
+		},
+		{
+			"trigger": "vacuum_freeze_table_age",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "age making VACUUM scan aggressively"
+		},
+		{
+			"trigger": "vacuum_max_eager_freeze_failure_rate",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "failure limit of eager page freezing"
+		},
+		{
+			"trigger": "vacuum_multixact_failsafe_age",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "multixact age triggering the failsafe"
+		},
+		{
+			"trigger": "vacuum_multixact_freeze_min_age",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "multixact age at which to freeze"
+		},
+		{
+			"trigger": "vacuum_multixact_freeze_table_age",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "multixact age of aggressive scans"
+		},
+		{
+			"trigger": "vacuum_truncate",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "vacuum",
+			"details": "truncate empty pages at the end of tables"
+		},
+		{
+			"trigger": "wal_block_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: size of a WAL block"
+		},
+		{
+			"trigger": "wal_buffers",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "shared memory of unwritten WAL"
+		},
+		{
+			"trigger": "wal_compression",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "compress full page images"
+		},
+		{
+			"trigger": "wal_consistency_checking",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: check WAL redo consistency"
+		},
+		{
+			"trigger": "wal_debug",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "developer: WAL debug output"
+		},
+		{
+			"trigger": "wal_decode_buffer_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "how far recovery looks ahead in the WAL"
+		},
+		{
+			"trigger": "wal_init_zero",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "zero-fill new WAL files"
+		},
+		{
+			"trigger": "wal_keep_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "WAL kept for standbys"
+		},
+		{
+			"trigger": "wal_level",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "amount of information written to the WAL"
+		},
+		{
+			"trigger": "wal_log_hints",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "WAL log full pages for hint bit changes"
+		},
+		{
+			"trigger": "wal_receiver_create_temp_slot",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "temporary slot of the WAL receiver"
+		},
+		{
+			"trigger": "wal_receiver_status_interval",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "interval of standby status reports"
+		},
+		{
+			"trigger": "wal_receiver_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "drop an inactive connection to the primary"
+		},
+		{
+			"trigger": "wal_recycle",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "recycle WAL files"
+		},
+		{
+			"trigger": "wal_retrieve_retry_interval",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "wait before retrying to get WAL"
+		},
+		{
+			"trigger": "wal_segment_size",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "preset",
+			"details": "read only: size of a WAL segment"
+		},
+		{
+			"trigger": "wal_sender_shutdown_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "maximum wait of shutdown for WAL senders"
+		},
+		{
+			"trigger": "wal_sender_timeout",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "replication",
+			"details": "drop inactive replication connections"
+		},
+		{
+			"trigger": "wal_skip_threshold",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "size above which new relations are synced"
+		},
+		{
+			"trigger": "wal_summary_keep_time",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "retention of WAL summaries"
+		},
+		{
+			"trigger": "wal_sync_method",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "method of forcing WAL to disk"
+		},
+		{
+			"trigger": "wal_writer_delay",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "time between WAL writer flushes"
+		},
+		{
+			"trigger": "wal_writer_flush_after",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "WAL",
+			"details": "volume between WAL writer flushes"
+		},
+		{
+			"trigger": "work_mem",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "resources",
+			"details": "memory of a sort or hash operation"
+		},
+		{
+			"trigger": "xmlbinary",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "encoding of binary values in XML"
+		},
+		{
+			"trigger": "xmloption",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "client",
+			"details": "implicit DOCUMENT or CONTENT of XML conversions"
+		},
+		{
+			"trigger": "zero_damaged_pages",
+			"kind": ["variable", "v", "System Variable"],
+			"annotation": "developer",
+			"details": "zero pages with damaged headers"
+		}
+	]
+}

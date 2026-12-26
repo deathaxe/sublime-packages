@@ -1,0 +1,49 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "dbo",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "default schema of database owners"
+		},
+		{
+			"trigger": "guest",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "schema of the guest user"
+		},
+		{
+			"trigger": "INFORMATION_SCHEMA",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "schema of the ISO information schema views"
+		},
+		{
+			"trigger": "master",
+			"kind": ["namespace", "s", "System Schema"],
+			"annotation": "database",
+			"details": "system database of instance wide metadata"
+		},
+		{
+			"trigger": "model",
+			"kind": ["namespace", "s", "System Schema"],
+			"annotation": "database",
+			"details": "system database, template of new databases"
+		},
+		{
+			"trigger": "msdb",
+			"kind": ["namespace", "s", "System Schema"],
+			"annotation": "database",
+			"details": "system database of SQL Server Agent, backups and mail"
+		},
+		{
+			"trigger": "sys",
+			"kind": ["namespace", "s", "System Schema"],
+			"details": "schema of catalog views and dynamic management objects"
+		},
+		{
+			"trigger": "tempdb",
+			"kind": ["namespace", "s", "System Schema"],
+			"annotation": "database",
+			"details": "system database of temporary objects"
+		}
+	]
+}

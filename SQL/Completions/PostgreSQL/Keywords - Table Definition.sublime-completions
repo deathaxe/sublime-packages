@@ -1,0 +1,785 @@
+{
+	"scope": "source.sql.psql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.psql & (meta.statement.create | meta.statement.alter) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "referential action"
+		},
+		{
+			"trigger": "ADD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "add a column, constraint or other part"
+		},
+		{
+			"trigger": "ADD COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "add a column to a table"
+		},
+		{
+			"trigger": "ADD CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "add a table constraint"
+		},
+		{
+			"trigger": "ALL IN TABLESPACE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "all objects of a tablespace"
+		},
+		{
+			"trigger": "ALTER COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "change a column"
+		},
+		{
+			"trigger": "ALTER CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "change attributes of a constraint"
+		},
+		{
+			"trigger": "ALWAYS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "always generated, or always firing"
+		},
+		{
+			"trigger": "AS IDENTITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "identity column"
+		},
+		{
+			"trigger": "ATTACH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "attach a partition"
+		},
+		{
+			"trigger": "ATTACH PARTITION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "attach a table as partition"
+		},
+		{
+			"trigger": "CASCADED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "check option including base views"
+		},
+		{
+			"trigger": "CHECK OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "reject rows invisible to the view"
+		},
+		{
+			"trigger": "CLUSTER ON",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "index to cluster the table by"
+		},
+		{
+			"trigger": "COMMENTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "comments, with LIKE"
+		},
+		{
+			"trigger": "COMPRESSION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "compression method"
+		},
+		{
+			"trigger": "CONSTRAINT NAME",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "name of a constraint"
+		},
+		{
+			"trigger": "DEFAULTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "defaults, with LIKE"
+		},
+		{
+			"trigger": "DETACH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "detach a partition"
+		},
+		{
+			"trigger": "DETACH PARTITION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "detach a partition"
+		},
+		{
+			"trigger": "DISABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "disable a trigger, rule or row security"
+		},
+		{
+			"trigger": "DISABLE ROW LEVEL SECURITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "ignore row security policies"
+		},
+		{
+			"trigger": "DISABLE RULE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "disable a rewrite rule"
+		},
+		{
+			"trigger": "DISABLE TRIGGER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "disable triggers of a table"
+		},
+		{
+			"trigger": "DROP COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "remove a column"
+		},
+		{
+			"trigger": "DROP CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "remove a constraint"
+		},
+		{
+			"trigger": "DROP DEFAULT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "remove the default of a column"
+		},
+		{
+			"trigger": "DROP EXPRESSION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "turn a generated column into a normal one"
+		},
+		{
+			"trigger": "DROP IDENTITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "remove the identity property"
+		},
+		{
+			"trigger": "DROP NOT NULL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "allow NULLs in a column"
+		},
+		{
+			"trigger": "ENABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "enable a trigger, rule or row security"
+		},
+		{
+			"trigger": "ENABLE ALWAYS TRIGGER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "trigger fires regardless of replication role"
+		},
+		{
+			"trigger": "ENABLE REPLICA TRIGGER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "trigger fires in replica mode only"
+		},
+		{
+			"trigger": "ENABLE ROW LEVEL SECURITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "apply row security policies"
+		},
+		{
+			"trigger": "ENABLE RULE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "enable a rewrite rule"
+		},
+		{
+			"trigger": "ENABLE TRIGGER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "enable triggers of a table"
+		},
+		{
+			"trigger": "ENFORCED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "constraint is checked"
+		},
+		{
+			"trigger": "EXCLUDE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "exclusion constraint"
+		},
+		{
+			"trigger": "EXCLUDE USING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "exclusion constraint of an index method"
+		},
+		{
+			"trigger": "EXCLUDING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "do not copy the property with LIKE"
+		},
+		{
+			"trigger": "EXPRESSION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "expression of a generated column"
+		},
+		{
+			"trigger": "EXTENDED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "compression and out-of-line storage"
+		},
+		{
+			"trigger": "EXTERNAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "out-of-line storage without compression"
+		},
+		{
+			"trigger": "FINALIZE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "finish a pending detach"
+		},
+		{
+			"trigger": "FOR VALUES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "bounds of a partition"
+		},
+		{
+			"trigger": "FOR VALUES FROM",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "bounds of a range partition"
+		},
+		{
+			"trigger": "FOR VALUES IN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "values of a list partition"
+		},
+		{
+			"trigger": "FOR VALUES WITH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "modulus and remainder of a hash partition"
+		},
+		{
+			"trigger": "FORCE ROW LEVEL SECURITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "apply policies to the owner too"
+		},
+		{
+			"trigger": "FOREIGN KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "values must exist in the referenced table"
+		},
+		{
+			"trigger": "GENERATED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "computed or identity column"
+		},
+		{
+			"trigger": "GENERATED ALWAYS AS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "computed column or identity"
+		},
+		{
+			"trigger": "GENERATED ALWAYS AS IDENTITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "identity column"
+		},
+		{
+			"trigger": "GENERATED BY DEFAULT AS IDENTITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "identity column accepting given values"
+		},
+		{
+			"trigger": "HASH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "partitioning by hash, or hash index"
+		},
+		{
+			"trigger": "INCLUDE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "non-key columns of an index or constraint"
+		},
+		{
+			"trigger": "INCLUDING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy the property with LIKE"
+		},
+		{
+			"trigger": "INCLUDING ALL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy all properties with LIKE"
+		},
+		{
+			"trigger": "INCLUDING COMMENTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy comments with LIKE"
+		},
+		{
+			"trigger": "INCLUDING COMPRESSION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy compression methods with LIKE"
+		},
+		{
+			"trigger": "INCLUDING CONSTRAINTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy check constraints with LIKE"
+		},
+		{
+			"trigger": "INCLUDING DEFAULTS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy default expressions with LIKE"
+		},
+		{
+			"trigger": "INCLUDING GENERATED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy generation expressions with LIKE"
+		},
+		{
+			"trigger": "INCLUDING IDENTITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy identity properties with LIKE"
+		},
+		{
+			"trigger": "INCLUDING INDEXES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy indexes and key constraints with LIKE"
+		},
+		{
+			"trigger": "INCLUDING STATISTICS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy extended statistics with LIKE"
+		},
+		{
+			"trigger": "INCLUDING STORAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "copy storage modes with LIKE"
+		},
+		{
+			"trigger": "INDEXES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "indexes, with LIKE"
+		},
+		{
+			"trigger": "INHERIT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "add a parent table, or inherit a constraint"
+		},
+		{
+			"trigger": "INHERITS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "parent tables to inherit columns from"
+		},
+		{
+			"trigger": "INITIALLY DEFERRED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "checked at commit by default"
+		},
+		{
+			"trigger": "INITIALLY IMMEDIATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "checked after each statement by default"
+		},
+		{
+			"trigger": "LIST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "partitioning by value lists"
+		},
+		{
+			"trigger": "LOCATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "directory of a tablespace"
+		},
+		{
+			"trigger": "LOGGED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "table with write-ahead logging"
+		},
+		{
+			"trigger": "MAIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "prefer compression over out-of-line storage"
+		},
+		{
+			"trigger": "MATCH",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "matching rule of a foreign key"
+		},
+		{
+			"trigger": "MATCH FULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "foreign key columns all NULL or all set"
+		},
+		{
+			"trigger": "MATCH PARTIAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "partial matching (not implemented)"
+		},
+		{
+			"trigger": "MATCH SIMPLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "foreign keys with NULLs are not checked"
+		},
+		{
+			"trigger": "MAXVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "upper unbounded partition bound or sequence maximum"
+		},
+		{
+			"trigger": "MERGE PARTITIONS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "merge several partitions into one"
+		},
+		{
+			"trigger": "MINVALUE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "lower unbounded partition bound or sequence minimum"
+		},
+		{
+			"trigger": "MODULUS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "modulus of a hash partition"
+		},
+		{
+			"trigger": "NO ACTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "fail if referencing rows remain"
+		},
+		{
+			"trigger": "NO FORCE ROW LEVEL SECURITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "owner bypasses the policies"
+		},
+		{
+			"trigger": "NO INHERIT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "constraint not inherited, or remove a parent"
+		},
+		{
+			"trigger": "NOT ENFORCED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "constraint is not checked"
+		},
+		{
+			"trigger": "NOT NULL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "column must not contain NULL"
+		},
+		{
+			"trigger": "NOT OF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "detach a table from its composite type"
+		},
+		{
+			"trigger": "NOT VALID",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "do not check existing rows"
+		},
+		{
+			"trigger": "NULLS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "sort position or distinctness of NULLs"
+		},
+		{
+			"trigger": "NULLS DISTINCT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NULLs are distinct in unique constraints"
+		},
+		{
+			"trigger": "NULLS NOT DISTINCT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "NULLs are equal in unique constraints"
+		},
+		{
+			"trigger": "OIDS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "object identifiers (obsolete)"
+		},
+		{
+			"trigger": "ON COMMIT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "fate of a temporary table at commit"
+		},
+		{
+			"trigger": "ON COMMIT DELETE ROWS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "empty the temporary table at commit"
+		},
+		{
+			"trigger": "ON COMMIT DROP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "drop the temporary table at commit"
+		},
+		{
+			"trigger": "ON COMMIT PRESERVE ROWS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "keep the rows at commit"
+		},
+		{
+			"trigger": "ON DELETE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "action when a referenced row is deleted"
+		},
+		{
+			"trigger": "ON UPDATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "action when a referenced key is changed"
+		},
+		{
+			"trigger": "OWNED BY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "owner role, or column owning a sequence"
+		},
+		{
+			"trigger": "OWNER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "owner of the object"
+		},
+		{
+			"trigger": "OWNER TO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "new owner of the object"
+		},
+		{
+			"trigger": "PARTIAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "MATCH PARTIAL"
+		},
+		{
+			"trigger": "PARTITION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "partition"
+		},
+		{
+			"trigger": "PARTITION OF",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "create a partition of a partitioned table"
+		},
+		{
+			"trigger": "PARTITIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "partitions to merge"
+		},
+		{
+			"trigger": "PERIOD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "period column of a temporal foreign key"
+		},
+		{
+			"trigger": "PLAIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "no compression, no out-of-line storage"
+		},
+		{
+			"trigger": "PRESERVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "keep rows of a temporary table"
+		},
+		{
+			"trigger": "PRIMARY KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "unique, not null identifier of rows"
+		},
+		{
+			"trigger": "RANGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "partitioning by ranges, or frame unit"
+		},
+		{
+			"trigger": "REMAINDER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "remainder of a hash partition"
+		},
+		{
+			"trigger": "RENAME",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rename an object or a part of it"
+		},
+		{
+			"trigger": "RENAME COLUMN",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rename a column"
+		},
+		{
+			"trigger": "RENAME CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "rename a constraint"
+		},
+		{
+			"trigger": "RENAME TO",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "new name of the object"
+		},
+		{
+			"trigger": "REPLICA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "replica identity, or firing in replica mode"
+		},
+		{
+			"trigger": "REPLICA IDENTITY",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "row identity written for logical replication"
+		},
+		{
+			"trigger": "ROW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "row level, or FOR EACH ROW"
+		},
+		{
+			"trigger": "ROW LEVEL SECURITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "row security of a table"
+		},
+		{
+			"trigger": "SECURITY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "row level security or SECURITY option"
+		},
+		{
+			"trigger": "SET ACCESS METHOD",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "change the table access method"
+		},
+		{
+			"trigger": "SET COMPRESSION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "compression method of a column"
+		},
+		{
+			"trigger": "SET DATA TYPE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "change the type of a column"
+		},
+		{
+			"trigger": "SET DEFAULT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "default value, also a referential action"
+		},
+		{
+			"trigger": "SET EXPRESSION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "change the expression of a generated column"
+		},
+		{
+			"trigger": "SET GENERATED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "change when identity values are generated"
+		},
+		{
+			"trigger": "SET LOGGED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "make an unlogged table logged"
+		},
+		{
+			"trigger": "SET NOT NULL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "forbid NULLs in a column"
+		},
+		{
+			"trigger": "SET NULL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "referential action setting the columns to NULL"
+		},
+		{
+			"trigger": "SET SCHEMA",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "move to another schema"
+		},
+		{
+			"trigger": "SET STATISTICS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "statistics target of a column"
+		},
+		{
+			"trigger": "SET STORAGE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "TOAST storage mode of a column"
+		},
+		{
+			"trigger": "SET TABLESPACE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "move to another tablespace"
+		},
+		{
+			"trigger": "SET UNLOGGED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "make a table unlogged"
+		},
+		{
+			"trigger": "SET WITHOUT CLUSTER",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "remove the clustering index"
+		},
+		{
+			"trigger": "SET WITHOUT OIDS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "compatibility form without effect"
+		},
+		{
+			"trigger": "SIMPLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "MATCH SIMPLE"
+		},
+		{
+			"trigger": "SPLIT PARTITION",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "split a partition into several ones"
+		},
+		{
+			"trigger": "STORAGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "TOAST storage mode or storage options"
+		},
+		{
+			"trigger": "STORED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "generated value stored on disk"
+		},
+		{
+			"trigger": "USING INDEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "use an existing index"
+		},
+		{
+			"trigger": "USING INDEX TABLESPACE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "tablespace of constraint indexes"
+		},
+		{
+			"trigger": "VALID",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "password expiry (VALID UNTIL) or constraint validity"
+		},
+		{
+			"trigger": "VALIDATE",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "validate a constraint"
+		},
+		{
+			"trigger": "VALIDATE CONSTRAINT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "check an unvalidated constraint"
+		},
+		{
+			"trigger": "VIRTUAL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "generated value computed when read"
+		},
+		{
+			"trigger": "WHERE CURRENT",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "restrict to the current row"
+		},
+		{
+			"trigger": "WITH CASCADED CHECK OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "check the view and its base views"
+		},
+		{
+			"trigger": "WITH DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "fill the materialized view immediately"
+		},
+		{
+			"trigger": "WITH LOCAL CHECK OPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "check the view only"
+		},
+		{
+			"trigger": "WITH NO DATA",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "create the object without data"
+		},
+		{
+			"trigger": "WITHOUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "without an option"
+		},
+		{
+			"trigger": "WITHOUT OVERLAPS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "temporal primary key or unique constraint"
+		}
+	]
+}

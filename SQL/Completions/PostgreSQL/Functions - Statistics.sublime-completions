@@ -1,0 +1,202 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "pg_stat_clear_snapshot",
+			"contents": "pg_stat_clear_snapshot()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "discard the statistics snapshot"
+		},
+		{
+			"trigger": "pg_stat_get_activity",
+			"contents": "pg_stat_get_activity(${1:pid})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "statistics",
+			"details": "information about active backends"
+		},
+		{
+			"trigger": "pg_stat_get_backend_activity",
+			"contents": "pg_stat_get_backend_activity(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "current query of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_activity_start",
+			"contents": "pg_stat_get_backend_activity_start(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "start of the current query"
+		},
+		{
+			"trigger": "pg_stat_get_backend_client_addr",
+			"contents": "pg_stat_get_backend_client_addr(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "client address of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_client_port",
+			"contents": "pg_stat_get_backend_client_port(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "client port of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_dbid",
+			"contents": "pg_stat_get_backend_dbid(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "database OID of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_idset",
+			"contents": "pg_stat_get_backend_idset()$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "statistics",
+			"details": "IDs of active backends"
+		},
+		{
+			"trigger": "pg_stat_get_backend_io",
+			"contents": "pg_stat_get_backend_io(${1:pid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "I/O statistics of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_pid",
+			"contents": "pg_stat_get_backend_pid(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "process ID of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_start",
+			"contents": "pg_stat_get_backend_start(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "start time of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_subxact",
+			"contents": "pg_stat_get_backend_subxact(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "subtransaction information"
+		},
+		{
+			"trigger": "pg_stat_get_backend_userid",
+			"contents": "pg_stat_get_backend_userid(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "user OID of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_wait_event",
+			"contents": "pg_stat_get_backend_wait_event(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "wait event of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_wait_event_type",
+			"contents": "pg_stat_get_backend_wait_event_type(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "wait event type of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_wal",
+			"contents": "pg_stat_get_backend_wal(${1:pid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "WAL statistics of a backend"
+		},
+		{
+			"trigger": "pg_stat_get_backend_xact_start",
+			"contents": "pg_stat_get_backend_xact_start(${1:backend id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "start of the current transaction"
+		},
+		{
+			"trigger": "pg_stat_get_snapshot_timestamp",
+			"contents": "pg_stat_get_snapshot_timestamp()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "time of the current statistics snapshot"
+		},
+		{
+			"trigger": "pg_stat_get_xact_blocks_fetched",
+			"contents": "pg_stat_get_xact_blocks_fetched(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "blocks fetched in the transaction"
+		},
+		{
+			"trigger": "pg_stat_get_xact_blocks_hit",
+			"contents": "pg_stat_get_xact_blocks_hit(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "blocks found in cache in the transaction"
+		},
+		{
+			"trigger": "pg_stat_reset",
+			"contents": "pg_stat_reset()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "reset counters of the current database"
+		},
+		{
+			"trigger": "pg_stat_reset_backend_stats",
+			"contents": "pg_stat_reset_backend_stats(${1:pid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "reset statistics of a backend"
+		},
+		{
+			"trigger": "pg_stat_reset_replication_slot",
+			"contents": "pg_stat_reset_replication_slot(${1:slot name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "reset statistics of a slot"
+		},
+		{
+			"trigger": "pg_stat_reset_shared",
+			"contents": "pg_stat_reset_shared()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "reset cluster wide counters ['bgwriter', 'io', ...]"
+		},
+		{
+			"trigger": "pg_stat_reset_single_function_counters",
+			"contents": "pg_stat_reset_single_function_counters(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "reset counters of a function"
+		},
+		{
+			"trigger": "pg_stat_reset_single_table_counters",
+			"contents": "pg_stat_reset_single_table_counters(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "reset counters of a table or index"
+		},
+		{
+			"trigger": "pg_stat_reset_slru",
+			"contents": "pg_stat_reset_slru()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "reset SLRU cache counters [target]"
+		},
+		{
+			"trigger": "pg_stat_reset_subscription_stats",
+			"contents": "pg_stat_reset_subscription_stats(${1:oid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "statistics",
+			"details": "reset statistics of a subscription"
+		}
+	]
+}

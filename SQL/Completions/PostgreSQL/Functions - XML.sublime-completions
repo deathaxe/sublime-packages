@@ -1,0 +1,230 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "cursor_to_xml",
+			"contents": "cursor_to_xml(${1:cursor}, ${2:count}, ${3:nulls}, ${4:tableforest}, ${5:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "rows of a cursor as XML"
+		},
+		{
+			"trigger": "cursor_to_xmlschema",
+			"contents": "cursor_to_xmlschema(${1:cursor}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "XML Schema of a cursor"
+		},
+		{
+			"trigger": "database_to_xml",
+			"contents": "database_to_xml(${1:nulls}, ${2:tableforest}, ${3:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "whole database as XML"
+		},
+		{
+			"trigger": "database_to_xml_and_xmlschema",
+			"contents": "database_to_xml_and_xmlschema(${1:nulls}, ${2:tableforest}, ${3:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "database data and XML Schema"
+		},
+		{
+			"trigger": "database_to_xmlschema",
+			"contents": "database_to_xmlschema(${1:nulls}, ${2:tableforest}, ${3:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "XML Schema of the database"
+		},
+		{
+			"trigger": "query_to_xml",
+			"contents": "query_to_xml(${1:query}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "query result as XML"
+		},
+		{
+			"trigger": "query_to_xml_and_xmlschema",
+			"contents": "query_to_xml_and_xmlschema(${1:query}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "query result as XML with schema"
+		},
+		{
+			"trigger": "query_to_xmlschema",
+			"contents": "query_to_xmlschema(${1:query}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "XML Schema of a query result"
+		},
+		{
+			"trigger": "schema_to_xml",
+			"contents": "schema_to_xml(${1:schema}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "all tables of a schema as XML"
+		},
+		{
+			"trigger": "schema_to_xml_and_xmlschema",
+			"contents": "schema_to_xml_and_xmlschema(${1:schema}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "schema data and XML Schema"
+		},
+		{
+			"trigger": "schema_to_xmlschema",
+			"contents": "schema_to_xmlschema(${1:schema}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "XML Schema of a schema"
+		},
+		{
+			"trigger": "table_to_xml",
+			"contents": "table_to_xml(${1:table}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "table content as XML"
+		},
+		{
+			"trigger": "table_to_xml_and_xmlschema",
+			"contents": "table_to_xml_and_xmlschema(${1:table}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "table as XML with its schema"
+		},
+		{
+			"trigger": "table_to_xmlschema",
+			"contents": "table_to_xmlschema(${1:table}, ${2:nulls}, ${3:tableforest}, ${4:target namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "XML Schema of a table"
+		},
+		{
+			"trigger": "xml_is_well_formed",
+			"contents": "xml_is_well_formed(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "whether the text is well formed XML"
+		},
+		{
+			"trigger": "xml_is_well_formed_content",
+			"contents": "xml_is_well_formed_content(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "whether the text is well formed XML content"
+		},
+		{
+			"trigger": "xml_is_well_formed_document",
+			"contents": "xml_is_well_formed_document(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "whether the text is a well formed document"
+		},
+		{
+			"trigger": "XMLATTRIBUTES",
+			"contents": "XMLATTRIBUTES(${1:value} AS ${2:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "attributes of xmlelement"
+		},
+		{
+			"trigger": "xmlcomment",
+			"contents": "xmlcomment(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "XML comment"
+		},
+		{
+			"trigger": "xmlconcat",
+			"contents": "xmlconcat(${1:xml}, ${2:xml})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "concatenate XML values"
+		},
+		{
+			"trigger": "xmlelement",
+			"contents": "xmlelement(NAME ${1:name}, XMLATTRIBUTES(${2:value} AS ${3:attribute}), ${4:content})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "XML element with attributes and content"
+		},
+		{
+			"trigger": "xmlexists",
+			"contents": "XMLEXISTS(${1:'xpath'} PASSING BY VALUE ${2:xml})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "whether the XPath matches the passed document"
+		},
+		{
+			"trigger": "xmlforest",
+			"contents": "xmlforest(${1:content} AS ${2:name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "sequence of XML elements, one per argument"
+		},
+		{
+			"trigger": "XMLNAMESPACES",
+			"contents": "XMLNAMESPACES('${1:uri}' AS ${2:prefix})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "namespace declarations of XMLTABLE"
+		},
+		{
+			"trigger": "xmlparse",
+			"contents": "XMLPARSE(${1:DOCUMENT} ${2:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "parse DOCUMENT or CONTENT text into xml"
+		},
+		{
+			"trigger": "xmlpi",
+			"contents": "xmlpi(NAME ${1:target}, ${2:content})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "XML processing instruction"
+		},
+		{
+			"trigger": "xmlroot",
+			"contents": "xmlroot(${1:xml}, VERSION ${2:'1.0'}, STANDALONE ${3:YES})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "change the XML declaration of the root"
+		},
+		{
+			"trigger": "xmlserialize",
+			"contents": "XMLSERIALIZE(${1:CONTENT} ${2:xml} AS ${3:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "xml as character string [INDENT]"
+		},
+		{
+			"trigger": "xmltable",
+			"contents": "XMLTABLE('${1:/rows/row}' PASSING ${2:document} COLUMNS\n\t${3:name} ${4:text} PATH '${5:name}'\n)$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "xml",
+			"details": "relational view of XML data for FROM"
+		},
+		{
+			"trigger": "xmltext",
+			"contents": "xmltext(${1:text})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "XML value with a single text node"
+		},
+		{
+			"trigger": "xpath",
+			"contents": "xpath(${1:xpath}, ${2:xml})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "nodes matched by XPath 1.0 as xml[] [, namespaces]"
+		},
+		{
+			"trigger": "xpath_exists",
+			"contents": "xpath_exists(${1:xpath}, ${2:xml})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml",
+			"details": "whether XPath matches anything [, namespaces]"
+		}
+	]
+}

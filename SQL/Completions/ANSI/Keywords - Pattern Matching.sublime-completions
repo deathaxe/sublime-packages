@@ -1,0 +1,186 @@
+{
+	"scope": "source.sql.ansi - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.ansi & (meta.group.match-recognize | meta.statement.select meta.group) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACYCLIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Paths without repeated vertex"
+		},
+		{
+			"trigger": "AFTER MATCH SKIP PAST LAST ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Continue behind the match (default)"
+		},
+		{
+			"trigger": "AFTER MATCH SKIP TO FIRST",
+			"contents": "AFTER MATCH SKIP TO FIRST ${1:variable}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Continue at the first row of a variable"
+		},
+		{
+			"trigger": "AFTER MATCH SKIP TO LAST",
+			"contents": "AFTER MATCH SKIP TO LAST ${1:variable}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Continue at the last row of a variable"
+		},
+		{
+			"trigger": "AFTER MATCH SKIP TO NEXT ROW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Continue at the second row of the match"
+		},
+		{
+			"trigger": "ALL ROWS PER MATCH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "All rows of each match"
+		},
+		{
+			"trigger": "ALL SHORTEST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All shortest paths"
+		},
+		{
+			"trigger": "ANY SHORTEST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Any one of the shortest paths"
+		},
+		{
+			"trigger": "DEFINE",
+			"contents": "DEFINE ${1:A} AS ${2:condition}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Conditions of the pattern variables"
+		},
+		{
+			"trigger": "FINAL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Value over the whole match"
+		},
+		{
+			"trigger": "INITIAL",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Pattern must match at the first row"
+		},
+		{
+			"trigger": "KEEP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Path search prefix for all patterns"
+		},
+		{
+			"trigger": "MATCHES",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "EMPTY MATCHES"
+		},
+		{
+			"trigger": "MEASURES",
+			"contents": "MEASURES ${1:expression} AS ${2:name}$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Columns computed per match"
+		},
+		{
+			"trigger": "OMIT EMPTY MATCHES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Leave out empty matches"
+		},
+		{
+			"trigger": "ONE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ONE ROW PER MATCH"
+		},
+		{
+			"trigger": "ONE ROW PER MATCH",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "One result row for each match (default)"
+		},
+		{
+			"trigger": "ONE ROW PER STEP",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "One result row for each step of a path"
+		},
+		{
+			"trigger": "ONE ROW PER VERTEX",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "One result row for each vertex of a match"
+		},
+		{
+			"trigger": "PAST",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "SKIP PAST LAST ROW"
+		},
+		{
+			"trigger": "PATHS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Path pattern prefix"
+		},
+		{
+			"trigger": "PATTERN",
+			"contents": "PATTERN (${1:A B+})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Regular expression over row pattern variables"
+		},
+		{
+			"trigger": "PER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ROWS PER MATCH"
+		},
+		{
+			"trigger": "ROW",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ONE ROW PER MATCH"
+		},
+		{
+			"trigger": "RUNNING",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Value up to the current row"
+		},
+		{
+			"trigger": "SEEK",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Search the pattern through the frame"
+		},
+		{
+			"trigger": "SHORTEST",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Shortest paths"
+		},
+		{
+			"trigger": "SHOW",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "SHOW EMPTY MATCHES"
+		},
+		{
+			"trigger": "SHOW EMPTY MATCHES",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Report empty matches"
+		},
+		{
+			"trigger": "STEP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "ONE ROW PER STEP"
+		},
+		{
+			"trigger": "SUBSET",
+			"contents": "SUBSET ${1:U} = (${2:A, B})$0",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Union of pattern variables"
+		},
+		{
+			"trigger": "TRAIL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Paths without repeated edge"
+		},
+		{
+			"trigger": "UNMATCHED",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "WITH UNMATCHED ROWS"
+		},
+		{
+			"trigger": "WALK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Any path"
+		},
+		{
+			"trigger": "WITH UNMATCHED ROWS",
+			"kind": ["keyword", "c", "Clause"],
+			"details": "Report rows belonging to no match"
+		}
+	]
+}

@@ -1,0 +1,118 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "bit_count",
+			"contents": "bit_count(${1:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "number of set bits of a bytea or bit string"
+		},
+		{
+			"trigger": "convert",
+			"contents": "convert(${1:bytes}, ${2:source encoding}, ${3:destination encoding})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "convert text bytes between encodings"
+		},
+		{
+			"trigger": "convert_from",
+			"contents": "convert_from(${1:bytes}, ${2:source encoding})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "bytes of an encoding as text in the database encoding"
+		},
+		{
+			"trigger": "convert_to",
+			"contents": "convert_to(${1:string}, ${2:destination encoding})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "text as bytes of an encoding"
+		},
+		{
+			"trigger": "crc32",
+			"contents": "crc32(${1:bytes})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "CRC-32 checksum as bigint"
+		},
+		{
+			"trigger": "crc32c",
+			"contents": "crc32c(${1:bytes})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "CRC-32C checksum as bigint"
+		},
+		{
+			"trigger": "decode",
+			"contents": "decode(${1:string}, ${2:format})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "bytes from base32hex, base64, base64url, escape or hex text"
+		},
+		{
+			"trigger": "encode",
+			"contents": "encode(${1:bytes}, ${2:format})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "bytes as text in base32hex, base64, base64url, escape or hex"
+		},
+		{
+			"trigger": "get_bit",
+			"contents": "get_bit(${1:bytes}, ${2:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "n-th bit (0 based)"
+		},
+		{
+			"trigger": "get_byte",
+			"contents": "get_byte(${1:bytes}, ${2:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "n-th byte (0 based) as integer"
+		},
+		{
+			"trigger": "set_bit",
+			"contents": "set_bit(${1:bytes}, ${2:n}, ${3:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "bytea or bit string with the n-th bit replaced"
+		},
+		{
+			"trigger": "set_byte",
+			"contents": "set_byte(${1:bytes}, ${2:n}, ${3:value})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "bytea with the n-th byte replaced"
+		},
+		{
+			"trigger": "sha224",
+			"contents": "sha224(${1:bytes})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "SHA-224 digest as bytea"
+		},
+		{
+			"trigger": "sha256",
+			"contents": "sha256(${1:bytes})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "SHA-256 digest as bytea"
+		},
+		{
+			"trigger": "sha384",
+			"contents": "sha384(${1:bytes})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "SHA-384 digest as bytea"
+		},
+		{
+			"trigger": "sha512",
+			"contents": "sha512(${1:bytes})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "binary",
+			"details": "SHA-512 digest as bytea"
+		}
+	]
+}

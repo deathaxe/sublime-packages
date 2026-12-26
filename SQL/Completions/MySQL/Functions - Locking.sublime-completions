@@ -1,0 +1,68 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "GET_LOCK",
+			"contents": "GET_LOCK(${1:str}, ${2:timeout})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "locking",
+			"details": "Acquire a named lock; 1 on success, 0 on timeout"
+		},
+		{
+			"trigger": "IS_FREE_LOCK",
+			"contents": "IS_FREE_LOCK(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "locking",
+			"details": "1 if the named lock is free"
+		},
+		{
+			"trigger": "IS_USED_LOCK",
+			"contents": "IS_USED_LOCK(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "locking",
+			"details": "Connection id holding the named lock"
+		},
+		{
+			"trigger": "RELEASE_ALL_LOCKS",
+			"contents": "RELEASE_ALL_LOCKS()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "locking",
+			"details": "Release all named locks of the session"
+		},
+		{
+			"trigger": "RELEASE_LOCK",
+			"contents": "RELEASE_LOCK(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "locking",
+			"details": "Release a named lock"
+		},
+		{
+			"trigger": "service_get_read_locks",
+			"contents": "service_get_read_locks(${1:namespace}, ${2:lock_name}, ${3:timeout})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Acquire shared locks of the locking service"
+		},
+		{
+			"trigger": "service_get_write_locks",
+			"contents": "service_get_write_locks(${1:namespace}, ${2:lock_name}, ${3:timeout})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Acquire exclusive locks of the locking service"
+		},
+		{
+			"trigger": "service_release_locks",
+			"contents": "service_release_locks(${1:namespace})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "component",
+			"details": "Release locks of the locking service"
+		},
+		{
+			"trigger": "SLEEP",
+			"contents": "SLEEP(${1:duration})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "locking",
+			"details": "Pause for seconds"
+		}
+	]
+}

@@ -1,0 +1,16 @@
+<snippet>
+	<content><![CDATA[SET XACT_ABORT ON;
+BEGIN TRY
+	BEGIN TRANSACTION;
+	$0
+	COMMIT TRANSACTION;
+END TRY
+BEGIN CATCH
+	IF @@TRANCOUNT > 0
+		ROLLBACK TRANSACTION;
+	THROW;
+END CATCH;]]></content>
+	<tabTrigger>trx</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Transaction with error handling</description>
+</snippet>

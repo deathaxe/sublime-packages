@@ -1,0 +1,271 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "APP_NAME",
+			"contents": "APP_NAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "application name of the session"
+		},
+		{
+			"trigger": "ASSEMBLYPROPERTY",
+			"contents": "ASSEMBLYPROPERTY(${1:assembly_name}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of an assembly"
+		},
+		{
+			"trigger": "COL_LENGTH",
+			"contents": "COL_LENGTH(${1:table}, ${2:column})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "defined length of a column in bytes"
+		},
+		{
+			"trigger": "COL_NAME",
+			"contents": "COL_NAME(${1:table_id}, ${2:column_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "name of a column"
+		},
+		{
+			"trigger": "COLUMNPROPERTY",
+			"contents": "COLUMNPROPERTY(${1:object_id}, ${2:column}, ${3:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of a column or parameter"
+		},
+		{
+			"trigger": "DATABASE_PRINCIPAL_ID",
+			"contents": "DATABASE_PRINCIPAL_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "id of a database principal ([name])"
+		},
+		{
+			"trigger": "DATABASEPROPERTYEX",
+			"contents": "DATABASEPROPERTYEX(${1:database}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "setting of a database"
+		},
+		{
+			"trigger": "DB_ID",
+			"contents": "DB_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "id of a database ([name])"
+		},
+		{
+			"trigger": "DB_NAME",
+			"contents": "DB_NAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "name of a database ([id])"
+		},
+		{
+			"trigger": "FILE_ID",
+			"contents": "FILE_ID(${1:file_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "id of a database file (deprecated)"
+		},
+		{
+			"trigger": "FILE_IDEX",
+			"contents": "FILE_IDEX(${1:file_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "id of a database file"
+		},
+		{
+			"trigger": "FILE_NAME",
+			"contents": "FILE_NAME(${1:file_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "logical name of a file"
+		},
+		{
+			"trigger": "FILEGROUP_ID",
+			"contents": "FILEGROUP_ID(${1:filegroup_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "id of a filegroup"
+		},
+		{
+			"trigger": "FILEGROUP_NAME",
+			"contents": "FILEGROUP_NAME(${1:filegroup_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "name of a filegroup"
+		},
+		{
+			"trigger": "FILEGROUPPROPERTY",
+			"contents": "FILEGROUPPROPERTY(${1:filegroup_name}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of a filegroup"
+		},
+		{
+			"trigger": "FILEPROPERTY",
+			"contents": "FILEPROPERTY(${1:file_name}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of a file"
+		},
+		{
+			"trigger": "FILEPROPERTYEX",
+			"contents": "FILEPROPERTYEX(${1:file_name}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of a file (Azure)"
+		},
+		{
+			"trigger": "FULLTEXTCATALOGPROPERTY",
+			"contents": "FULLTEXTCATALOGPROPERTY(${1:catalog}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of a full-text catalog"
+		},
+		{
+			"trigger": "FULLTEXTSERVICEPROPERTY",
+			"contents": "FULLTEXTSERVICEPROPERTY(${1:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of the full-text engine"
+		},
+		{
+			"trigger": "INDEX_COL",
+			"contents": "INDEX_COL(${1:table_or_view}, ${2:index_id}, ${3:key_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "name of an index column"
+		},
+		{
+			"trigger": "INDEXKEY_PROPERTY",
+			"contents": "INDEXKEY_PROPERTY(${1:object_id}, ${2:index_id}, ${3:key_id}, ${4:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of an index key"
+		},
+		{
+			"trigger": "INDEXPROPERTY",
+			"contents": "INDEXPROPERTY(${1:object_id}, ${2:index_name}, ${3:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of an index or statistics"
+		},
+		{
+			"trigger": "OBJECT_DEFINITION",
+			"contents": "OBJECT_DEFINITION(${1:object_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "source text of a module"
+		},
+		{
+			"trigger": "OBJECT_ID",
+			"contents": "OBJECT_ID(${1:'object_name'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "id of a schema scoped object ([, type])"
+		},
+		{
+			"trigger": "OBJECT_NAME",
+			"contents": "OBJECT_NAME(${1:object_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "name of an object ([, database_id])"
+		},
+		{
+			"trigger": "OBJECT_SCHEMA_NAME",
+			"contents": "OBJECT_SCHEMA_NAME(${1:object_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "schema name of an object ([, database_id])"
+		},
+		{
+			"trigger": "OBJECTPROPERTY",
+			"contents": "OBJECTPROPERTY(${1:object_id}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of a schema scoped object"
+		},
+		{
+			"trigger": "OBJECTPROPERTYEX",
+			"contents": "OBJECTPROPERTYEX(${1:object_id}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "extended property of an object"
+		},
+		{
+			"trigger": "ORIGINAL_DB_NAME",
+			"contents": "ORIGINAL_DB_NAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "database given in the connection"
+		},
+		{
+			"trigger": "PARSENAME",
+			"contents": "PARSENAME(${1:'object_name'}, ${2:part})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "part of a qualified name"
+		},
+		{
+			"trigger": "SCHEMA_ID",
+			"contents": "SCHEMA_ID()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "id of a schema ([name])"
+		},
+		{
+			"trigger": "SCHEMA_NAME",
+			"contents": "SCHEMA_NAME()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "name of a schema ([id])"
+		},
+		{
+			"trigger": "SERVERPROPERTY",
+			"contents": "SERVERPROPERTY(${1:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of the instance"
+		},
+		{
+			"trigger": "STATS_DATE",
+			"contents": "STATS_DATE(${1:object_id}, ${2:stats_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "date of the last statistics update"
+		},
+		{
+			"trigger": "TYPE_ID",
+			"contents": "TYPE_ID(${1:type_name})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "id of a data type"
+		},
+		{
+			"trigger": "TYPE_NAME",
+			"contents": "TYPE_NAME(${1:type_id})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "name of a data type"
+		},
+		{
+			"trigger": "TYPEPROPERTY",
+			"contents": "TYPEPROPERTY(${1:type}, ${2:property})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "property of a data type"
+		},
+		{
+			"trigger": "VERSION",
+			"contents": "VERSION()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "metadata",
+			"details": "database engine version (Synapse)"
+		}
+	]
+}

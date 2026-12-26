@@ -1,0 +1,40 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ARRAY_MAX_CARDINALITY",
+			"contents": "ARRAY_MAX_CARDINALITY(${1:array})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Maximum number of elements of an array type"
+		},
+		{
+			"trigger": "CARDINALITY",
+			"contents": "CARDINALITY(${1:collection})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Number of elements of a collection"
+		},
+		{
+			"trigger": "ELEMENT",
+			"contents": "ELEMENT(${1:multiset})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "The only element of a one element multiset"
+		},
+		{
+			"trigger": "SET",
+			"contents": "SET(${1:multiset})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Multiset without duplicates"
+		},
+		{
+			"trigger": "TRIM_ARRAY",
+			"contents": "TRIM_ARRAY(${1:array}, ${2:n})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "collection",
+			"details": "Array without its last n elements"
+		}
+	]
+}

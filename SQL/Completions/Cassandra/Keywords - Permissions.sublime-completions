@@ -1,0 +1,92 @@
+{
+	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.grant | meta.statement.revoke | meta.statement.list) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ALL FUNCTIONS",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "All user-defined functions and aggregates"
+		},
+		{
+			"trigger": "ALL FUNCTIONS IN KEYSPACE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Functions and aggregates of one keyspace"
+		},
+		{
+			"trigger": "ALL KEYSPACES",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "All keyspaces and their tables"
+		},
+		{
+			"trigger": "ALL MBEANS",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "All JMX MBeans"
+		},
+		{
+			"trigger": "ALL PERMISSIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "All permissions applicable to the resource"
+		},
+		{
+			"trigger": "ALL ROLES",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "All roles"
+		},
+		{
+			"trigger": "ALL TABLES IN KEYSPACE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "All tables of one keyspace"
+		},
+		{
+			"trigger": "AUTHORIZE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Permission to GRANT and REVOKE permissions"
+		},
+		{
+			"trigger": "EXECUTE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Permission to call functions or MBean operations"
+		},
+		{
+			"trigger": "MBEAN",
+			"contents": "MBEAN '${1:object_name}'$0",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "One JMX MBean by its object name"
+		},
+		{
+			"trigger": "MBEANS",
+			"contents": "MBEANS '${1:pattern}'$0",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "MBeans matching a wildcard pattern"
+		},
+		{
+			"trigger": "MODIFY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Permission to INSERT, UPDATE, DELETE and TRUNCATE"
+		},
+		{
+			"trigger": "NORECURSIVE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Only directly granted roles and permissions"
+		},
+		{
+			"trigger": "PERMISSION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Optional word after a single permission"
+		},
+		{
+			"trigger": "PERMISSIONS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Optional word after ALL"
+		},
+		{
+			"trigger": "SELECT_MASKED",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Permission to restrict queries by masked columns"
+		},
+		{
+			"trigger": "UNMASK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Permission to see the clear values of masked columns"
+		}
+	]
+}

@@ -1,0 +1,68 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CAST",
+			"contents": "CAST(${1:expression} AS ${2:type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "Value converted to a data type"
+		},
+		{
+			"trigger": "COALESCE",
+			"contents": "COALESCE(${1:value}, ${2:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "First argument which is not NULL"
+		},
+		{
+			"trigger": "DEREF",
+			"contents": "DEREF(${1:reference})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "Row referenced by a reference value"
+		},
+		{
+			"trigger": "EXISTS",
+			"contents": "EXISTS (${1:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "predicate",
+			"details": "Whether a subquery returns rows"
+		},
+		{
+			"trigger": "GREATEST",
+			"contents": "GREATEST(${1:value}, ${2:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "Largest of the arguments"
+		},
+		{
+			"trigger": "LEAST",
+			"contents": "LEAST(${1:value}, ${2:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "Smallest of the arguments"
+		},
+		{
+			"trigger": "NULLIF",
+			"contents": "NULLIF(${1:value}, ${2:other})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conditional",
+			"details": "NULL if both are equal, else the first"
+		},
+		{
+			"trigger": "TREAT",
+			"contents": "TREAT(${1:value} AS ${2:subtype})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "conversion",
+			"details": "Value regarded as a subtype"
+		},
+		{
+			"trigger": "UNIQUE",
+			"contents": "UNIQUE (${1:query})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "predicate",
+			"details": "Whether a subquery returns no duplicate rows"
+		}
+	]
+}

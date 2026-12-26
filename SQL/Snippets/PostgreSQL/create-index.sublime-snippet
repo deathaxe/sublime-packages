@@ -1,0 +1,7 @@
+<snippet>
+	<content><![CDATA[CREATE INDEX ${1:CONCURRENTLY }${2:name}
+	ON ${3:table} USING ${4:btree} (${5:column});$0]]></content>
+	<tabTrigger>cindex</tabTrigger>
+	<scope>source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Index on columns</description>
+</snippet>

@@ -1,0 +1,146 @@
+{
+	"scope": "source.sql.cql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.cql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.grant | meta.statement.revoke | meta.statement.list | meta.function-call.arguments | meta.group) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ASCII",
+			"kind": ["type", "t", "Data Type"],
+			"details": "US-ASCII string"
+		},
+		{
+			"trigger": "BIGINT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "64-bit signed integer"
+		},
+		{
+			"trigger": "BLOB",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Arbitrary bytes"
+		},
+		{
+			"trigger": "BOOLEAN",
+			"kind": ["type", "t", "Data Type"],
+			"details": "true or false"
+		},
+		{
+			"trigger": "COUNTER",
+			"kind": ["type", "t", "Data Type"],
+			"details": "64-bit counter, incremented and decremented only"
+		},
+		{
+			"trigger": "DATE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Date without time"
+		},
+		{
+			"trigger": "DECIMAL",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Variable-precision decimal"
+		},
+		{
+			"trigger": "DOUBLE",
+			"kind": ["type", "t", "Data Type"],
+			"details": "64-bit floating point"
+		},
+		{
+			"trigger": "DURATION",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Months, days and nanoseconds, e.g. 1y2mo3d4h"
+		},
+		{
+			"trigger": "FLOAT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "32-bit floating point"
+		},
+		{
+			"trigger": "FROZEN",
+			"contents": "FROZEN<${1:type}>$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Serialize a collection, tuple or UDT as one value"
+		},
+		{
+			"trigger": "INET",
+			"kind": ["type", "t", "Data Type"],
+			"details": "IPv4 or IPv6 address"
+		},
+		{
+			"trigger": "INT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "32-bit signed integer"
+		},
+		{
+			"trigger": "LIST",
+			"contents": "LIST<${1:type}>$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Ordered collection with duplicates"
+		},
+		{
+			"trigger": "MAP",
+			"contents": "MAP<${1:key_type}, ${2:value_type}>$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Sorted collection of key-value pairs"
+		},
+		{
+			"trigger": "SET",
+			"contents": "SET<${1:type}>$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Sorted collection of unique values"
+		},
+		{
+			"trigger": "SMALLINT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "16-bit signed integer"
+		},
+		{
+			"trigger": "TEXT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "UTF-8 string"
+		},
+		{
+			"trigger": "TIME",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Time of day with nanoseconds"
+		},
+		{
+			"trigger": "TIMESTAMP",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Date and time with milliseconds"
+		},
+		{
+			"trigger": "TIMEUUID",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Version 1 UUID, ordered by time"
+		},
+		{
+			"trigger": "TINYINT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "8-bit signed integer"
+		},
+		{
+			"trigger": "TUPLE",
+			"contents": "TUPLE<${1:type}, ${2:type}>$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Fixed sequence of typed fields"
+		},
+		{
+			"trigger": "UUID",
+			"kind": ["type", "t", "Data Type"],
+			"details": "UUID of any version"
+		},
+		{
+			"trigger": "VARCHAR",
+			"kind": ["type", "t", "Data Type"],
+			"details": "UTF-8 string, synonym of TEXT"
+		},
+		{
+			"trigger": "VARINT",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Arbitrary-precision integer"
+		},
+		{
+			"trigger": "VECTOR",
+			"contents": "VECTOR<${1:FLOAT}, ${2:dimension}>$0",
+			"kind": ["type", "t", "Data Type"],
+			"details": "Fixed length vector of floats (5.0)"
+		}
+	]
+}

@@ -1,0 +1,705 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.add | meta.statement.open | meta.statement.close | meta.statement.backup | meta.statement.restore) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "ACTIVE FOR BEGIN_DIALOG",
+			"kind": ["variable", "o", "Option"],
+			"details": "certificate usable to start dialogs"
+		},
+		{
+			"trigger": "ADD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a member, predicate or protection"
+		},
+		{
+			"trigger": "ADD BLOCK PREDICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "predicate blocking writes"
+		},
+		{
+			"trigger": "ADD COUNTER SIGNATURE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "countersign a module"
+		},
+		{
+			"trigger": "ADD FILTER PREDICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "predicate filtering rows"
+		},
+		{
+			"trigger": "ADD MEMBER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "add a principal to a role"
+		},
+		{
+			"trigger": "AFTER INSERT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "block predicate after inserts"
+		},
+		{
+			"trigger": "AFTER UPDATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "block predicate after updates"
+		},
+		{
+			"trigger": "ALLOW_ENCRYPTED_VALUE_MODIFICATIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "suppress cryptographic metadata checks"
+		},
+		{
+			"trigger": "APPLICATION_LOG",
+			"kind": ["variable", "o", "Option"],
+			"details": "write audit to the Windows application log"
+		},
+		{
+			"trigger": "APPLICATION_ROLE_CHANGE_PASSWORD_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "password changed of an application role"
+		},
+		{
+			"trigger": "ASYMMETRIC",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "asymmetric key"
+		},
+		{
+			"trigger": "AUDIT_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "audit created, changed or dropped"
+		},
+		{
+			"trigger": "AUDIT_GUID",
+			"kind": ["variable", "o", "Option"],
+			"details": "GUID of an audit for mirrored servers"
+		},
+		{
+			"trigger": "BACKUP_RESTORE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "backup or restore commands"
+		},
+		{
+			"trigger": "BATCH_COMPLETED_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "a batch completed"
+		},
+		{
+			"trigger": "BATCH_STARTED_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "a batch started"
+		},
+		{
+			"trigger": "BEFORE DELETE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "block predicate before deletes"
+		},
+		{
+			"trigger": "BEFORE UPDATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "block predicate before updates"
+		},
+		{
+			"trigger": "BINARY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "certificate from binary data"
+		},
+		{
+			"trigger": "BLOCK PREDICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "predicate blocking writes"
+		},
+		{
+			"trigger": "BROKER_LOGIN_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Service Broker transport security messages"
+		},
+		{
+			"trigger": "BY ASYMMETRIC KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "protect or sign with an asymmetric key"
+		},
+		{
+			"trigger": "BY CERTIFICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "protect or sign with a certificate"
+		},
+		{
+			"trigger": "BY PASSWORD",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "protect or sign with a password"
+		},
+		{
+			"trigger": "BY SERVER CERTIFICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "protect with a certificate of master"
+		},
+		{
+			"trigger": "BY SERVICE MASTER KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "protect with the service master key"
+		},
+		{
+			"trigger": "BY SYMMETRIC KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "protect with a symmetric key"
+		},
+		{
+			"trigger": "CHECK_EXPIRATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "enforce password expiration"
+		},
+		{
+			"trigger": "CHECK_POLICY",
+			"kind": ["variable", "o", "Option"],
+			"details": "enforce the Windows password policy"
+		},
+		{
+			"trigger": "COLUMN_MASTER_KEY",
+			"kind": ["variable", "o", "Option"],
+			"details": "column master key encrypting the value"
+		},
+		{
+			"trigger": "CREATE_NEW",
+			"kind": ["variable", "c", "Constant"],
+			"details": "create a new key at the provider"
+		},
+		{
+			"trigger": "CREATION_DISPOSITION",
+			"kind": ["variable", "o", "Option"],
+			"details": "create a key or open an existing one"
+		},
+		{
+			"trigger": "CRITICAL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "critical sensitivity rank"
+		},
+		{
+			"trigger": "DATABASE_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database created, altered or dropped"
+		},
+		{
+			"trigger": "DATABASE_LOGOUT_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "contained user logged out"
+		},
+		{
+			"trigger": "DATABASE_MIRRORING_LOGIN_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "mirroring transport security messages"
+		},
+		{
+			"trigger": "DATABASE_OBJECT_ACCESS_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database objects accessed"
+		},
+		{
+			"trigger": "DATABASE_OBJECT_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "CREATE, ALTER or DROP of database objects"
+		},
+		{
+			"trigger": "DATABASE_OBJECT_OWNERSHIP_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "owner of database objects changed"
+		},
+		{
+			"trigger": "DATABASE_OBJECT_PERMISSION_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "permissions of database objects changed"
+		},
+		{
+			"trigger": "DATABASE_OPERATION_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database operations such as checkpoint"
+		},
+		{
+			"trigger": "DATABASE_OWNERSHIP_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "owner of a database changed"
+		},
+		{
+			"trigger": "DATABASE_PERMISSION_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database permissions changed"
+		},
+		{
+			"trigger": "DATABASE_PRINCIPAL_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database principals changed"
+		},
+		{
+			"trigger": "DATABASE_PRINCIPAL_IMPERSONATION_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "impersonation of database users"
+		},
+		{
+			"trigger": "DATABASE_ROLE_MEMBER_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "database role membership changed"
+		},
+		{
+			"trigger": "DBCC_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "a DBCC command was run"
+		},
+		{
+			"trigger": "DECRYPTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "decryption settings"
+		},
+		{
+			"trigger": "DECRYPTION BY",
+			"kind": ["variable", "o", "Option"],
+			"details": "protector used to decrypt a key"
+		},
+		{
+			"trigger": "DEFAULT_DATABASE",
+			"kind": ["variable", "o", "Option"],
+			"details": "database connected to after login"
+		},
+		{
+			"trigger": "DEFAULT_SCHEMA",
+			"kind": ["variable", "o", "Option"],
+			"details": "schema used to resolve names"
+		},
+		{
+			"trigger": "DES",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DES algorithm (deprecated)"
+		},
+		{
+			"trigger": "DESX",
+			"kind": ["variable", "c", "Constant"],
+			"details": "DESX algorithm (deprecated)"
+		},
+		{
+			"trigger": "DROP MEMBER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "remove a principal from a role"
+		},
+		{
+			"trigger": "ENCLAVE_COMPUTATIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "key usable by secure enclaves"
+		},
+		{
+			"trigger": "ENCRYPTED_VALUE",
+			"kind": ["variable", "o", "Option"],
+			"details": "encrypted value of a column encryption key"
+		},
+		{
+			"trigger": "ENCRYPTION BY",
+			"kind": ["variable", "o", "Option"],
+			"details": "protector of a key or password"
+		},
+		{
+			"trigger": "EXECUTABLE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "certificate or key from a signed executable"
+		},
+		{
+			"trigger": "EXECUTABLE FILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read the key from a signed assembly"
+		},
+		{
+			"trigger": "EXPIRY_DATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "expiry date of a certificate"
+		},
+		{
+			"trigger": "FAIL_OPERATION",
+			"kind": ["variable", "o", "Option"],
+			"details": "fail actions that cannot be audited"
+		},
+		{
+			"trigger": "FAILED_DATABASE_AUTHENTICATION_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "failed contained user login"
+		},
+		{
+			"trigger": "FAILED_LOGIN_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "failed login"
+		},
+		{
+			"trigger": "FILEPATH",
+			"kind": ["variable", "o", "Option"],
+			"details": "folder of audit files"
+		},
+		{
+			"trigger": "FILTER PREDICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "predicate filtering rows"
+		},
+		{
+			"trigger": "FOR LOGIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "user of a login"
+		},
+		{
+			"trigger": "FORCE REGENERATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "regenerate even if data is lost"
+		},
+		{
+			"trigger": "FROM ASSEMBLY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "key or certificate of an assembly"
+		},
+		{
+			"trigger": "FROM ASYMMETRIC KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "principal mapped to a key"
+		},
+		{
+			"trigger": "FROM CERTIFICATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "principal mapped to a certificate"
+		},
+		{
+			"trigger": "FROM EXTERNAL PROVIDER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Microsoft Entra principal"
+		},
+		{
+			"trigger": "FROM FILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "read from a file"
+		},
+		{
+			"trigger": "FROM PROVIDER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "key stored at a cryptographic provider"
+		},
+		{
+			"trigger": "FROM WINDOWS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "login of a Windows account"
+		},
+		{
+			"trigger": "FULLTEXT_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "full-text events"
+		},
+		{
+			"trigger": "HASHED",
+			"kind": ["variable", "o", "Option"],
+			"details": "password is already hashed"
+		},
+		{
+			"trigger": "IDENTITY_VALUE",
+			"kind": ["variable", "o", "Option"],
+			"details": "phrase identifying a symmetric key"
+		},
+		{
+			"trigger": "INFORMATION_TYPE",
+			"kind": ["variable", "o", "Option"],
+			"details": "information type of classified data"
+		},
+		{
+			"trigger": "INFORMATION_TYPE_ID",
+			"kind": ["variable", "o", "Option"],
+			"details": "identifier of the information type"
+		},
+		{
+			"trigger": "KEY_PATH",
+			"kind": ["variable", "o", "Option"],
+			"details": "path of a column master key"
+		},
+		{
+			"trigger": "KEY_SOURCE",
+			"kind": ["variable", "o", "Option"],
+			"details": "pass phrase deriving a symmetric key"
+		},
+		{
+			"trigger": "KEY_STORE_PROVIDER_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "key store of a column master key"
+		},
+		{
+			"trigger": "LABEL_ID",
+			"kind": ["variable", "o", "Option"],
+			"details": "identifier of the sensitivity label"
+		},
+		{
+			"trigger": "LOGIN_CHANGE_PASSWORD_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "login password changed"
+		},
+		{
+			"trigger": "LOGOUT_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "logout"
+		},
+		{
+			"trigger": "MAX_ROLLOVER_FILES",
+			"kind": ["variable", "o", "Option"],
+			"details": "audit files kept when rolling over"
+		},
+		{
+			"trigger": "MUST_CHANGE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "password has to be changed at first login"
+		},
+		{
+			"trigger": "NEW_ACCOUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "new service account"
+		},
+		{
+			"trigger": "NEW_PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "new password"
+		},
+		{
+			"trigger": "OBJECT_ID",
+			"kind": ["variable", "o", "Option"],
+			"details": "Microsoft Entra object id"
+		},
+		{
+			"trigger": "OLD_ACCOUNT",
+			"kind": ["variable", "o", "Option"],
+			"details": "previous service account"
+		},
+		{
+			"trigger": "OLD_PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "current password"
+		},
+		{
+			"trigger": "ON_FAILURE",
+			"kind": ["variable", "o", "Option"],
+			"details": "action if auditing fails"
+		},
+		{
+			"trigger": "OPEN_EXISTING",
+			"kind": ["variable", "c", "Constant"],
+			"details": "use an existing key of the provider"
+		},
+		{
+			"trigger": "OPERATOR_AUDIT",
+			"kind": ["variable", "o", "Option"],
+			"details": "audit Microsoft support operations"
+		},
+		{
+			"trigger": "PROVIDER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "cryptographic or identity provider"
+		},
+		{
+			"trigger": "PROVIDER_KEY_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "key name at the provider"
+		},
+		{
+			"trigger": "QUEUE_DELAY",
+			"kind": ["variable", "o", "Option"],
+			"details": "milliseconds before audit records are written"
+		},
+		{
+			"trigger": "RANK",
+			"kind": ["variable", "o", "Option"],
+			"details": "sensitivity rank"
+		},
+		{
+			"trigger": "RC2",
+			"kind": ["variable", "c", "Constant"],
+			"details": "RC2 algorithm (deprecated)"
+		},
+		{
+			"trigger": "RC4_128",
+			"kind": ["variable", "c", "Constant"],
+			"details": "RC4 with 128 bit key (deprecated)"
+		},
+		{
+			"trigger": "REGENERATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "recreate a key"
+		},
+		{
+			"trigger": "REMOVE PRIVATE KEY",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "remove the private key of a certificate"
+		},
+		{
+			"trigger": "RESERVE_DISK_SPACE",
+			"kind": ["variable", "o", "Option"],
+			"details": "preallocate audit files"
+		},
+		{
+			"trigger": "RETENTION_DAYS",
+			"kind": ["variable", "o", "Option"],
+			"details": "days audit files are kept"
+		},
+		{
+			"trigger": "RSA_1024",
+			"kind": ["variable", "c", "Constant"],
+			"details": "RSA 1024 bit key (deprecated)"
+		},
+		{
+			"trigger": "RSA_2048",
+			"kind": ["variable", "c", "Constant"],
+			"details": "RSA 2048 bit key"
+		},
+		{
+			"trigger": "RSA_3072",
+			"kind": ["variable", "c", "Constant"],
+			"details": "RSA 3072 bit key"
+		},
+		{
+			"trigger": "RSA_4096",
+			"kind": ["variable", "c", "Constant"],
+			"details": "RSA 4096 bit key"
+		},
+		{
+			"trigger": "RSA_512",
+			"kind": ["variable", "c", "Constant"],
+			"details": "RSA 512 bit key (deprecated)"
+		},
+		{
+			"trigger": "SCHEMA_OBJECT_ACCESS_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "permission used on a schema object"
+		},
+		{
+			"trigger": "SCHEMA_OBJECT_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "schema object changed"
+		},
+		{
+			"trigger": "SCHEMA_OBJECT_OWNERSHIP_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "owner of a schema object changed"
+		},
+		{
+			"trigger": "SCHEMA_OBJECT_PERMISSION_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "schema object permissions changed"
+		},
+		{
+			"trigger": "SECURITY_LOG",
+			"kind": ["variable", "o", "Option"],
+			"details": "write audit to the Windows security log"
+		},
+		{
+			"trigger": "SERVER_OBJECT_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server object changed"
+		},
+		{
+			"trigger": "SERVER_OBJECT_OWNERSHIP_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "owner of a server object changed"
+		},
+		{
+			"trigger": "SERVER_OBJECT_PERMISSION_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server object permissions changed"
+		},
+		{
+			"trigger": "SERVER_OPERATION_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server settings changed"
+		},
+		{
+			"trigger": "SERVER_PERMISSION_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server permissions changed"
+		},
+		{
+			"trigger": "SERVER_PRINCIPAL_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "logins created, altered or dropped"
+		},
+		{
+			"trigger": "SERVER_PRINCIPAL_IMPERSONATION_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "impersonation of logins"
+		},
+		{
+			"trigger": "SERVER_ROLE_MEMBER_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "server role membership changed"
+		},
+		{
+			"trigger": "SERVER_STATE_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "service state changed"
+		},
+		{
+			"trigger": "SID",
+			"kind": ["variable", "o", "Option"],
+			"details": "security identifier"
+		},
+		{
+			"trigger": "START_DATE",
+			"kind": ["variable", "o", "Option"],
+			"details": "start date of a certificate"
+		},
+		{
+			"trigger": "SUBJECT",
+			"kind": ["variable", "o", "Option"],
+			"details": "subject field of a certificate"
+		},
+		{
+			"trigger": "SUCCESSFUL_DATABASE_AUTHENTICATION_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "contained user logged in"
+		},
+		{
+			"trigger": "SUCCESSFUL_LOGIN_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "successful login"
+		},
+		{
+			"trigger": "TO EXTERNAL_MONITOR",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "send the audit to an external monitor"
+		},
+		{
+			"trigger": "TO FILE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "write the audit to files"
+		},
+		{
+			"trigger": "TRACE_CHANGE_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "trace permission used"
+		},
+		{
+			"trigger": "TRANSACTION_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "transaction begin, commit and rollback"
+		},
+		{
+			"trigger": "TRIPLE_DES",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Triple DES algorithm (deprecated)"
+		},
+		{
+			"trigger": "UNLOCK",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "unlock a locked login"
+		},
+		{
+			"trigger": "USER_CHANGE_PASSWORD_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "password of a contained user changed"
+		},
+		{
+			"trigger": "USER_DEFINED_AUDIT_GROUP",
+			"kind": ["variable", "c", "Constant"],
+			"details": "events written by sp_audit_write"
+		},
+		{
+			"trigger": "WITH COOKIE INTO",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "keep a cookie to revert with"
+		},
+		{
+			"trigger": "WITHOUT LOGIN",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "user without a login"
+		}
+	]
+}

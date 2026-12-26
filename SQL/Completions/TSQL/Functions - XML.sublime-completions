@@ -1,0 +1,47 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "exist",
+			"contents": "exist(${1:XQuery})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml method",
+			"details": "1 if the XQuery returns a result"
+		},
+		{
+			"trigger": "modify",
+			"contents": "modify(${1:XML_DML})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml method",
+			"details": "insert, delete or replace value of XML"
+		},
+		{
+			"trigger": "nodes",
+			"contents": "nodes(${1:XQuery})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml method",
+			"details": "rowset of the selected nodes; use: AS t(c)"
+		},
+		{
+			"trigger": "OPENXML",
+			"contents": "OPENXML(${1:@handle}, ${2:'row_pattern'}, ${3:2})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "XML",
+			"details": "rowset of an XML document prepared with sp_xml_preparedocument"
+		},
+		{
+			"trigger": "query",
+			"contents": "query(${1:XQuery})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml method",
+			"details": "xml result of an XQuery"
+		},
+		{
+			"trigger": "value",
+			"contents": "value(${1:XQuery}, ${2:SQL_type})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "xml method",
+			"details": "scalar value of an XQuery"
+		}
+	]
+}

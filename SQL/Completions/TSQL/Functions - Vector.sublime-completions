@@ -1,0 +1,40 @@
+{
+	"scope": "source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "VECTOR_DISTANCE",
+			"contents": "VECTOR_DISTANCE(${1:'cosine'}, ${2:vector1}, ${3:vector2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "distance of two vectors"
+		},
+		{
+			"trigger": "VECTOR_NORM",
+			"contents": "VECTOR_NORM(${1:vector}, ${2:'norm2'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "length of a vector"
+		},
+		{
+			"trigger": "VECTOR_NORMALIZE",
+			"contents": "VECTOR_NORMALIZE(${1:vector}, ${2:'norm2'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "vector scaled to length 1"
+		},
+		{
+			"trigger": "VECTOR_SEARCH",
+			"contents": "VECTOR_SEARCH(\n\tTABLE = ${1:table} AS ${2:t},\n\tCOLUMN = ${3:column},\n\tSIMILAR_TO = ${4:@vector},\n\tMETRIC = '${5:cosine}'\n) AS ${6:s}$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "vector",
+			"details": "approximate nearest neighbor search"
+		},
+		{
+			"trigger": "VECTORPROPERTY",
+			"contents": "VECTORPROPERTY(${1:vector}, ${2:'Dimensions'})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "vector",
+			"details": "property of a vector"
+		}
+	]
+}

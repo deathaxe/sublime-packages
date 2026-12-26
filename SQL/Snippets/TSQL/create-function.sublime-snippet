@@ -1,0 +1,12 @@
+<snippet>
+	<content><![CDATA[CREATE OR ALTER FUNCTION ${1:dbo}.${2:function} (@${3:param} ${4:INT})
+RETURNS ${5:INT}
+AS
+BEGIN
+	RETURN ${0:@${3:param}};
+END;
+GO]]></content>
+	<tabTrigger>cfunc</tabTrigger>
+	<scope>source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Scalar function</description>
+</snippet>

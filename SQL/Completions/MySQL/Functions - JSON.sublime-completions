@@ -1,0 +1,299 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "JSON_ARRAY",
+			"contents": "JSON_ARRAY(${1:val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON array of values; JSON_ARRAY([val[, val] ...])"
+		},
+		{
+			"trigger": "JSON_ARRAY_APPEND",
+			"contents": "JSON_ARRAY_APPEND(${1:json_doc}, ${2:path}, ${3:val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Append values to arrays of a document"
+		},
+		{
+			"trigger": "JSON_ARRAY_INSERT",
+			"contents": "JSON_ARRAY_INSERT(${1:json_doc}, ${2:path}, ${3:val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Insert values into arrays of a document"
+		},
+		{
+			"trigger": "JSON_ARRAY_INTERSECT",
+			"contents": "JSON_ARRAY_INTERSECT(${1:array1}, ${2:array2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Elements in both arrays"
+		},
+		{
+			"trigger": "JSON_COMPACT",
+			"contents": "JSON_COMPACT(${1:json_doc})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Document without unneeded spaces"
+		},
+		{
+			"trigger": "JSON_CONTAINS",
+			"contents": "JSON_CONTAINS(${1:target}, ${2:candidate})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "1 if the document contains the candidate; [, path]"
+		},
+		{
+			"trigger": "JSON_CONTAINS_PATH",
+			"contents": "JSON_CONTAINS_PATH(${1:json_doc}, ${2:one_or_all}, ${3:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "1 if paths exist; one_or_all is 'one' or 'all'"
+		},
+		{
+			"trigger": "JSON_DEPTH",
+			"contents": "JSON_DEPTH(${1:json_doc})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Maximum depth"
+		},
+		{
+			"trigger": "JSON_DETAILED",
+			"contents": "JSON_DETAILED(${1:json_doc})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Indented document; JSON_DETAILED(doc[, tab_size])"
+		},
+		{
+			"trigger": "JSON_DUALITY_OBJECT",
+			"contents": "JSON_DUALITY_OBJECT(${1:pairs})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Object definition of a JSON duality view"
+		},
+		{
+			"trigger": "JSON_EQUALS",
+			"contents": "JSON_EQUALS(${1:json1}, ${2:json2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if both documents are equal"
+		},
+		{
+			"trigger": "JSON_EXISTS",
+			"contents": "JSON_EXISTS(${1:json_doc}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if a value exists at the path"
+		},
+		{
+			"trigger": "JSON_EXTRACT",
+			"contents": "JSON_EXTRACT(${1:json_doc}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Values at paths; JSON_EXTRACT(doc, path[, path] ...)"
+		},
+		{
+			"trigger": "JSON_INSERT",
+			"contents": "JSON_INSERT(${1:json_doc}, ${2:path}, ${3:val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Insert values which do not exist yet"
+		},
+		{
+			"trigger": "JSON_KEY_VALUE",
+			"contents": "JSON_KEY_VALUE(${1:obj}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Key value pairs of an object"
+		},
+		{
+			"trigger": "JSON_KEYS",
+			"contents": "JSON_KEYS(${1:json_doc})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Array of keys; JSON_KEYS(doc[, path])"
+		},
+		{
+			"trigger": "JSON_LENGTH",
+			"contents": "JSON_LENGTH(${1:json_doc})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Number of elements; JSON_LENGTH(doc[, path])"
+		},
+		{
+			"trigger": "JSON_LOOSE",
+			"contents": "JSON_LOOSE(${1:json_doc})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Document with spaces after commas and colons"
+		},
+		{
+			"trigger": "JSON_MERGE",
+			"contents": "JSON_MERGE(${1:json_doc1}, ${2:json_doc2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "deprecated",
+			"details": "Synonym of JSON_MERGE_PRESERVE()"
+		},
+		{
+			"trigger": "JSON_MERGE_PATCH",
+			"contents": "JSON_MERGE_PATCH(${1:json_doc1}, ${2:json_doc2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Merge, later values replace duplicate keys"
+		},
+		{
+			"trigger": "JSON_MERGE_PRESERVE",
+			"contents": "JSON_MERGE_PRESERVE(${1:json_doc1}, ${2:json_doc2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Merge, keeping duplicate keys"
+		},
+		{
+			"trigger": "JSON_NORMALIZE",
+			"contents": "JSON_NORMALIZE(${1:json})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Sorted keys, no spaces, for comparison"
+		},
+		{
+			"trigger": "JSON_OBJECT",
+			"contents": "JSON_OBJECT(${1:key}, ${2:val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "JSON object of key value pairs"
+		},
+		{
+			"trigger": "JSON_OBJECT_FILTER_KEYS",
+			"contents": "JSON_OBJECT_FILTER_KEYS(${1:obj}, ${2:array_keys})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Object with only the listed keys"
+		},
+		{
+			"trigger": "JSON_OBJECT_TO_ARRAY",
+			"contents": "JSON_OBJECT_TO_ARRAY(${1:obj})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Object as array of key value pairs"
+		},
+		{
+			"trigger": "JSON_OVERLAPS",
+			"contents": "JSON_OVERLAPS(${1:json_doc1}, ${2:json_doc2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "1 if the documents share a key value pair or element"
+		},
+		{
+			"trigger": "JSON_PRETTY",
+			"contents": "JSON_PRETTY(${1:json_val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Indented text of a document"
+		},
+		{
+			"trigger": "JSON_QUERY",
+			"contents": "JSON_QUERY(${1:json_doc}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Object or array at a path"
+		},
+		{
+			"trigger": "JSON_QUOTE",
+			"contents": "JSON_QUOTE(${1:string})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "String quoted as JSON string"
+		},
+		{
+			"trigger": "JSON_REMOVE",
+			"contents": "JSON_REMOVE(${1:json_doc}, ${2:path})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Document without the elements at the paths"
+		},
+		{
+			"trigger": "JSON_REPLACE",
+			"contents": "JSON_REPLACE(${1:json_doc}, ${2:path}, ${3:val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Replace existing values"
+		},
+		{
+			"trigger": "JSON_SCHEMA_VALID",
+			"contents": "JSON_SCHEMA_VALID(${1:schema}, ${2:document})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "1 if the document conforms to the JSON schema"
+		},
+		{
+			"trigger": "JSON_SCHEMA_VALIDATION_REPORT",
+			"contents": "JSON_SCHEMA_VALIDATION_REPORT(${1:schema}, ${2:document})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Report of a JSON schema validation"
+		},
+		{
+			"trigger": "JSON_SEARCH",
+			"contents": "JSON_SEARCH(${1:json_doc}, ${2:one_or_all}, ${3:search_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Path of a string; [, escape_char[, path] ...]"
+		},
+		{
+			"trigger": "JSON_SET",
+			"contents": "JSON_SET(${1:json_doc}, ${2:path}, ${3:val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Insert or replace values"
+		},
+		{
+			"trigger": "JSON_STORAGE_FREE",
+			"contents": "JSON_STORAGE_FREE(${1:json_val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Bytes freed by partial updates"
+		},
+		{
+			"trigger": "JSON_STORAGE_SIZE",
+			"contents": "JSON_STORAGE_SIZE(${1:json_val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Bytes used to store the document"
+		},
+		{
+			"trigger": "JSON_TABLE",
+			"contents": "JSON_TABLE(${1:expr}, '${2:\\$[*]}' COLUMNS (${3:name} ${4:INT} PATH '${5:\\$.name}')) AS ${6:jt}$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "JSON",
+			"details": "Relational table of a JSON document"
+		},
+		{
+			"trigger": "JSON_TYPE",
+			"contents": "JSON_TYPE(${1:json_val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Type name of a JSON value"
+		},
+		{
+			"trigger": "JSON_UNQUOTE",
+			"contents": "JSON_UNQUOTE(${1:json_val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Unquoted string of a JSON value"
+		},
+		{
+			"trigger": "JSON_VALID",
+			"contents": "JSON_VALID(${1:val})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "1 if the value is valid JSON"
+		},
+		{
+			"trigger": "JSON_VALUE",
+			"contents": "JSON_VALUE(${1:json_doc}, '${2:\\$.path}'${3: RETURNING ${4:CHAR}})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "JSON",
+			"details": "Scalar at a path; [RETURNING type] [ON EMPTY] [ON ERROR]"
+		}
+	]
+}

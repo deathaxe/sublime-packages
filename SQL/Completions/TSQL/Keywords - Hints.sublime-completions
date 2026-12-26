@@ -1,0 +1,279 @@
+{
+	"scope": "source.sql.tsql & (meta.statement.select meta.group | meta.statement.insert meta.group | meta.statement.update meta.group | meta.statement.delete meta.group | meta.statement.merge meta.group | meta.statement.readtext) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CONCAT UNION",
+			"kind": ["markup", "h", "Hint"],
+			"details": "union by concatenation"
+		},
+		{
+			"trigger": "DISABLE EXTERNALPUSHDOWN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "no pushdown to external sources"
+		},
+		{
+			"trigger": "DISABLE SCALEOUTEXECUTION",
+			"kind": ["markup", "h", "Hint"],
+			"details": "no scale out execution"
+		},
+		{
+			"trigger": "DISABLE_OPTIMIZED_PLAN_FORCING",
+			"kind": ["markup", "h", "Hint"],
+			"details": "no optimized plan forcing"
+		},
+		{
+			"trigger": "EXPAND VIEWS",
+			"kind": ["markup", "h", "Hint"],
+			"details": "expand indexed views"
+		},
+		{
+			"trigger": "FOR TIMESTAMP AS OF",
+			"contents": "FOR TIMESTAMP AS OF '${1:yyyy-mm-ddThh:mm:ss.fff}'$0",
+			"kind": ["markup", "h", "Hint"],
+			"details": "query data as of a time (Fabric)"
+		},
+		{
+			"trigger": "FORCE EXTERNALPUSHDOWN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "push down to external sources"
+		},
+		{
+			"trigger": "FORCE ORDER",
+			"kind": ["markup", "h", "Hint"],
+			"details": "keep the join order of the query"
+		},
+		{
+			"trigger": "FORCE SCALEOUTEXECUTION",
+			"kind": ["markup", "h", "Hint"],
+			"details": "force scale out execution"
+		},
+		{
+			"trigger": "FORCE_ANN_ONLY",
+			"kind": ["markup", "h", "Hint"],
+			"details": "use the vector index for search only"
+		},
+		{
+			"trigger": "FORCESCAN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "use an index scan"
+		},
+		{
+			"trigger": "FORCESEEK",
+			"kind": ["markup", "h", "Hint"],
+			"details": "use an index seek"
+		},
+		{
+			"trigger": "HASH GROUP",
+			"kind": ["markup", "h", "Hint"],
+			"details": "aggregate by hashing"
+		},
+		{
+			"trigger": "HASH JOIN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "join by hashing"
+		},
+		{
+			"trigger": "HASH UNION",
+			"kind": ["markup", "h", "Hint"],
+			"details": "union by hashing"
+		},
+		{
+			"trigger": "IGNORE_CONSTRAINTS",
+			"kind": ["markup", "h", "Hint"],
+			"details": "bulk insert ignores constraints"
+		},
+		{
+			"trigger": "IGNORE_NONCLUSTERED_COLUMNSTORE_INDEX",
+			"kind": ["markup", "h", "Hint"],
+			"details": "do not use nonclustered columnstores"
+		},
+		{
+			"trigger": "IGNORE_TRIGGERS",
+			"kind": ["markup", "h", "Hint"],
+			"details": "bulk insert ignores triggers"
+		},
+		{
+			"trigger": "KEEP PLAN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "relax the recompile thresholds"
+		},
+		{
+			"trigger": "KEEPDEFAULTS",
+			"kind": ["markup", "h", "Hint"],
+			"details": "bulk insert uses column defaults"
+		},
+		{
+			"trigger": "KEEPFIXED PLAN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "do not recompile for statistics changes"
+		},
+		{
+			"trigger": "LOOP JOIN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "nested loop joins"
+		},
+		{
+			"trigger": "MAX_GRANT_PERCENT",
+			"contents": "MAX_GRANT_PERCENT = ${1:percent}$0",
+			"kind": ["markup", "h", "Hint"],
+			"details": "maximum memory grant"
+		},
+		{
+			"trigger": "MAXRECURSION",
+			"contents": "MAXRECURSION ${1:100}$0",
+			"kind": ["markup", "h", "Hint"],
+			"details": "recursion limit of CTEs"
+		},
+		{
+			"trigger": "MERGE JOIN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "join sorted inputs"
+		},
+		{
+			"trigger": "MERGE UNION",
+			"kind": ["markup", "h", "Hint"],
+			"details": "union of sorted inputs"
+		},
+		{
+			"trigger": "MIN_GRANT_PERCENT",
+			"contents": "MIN_GRANT_PERCENT = ${1:percent}$0",
+			"kind": ["markup", "h", "Hint"],
+			"details": "minimum memory grant"
+		},
+		{
+			"trigger": "NO_PERFORMANCE_SPOOL",
+			"kind": ["markup", "h", "Hint"],
+			"details": "no spool operators"
+		},
+		{
+			"trigger": "NOEXPAND",
+			"kind": ["markup", "h", "Hint"],
+			"details": "use the index of an indexed view"
+		},
+		{
+			"trigger": "NOLOCK",
+			"kind": ["markup", "h", "Hint"],
+			"details": "read uncommitted data without shared locks"
+		},
+		{
+			"trigger": "OPTIMIZE FOR",
+			"contents": "OPTIMIZE FOR (${1:@variable} = ${2:value})$0",
+			"kind": ["markup", "h", "Hint"],
+			"details": "compile for the given parameter values"
+		},
+		{
+			"trigger": "OPTIMIZE FOR UNKNOWN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "compile for average values"
+		},
+		{
+			"trigger": "ORDER GROUP",
+			"kind": ["markup", "h", "Hint"],
+			"details": "aggregate by sorting"
+		},
+		{
+			"trigger": "PAGLOCK",
+			"kind": ["markup", "h", "Hint"],
+			"details": "use page locks"
+		},
+		{
+			"trigger": "PARAMETERIZATION FORCED",
+			"kind": ["markup", "h", "Hint"],
+			"details": "forced parameterization"
+		},
+		{
+			"trigger": "PARAMETERIZATION SIMPLE",
+			"kind": ["markup", "h", "Hint"],
+			"details": "simple parameterization"
+		},
+		{
+			"trigger": "QUERYTRACEON",
+			"contents": "QUERYTRACEON ${1:flag}$0",
+			"kind": ["markup", "h", "Hint"],
+			"details": "enable a trace flag for the query"
+		},
+		{
+			"trigger": "READCOMMITTED",
+			"kind": ["markup", "h", "Hint"],
+			"details": "read committed isolation"
+		},
+		{
+			"trigger": "READCOMMITTEDLOCK",
+			"kind": ["markup", "h", "Hint"],
+			"details": "read committed with locks"
+		},
+		{
+			"trigger": "READPAST",
+			"kind": ["markup", "h", "Hint"],
+			"details": "skip locked rows"
+		},
+		{
+			"trigger": "READUNCOMMITTED",
+			"kind": ["markup", "h", "Hint"],
+			"details": "allow dirty reads"
+		},
+		{
+			"trigger": "REPEATABLEREAD",
+			"kind": ["markup", "h", "Hint"],
+			"details": "repeatable read isolation"
+		},
+		{
+			"trigger": "ROBUST PLAN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "plan handling maximum row sizes"
+		},
+		{
+			"trigger": "ROWLOCK",
+			"kind": ["markup", "h", "Hint"],
+			"details": "use row locks"
+		},
+		{
+			"trigger": "SPATIAL_WINDOW_MAX_CELLS",
+			"kind": ["markup", "h", "Hint"],
+			"details": "cells of spatial tessellation"
+		},
+		{
+			"trigger": "TABLE HINT",
+			"contents": "TABLE HINT (${1:object}, ${2:hint})$0",
+			"kind": ["markup", "h", "Hint"],
+			"details": "apply table hints to a table of the query"
+		},
+		{
+			"trigger": "TABLOCKX",
+			"kind": ["markup", "h", "Hint"],
+			"details": "lock the table exclusively"
+		},
+		{
+			"trigger": "UNKNOWN",
+			"kind": ["markup", "h", "Hint"],
+			"details": "use average values"
+		},
+		{
+			"trigger": "UPDLOCK",
+			"kind": ["markup", "h", "Hint"],
+			"details": "take update locks"
+		},
+		{
+			"trigger": "USE HINT",
+			"contents": "USE HINT ('${1:hint_name}')$0",
+			"kind": ["markup", "h", "Hint"],
+			"details": "named optimizer hints"
+		},
+		{
+			"trigger": "USE PLAN",
+			"contents": "USE PLAN N'${1:xml_plan}'$0",
+			"kind": ["markup", "h", "Hint"],
+			"details": "force an XML plan"
+		},
+		{
+			"trigger": "WITH (NOLOCK)",
+			"kind": ["markup", "h", "Hint"],
+			"details": "read without shared locks"
+		},
+		{
+			"trigger": "XLOCK",
+			"kind": ["markup", "h", "Hint"],
+			"details": "take exclusive locks"
+		}
+	]
+}

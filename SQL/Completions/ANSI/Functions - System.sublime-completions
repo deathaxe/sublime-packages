@@ -1,0 +1,72 @@
+{
+	"scope": "source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CURRENT_CATALOG",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Default catalog of the session"
+		},
+		{
+			"trigger": "CURRENT_DEFAULT_TRANSFORM_GROUP",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Default transform group of the session"
+		},
+		{
+			"trigger": "CURRENT_PATH",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Schema search path of routines"
+		},
+		{
+			"trigger": "CURRENT_ROLE",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Current role name"
+		},
+		{
+			"trigger": "CURRENT_SCHEMA",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Default schema of the session"
+		},
+		{
+			"trigger": "CURRENT_TRANSFORM_GROUP_FOR_TYPE",
+			"contents": "CURRENT_TRANSFORM_GROUP_FOR_TYPE ${1:type}$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Transform group of a user-defined type"
+		},
+		{
+			"trigger": "CURRENT_USER",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "User whose privileges are checked"
+		},
+		{
+			"trigger": "SESSION_USER",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "User of the session"
+		},
+		{
+			"trigger": "SPECIFICTYPE",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Most specific type of a structured value (method)"
+		},
+		{
+			"trigger": "SYSTEM_USER",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "User as known to the operating system"
+		},
+		{
+			"trigger": "USER",
+			"kind": ["function", "f", "Function"],
+			"annotation": "system",
+			"details": "Same as CURRENT_USER"
+		}
+	]
+}

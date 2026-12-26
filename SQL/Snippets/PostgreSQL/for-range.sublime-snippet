@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[FOR ${1:i} IN ${2:1}..${3:10} LOOP
+	$0
+END LOOP;]]></content>
+	<tabTrigger>fri</tabTrigger>
+	<scope>source.sql.psql &amp; (meta.block) - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Loop over integers</description>
+</snippet>

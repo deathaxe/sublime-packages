@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[BEGIN
+	$0
+EXCEPTION
+	WHEN ${1:unique_violation} THEN
+		${2:NULL;}
+END;]]></content>
+	<tabTrigger>bexc</tabTrigger>
+	<scope>source.sql.psql &amp; (meta.block) - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Block with error handler</description>
+</snippet>

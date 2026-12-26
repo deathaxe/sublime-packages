@@ -1,0 +1,1293 @@
+{
+	"scope": "source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AREA",
+			"contents": "AREA(${1:poly})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_Area()"
+		},
+		{
+			"trigger": "AsBinary",
+			"contents": "AsBinary(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_AsBinary()"
+		},
+		{
+			"trigger": "AsText",
+			"contents": "AsText(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_AsText()"
+		},
+		{
+			"trigger": "AsWKB",
+			"contents": "AsWKB(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_AsBinary()"
+		},
+		{
+			"trigger": "AsWKT",
+			"contents": "AsWKT(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_AsText()"
+		},
+		{
+			"trigger": "BOUNDARY",
+			"contents": "BOUNDARY(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_Boundary()"
+		},
+		{
+			"trigger": "BUFFER",
+			"contents": "BUFFER(${1:g}, ${2:d})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_Buffer()"
+		},
+		{
+			"trigger": "CENTROID",
+			"contents": "CENTROID(${1:mpoly})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_Centroid()"
+		},
+		{
+			"trigger": "CONTAINS",
+			"contents": "CONTAINS(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if g1 contains g2"
+		},
+		{
+			"trigger": "CONVEXHULL",
+			"contents": "CONVEXHULL(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_ConvexHull()"
+		},
+		{
+			"trigger": "CROSSES",
+			"contents": "CROSSES(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if the geometries cross"
+		},
+		{
+			"trigger": "DIMENSION",
+			"contents": "DIMENSION(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_Dimension()"
+		},
+		{
+			"trigger": "DISJOINT",
+			"contents": "DISJOINT(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if disjoint"
+		},
+		{
+			"trigger": "ENDPOINT",
+			"contents": "ENDPOINT(${1:ls})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_EndPoint()"
+		},
+		{
+			"trigger": "ENVELOPE",
+			"contents": "ENVELOPE(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_Envelope()"
+		},
+		{
+			"trigger": "EQUALS",
+			"contents": "EQUALS(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if spatially equal"
+		},
+		{
+			"trigger": "ExteriorRing",
+			"contents": "ExteriorRing(${1:poly})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_ExteriorRing()"
+		},
+		{
+			"trigger": "GeomCollection",
+			"contents": "GeomCollection(${1:g1})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry collection of geometries"
+		},
+		{
+			"trigger": "GeomCollFromText",
+			"contents": "GeomCollFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeomCollFromText()"
+		},
+		{
+			"trigger": "GeomCollFromWKB",
+			"contents": "GeomCollFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeomCollFromWKB()"
+		},
+		{
+			"trigger": "GeometryCollection",
+			"contents": "GeometryCollection(${1:g1})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry collection of geometries"
+		},
+		{
+			"trigger": "GeometryCollectionFromText",
+			"contents": "GeometryCollectionFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeomCollFromText()"
+		},
+		{
+			"trigger": "GeometryCollectionFromWKB",
+			"contents": "GeometryCollectionFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeomCollFromWKB()"
+		},
+		{
+			"trigger": "GeometryFromText",
+			"contents": "GeometryFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeomFromText()"
+		},
+		{
+			"trigger": "GeometryFromWKB",
+			"contents": "GeometryFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeomFromWKB()"
+		},
+		{
+			"trigger": "GeometryN",
+			"contents": "GeometryN(${1:gc}, ${2:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeometryN()"
+		},
+		{
+			"trigger": "GeometryType",
+			"contents": "GeometryType(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeometryType()"
+		},
+		{
+			"trigger": "GeomFromText",
+			"contents": "GeomFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeomFromText()"
+		},
+		{
+			"trigger": "GeomFromWKB",
+			"contents": "GeomFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_GeomFromWKB()"
+		},
+		{
+			"trigger": "GLENGTH",
+			"contents": "GLENGTH(${1:ls})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Length of a LineString"
+		},
+		{
+			"trigger": "InteriorRingN",
+			"contents": "InteriorRingN(${1:poly}, ${2:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_InteriorRingN()"
+		},
+		{
+			"trigger": "INTERSECTS",
+			"contents": "INTERSECTS(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if the geometries intersect"
+		},
+		{
+			"trigger": "IsClosed",
+			"contents": "IsClosed(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_IsClosed()"
+		},
+		{
+			"trigger": "IsEmpty",
+			"contents": "IsEmpty(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_IsEmpty()"
+		},
+		{
+			"trigger": "IsRing",
+			"contents": "IsRing(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_IsRing()"
+		},
+		{
+			"trigger": "IsSimple",
+			"contents": "IsSimple(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_IsSimple()"
+		},
+		{
+			"trigger": "LineFromText",
+			"contents": "LineFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_LineFromText()"
+		},
+		{
+			"trigger": "LineFromWKB",
+			"contents": "LineFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_LineFromWKB()"
+		},
+		{
+			"trigger": "LineString",
+			"contents": "LineString(${1:pt1}, ${2:pt2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "LineString of points"
+		},
+		{
+			"trigger": "LineStringFromText",
+			"contents": "LineStringFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_LineFromText()"
+		},
+		{
+			"trigger": "LineStringFromWKB",
+			"contents": "LineStringFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_LineFromWKB()"
+		},
+		{
+			"trigger": "MBRContains",
+			"contents": "MBRContains(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the bounding box of g1 contains that of g2"
+		},
+		{
+			"trigger": "MBRCoveredBy",
+			"contents": "MBRCoveredBy(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the box of g1 is covered by that of g2"
+		},
+		{
+			"trigger": "MBRCovers",
+			"contents": "MBRCovers(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the box of g1 covers that of g2"
+		},
+		{
+			"trigger": "MBRDisjoint",
+			"contents": "MBRDisjoint(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the bounding boxes are disjoint"
+		},
+		{
+			"trigger": "MBREqual",
+			"contents": "MBREqual(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if the bounding boxes are equal"
+		},
+		{
+			"trigger": "MBREquals",
+			"contents": "MBREquals(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the bounding boxes are equal"
+		},
+		{
+			"trigger": "MBRIntersects",
+			"contents": "MBRIntersects(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the bounding boxes intersect"
+		},
+		{
+			"trigger": "MBROverlaps",
+			"contents": "MBROverlaps(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the bounding boxes overlap"
+		},
+		{
+			"trigger": "MBRTouches",
+			"contents": "MBRTouches(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the bounding boxes touch"
+		},
+		{
+			"trigger": "MBRWithin",
+			"contents": "MBRWithin(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the box of g1 is within that of g2"
+		},
+		{
+			"trigger": "MLineFromText",
+			"contents": "MLineFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "MultiLineString from WKT"
+		},
+		{
+			"trigger": "MLineFromWKB",
+			"contents": "MLineFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "MultiLineString from WKB"
+		},
+		{
+			"trigger": "MPointFromText",
+			"contents": "MPointFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "MultiPoint from WKT"
+		},
+		{
+			"trigger": "MPointFromWKB",
+			"contents": "MPointFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "MultiPoint from WKB"
+		},
+		{
+			"trigger": "MPolyFromText",
+			"contents": "MPolyFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "MultiPolygon from WKT"
+		},
+		{
+			"trigger": "MPolyFromWKB",
+			"contents": "MPolyFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "MultiPolygon from WKB"
+		},
+		{
+			"trigger": "MultiLineString",
+			"contents": "MultiLineString(${1:ls1})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiLineString of LineStrings"
+		},
+		{
+			"trigger": "MultiLineStringFromText",
+			"contents": "MultiLineStringFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of MLineFromText()"
+		},
+		{
+			"trigger": "MultiLineStringFromWKB",
+			"contents": "MultiLineStringFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of MLineFromWKB()"
+		},
+		{
+			"trigger": "MultiPoint",
+			"contents": "MultiPoint(${1:pt1})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPoint of points"
+		},
+		{
+			"trigger": "MultiPointFromText",
+			"contents": "MultiPointFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of MPointFromText()"
+		},
+		{
+			"trigger": "MultiPointFromWKB",
+			"contents": "MultiPointFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of MPointFromWKB()"
+		},
+		{
+			"trigger": "MultiPolygon",
+			"contents": "MultiPolygon(${1:poly1})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPolygon of polygons"
+		},
+		{
+			"trigger": "MultiPolygonFromText",
+			"contents": "MultiPolygonFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of MPolyFromText()"
+		},
+		{
+			"trigger": "MultiPolygonFromWKB",
+			"contents": "MultiPolygonFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of MPolyFromWKB()"
+		},
+		{
+			"trigger": "NumGeometries",
+			"contents": "NumGeometries(${1:gc})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_NumGeometries()"
+		},
+		{
+			"trigger": "NumInteriorRings",
+			"contents": "NumInteriorRings(${1:poly})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_NumInteriorRings()"
+		},
+		{
+			"trigger": "NumPoints",
+			"contents": "NumPoints(${1:ls})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_NumPoints()"
+		},
+		{
+			"trigger": "OVERLAPS",
+			"contents": "OVERLAPS(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if the geometries overlap"
+		},
+		{
+			"trigger": "Point",
+			"contents": "Point(${1:x}, ${2:y})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Point of two coordinates"
+		},
+		{
+			"trigger": "PointFromText",
+			"contents": "PointFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_PointFromText()"
+		},
+		{
+			"trigger": "PointFromWKB",
+			"contents": "PointFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_PointFromWKB()"
+		},
+		{
+			"trigger": "PointN",
+			"contents": "PointN(${1:ls}, ${2:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_PointN()"
+		},
+		{
+			"trigger": "PointOnSurface",
+			"contents": "PointOnSurface(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_PointOnSurface()"
+		},
+		{
+			"trigger": "PolyFromText",
+			"contents": "PolyFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_PolyFromText()"
+		},
+		{
+			"trigger": "PolyFromWKB",
+			"contents": "PolyFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_PolyFromWKB()"
+		},
+		{
+			"trigger": "Polygon",
+			"contents": "Polygon(${1:ls1})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Polygon of closed LineStrings"
+		},
+		{
+			"trigger": "PolygonFromText",
+			"contents": "PolygonFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_PolyFromText()"
+		},
+		{
+			"trigger": "PolygonFromWKB",
+			"contents": "PolygonFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_PolyFromWKB()"
+		},
+		{
+			"trigger": "SRID",
+			"contents": "SRID(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_SRID()"
+		},
+		{
+			"trigger": "ST_Area",
+			"contents": "ST_Area(${1:poly})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Area of a (Multi)Polygon"
+		},
+		{
+			"trigger": "ST_AsBinary",
+			"contents": "ST_AsBinary(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Well-known binary of a geometry"
+		},
+		{
+			"trigger": "ST_AsGeoJSON",
+			"contents": "ST_AsGeoJSON(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "GeoJSON of a geometry; [, max_dec_digits[, options]]"
+		},
+		{
+			"trigger": "ST_AsText",
+			"contents": "ST_AsText(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Well-known text of a geometry"
+		},
+		{
+			"trigger": "ST_AsWKB",
+			"contents": "ST_AsWKB(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Well-known binary of a geometry"
+		},
+		{
+			"trigger": "ST_AsWKT",
+			"contents": "ST_AsWKT(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Well-known text of a geometry"
+		},
+		{
+			"trigger": "ST_BOUNDARY",
+			"contents": "ST_BOUNDARY(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Boundary of a geometry"
+		},
+		{
+			"trigger": "ST_Buffer",
+			"contents": "ST_Buffer(${1:g}, ${2:d})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Points within distance d of a geometry"
+		},
+		{
+			"trigger": "ST_Buffer_Strategy",
+			"contents": "ST_Buffer_Strategy(${1:strategy})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Strategy option of ST_Buffer()"
+		},
+		{
+			"trigger": "ST_Centroid",
+			"contents": "ST_Centroid(${1:mpoly})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Centroid point"
+		},
+		{
+			"trigger": "ST_Collect",
+			"contents": "ST_Collect(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Aggregate geometries into a collection"
+		},
+		{
+			"trigger": "ST_Contains",
+			"contents": "ST_Contains(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if g1 contains g2"
+		},
+		{
+			"trigger": "ST_ConvexHull",
+			"contents": "ST_ConvexHull(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Convex hull"
+		},
+		{
+			"trigger": "ST_Crosses",
+			"contents": "ST_Crosses(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the geometries cross"
+		},
+		{
+			"trigger": "ST_Difference",
+			"contents": "ST_Difference(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Point set difference"
+		},
+		{
+			"trigger": "ST_Dimension",
+			"contents": "ST_Dimension(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Dimension of a geometry"
+		},
+		{
+			"trigger": "ST_Disjoint",
+			"contents": "ST_Disjoint(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if disjoint"
+		},
+		{
+			"trigger": "ST_Distance",
+			"contents": "ST_Distance(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Distance of two geometries; [, unit]"
+		},
+		{
+			"trigger": "ST_Distance_Sphere",
+			"contents": "ST_Distance_Sphere(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Distance on the earth in meters; [, radius]"
+		},
+		{
+			"trigger": "ST_EndPoint",
+			"contents": "ST_EndPoint(${1:ls})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Last point of a LineString"
+		},
+		{
+			"trigger": "ST_Envelope",
+			"contents": "ST_Envelope(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Minimum bounding rectangle"
+		},
+		{
+			"trigger": "ST_Equals",
+			"contents": "ST_Equals(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if spatially equal"
+		},
+		{
+			"trigger": "ST_ExteriorRing",
+			"contents": "ST_ExteriorRing(${1:poly})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Outer ring of a polygon"
+		},
+		{
+			"trigger": "ST_FrechetDistance",
+			"contents": "ST_FrechetDistance(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Discrete Frechet distance; [, unit]"
+		},
+		{
+			"trigger": "ST_GeoHash",
+			"contents": "ST_GeoHash(${1:longitude}, ${2:latitude}, ${3:max_length})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geohash string"
+		},
+		{
+			"trigger": "ST_GeomCollFromText",
+			"contents": "ST_GeomCollFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry collection from WKT; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_GeomCollFromTxt",
+			"contents": "ST_GeomCollFromTxt(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry collection from WKT"
+		},
+		{
+			"trigger": "ST_GeomCollFromWKB",
+			"contents": "ST_GeomCollFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry collection from WKB; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_GeometryCollectionFromText",
+			"contents": "ST_GeometryCollectionFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry collection from WKT"
+		},
+		{
+			"trigger": "ST_GeometryCollectionFromWKB",
+			"contents": "ST_GeometryCollectionFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry collection from WKB"
+		},
+		{
+			"trigger": "ST_GeometryFromText",
+			"contents": "ST_GeometryFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry from WKT; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_GeometryFromWKB",
+			"contents": "ST_GeometryFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry from WKB; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_GeometryN",
+			"contents": "ST_GeometryN(${1:gc}, ${2:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "N-th geometry of a collection"
+		},
+		{
+			"trigger": "ST_GeometryType",
+			"contents": "ST_GeometryType(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Type name of a geometry"
+		},
+		{
+			"trigger": "ST_GeomFromGeoJSON",
+			"contents": "ST_GeomFromGeoJSON(${1:str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry from GeoJSON; [, options[, srid]]"
+		},
+		{
+			"trigger": "ST_GeomFromText",
+			"contents": "ST_GeomFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry from WKT; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_GeomFromWKB",
+			"contents": "ST_GeomFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry from WKB; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_HausdorffDistance",
+			"contents": "ST_HausdorffDistance(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Discrete Hausdorff distance; [, unit]"
+		},
+		{
+			"trigger": "ST_InteriorRingN",
+			"contents": "ST_InteriorRingN(${1:poly}, ${2:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "N-th inner ring of a polygon"
+		},
+		{
+			"trigger": "ST_Intersection",
+			"contents": "ST_Intersection(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Point set intersection"
+		},
+		{
+			"trigger": "ST_Intersects",
+			"contents": "ST_Intersects(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the geometries intersect"
+		},
+		{
+			"trigger": "ST_IsClosed",
+			"contents": "ST_IsClosed(${1:ls})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if a LineString is closed"
+		},
+		{
+			"trigger": "ST_IsEmpty",
+			"contents": "ST_IsEmpty(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the geometry is empty"
+		},
+		{
+			"trigger": "ST_IsRing",
+			"contents": "ST_IsRing(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if a LineString is closed and simple"
+		},
+		{
+			"trigger": "ST_IsSimple",
+			"contents": "ST_IsSimple(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the geometry is simple"
+		},
+		{
+			"trigger": "ST_IsValid",
+			"contents": "ST_IsValid(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the geometry is valid"
+		},
+		{
+			"trigger": "ST_LatFromGeoHash",
+			"contents": "ST_LatFromGeoHash(${1:geohash_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Latitude of a geohash"
+		},
+		{
+			"trigger": "ST_Latitude",
+			"contents": "ST_Latitude(${1:p})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Latitude of a point; [, new_value]"
+		},
+		{
+			"trigger": "ST_Length",
+			"contents": "ST_Length(${1:ls})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Length of a LineString; [, unit]"
+		},
+		{
+			"trigger": "ST_LineFromText",
+			"contents": "ST_LineFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "LineString from WKT; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_LineFromWKB",
+			"contents": "ST_LineFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "LineString from WKB; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_LineInterpolatePoint",
+			"contents": "ST_LineInterpolatePoint(${1:ls}, ${2:fraction})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Point at a fraction of the length"
+		},
+		{
+			"trigger": "ST_LineInterpolatePoints",
+			"contents": "ST_LineInterpolatePoints(${1:ls}, ${2:fraction})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Points at fraction intervals of the length"
+		},
+		{
+			"trigger": "ST_LineStringFromText",
+			"contents": "ST_LineStringFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "LineString from WKT"
+		},
+		{
+			"trigger": "ST_LineStringFromWKB",
+			"contents": "ST_LineStringFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "LineString from WKB"
+		},
+		{
+			"trigger": "ST_LongFromGeoHash",
+			"contents": "ST_LongFromGeoHash(${1:geohash_str})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Longitude of a geohash"
+		},
+		{
+			"trigger": "ST_Longitude",
+			"contents": "ST_Longitude(${1:p})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Longitude of a point; [, new_value]"
+		},
+		{
+			"trigger": "ST_MakeEnvelope",
+			"contents": "ST_MakeEnvelope(${1:pt1}, ${2:pt2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Rectangle spanned by two points"
+		},
+		{
+			"trigger": "ST_MLineFromText",
+			"contents": "ST_MLineFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiLineString from WKT"
+		},
+		{
+			"trigger": "ST_MLineFromWKB",
+			"contents": "ST_MLineFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiLineString from WKB"
+		},
+		{
+			"trigger": "ST_MPointFromText",
+			"contents": "ST_MPointFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPoint from WKT"
+		},
+		{
+			"trigger": "ST_MPointFromWKB",
+			"contents": "ST_MPointFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPoint from WKB"
+		},
+		{
+			"trigger": "ST_MPolyFromText",
+			"contents": "ST_MPolyFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPolygon from WKT"
+		},
+		{
+			"trigger": "ST_MPolyFromWKB",
+			"contents": "ST_MPolyFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPolygon from WKB"
+		},
+		{
+			"trigger": "ST_MultiLineStringFromText",
+			"contents": "ST_MultiLineStringFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiLineString from WKT"
+		},
+		{
+			"trigger": "ST_MultiLineStringFromWKB",
+			"contents": "ST_MultiLineStringFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiLineString from WKB"
+		},
+		{
+			"trigger": "ST_MultiPointFromText",
+			"contents": "ST_MultiPointFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPoint from WKT"
+		},
+		{
+			"trigger": "ST_MultiPointFromWKB",
+			"contents": "ST_MultiPointFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPoint from WKB"
+		},
+		{
+			"trigger": "ST_MultiPolygonFromText",
+			"contents": "ST_MultiPolygonFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPolygon from WKT"
+		},
+		{
+			"trigger": "ST_MultiPolygonFromWKB",
+			"contents": "ST_MultiPolygonFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "MultiPolygon from WKB"
+		},
+		{
+			"trigger": "ST_NumGeometries",
+			"contents": "ST_NumGeometries(${1:gc})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Number of geometries of a collection"
+		},
+		{
+			"trigger": "ST_NumInteriorRing",
+			"contents": "ST_NumInteriorRing(${1:poly})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Number of inner rings"
+		},
+		{
+			"trigger": "ST_NumInteriorRings",
+			"contents": "ST_NumInteriorRings(${1:poly})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Number of inner rings"
+		},
+		{
+			"trigger": "ST_NumPoints",
+			"contents": "ST_NumPoints(${1:ls})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Number of points of a LineString"
+		},
+		{
+			"trigger": "ST_Overlaps",
+			"contents": "ST_Overlaps(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the geometries overlap"
+		},
+		{
+			"trigger": "ST_PointAtDistance",
+			"contents": "ST_PointAtDistance(${1:ls}, ${2:distance})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Point at a distance along a LineString"
+		},
+		{
+			"trigger": "ST_PointFromGeoHash",
+			"contents": "ST_PointFromGeoHash(${1:geohash_str}, ${2:srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Point of a geohash"
+		},
+		{
+			"trigger": "ST_PointFromText",
+			"contents": "ST_PointFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Point from WKT; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_PointFromWKB",
+			"contents": "ST_PointFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Point from WKB; [, srid[, options]]"
+		},
+		{
+			"trigger": "ST_PointN",
+			"contents": "ST_PointN(${1:ls}, ${2:N})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "N-th point of a LineString"
+		},
+		{
+			"trigger": "ST_POINTONSURFACE",
+			"contents": "ST_POINTONSURFACE(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Point on a surface"
+		},
+		{
+			"trigger": "ST_PolyFromText",
+			"contents": "ST_PolyFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Polygon from WKT"
+		},
+		{
+			"trigger": "ST_PolyFromWKB",
+			"contents": "ST_PolyFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Polygon from WKB"
+		},
+		{
+			"trigger": "ST_PolygonFromText",
+			"contents": "ST_PolygonFromText(${1:wkt})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Polygon from WKT"
+		},
+		{
+			"trigger": "ST_PolygonFromWKB",
+			"contents": "ST_PolygonFromWKB(${1:wkb})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Polygon from WKB"
+		},
+		{
+			"trigger": "ST_RELATE",
+			"contents": "ST_RELATE(${1:g1}, ${2:g2}, ${3:matrix})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if the geometries match the DE-9IM pattern"
+		},
+		{
+			"trigger": "ST_Simplify",
+			"contents": "ST_Simplify(${1:g}, ${2:max_distance})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Simplified geometry"
+		},
+		{
+			"trigger": "ST_SRID",
+			"contents": "ST_SRID(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Spatial reference id; ST_SRID(g[, srid]) sets it"
+		},
+		{
+			"trigger": "ST_StartPoint",
+			"contents": "ST_StartPoint(${1:ls})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "First point of a LineString"
+		},
+		{
+			"trigger": "ST_SwapXY",
+			"contents": "ST_SwapXY(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry with swapped coordinates"
+		},
+		{
+			"trigger": "ST_SymDifference",
+			"contents": "ST_SymDifference(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Symmetric difference"
+		},
+		{
+			"trigger": "ST_Touches",
+			"contents": "ST_Touches(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if the geometries touch"
+		},
+		{
+			"trigger": "ST_Transform",
+			"contents": "ST_Transform(${1:g}, ${2:target_srid})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Geometry in another spatial reference system"
+		},
+		{
+			"trigger": "ST_Union",
+			"contents": "ST_Union(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Point set union"
+		},
+		{
+			"trigger": "ST_Validate",
+			"contents": "ST_Validate(${1:g})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Validated geometry"
+		},
+		{
+			"trigger": "ST_Within",
+			"contents": "ST_Within(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "1 if g1 is within g2"
+		},
+		{
+			"trigger": "ST_X",
+			"contents": "ST_X(${1:p})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "X coordinate; ST_X(p[, new_value])"
+		},
+		{
+			"trigger": "ST_Y",
+			"contents": "ST_Y(${1:p})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "spatial",
+			"details": "Y coordinate; ST_Y(p[, new_value])"
+		},
+		{
+			"trigger": "STARTPOINT",
+			"contents": "STARTPOINT(${1:ls})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_StartPoint()"
+		},
+		{
+			"trigger": "TOUCHES",
+			"contents": "TOUCHES(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if the geometries touch"
+		},
+		{
+			"trigger": "WITHIN",
+			"contents": "WITHIN(${1:g1}, ${2:g2})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "1 if g1 is within g2"
+		},
+		{
+			"trigger": "X",
+			"contents": "X(${1:p})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_X()"
+		},
+		{
+			"trigger": "Y",
+			"contents": "Y(${1:p})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "MariaDB",
+			"details": "Synonym of ST_Y()"
+		}
+	]
+}

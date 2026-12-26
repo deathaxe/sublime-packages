@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[CREATE TRIGGER ${1:name}
+	${2:AFTER} ${3:UPDATE} ON ${4:table}
+	REFERENCING OLD ROW AS ${5:old_row} NEW ROW AS ${6:new_row}
+	FOR EACH ROW
+	WHEN (${7:condition})
+	$0;]]></content>
+	<tabTrigger>ctrg</tabTrigger>
+	<scope>source.sql.ansi - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Row trigger</description>
+</snippet>

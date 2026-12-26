@@ -1,0 +1,19 @@
+{
+	"scope": "source.sql.cql & (meta.statement.create | meta.statement.alter) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "JSON",
+			"contents": "JSON()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "constraint",
+			"details": "CHECK JSON(): the text is valid JSON"
+		},
+		{
+			"trigger": "REGEXP",
+			"contents": "REGEXP()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "constraint",
+			"details": "CHECK REGEXP() = 'pattern': the text matches"
+		}
+	]
+}

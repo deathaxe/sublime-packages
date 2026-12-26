@@ -1,0 +1,59 @@
+{
+	"scope": "source.sql.psql & (meta.statement.create | meta.statement.alter | meta.statement.copy | meta.statement.maintenance) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "auto",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "option value",
+			"details": "decide automatically"
+		},
+		{
+			"trigger": "builtin",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "option value",
+			"details": "builtin locale provider"
+		},
+		{
+			"trigger": "double",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "option value",
+			"details": "alignment of 8 bytes"
+		},
+		{
+			"trigger": "FILE_COPY",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "option value",
+			"details": "database creation strategy copying the files"
+		},
+		{
+			"trigger": "icu",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "option value",
+			"details": "ICU locale provider"
+		},
+		{
+			"trigger": "libc",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "option value",
+			"details": "locale provider of the C library"
+		},
+		{
+			"trigger": "lz4",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "option value",
+			"details": "LZ4 compression method"
+		},
+		{
+			"trigger": "pglz",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "option value",
+			"details": "built-in compression method"
+		},
+		{
+			"trigger": "WAL_LOG",
+			"kind": ["variable", "c", "Constant"],
+			"annotation": "option value",
+			"details": "database creation strategy logging every block"
+		}
+	]
+}

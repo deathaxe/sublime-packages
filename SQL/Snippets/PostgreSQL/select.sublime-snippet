@@ -1,0 +1,8 @@
+<snippet>
+	<content><![CDATA[SELECT ${2:*}
+FROM ${1:table}
+WHERE ${3:condition};$0]]></content>
+	<tabTrigger>sel</tabTrigger>
+	<scope>source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Query rows with a condition</description>
+</snippet>

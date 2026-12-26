@@ -1,0 +1,20 @@
+{
+	// PostgreSQL 19 documentation
+	"scope": "source.sql.psql - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "generate_series",
+			"contents": "generate_series(${1:start}, ${2:stop})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "series",
+			"details": "rows from start to stop [, step]"
+		},
+		{
+			"trigger": "generate_subscripts",
+			"contents": "generate_subscripts(${1:array}, ${2:dimension})$0",
+			"kind": ["function", "t", "Table Function"],
+			"annotation": "series",
+			"details": "subscripts of an array dimension as rows"
+		}
+	]
+}

@@ -1,0 +1,54 @@
+{
+	"scope": "source.sql.ansi & (meta.group.match-recognize | meta.statement.select meta.group) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "CLASSIFIER",
+			"contents": "CLASSIFIER()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "row pattern",
+			"details": "Pattern variable the row is mapped to"
+		},
+		{
+			"trigger": "FIRST",
+			"contents": "FIRST(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "row pattern",
+			"details": "Value of the first row of a variable: FIRST(expr[, offset])"
+		},
+		{
+			"trigger": "LAST",
+			"contents": "LAST(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "row pattern",
+			"details": "Value of the last row of a variable: LAST(expr[, offset])"
+		},
+		{
+			"trigger": "MATCH_NUMBER",
+			"contents": "MATCH_NUMBER()$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "row pattern",
+			"details": "Number of the current match"
+		},
+		{
+			"trigger": "NEXT",
+			"contents": "NEXT(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "row pattern",
+			"details": "Value of a later row: NEXT(expr[, offset])"
+		},
+		{
+			"trigger": "PERMUTE",
+			"contents": "PERMUTE(${1:patterns})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "row pattern",
+			"details": "All orders of the listed row patterns"
+		},
+		{
+			"trigger": "PREV",
+			"contents": "PREV(${1:expression})$0",
+			"kind": ["function", "f", "Function"],
+			"annotation": "row pattern",
+			"details": "Value of an earlier row: PREV(expr[, offset])"
+		}
+	]
+}

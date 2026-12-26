@@ -1,0 +1,10 @@
+<snippet>
+	<content><![CDATA[DECLARE EXIT HANDLER FOR SQLEXCEPTION
+BEGIN
+	ROLLBACK;
+	RESIGNAL;
+END;$0]]></content>
+	<tabTrigger>hdl</tabTrigger>
+	<scope>source.sql - source.sql.ansi - source.sql.cql - source.sql.psql - source.sql.tsql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Exit handler rolling back on errors</description>
+</snippet>

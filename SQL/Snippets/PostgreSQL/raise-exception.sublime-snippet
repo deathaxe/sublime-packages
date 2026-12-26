@@ -1,0 +1,7 @@
+<snippet>
+	<content><![CDATA[RAISE EXCEPTION '${1:message %}', ${2:value}
+	USING ERRCODE = '${3:P0001}';$0]]></content>
+	<tabTrigger>rse</tabTrigger>
+	<scope>source.sql.psql &amp; (meta.block) - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Raise an error with a code</description>
+</snippet>

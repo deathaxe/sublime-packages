@@ -1,0 +1,11 @@
+<snippet>
+	<content><![CDATA[BEGIN TRANSACTION
+	LET ${1:row} = (SELECT ${2:column} FROM ${3:table} WHERE ${4:id} = ${5:?});
+	IF ${1:row}.${2:column} ${6:>} ${7:0} THEN
+		${0}
+	END IF
+COMMIT TRANSACTION;]]></content>
+	<tabTrigger>trx</tabTrigger>
+	<scope>source.sql.cql - source.sql comment - source.sql string - source.sql meta.interpolation</scope>
+	<description>Read, check and write atomically (Accord)</description>
+</snippet>

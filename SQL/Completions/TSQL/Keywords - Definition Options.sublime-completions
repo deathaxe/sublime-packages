@@ -1,0 +1,265 @@
+{
+	"scope": "source.sql.tsql - source.sql meta.statement - source.sql comment - source.sql string - source.sql meta.interpolation, source.sql.tsql & (meta.statement.create | meta.statement.alter | meta.statement.drop | meta.statement.grant | meta.statement.deny | meta.statement.revoke | meta.statement.add | meta.statement.backup | meta.statement.restore | meta.statement.open | meta.statement.close | meta.statement.truncate | meta.statement.enable | meta.statement.disable | meta.statement.conversation | meta.statement.send | meta.statement.receive | meta.statement.get | meta.statement.end | meta.statement.move | meta.statement.execute | meta.statement.kill) - source.sql comment - source.sql string - source.sql meta.interpolation",
+	"completions": [
+		{
+			"trigger": "AES_128",
+			"kind": ["variable", "c", "Constant"],
+			"details": "AES with 128 bit key"
+		},
+		{
+			"trigger": "AES_192",
+			"kind": ["variable", "c", "Constant"],
+			"details": "AES with 192 bit key"
+		},
+		{
+			"trigger": "AES_256",
+			"kind": ["variable", "c", "Constant"],
+			"details": "AES with 256 bit key"
+		},
+		{
+			"trigger": "AFTER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "run after an event, or point in time after"
+		},
+		{
+			"trigger": "AUTHENTICATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "authentication settings"
+		},
+		{
+			"trigger": "AUTHORIZATION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "owner of the object"
+		},
+		{
+			"trigger": "BUFFER POOL EXTENSION",
+			"kind": ["variable", "o", "Option"],
+			"details": "buffer pool extension on SSD"
+		},
+		{
+			"trigger": "CERTIFICATE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "X.509 certificate"
+		},
+		{
+			"trigger": "CHECKSUM",
+			"kind": ["variable", "c", "Constant"],
+			"details": "page checksums"
+		},
+		{
+			"trigger": "CONTRACT",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "message types of a conversation"
+		},
+		{
+			"trigger": "COPY_ONLY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "backup not affecting the backup chain"
+		},
+		{
+			"trigger": "DATABASE_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "name of the other database"
+		},
+		{
+			"trigger": "DEFAULT_LANGUAGE",
+			"kind": ["variable", "o", "Option"],
+			"details": "default language of users and principals"
+		},
+		{
+			"trigger": "DESCRIPTION",
+			"kind": ["variable", "o", "Option"],
+			"details": "descriptive text"
+		},
+		{
+			"trigger": "DIRECTORY_NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "FILESTREAM directory of the database"
+		},
+		{
+			"trigger": "DISABLED",
+			"kind": ["variable", "c", "Constant"],
+			"details": "feature is off"
+		},
+		{
+			"trigger": "ENABLE_BROKER",
+			"kind": ["variable", "o", "Option"],
+			"details": "turn Service Broker on"
+		},
+		{
+			"trigger": "ENCRYPTION",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "encrypt data, dialogs or definitions"
+		},
+		{
+			"trigger": "ERROR_BROKER_CONVERSATIONS",
+			"kind": ["variable", "o", "Option"],
+			"details": "end all conversations with errors"
+		},
+		{
+			"trigger": "EVENT NOTIFICATION",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "send event information to a service"
+		},
+		{
+			"trigger": "FILEGROUP",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "named set of data files"
+		},
+		{
+			"trigger": "FORCE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "continue although data may be lost"
+		},
+		{
+			"trigger": "GROUP",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "group of processors or databases"
+		},
+		{
+			"trigger": "LOG",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "transaction log"
+		},
+		{
+			"trigger": "MASTER KEY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "database master key"
+		},
+		{
+			"trigger": "MAX_FILES",
+			"kind": ["variable", "o", "Option"],
+			"details": "number of files kept"
+		},
+		{
+			"trigger": "MAXSIZE",
+			"kind": ["variable", "o", "Option"],
+			"details": "maximum size of a database or file"
+		},
+		{
+			"trigger": "MESSAGE TYPE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "type of Service Broker messages"
+		},
+		{
+			"trigger": "NAME",
+			"kind": ["variable", "o", "Option"],
+			"details": "name of the object"
+		},
+		{
+			"trigger": "NEW_BROKER",
+			"kind": ["variable", "o", "Option"],
+			"details": "assign a new broker identifier"
+		},
+		{
+			"trigger": "NONE",
+			"kind": ["variable", "c", "Constant"],
+			"details": "no value or nothing"
+		},
+		{
+			"trigger": "ON DATABASE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "database scoped object or trigger"
+		},
+		{
+			"trigger": "OUT",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "parameter returning a value"
+		},
+		{
+			"trigger": "OWNER",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "owner of the object"
+		},
+		{
+			"trigger": "PARTIAL",
+			"kind": ["variable", "c", "Constant"],
+			"details": "partial containment or piecemeal restore"
+		},
+		{
+			"trigger": "PARTNER",
+			"kind": ["variable", "o", "Option"],
+			"details": "database mirroring partner"
+		},
+		{
+			"trigger": "PASSWORD",
+			"kind": ["variable", "o", "Option"],
+			"details": "password of a principal or key"
+		},
+		{
+			"trigger": "PRIVATE KEY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "private key of a certificate or key pair"
+		},
+		{
+			"trigger": "RC4",
+			"kind": ["variable", "c", "Constant"],
+			"details": "RC4 encryption (deprecated)"
+		},
+		{
+			"trigger": "READONLY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "cannot be changed"
+		},
+		{
+			"trigger": "RECOVERY",
+			"kind": ["variable", "o", "Option"],
+			"details": "recovery of the database"
+		},
+		{
+			"trigger": "RESTRICTED_USER",
+			"kind": ["variable", "c", "Constant"],
+			"details": "only owners and administrators"
+		},
+		{
+			"trigger": "SCHEMABINDING",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "bind to the referenced objects"
+		},
+		{
+			"trigger": "SEARCH PROPERTY LIST",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "document properties of full-text search"
+		},
+		{
+			"trigger": "SERVICE",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "Service Broker service or service key"
+		},
+		{
+			"trigger": "SERVICE MASTER KEY",
+			"kind": ["keyword", "n", "Object Type"],
+			"details": "root key of the instance"
+		},
+		{
+			"trigger": "STATE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "state of the object"
+		},
+		{
+			"trigger": "TO URL",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "write to storage"
+		},
+		{
+			"trigger": "TRIPLE_DES_3KEY",
+			"kind": ["variable", "c", "Constant"],
+			"details": "Triple DES with 192 bit key (deprecated)"
+		},
+		{
+			"trigger": "UNSAFE",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "unrestricted assembly permission"
+		},
+		{
+			"trigger": "WINDOWS",
+			"kind": ["keyword", "k", "Keyword"],
+			"details": "Windows platform or authentication"
+		},
+		{
+			"trigger": "WITNESS",
+			"kind": ["variable", "o", "Option"],
+			"details": "database mirroring witness"
+		}
+	]
+}
