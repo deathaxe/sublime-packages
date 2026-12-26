@@ -101,8 +101,8 @@ SELECT \"a\"\"b\" FROM t;
 SELECT \"a\"\"b\"(1) FROM t;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                  ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                         ^ - meta.statement
 --        ^^^^ variable.function.sql constant.character.escape.sql

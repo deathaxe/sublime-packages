@@ -1039,7 +1039,7 @@ contexts:
     # <new specification> ::= NEW <user-defined type name> <SQL argument list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#new-specification
     - match: \b(?i:new)\b
-      scope: keyword.operator.new.sql
+      scope: meta.function-call.identifier.sql keyword.operator.new.sql
       push:
         - maybe-function-call-argument-list
         - expect-user-defined-type-name

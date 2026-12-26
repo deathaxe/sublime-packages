@@ -358,7 +358,7 @@ contexts:
       push: inside-domain-check-case-expression
     - include: expressions-except-calls
     - match: \b(?!(?i:substring)\b)(?:{{special_argument_functions}}|(?i:cast|treat))(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-domain-check-argument-list
     # (functions with clauses or patterns keep their own argument lists)
     - include: built-in-scalar-function-calls
@@ -376,14 +376,14 @@ contexts:
     - include: inside-case-expression
 
   maybe-domain-check-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: inside-domain-check-argument-list
     - include: else-pop
 
   inside-domain-check-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: as-data-type-clauses
     - match: \b{{special_function_argument_keywords}}\b
       scope: keyword.other.sql
@@ -6037,23 +6037,23 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#inverse-distribution-function-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grouping-operation
     - match: \b(?:{{aggregate_functions}}|{{additional_aggregate_functions}})(?=\s*\()
-      scope: support.function.aggregate.sql
+      scope: meta.function-call.identifier.sql support.function.aggregate.sql
       push: maybe-function-call-argument-list
     # <JSON aggregate function> ::= <JSON object aggregate constructor>
     #   | <JSON array aggregate constructor>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-aggregate-function
     - match: \b(?i:json_objectagg)(?=\s*\()
-      scope: support.function.aggregate.sql
+      scope: meta.function-call.identifier.sql support.function.aggregate.sql
       push: maybe-json-object-argument-list
     - match: \b(?i:json_arrayagg)(?=\s*\()
-      scope: support.function.aggregate.sql
+      scope: meta.function-call.identifier.sql support.function.aggregate.sql
       push: maybe-json-function-argument-list
     # <listagg set function> ::= LISTAGG ( [ <set quantifier> ] <expression> ,
     #   <listagg separator> [ <listagg overflow clause> ] ) <within group specification>
     # <listagg separator> ::= <character string literal>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#listagg-set-function
     - match: \b(?i:listagg)(?=\s*\()
-      scope: support.function.aggregate.sql
+      scope: meta.function-call.identifier.sql support.function.aggregate.sql
       push: maybe-listagg-argument-list
     # <hypothetical set function> ::= <rank function type>
     #   ( <expression> [ , ... ] ) <within group specification>
@@ -6062,18 +6062,18 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#hypothetical-set-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rank-function-type
     - match: \b(?i:cume_dist|dense_rank|percent_rank|rank)(?=\s*\(\s*[^\s)])
-      scope: support.function.aggregate.sql
+      scope: meta.function-call.identifier.sql support.function.aggregate.sql
       push: maybe-function-call-argument-list
 
   maybe-listagg-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: inside-listagg-argument-list
     - include: else-pop
 
   inside-listagg-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     # <listagg overflow clause> ::= ON OVERFLOW <overflow behavior>
@@ -6141,7 +6141,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#datetime-value-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
     - match: \b{{builtin_scalar_functions}}\b
-      scope: support.function.scalar.sql
+      scope: meta.function-call.identifier.sql support.function.scalar.sql
       push: maybe-function-call-argument-list
     - include: current-transform-group-functions
     # see <cast specification>
@@ -6150,14 +6150,14 @@ contexts:
     # <target subtype> ::= <data type>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#subtype-treatment
     - match: \b(?i:cast|treat)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-cast-argument-list
     # functions with keyword separated arguments
     # <extract expression> ::= EXTRACT ( <extract field> FROM <extract source> )
     # <extract source> ::= <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extract-expression
     - match: \b(?i:extract)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-extract-argument-list
     # SQL/JSON functions with keyword clauses
     # <JSON value function> ::= JSON_VALUE ( <JSON API common syntax> [ <JSON returning clause> ]
@@ -6194,10 +6194,10 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-API-common-syntax
     # https://www.postgresql.org/docs/current/functions-json.html
     - match: \b(?i:json_object)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-json-object-argument-list
     - match: \b{{json_functions}}(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-json-function-argument-list
     # <character position expression> ::= POSITION ( <expression> IN
     #   <expression> [ USING <char length units> ] )
@@ -6224,7 +6224,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#trim-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-overlay-function
     - match: \b{{special_argument_functions}}(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-special-function-argument-list
     # <character transliteration> ::=
     #   TRANSLATE ( <expression> USING <transliteration name> )
@@ -6232,7 +6232,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#character-transliteration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transcoding
     - match: \b(?i:convert|translate)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-transcoding-argument-list
     # <normalize function> ::= NORMALIZE ( <expression>
     #   [ , <normal form> [ , <normalize function result length> ] ] )
@@ -6245,12 +6245,12 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nth-value-function
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-first-or-last
     - match: \b(?i:nth_value)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push:
         - maybe-from-first-or-last
         - maybe-function-call-argument-list
     - match: \b(?i:normalize)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-normalize-argument-list
     # <regex substring function> ::= SUBSTRING_REGEX ( <XQuery pattern>
     #   [ FLAG <XQuery option flag> ] IN <regex subject string> [ FROM <start position> ]
@@ -6274,7 +6274,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-position-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#regex-transliteration
     - match: \b{{regex_functions}}(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regex-function-argument-list
 
   current-transform-group-functions:
@@ -6290,14 +6290,14 @@ contexts:
     # <cast operand> ::= <expression> | <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-specification
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#cast-operand
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: inside-cast-argument-list
     - include: else-pop
 
   inside-cast-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: as-data-type-clauses
     - include: expressions
@@ -6307,14 +6307,14 @@ contexts:
     # <primary datetime field> ::= YEAR | MONTH | DAY | HOUR | MINUTE | SECOND
     # <time zone field> ::= TIMEZONE_HOUR | TIMEZONE_MINUTE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#extract-field
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: inside-extract-argument-list
     - include: else-pop
 
   inside-extract-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - match: \b{{simple_identifier}}\b(?=\s+(?i:from)\b)
       scope: keyword.other.unit.sql
@@ -6332,12 +6332,10 @@ contexts:
     - include: else-pop
 
   maybe-json-object-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - inside-json-object-argument-list
-        - maybe-json-name
+      scope: punctuation.section.arguments.begin.sql
+      set: [inside-json-object-argument-list, maybe-json-name]
     - include: else-pop
 
   inside-json-object-argument-list:
@@ -6345,7 +6343,7 @@ contexts:
     #   [ <JSON constructor null clause> ] [ <JSON key uniqueness constraint> ]
     #   [ <JSON output clause> ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-object-aggregate-constructor
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - match: ','
       scope: punctuation.separator.arguments.sql
@@ -6380,14 +6378,14 @@ contexts:
     - include: else-pop
 
   maybe-normalize-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: inside-normalize-argument-list
     - include: else-pop
 
   inside-normalize-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - match: ','
       scope: punctuation.separator.arguments.sql
@@ -6401,9 +6399,9 @@ contexts:
     - include: else-pop
 
   maybe-regex-function-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set:
         - inside-regex-function-argument-list
         - maybe-xquery-regexp-string
@@ -6411,7 +6409,7 @@ contexts:
     - include: else-pop
 
   inside-regex-function-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - match: \b(?i:flag)\b
@@ -6434,14 +6432,14 @@ contexts:
     - include: else-pop
 
   maybe-special-function-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: inside-special-function-argument-list
     - include: else-pop
 
   inside-special-function-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: named-arguments
@@ -6466,14 +6464,14 @@ contexts:
     - include: else-pop
 
   maybe-transcoding-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: inside-transcoding-argument-list
     - include: else-pop
 
   inside-transcoding-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: named-arguments
@@ -6486,23 +6484,23 @@ contexts:
     # used by MySQL, PostgreSQL and T-SQL (<regexp function>)
     # (the functions differ in the position of their flags)
     - match: \b{{regexp_third_flags_functions}}\b(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regexp-flags-third-argument-list
     - match: \b{{regexp_fourth_flags_functions}}\b(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regexp-flags-fourth-argument-list
     - match: \b{{regexp_fifth_flags_functions}}\b(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regexp-flags-fifth-argument-list
     - match: \b{{regexp_sixth_flags_functions}}\b(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regexp-flags-sixth-argument-list
 
   maybe-regexp-flags-fifth-argument-list:
     # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set:
         - inside-regexp-function-argument-list
         - maybe-regexp-flags
@@ -6519,9 +6517,9 @@ contexts:
 
   maybe-regexp-flags-fourth-argument-list:
     # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set:
         - inside-regexp-function-argument-list
         - maybe-regexp-flags
@@ -6537,9 +6535,9 @@ contexts:
   maybe-regexp-flags-sixth-argument-list:
     # (the third argument is a position or, as string literal, the replacement)
     # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set:
         - inside-regexp-function-argument-list
         - maybe-regexp-flags
@@ -6559,9 +6557,9 @@ contexts:
 
   maybe-regexp-flags-third-argument-list:
     # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set:
         - inside-regexp-function-argument-list
         - maybe-regexp-flags
@@ -6582,7 +6580,7 @@ contexts:
   inside-regexp-function-argument-list:
     # the arguments behind those with a meaning of their own
     # (PostgreSQL adds named arguments)
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: inside-function-call-argument-list
 
   maybe-function-call-argument-separator:
@@ -6594,12 +6592,12 @@ contexts:
 
   built-in-user-function-calls:
     - match: \b{{builtin_user_functions}}\b
-      scope: support.function.user.sql
+      scope: meta.function-call.identifier.sql support.function.user.sql
       push: maybe-function-call-argument-list
 
   built-in-user-function-call:
     - match: \b{{builtin_user_functions}}\b
-      scope: support.function.user.sql
+      scope: meta.function-call.identifier.sql support.function.user.sql
       set: maybe-function-call-argument-list
 
   user-defined-function-calls:
@@ -6626,9 +6624,9 @@ contexts:
 
   maybe-function-call-argument-list:
     - meta_include_prototype: false
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: [inside-function-call-argument-list, maybe-wildcard-identifier]
     # comments between the routine name and its arguments stay outside
     # meta.function-call (a niladic function may be followed by any comment)
@@ -6639,12 +6637,12 @@ contexts:
   maybe-commented-function-call-argument-list:
     # (comments via prototype)
     - match: \(
-      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: [inside-function-call-argument-list, maybe-wildcard-identifier]
     - include: else-pop
 
   inside-function-call-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: named-arguments
@@ -6662,27 +6660,27 @@ contexts:
     # <JSON table error behavior> ::= ERROR | EMPTY
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table
     - match: \b(?i:json_table)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       set:
         - maybe-table-alias
         - maybe-json-function-argument-list
 
   maybe-json-function-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: inside-json-function-argument-list
     - include: else-pop
 
   inside-json-function-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: json-function-arguments
 
   function-call-argument-list-end:
     - match: \)
-      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+      scope: punctuation.section.arguments.end.sql
       pop: 1
     - include: pop-before-terminator
 
@@ -6727,6 +6725,12 @@ contexts:
       scope: keyword.operator.assignment.sql
       pop: 1
     - include: else-pop
+
+  pattern-function-argument-list-end:
+    # these lists are entered with their name, which a meta_scope would cover, too
+    - match: \)
+      scope: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.end.sql
+      pop: 1
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
@@ -7147,16 +7151,14 @@ contexts:
 ###[ GRAPH PATTERN EXPRESSIONS ]###############################################
 
   maybe-graph-table-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - inside-graph-table-argument-list
-        - maybe-other-name
+      scope: punctuation.section.arguments.begin.sql
+      set: [inside-graph-table-argument-list, maybe-other-name]
     - include: else-pop
 
   inside-graph-table-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: pop-before-statement-end
     - match: \b(?i:match)\b
@@ -7493,7 +7495,7 @@ contexts:
     #   MATCH <graph pattern> [ <graph table rows clause> ] <graph table columns clause> )
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph_table-operator.html
     - match: \b(?i:graph_table)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       set:
         - maybe-table-alias
         - maybe-graph-table-argument-list
@@ -8169,16 +8171,17 @@ contexts:
         - maybe-dml-statement
         - inside-like-pattern-slash-escape
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        2: support.function.string.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        3: support.function.string.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       push: inside-like-function-argument-list-slash-escape
 
   inside-like-function-argument-list-slash-escape:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_content_scope: meta.function-call.arguments.sql meta.group.sql
     - include: like-pattern-parts-slash-escape
+    - include: pattern-function-argument-list-end
     - include: inside-function-call-argument-list
 
   maybe-like-string-slash-escape:
@@ -8249,16 +8252,17 @@ contexts:
         - maybe-dml-statement
         - inside-like-pattern-unknown-escape
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        2: support.function.string.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        3: support.function.string.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       push: inside-like-function-argument-list-unknown-escape
 
   inside-like-function-argument-list-unknown-escape:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_content_scope: meta.function-call.arguments.sql meta.group.sql
     - include: like-pattern-parts-unknown-escape
+    - include: pattern-function-argument-list-end
     - include: inside-function-call-argument-list
 
   maybe-like-string-unknown-escape:
@@ -8333,19 +8337,20 @@ contexts:
         - maybe-dml-statement
         - inside-like-pattern
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        2: support.function.string.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        3: support.function.string.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       push:
         - maybe-pattern-concatenation
         - inside-like-function-argument-list
     - include: pattern-operands
 
   inside-like-function-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_content_scope: meta.function-call.arguments.sql meta.group.sql
     - include: like-pattern-parts
+    - include: pattern-function-argument-list-end
     - include: inside-function-call-argument-list
 
   like-pattern-parts:
@@ -8361,11 +8366,11 @@ contexts:
         - maybe-dml-statement
         - inside-like-pattern
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        2: support.function.string.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        3: support.function.string.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       push: inside-like-function-argument-list
 
   maybe-adjacent-pattern-string:
@@ -8635,15 +8640,16 @@ contexts:
         - maybe-dml-statement
         - inside-similar-pattern-caret-escape
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       push: inside-similar-function-argument-list-caret-escape
 
   inside-similar-function-argument-list-caret-escape:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_content_scope: meta.function-call.arguments.sql meta.group.sql
     - include: similar-pattern-parts-caret-escape
+    - include: pattern-function-argument-list-end
     - include: inside-function-call-argument-list
 
   maybe-similar-string-caret-escape:
@@ -8721,15 +8727,16 @@ contexts:
         - maybe-dml-statement
         - inside-similar-pattern-slash-escape
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       push: inside-similar-function-argument-list-slash-escape
 
   inside-similar-function-argument-list-slash-escape:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_content_scope: meta.function-call.arguments.sql meta.group.sql
     - include: similar-pattern-parts-slash-escape
+    - include: pattern-function-argument-list-end
     - include: inside-function-call-argument-list
 
   maybe-similar-string-slash-escape:
@@ -8767,15 +8774,16 @@ contexts:
         - maybe-dml-statement
         - inside-similar-pattern-unknown-escape
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       push: inside-similar-function-argument-list-unknown-escape
 
   inside-similar-function-argument-list-unknown-escape:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_content_scope: meta.function-call.arguments.sql meta.group.sql
     - include: similar-pattern-parts-unknown-escape
+    - include: pattern-function-argument-list-end
     - include: inside-function-call-argument-list
 
   maybe-similar-string-unknown-escape:
@@ -8808,18 +8816,19 @@ contexts:
         - maybe-dml-statement
         - inside-similar-pattern
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       push:
         - maybe-pattern-concatenation
         - inside-similar-function-argument-list
     - include: pattern-operands
 
   inside-similar-function-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_content_scope: meta.function-call.arguments.sql meta.group.sql
     - include: similar-pattern-parts
+    - include: pattern-function-argument-list-end
     - include: inside-function-call-argument-list
 
   similar-pattern-parts:
@@ -8834,10 +8843,10 @@ contexts:
         - maybe-dml-statement
         - inside-similar-pattern
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       push: inside-similar-function-argument-list
 
   maybe-similar-string:
@@ -9857,6 +9866,11 @@ contexts:
 
   column-name-or-function-call:
     - meta_include_prototype: false
+    # most calls: a name no host interpolates into is consumed at once, which
+    # saves the steps below (dialects and hosts add characters to simple_identifier)
+    - match: \b[[:alpha:]_][[:alnum:]_]*(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-function-call-argument-list
     - match: (?={{identifier_part_for_lookahead}}\s*(?:{{member_accessors}}|\())
       set: qualified-column-name-or-function-call
     - match: (?=\S)
@@ -10916,11 +10930,11 @@ contexts:
     - include: regexp-strings
     # REGEXP CONCAT('^', b, '$') (see like-pattern-parts)
     - match: '{{pattern_function_call_begin}}'
-      scope: meta.function-call.sql
       captures:
-        1: support.function.sql
-        2: support.function.string.sql
-        3: meta.group.sql punctuation.section.arguments.begin.sql
+        1: meta.function-call.identifier.sql
+        2: support.function.sql
+        3: support.function.string.sql
+        4: meta.function-call.arguments.sql meta.group.sql punctuation.section.arguments.begin.sql
       set:
         - inside-regexp-pattern-function-argument-list
         - maybe-regexp-string
@@ -10928,10 +10942,11 @@ contexts:
 
   inside-regexp-pattern-function-argument-list:
     # used by MySQL, PostgreSQL and T-SQL
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_content_scope: meta.function-call.arguments.sql meta.group.sql
     - match: ','
       scope: punctuation.separator.arguments.sql
       push: maybe-regexp-string
+    - include: pattern-function-argument-list-end
     - include: inside-function-call-argument-list
 
   regexp-strings:
@@ -11948,8 +11963,8 @@ variables:
   # calls of functions returning a <pattern>, whose string literals are parts of it
   pattern_function_call_begin: |-
     (?x: \b
-      (?: ({{pattern_functions}}) | ({{pattern_string_functions}}) )
-      \s* (\() )
+      ( (?: ({{pattern_functions}}) | ({{pattern_string_functions}}) ) \s* )
+      (\() )
   # (they return their arguments, joined, in another letter case or the first one with a value)
   pattern_functions: |-
     (?xi: coalesce | concat(?:_ws)? | lower | upper )

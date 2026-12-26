@@ -1235,15 +1235,15 @@ contexts:
     - include: tsql-event-predicate-operands
 
   tsql-maybe-event-compare-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: tsql-inside-event-compare-argument-list
     - include: else-pop
 
   tsql-inside-event-compare-argument-list:
     # ( <predicate source declaration> , <value> )
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: tsql-event-predicate-operands
@@ -7685,7 +7685,7 @@ contexts:
     # <severity> ::= <unsigned integer>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/raiserror-transact-sql
     - match: \b(?i:raiserror)\b
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       set:
         - tsql-inside-raiserror-statement
         - maybe-function-call-argument-list
@@ -8441,54 +8441,52 @@ contexts:
     # <patindex function> ::= PATINDEX ( <pattern> , <expression> )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/patindex-transact-sql
     - match: \b(?i:patindex)\b(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: tsql-maybe-patindex-argument-list
     # <try cast function> ::= TRY_CAST ( <expression> AS <data type> [ ( <length> ) ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/try-cast-transact-sql
     - match: \b(?i:try_cast)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-cast-argument-list
     # see <convert function>
     - match: \b(?i:convert)(?=\s*\()
-      scope: support.function.scalar.sql
+      scope: meta.function-call.identifier.sql support.function.scalar.sql
       push: tsql-maybe-convert-argument-list
     # <date and time function> ::=
     #   { DATEADD | DATEDIFF | DATEDIFF_BIG | DATENAME | DATEPART | DATETRUNC | DATE_BUCKET }
     #     ( <datepart> , <expression> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/date-and-time-data-types-and-functions-transact-sql
     - match: \b(?i:date(?:_bucket|add|diff(?:_big)?|name|part|trunc))(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: tsql-maybe-datepart-argument-list
     # <getdate function> ::= GETDATE ( )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/getdate-transact-sql
     - match: \b(?i:getdate)(?=\s*\()
-      scope: support.function.scalar.sql
+      scope: meta.function-call.identifier.sql support.function.scalar.sql
       push: maybe-function-call-argument-list
 
   tsql-maybe-convert-argument-list:
     - meta_include_prototype: false
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - tsql-inside-convert-argument-list
-        - expect-type
+      scope: punctuation.section.arguments.begin.sql
+      set: [tsql-inside-convert-argument-list, expect-type]
     - include: else-pop
 
   tsql-inside-convert-argument-list:
     # <convert function> ::= CONVERT ( <data type> [ ( <length> ) ] , <expression> [ , <style> ] )
     # <style> ::= <unsigned integer>
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/cast-and-convert-transact-sql
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: expressions
 
   tsql-maybe-datepart-argument-list:
     # see <date and time function>
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: [inside-function-call-argument-list, tsql-maybe-datepart]
     - include: else-pop
 
@@ -8499,12 +8497,10 @@ contexts:
 
   tsql-maybe-patindex-argument-list:
     # see <patindex function>
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - inside-function-call-argument-list
-        - inside-like-pattern
+      scope: punctuation.section.arguments.begin.sql
+      set: [inside-function-call-argument-list, inside-like-pattern]
     - include: else-pop
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
@@ -8648,19 +8644,19 @@ contexts:
     # <graph match predicate> ::= MATCH ( <graph search pattern> )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph
     - match: \b(?i:match)\b(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: tsql-maybe-graph-argument-list
 
   tsql-maybe-graph-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: tsql-inside-graph-argument-list
     - include: else-pop
 
   tsql-inside-graph-argument-list:
     - meta_include_prototype: false
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: comments
     - include: function-call-argument-list-end
     - include: tsql-graph-search-patterns
@@ -8680,7 +8676,7 @@ contexts:
     # <node alias> ::= <table name> | LAST_NODE ( <node alias> )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph
     - match: \b(?i:last_node|shortest_path)\b
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: tsql-maybe-graph-argument-list
     - include: logical-operators
     # <edge pattern> ::= -( <edge alias> )-> | <-( <edge alias> )-
@@ -8740,7 +8736,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openxml-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openjson-transact-sql
     - match: \b(?i:openjson|openxml|predict)(?=\s*\()
-      scope: support.function.tsql
+      scope: meta.function-call.identifier.sql support.function.tsql
       set:
         - maybe-table-alias
         - tsql-maybe-with-column-definition
@@ -8783,18 +8779,18 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql
     # see <regexp function>
     - match: \b(?i:regexp_(?:matches|split_to_table))\b(?=\s*\()
-      scope: support.function.tsql
+      scope: meta.function-call.identifier.sql support.function.tsql
       set:
         - maybe-table-alias
         - maybe-regexp-flags-third-argument-list
     - match: \b{{table_valued_functions}}(?=\s*\()
-      scope: support.function.tsql
+      scope: meta.function-call.identifier.sql support.function.tsql
       set:
         - maybe-table-alias
         - tsql-maybe-table-function-argument-list
     # see <openrowset function>
     - match: \b(?i:openrowset)(?=\s*\()
-      scope: support.function.tsql
+      scope: meta.function-call.identifier.sql support.function.tsql
       set: tsql-maybe-openrowset-argument-list
     - include: tsql-temporary-table-name
 
@@ -8887,9 +8883,9 @@ contexts:
 
   tsql-maybe-openrowset-argument-list:
     - meta_include_prototype: false
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: tsql-inside-openrowset-call
     - include: else-pop
 
@@ -8902,9 +8898,9 @@ contexts:
     #   | ORDER ( ... )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-bulk-transact-sql
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - match: \)
-      scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
+      scope: punctuation.section.arguments.end.sql
       set: maybe-table-alias
     - match: ';'
       scope: punctuation.separator.sequence.tsql
@@ -8915,16 +8911,16 @@ contexts:
 
   tsql-maybe-table-function-argument-list:
     - meta_include_prototype: false
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: tsql-inside-table-function-argument-list
     - include: else-pop
 
   tsql-inside-table-function-argument-list:
     # see <changetable function>: CHANGES | VERSION ... FORCESEEK
     # see <containstable function>: LANGUAGE <language term>
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - match: \b(?i:changes|version)\b
       scope: keyword.other.sql
     - match: \b(?i:forceseek)\b

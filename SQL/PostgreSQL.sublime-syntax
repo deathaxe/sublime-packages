@@ -5171,6 +5171,7 @@ contexts:
     # <collation for expression> ::= COLLATION FOR ( <expression> )
     # https://www.postgresql.org/docs/current/functions-info.html#FUNCTIONS-INFO-CATALOG-TABLE
     - match: \b(?i:(collation)\s+(for))(?=\s*\()
+      scope: meta.function-call.identifier.sql
       captures:
         1: support.function.psql
         2: support.function.psql
@@ -5180,7 +5181,7 @@ contexts:
     #   | SUBSTRING ( <expression> SIMILAR <pattern> ESCAPE <escape character> ) | ...
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
     - match: \b(?i:substring)\b(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: pgsql-maybe-substring-argument-list
     # <regexp function> ::=
     #     { REGEXP_LIKE | REGEXP_MATCH | REGEXP_MATCHES | REGEXP_SPLIT_TO_ARRAY
@@ -5198,14 +5199,14 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-string.html#FUNCTIONS-STRING-OTHER
     - include: regexp-function-calls
     - match: \b(?i:regexp_replace)\b(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: pgsql-maybe-regexp-replace-argument-list
 
   pgsql-maybe-regexp-replace-argument-list:
     # see <regexp function>: <regexp flags> are the fourth or sixth argument
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set:
         - inside-regexp-function-argument-list
         - maybe-regexp-flags
@@ -5225,9 +5226,9 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-substring-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set:
         - inside-special-function-argument-list
         - pgsql-maybe-from-pattern-clause
@@ -5255,33 +5256,31 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-PRODUCING-XML
     # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
     - match: \b(?i:xmlelement|xmlpi)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: pgsql-maybe-xml-element-argument-list
     - match: \b(?i:xmlparse|xmlserialize)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: pgsql-maybe-xml-content-argument-list
     - match: \b(?i:xmlexists|xmlroot)(?=\s*\()
-      scope: support.function.sql
+      scope: meta.function-call.identifier.sql support.function.sql
       push: pgsql-maybe-xml-argument-list
 
   pgsql-maybe-xml-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      scope: punctuation.section.arguments.begin.sql
       set: pgsql-inside-xml-argument-list
     - include: else-pop
 
   pgsql-maybe-xml-content-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - pgsql-inside-xml-argument-list
-        - pgsql-maybe-xml-content-keyword
+      scope: punctuation.section.arguments.begin.sql
+      set: [pgsql-inside-xml-argument-list, pgsql-maybe-xml-content-keyword]
     - include: else-pop
 
   pgsql-inside-xml-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - match: ','
       scope: punctuation.separator.arguments.sql
@@ -5331,12 +5330,10 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-xml-element-argument-list:
-    - meta_scope: meta.function-call.sql
+    - meta_content_scope: meta.function-call.identifier.sql
     - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set:
-        - inside-function-call-argument-list
-        - pgsql-maybe-xml-element-name
+      scope: punctuation.section.arguments.begin.sql
+      set: [inside-function-call-argument-list, pgsql-maybe-xml-element-name]
     - include: else-pop
 
   pgsql-maybe-xml-element-name:
@@ -5635,12 +5632,12 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-json.html
     # https://www.postgresql.org/docs/current/functions-matching.html
     - match: \b(?i:regexp_(?:matches|split_to_table))(?=\s*\()
-      scope: support.function.psql
+      scope: meta.function-call.identifier.sql support.function.psql
       set:
         - maybe-table-alias
         - maybe-regexp-flags-third-argument-list
     - match: \b{{set_returning_functions}}(?=\s*\()
-      scope: support.function.psql
+      scope: meta.function-call.identifier.sql support.function.psql
       set:
         - maybe-table-alias
         - maybe-function-call-argument-list
@@ -5652,7 +5649,7 @@ contexts:
     # <namespace uri> ::= <string literal>
     # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-XML-PROCESSING-XMLTABLE
     - match: \b(?i:xmltable)(?=\s*\()
-      scope: support.function.psql
+      scope: meta.function-call.identifier.sql support.function.psql
       set:
         - maybe-table-alias
         - maybe-json-function-argument-list

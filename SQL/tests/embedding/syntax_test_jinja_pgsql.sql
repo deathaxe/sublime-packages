@@ -98,10 +98,10 @@ SELECT a AS {{ b }}, t.{{ c }}, {{ t }}.a, count({{ a }}) AS n_{{ c }} FROM t;
 --                            ^^ meta.statement.select.sql - meta.interpolation
 --                              ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                     ^^^^ meta.statement.select.sql - meta.function-call - meta.interpolation
---                                         ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
---                                               ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
---                                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                         ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
+--                                               ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.interpolation.test
+--                                                      ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                                                       ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.interpolation
 --                                                             ^^^^^^^ meta.statement.select.sql meta.interpolation.test
 --                                                                    ^^^^^^^ meta.statement.select.sql - meta.interpolation
@@ -358,9 +358,9 @@ SELECT a {%- if x == "it's" -%} , {{- y['c'] -}} {%- endif -%} FROM t;
 SELECT fn_{{ x }}(a) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.interpolation
---        ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.interpolation.test - meta.group
---               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.interpolation
+--        ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql meta.interpolation.test - meta.group
+--               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                  ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                         ^ - meta.statement
 --        ^^^^^^^ support.function.sql
@@ -370,12 +370,12 @@ SELECT fn_{{ x }}(a) FROM t;
 CALL p {% if x %} ({{ y }});
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call - meta.tag
---   ^^ meta.statement.call.sql meta.function-call.sql - meta.tag
+--   ^^ meta.statement.call.sql meta.function-call.identifier.sql - meta.tag
 --     ^^^^^^^^^^ meta.statement.call.sql meta.tag.test - meta.function-call - meta.group
 --               ^ meta.statement.call.sql - meta.function-call - meta.group - meta.tag
---                ^ meta.statement.call.sql meta.function-call.sql meta.group.sql - meta.interpolation - meta.tag
---                 ^^^^^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql meta.interpolation.test - meta.tag
---                        ^ meta.statement.call.sql meta.function-call.sql meta.group.sql - meta.interpolation - meta.tag
+--                ^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation - meta.tag
+--                 ^^^^^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql meta.interpolation.test - meta.tag
+--                        ^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation - meta.tag
 --                         ^ - meta.statement - meta.function-call - meta.group
 --                ^ punctuation.section.arguments.begin.sql
 --                        ^ punctuation.section.arguments.end.sql
@@ -894,8 +894,8 @@ LOCK TABLE /* c */ {{ t }};
 CALL {{ t }}(1);
 -- <- meta.statement.call.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call - meta.interpolation
---   ^^^^^^^ meta.statement.call.sql meta.function-call.sql meta.interpolation.test - meta.group
---          ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--   ^^^^^^^ meta.statement.call.sql meta.function-call.identifier.sql meta.interpolation.test - meta.group
+--          ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --             ^ - meta.statement - meta.function-call - meta.group
 --   ^^^^^^^ support.function.sql
 
@@ -903,8 +903,8 @@ CALL {{ t }}(1);
 CALL /* c */ {{ t }}(1);
 -- <- meta.statement.call.sql - meta.function-call
 --^^^^^^^^^^^ meta.statement.call.sql - meta.function-call - meta.interpolation
---           ^^^^^^^ meta.statement.call.sql meta.function-call.sql meta.interpolation.test - meta.group
---                  ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--           ^^^^^^^ meta.statement.call.sql meta.function-call.identifier.sql meta.interpolation.test - meta.group
+--                  ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                     ^ - meta.statement - meta.function-call - meta.group
 --           ^^^^^^^ support.function.sql
 --   ^^^^^^^ comment.block.sql
@@ -1407,9 +1407,9 @@ CALL
 --^^^^^ meta.statement.call.sql
 -- ^^^^ comment.block.sql
 {{ t }}(1);
--- <- meta.statement.call.sql meta.function-call.sql support.function.sql meta.interpolation.test - meta.group
---^^^^^ meta.statement.call.sql meta.function-call.sql meta.interpolation.test - meta.group
---     ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql - meta.interpolation
+-- <- meta.statement.call.sql meta.function-call.identifier.sql support.function.sql meta.interpolation.test - meta.group
+--^^^^^ meta.statement.call.sql meta.function-call.identifier.sql meta.interpolation.test - meta.group
+--     ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --        ^ - meta.statement - meta.function-call - meta.group
 
 -- outputs as names of labelled objects
@@ -1652,8 +1652,8 @@ SELECT * FROM (/* c */ {{ t }} JOIN /* c */ {{ u }} ON 1);
 SELECT * FROM f() AS ({{ a }} int, b{{ e }}/* c */ {{ t }}) WHERE c;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^ meta.statement.select.sql meta.function-call.sql - meta.group
---             ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--             ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --               ^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                   ^ meta.statement.select.sql meta.group.sql - meta.interpolation
 --                    ^^^^^^^ meta.statement.select.sql meta.group.sql meta.interpolation.test
@@ -1677,12 +1677,12 @@ SELECT * FROM ROWS FROM ({{ f }}(1), g{{ e }}(2)) x;
 -- <- meta.statement.select.sql - meta.group
 --^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --                      ^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.interpolation
---                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.interpolation.test
---                              ^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.identifier.sql meta.interpolation.test
+--                              ^^^ meta.statement.select.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                                 ^^ meta.statement.select.sql meta.group.sql - meta.function-call
---                                   ^ meta.statement.select.sql meta.group.sql meta.function-call.sql - meta.interpolation
---                                    ^^^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.interpolation.test
---                                           ^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                   ^ meta.statement.select.sql meta.group.sql meta.function-call.identifier.sql - meta.interpolation
+--                                    ^^^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.identifier.sql meta.interpolation.test
+--                                           ^^^ meta.statement.select.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                                              ^ meta.statement.select.sql meta.group.sql - meta.function-call
 --                                               ^^ meta.statement.select.sql - meta.group
 --                                                 ^ - meta.statement
@@ -1695,14 +1695,14 @@ SELECT * FROM ROWS FROM ({{ f }}(1), g{{ e }}(2)) x;
 SELECT * FROM XMLTABLE('/a' PASSING d COLUMNS /* d */ {{ a }} int, /* c */ {{ b }} text) AS x;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation - meta.string
---                                                    ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
---                                                           ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
---                                                                         ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
---                                                                                ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--            ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                     ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation - meta.string
+--                                                    ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.interpolation.test
+--                                                           ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
+--                                                                         ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.interpolation.test
+--                                                                                ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                                                                                      ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                           ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -1782,15 +1782,15 @@ TABLE {{ t }} ORDER BY a;
 SELECT XMLELEMENT(NAME {{ n }}, a), XMLPI(NAME p{{ e }}/* c */);
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
---                     ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
---                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
+--                     ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.interpolation.test
+--                            ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                                ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                  ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                       ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
---                                              ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.interpolation.test
---                                                     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.interpolation
+--                                  ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                       ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
+--                                              ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.interpolation.test
+--                                                     ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --                                                             ^ - meta.statement - meta.function-call - meta.group
 --                     ^^ meta.other-name.sql
 --                                             ^ meta.other-name.sql

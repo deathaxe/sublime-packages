@@ -96,7 +96,7 @@ contexts:
     - include: group-end
     - include: pop-before-statement-end
     - match: \b(?i:entries|full|keys|values)\b
-      scope: support.function.scalar.cql
+      scope: meta.function-call.identifier.sql support.function.scalar.cql
       push: maybe-function-call-argument-list
     - include: reserved-words
     - include: column-names
@@ -1003,7 +1003,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
     - match: \b(?i:now|tojson|token|ttl|uuid|writetime)(?=\s*\()
-      scope: support.function.scalar.cql
+      scope: meta.function-call.identifier.sql support.function.scalar.cql
       push: maybe-function-call-argument-list
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################

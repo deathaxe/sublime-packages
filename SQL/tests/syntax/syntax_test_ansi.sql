@@ -142,11 +142,11 @@
 -- <char length expression> ::= { CHAR_LENGTH | CHARACTER_LENGTH }
 --   ( <character value expression> [ USING <char length units> ] )
     CHAR_LENGTH ( s USING OCTETS ) , CHARACTER_LENGTH ( s USING CHARACTERS )
---  ^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---              ^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--              ^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                ^^^ - meta.statement - meta.function-call - meta.group
---                                   ^^^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                    ^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                   ^^^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                    ^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^^^^^ support.function.sql
 --              ^ punctuation.section.arguments.begin.sql
 --                ^ meta.column-name.sql
@@ -164,8 +164,8 @@
 -- <character substring function> ::= SUBSTRING ( <character value expression>
 --   FROM <start position> FOR <string length> USING <char length units> )
     SUBSTRING ( s FROM 2 FOR 3 USING OCTETS )
---  ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^^^ support.function.sql
 --            ^ punctuation.section.arguments.begin.sql
 --              ^ meta.column-name.sql
@@ -180,11 +180,11 @@
 -- <character position expression> ::= POSITION ( <character value expression 1> IN
 --   <character value expression 2> USING <char length units> ) , <character overlay function>
     POSITION ( a IN b USING CHARACTERS ) , OVERLAY ( a PLACING b FROM 1 USING OCTETS )
---  ^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                      ^^^ - meta.statement - meta.function-call - meta.group
---                                         ^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                         ^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^^ support.function.sql
 --             ^ meta.column-name.sql
 --               ^^ keyword.other.sql
@@ -203,8 +203,8 @@
 -- <character substring function> ::= SUBSTRING ( <character value expression>
 --   FROM <start position> USING <char length units> )  (unit words as column names)
     SUBSTRING ( characters FROM octets USING characters )
---  ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --              ^^^^^^^^^^ meta.column-name.sql
 --                         ^^^^ keyword.other.sql
 --                              ^^^^^^ meta.column-name.sql
@@ -215,11 +215,11 @@
 --   <transliteration name> ) , <transcoding> ::= CONVERT ( <character value expression>
 --   USING <transcoding name> )
     TRANSLATE ( s USING latin_to_ascii ) , CONVERT ( s USING utf8_to_latin1 )
---  ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                      ^^^ - meta.statement - meta.function-call - meta.group
---                                         ^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                         ^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^^^ support.function.sql
 --            ^ punctuation.section.arguments.begin.sql
 --              ^ meta.column-name.sql
@@ -235,8 +235,8 @@
 
 -- TRANSLATE ( <character value expression> , <character value expression> , ... )  (not ISO)
     TRANSLATE ( s , a , b )
---  ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---            ^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--            ^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^^^ support.function.sql
 --              ^ meta.column-name.sql
 --                ^ punctuation.separator.arguments.sql
@@ -247,14 +247,14 @@
 -- <normalize function> ::= NORMALIZE ( <character value expression>
 --   [ , <normal form> [ , <normalize function result length> ] ] )
     NORMALIZE ( s ) , NORMALIZE ( s , NFKC ) , NORMALIZE ( nfc , NFD , 10 )
---  ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---            ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--            ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                 ^^^ - meta.statement - meta.function-call - meta.group
---                    ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                              ^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                    ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                              ^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                          ^^^ - meta.statement - meta.function-call - meta.group
---                                             ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                       ^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                             ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                       ^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^^^ support.function.sql
 --              ^ meta.column-name.sql
 --                    ^^^^^^^^^ support.function.sql
@@ -272,12 +272,12 @@
 --   IN <regex subject string> FROM <start position> USING <char length units>
 --   OCCURRENCE <regex occurrence> GROUP <regex capture group> )
     SUBSTRING_REGEX ( 'a+' FLAG 'i' IN s FROM 1 USING CHARACTERS OCCURRENCE 2 GROUP 1 )
---  ^^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                  ^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
---                    ^^^^ meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.statement
---                        ^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
---                              ^^^ meta.function-call.sql meta.group.sql meta.string.sql - meta.statement
---                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
+--  ^^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                  ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
+--                    ^^^^ meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.statement
+--                        ^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
+--                              ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.statement
+--                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
 --  ^^^^^^^^^^^^^^^ support.function.sql
 --                  ^ punctuation.section.arguments.begin.sql
 --                         ^^^^ keyword.other.sql
@@ -297,22 +297,22 @@
 --   <regex position expression> ::= POSITION_REGEX ( [ <regex position start or after> ]
 --   <XQuery pattern> [ FLAG <XQuery option flag> ] IN <regex subject string> )
     OCCURRENCES_REGEX ( 'a' IN s ) , POSITION_REGEX ( START 'a' IN s ) , POSITION_REGEX ( AFTER 'a' FLAG 'x' IN s )
---  ^^^^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                    ^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
---                      ^^^ meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.statement
---                         ^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
+--  ^^^^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                    ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
+--                      ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.statement
+--                         ^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
 --                                ^^^ - meta.statement - meta.function-call - meta.group
---                                   ^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                  ^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
---                                                          ^^^ meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.statement
---                                                             ^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
+--                                   ^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                  ^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
+--                                                          ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.statement
+--                                                             ^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
 --                                                                    ^^^ - meta.statement - meta.function-call - meta.group
---                                                                       ^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                      ^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
---                                                                                              ^^^ meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.statement
---                                                                                                 ^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
---                                                                                                       ^^^ meta.function-call.sql meta.group.sql meta.string.sql - meta.statement
---                                                                                                          ^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
+--                                                                       ^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                      ^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
+--                                                                                              ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.statement
+--                                                                                                 ^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
+--                                                                                                       ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.statement
+--                                                                                                          ^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
 --  ^^^^^^^^^^^^^^^^^ support.function.sql
 --                          ^^ keyword.other.sql
 --                             ^ meta.column-name.sql
@@ -328,12 +328,12 @@
 -- <regex transliteration> ::= TRANSLATE_REGEX ( <XQuery pattern> IN <regex subject string>
 --   WITH <XQuery replacement string> FROM <start position> OCCURRENCE ALL )
     TRANSLATE_REGEX ( 'a' IN s WITH 'b' FROM 1 OCCURRENCE ALL )
---  ^^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group - meta.clause.with
---                  ^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
---                    ^^^ meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.statement - meta.clause.with
---                       ^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
---                                  ^^^ meta.function-call.sql meta.group.sql meta.string.sql - meta.statement - meta.clause.with
---                                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
+--  ^^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group - meta.clause.with
+--                  ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
+--                    ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.statement - meta.clause.with
+--                       ^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
+--                                  ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.statement - meta.clause.with
+--                                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
 --  ^^^^^^^^^^^^^^^ support.function.sql
 --                        ^^ keyword.other.sql
 --                           ^ meta.column-name.sql
@@ -346,15 +346,15 @@
 -- <regex position expression> ::= POSITION_REGEX ( <XQuery pattern> IN <regex subject string> )
 --   (START and AFTER as column names)
     POSITION_REGEX ( 'a' IN after ) , SUBSTRING_REGEX ( 'a' IN start )
---  ^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                 ^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
---                   ^^^ meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.statement
---                      ^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
+--  ^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                 ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
+--                   ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.statement
+--                      ^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
 --                                 ^^^ - meta.statement - meta.function-call - meta.group
---                                    ^^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                    ^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
---                                                      ^^^ meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.statement
---                                                         ^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
+--                                    ^^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                    ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
+--                                                      ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.statement
+--                                                         ^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
 --  ^^^^^^^^^^^^^^ support.function.sql
 --                       ^^ keyword.other.sql
 --                          ^^^^^ meta.column-name.sql
@@ -365,11 +365,11 @@
 -- <nth value function> ::= NTH_VALUE ( <value expression> , <nth row> ) <from first or last>
 --   <null treatment> , <from first or last> ::= FROM FIRST | FROM LAST
     NTH_VALUE ( a , 2 ) FROM FIRST IGNORE NULLS OVER w , NTH_VALUE ( a , 2 ) FROM LAST RESPECT NULLS
---  ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---            ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--            ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
---                                                       ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                 ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                       ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                 ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
 --  ^^^^^^^^^ support.function.sql
 --                      ^^^^ keyword.other.sql
@@ -388,8 +388,8 @@
 SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---               ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--               ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                        ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                  ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -404,20 +404,20 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 -- <general set function> ::= <computational operation> ( <value expression> ) ,
 --   <computational operation> ::= EVERY | STDDEV_POP | STDDEV_SAMP | VAR_POP | VAR_SAMP
     EVERY ( b ) , STDDEV_POP ( a ) , STDDEV_SAMP ( a ) , VAR_POP ( a ) , VAR_SAMP ( a )
---  ^^^^^^ meta.function-call.sql - meta.statement - meta.group
---        ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--        ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --             ^^^ - meta.statement - meta.function-call - meta.group
---                ^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                           ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                           ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                ^^^ - meta.statement - meta.function-call - meta.group
---                                   ^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                               ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                   ^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                               ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                    ^^^ - meta.statement - meta.function-call - meta.group
---                                                       ^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                               ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                       ^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                               ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                    ^^^ - meta.statement - meta.function-call - meta.group
---                                                                       ^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                       ^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^ support.function.aggregate.sql
 --        ^ punctuation.section.arguments.begin.sql
 --                ^^^^^^^^^^ support.function.aggregate.sql
@@ -428,23 +428,23 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 -- <computational operation> ::= COLLECT | FUSION | INTERSECTION ,
 --   <binary set function type> ::= COVAR_POP | COVAR_SAMP | CORR
     COLLECT ( m ) , FUSION ( m ) , INTERSECTION ( m ) , COVAR_POP ( a , b ) , COVAR_SAMP ( a , b ) , CORR ( a , b )
---  ^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---          ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--          ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --               ^^^ - meta.statement - meta.function-call - meta.group
---                  ^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                         ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                  ^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                         ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                              ^^^ - meta.statement - meta.function-call - meta.group
---                                 ^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                              ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                 ^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                              ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                   ^^^ - meta.statement - meta.function-call - meta.group
---                                                      ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                      ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                         ^^^ - meta.statement - meta.function-call - meta.group
---                                                                            ^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                       ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                            ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                       ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                                                ^^^ - meta.statement - meta.function-call - meta.group
---                                                                                                   ^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                                        ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                                                   ^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                                        ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^ support.function.aggregate.sql
 --                  ^^^^^^ support.function.aggregate.sql
 --                                 ^^^^^^^^^^^^ support.function.aggregate.sql
@@ -454,20 +454,20 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 
 -- <binary set function type> ::= REGR_SLOPE | REGR_INTERCEPT | REGR_COUNT | REGR_R2 | REGR_AVGX | ...
     REGR_SLOPE ( a , b ) , REGR_INTERCEPT ( a , b ) , REGR_COUNT ( a , b ) , REGR_R2 ( a , b ) , REGR_AVGX ( a , b )
---  ^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---             ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--             ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                      ^^^ - meta.statement - meta.function-call - meta.group
---                         ^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                        ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                         ^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                        ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                 ^^^ - meta.statement - meta.function-call - meta.group
---                                                    ^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                               ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                    ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                               ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                        ^^^ - meta.statement - meta.function-call - meta.group
---                                                                           ^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                   ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                           ^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                   ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                                            ^^^ - meta.statement - meta.function-call - meta.group
---                                                                                               ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                                         ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                                               ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                                         ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^^^^ support.function.aggregate.sql
 --                         ^^^^^^^^^^^^^^ support.function.aggregate.sql
 --                                                    ^^^^^^^^^^ support.function.aggregate.sql
@@ -477,20 +477,20 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 -- <binary set function type> ::= ... | REGR_AVGY | REGR_SXX | REGR_SYY | REGR_SXY ,
 --   <grouping operation> ::= GROUPING ( <column reference> [ { , <column reference> }... ] )
     REGR_AVGY ( a , b ) , REGR_SXX ( a , b ) , REGR_SYY ( a , b ) , REGR_SXY ( a , b ) , GROUPING ( a , b )
---  ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---            ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--            ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                     ^^^ - meta.statement - meta.function-call - meta.group
---                        ^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                 ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                        ^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                 ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                          ^^^ - meta.statement - meta.function-call - meta.group
---                                             ^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                      ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                             ^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                      ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                               ^^^ - meta.statement - meta.function-call - meta.group
---                                                                  ^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                           ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                  ^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                           ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                                    ^^^ - meta.statement - meta.function-call - meta.group
---                                                                                       ^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                                ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                                       ^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                                ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^^^ support.function.aggregate.sql
 --                        ^^^^^^^^ support.function.aggregate.sql
 --                                             ^^^^^^^^ support.function.aggregate.sql
@@ -500,8 +500,8 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 -- <inverse distribution function> ::= PERCENTILE_DISC ( <inverse distribution function argument> )
 --   <within group specification>
     PERCENTILE_DISC ( 0.5 ) WITHIN GROUP ( ORDER BY a DESC )
---  ^^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                  ^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                  ^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                         ^^^^^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
 --                                       ^^^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement
 --  ^^^^^^^^^^^^^^^ support.function.aggregate.sql
@@ -514,23 +514,23 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --   ( <hypothetical set function value expression list> ) <within group specification> ,
 --   <rank function type> ::= RANK | DENSE_RANK | PERCENT_RANK | CUME_DIST
     RANK ( 1 ) WITHIN GROUP ( ORDER BY a ) , DENSE_RANK ( 1 ) WITHIN GROUP ( ORDER BY a DESC ) , PERCENT_RANK ( 1 ) WITHIN GROUP ( ORDER BY a ) , CUME_DIST ( 1 ) WITHIN GROUP ( ORDER BY a )
---  ^^^^^ meta.function-call.sql - meta.statement - meta.group
---       ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--       ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --            ^^^^^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
 --                          ^^^^^^^^^^^^^^ meta.group.sql - meta.statement
 --                                        ^^^ - meta.statement - meta.group - meta.function-call
---                                           ^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                      ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                           ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                      ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                           ^^^^^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
 --                                                                         ^^^^^^^^^^^^^^^^^^^ meta.group.sql - meta.statement
 --                                                                                            ^^^ - meta.statement - meta.group - meta.function-call
---                                                                                               ^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                                            ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                                               ^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                                            ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                                                                 ^^^^^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
 --                                                                                                                               ^^^^^^^^^^^^^^ meta.group.sql - meta.statement
 --                                                                                                                                             ^^^ - meta.statement - meta.group - meta.function-call
---                                                                                                                                                ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                                                                                          ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                                                                                                ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                                                                                          ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                                                                                                               ^^^^^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
 --                                                                                                                                                                             ^^^^^^^^^^^^^^ meta.group.sql - meta.statement
 --  ^^^^ support.function.aggregate.sql
@@ -542,17 +542,17 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 
 -- <rank function> ::= <rank function type> ( ) OVER <window name>
     RANK ( ) OVER w , DENSE_RANK ( ) OVER w , PERCENT_RANK ( ) OVER w , CUME_DIST ( ) OVER w
---  ^^^^^ meta.function-call.sql - meta.statement - meta.group
---       ^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--       ^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --          ^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
---                    ^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                               ^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                    ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                               ^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                  ^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
---                                            ^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                         ^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                            ^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                         ^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                            ^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
---                                                                      ^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                ^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                      ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                ^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                                   ^^^^^^^ - meta.statement - meta.function-call - meta.group
 --  ^^^^ support.function.sql
 --                    ^^^^^^^^^^ support.function.sql
@@ -580,11 +580,11 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 
 -- <computational operation> ::= ANY | SOME  (aggregate functions, not quantifiers)
     ANY ( b ) , SOME ( b )
---  ^^^^ meta.function-call.sql - meta.statement - meta.group
---      ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--      ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --           ^^^ - meta.statement - meta.function-call - meta.group
---              ^^^^^ meta.function-call.sql - meta.statement - meta.group
---                   ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--              ^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                   ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^ support.function.aggregate.sql
 --      ^ punctuation.section.arguments.begin.sql
 --              ^^^^ support.function.aggregate.sql
@@ -605,14 +605,14 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 -- <listagg set function> ::= LISTAGG ( <character value expression> , <listagg separator>
 --   ON OVERFLOW TRUNCATE <listagg truncation filler> WITH COUNT ) <within group specification>
     LISTAGG ( a , ',' ON OVERFLOW TRUNCATE '...' WITH COUNT ) WITHIN GROUP ( ORDER BY a )
---  ^^^^^^^^ meta.function-call.sql - meta.statement - meta.group - meta.clause.with
---          ^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
---                ^^^ meta.function-call.sql meta.group.sql meta.string.sql - meta.statement - meta.clause.with
---                   ^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
---                                         ^^^^^ meta.function-call.sql meta.group.sql meta.string.sql - meta.statement - meta.clause.with
---                                              ^ meta.function-call.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
---                                               ^^^^^^^^^^ meta.function-call.sql meta.group.sql meta.clause.with.sql - meta.statement
---                                                         ^^ meta.function-call.sql meta.group.sql - meta.statement - meta.clause.with
+--  ^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group - meta.clause.with
+--          ^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
+--                ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.statement - meta.clause.with
+--                   ^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
+--                                         ^^^^^ meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.statement - meta.clause.with
+--                                              ^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string - meta.clause.with
+--                                               ^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql - meta.statement
+--                                                         ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.clause.with
 --                                                           ^^^^^^^^^^^^^^ - meta.statement - meta.function-call - meta.group - meta.clause.with
 --                                                                         ^^^^^^^^^^^^^^ meta.group.sql - meta.statement - meta.clause.with
 --  ^^^^^^^ support.function.aggregate.sql
@@ -629,13 +629,13 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 -- <listagg set function> ::= LISTAGG ( DISTINCT <character value expression> , <listagg separator>
 --   ON OVERFLOW TRUNCATE WITHOUT COUNT ) , <overflow behavior> ::= ERROR
     LISTAGG ( DISTINCT a , x ON OVERFLOW TRUNCATE WITHOUT COUNT ) , LISTAGG ( a , x ON OVERFLOW ERROR )
---  ^^^^^^^^ meta.function-call.sql - meta.statement - meta.group - meta.clause.without
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.clause.without
---                                                ^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql meta.clause.without.sql - meta.statement
---                                                             ^^ meta.function-call.sql meta.group.sql - meta.statement - meta.clause.without
+--  ^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group - meta.clause.without
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.clause.without
+--                                                ^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql meta.clause.without.sql - meta.statement
+--                                                             ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.clause.without
 --                                                               ^^^ - meta.statement - meta.function-call - meta.group - meta.clause.without
---                                                                  ^^^^^^^^ meta.function-call.sql - meta.statement - meta.group - meta.clause.without
---                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement - meta.clause.without
+--                                                                  ^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group - meta.clause.without
+--                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.clause.without
 --  ^^^^^^^ support.function.aggregate.sql
 --            ^^^^^^^^ keyword.other.sql
 --                         ^ meta.column-name.sql
@@ -652,8 +652,8 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 -- <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <JSON value expression>
 --   <JSON array aggregate order by clause> <JSON constructor null clause> )
     JSON_ARRAYAGG ( a ORDER BY a DESC ABSENT ON NULL )
---  ^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^^^^^^^^^ support.function.aggregate.sql
 --                  ^ meta.column-name.sql
 --                    ^^^^^ keyword.other.sql
@@ -681,8 +681,8 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 
 -- <subtype treatment> ::= TREAT ( <subtype operand> AS <target subtype> )
     TREAT ( a AS person )
---  ^^^^^^ meta.function-call.sql - meta.statement - meta.group
---        ^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--        ^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^^ support.function.sql
 --        ^ punctuation.section.arguments.begin.sql
 --          ^ meta.column-name.sql
@@ -693,11 +693,11 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 -- <cast specification> ::= CAST ( <cast operand> AS <user-defined type name> ) ,
 --   <user-defined type name> ::= <schema name> . <qualified identifier>
     CAST ( a AS s.person ) , TREAT ( a AS s.employee )
---  ^^^^^ meta.function-call.sql - meta.statement - meta.group
---       ^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--       ^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                        ^^^ - meta.statement - meta.function-call - meta.group
---                           ^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                 ^^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                           ^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                 ^^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^^ support.function.sql
 --           ^^ keyword.operator.assignment.as.sql
 --              ^ meta.database-name.sql
@@ -714,17 +714,17 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.statement.set
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.statement.set
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.statement.set
---         ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.set
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.statement.set
+--         ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.statement.set
 --              ^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.statement.set
---                 ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.statement.set
---                         ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.set
+--                 ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.statement.set
+--                         ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.statement.set
 --                              ^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.statement.set
---                                 ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.statement.set
---                                             ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.set
+--                                 ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.statement.set
+--                                             ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.statement.set
 --                                                  ^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.statement.set
---                                                     ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.statement.set
---                                                           ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.set
+--                                                     ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.statement.set
+--                                                           ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.statement.set
 --                                                                ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.statement.set
 --                                                                        ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -740,17 +740,17 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 -- <routine invocation> ::= <schema name> . <qualified identifier> <SQL argument list> ,
 --   <direct invocation> ::= <value expression primary> . <method name> <SQL argument list>
     s.f ( 1 ) , a.method ( 1 ) , "s"."f" ( 1 ) , s.t.f ( )
---  ^^^^ meta.function-call.sql - meta.statement - meta.group
---      ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--      ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --           ^^^ - meta.statement - meta.function-call - meta.group
---              ^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                       ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--              ^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                       ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                            ^^^ - meta.statement - meta.function-call - meta.group
---                               ^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                       ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                               ^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                       ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                            ^^^ - meta.statement - meta.function-call - meta.group
---                                               ^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                     ^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                               ^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                     ^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^ variable.namespace.sql
 --   ^ punctuation.accessor.dot.sql
 --    ^ variable.function.sql
@@ -768,13 +768,13 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 
 -- <new specification> ::= NEW <path-resolved user-defined type name> <SQL argument list>
     NEW person ( 'x' ) , NEW s.person ( )
---  ^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---             ^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
---               ^^^ meta.function-call.sql meta.group.sql meta.string.sql - meta.statement
---                  ^^ meta.function-call.sql meta.group.sql - meta.statement - meta.string
+--  ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--             ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
+--               ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.statement
+--                  ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
 --                    ^^^ - meta.statement - meta.function-call - meta.group
---                       ^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                    ^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                       ^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                    ^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^^^ keyword.operator.new.sql
 --      ^^^^^^ support.type.sql
 --             ^ punctuation.section.arguments.begin.sql
@@ -788,10 +788,10 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --   [ <SQL argument list> ]
     person::create ( 1 ) , person :: m
 --  ^^^^^^^^ - meta.statement - meta.function-call
---          ^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                 ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--          ^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                 ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                      ^^^^^^^^^^^^^ - meta.statement - meta.function-call - meta.group
---                                   ^ meta.function-call.sql - meta.statement
+--                                   ^ meta.function-call.identifier.sql - meta.statement
 --  ^^^^^^ support.type.sql
 --        ^^ punctuation.accessor.double-colon.sql
 --          ^^^^^^ support.function.sql
@@ -905,17 +905,17 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --   | CURRENT_DEFAULT_TRANSFORM_GROUP
 --   | CURRENT_TRANSFORM_GROUP_FOR_TYPE <path-resolved user-defined type name> | SYSTEM_USER | ...
     CURRENT_DATE , CURRENT_TIME , LOCALTIME , LOCALTIMESTAMP , CURRENT_PATH , CURRENT_DEFAULT_TRANSFORM_GROUP
---  ^^^^^^^^^^^^^ meta.function-call.sql - meta.statement
+--  ^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
 --               ^^ - meta.statement - meta.function-call
---                 ^^^^^^^^^^^^^ meta.function-call.sql - meta.statement
+--                 ^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
 --                              ^^ - meta.statement - meta.function-call
---                                ^^^^^^^^^^ meta.function-call.sql - meta.statement
+--                                ^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
 --                                          ^^ - meta.statement - meta.function-call
---                                            ^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement
+--                                            ^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
 --                                                           ^^ - meta.statement - meta.function-call
---                                                             ^^^^^^^^^^^^^ meta.function-call.sql - meta.statement
+--                                                             ^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
 --                                                                          ^^ - meta.statement - meta.function-call
---                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.sql - meta.statement
+--                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
 --  ^^^^^^^^^^^^ support.function.scalar.sql
 --                 ^^^^^^^^^^^^ support.function.scalar.sql
 --                                ^^^^^^^^^ support.function.scalar.sql
@@ -924,7 +924,7 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
     , CURRENT_TRANSFORM_GROUP_FOR_TYPE s.person , SYSTEM_USER
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.function-call
---                                                ^^^^^^^^^^^ meta.function-call.sql - meta.statement
+--                                                ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                                     ^ meta.database-name.sql
 --                                       ^^^^^^ support.type.sql
@@ -936,22 +936,22 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 --   <window function> ::= ROW_NUMBER ( ) OVER <window specification>
 --   | { LEAD | LAG } ( <value expression> ) OVER <window name>
     UPPER ( a ) , WIDTH_BUCKET ( a , 0 , 10 , 5 ) , TRIM_ARRAY ( arr , 1 ) , ROW_NUMBER ( ) OVER ( ) , LAG ( a ) OVER w
---  ^^^^^^ meta.function-call.sql - meta.statement - meta.group
---        ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--        ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --             ^^^ - meta.statement - meta.function-call - meta.group
---                ^^^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                             ^^^^^^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                ^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                             ^^^^^^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                               ^^^ - meta.statement - meta.function-call - meta.group
---                                                  ^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                             ^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                  ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                             ^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                        ^^^ - meta.statement - meta.function-call - meta.group
---                                                                           ^^^^^^^^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                      ^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                           ^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                      ^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                                         ^^^^^^ - meta.statement - meta.function-call - meta.group
 --                                                                                               ^^^ meta.group.sql - meta.statement
 --                                                                                                  ^^^ - meta.statement - meta.group - meta.function-call
---                                                                                                     ^^^^ meta.function-call.sql - meta.statement - meta.group
---                                                                                                         ^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                                                                                     ^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                                                                                         ^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                                                                                              ^^^^^^^ - meta.statement - meta.function-call - meta.group
 --  ^^^^^ support.function.sql
 --                ^^^^^^^^^^^^ support.function.sql
@@ -965,17 +965,17 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 -- <routine invocation> ::= <routine name> <SQL argument list>  (reserved words as arguments,
 --   reserved function names as function calls)
     f ( where ) , g ( a , union ) , h ( left ( s , 1 ) )
---  ^^ meta.function-call.sql - meta.statement - meta.group
---    ^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--  ^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--    ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --             ^^^ - meta.statement - meta.function-call - meta.group
---                ^^ meta.function-call.sql - meta.statement - meta.group
---                  ^^^^^^^^^^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                ^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                  ^^^^^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                               ^^^ - meta.statement - meta.function-call - meta.group
---                                  ^^ meta.function-call.sql - meta.statement - meta.group
---                                    ^^ meta.function-call.sql meta.group.sql - meta.statement
---                                      ^^^^^ meta.function-call.sql meta.group.sql meta.function-call.sql - meta.statement
---                                           ^^^^^^^^^ meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.statement
---                                                    ^^ meta.function-call.sql meta.group.sql - meta.statement
+--                                  ^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                                    ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
+--                                      ^^^^^ meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql - meta.statement
+--                                           ^^^^^^^^^ meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.statement
+--                                                    ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --  ^ support.function.sql
 --    ^ punctuation.section.arguments.begin.sql
 --      ^^^^^ keyword.other.sql
@@ -1003,8 +1003,8 @@ SELECT SET ( m ) , ELEMENT ( m ) , CARDINALITY ( m ) , DEREF ( r ) FROM t ;
 SELECT f(start => 1, "Date" => a, text => b, c = d) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^ meta.statement.select.sql meta.function-call.sql - meta.group
---      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                 ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                        ^ - meta.statement
 --       ^^^^^ variable.parameter.sql - meta.column-name
@@ -1079,14 +1079,14 @@ FROM t;
 SELECT s.f(1), d . s . f (1), "s"."f"(1) FROM t;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --           ^^ meta.statement.select.sql - meta.function-call - meta.group
---             ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--             ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                          ^^ meta.statement.select.sql - meta.function-call - meta.group
---                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                            ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                      ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                             ^ - meta.statement
 --     ^ variable.namespace.sql - variable.function
@@ -1104,6 +1104,90 @@ SELECT s.f(1), d . s . f (1), "s"."f"(1) FROM t;
 --                                ^^^ variable.function.sql - variable.namespace
 --                                    ^ constant.numeric.value.sql
 --                                       ^^^^ keyword.other.sql
+
+-- <routine invocation>: blanks before the arguments belong to the name
+SELECT extract (YEAR FROM d),
+-- <- meta.statement.select.sql - meta.function-call - meta.group
+--^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--             ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                          ^ meta.statement.select.sql - meta.group - meta.function-call
+--             ^ punctuation.section.arguments.begin.sql
+--                         ^ punctuation.section.arguments.end.sql
+       json_object ('a' VALUE 1);
+-- <- meta.statement.select.sql - meta.function-call - meta.group
+--^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                  ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                     ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                              ^ - meta.statement - meta.group - meta.function-call
+--                 ^ punctuation.section.arguments.begin.sql
+--                             ^ punctuation.section.arguments.end.sql
+
+-- <check constraint definition>: a blank before the arguments of a cast
+CREATE DOMAIN d AS integer CHECK (CAST (VALUE AS u) > 0);
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                               ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                     ^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                 ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
+--                                                      ^ - meta.statement - meta.domain - meta.group
+--                                     ^ punctuation.section.arguments.begin.sql
+--                                                ^ punctuation.section.arguments.end.sql
+
+-- <like predicate>: the further operands of a composed pattern
+SELECT a LIKE CONCAT ('x\%', b) ESCAPE '\';
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                         ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                             ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string - meta.function-call.arguments
+--                                     ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                        ^ - meta.statement - meta.string
+--            ^^^^^^ support.function.sql
+--                   ^ punctuation.section.arguments.begin.sql
+--                         ^ punctuation.separator.arguments.sql
+--                           ^ meta.column-name.sql
+--                            ^ punctuation.section.arguments.end.sql
+
+-- <similar predicate>: the further operands of a composed pattern
+SELECT a SIMILAR TO CONCAT ('x^%', b) ESCAPE '^';
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--                  ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                          ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                               ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                   ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string - meta.function-call.arguments
+--                                           ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                              ^ - meta.statement - meta.string
+--                  ^^^^^^ support.function.sql
+--                         ^ punctuation.section.arguments.begin.sql
+--                               ^ punctuation.separator.arguments.sql
+--                                 ^ meta.column-name.sql
+--                                  ^ punctuation.section.arguments.end.sql
+
+-- <similar predicate>: the further operands of a composed pattern
+SELECT a SIMILAR TO CONCAT ('x\%', b) ESCAPE '\';
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--                  ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                          ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                               ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                   ^^^^^^^^ meta.statement.select.sql - meta.group - meta.string - meta.function-call.arguments
+--                                           ^^^ meta.statement.select.sql meta.string.escape.sql
+--                                              ^ - meta.statement - meta.string
+--                  ^^^^^^ support.function.sql
+--                         ^ punctuation.section.arguments.begin.sql
+--                               ^ punctuation.separator.arguments.sql
+--                                 ^ meta.column-name.sql
+--                                  ^ punctuation.section.arguments.end.sql
 
 -- ----------------------------------------------------------------------------
 -- ALLOCATE statements
@@ -1284,8 +1368,8 @@ ALTER DOMAIN d ADD CONSTRAINT c CHECK (VALUE * 2 > f(VALUE));
 --^^^^ meta.statement.alter.sql - meta.domain
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql - meta.group
 --                                    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.domain.sql meta.group.sql - meta.function-call
---                                                 ^ meta.statement.alter.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                                  ^^^^^^^ meta.statement.alter.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                 ^ meta.statement.alter.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                                  ^^^^^^^ meta.statement.alter.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                         ^ meta.statement.alter.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                          ^ - meta.statement - meta.domain - meta.group
 --                 ^^^^^^^^^^ keyword.other.noun.sql
@@ -2724,10 +2808,10 @@ BEGIN work: LOOP LEAVE work; END LOOP work; END;
 CALL p(1, 'x');
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^ meta.statement.call.sql - meta.function-call - meta.string
---   ^ meta.statement.call.sql meta.function-call.sql - meta.group - meta.string
---    ^^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql - meta.string
---        ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql meta.string.sql
---           ^ meta.statement.call.sql meta.function-call.sql meta.group.sql - meta.string
+--   ^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group - meta.string
+--    ^^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--        ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--           ^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --            ^ - meta.statement - meta.function-call - meta.group
 --^^ keyword.other.verb.sql
 --   ^ support.function.sql
@@ -2744,8 +2828,8 @@ CALL p(1, 'x');
 CALL p();
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call
---   ^ meta.statement.call.sql meta.function-call.sql - meta.group
---    ^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--   ^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group
+--    ^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --      ^ - meta.statement - meta.function-call - meta.group
 --^^ keyword.other.verb.sql
 --   ^ support.function.sql
@@ -2757,8 +2841,8 @@ CALL p();
 CALL s.p(1);
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call
---   ^^^ meta.statement.call.sql meta.function-call.sql - meta.group
---      ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--   ^^^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group
+--      ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --         ^ - meta.statement - meta.function-call - meta.group
 --^^ keyword.other.verb.sql
 --   ^ variable.namespace.sql
@@ -2773,13 +2857,13 @@ CALL s.p(1);
 CALL p
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call
---   ^ meta.statement.call.sql meta.function-call.sql
+--   ^ meta.statement.call.sql meta.function-call.identifier.sql
 --^^ keyword.other.verb.sql
 --   ^ support.function.sql
     (1, 2);
 -- <- meta.statement.call.sql - meta.function-call - meta.group
 --^^ meta.statement.call.sql - meta.function-call - meta.group
---  ^^^^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--  ^^^^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --        ^ - meta.statement - meta.function-call - meta.group
 --  ^ punctuation.section.arguments.begin.sql
 --   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -2792,9 +2876,9 @@ CALL p
 CALL p /* c */ (1);
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call
---   ^^ meta.statement.call.sql meta.function-call.sql
+--   ^^ meta.statement.call.sql meta.function-call.identifier.sql
 --     ^^^^^^^^ meta.statement.call.sql - meta.function-call - meta.group
---             ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--             ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --                ^ - meta.statement - meta.function-call - meta.group
 --   ^ support.function.sql
 --     ^^ comment.block.sql punctuation.definition.comment.begin.sql
@@ -2806,8 +2890,8 @@ CALL p /* c */ (1);
 CALL p(1) + 2;
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call
---   ^ meta.statement.call.sql meta.function-call.sql - meta.group
---    ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--   ^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group
+--    ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --       ^^^^ meta.statement.call.sql - meta.function-call - meta.group
 --           ^ - meta.statement
 --   ^ support.function.sql
@@ -2819,8 +2903,8 @@ CALL p(1) + 2;
 CALL p()
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call
---   ^ meta.statement.call.sql meta.function-call.sql - meta.group
---    ^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--   ^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group
+--    ^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 WITH x AS (SELECT 1) SELECT * FROM x;
 -- <- meta.statement.call.sql meta.clause.with.sql keyword.other.sql - meta.group - meta.statement.select meta.clause.with
 --^^^^^^^^ meta.statement.call.sql meta.clause.with.sql - meta.group - meta.statement.select meta.clause.with
@@ -2847,7 +2931,7 @@ WITH x AS (SELECT 1) SELECT * FROM x;
 CALL s.;
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call
---   ^^ meta.statement.call.sql meta.function-call.sql
+--   ^^ meta.statement.call.sql meta.function-call.identifier.sql
 --     ^ - meta.statement - meta.function-call
 --   ^ variable.namespace.sql
 --    ^ punctuation.accessor.dot.sql
@@ -2857,8 +2941,8 @@ CALL s.;
 CALL "s"."p"(1);
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call
---   ^^^^^^^ meta.statement.call.sql meta.function-call.sql - meta.group
---          ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--   ^^^^^^^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group
+--          ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --             ^ - meta.statement - meta.function-call - meta.group
 --   ^^^ variable.namespace.sql
 --      ^ punctuation.accessor.dot.sql
@@ -2870,8 +2954,8 @@ CALL "s"."p"(1);
 CALL a.b.c(3);
 -- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call
 --^^^ meta.statement.call.sql - meta.function-call
---   ^^^^^ meta.statement.call.sql meta.function-call.sql - meta.group
---        ^^^ meta.statement.call.sql meta.function-call.sql meta.group.sql
+--   ^^^^^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group
+--        ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --           ^ - meta.statement - meta.function-call - meta.group
 --^^ keyword.other.verb.sql
 --   ^ variable.namespace.sql
@@ -3625,8 +3709,8 @@ CREATE DOMAIN d AS integer CHECK (VALUE > 0 AND f(VALUE, a) < 5 OR NOT (VALUE IN
 --^^^^^ meta.statement.create.sql - meta.domain
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
 --                               ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                                              ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                               ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                              ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                               ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                         ^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call - meta.group meta.group
 --                                                                     ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql
 --                                                                               ^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql meta.group.sql
@@ -3650,16 +3734,16 @@ CREATE DOMAIN d AS integer CHECK (CHAR_LENGTH(VALUE) < 5 AND POSITION('a' IN VAL
 --^^^^^ meta.statement.create.sql - meta.domain
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
 --                               ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                                ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                           ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                           ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                  ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                                                           ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                                                   ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                    ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                       ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                           ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                                                   ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                    ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                       ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                 ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                                                                                          ^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                                                                              ^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                                          ^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                                                                              ^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                          ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                                                                                   ^ - meta.statement - meta.domain - meta.group
 --                                ^^^^^^^^^^^ support.function.sql
@@ -3679,11 +3763,11 @@ CREATE DOMAIN d AS integer CHECK (CASE WHEN VALUE * 2 > 1 THEN VALUE < 9 END AND
 --^^^^^ meta.statement.create.sql - meta.domain
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
 --                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                                                                               ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                                                                  ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                               ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                                                                  ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                         ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                                                                                              ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                                                                                 ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                                                              ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                                                                                 ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                        ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                                                                         ^ - meta.statement - meta.domain - meta.group
 --                                ^^^^ keyword.control.conditional.case.sql
@@ -3726,8 +3810,8 @@ CREATE DOMAIN d AS integer CHECK (f(VALUE;
 --^^^^^ meta.statement.create.sql - meta.domain
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
 --                               ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                                ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                 ^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                 ^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                       ^ - meta.statement - meta.domain - meta.group - meta.function-call
 --                                  ^^^^^ constant.language.sql
 
@@ -3746,8 +3830,8 @@ CREATE DOMAIN d AS integer CHECK (WHERE f(WHERE VALUE));
 --^^^^^ meta.statement.create.sql - meta.domain
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
 --                               ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                                      ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                       ^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                      ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                       ^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                    ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                     ^ - meta.statement - meta.domain - meta.group
 --                                ^^^^^ keyword.other.sql
@@ -3762,8 +3846,8 @@ CREATE DOMAIN d AS u CHECK ((VALUE - a) DAY > b AND VALUE < CURRENT_TIMESTAMP(3)
 --                         ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.group meta.group
 --                          ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.group.sql
 --                                     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call - meta.group meta.group
---                                                          ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                                                           ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                          ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                                                           ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                              ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                                               ^ - meta.statement - meta.domain - meta.group
 --                          ^ punctuation.section.group.begin.sql
@@ -3778,11 +3862,11 @@ CREATE DOMAIN d AS u CHECK (s.f(VALUE) AND s.WHERE (VALUE));
 --^^^^^ meta.statement.create.sql - meta.domain
 --     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
 --                         ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                          ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                             ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                          ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                             ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                    ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
---                                         ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql
---                                                 ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                         ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql
+--                                                 ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                                        ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call
 --                                                         ^ - meta.statement - meta.domain - meta.group
 --                            ^ variable.function.sql
@@ -4570,8 +4654,8 @@ CREATE FULLTEXT INDEX idx ON tmp (id);
 -- <- meta.statement.create.sql keyword.other.verb.sql
 --^^^^^ meta.statement.create.sql
 --     ^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.function-call
---                           ^^^^ meta.function-call.sql - meta.statement - meta.group
---                               ^^^^ meta.function-call.sql meta.group.sql - meta.statement
+--                           ^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
+--                               ^^^^ meta.function-call.arguments.sql meta.group.sql - meta.statement
 --                                   ^ - meta.statement - meta.function-call - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ meta.column-name.sql - keyword.other
@@ -5227,8 +5311,8 @@ CREATE PROCEDURE p (a INTEGER DEFAULT 1) LANGUAGE SQL BEGIN ATOMIC CALL q(a); EN
 --                                      ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.block - meta.function.body - meta.function.parameters - meta.group
 --                                                    ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.call
 --                                                                 ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.call.sql - meta.function-call
---                                                                      ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.call.sql meta.function-call.sql - meta.group
---                                                                       ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.call.sql meta.function-call.sql meta.group.sql
+--                                                                      ^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.call.sql meta.function-call.identifier.sql - meta.group
+--                                                                       ^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                          ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.call - meta.function-call - meta.group
 --                                                                               ^ - meta.statement - meta.block - meta.function.body
 --^^^^ keyword.other.verb.sql
@@ -5629,8 +5713,8 @@ CREATE PROCEDURE p () CALL q();
 --                 ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
 --                   ^ meta.statement.create.sql meta.function.sql - meta.statement.call - meta.function.body - meta.function.parameters - meta.group
 --                    ^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.call.sql - meta.function-call
---                         ^ meta.statement.create.sql meta.function.body.sql meta.statement.call.sql meta.function-call.sql - meta.group
---                          ^^ meta.statement.create.sql meta.function.body.sql meta.statement.call.sql meta.function-call.sql meta.group.sql
+--                         ^ meta.statement.create.sql meta.function.body.sql meta.statement.call.sql meta.function-call.identifier.sql - meta.group
+--                          ^^ meta.statement.create.sql meta.function.body.sql meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql
 --                            ^ - meta.statement - meta.function-call - meta.function.body - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
@@ -7928,7 +8012,7 @@ CREATE ROLE r WITH ADMIN CURRENT_USER;
 --^^^^^ meta.statement.create.sql - meta.role - meta.clause.with
 --     ^^^^^^^ meta.statement.create.sql meta.role.sql - meta.clause.with
 --            ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql - meta.function-call
---                       ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql meta.function-call.sql
+--                       ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql meta.clause.with.sql meta.function-call.identifier.sql
 --                                   ^ - meta.statement - meta.role - meta.function-call - meta.clause.with
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
@@ -8201,8 +8285,8 @@ CREATE GLOBAL TEMPORARY TABLE tmp (
 SELECT CAST(a AS JOIN);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                    ^ - meta.statement - meta.function-call - meta.group
 --               ^^^^ keyword.other.sql - support.type
 
@@ -8239,10 +8323,10 @@ CREATE TABLE t (a varchar(1) CHARACTER SET s.utf8 COLLATE c, b int);
 SELECT CAST(a AS character varying(1) CHARACTER SET utf8 COLLATE "c");
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
---                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
---                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens
+--                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.parens.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens
 --                                                                   ^ - meta.statement - meta.function-call - meta.group
 --                                                  ^^^^ constant.other.sql - meta.column-name
 --                                                                ^ constant.other.sql
@@ -9881,8 +9965,8 @@ CREATE TABLE t (a u DEFAULT (f(1)).b CHECK (c));
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --             ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                          ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call
---                           ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql
---                            ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                           ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.identifier.sql
+--                            ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                               ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.function-call
 --                                ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                         ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
@@ -9909,7 +9993,7 @@ CREATE TABLE t (a text DEFAULT USER NOT NULL, b int);
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
---                             ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql
+--                             ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.identifier.sql
 --                                  ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
 --                                                  ^ - meta.statement - meta.table - meta.group
 --                             ^^^^ support.function.user.sql - meta.column-name
@@ -9938,8 +10022,8 @@ CREATE TABLE t (a INT DEFAULT s.t::m());
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
---                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql
---                                  ^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.identifier.sql
+--                                  ^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                    ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
 --                                     ^ - meta.statement - meta.table - meta.group
 --                            ^ meta.database-name.sql
@@ -11469,10 +11553,10 @@ FROM t;
 DELETE FROM t FOR PORTION OF p FROM CAST(d AS DATE) TO LOCALTIMESTAMP;
 -- <- meta.statement.delete.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.function-call
---                                  ^^^^ meta.statement.delete.sql meta.function-call.sql - meta.group
---                                      ^^^^^^^^^^^ meta.statement.delete.sql meta.function-call.sql meta.group.sql
+--                                  ^^^^ meta.statement.delete.sql meta.function-call.identifier.sql - meta.group
+--                                      ^^^^^^^^^^^ meta.statement.delete.sql meta.function-call.arguments.sql meta.group.sql
 --                                                 ^^^^ meta.statement.delete.sql - meta.function-call - meta.group
---                                                     ^^^^^^^^^^^^^^ meta.statement.delete.sql meta.function-call.sql
+--                                                     ^^^^^^^^^^^^^^ meta.statement.delete.sql meta.function-call.identifier.sql
 --                                                                   ^ - meta.statement - meta.function-call
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
@@ -12711,7 +12795,7 @@ GRANT r TO u WITH ADMIN OPTION GRANTED BY CURRENT_USER;
 --^^^^^^^^^^^ meta.statement.grant.sql - meta.clause.with
 --           ^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.clause.with.sql
 --                            ^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call - meta.clause.with
---                                        ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.sql - meta.clause.with
+--                                        ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql - meta.clause.with
 --                                                    ^ - meta.statement - meta.function-call
 --           ^^^^ keyword.other.sql
 --                ^^^^^ keyword.other.sql
@@ -12921,7 +13005,7 @@ GRANT REFERENCES ON t TO u, PUBLIC;
 GRANT r1, r2 TO u GRANTED BY CURRENT_USER;
 -- <- meta.statement.grant.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call
---                           ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.sql
+--                           ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
 --                                       ^ - meta.statement - meta.function-call
 --^^^ keyword.other.verb.sql
 --    ^^ meta.role-name.sql
@@ -12946,7 +13030,7 @@ GRANT r TO u GRANTED
     BY CURRENT_USER;
 -- <- meta.statement.grant.sql - meta.function-call
 --^^^^^ meta.statement.grant.sql - meta.function-call
---     ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.sql
+--     ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
 --                 ^ - meta.statement - meta.function-call
 --  ^^ keyword.other.sql
 --     ^^^^^^^^^^^^ support.function.user.sql
@@ -13962,7 +14046,7 @@ REVOKE HIERARCHY OPTION FOR SELECT ON t FROM u CASCADE;
 REVOKE r FROM u1, u2 GRANTED BY CURRENT_ROLE CASCADE;
 -- <- meta.statement.revoke.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql - meta.function-call
---                              ^^^^^^^^^^^^^ meta.statement.revoke.sql meta.function-call.sql
+--                              ^^^^^^^^^^^^^ meta.statement.revoke.sql meta.function-call.identifier.sql
 --                                           ^^^^^^^ meta.statement.revoke.sql - meta.function-call
 --                                                  ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -14112,10 +14196,10 @@ SELECT "Quoted Column", plain FROM "My Table";
 SELECT CAST(a AS CHAR ( 10 )) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
---                    ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
---                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens
+--                    ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.parens.sql
+--                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens
 --                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                  ^ - meta.statement
 --     ^^^^ support.function.sql
@@ -14258,8 +14342,8 @@ SELECT 2 * 3, 'a' * b, (c) * 2, NULL * 1, CASE WHEN d THEN 1 END * 2, COUNT(/* c
 --               ^^^^^^ meta.statement.select.sql - meta.group - meta.string
 --                     ^^^ meta.statement.select.sql meta.group.sql
 --                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                                    ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                    ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                          ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -14320,8 +14404,8 @@ SELECT 2 * 3, 'a' * b, (c) * 2, NULL * 1, CASE WHEN d THEN 1 END * 2, COUNT(/* c
 UPDATE t SET a = 2 * f(3 * b, 4 * c), d = (e) * 5;
 -- <- meta.statement.update.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.function-call
---                   ^ meta.statement.update.sql meta.function-call.sql - meta.group
---                    ^^^^^^^^^^^^^^ meta.statement.update.sql meta.function-call.sql meta.group.sql
+--                   ^ meta.statement.update.sql meta.function-call.identifier.sql - meta.group
+--                    ^^^^^^^^^^^^^^ meta.statement.update.sql meta.function-call.arguments.sql meta.group.sql
 --                                  ^^^^^^ meta.statement.update.sql - meta.function-call - meta.group
 --                                        ^^^ meta.statement.update.sql meta.group.sql
 --                                           ^^^^ meta.statement.update.sql - meta.group
@@ -14466,8 +14550,8 @@ SELECT a FROM t UNION ALL SELECT a FROM u INTERSECT SELECT a FROM v EXCEPT DISTI
 SELECT SUM(x) OVER (PARTITION BY a ORDER BY b DESC NULLS LAST
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --           ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                                           ^^^ meta.group.sql
@@ -14510,8 +14594,8 @@ SELECT SUM(x) OVER (PARTITION BY a ORDER BY b DESC NULLS LAST
        COUNT(*) OVER w
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --             ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --     ^^^^^ support.function.aggregate.sql
 --          ^ punctuation.section.arguments.begin.sql
@@ -14554,8 +14638,8 @@ SELECT x FROM t WINDOW "w" AS (ORDER BY a);
 SELECT COUNT(*) FILTER (WHERE a > 1) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --             ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.aggregate-filter
 --                     ^^^^^^^^^^^^^ meta.statement.select.sql meta.aggregate-filter.sql meta.group.sql
 --                                  ^^^^^^^ meta.statement.select.sql - meta.aggregate-filter - meta.group
@@ -14633,10 +14717,10 @@ SELECT a FROM t FETCH NEXT ROW WITH TIES;
 SELECT CAST(a AS character varying(10)), a IS NOT DISTINCT FROM b;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
---                                ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
---                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens
+--                                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.parens.sql
+--                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens
 --                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                               ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -14662,12 +14746,12 @@ SELECT CAST(a AS character varying(10)), a IS NOT DISTINCT FROM b;
 SELECT CAST(a AS TIMESTAMP(3) WITH TIME ZONE) AS b, TIME WITH TIME ZONE '10:00' AS c, x FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
---                        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
---                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with - meta.parens
---                            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.clause.with.sql
---                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens
+--                        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.parens.sql
+--                           ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.parens
+--                            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql
+--                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with
 --                                           ^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with - meta.function-call - meta.group
 --                                                       ^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
 --                                                                     ^ meta.statement.select.sql - meta.clause.with - meta.string
@@ -14709,9 +14793,9 @@ SELECT CAST(a AS TIMESTAMP(3) WITH TIME ZONE) AS b, TIME WITH TIME ZONE '10:00' 
 SELECT LOCALTIMESTAMP, CURRENT_DATE;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                   ^^ meta.statement.select.sql - meta.function-call
---                     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                 ^ - meta.statement - meta.function-call
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^^^ support.function.scalar.sql
@@ -14863,8 +14947,8 @@ SELECT a, (SELECT max(b) FROM u WHERE u.id = t.id) AS m FROM t;
 --^^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.select meta.statement.select
 --        ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
 --         ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.function-call - meta.statement.select meta.statement.select meta.statement.select
---                ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.function-call.sql - meta.statement.select meta.statement.select meta.statement.select
---                   ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.select meta.statement.select meta.statement.select
+--                ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.function-call.identifier.sql - meta.statement.select meta.statement.select meta.statement.select
+--                   ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.statement.select meta.statement.select meta.statement.select
 --                      ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.function-call - meta.statement.select meta.statement.select meta.statement.select
 --                                               ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
 --                                                ^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.select meta.statement.select
@@ -15034,12 +15118,12 @@ SELECT CASE WHEN a > (SELECT 1) THEN (SELECT 2) ELSE 0 END FROM t;
 SELECT COALESCE((SELECT a FROM u FETCH FIRST 1 ROW ONLY), 0) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.statement.select meta.statement.select
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.statement.select meta.statement.select
---     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.statement.select meta.statement.select
---             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group - meta.statement.select meta.statement.select
---              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.statement.select meta.statement.select
---               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.statement.select meta.statement.select
---                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.statement.select meta.statement.select
---                                                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group - meta.statement.select meta.statement.select
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.statement.select meta.statement.select
+--             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group - meta.statement.select meta.statement.select
+--              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.statement.select meta.statement.select
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.statement.select.sql - meta.statement.select meta.statement.select meta.statement.select
+--                                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.statement.select meta.statement.select
+--                                                      ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group - meta.statement.select meta.statement.select
 --                                                          ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.statement.select meta.statement.select
 --                                                                 ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -15147,8 +15231,8 @@ SELECT a
 -- <- meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
 --^^^^^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
 --     ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql - meta.function-call - meta.statement.select meta.statement.select meta.statement.select
---            ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.function-call.sql - meta.statement.select meta.statement.select meta.statement.select
---               ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.statement.select meta.statement.select meta.statement.select
+--            ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.function-call.identifier.sql - meta.statement.select meta.statement.select meta.statement.select
+--               ^^^ meta.statement.select.sql meta.group.sql meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.statement.select meta.statement.select meta.statement.select
 --     ^^^^^^ keyword.other.verb.sql
 --            ^^^ support.function.aggregate.sql
 --               ^ punctuation.section.arguments.begin.sql
@@ -15328,10 +15412,10 @@ SELECT * FROM t TABLESAMPLE BERNOULLI (10) REPEATABLE (1);
 SELECT * FROM UNNEST(ARRAY[1, 2]) WITH ORDINALITY AS x (v, n);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.clause.with
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.clause.with
---            ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.clause.with
---                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.brackets - meta.clause.with
---                        ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.brackets.sql - meta.clause.with
---                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.brackets - meta.clause.with
+--            ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with
+--                  ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.brackets - meta.clause.with
+--                        ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.brackets.sql - meta.clause.with
+--                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.brackets - meta.clause.with
 --                               ^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with
 --                                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql
 --                                               ^^^^^^ meta.statement.select.sql - meta.group - meta.clause.with
@@ -15365,8 +15449,8 @@ SELECT * FROM UNNEST(ARRAY[1, 2]) WITH ORDINALITY AS x (v, n);
 SELECT a, b, SUM(c) FROM t GROUP BY GROUPING SETS ((a), (b), ()), ROLLUP (a, b), CUBE (a);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---           ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--           ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--              ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                ^ meta.statement.select.sql meta.group.sql - meta.group meta.group
 --                                                 ^^^ meta.statement.select.sql meta.group.sql meta.group.sql
@@ -15571,26 +15655,26 @@ SELECT DATE '2024-01-01', TIME '12:00:00', TIMESTAMP '2024-01-01 12:00:00', INTE
 SELECT EXTRACT(YEAR FROM d), POSITION('a' IN s), SUBSTRING(s FROM 2 FOR 3), TRIM(LEADING ' ' FROM s), OVERLAY(s PLACING 'x' FROM 1 FOR 2);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                         ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                           ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                       ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                           ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                       ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                             ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                        ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                        ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                        ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                                          ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                                              ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                                          ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                          ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                              ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                          ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                  ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                                                                    ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                                                                           ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                                                                         ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                    ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                                                           ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                                                         ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                                                       ^ - meta.statement - meta.function-call - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^ support.function.sql
@@ -15646,8 +15730,8 @@ SELECT EXTRACT(YEAR FROM d), POSITION('a' IN s), SUBSTRING(s FROM 2 FOR 3), TRIM
 SELECT POSITION(a IN b), x FROM t WHERE x IN (1, 2);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---             ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--             ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                     ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                           ^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
 --                                                 ^ - meta.statement - meta.group
@@ -15676,15 +15760,15 @@ SELECT POSITION(a IN b), x FROM t WHERE x IN (1, 2);
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY x), LISTAGG(n, ',') WITHIN GROUP (ORDER BY n) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                    ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                         ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                       ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
 --                                                   ^^ meta.statement.select.sql - meta.group - meta.function-call - meta.string
---                                                     ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                     ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                            ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                    ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                  ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
 --                                                                                              ^^^^^^^ meta.statement.select.sql - meta.group - meta.string
@@ -15804,15 +15888,15 @@ SELECT ARRAY[1, 2], ROW(1, 'a'), MULTISET[1, 2], CARDINALITY(arr), arr[1] FROM t
 --^^^^^^^^^^ meta.statement.select.sql - meta.brackets - meta.string
 --          ^^^^^^ meta.statement.select.sql meta.brackets.sql - meta.string
 --                ^^ meta.statement.select.sql - meta.brackets - meta.function-call - meta.string
---                  ^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                  ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                     ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                             ^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.brackets - meta.string
 --                                       ^^^^^^ meta.statement.select.sql meta.brackets.sql - meta.string
 --                                             ^^ meta.statement.select.sql - meta.brackets - meta.function-call - meta.string
---                                               ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                          ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                               ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                          ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                               ^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.brackets - meta.string
 --                                                                    ^^^ meta.statement.select.sql meta.brackets.sql - meta.string
 --                                                                       ^^^^^^^ meta.statement.select.sql - meta.brackets - meta.string
@@ -15858,17 +15942,17 @@ SELECT ARRAY[1, 2], ROW(1, 'a'), MULTISET[1, 2], CARDINALITY(arr), arr[1] FROM t
 SELECT CURRENT_USER, SESSION_USER, CURRENT_ROLE, CURRENT_SCHEMA, CURRENT_DATE, LOCALTIMESTAMP;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                 ^^ meta.statement.select.sql - meta.function-call
---                   ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                   ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                               ^^ meta.statement.select.sql - meta.function-call
---                                 ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                 ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                             ^^ meta.statement.select.sql - meta.function-call
---                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                                             ^^ meta.statement.select.sql - meta.function-call
---                                                               ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                                               ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                                                           ^^ meta.statement.select.sql - meta.function-call
---                                                                             ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                                                             ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                                                                           ^ - meta.statement - meta.function-call
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^^ support.function.user.sql
@@ -15889,11 +15973,11 @@ SELECT CURRENT_USER, SESSION_USER, CURRENT_ROLE, CURRENT_SCHEMA, CURRENT_DATE, L
 SELECT NULLIF(a, b), COALESCE(a, b), _utf8'x' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---           ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--           ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                 ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                   ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                           ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                   ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                           ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                 ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                   ^^^^^^^^ meta.statement.select.sql meta.string.sql
 --                                           ^^^^^^^ meta.statement.select.sql - meta.string
@@ -15946,14 +16030,14 @@ SELECT * FROM h FOR SYSTEM_TIME AS OF TIMESTAMP '2024-01-01';
 SELECT ARRAY_AGG(x ORDER BY y DESC NULLS LAST), EXTRACT(TIMEZONE_HOUR FROM ts), CAST(a AS INTERVAL YEAR TO MONTH) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                            ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                              ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                              ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                            ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                                              ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                              ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                               ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                      ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -15993,34 +16077,34 @@ SELECT ARRAY_AGG(x ORDER BY y DESC NULLS LAST), EXTRACT(TIMEZONE_HOUR FROM ts), 
 SELECT JSON_OBJECT(KEY 'a' VALUE 1, 'b' : 2 ABSENT ON NULL RETURNING VARCHAR(100) FORMAT JSON), JSON_ARRAY(1, 2 NULL ON NULL), JSON_VALUE(doc, '$.a' RETURNING INTEGER DEFAULT 0 ON EMPTY ERROR ON ERROR), JSON_QUERY(doc, 'lax $.b' WITH CONDITIONAL ARRAY WRAPPER KEEP QUOTES), doc IS JSON OBJECT, JSON_EXISTS(doc, '$.c' PASSING 1 AS x) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.clause.with - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.clause.with - meta.string
---     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.clause.with - meta.string
---                ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
---                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.clause.with
---                        ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
---                                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.clause.with
---                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.parens - meta.clause.with
---                                                                          ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql - meta.clause.with - meta.string
---                                                                               ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens - meta.clause.with - meta.string
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
+--                ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
+--                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.with
+--                        ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
+--                                  ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.with
+--                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.parens - meta.clause.with
+--                                                                          ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.parens.sql - meta.clause.with - meta.string
+--                                                                               ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens - meta.clause.with - meta.string
 --                                                                                            ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with - meta.string
---                                                                                              ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.clause.with - meta.string
---                                                                                                        ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with - meta.string
+--                                                                                              ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
+--                                                                                                        ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
 --                                                                                                                           ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with - meta.string
---                                                                                                                             ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.clause.with - meta.string
---                                                                                                                                       ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
---                                                                                                                                             ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.clause.with
---                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
+--                                                                                                                             ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
+--                                                                                                                                       ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
+--                                                                                                                                             ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.with
+--                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
 --                                                                                                                                                                                                       ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with - meta.string
---                                                                                                                                                                                                         ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.clause.with - meta.string
---                                                                                                                                                                                                                   ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
---                                                                                                                                                                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.clause.with
---                                                                                                                                                                                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
---                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.clause.with.sql - meta.string
---                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with - meta.string
+--                                                                                                                                                                                                         ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
+--                                                                                                                                                                                                                   ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
+--                                                                                                                                                                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.with
+--                                                                                                                                                                                                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
+--                                                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql - meta.string
+--                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
 --                                                                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with - meta.string
---                                                                                                                                                                                                                                                                                                    ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.clause.with - meta.string
---                                                                                                                                                                                                                                                                                                               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
---                                                                                                                                                                                                                                                                                                                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.clause.with
---                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
+--                                                                                                                                                                                                                                                                                                    ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.with - meta.string
+--                                                                                                                                                                                                                                                                                                               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
+--                                                                                                                                                                                                                                                                                                                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.with
+--                                                                                                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
 --                                                                                                                                                                                                                                                                                                                                          ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with - meta.string
 --                                                                                                                                                                                                                                                                                                                                                 ^ - meta.statement - meta.clause.with
 --^^^^ keyword.other.verb.sql
@@ -16120,24 +16204,24 @@ SELECT JSON_OBJECT(KEY 'a' VALUE 1, 'b' : 2 ABSENT ON NULL RETURNING VARCHAR(100
 SELECT * FROM JSON_TABLE(doc, '$.items[*]' COLUMNS (id FOR ORDINALITY, name VARCHAR(10) PATH '$.name', NESTED PATH '$.tags[*]' COLUMNS (tag VARCHAR(10) PATH '$'))) AS jt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.parens - meta.string
---                                                                                 ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.parens.sql - meta.string
---                                                                                     ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.parens - meta.string
---                                                                                           ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                                                                   ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                                                                 ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                                                                                            ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                                                                                     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql - meta.parens - meta.string
---                                                                                                                                                 ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql meta.parens.sql - meta.string
---                                                                                                                                                     ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql - meta.parens - meta.string
---                                                                                                                                                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql meta.string.sql
---                                                                                                                                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql - meta.string
---                                                                                                                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                                                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group - meta.string
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                      ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.parens - meta.string
+--                                                                                 ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.parens.sql - meta.string
+--                                                                                     ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.parens - meta.string
+--                                                                                           ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                                                   ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                                                 ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                                                                            ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                                                                     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql - meta.parens - meta.string
+--                                                                                                                                                 ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql meta.parens.sql - meta.string
+--                                                                                                                                                     ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql - meta.parens - meta.string
+--                                                                                                                                                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                                                                                                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                                                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                                                                                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group - meta.string
 --                                                                                                                                                                 ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                                                                                                       ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -16194,21 +16278,21 @@ SELECT * FROM ticker MATCH_RECOGNIZE (PARTITION BY symbol ORDER BY tstamp MEASUR
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group.match-recognize
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.match-recognize
 --                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql - meta.function-call
---                                                                                 ^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.sql
---                                                                                      ^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.sql meta.group.sql
+--                                                                                 ^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.identifier.sql
+--                                                                                      ^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                ^^^^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql - meta.function-call
---                                                                                                             ^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.sql
---                                                                                                                 ^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.sql meta.group.sql
+--                                                                                                             ^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.identifier.sql
+--                                                                                                                 ^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql - meta.function-call - meta.group.row-pattern
 --                                                                                                                                                                                              ^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.group.row-pattern.sql
 --                                                                                                                                                                                                       ^^^^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql - meta.group.row-pattern
 --                                                                                                                                                                                                                    ^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.group.sql
 --                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql - meta.function-call
---                                                                                                                                                                                                                                                 ^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.sql
---                                                                                                                                                                                                                                                     ^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.sql meta.group.sql
+--                                                                                                                                                                                                                                                 ^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.identifier.sql
+--                                                                                                                                                                                                                                                     ^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql - meta.function-call
---                                                                                                                                                                                                                                                                               ^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.sql
---                                                                                                                                                                                                                                                                                   ^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.sql meta.group.sql
+--                                                                                                                                                                                                                                                                               ^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.identifier.sql
+--                                                                                                                                                                                                                                                                                   ^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                                                                                                                                                                                                            ^ meta.statement.select.sql meta.group.match-recognize.sql - meta.function-call
 --                                                                                                                                                                                                                                                                                             ^^^^^^ meta.statement.select.sql - meta.group.match-recognize
 --                                                                                                                                                                                                                                                                                                   ^ - meta.statement
@@ -16303,19 +16387,19 @@ SELECT * FROM ticker MATCH_RECOGNIZE (PARTITION BY symbol ORDER BY tstamp MEASUR
 SELECT JSON_QUERY(doc, '$.a' WITHOUT ARRAY WRAPPER), JSON_QUERY(doc, '$.b' WITH CONDITIONAL WRAPPER) FROM t WHERE doc IS JSON OBJECT WITHOUT UNIQUE KEYS AND d2 IS NOT JSON WITH UNIQUE;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.clause.without - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.clause.without - meta.string
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.clause.without - meta.string
---               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.without
---                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.clause.without
---                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.without
---                           ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.clause.without.sql - meta.string
---                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.without - meta.clause.with - meta.string
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.without - meta.string
+--               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.without
+--                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.without
+--                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.without
+--                           ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.without.sql - meta.string
+--                                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.without - meta.clause.with - meta.string
 --                                                 ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.without - meta.clause.with - meta.string
---                                                   ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.clause.without - meta.clause.with - meta.string
---                                                             ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.without - meta.clause.with
---                                                                   ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.clause.without - meta.clause.with
---                                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with - meta.clause.without
---                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.clause.with.sql - meta.string
---                                                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with - meta.clause.without - meta.string
+--                                                   ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.clause.without - meta.clause.with - meta.string
+--                                                             ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.without - meta.clause.with
+--                                                                   ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.clause.without - meta.clause.with
+--                                                                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with - meta.clause.without
+--                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql - meta.string
+--                                                                                                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.clause.without - meta.string
 --                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.without - meta.clause.with - meta.string
 --                                                                                                                                   ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.clause.without.sql - meta.string
 --                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.without - meta.clause.with - meta.string
@@ -16401,8 +16485,8 @@ SELECT * FROM t AS x TABLESAMPLE BERNOULLI (10) REPEATABLE (1) WHERE x.a = 1;
 SELECT * FROM TABLE(arr) AS t (v);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                 ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                 ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                      ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                            ^^^ meta.statement.select.sql meta.group.sql
 --                               ^ - meta.statement - meta.group
@@ -16426,8 +16510,8 @@ SELECT * FROM TABLE(arr) AS t (v);
 SELECT * FROM t, u AS v, UNNEST(a) AS w (x) WHERE t.a = u.a;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                       ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                       ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                      ^^^ meta.statement.select.sql meta.group.sql
 --                                         ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
@@ -16539,13 +16623,13 @@ SELECT a IS NOT NFKC NORMALIZED, b IS NORMALIZED, c IS NOT JSON SCALAR, d IS NOT
 SELECT lead(a, 1) IGNORE NULLS OVER (ORDER BY b), nth_value(a, 2) RESPECT NULLS OVER w FROM t WINDOW w AS (ORDER BY b);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --               ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                  ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                              ^^ meta.statement.select.sql - meta.group - meta.function-call
---                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                        ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                                                                                                    ^ - meta.statement - meta.group
@@ -16639,23 +16723,23 @@ SELECT 1__0, 1_, 0x_, 0o8;
 SELECT JSON('{"a": 1}' WITH UNIQUE KEYS), any_value(b), greatest(a, 1), lpad(c, 5, '*') FROM t GROUP BY a;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---          ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
---                     ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.clause.with.sql - meta.string
---                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with - meta.string
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--          ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
+--                     ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql - meta.string
+--                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
 --                                      ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                    ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                      ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                              ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                      ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                              ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                    ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                                      ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                                          ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                      ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                          ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                     ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                                       ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -16723,8 +16807,8 @@ SELECT t.j.foo.bar[2] FROM t;
 SELECT * FROM GRAPH_TABLE (g
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --^^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
@@ -16733,15 +16817,15 @@ SELECT * FROM GRAPH_TABLE (g
 --                         ^ meta.other-name.sql
 
   MATCH p = ANY SHORTEST (a IS person WHERE a.name = 'Alice') -[:ownerof]-> (:account)
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.string
---                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.string
---                                                   ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql meta.string.sql
---                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.string
---                                                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex - meta.string
---                                                            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.string
---                                                                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex - meta.string
---                                                                          ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.string
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex - meta.string
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.string
+--                                                   ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql meta.string.sql
+--                                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.string
+--                                                           ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex - meta.string
+--                                                            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql - meta.string
+--                                                                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex - meta.string
+--                                                                          ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.string
 --^^^^^ keyword.other.sql
 --      ^ variable.other.graph.sql
 --        ^ keyword.operator.assignment.sql
@@ -16772,15 +16856,15 @@ SELECT * FROM GRAPH_TABLE (g
 --                                                                                   ^ punctuation.section.group.end.sql
 
     -[t IS transaction|transfer]- (x) <-[]- (o:person|!company&%)
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge
---^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
---                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                    ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
---                                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge
+--^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql
+--                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql
+--                                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
 --  ^ keyword.operator.edge.sql
 --   ^ punctuation.section.brackets.begin.sql
 --    ^ variable.other.graph.sql
@@ -16809,8 +16893,8 @@ SELECT * FROM GRAPH_TABLE (g
 --                                                              ^ punctuation.section.group.end.sql
 
   WHERE a.id <> o.id
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --^^^^^ keyword.other.sql
 --      ^ meta.table-name.sql
 --       ^ punctuation.accessor.dot.sql
@@ -16821,10 +16905,10 @@ SELECT * FROM GRAPH_TABLE (g
 --                ^^ meta.column-name.sql
 
   COLUMNS (o.name AS owner_name, t.amount)) AS ft;
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                         ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                               ^ - meta.statement
 --^^^^^^^ keyword.other.noun.sql
@@ -16850,17 +16934,17 @@ SELECT * FROM GRAPH_TABLE (g
 SELECT * FROM GRAPH_TABLE (g MATCH (a) (-[e]-> (x) WHERE x.h > 1){1,3} (b)
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.graph.edge
---                                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.graph.edge.sql
---                                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.graph.vertex.sql
---                                                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.graph.vertex
---                                                               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.graph.edge
+--                                      ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.graph.edge.sql
+--                                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.graph.vertex.sql
+--                                                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.graph.vertex
+--                                                               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
 --^^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
 --       ^^^^ keyword.other.sql
@@ -16893,32 +16977,32 @@ SELECT * FROM GRAPH_TABLE (g MATCH (a) (-[e]-> (x) WHERE x.h > 1){1,3} (b)
 --                                                                       ^ punctuation.section.group.end.sql
 
   , (a)->(c)<-(d)~(e)<->(f)-(g) <~[]~ (h) ~[]~> (i) ONE ROW PER VERTEX (v) COLUMNS (b.*))
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---     ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---          ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                              ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
---                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                        ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql
---                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                                 ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---                                                                                 ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--  ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--     ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--          ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                              ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql
+--                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                        ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql
+--                                             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                              ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                 ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                                                                                 ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                      ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --^ punctuation.separator.sequence.sql
 --  ^ punctuation.section.group.begin.sql
 --   ^ variable.other.graph.sql
@@ -17028,8 +17112,8 @@ SELECT DISTINCT a, b FROM t;
 SELECT a, COUNT(*) FROM t GROUP BY DISTINCT a ORDER BY a ASC;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^ meta.statement.select.sql - meta.function-call
---        ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--        ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                          ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -18408,30 +18492,30 @@ SELECT * FROM t WHERE a SIMILAR TO '\%' || (SELECT '\%' FROM u) ESCAPE '\' AND b
 SELECT a SIMILAR TO CONCAT('(b|c)%', d, N'e+', ('f*' || g), LOWER('H_')) || 'i?', j SIMILAR TO f('%') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                  ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp
---                          ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
---                               ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp
---                                 ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                      ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                           ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                              ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.like.sql
---                                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                        ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                          ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
---                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                  ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp
+--                          ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
+--                               ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp
+--                                 ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                      ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                           ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                              ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                                                  ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                        ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                          ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
+--                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                      ^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                          ^^^^ meta.statement.select.sql meta.string.like.sql - meta.function-call
 --                                                                              ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
---                                                                                             ^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                             ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                   ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                          ^ - meta.statement
 --                  ^^^^^^ support.function.sql
@@ -18454,29 +18538,29 @@ SELECT a SIMILAR TO CONCAT('(b|c)%', d, N'e+', ('f*' || g), LOWER('H_')) || 'i?'
 SELECT a SIMILAR TO CONCAT(('b+' || c), (SELECT 'd+')), e LIKE CONCAT(('f%' || g), (SELECT 'h%')) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                  ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                          ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.like.sql
---                              ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                    ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                       ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql - meta.string
---                                              ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql meta.string.sql
---                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                  ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                          ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                              ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                    ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                      ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                       ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                              ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                    ^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                             ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.like.sql
---                                                                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                               ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                  ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql - meta.string
---                                                                                         ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql meta.string.sql
---                                                                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--                                                             ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                     ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                                                                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                               ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                  ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.statement.select.sql - meta.string
+--                                                                                         ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.statement.select.sql meta.string.sql
+--                                                                                             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                                                               ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                      ^ - meta.statement
 --                  ^^^^^^ support.function.sql
@@ -18494,10 +18578,10 @@ SELECT a SIMILAR TO CONCAT(('b+' || c), (SELECT 'd+')), e LIKE CONCAT(('f%' || g
 SELECT a SIMILAR TO LOWER('b+') 'c+' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                  ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                        ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                  ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                        ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                             ^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                              ^^^^ meta.statement.select.sql meta.string.sql
 --                                  ^^^^^^^ meta.statement.select.sql - meta.string
@@ -18510,24 +18594,24 @@ SELECT a SIMILAR TO LOWER('b+') 'c+' FROM t;
 SELECT a SIMILAR TO CONCAT('b\+', c) ESCAPE '\', d SIMILAR TO UPPER('e^*') ESCAPE '^', f SIMILAR TO CONCAT(g, 'h+') ESCAPE '!' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                  ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                         ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                              ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                  ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                         ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                              ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                  ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                          ^^^ meta.statement.select.sql meta.string.escape.sql
 --                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
---                                                            ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                  ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                            ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                  ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                        ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                ^^^ meta.statement.select.sql meta.string.escape.sql
 --                                                                                   ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
---                                                                                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                                                        ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                                  ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                                                        ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                            ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                                                                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                                 ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                                                         ^^^ meta.statement.select.sql meta.string.escape.sql
 --                                                                                                                            ^^^^^^^ meta.statement.select.sql - meta.string
@@ -18810,16 +18894,16 @@ SELECT CASE a WHEN 1 THEN 'one' WHEN 2 THEN 'two' ELSE 'many' END FROM t;
 SELECT TRIM(BOTH 'x' FROM a), TRIM(TRAILING FROM b), TRIM(c) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                  ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                  ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                          ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                            ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                            ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                 ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                   ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                   ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                          ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                 ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -18853,8 +18937,8 @@ SELECT TRIM(BOTH 'x' FROM a), TRIM(TRAILING FROM b), TRIM(c) FROM t;
 SELECT SUBSTRING(a FROM 2) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---              ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--              ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                        ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                               ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -19220,8 +19304,8 @@ SELECT * FROM a JOIN b USING (c) AS x WHERE x.c = 1;
 SELECT SUM(x) OVER (ORDER BY a RANGE BETWEEN 1 PRECEDING AND 1 FOLLOWING EXCLUDE CURRENT ROW) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --           ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                                                                           ^^^^^^^ meta.statement.select.sql - meta.group
@@ -19255,8 +19339,8 @@ SELECT SUM(x) OVER (ORDER BY a RANGE BETWEEN 1 PRECEDING AND 1 FOLLOWING EXCLUDE
 SELECT SUM(x) OVER (ORDER BY a GROUPS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWING EXCLUDE GROUP) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --           ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                                                                              ^^^^^^^ meta.statement.select.sql - meta.group
@@ -19289,8 +19373,8 @@ SELECT SUM(x) OVER (ORDER BY a GROUPS BETWEEN CURRENT ROW AND UNBOUNDED FOLLOWIN
 SELECT SUM(x) OVER (ORDER BY a ROWS UNBOUNDED PRECEDING EXCLUDE NO OTHERS) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --           ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                                                        ^^^^^^^ meta.statement.select.sql - meta.group
@@ -19321,8 +19405,8 @@ SELECT SUM(x) OVER (ORDER BY a ROWS UNBOUNDED PRECEDING EXCLUDE NO OTHERS) FROM 
 SELECT SUM(x) OVER (w1 ORDER BY b) FROM t WINDOW w1 AS (PARTITION BY a);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --           ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                 ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
@@ -19370,13 +19454,13 @@ SELECT a FROM t OFFSET 1 ROW;
 SELECT CAST(NULL AS INTEGER), CAST(a AS DECIMAL(10, 2)) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                          ^^ meta.statement.select.sql - meta.function-call - meta.group
---                            ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
---                                             ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql
---                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens
+--                            ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens
+--                                             ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.parens.sql
+--                                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens
 --                                                     ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                            ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -19440,20 +19524,20 @@ SELECT ARRAY(SELECT a FROM u), MULTISET(SELECT b FROM u) FROM t;
 SELECT COUNT(DISTINCT a), SUM(b), AVG(c), MIN(d), MAX(e) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---          ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--          ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                      ^^ meta.statement.select.sql - meta.function-call - meta.group
---                        ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                        ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                              ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                      ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                        ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                        ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                              ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                      ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                             ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -19490,11 +19574,11 @@ SELECT COUNT(DISTINCT a), SUM(b), AVG(c), MIN(d), MAX(e) FROM t;
 SELECT JSON_OBJECT(), JSON_ARRAY() FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                  ^^ meta.statement.select.sql - meta.function-call - meta.group
---                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                              ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                              ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                       ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -19514,12 +19598,12 @@ SELECT JSON_OBJECT(), JSON_ARRAY() FROM t;
 SELECT JSON_OBJECT('a' VALUE 1 NULL ON NULL WITH UNIQUE KEYS) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.clause.with
---                                          ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.clause.with.sql - meta.string
---                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with - meta.string
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.clause.with
+--                                          ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql - meta.string
+--                                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with - meta.string
 --                                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                  ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -19546,10 +19630,10 @@ SELECT JSON_OBJECT('a' VALUE 1 NULL ON NULL WITH UNIQUE KEYS) FROM t;
 SELECT JSON_VALUE(doc, '$.a' NULL ON EMPTY DEFAULT 0 ON ERROR) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                            ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                   ^ - meta.statement
 --     ^^^^^^^^^^ support.function.sql
@@ -19577,10 +19661,10 @@ SELECT JSON_VALUE(doc, '$.a' NULL ON EMPTY DEFAULT 0 ON ERROR) FROM t;
 SELECT JSON_VALUE(doc, '$.a' RETURNING s.mytype ERROR ON ERROR) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                             ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                    ^ - meta.statement
 --                           ^^^^^^^^^ keyword.other.sql
@@ -19594,12 +19678,12 @@ SELECT JSON_VALUE(doc, '$.a' RETURNING s.mytype ERROR ON ERROR) FROM t;
 SELECT JSON_QUERY(doc, '$.a' RETURNING VARCHAR(100) FORMAT JSON ENCODING UTF8
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                          ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.parens
---                                            ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.parens.sql - meta.string
---                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.parens - meta.string
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                          ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.parens
+--                                            ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.parens.sql - meta.string
+--                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens - meta.string
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^ support.function.sql
 --               ^ punctuation.section.arguments.begin.sql
@@ -19619,10 +19703,10 @@ SELECT JSON_QUERY(doc, '$.a' RETURNING VARCHAR(100) FORMAT JSON ENCODING UTF8
 --                                                                       ^^^^ keyword.other.sql
 
        WITH UNCONDITIONAL WRAPPER OMIT QUOTES ON SCALAR STRING) FROM t;
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with
---^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with
---     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.clause.with.sql
---                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.clause.with
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with
+--^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.clause.with.sql
+--                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.clause.with
 --                                                             ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                    ^ - meta.statement
 --     ^^^^ keyword.other.sql
@@ -19643,10 +19727,10 @@ SELECT JSON_QUERY(doc, '$.a' RETURNING VARCHAR(100) FORMAT JSON ENCODING UTF8
 SELECT JSON_QUERY(doc, '$.a' EMPTY ARRAY ON EMPTY EMPTY OBJECT ON ERROR) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                      ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                             ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -19674,10 +19758,10 @@ SELECT JSON_QUERY(doc, '$.a' EMPTY ARRAY ON EMPTY EMPTY OBJECT ON ERROR) FROM t;
 SELECT * FROM t WHERE JSON_EXISTS(doc, 'strict $.a' FALSE ON ERROR);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---                    ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                 ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                    ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                     ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                 ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                 ^ - meta.statement - meta.function-call - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -19719,14 +19803,14 @@ SELECT * FROM t WHERE doc IS JSON VALUE;
 SELECT * FROM JSON_TABLE(doc, '$' COLUMNS (a INTEGER PATH '$.a') ERROR ON ERROR) AS jt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                        ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                        ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                              ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group - meta.string
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                      ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                        ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                        ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                              ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group - meta.string
 --                                                                              ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                    ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -19761,18 +19845,18 @@ SELECT * FROM JSON_TABLE(doc, '$' COLUMNS (a INTEGER PATH '$.a') ERROR ON ERROR)
 SELECT * FROM JSON_TABLE(d, '$' COLUMNS (a TIMESTAMP WITH TIME ZONE PATH '$.a', b INT ARRAY PATH '$.b'));
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.clause.with
---                                                   ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.clause.with.sql
---                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string - meta.clause.with
---                                                                       ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                                            ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                                               ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                      ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.clause.with
+--                                                   ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.clause.with.sql
+--                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string - meta.clause.with
+--                                                                       ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                            ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                               ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                                                                      ^ - meta.statement - meta.function-call - meta.group
 --                                       ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                         ^^^^^^^^^ storage.type.sql
@@ -19790,16 +19874,16 @@ SELECT * FROM JSON_TABLE(d, '$' COLUMNS (a TIMESTAMP WITH TIME ZONE PATH '$.a', 
 SELECT * FROM JSON_TABLE(doc, '$' COLUMNS (j VARCHAR(100) FORMAT JSON PATH '$.j')) AS jt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                        ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.parens - meta.string
---                                                  ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.parens.sql - meta.string
---                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.parens - meta.string
---                                                                         ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group - meta.string
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                      ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                        ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.parens - meta.string
+--                                                  ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.parens.sql - meta.string
+--                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.parens - meta.string
+--                                                                         ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group - meta.string
 --                                                                                ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                      ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -19836,12 +19920,12 @@ SELECT * FROM JSON_TABLE(doc, '$' COLUMNS (j VARCHAR(100) FORMAT JSON PATH '$.j'
 SELECT SUBSTRING(a SIMILAR '%#"x#"%' ESCAPE '#') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
---                                  ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
---                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
+--                                  ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
+--                                             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
 --                                              ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                     ^ - meta.statement
 --     ^^^^^^^^^ support.function.sql
@@ -19866,16 +19950,16 @@ SELECT SUBSTRING(a SIMILAR '%#"x#"%' ESCAPE '#') FROM t;
 SELECT SUBSTRING(s SIMILAR 'a#"(b|c)*#"[#"]%' ESCAPE '#') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
---                         ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp
---                             ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
---                                  ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set.regexp
---                                     ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql meta.set.regexp.sql
---                                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
---                                           ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
---                                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
+--                         ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp
+--                             ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
+--                                  ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set.regexp
+--                                     ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql meta.set.regexp.sql
+--                                         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
+--                                           ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
+--                                                      ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
 --                                                       ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                              ^ - meta.statement
 --     ^^^^^^^^^ support.function.sql
@@ -19906,26 +19990,26 @@ SELECT SUBSTRING(s SIMILAR 'a#"(b|c)*#"[#"]%' ESCAPE '#') FROM t;
 SELECT SUBSTRING(s SIMILAR 'x!"_!"' ESCAPE '!'), SUBSTRING(s SIMILAR 'x^"_^"' ESCAPE '^'), SUBSTRING(s SIMILAR 'x\"_\"' ESCAPE '\') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                         ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
---                                 ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
---                                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                         ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
+--                                 ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
+--                                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
 --                                             ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                        ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                                                   ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
---                                                                           ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
---                                                                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                        ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                                                   ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
+--                                                                           ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
+--                                                                                      ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
 --                                                                                       ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                                                                  ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                                                                                             ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
---                                                                                                                     ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                                                                                                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
---                                                                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                                                  ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                                                                                             ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
+--                                                                                                                     ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                                                                                                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
+--                                                                                                                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
 --                                                                                                                                 ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                                                                        ^ - meta.statement
 --     ^^^^^^^^^ support.function.sql
@@ -19979,21 +20063,21 @@ SELECT SUBSTRING(s SIMILAR 'x!"_!"' ESCAPE '!'), SUBSTRING(s SIMILAR 'x^"_^"' ES
 SELECT SUBSTRING(s SIMILAR 'x$"(y)' ESCAPE '$'), SUBSTRING(s SIMILAR 'x#"(z)') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
---                         ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp
---                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
---                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
---                                 ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
---                                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
+--                         ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp
+--                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
+--                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
+--                                 ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
+--                                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
 --                                             ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                        ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
---                                                                   ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp
---                                                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
---                                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
---                                                                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                        ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
+--                                                                   ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp
+--                                                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
+--                                                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
+--                                                                           ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
 --                                                                            ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                   ^ - meta.statement
 --     ^^^^^^^^^ support.function.sql
@@ -20027,17 +20111,17 @@ SELECT SUBSTRING(s SIMILAR 'x$"(y)' ESCAPE '$'), SUBSTRING(s SIMILAR 'x#"(z)') F
 SELECT SUBSTRING(s SIMILAR /**/ '#"a' ESCAPE /**/ '#'), SUBSTRING(s SIMILAR p ESCAPE '#') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                              ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
---                                   ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
---                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                              ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
+--                                   ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
+--                                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
 --                                                    ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                      ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                               ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
---                                                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
---                                                                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                                      ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                               ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
+--                                                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql - meta.group.regexp - meta.set
+--                                                                                      ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.set - meta.string
 --                                                                                       ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                              ^ - meta.statement
 --     ^^^^^^^^^ support.function.sql
@@ -20067,10 +20151,10 @@ SELECT SUBSTRING(s SIMILAR /**/ '#"a' ESCAPE /**/ '#'), SUBSTRING(s SIMILAR p ES
 SELECT SUBSTRING(s SIMILAR 'a' ESCAPE;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group.regexp - meta.set
---                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
---                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group.regexp - meta.set
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group.regexp - meta.set
+--                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp - meta.set
+--                            ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group.regexp - meta.set
 --                                   ^ - meta.statement - meta.function-call - meta.group
 --                 ^^^^^^^ keyword.operator.comparison.sql
 --                         ^^^ string.quoted.single.sql
@@ -20083,8 +20167,8 @@ SELECT SUBSTRING(s SIMILAR 'a' ESCAPE;
 SELECT SUBSTRING(s SIMILAR;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---              ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--              ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                        ^ - meta.statement - meta.function-call - meta.group
 --                 ^^^^^^^ keyword.operator.comparison.sql
 --                        ^ punctuation.terminator.statement.sql
@@ -20093,19 +20177,19 @@ SELECT SUBSTRING(s SIMILAR;
 SELECT SUBSTRING(s SIMILAR N'a!%' ESCAPE '!'), SUBSTRING(s SIMILAR N'a^%' ESCAPE '^') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                               ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql
---                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                               ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql
+--                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                           ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                      ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                                       ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql
---                                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                      ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                                       ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql
+--                                                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                   ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                          ^ - meta.statement
 --                 ^^^^^^^ keyword.operator.comparison.sql
@@ -20133,19 +20217,19 @@ SELECT SUBSTRING(s SIMILAR N'a!%' ESCAPE '!'), SUBSTRING(s SIMILAR N'a^%' ESCAPE
 SELECT SUBSTRING(s SIMILAR N'a#%' ESCAPE '#'), SUBSTRING(s SIMILAR N'a\%' ESCAPE '\') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                               ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql
---                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                               ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql
+--                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                           ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                      ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                                       ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                               ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql
---                                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                      ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                                       ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql
+--                                                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                   ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                          ^ - meta.statement
 --                 ^^^^^^^ keyword.operator.comparison.sql
@@ -20173,19 +20257,19 @@ SELECT SUBSTRING(s SIMILAR N'a#%' ESCAPE '#'), SUBSTRING(s SIMILAR N'a\%' ESCAPE
 SELECT SUBSTRING(s SIMILAR N'a@%' ESCAPE '@'), SUBSTRING(s SIMILAR N'a(b)') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                               ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql
---                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                               ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql
+--                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                           ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                      ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
---                                                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp
---                                                                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
---                                                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql - meta.group.regexp
---                                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
+--                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                      ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
+--                                                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp
+--                                                                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql meta.group.regexp.sql
+--                                                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql - meta.group.regexp
+--                                                                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
 --                                                                         ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                ^ - meta.statement
 --                 ^^^^^^^ keyword.operator.comparison.sql
@@ -20266,11 +20350,11 @@ SELECT * FROM h FOR SYSTEM_TIME FROM TIMESTAMP '2024-01-01' TO TIMESTAMP '2025-0
 SELECT * FROM t FOR SYSTEM_TIME AS OF CURRENT_TIMESTAMP, u FOR SYSTEM_TIME FROM DATE '2024-01-01' TO CURRENT_DATE, v;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                                    ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                    ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
 --                                                                                   ^^^^^^^^^^^^ meta.statement.select.sql meta.string.sql
 --                                                                                               ^^^^ meta.statement.select.sql - meta.function-call - meta.string
---                                                                                                   ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                                                                                   ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                                                                                               ^^^ meta.statement.select.sql - meta.function-call
 --                                                                                                                  ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -20360,15 +20444,15 @@ SELECT * FROM t MATCH_RECOGNIZE (ALL ROWS PER MATCH AFTER MATCH SKIP TO NEXT ROW
 SELECT * FROM GRAPH_TABLE (g MATCH ALL SHORTEST (a)-[e]->+(b) COLUMNS (a.id)) AS gt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
---                                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
---                                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                                        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                                           ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                                    ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                              ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                                 ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
+--                                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                                        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                           ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                                    ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                           ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                 ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -20408,15 +20492,15 @@ SELECT * FROM GRAPH_TABLE (g MATCH ALL SHORTEST (a)-[e]->+(b) COLUMNS (a.id)) AS
 SELECT * FROM GRAPH_TABLE (g MATCH TRAIL PATH (a)-[e]->*(b) KEEP SIMPLE COLUMNS (a.id)) AS gt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
---                                               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
---                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                                         ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                                              ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
+--                                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                         ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                                              ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                     ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                           ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -20458,15 +20542,15 @@ SELECT * FROM GRAPH_TABLE (g MATCH TRAIL PATH (a)-[e]->*(b) KEEP SIMPLE COLUMNS 
 SELECT * FROM GRAPH_TABLE (g MATCH ACYCLIC (a)-[e]->?(b) ONE ROW PER MATCH COLUMNS (a.id)) AS gt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
---                                            ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
---                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                            ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
+--                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                                                 ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                        ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                              ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -20510,17 +20594,17 @@ SELECT * FROM GRAPH_TABLE (g MATCH ACYCLIC (a)-[e]->?(b) ONE ROW PER MATCH COLUM
 SELECT * FROM GRAPH_TABLE (g MATCH ANY 2 (a)-[e]->{2}(b) ONE ROW PER STEP (v, e, w) COLUMNS (a.id)) AS gt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
---                                          ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
---                                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
---                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                                      ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                 ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---                                                                                          ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                          ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
+--                                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                      ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                 ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                                                                                          ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                 ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                       ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -20573,22 +20657,22 @@ SELECT * FROM GRAPH_TABLE (g MATCH ANY 2 (a)-[e]->{2}(b) ONE ROW PER STEP (v, e,
 SELECT * FROM GRAPH_TABLE (g MATCH p = (a)-[e]->(b), q = (a)->(c) ONE ROW PER VERTEX (v) IN (p, q) COLUMNS (v.id)) AS gt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
---                                        ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
---                                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
---                                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                                          ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                                               ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
---                                                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                                                          ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                                                                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                        ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
+--                                              ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                                 ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                          ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                               ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
+--                                                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                      ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                                          ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                                                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                                                                                ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                      ^ - meta.statement
 --            ^^^^^^^^^^^ support.function.sql
@@ -20619,11 +20703,11 @@ SELECT * FROM GRAPH_TABLE (g MATCH p = (a)-[e]->(b), q = (a)->(c) ONE ROW PER VE
 SELECT * FROM GRAPH_TABLE (g MATCH (a) ONE ROW PER VERTEX (v;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
---                                                        ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
+--                                                        ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
 --                                                          ^ - meta.statement - meta.function-call - meta.group
 --                                                 ^^^^^^ keyword.other.noun.sql
 --                                                        ^ punctuation.section.group.begin.sql
@@ -20635,14 +20719,14 @@ SELECT * FROM GRAPH_TABLE (g MATCH (a) ONE ROW PER VERTEX (v;
 SELECT * FROM GRAPH_TABLE (g MATCH SHORTEST 3 GROUPS (a)<-[e]->(b) COLUMNS (a.id)) AS gt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
---                                                      ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
---                                                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
---                                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                                      ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql - meta.graph.vertex
+--                                                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql - meta.graph.edge
+--                                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                      ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -20794,8 +20878,8 @@ SELECT ALL a FROM t;
 SELECT SUM(ALL b) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---        ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--        ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --               ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                      ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -20812,8 +20896,8 @@ SELECT SUM(ALL b) FROM t;
 SELECT a FROM t GROUP BY a HAVING COUNT(*) > 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                                ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                        ^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                            ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -21146,8 +21230,8 @@ SELECT 1 FROM t WINDOW w AS (MEASURES FIRST(c) AS d ROWS BETWEEN CURRENT ROW AND
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --                          ^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
---                                    ^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql
---                                         ^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                    ^^^^^ meta.statement.select.sql meta.group.sql meta.function-call.identifier.sql
+--                                         ^^^ meta.statement.select.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.group.row-pattern - meta.group meta.group
 --                                                                                                                                     ^^^^^^ meta.statement.select.sql meta.group.sql meta.group.row-pattern.sql - meta.function-call
 --                                                                                                                                           ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group.row-pattern - meta.group meta.group - meta.function-call
@@ -21187,8 +21271,8 @@ SELECT d OVER (ORDER BY a MEASURES LAST(c) AS d ROWS CURRENT ROW PATTERN (A) DEF
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
---                                 ^^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql
---                                     ^^^ meta.statement.select.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                 ^^^^ meta.statement.select.sql meta.group.sql meta.function-call.identifier.sql
+--                                     ^^^ meta.statement.select.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
 --                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.group.row-pattern
 --                                                                       ^^^ meta.statement.select.sql meta.group.sql meta.group.row-pattern.sql - meta.function-call
 --                                                                          ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group.row-pattern - meta.group meta.group
@@ -21203,8 +21287,8 @@ SELECT d OVER (ORDER BY a MEASURES LAST(c) AS d ROWS CURRENT ROW PATTERN (A) DEF
 SELECT SUM(x) OVER w2 FROM t WINDOW w1 AS (PARTITION BY a), w2 AS (w1 ORDER BY b);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                        ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                                        ^^^^^^^^ meta.statement.select.sql - meta.group
@@ -21242,10 +21326,10 @@ SELECT SUM(x) OVER w2 FROM t WINDOW w1 AS (PARTITION BY a), w2 AS (w1 ORDER BY b
 SELECT JSON_ARRAY(SELECT a FROM u) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.statement.select.sql
---                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.statement.select.sql
+--                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                       ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -21282,14 +21366,14 @@ SELECT * FROM t WHERE doc FORMAT JSON IS JSON ARRAY;
 SELECT * FROM JSON_TABLE(doc, '$' COLUMNS (a INTEGER PATH '$.a' NULL ON EMPTY)) AS jt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                            ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                        ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                        ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group - meta.string
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                      ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                            ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                        ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                        ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group - meta.string
 --                                                                             ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                   ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -21357,8 +21441,8 @@ SELECT a FROM ONLY (t) AS x;
 SELECT lead(a) RESPECT
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --            ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^^^^ support.function.sql
@@ -21384,8 +21468,8 @@ SELECT lead(a) RESPECT
 -- <- meta.statement.select.sql meta.group.sql
 --^^^^^^^ meta.statement.select.sql meta.group.sql
 --       ^^ meta.statement.select.sql - meta.group - meta.function-call
---         ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--         ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                   ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --  ^^ keyword.other.sql
 --     ^ meta.column-name.sql
@@ -21573,8 +21657,8 @@ SELECT * FROM t WHERE a BETWEEN b AND c + 1 AND d;
 SELECT * FROM t WHERE a BETWEEN LEFT(b, 1) + 1
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                              ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                              ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                  ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                        ^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^ constant.other.wildcard.asterisk.sql
@@ -21622,8 +21706,8 @@ SELECT * FROM t WHERE a BETWEEN 1 ORDER BY a;
 SELECT SUM(a) OVER (ORDER BY a ROWS
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---        ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --           ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                 ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --^^^^ keyword.other.verb.sql
@@ -21667,10 +21751,10 @@ OTHERS) FROM t;
 SELECT JSON_QUERY(doc, '$.a' OMIT
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                          ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                          ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^ support.function.sql
 --               ^ punctuation.section.arguments.begin.sql
@@ -21681,13 +21765,13 @@ SELECT JSON_QUERY(doc, '$.a' OMIT
 --                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                           ^^^^ keyword.other.sql
 QUOTES ON
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql keyword.other.sql
---^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql keyword.other.sql
+--^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --^^^^ keyword.other.sql
 --     ^^ keyword.other.sql
 SCALAR STRING) FROM t;
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql keyword.other.sql
---^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql keyword.other.sql
+--^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --            ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                   ^ - meta.statement
 --^^^^ keyword.other.sql
@@ -21910,14 +21994,14 @@ SELECT * FROM t WHERE a SIMILAR TO 'x!_%' ESCAPE '!';
 SELECT * FROM GRAPH_TABLE (g MATCH (a IS (person|company)&!blocked) COLUMNS (a.id)) AS gt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                       ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql meta.group.sql
---                                                       ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                                                 ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                                          ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                 ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                       ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql meta.group.sql
+--                                                       ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                                 ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                                          ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                 ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                       ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -21954,12 +22038,12 @@ SELECT * FROM GRAPH_TABLE (g MATCH (a IS (person|company)&!blocked) COLUMNS (a.i
 SELECT * FROM GRAPH_TABLE (g MATCH (a IS "Person") COLUMNS (a.id));
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                 ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
---                                                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                 ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
+--                                                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                                ^ - meta.statement - meta.function-call - meta.group
 --                                  ^ variable.other.graph.sql
 --                                    ^^ keyword.operator.comparison.sql
@@ -21972,12 +22056,12 @@ SELECT * FROM GRAPH_TABLE (g MATCH (a IS "Person") COLUMNS (a.id));
 SELECT * FROM GRAPH_TABLE (g MATCH "p" = ("a") COLUMNS (1));
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                       ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                            ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                       ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                            ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                         ^ - meta.statement - meta.function-call - meta.group
 --                                 ^^^ variable.other.graph.sql
 --                                 ^ punctuation.definition.identifier.begin.sql
@@ -22054,7 +22138,7 @@ SELECT * FROM t MATCH_RECOGNIZE (ORDER BY ts DESC ALL ROWS PER MATCH WITH UNMATC
 SELECT CURRENT_USER -- who
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--     ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                  ^^^^^^ meta.statement.select.sql - meta.function-call
 --                        ^ - meta.function-call
 --     ^^^^^^^^^^^^ support.function.user.sql
@@ -22068,14 +22152,14 @@ FROM t;
 SELECT LOCALTIMESTAMP -- c
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                    ^^^^ meta.statement.select.sql - meta.function-call
 --                        ^ - meta.function-call
 --     ^^^^^^^^^^^^^^ support.function.scalar.sql
 --                    ^^^^^ comment.line.double-dash.sql
   (3);
 -- <- meta.statement.select.sql - meta.function-call - meta.group
---^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --   ^ - meta.statement - meta.function-call - meta.group
 --^ punctuation.section.arguments.begin.sql
 -- ^ meta.number.integer.decimal.sql constant.numeric.value.sql
@@ -22145,11 +22229,11 @@ SELECT * FROM t WHERE p IS OF ( ONLY s.person , emp ) AND p IS NOT OF ( person )
 SELECT * FROM t WHERE PERIOD ( a , b ) OVERLAPS PERIOD ( c , d ) AND p CONTAINS q AND p EQUALS q ;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                    ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                           ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                    ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                           ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                    ^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
---                                              ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                              ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                     ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                               ^ - meta.statement
 --                    ^^^^^^ support.function.sql
@@ -22413,20 +22497,20 @@ SELECT a LIKE_REGEX N'^a', a LIKE_REGEX _utf8'b', a LIKE_REGEX X'0a';
 SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON ERROR , c INT PATH '$.c' DEFAULT 0 ON EMPTY ERROR ON ERROR , NESTED PATH '$.n[*]' AS pn COLUMNS ( d INT ) ) ) AS jt ;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                       ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.group meta.group
---                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string - meta.group meta.group meta.group
---                                                                 ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql - meta.group meta.group meta.group
---                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string - meta.group meta.group meta.group
---                                                                                                  ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql - meta.group meta.group meta.group
---                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string - meta.group meta.group meta.group
---                                                                                                                                                        ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql - meta.group meta.group meta.group
---                                                                                                                                                                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string - meta.group meta.group meta.group
---                                                                                                                                                                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql
---                                                                                                                                                                                        ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
---                                                                                                                                                                                          ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                       ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.group meta.group
+--                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                         ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string - meta.group meta.group meta.group
+--                                                                 ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql - meta.group meta.group meta.group
+--                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string - meta.group meta.group meta.group
+--                                                                                                  ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql - meta.group meta.group meta.group
+--                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string - meta.group meta.group meta.group
+--                                                                                                                                                        ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql - meta.group meta.group meta.group
+--                                                                                                                                                                ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string - meta.group meta.group meta.group
+--                                                                                                                                                                               ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                                                                                                                                        ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.group meta.group meta.group
+--                                                                                                                                                                                          ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                                                                                                                                                            ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                                                                                                   ^ - meta.statement
 --                                           ^ meta.column-name.sql variable.other.member.declaration.sql
@@ -22459,14 +22543,14 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON
 SELECT JSON_VALUE(doc, '$.a' DEFAULT -1 + 2
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---               ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                          ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                          ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                           ^^^^^^^ keyword.other.sql - constant
 ON ERROR) FROM t;
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
---^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --       ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --              ^ - meta.statement
 -- ^^^^^ keyword.other.sql
@@ -22478,24 +22562,24 @@ ON ERROR) FROM t;
 SELECT * FROM JSON_TABLE ( j , '$' AS p COLUMNS ( NESTED '$.a' AS pa COLUMNS ( a INT ) , NESTED '$.b' AS pb COLUMNS ( b INT ) ) PLAN ( p OUTER ( pa UNION pb ) ) ) AS jt ;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                       ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                              ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                       ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                            ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                           ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql
---                                                                                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                                              ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                                                                   ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                                                                  ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql
---                                                                                                                           ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                                             ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                                                                                                   ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql
---                                                                                                                                                            ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                                                                              ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                       ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                              ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                       ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                            ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                           ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                              ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                                                                   ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                                                  ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                                                                           ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                                                             ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                                                                                   ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                                                                             ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                                                                                                            ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                                                                                              ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                                                                                                                                ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                                                                       ^ - meta.statement
 --                                                                                                                              ^^^^ keyword.other.sql
@@ -22515,14 +22599,14 @@ SELECT * FROM JSON_TABLE ( j , '$' AS p COLUMNS ( NESTED '$.a' AS pa COLUMNS ( a
 SELECT * FROM JSON_TABLE(j, '$' AS p COLUMNS (a INT) PLAN (p, JOIN)) AS jt;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                             ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                           ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                      ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                             ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                           ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                  ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                                  ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                        ^ - meta.statement
 --                                                         ^ meta.other-name.sql
@@ -22532,10 +22616,10 @@ SELECT * FROM JSON_TABLE(j, '$' AS p COLUMNS (a INT) PLAN (p, JOIN)) AS jt;
 SELECT JSON_QUERY(j, 'lax $' AS p PASSING 1 AS x, b AS "Y") FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---               ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                   ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--               ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                   ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                         ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                ^ - meta.statement
 --^^^^ keyword.other.verb.sql
@@ -22569,18 +22653,18 @@ SELECT JSON_QUERY(j, 'lax $' AS p PASSING 1 AS x, b AS "Y") FROM t;
 SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( NESTED '$.a' COLUMNS ( a INT ) ) PLAN DEFAULT ( INNER , CROSS ) ) AS jt ;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                       ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                  ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                       ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.group.sql
---                                                                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                           ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                                                         ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                          ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                       ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                  ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                       ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.group.sql
+--                                                                         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                           ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                                         ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                                          ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                                                                            ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                   ^ - meta.statement
 --                                                                            ^^^^ keyword.other.sql
@@ -22596,11 +22680,11 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( NESTED '$.a' COLUMNS ( a INT ) ) PL
 SELECT * FROM JSON_TABLE(j, '$' COLUMNS (a INT;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                      ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                      ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
 --                                            ^ - meta.statement - meta.function-call - meta.group
 --                              ^^^^^^^ keyword.other.sql
 --                                      ^ punctuation.section.group.begin.sql
@@ -22643,10 +22727,10 @@ SELECT * FROM t WHERE a LIKE_REGEX 'x_%' FLAG 'i' || 'b' COLLATE foo || UPPER ( 
 --                                               ^^^^ meta.statement.select.sql - meta.function-call - meta.string
 --                                                   ^^^ meta.statement.select.sql meta.string.sql - meta.function-call
 --                                                      ^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---                                                                      ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                                            ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                                 ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                      ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                            ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                              ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                 ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                   ^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                    ^ - meta.statement
 --                      ^^^^^^^^^^ keyword.operator.comparison.sql
@@ -22712,22 +22796,22 @@ SELECT a , b FROM t UNION ALL CORRESPONDING BY ( a , b ) SELECT a , b FROM u EXC
 SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER BY y , TABLE ( SELECT 1 ) KEEP WHEN EMPTY , cols => DESCRIPTOR ( c1 , c2 ) COPARTITION ( a , b ) ) ) AS r ;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                  ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---                    ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
---                      ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                              ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                                                                                            ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                              ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql meta.statement.select.sql
---                                                                                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                                                                                                                                   ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql
---                                                                                                                                              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                                                                                                                                                         ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                                                                                                                                                                      ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                                                                                                                                               ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                                                                                                                                                                                 ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                  ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                    ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
+--                      ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                              ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                                                                                            ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                              ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                                                                                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                                                                                                                                   ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
+--                                                                                                                                              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                                                                                                                                                         ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                                                                                                                                                                      ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                                                                                                                               ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                                                                                                                                                                                 ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                                                                                                   ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                                                                                         ^ - meta.statement
 --                        ^^^^^ keyword.other.sql
@@ -22761,13 +22845,13 @@ SELECT * FROM TABLE ( f ( TABLE ( t ) AS a PARTITION BY x PRUNE WHEN EMPTY ORDER
 SELECT * FROM TABLE(f(TABLE (t, JOIN)));
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
---                   ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                          ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
+--                   ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                          ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                     ^ - meta.statement - meta.function-call - meta.group
 --                           ^ meta.table-name.sql
 --                              ^^^^ keyword.other.sql - meta.table-name
@@ -22776,8 +22860,8 @@ SELECT * FROM TABLE(f(TABLE (t, JOIN)));
 SELECT RANK() OVER (PARTITION BY a JOIN) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --           ^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                 ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                      ^^^^^^^ meta.statement.select.sql - meta.group
@@ -22799,8 +22883,8 @@ SELECT ARRAY[1, JOIN], ARRAY??(1, JOIN??);
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (JOIN) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                    ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                         ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                       ^^^^^^ meta.statement.select.sql meta.group.sql
 --                                             ^^^^^^^ meta.statement.select.sql - meta.group
@@ -22811,8 +22895,8 @@ SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (JOIN) FROM t;
 SELECT COUNT(*) FILTER (WHERE a JOIN) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --             ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.aggregate-filter
 --                     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.aggregate-filter.sql meta.group.sql
 --                                   ^^^^^^^ meta.statement.select.sql - meta.aggregate-filter - meta.group
@@ -22823,26 +22907,26 @@ SELECT COUNT(*) FILTER (WHERE a JOIN) FROM t;
 SELECT LISTAGG(a, JOIN), EXTRACT(JOIN), JSON_OBJECT(JOIN), NORMALIZE(JOIN), SUBSTRING_REGEX(JOIN), TRIM(JOIN), TRANSLATE(a USING JOIN);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---            ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--            ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                     ^^ meta.statement.select.sql - meta.function-call - meta.group
---                       ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                              ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                       ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                              ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                    ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                      ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                 ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                      ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                 ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                       ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                         ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                  ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                        ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                                          ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                                         ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                          ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                                         ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                               ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                                                                 ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                                                     ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                 ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                                                     ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                           ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                                                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                                                                      ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                                                                      ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                                                    ^ - meta.statement - meta.function-call - meta.group
 --                ^^^^ keyword.other.sql
 --                               ^^^^ keyword.other.sql
@@ -22856,11 +22940,11 @@ SELECT LISTAGG(a, JOIN), EXTRACT(JOIN), JSON_OBJECT(JOIN), NORMALIZE(JOIN), SUBS
 SELECT * FROM TABLE(f(TABLE t JOIN));
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
---                   ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
+--                   ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                  ^ - meta.statement - meta.function-call - meta.group
 --                            ^^^^ keyword.other.sql - meta.table-name
 
@@ -22868,12 +22952,12 @@ SELECT * FROM TABLE(f(TABLE t JOIN));
 SELECT * FROM GRAPH_TABLE (g MATCH (a) COLUMNS (a.b, JOIN));
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.graph.vertex.sql
---                                    ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.graph.vertex
---                                             ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                    ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex
+--                                             ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                        ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                         ^ - meta.statement - meta.function-call - meta.group
 --                                                   ^^^^ keyword.other.sql
 
@@ -22922,8 +23006,8 @@ SELECT * FROM t MATCH_RECOGNIZE (PATTERN ("A") DEFINE "A" AS x > 1);
 SELECT "T"::"m"(1) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---          ^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--          ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                       ^ - meta.statement
 --     ^^^ support.type.sql
@@ -22936,8 +23020,8 @@ SELECT "T"::"m"(1) FROM t;
 SELECT s."T"::m(1) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^ meta.statement.select.sql meta.function-call.sql - meta.group
---             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                       ^ - meta.statement
 --     ^ meta.database-name.sql
@@ -22971,8 +23055,8 @@ INNER JOIN b ON a.x = b.x;
 SELECT CAST(a AS CHAR CHARACTER SET utf8/*d*/) FROM t/*c*/;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                            ^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                        ^ - meta.statement
 --                                  ^^^^ constant.other.sql
@@ -23160,19 +23244,19 @@ SELECT a LIKE_REGEX '(b)\1[\1\d]' FROM t;
 SELECT SUBSTRING_REGEX('(a|b)+' FLAG 'i' IN s), OCCURRENCES_REGEX(N'c+' IN s) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
---                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
---                      ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql meta.group.regexp.sql
---                           ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
---                             ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
---                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.group.regexp
---                                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
+--                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                      ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.group.regexp.sql
+--                           ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                             ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
+--                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.group.regexp
+--                                      ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
 --                                            ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                              ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
---                                                                     ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                              ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                                                                     ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                  ^ - meta.statement
 --                           ^ keyword.operator.quantifier.regexp.sql
@@ -23183,17 +23267,17 @@ SELECT SUBSTRING_REGEX('(a|b)+' FLAG 'i' IN s), OCCURRENCES_REGEX(N'c+' IN s) FR
 SELECT POSITION_REGEX(START '\w' FLAG 'x' IN s), POSITION_REGEX(p FLAG 'm' IN s) FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                   ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                          ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
---                              ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                       ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                   ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                          ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                              ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                       ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                             ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                             ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                        ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                             ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                        ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                              ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                     ^ - meta.statement
 --                    ^^^^^ keyword.other.sql
@@ -23204,14 +23288,14 @@ SELECT POSITION_REGEX(START '\w' FLAG 'x' IN s), POSITION_REGEX(p FLAG 'm' IN s)
 SELECT TRANSLATE_REGEX('(x)' IN s WITH '(y)') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
---                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
---                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql meta.group.regexp.sql
---                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
---                          ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
---                                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql - meta.group.regexp - meta.string.regexp
---                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group.regexp - meta.string
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
+--                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.group.regexp.sql
+--                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                          ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
+--                                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql - meta.group.regexp - meta.string.regexp
+--                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group.regexp - meta.string
 --                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                  ^ - meta.statement
 --                      ^ punctuation.section.group.begin.regexp.sql
@@ -23220,21 +23304,21 @@ SELECT TRANSLATE_REGEX('(x)' IN s WITH '(y)') FROM t;
 SELECT TRANSLATE_REGEX('(a)' IN s WITH '$1\$2\\''$0--' OCCURRENCE ALL), TRANSLATE_REGEX('b' IN s WITH c || N'$1') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
---                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql meta.group.regexp.sql
---                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
---                          ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                    ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql meta.group.regexp.sql
+--                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.group.regexp
+--                          ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                    ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                    ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                                                      ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
---                                                                                         ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                                         ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                                                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                      ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                                                                                         ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                         ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                               ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                                                      ^ - meta.statement
 --                                ^^^^ keyword.other.sql
@@ -23250,17 +23334,17 @@ SELECT TRANSLATE_REGEX('(a)' IN s WITH '$1\$2\\''$0--' OCCURRENCE ALL), TRANSLAT
 SELECT TRANSLATE_REGEX('b' IN s WITH), TRANSLATE_REGEX('b' IN s WITH N'x$1' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
---                        ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                        ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                   ^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
---                                     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                     ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.regexp.sql
---                                                        ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                   ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                         ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                     ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                                                        ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                   ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                         ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                ^ - meta.statement - meta.function-call - meta.group
 --                                  ^ punctuation.section.arguments.end.sql
 --                                                                   ^ storage.type.string.sql
@@ -23291,8 +23375,8 @@ SELECT a LIKE_REGEX 'a' FLAG 'i' flag, SUBSTRING_REGEX(;
 --                     ^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
 --                           ^^^ meta.statement.select.sql meta.string.sql - meta.function-call
 --                              ^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
---                                     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                    ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                    ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                     ^ - meta.statement - meta.function-call - meta.group
 --                               ^^^^ meta.column-name.sql - keyword
 --                                                     ^ punctuation.terminator.statement.sql
@@ -23392,12 +23476,12 @@ SELECT a SIMILAR TO U&'z' ESCAPE '!' FROM t;
 SELECT SUBSTRING(s SIMILAR U&'z' ESCAPE '!') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                         ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                              ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.escape.sql
---                                         ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--              ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                         ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                              ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.escape.sql
+--                                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                          ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                 ^ - meta.statement
 --     ^^^^^^^^^ support.function.sql
@@ -23426,10 +23510,10 @@ SELECT * FROM t WHERE a LIKE p ESCAPE '!' AND b LIKE 'x%' || c ESCAPE '#' OR d L
 --                                                       ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                    ^^^ meta.statement.select.sql meta.string.escape.sql
 --                                                                       ^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
---                                                                                  ^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                                       ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                  ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                        ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                                          ^^^ meta.statement.select.sql meta.string.escape.sql
 --                                                                                                             ^ - meta.statement - meta.string
@@ -23689,10 +23773,10 @@ SELECT * FROM t WHERE a LIKE (SELECT '%' FROM u) || '%' AND c LIKE f('%') || '%'
 --                                              ^^^^ meta.statement.select.sql - meta.group - meta.string - meta.function-call
 --                                                  ^^^ meta.statement.select.sql meta.string.like.sql - meta.function-call - meta.group
 --                                                     ^^^^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call - meta.group
---                                                                 ^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                 ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.string
+--                                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                      ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                       ^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                           ^^^ meta.statement.select.sql meta.string.like.sql - meta.function-call - meta.group
 --                                                                              ^ - meta.statement - meta.string
@@ -23927,15 +24011,15 @@ SELECT CASE WHEN a LIKE THEN 1 WHEN b THEN c LIKE WHEN d THEN e LIKE ELSE f LIKE
 SELECT f(a LIKE ?, b) FROM t WHERE (a LIKE :c) AND (a SIMILAR TO ?) OR f(a LIKE 5) IN (a LIKE ?, d);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.group
 --^^^^^ meta.statement.select.sql - meta.function-call - meta.group
---     ^ meta.statement.select.sql meta.function-call.sql - meta.group
---      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--      ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                   ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                 ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                            ^^^^^ meta.statement.select.sql - meta.group
 --                                                 ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                                                 ^^^^ meta.statement.select.sql - meta.group - meta.function-call
---                                                                     ^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                      ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                     ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                      ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                ^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                    ^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                                                                                 ^ - meta.statement - meta.group
@@ -23983,36 +24067,36 @@ SELECT * FROM t WHERE a LIKE '%#_' || b ESCAPE '#' OR c SIMILAR TO '(\d!()_' || 
 SELECT a LIKE COALESCE(b, N'c%') || 'd_', e LIKE CONCAT('%', ('f_' || g), UPPER('h%')), i LIKE concat_ws('_', lower(j), 'k%') FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                    ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                        ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--            ^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                    ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                        ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                              ^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                  ^^^^ meta.statement.select.sql meta.string.like.sql - meta.function-call
 --                                      ^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
---                                               ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.like.sql
---                                                                ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                      ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                                        ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql - meta.group meta.group
---                                                                             ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                              ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                   ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                               ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                                           ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                            ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.like.sql
+--                                                                ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                      ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                        ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql - meta.group meta.group
+--                                                                             ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                              ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                    ^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                                                      ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                                       ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                                                                          ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                                            ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
---                                                                                                                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql
---                                                                                                                    ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                                                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                                                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                                                      ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                       ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                                                                          ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                            ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
+--                                                                                                                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql
+--                                                                                                                    ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                                      ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                                                                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                                                                           ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                                                                  ^ - meta.statement
 --            ^^^^^^^^ support.function.sql
@@ -24044,31 +24128,31 @@ SELECT a LIKE COALESCE(b, N'c%') || 'd_', e LIKE CONCAT('%', ('f_' || g), UPPER(
 SELECT a LIKE CONCAT('\%_', b) ESCAPE '\', c LIKE UPPER('d_') ESCAPE '!', e LIKE CONCAT('%', REPLACE(f, '%', '!%')) ESCAPE '!' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                   ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                        ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--            ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                   ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                        ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                            ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                    ^^^ meta.statement.select.sql meta.string.escape.sql
 --                                       ^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
---                                                ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                      ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                      ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                           ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                   ^^^ meta.statement.select.sql meta.string.escape.sql
 --                                                                      ^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
---                                                                               ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                                     ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                                                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                           ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
---                                                                                                  ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                                      ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                                                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                                           ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql meta.group.sql - meta.string
---                                                                                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                               ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                                                         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                           ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
+--                                                                                                  ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                                         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                           ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                                 ^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                                                                                         ^^^ meta.statement.select.sql meta.string.escape.sql
 --                                                                                                                            ^^^^^^^ meta.statement.select.sql - meta.string
@@ -24091,15 +24175,15 @@ SELECT a LIKE CONCAT('\%_', b) ESCAPE '\', c LIKE UPPER('d_') ESCAPE '!', e LIKE
 SELECT a LIKE CONCAT(), b LIKE CONCAT AND '%', c LIKE CONCAT('%', d;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                  ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                  ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                        ^^^ meta.statement.select.sql meta.string.sql - meta.function-call
 --                                           ^^^^^^^^^ meta.statement.select.sql - meta.string - meta.function-call
---                                                    ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.like.sql
---                                                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                    ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.like.sql
+--                                                              ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                 ^ - meta.statement - meta.function-call - meta.group
 --                   ^ punctuation.section.arguments.end.sql
 --                    ^ punctuation.separator.sequence.sql
@@ -24228,12 +24312,12 @@ SELECT * FROM a JOIN b USING WHERE c = 1;
 SELECT * FROM GRAPH_TABLE (g MATCH where = (a) COLUMNS (a.b));
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                            ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
---                                                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql
---                                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                            ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                          ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                           ^ - meta.statement - meta.function-call - meta.group
 --                           ^^^^^ keyword.other.sql
 --                                 ^^^^^ keyword.other.sql - variable
@@ -24283,8 +24367,8 @@ SELECT a INTO FROM t;
 SELECT * FROM t HAVING count(*) > 1;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                     ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                          ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                     ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                             ^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                 ^ - meta.statement
 --            ^ meta.table-name.sql
@@ -24324,17 +24408,17 @@ SELECT * FROM (TABLE t) AS x WHERE a IN (TABLE u);
 SELECT ARRAY_AGG(a ORDER BY b), JSON_ARRAYAGG(c ABSENT ON NULL), JSON_OBJECTAGG(k VALUE v), XMLAGG(x);
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---              ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--              ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                            ^^ meta.statement.select.sql - meta.function-call - meta.group
---                              ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                           ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                              ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                           ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                             ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                             ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                             ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                        ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                                                          ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                                                ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                                          ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                                                ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                                   ^ - meta.statement - meta.function-call - meta.group
 --     ^^^^^^^^^ support.function.aggregate.sql
 --                 ^^^^^ keyword.other.sql
@@ -24349,13 +24433,13 @@ SELECT ARRAY_AGG(a ORDER BY b), JSON_ARRAYAGG(c ABSENT ON NULL), JSON_OBJECTAGG(
 SELECT JSON_OBJECT(KEY :k VALUE :v, :a : :b, 'c' : 1 + :d, e:f), JSON_OBJECTAGG(:g : :h);
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                           ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                              ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                           ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                              ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                             ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                               ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                      ^ - meta.statement - meta.function-call - meta.group
 --                 ^^^ keyword.other.sql
 --                     ^^ variable.parameter.sql
@@ -24372,18 +24456,18 @@ SELECT JSON_OBJECT(KEY :k VALUE :v, :a : :b, 'c' : 1 + :d, e:f), JSON_OBJECTAGG(
 SELECT JSON_OBJECT(key : value, 'a' : key), JSON_VALUE(value, '$.a'), JSON_ARRAY(key);
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                              ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                 ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                              ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                 ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                        ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                          ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                    ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                                                            ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                                                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                          ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                    ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                            ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                                                  ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                                              ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                    ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                                              ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                   ^ - meta.statement - meta.function-call - meta.group
 --                 ^^^ meta.column-name.sql - keyword
 --                     ^ punctuation.separator.key-value.sql
@@ -24397,11 +24481,11 @@ SELECT JSON_OBJECT(key : value, 'a' : key), JSON_VALUE(value, '$.a'), JSON_ARRAY
 SELECT JSON_VALUE(:doc, :path DEFAULT :x ON EMPTY), JSON_ARRAY(:a, :b);
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                                  ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                                            ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                  ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                                            ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                    ^ - meta.statement - meta.function-call - meta.group
 --                ^^^^ variable.parameter.sql
 --                      ^^^^^ variable.parameter.sql
@@ -24415,14 +24499,14 @@ SELECT JSON_VALUE(:doc, :path DEFAULT :x ON EMPTY), JSON_ARRAY(:a, :b);
 SELECT * FROM JSON_TABLE(:doc, '$' COLUMNS (a int PATH '$.a' DEFAULT :x ON EMPTY));
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                      ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                             ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string - meta.group meta.group
---                                         ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                     ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql meta.string.sql
---                                                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.group.sql - meta.string
---                                                                               ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.group meta.group
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                      ^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                             ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                         ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                     ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                               ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
 --                                                                                ^ - meta.statement - meta.function-call - meta.group
 --                       ^^^^ variable.parameter.sql
 --                                                                   ^^ variable.parameter.sql
@@ -24432,18 +24516,18 @@ SELECT * FROM JSON_TABLE(:doc, '$' COLUMNS (a int PATH '$.a' DEFAULT :x ON EMPTY
 SELECT JSON_OBJECT('a' :
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                    ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                    ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
   :b,
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
---^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --^^ variable.parameter.sql
 --  ^ punctuation.separator.arguments.sql
   :c : 1);
--- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
---^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --       ^ - meta.statement - meta.function-call - meta.group
 --^^ variable.parameter.sql
 --   ^ punctuation.separator.key-value.sql
@@ -24452,10 +24536,10 @@ SELECT JSON_OBJECT('a' :
 SELECT JSON_OBJECT('a' : ;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                       ^ - meta.statement - meta.function-call - meta.group
 --                     ^ punctuation.separator.key-value.sql
 
@@ -24463,15 +24547,15 @@ SELECT JSON_OBJECT('a' : ;
 SELECT JSON_OBJECT('a' : , 'b' : ), JSON_OBJECT(KEY), a;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                    ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                         ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                            ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                            ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                                ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                  ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                             ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                  ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                             ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                  ^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                     ^ - meta.statement
 --                       ^ punctuation.separator.arguments.sql
@@ -24485,11 +24569,11 @@ SELECT JSON_OBJECT('a' : , 'b' : ), JSON_OBJECT(KEY), a;
 SELECT JSON_OBJECTAGG(key:value), JSON_OBJECT(key VALUE key FORMAT JSON NULL ON NULL);
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                   ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                   ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                              ^^ meta.statement.select.sql - meta.function-call - meta.group
---                                ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                                                                                   ^ - meta.statement - meta.function-call - meta.group
 --                    ^^^ meta.column-name.sql - keyword
 --                       ^ punctuation.separator.key-value.sql
@@ -24504,10 +24588,10 @@ SELECT JSON_OBJECTAGG(key:value), JSON_OBJECT(key VALUE key FORMAT JSON NULL ON 
 SELECT JSON_OBJECT('a' : JOIN), b;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
---                 ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
---                    ^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--     ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                 ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                    ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
 --                            ^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                               ^ - meta.statement
 --                       ^^^^ keyword.other.sql
@@ -24518,16 +24602,16 @@ SELECT JSON_OBJECT('a' : JOIN), b;
 SELECT USER, f(USER), user AS u, t.user FROM t WHERE a = USER;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^ meta.statement.select.sql meta.function-call.sql
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --         ^^ meta.statement.select.sql - meta.function-call
---           ^ meta.statement.select.sql meta.function-call.sql - meta.group
---            ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
---             ^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
---                 ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--           ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--             ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
+--                 ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                  ^^ meta.statement.select.sql - meta.function-call - meta.group
---                    ^^^^^ meta.statement.select.sql meta.function-call.sql
+--                    ^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                                                       ^^^^ meta.statement.select.sql meta.function-call.sql
+--                                                       ^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                                           ^ - meta.statement - meta.function-call
 --     ^^^^ support.function.user.sql - meta.column-name
 --             ^^^^ support.function.user.sql - meta.column-name
@@ -24541,8 +24625,8 @@ SELECT USER, f(USER), user AS u, t.user FROM t WHERE a = USER;
 SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY a; SELECT 1;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^ meta.statement.select.sql - meta.function-call
---     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                    ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                         ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                       ^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
 --                                                  ^^ - meta.statement - meta.group
@@ -24589,7 +24673,7 @@ SELECT a AS b.c, d FROM t AS u.v WHERE 1;
 SELECT a FROM t FOR SYSTEM_TIME AS OF CURRENT_TIMESTAMP - INTERVAL '1' DAY x, u;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---                                    ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                    ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql
 --                                                      ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
 --                                                                 ^^^ meta.statement.select.sql meta.string.sql
 --                                                                    ^^^^^^^^^ meta.statement.select.sql - meta.string
@@ -24618,10 +24702,10 @@ SELECT a FROM t FOR SYSTEM_TIME AS OF CURRENT_TIMESTAMP - INTERVAL '1' DAY x, u;
 SELECT date::m, s.t::m(1) FROM a;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---           ^ meta.statement.select.sql meta.function-call.sql
+--           ^ meta.statement.select.sql meta.function-call.identifier.sql
 --            ^^^^^^^ meta.statement.select.sql - meta.function-call
---                   ^ meta.statement.select.sql meta.function-call.sql - meta.group
---                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                   ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
 --                       ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                              ^ - meta.statement
 --     ^^^^ support.type.sql - storage
@@ -25424,7 +25508,7 @@ UPDATE t FOR PORTION OF p FROM (DATE '2024-01-01') TO CURRENT_DATE + INTERVAL '1
 --                                   ^^^^^^^^^^^^ meta.statement.update.sql meta.group.sql meta.string.sql
 --                                               ^ meta.statement.update.sql meta.group.sql - meta.string
 --                                                ^^^^ meta.statement.update.sql - meta.group - meta.function-call - meta.string
---                                                    ^^^^^^^^^^^^^ meta.statement.update.sql meta.function-call.sql - meta.string
+--                                                    ^^^^^^^^^^^^^ meta.statement.update.sql meta.function-call.identifier.sql - meta.string
 --                                                                 ^^^^^^^^^^^ meta.statement.update.sql - meta.function-call - meta.string
 --                                                                            ^^^ meta.statement.update.sql meta.string.sql
 --                                                                               ^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.string
@@ -26044,10 +26128,10 @@ SELECT * FROM c;
 SELECT * FROM UNNEST(ARRAY[1, 2]) WITH
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                  ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.brackets
---                        ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.brackets.sql
---                              ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.brackets
+--            ^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--                  ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.brackets
+--                        ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.brackets.sql
+--                              ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.brackets
 --                               ^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with
 --                                ^^^^ meta.statement.select.sql meta.clause.with.sql
 --                                ^^^^ keyword.other.sql
