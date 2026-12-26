@@ -31712,6 +31712,19 @@ SELECT * FROM t WHERE a LIKE '%' + @b + N'[0-9]%' AND c LIKE ('!%' + @d) + '_' E
 --                                                                                                                     ^ constant.other.wildcard.percent.sql - constant.character
 --                                                                                                                                ^ constant.character.escape.sql
 
+-- <like predicate>: += assigns, it does not continue a <pattern>
+SELECT a LIKE 'x%' += '_' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^ meta.statement.select.sql meta.string.like.sql
+--                ^^^^ meta.statement.select.sql - meta.string
+--                    ^^^ meta.statement.select.sql meta.string.sql
+--                       ^^^^^^^ meta.statement.select.sql - meta.string
+--                              ^ - meta.statement
+--              ^ constant.other.wildcard.percent.sql
+--                 ^^ keyword.operator.assignment.sql
+--                     ^ string.quoted.single.sql - constant
+
 -- <like predicate> with functions composing the <pattern> of their arguments
 SELECT * FROM t WHERE a LIKE CONCAT('%', @b, N'[c-d]_') + '%' AND e LIKE ISNULL(@f, '%') AND g LIKE CONCAT_WS('_', LOWER('H%'), UPPER('i%'), COALESCE(@j, '_'));
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

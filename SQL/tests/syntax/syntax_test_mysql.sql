@@ -24092,6 +24092,19 @@ SELECT a FROM t WHERE b SIMILAR TO 'a\'(b\')%[c\']' AND d = 1;
 --                                                ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                  ^^^ keyword.operator.logical.sql
 
+-- <like predicate>: + is no concatenation, the <simple expression> ends in front of it
+SELECT a LIKE 'x%' + '_' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+-- ^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^ meta.statement.select.sql meta.string.like.sql
+--                ^^^ meta.statement.select.sql - meta.string
+--                   ^^^ meta.statement.select.sql meta.string.sql
+--                      ^^^^^^^ meta.statement.select.sql - meta.string
+--                             ^ - meta.statement
+--              ^ constant.other.wildcard.percent.sql
+--                 ^ keyword.operator.arithmetic.sql
+--                    ^ string.quoted.single.sql - constant
+
 -- <like predicate> with a comment before a double quoted <pattern> or BINARY
 SELECT a LIKE /**/ "x%", b LIKE /**/ BINARY 'y!%' ESCAPE '!' FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql

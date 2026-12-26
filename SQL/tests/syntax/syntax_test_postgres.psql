@@ -28809,6 +28809,34 @@ SELECT a ~ '^(b|c)'
 --       ^ punctuation.separator.sequence.sql
 --         ^ meta.column-name.sql
 
+-- other <operator>s bind tighter than LIKE, their operands are no <pattern>s
+SELECT * FROM t WHERE a LIKE 'x%' ||@ '_' AND b SIMILAR TO c ||/ '%';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^ meta.statement.select.sql meta.string.like.sql
+--                               ^^^^^ meta.statement.select.sql - meta.string
+--                                    ^^^ meta.statement.select.sql meta.string.sql
+--                                       ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                               ^^^ meta.statement.select.sql meta.string.sql
+--                                                                  ^ - meta.statement
+--                             ^ constant.other.wildcard.percent.sql
+--                                ^^^ keyword.operator.psql
+--                                     ^ string.quoted.single.sql - constant
+--                                        ^^^ keyword.operator.logical.sql
+--                                                           ^^^ keyword.operator.psql
+--                                                                ^ string.quoted.single.sql - constant
+
+-- <substring function> with a user-defined <operator> after the <pattern>
+SELECT substring(a FROM b ||@ c) FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.group
+--^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group
+--              ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                              ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                     ^ - meta.statement
+--                        ^^^ keyword.operator.psql
+--                            ^ meta.column-name.sql
+
 -- <similar predicate> with a <type cast> or <concatenation> as <pattern>
 SELECT * FROM t WHERE a SIMILAR TO p::text ESCAPE '!' AND b SIMILAR TO 'x\d' || c ESCAPE '#';
 -- <- meta.statement.select.sql keyword.other.verb.sql

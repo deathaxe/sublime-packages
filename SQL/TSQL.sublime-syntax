@@ -9372,6 +9372,14 @@ contexts:
     - include: like-custom-escapes
     - include: tsql-inside-like-set
 
+  maybe-pattern-concatenation:
+    # see <concatenation>; + concatenates strings, too
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/string-concatenation-transact-sql
+    - meta_prepend: true
+    - match: \+(?!=)
+      scope: keyword.operator.arithmetic.sql
+      pop: 1
+
   inside-like-single-quoted-string:
     # <like wildcard> ::= % | _ | '[' <character set> ']'
     #   | '[' ^ <character set> ']'

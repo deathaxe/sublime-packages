@@ -5985,8 +5985,14 @@ contexts:
     # LIKE a::text ESCAPE '!' (see <type cast>), LIKE a->>'b' ESCAPE '!' (see <json operator>)
     - meta_prepend: true
     - include: pgsql-cast-operators
-    - match: (?=->|{{other_operators}})
-      push: [maybe-pattern-operand, expression-operator]
+    # other operators bind tighter than LIKE; what follows them is no <pattern>
+    # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-PRECEDENCE
+    - match: '{{other_operators}}'
+      scope: keyword.operator.psql
+      push: maybe-pattern-operand
+    - match: ->>?
+      scope: keyword.operator.sql
+      push: maybe-pattern-operand
 
   maybe-pattern-operator:
     # LIKE a[1] ESCAPE '!' (see <subscript>)

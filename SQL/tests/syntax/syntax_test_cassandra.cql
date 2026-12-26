@@ -6397,6 +6397,18 @@ SELECT * FROM t WHERE a LIKE '%x%y_%' AND b LIKE 'a%';
 --                                 ^ constant.other.wildcard.percent.sql
 --                                                 ^ constant.other.wildcard.percent.sql
 
+-- <like predicate> with a <pattern> of concatenated strings (+)
+SELECT * FROM t WHERE a LIKE 'x%' + 'y%';
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                           ^^^^ meta.statement.select.sql meta.string.like.sql
+--                               ^^^ meta.statement.select.sql - meta.string
+--                                  ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                      ^ - meta.statement
+--                             ^ constant.other.wildcard.percent.sql
+--                                ^ keyword.operator.arithmetic.sql
+--                                    ^ constant.other.wildcard.percent.sql
+
 -- SELECT <column name> , <column name> FROM <table name> WHERE <column name> = ... (functions of SQL)
 SELECT user, current_user FROM t WHERE user = 'a';
 -- <- meta.statement.select.sql - meta.string

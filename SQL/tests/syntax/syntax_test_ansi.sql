@@ -23992,6 +23992,25 @@ SELECT a LIKE '%' ||, b LIKE ('_' ||), c LIKE (), d LIKE '%' || FROM t;
 --                                                              ^^^^ keyword.other.sql
 --                                                                   ^ meta.table-name.sql
 
+-- only || continues a <pattern> (see <concatenation>), no other operator
+SELECT a LIKE 'x%' + '_', b LIKE 'y%' ||= '_' FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--            ^^^^ meta.statement.select.sql meta.string.like.sql
+--                ^^^ meta.statement.select.sql - meta.string
+--                   ^^^ meta.statement.select.sql meta.string.sql
+--                      ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                               ^^^^ meta.statement.select.sql meta.string.like.sql
+--                                   ^^^^^ meta.statement.select.sql - meta.string
+--                                        ^^^ meta.statement.select.sql meta.string.sql
+--                                           ^^^^^^^ meta.statement.select.sql - meta.string
+--                                                  ^ - meta.statement
+--              ^ constant.other.wildcard.percent.sql
+--                 ^ keyword.operator.arithmetic.sql
+--                    ^ string.quoted.single.sql - constant
+--                                 ^ constant.other.wildcard.percent.sql
+--                                         ^ string.quoted.single.sql - constant
+
 -- <like predicate> without a <pattern> before THEN, ELSE, WHEN, END, ASC and DESC
 SELECT CASE WHEN a LIKE THEN 1 WHEN b THEN c LIKE WHEN d THEN e LIKE ELSE f LIKE END FROM t ORDER BY g LIKE ASC, h SIMILAR TO DESC;
 -- <- meta.statement.select.sql keyword.other.verb.sql

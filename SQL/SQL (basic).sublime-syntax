@@ -8430,10 +8430,13 @@ contexts:
         - maybe-pattern-operand
 
   maybe-pattern-concatenation:
-    # the <pattern> goes on with an operator: 'a%' || b, 'a%' + b
-    - match: (?=\|\||\+)
-      set: expression-operator
+    # the <pattern> goes on with an operator: 'a%' || b
+    # see <concatenation>; dialects prepend their further string operators
+    # (first, as operators of dialects may start with ||)
     - include: pattern-operand-suffixes
+    - match: \|\|(?!=)
+      scope: keyword.operator.concatenation.sql
+      pop: 1
     # (or ends: pop: 2 drops the context which takes the operands, too)
     - match: (?=\S)
       pop: 2
@@ -8492,11 +8495,10 @@ contexts:
 
   pattern-operators:
     # (the <pattern> of other predicates may go on with an operator, too)
-    - match: (?=\|\||\+)
-      push:
-        - maybe-pattern-operand
-        - expression-operator
     - include: pattern-operand-suffixes
+    - match: \|\|(?!=)
+      scope: keyword.operator.concatenation.sql
+      push: maybe-pattern-operand
 
   pattern-operand-suffixes:
     # 'a%' COLLATE c
@@ -8519,7 +8521,7 @@ contexts:
     - include: else-pop
 
   maybe-pattern-operator:
-    # (see pattern-operators)
+    # (+ concatenates in T-SQL and CQL, see maybe-pattern-concatenation)
     - match: (?=\+)
       pop: 1
     - include: maybe-operator
