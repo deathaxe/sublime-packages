@@ -6908,8 +6908,7 @@ contexts:
         2: punctuation.accessor.double-colon.tsql
       set: maybe-other-name
     # securables without class type are objects
-    - match: (?=\S)
-      set: expect-table-name
+    - include: expect-table-name
 
   tsql-deny-statement:
     # <deny statement> ::= DENY <permission> [ , ... ] [ ON [ <class type> :: ] <other name> ]
@@ -7565,7 +7564,6 @@ contexts:
     #   [ AS { LOGIN | USER } = <role name> ] [ AT <linked server name> ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql
     - meta_include_prototype: false
-    - include: comments
     - include: pop-before-reserved-word
     # <execute as statement> ::= { EXEC | EXECUTE } AS { LOGIN | USER } = <role name>
     #   [ WITH { NO REVERT | COOKIE INTO <local variable> } ]
@@ -7573,8 +7571,7 @@ contexts:
     - include: pop-before-as
     - include: tsql-variables
     - include: assignment-operators
-    - match: (?=\S)
-      set: expect-function-name
+    - include: expect-function-name
 
   tsql-inside-execute-statement:
     - meta_scope: meta.statement.execute.sql
@@ -9198,10 +9195,8 @@ contexts:
 
   tsql-index-hint-value:
     - meta_include_prototype: false
-    - include: comments
     - include: tsql-index-names-group
-    - match: (?=\S)
-      set: expect-index-name
+    - include: expect-index-name
 
   tsql-index-names-group:
     - match: \(
@@ -9496,8 +9491,7 @@ contexts:
     - include: pop-before-terminator
     - match: \b(?i:content|document)\b
       scope: storage.modifier.tsql
-    - match: '{{name_begin}}'
-      push: [other-name-meta, schema-qualified-identifier]
+    - include: other-names
 
   inside-type-length-group:
     # see <data type>: ( MAX )

@@ -3307,11 +3307,9 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiple-column-assignment
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-target-list
     - meta_include_prototype: false
-    - include: comments
     - include: target-column-list
     - include: set-clause-target-variable
-    - match: (?=\S)
-      set: expect-column-name
+    - include: expect-column-name
 
   # dialects with variables as SET targets (e.g. T-SQL `SET @var = ...`)
   set-clause-target-variable: []
@@ -4153,10 +4151,8 @@ contexts:
     # see <leave statement>: the statement label (missing before END, no reserved word in
     # every dialect; single-identifier pops before reserved words and the terminator)
     - meta_include_prototype: false
-    - include: comments
     - include: pop-before-end
-    - match: (?=\S)
-      set: expect-label-name
+    - include: expect-label-name
 
   loop-statement:
     # used by AnsiSQL, MySQL and PostgreSQL

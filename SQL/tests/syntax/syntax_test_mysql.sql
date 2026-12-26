@@ -27781,6 +27781,26 @@ SELECT CURRENT_USER_IN(a;
 --                     ^ meta.role-name.sql
 --                      ^ punctuation.terminator.statement.sql
 
+-- CURRENT_ROLE_IN ( <role name> [ , ... ] )  (comment, built-in function, reserved word)
+SELECT CURRENT_ROLE_IN(/* c */ CURRENT_ROLE, order, r);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- ^^^^ meta.statement.select.sql - meta.function-call
+--     ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                    ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.group meta.function-call
+--                             ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.function-call.sql
+--                                         ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.function-call meta.group meta.function-call
+--                                                    ^ - meta.statement - meta.function-call - meta.group
+--     ^^^^^^^^^^^^^^^ support.function.sql
+--                    ^ punctuation.section.arguments.begin.sql
+--                     ^^^^^^^ comment.block.sql
+--                             ^^^^^^^^^^^^ support.function.user.sql
+--                                         ^ punctuation.separator.arguments.sql
+--                                           ^^^^^ keyword.other.sql - meta.role-name
+--                                                ^ punctuation.separator.arguments.sql
+--                                                  ^ meta.role-name.sql
+--                                                   ^ punctuation.section.arguments.end.sql
+--                                                    ^ punctuation.terminator.statement.sql
+
 -- SELECT * FROM ( <table name> JOIN <table name> USING ( <column name> ) LEFT JOIN <table name> )
 SELECT * FROM (a JOIN b USING (x) LEFT JOIN c);
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group

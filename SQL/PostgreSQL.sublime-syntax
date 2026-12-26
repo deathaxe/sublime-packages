@@ -5409,8 +5409,7 @@ contexts:
     - match: \b(?i:new|old)\b
       scope: variable.language.transition.sql
       set: pgsql-maybe-assignment-member
-    - match: (?=\S)
-      set: expect-variable-name
+    - include: expect-variable-name
 
   pgsql-maybe-assignment-member:
     - match: \.

@@ -2210,10 +2210,8 @@ contexts:
   mysql-inside-set-names-clause:
     # { <character set name> | DEFAULT } (COLLATE: the SET expressions)
     - meta_include_prototype: false
-    - include: comments
     - include: default-constant
-    - match: (?=\S)
-      set: expect-character-set-name
+    - include: expect-character-set-name
 
   mysql-set-password:
     # <set password statement> ::= SET PASSWORD [ FOR <role name> ] <set password option>
@@ -4654,6 +4652,7 @@ contexts:
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: pop-before-statement-end
+    - include: reserved-words
     - match: (?=\S)
       push: expect-role-name
 
