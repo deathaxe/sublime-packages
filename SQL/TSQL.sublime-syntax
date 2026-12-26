@@ -425,7 +425,16 @@ contexts:
       scope: keyword.other.sql
       push: tsql-inside-audit-to-clause
     - include: with-clause
-    - include: where-search-condition-clauses
+    - match: \b(?i:where)\b
+      scope: keyword.other.sql
+      push: [tsql-audit-predicate-list, conditional-expression]
+
+  tsql-audit-predicate-list:
+    # [ , ... ] of <predicate expression>
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: conditional-expression
+    - include: else-pop
 
   tsql-inside-audit-to-clause:
     # <audit to clause> ::= TO

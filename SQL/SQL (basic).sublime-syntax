@@ -474,7 +474,7 @@ contexts:
 
   where-search-condition-clauses:
     # <where search condition clause> ::= WHERE <search condition>
-    # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL), T-SQL server audit predicate
+    # partial/filtered index predicate (PostgreSQL, SQLite, T-SQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#where-clause
     - match: \b(?i:where)\b
       scope: keyword.other.sql

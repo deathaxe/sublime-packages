@@ -5368,6 +5368,31 @@ AUDIT
 x;
 -- <- meta.statement.alter.sql meta.audit.sql
 
+-- ALTER SERVER AUDIT <audit name> WHERE <predicate factor> [ , ... ]
+ALTER SERVER AUDIT a WHERE b = 1, c = 2, d LIKE 'x';
+-- <- meta.statement.alter.sql - meta.audit
+--^^^^ meta.statement.alter.sql - meta.audit
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql - meta.string
+--                                              ^^^ meta.statement.alter.sql meta.audit.sql meta.string.like.sql
+--                                                 ^ - meta.statement - meta.audit - meta.string
+--                              ^ punctuation.separator.sequence.sql
+--                                ^ meta.column-name.sql
+--                                  ^ keyword.operator.comparison.sql
+--                                     ^ punctuation.separator.sequence.sql
+--                                       ^ meta.column-name.sql
+--                                         ^^^^ keyword.operator.comparison.sql
+--                                                 ^ punctuation.terminator.statement.sql
+
+-- ALTER SERVER AUDIT <audit name> WHERE <predicate factor> , (incomplete)
+ALTER SERVER AUDIT a WHERE b = 1,
+-- <- meta.statement.alter.sql - meta.audit
+--^^^^ meta.statement.alter.sql - meta.audit
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.audit
+--^^^^^^ meta.statement.select.sql - meta.audit
+--      ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER SERVER AUDIT SPECIFICATION statements
 -- ----------------------------------------------------------------------------
@@ -17731,6 +17756,17 @@ AUDIT
 --^^^ meta.statement.create.sql meta.audit.sql
 x;
 -- <- meta.statement.create.sql meta.audit.sql
+
+-- CREATE SERVER AUDIT <audit name> TO APPLICATION_LOG WHERE <predicate expression>
+CREATE SERVER AUDIT a TO APPLICATION_LOG WHERE b = 1 AND c = 2, d <> 3, object_name = 4;
+-- <- meta.statement.create.sql - meta.audit
+--^^^^^ meta.statement.create.sql - meta.audit
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.audit.sql
+--                                                                                     ^ - meta.statement - meta.audit
+--                                                            ^ punctuation.separator.sequence.sql
+--                                                              ^ meta.column-name.sql
+--                                                                ^^ keyword.operator.comparison.sql
+--                                                                      ^^^^^^^^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE SERVER AUDIT SPECIFICATION statements
