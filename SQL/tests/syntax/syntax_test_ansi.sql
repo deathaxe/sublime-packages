@@ -3875,6 +3875,112 @@ CREATE DOMAIN d AS u CHECK (VALUE = ANY (a) OR VALUE LIKE ('a%') OR EXISTS (SELE
 --                                                                  ^^^^^^ support.function.sql
 --                                                                          ^^^^^^ keyword.other.verb.sql
 
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( EXTRACT ( <field> FROM VALUE ) ... SUBSTRING ( VALUE FROM <start> ) ... JSON_EXISTS ( VALUE , <path> ) )
+CREATE DOMAIN d AS date CHECK (EXTRACT(YEAR FROM VALUE) > 0 AND SUBSTRING(VALUE FROM 1 FOR 2) = 'a' AND JSON_EXISTS(VALUE, '$.a'));
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                            ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.identifier
+--                             ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                    ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                     ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments - meta.function-call.identifier
+--                                                              ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                                           ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.string - meta.function-call.arguments
+--                                                                                              ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.string.sql
+--                                                                                                 ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                                                                      ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                                                                                 ^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                                                                                         ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                                                              ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                                               ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
+--                                                                                                                                ^ - meta.statement - meta.domain - meta.group
+--                                     ^^^^ keyword.other.unit.sql
+--                                               ^^^^^ constant.language.sql
+--                                                                        ^^^^^ constant.language.sql
+--                                                                                     ^^^ keyword.other.sql
+--                                                                                                                  ^^^^^ constant.language.sql
+--                                                                                                                       ^ punctuation.separator.arguments.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( SUBSTRING_REGEX ( <XQuery pattern> FLAG <XQuery option flag> IN VALUE FROM <start position> USING <char length units> OCCURRENCE <regex occurrence> GROUP <regex capture group> ) ... OCCURRENCES_REGEX ( <XQuery pattern> IN VALUE ) ... )
+CREATE DOMAIN d AS text CHECK (SUBSTRING_REGEX ('a+' FLAG 'i' IN VALUE FROM n USING CHARACTERS OCCURRENCE 2 GROUP 1) = 'a' AND OCCURRENCES_REGEX ('a' IN VALUE) > 0);
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                            ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.identifier
+--                             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                             ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                              ^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                                                  ^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                        ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                                  ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.string - meta.function-call.arguments
+--                                                                                                                     ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.string.sql
+--                                                                                                                        ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                                                                                             ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                                                                                                               ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                                                                                                                ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                                                                                                                                                   ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                                                                             ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
+--                                                                                                                                                                  ^ - meta.statement - meta.domain - meta.group
+--                             ^^^^^^^^^^^^^^^ support.function.sql
+--                                             ^ punctuation.section.arguments.begin.sql
+--                                                ^ keyword.operator.quantifier.regexp.sql
+--                                                   ^^^^ keyword.other.sql
+--                                                         ^ storage.modifier.mode.regexp.sql
+--                                                            ^^ keyword.other.sql
+--                                                               ^^^^^ constant.language.sql
+--                                                                     ^^^^ keyword.other.sql
+--                                                                          ^ meta.column-name.sql
+--                                                                            ^^^^^ keyword.other.sql
+--                                                                                             ^^^^^^^^^^ keyword.other.sql
+--                                                                                                          ^^^^^ keyword.other.sql
+--                                                                                                                             ^^^^^^^^^^^^^^^^^ support.function.sql
+--                                                                                                                                                       ^^^^^ constant.language.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( POSITION_REGEX ( START <XQuery pattern> IN VALUE ) ... TRANSLATE_REGEX ( <XQuery pattern> IN VALUE WITH <XQuery replacement string> OCCURRENCE ALL ) ... )
+CREATE DOMAIN d AS text CHECK (POSITION_REGEX (START 'a' IN VALUE) = 1 AND TRANSLATE_REGEX ('a' IN VALUE WITH '$1' OCCURRENCE ALL) <> VALUE);
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                            ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.identifier
+--                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                            ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                   ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                                                      ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments - meta.function-call.identifier
+--                                                                         ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                                                         ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                                                          ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                                                                                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                            ^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                                                ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                                                                ^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
+--                                                                                                                                          ^ - meta.statement - meta.domain - meta.group
+--                                             ^^^^^ keyword.other.sql
+--                                                          ^^^^^ constant.language.sql
+--                                                                         ^^^^^^^^^^^^^^^ support.function.sql
+--                                                                                                 ^^^^^ constant.language.sql
+--                                                                                                       ^^^^ keyword.other.sql
+--                                                                                                             ^^ keyword.other.backref-and-recursion.regexp.sql
+--                                                                                                                            ^^^ keyword.other.sql
+--                                                                                                                                    ^^^^^ constant.language.sql
+
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( POSITION_REGEX ( <XQuery pattern> IN VALUE , ... ) )
+CREATE DOMAIN d AS text CHECK (POSITION_REGEX ('a' IN VALUE, 1) = 1);
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                            ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.identifier
+--                             ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                            ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                             ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql
+--                                                ^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                             ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
+--                                                                  ^ - meta.statement - meta.domain - meta.group
+--                                                    ^^^^^ constant.language.sql
+--                                                         ^ punctuation.separator.arguments.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements
 -- ----------------------------------------------------------------------------

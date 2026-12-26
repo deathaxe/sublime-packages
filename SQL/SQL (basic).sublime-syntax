@@ -356,10 +356,20 @@ contexts:
       scope: keyword.control.conditional.case.sql
       push: inside-domain-check-case-expression
     - include: expressions-except-calls
-    - match: \b(?!(?i:substring)\b)(?:{{special_argument_functions}}|(?i:cast|treat))(?=\s*\()
+    - match: \b(?:{{special_argument_functions}}|(?i:cast|treat))(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-domain-check-argument-list
-    # (functions with clauses or patterns keep their own argument lists)
+    # (functions with clauses need domain variants of their argument lists)
+    - match: \b(?i:extract)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      push: maybe-domain-check-extract-argument-list
+    - match: \b{{json_functions}}(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      push: maybe-domain-check-json-argument-list
+    - match: \b{{regex_functions}}(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      push: maybe-domain-check-regex-argument-list
+    # (the remaining ones keep their argument lists, VALUE is a name there)
     - include: built-in-scalar-function-calls
     # see <routine invocation>
     - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*\()
@@ -389,6 +399,53 @@ contexts:
       scope: keyword.other.sql
     - include: domain-check-operands
     - include: inside-special-function-argument-list
+
+  maybe-domain-check-extract-argument-list:
+    - meta_content_scope: meta.function-call.identifier.sql
+    - match: \(
+      scope: punctuation.section.arguments.begin.sql
+      set: inside-domain-check-extract-argument-list
+    - include: else-pop
+
+  inside-domain-check-extract-argument-list:
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: extract-keywords
+    - include: domain-check-operands
+    - include: expressions
+
+  maybe-domain-check-json-argument-list:
+    - meta_content_scope: meta.function-call.identifier.sql
+    - match: \(
+      scope: punctuation.section.arguments.begin.sql
+      set: inside-domain-check-json-argument-list
+    - include: else-pop
+
+  inside-domain-check-json-argument-list:
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - include: json-argument-keywords
+    - include: domain-check-operands
+    - include: expressions
+
+  maybe-domain-check-regex-argument-list:
+    - meta_content_scope: meta.function-call.identifier.sql
+    - match: \(
+      scope: punctuation.section.arguments.begin.sql
+      set:
+        - inside-domain-check-regex-argument-list
+        - maybe-xquery-regexp-string
+        - maybe-regex-position-start-or-after
+    - include: else-pop
+
+  inside-domain-check-regex-argument-list:
+    - meta_scope: meta.function-call.arguments.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - include: regex-argument-keywords
+    - include: domain-check-operands
+    - include: expressions
 
 ###[ DDL CREATE FUNCTION STATEMENTS ]##########################################
 
@@ -6295,11 +6352,15 @@ contexts:
   inside-extract-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
+    - include: extract-keywords
+    - include: expressions
+
+  extract-keywords:
+    # see <extract expression>
     - match: \b{{simple_identifier}}\b(?=\s+(?i:from)\b)
       scope: keyword.other.unit.sql
     - match: \b(?i:from)\b
       scope: keyword.other.sql
-    - include: expressions
 
   maybe-from-first-or-last:
     # (FROM FIRST | LAST is no FROM clause: FIRST and LAST are reserved)
@@ -6391,6 +6452,11 @@ contexts:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
+    - include: regex-argument-keywords
+    - include: expressions
+
+  regex-argument-keywords:
+    # see <regex substring function>, <regex transliteration>
     - match: \b(?i:flag)\b
       scope: keyword.other.sql
       push: maybe-regexp-flags
@@ -6400,7 +6466,6 @@ contexts:
     - match: \b(?i:all|from|group|in|occurrence)\b
       scope: keyword.other.sql
     - include: char-length-units-clauses
-    - include: expressions
 
   maybe-regex-position-start-or-after:
     # <regex position start or after> ::= START | AFTER
@@ -6669,6 +6734,10 @@ contexts:
       push: maybe-wildcard-identifier
 
   json-function-arguments:
+    - include: json-argument-keywords
+    - include: expressions
+
+  json-argument-keywords:
     - include: named-arguments
     # see <JSON API common syntax>, <JSON argument>
     # (path names and the variables of paths are no column aliases)
@@ -6686,7 +6755,6 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
     - include: sort-order-keywords
     - include: json-clauses
-    - include: expressions
 
   named-arguments:
     # <named argument specification> ::= <parameter name> => <named argument SQL argument>

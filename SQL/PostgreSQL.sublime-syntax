@@ -461,6 +461,18 @@ contexts:
       push: expect-function-name
     - include: inside-create-common-statement
 
+###[ DDL CREATE DOMAIN STATEMENTS ]############################################
+
+  domain-check-operands:
+    # (the first argument of a function with patterns may be VALUE)
+    - meta_prepend: true
+    - match: \b(?i:substring)\b(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      push: pgsql-maybe-domain-check-substring-argument-list
+    - match: \b{{regexp_third_flags_functions}}\b(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.sql
+      push: pgsql-maybe-domain-check-regexp-argument-list
+
 ###[ DDL CREATE EVENT TRIGGER STATEMENTS ]#####################################
 
   pgsql-create-event-trigger:
@@ -5427,6 +5439,42 @@ contexts:
     - include: brackets-end
     - include: pop-before-reserved-word-except-call
     - include: expressions
+
+  pgsql-maybe-domain-check-regexp-argument-list:
+    # <regular expression function> ( <expression> , <pattern> [ , ... ] [ , <flags> ] )
+    - meta_content_scope: meta.function-call.identifier.sql
+    - match: \(
+      scope: punctuation.section.arguments.begin.sql
+      set:
+        - inside-regexp-function-argument-list
+        - maybe-regexp-flags
+        - maybe-function-call-argument-separator
+        - inside-function-call-argument
+        - maybe-regexp-string
+        - maybe-function-call-argument-separator
+        - pgsql-inside-domain-check-argument
+    - include: else-pop
+
+  pgsql-maybe-domain-check-substring-argument-list:
+    - meta_content_scope: meta.function-call.identifier.sql
+    - match: \(
+      scope: punctuation.section.arguments.begin.sql
+      set:
+        - inside-domain-check-argument-list
+        - pgsql-maybe-from-pattern-clause
+        - pgsql-inside-domain-check-substring-argument
+    - include: else-pop
+
+  pgsql-inside-domain-check-substring-argument:
+    - match: (?=\b(?i:for|from)\b)
+      pop: 1
+    - include: pgsql-inside-domain-check-argument
+
+  pgsql-inside-domain-check-argument:
+    # (ahead of the operands, which would take the comma)
+    - include: pop-before-next-item
+    - include: domain-check-operands
+    - include: inside-function-call-argument
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
