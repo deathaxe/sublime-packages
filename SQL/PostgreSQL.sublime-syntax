@@ -4797,12 +4797,8 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-rollback-prepared.html
     - meta_prepend: true
     - match: \b(?i:begin)\b
-      scope: keyword.other.verb.sql
-      set:
-        - block-meta
-        - transaction-meta
-        - maybe-transaction-characteristics
-        - maybe-transaction-work
+      scope: meta.block.sql keyword.other.verb.sql
+      set: pgsql-maybe-begin-transaction
 
   maybe-transaction-characteristics:
     # <transaction mode> ::= ISOLATION LEVEL <level> | READ WRITE | READ ONLY
@@ -4824,6 +4820,16 @@ contexts:
     - match: \b(?i:prepared)\b
       scope: keyword.other.sql
       set: maybe-single-string
+
+  pgsql-maybe-begin-transaction:
+    # (WORK | TRANSACTION or the first <transaction mode>)
+    - meta_content_scope: meta.block.sql
+    - match: (?=[^\s;])
+      set:
+        - transaction-meta
+        - maybe-transaction-characteristics
+        - maybe-transaction-work
+    - include: else-pop
 
 ###[ WAIT STATEMENTS ]#########################################################
 
@@ -7240,8 +7246,9 @@ variables:
   # see <commit statement>, <rollback statement>
   # (not END IF | LOOP | CASE of PL/pgSQL fragments)
   commit_keywords: |-
-    (?xi: abort | commit
-    | end (?! \s+ {{compound_statement_end_exclusions}} \b ) )
+    (?xi: commit | end (?! \s+ {{compound_statement_end_exclusions}} \b ) )
+  rollback_keywords: |-
+    (?xi: abort | rollback )
   fetch_keywords: |-
     (?xi: fetch | move )
   # <fetch orientation> of <fetch statement> and <move statement>

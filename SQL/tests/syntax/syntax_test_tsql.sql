@@ -9561,9 +9561,9 @@ BEGIN
 -- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^ meta.block.sql - meta.statement
   END CONVERSATION @h WITH CLEANUP
--- <- meta.block.sql - meta.statement
---^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.clause.with
---                    ^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql meta.clause.with.sql
+-- <- meta.block.sql - meta.statement - meta.block meta.block
+--^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.block.sql meta.statement.end.sql - meta.clause.with
+--                    ^^^^^^^^^^^^ meta.block.sql meta.block.sql meta.statement.end.sql meta.clause.with.sql
 --^^^ keyword.other.verb.sql - keyword.control
 --                         ^^^^^^^ storage.modifier.tsql
 END
@@ -9575,8 +9575,8 @@ BEGIN TRY
 -- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^^^^ meta.block.sql - meta.statement
   END CONVERSATION @h
--- <- meta.block.sql - meta.statement
---^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql
+-- <- meta.block.sql - meta.statement - meta.block meta.block
+--^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.block.sql meta.statement.end.sql
 --^^^ keyword.other.verb.sql
 END TRY
 -- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
@@ -9594,13 +9594,13 @@ BEGIN WORK;
 
 -- BEGIN WORK within a block (vendor extension)
 BEGIN BEGIN WORK; COMMIT WORK; END;
--- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
---^^^^ meta.block.sql - meta.statement
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement - meta.block meta.block
+--^^^^ meta.block.sql - meta.statement - meta.block meta.block
 --    ^^^^^^ meta.block.sql meta.block.sql - meta.statement
 --          ^^^^ meta.block.sql meta.block.sql meta.statement.transaction.sql
---              ^^ meta.block.sql - meta.statement
---                ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
---                           ^^^^^ meta.block.sql - meta.statement
+--              ^^ meta.block.sql - meta.statement - meta.block meta.block
+--                ^^^^^^^^^^^ meta.block.sql meta.block.sql meta.statement.commit.sql
+--                           ^^^^^ meta.block.sql - meta.statement - meta.block meta.block
 --                                ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.begin.sql
 --    ^^^^^ keyword.other.verb.sql
@@ -9640,8 +9640,8 @@ DISTRIBUTED TRAN;
 
 -- COMMIT TRAN behind it
 COMMIT TRAN;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^ meta.statement.transaction.sql - meta.block
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --         ^ - meta.statement - meta.block
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
@@ -9840,16 +9840,16 @@ CLOSE MASTER KEY;
 
 -- COMMIT ;
 COMMIT;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^ meta.block.sql meta.statement.commit.sql
 --    ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --    ^ punctuation.terminator.statement.sql
 
 -- COMMIT TRAN ;
 COMMIT TRAN;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --         ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
@@ -9857,8 +9857,8 @@ COMMIT TRAN;
 
 -- COMMIT TRANSACTION <tran name variable> ;
 COMMIT TRANSACTION @t;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --                   ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.noun.sql
@@ -9868,10 +9868,10 @@ COMMIT TRANSACTION @t;
 
 -- COMMIT TRANSACTION <transaction name> WITH ( DELAYED_DURABILITY = ON ) ;
 COMMIT TRANSACTION t WITH (DELAYED_DURABILITY = ON);
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.clause.with
---                   ^^^^^ meta.statement.transaction.sql meta.clause.with.sql - meta.group
---                        ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.clause.with.sql meta.group.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql - meta.clause.with
+--                   ^^^^^ meta.block.sql meta.statement.commit.sql meta.clause.with.sql - meta.group
+--                        ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql meta.clause.with.sql meta.group.sql
 --                                                 ^ - meta.statement - meta.group - meta.clause.with
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.noun.sql
@@ -9886,10 +9886,10 @@ COMMIT TRANSACTION t WITH (DELAYED_DURABILITY = ON);
 
 -- COMMIT WITH ( DELAYED_DURABILITY = OFF ) ;
 COMMIT WITH (DELAYED_DURABILITY = OFF);
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.clause.with
---^^^^^ meta.statement.transaction.sql - meta.clause.with
---     ^^^^^ meta.statement.transaction.sql meta.clause.with.sql - meta.group
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.clause.with.sql meta.group.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^ meta.block.sql meta.statement.commit.sql - meta.clause.with
+--     ^^^^^ meta.block.sql meta.statement.commit.sql meta.clause.with.sql - meta.group
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql meta.clause.with.sql meta.group.sql
 --                                    ^ - meta.statement - meta.group - meta.clause.with
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.sql
@@ -9902,33 +9902,201 @@ COMMIT WITH (DELAYED_DURABILITY = OFF);
 
 -- COMMIT TRANSACTION <transaction name>
 COMMIT
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^ meta.block.sql meta.statement.commit.sql
 --^^^^ keyword.other.verb.sql
     TRANSACTION
--- <- meta.statement.transaction.sql
---^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql
+--^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --  ^^^^^^^^^^^ keyword.other.noun.sql
     t;
--- <- meta.statement.transaction.sql
---^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql
+--^^^ meta.block.sql meta.statement.commit.sql
 --   ^ - meta.statement
 --  ^ meta.transaction-name.tsql
 --   ^ punctuation.terminator.statement.sql
 
 -- COMMIT TRAN <open statement>
 COMMIT TRAN
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^ keyword.other.noun.sql
 OPEN c;
--- <- meta.statement.transaction.sql meta.transaction-name.tsql
---^^^ meta.statement.transaction.sql
---   ^^ - meta.statement
---^^ meta.transaction-name.tsql
---   ^ meta.column-name.sql
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.block - meta.statement.commit
+--^^^^ meta.statement.cursor.sql - meta.block
+--    ^ - meta.statement
+--^^ keyword.other.verb.sql
+--   ^ meta.cursor-name.sql
 --    ^ punctuation.terminator.statement.sql
+
+-- COMMIT (unterminated) followed by a <with clause>
+COMMIT
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^ meta.block.sql meta.statement.commit.sql - meta.clause.with
+--^^^^ keyword.other.verb.sql
+WITH x AS (SELECT 1 AS a) SELECT a FROM x;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                      ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                       ^ meta.clause.with.sql - meta.statement - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                       ^ - meta.statement
+--^^ keyword.other.sql
+--   ^ meta.cte-table-name.sql
+--     ^^ keyword.operator.assignment.as.sql
+--        ^ punctuation.section.group.begin.sql
+--         ^^^^^^ keyword.other.verb.sql
+--                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                  ^^ keyword.operator.assignment.as.sql
+--                     ^ meta.column-name.sql
+--                      ^ punctuation.section.group.end.sql
+--                        ^^^^^^ keyword.other.verb.sql
+--                               ^ meta.column-name.sql
+--                                 ^^^^ keyword.other.sql
+--                                      ^ meta.table-name.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- <begin transaction statement> (unterminated) <with clause> <commit statement>
+-- (unterminated) <with clause> : both statements end before the query
+BEGIN TRAN t1
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^ meta.block.sql meta.statement.transaction.sql
+WITH c AS (SELECT 1 AS a) SELECT a FROM c
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group - meta.block
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group - meta.block
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                      ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                       ^ meta.clause.with.sql - meta.statement - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--   ^ meta.cte-table-name.sql
+COMMIT TRAN t1
+-- <- meta.block.sql meta.statement.commit.sql
+--^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
+--          ^^ meta.transaction-name.tsql
+WITH c AS (SELECT 1 AS a) SELECT a FROM c;
+-- <- meta.clause.with.sql keyword.other.sql - meta.statement - meta.group - meta.block
+--^^^^^^^^ meta.clause.with.sql - meta.statement - meta.group - meta.block
+--        ^ meta.clause.with.sql meta.group.sql - meta.statement
+--         ^^^^^^^^^^^^^ meta.clause.with.sql meta.group.sql meta.statement.select.sql
+--                      ^ meta.clause.with.sql meta.group.sql - meta.statement
+--                       ^ meta.clause.with.sql - meta.statement - meta.group
+--                        ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.clause.with
+--                                       ^ - meta.statement
+--   ^ meta.cte-table-name.sql
+
+-- <save transaction statement> <rollback transaction statement>
+SAVE TRAN sp ;
+-- <- meta.statement.save.sql - meta.block
+--^^^^^^^^^^^ meta.statement.save.sql - meta.block
+--           ^ - meta.statement - meta.block
+ROLLBACK TRAN sp ;
+-- <- meta.block.sql meta.statement.rollback.sql
+--^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
+--               ^ - meta.statement - meta.block
+
+-- <begin transaction statement> (unterminated) followed by statements on the next line whose
+-- verbs are no reserved words: none of them is a <transaction name>
+BEGIN TRAN
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^ meta.block.sql meta.statement.transaction.sql
+OPEN SYMMETRIC KEY k DECRYPTION BY CERTIFICATE c;
+-- <- meta.statement.open.sql keyword.other.verb.sql - meta.block - meta.statement.transaction
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.open.sql - meta.block - meta.statement.transaction
+--                                              ^ - meta.statement
+BEGIN TRAN
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^ meta.block.sql meta.statement.transaction.sql
+CLOSE c1;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.block
+--^^^^^^ meta.statement.cursor.sql - meta.block
+--      ^ - meta.statement
+COMMIT TRAN
+-- <- meta.block.sql meta.statement.commit.sql
+--^^^^^^^^^ meta.block.sql meta.statement.commit.sql
+SEND ON CONVERSATION @h (@m);
+-- <- meta.statement.send.sql keyword.other.verb.sql - meta.group - meta.block - meta.statement.commit
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.group - meta.block - meta.statement.commit
+--                      ^^^^ meta.statement.send.sql meta.group.sql
+--                          ^ - meta.statement - meta.group
+ROLLBACK TRAN
+-- <- meta.block.sql meta.statement.rollback.sql
+--^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
+RECEIVE TOP (1) * FROM q;
+-- <- meta.statement.receive.sql keyword.other.verb.sql - meta.group - meta.block - meta.statement.rollback
+--^^^^^^^^^^ meta.statement.receive.sql - meta.group - meta.block - meta.statement.rollback
+--          ^^^ meta.statement.receive.sql meta.group.sql
+--             ^^^^^^^^^ meta.statement.receive.sql - meta.group
+--                      ^ - meta.statement
+
+-- <begin transaction statement> with the <transaction name> on the next line, spelled like a
+-- statement verb on the same line
+BEGIN TRAN
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^ meta.block.sql meta.statement.transaction.sql
+    t1;
+-- <- meta.block.sql meta.statement.transaction.sql
+--^^^^ meta.block.sql meta.statement.transaction.sql
+--    ^ - meta.statement - meta.block
+--  ^^ meta.transaction-name.tsql
+BEGIN TRAN move;
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--             ^ - meta.statement - meta.block
+--         ^^^^ meta.transaction-name.tsql
+
+-- <save transaction statement> : a comment behind the last word is not part of the statement
+SAVE TRAN sp /* c */ ;
+-- <- meta.statement.save.sql
+--^^^^^^^^^^^ meta.statement.save.sql
+--           ^^^^^^^^^ - meta.statement
+
+-- <end conversation statement> and <move conversation statement> (unterminated) followed by
+-- statements on the next line whose verbs are no reserved words
+END CONVERSATION @h
+-- <- meta.block.sql meta.statement.end.sql
+--^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql
+OPEN SYMMETRIC KEY k DECRYPTION BY CERTIFICATE c;
+-- <- meta.statement.open.sql keyword.other.verb.sql - meta.block - meta.statement.end
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.open.sql - meta.block - meta.statement.end
+--                                              ^ - meta.statement
+MOVE CONVERSATION @h TO @g
+-- <- meta.statement.move.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.move.sql
+CLOSE c1;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.move
+--^^^^^^ meta.statement.cursor.sql - meta.statement.move
+--      ^ - meta.statement
+BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't'
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.string
+--                                        ^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql
+SEND ON CONVERSATION @h (@m);
+-- <- meta.statement.send.sql keyword.other.verb.sql - meta.group - meta.block - meta.statement.conversation
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.group - meta.block - meta.statement.conversation
+--                      ^^^^ meta.statement.send.sql meta.group.sql
+--                          ^ - meta.statement - meta.group
+BEGIN CONVERSATION TIMER (@h) TIMEOUT = 1
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+--                       ^^^^ meta.block.sql meta.statement.conversation.sql meta.group.sql
+--                           ^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+RECEIVE TOP (1) * FROM q;
+-- <- meta.statement.receive.sql keyword.other.verb.sql - meta.group - meta.block - meta.statement.conversation
+--^^^^^^^^^^ meta.statement.receive.sql - meta.group - meta.block - meta.statement.conversation
+--          ^^^ meta.statement.receive.sql meta.group.sql
+--             ^^^^^^^^^ meta.statement.receive.sql - meta.group
+--                      ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
@@ -24374,8 +24542,8 @@ ENABLE TRIGGER t1, JOIN ON t;
 
 -- END CONVERSATION <conversation handle> ;
 END CONVERSATION @h;
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+-- <- meta.block.sql meta.statement.end.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql
 --                 ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^^^^^^^^ keyword.other.noun.sql
@@ -24384,10 +24552,10 @@ END CONVERSATION @h;
 
 -- END CONVERSATION <conversation handle> WITH ERROR = <failure code> DESCRIPTION = '<failure text>' ;
 END CONVERSATION @h WITH ERROR = 1 DESCRIPTION = 'x';
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.clause.with - meta.string
---^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with - meta.string
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql - meta.string
---                                               ^^^ meta.statement.conversation.sql meta.clause.with.sql meta.string.sql
+-- <- meta.block.sql meta.statement.end.sql keyword.other.verb.sql - meta.clause.with - meta.string
+--^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql - meta.clause.with - meta.string
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql meta.clause.with.sql - meta.string
+--                                               ^^^ meta.block.sql meta.statement.end.sql meta.clause.with.sql meta.string.sql
 --                                                  ^ - meta.statement - meta.string - meta.clause.with
 --                  ^^^^ keyword.other.sql
 --                       ^^^^^ variable.parameter.sql
@@ -24400,9 +24568,9 @@ END CONVERSATION @h WITH ERROR = 1 DESCRIPTION = 'x';
 
 -- END CONVERSATION <conversation handle> WITH CLEANUP ;
 END CONVERSATION @h WITH CLEANUP;
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.clause.with
---                  ^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
+-- <- meta.block.sql meta.statement.end.sql keyword.other.verb.sql - meta.clause.with
+--^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql - meta.clause.with
+--                  ^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql meta.clause.with.sql
 --                              ^ - meta.statement - meta.clause.with
 --                  ^^^^ keyword.other.sql
 --                       ^^^^^^^ storage.modifier.tsql
@@ -24410,12 +24578,12 @@ END CONVERSATION @h WITH CLEANUP;
 
 -- END CONVERSATION <conversation handle> (unterminated)
 END CONVERSATION @h
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+-- <- meta.block.sql meta.statement.end.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql
 --               ^^ variable.other.sql
 SELECT 1;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.conversation
---^^^^^^ meta.statement.select.sql - meta.statement.conversation
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.end
+--^^^^^^ meta.statement.select.sql - meta.statement.end
 --      ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
@@ -27184,9 +27352,9 @@ IF @e <> 0
 -- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
 --^^^^^^^^ meta.statement.conditional.if.sql
   END CONVERSATION @h WITH ERROR = @e DESCRIPTION = @d;
--- <- meta.statement.conditional.if.sql - meta.statement.conversation
---^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.statement.conditional - meta.clause.with
---                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql - meta.statement.conditional
+-- <- meta.statement.conditional.if.sql - meta.statement.end
+--^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql - meta.statement.conditional - meta.clause.with
+--                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql meta.clause.with.sql - meta.statement.conditional
 --                                                    ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.sql
 --                         ^^^^^ variable.parameter.sql
@@ -27197,7 +27365,7 @@ ELSE
 --^^ meta.statement.conditional.else.sql
   END CONVERSATION @h;
 -- <- - meta.statement.select
---^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+--^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.end.sql
 --                   ^ - meta.statement.select
 --^^^ keyword.other.verb.sql
 
@@ -28058,7 +28226,7 @@ KILL 'D5499C66-E398-45CA-BF7E-DC9C194B48CF' WITH COMMIT;
 --^^^ meta.statement.kill.sql - meta.string - meta.clause.with
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.kill.sql meta.string.sql - meta.clause.with
 --                                         ^ meta.statement.kill.sql - meta.string - meta.clause.with
---                                          ^^^^^^^^^^^ meta.statement.kill.sql meta.clause.with.sql - meta.statement.transaction - meta.string
+--                                          ^^^^^^^^^^^ meta.statement.kill.sql meta.clause.with.sql - meta.statement.commit - meta.string
 --                                                     ^ - meta.statement - meta.clause.with
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single.sql
 --                                          ^^^^ keyword.other.sql
@@ -28074,8 +28242,8 @@ KILL 'D5499C66-E398-45CA-BF7E-DC9C194B48CF' WITH
 --                                          ^^^^ meta.statement.kill.sql meta.clause.with.sql
 --                                          ^^^^ keyword.other.sql
 ROLLBACK;
--- <- meta.statement.kill.sql meta.clause.with.sql storage.modifier.tsql - meta.statement.transaction
---^^^^^^ meta.statement.kill.sql meta.clause.with.sql - meta.statement.transaction
+-- <- meta.statement.kill.sql meta.clause.with.sql storage.modifier.tsql - meta.statement.rollback
+--^^^^^^ meta.statement.kill.sql meta.clause.with.sql - meta.statement.rollback
 --      ^ - meta.statement - meta.clause.with
 --      ^ punctuation.terminator.statement.sql
 
@@ -28086,8 +28254,8 @@ KILL 54
 --^^^^^ meta.statement.kill.sql
 --   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 COMMIT;
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.statement.kill
---^^^^ meta.statement.transaction.sql - meta.statement.kill
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.statement.kill
+--^^^^ meta.block.sql meta.statement.commit.sql - meta.statement.kill
 --    ^ - meta.statement
 
 -- KILL <session id> WITH ; (incomplete)
@@ -28139,8 +28307,8 @@ KILL 'D5499C66-E398-45CA-BF7E-DC9C194B48CF' WITH STATUSONLY
 --                                          ^^^^ keyword.other.sql
 --                                               ^^^^^^^^^^ storage.modifier.tsql
 ROLLBACK;
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.statement.kill - meta.clause.with
---^^^^^^ meta.statement.transaction.sql - meta.statement.kill - meta.clause.with
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql - meta.statement.kill - meta.clause.with
+--^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.kill - meta.clause.with
 --      ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
@@ -29637,8 +29805,8 @@ MERGE likes USING s ON MATCH (a-(likes)->b) WHEN MATCHED THEN DELETE;
 
 -- MOVE CONVERSATION <conversation handle> TO <conversation group id> ;
 MOVE CONVERSATION @h TO @g;
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+-- <- meta.statement.move.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.move.sql
 --                        ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^^^^^ keyword.other.noun.sql
@@ -29649,35 +29817,35 @@ MOVE CONVERSATION @h TO @g;
 
 -- MOVE CONVERSATION <conversation handle> TO <conversation group id> ;
 MOVE
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^ meta.statement.conversation.sql
+-- <- meta.statement.move.sql keyword.other.verb.sql
+--^^ meta.statement.move.sql
 --^^ keyword.other.verb.sql
   CONVERSATION
--- <- meta.statement.conversation.sql
---^^^^^^^^^^^^ meta.statement.conversation.sql
+-- <- meta.statement.move.sql
+--^^^^^^^^^^^^ meta.statement.move.sql
 --^^^^^^^^^^^^ keyword.other.noun.sql
   @h
--- <- meta.statement.conversation.sql
---^^ meta.statement.conversation.sql
+-- <- meta.statement.move.sql
+--^^ meta.statement.move.sql
 --^^ variable.other.sql
   TO
--- <- meta.statement.conversation.sql
---^^ meta.statement.conversation.sql
+-- <- meta.statement.move.sql
+--^^ meta.statement.move.sql
 --^^ keyword.other.sql
   @g;
--- <- meta.statement.conversation.sql
---^^ meta.statement.conversation.sql
+-- <- meta.statement.move.sql
+--^^ meta.statement.move.sql
 --  ^ - meta.statement
 --^^ variable.other.sql
 
 -- MOVE CONVERSATION <conversation handle> TO <conversation group id> (unterminated)
 MOVE CONVERSATION @h TO @g
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+-- <- meta.statement.move.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.move.sql
 --                      ^^ variable.other.sql
 SELECT 1;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.conversation
---^^^^^^ meta.statement.select.sql - meta.statement.conversation
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.move
+--^^^^^^ meta.statement.select.sql - meta.statement.move
 --      ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
@@ -30664,16 +30832,16 @@ REVOKE SELECT ON t TO u1, u2 CASCADE AS r;
 
 -- ROLLBACK ;
 ROLLBACK;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^ meta.block.sql meta.statement.rollback.sql
 --      ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- ROLLBACK TRAN ;
 ROLLBACK TRAN;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
 --           ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^ keyword.other.noun.sql
@@ -30681,8 +30849,8 @@ ROLLBACK TRAN;
 
 -- ROLLBACK TRANSACTION <tran name variable> ;
 ROLLBACK TRANSACTION @t;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
 --                     ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^^^^^^^^ keyword.other.noun.sql
@@ -30692,16 +30860,16 @@ ROLLBACK TRANSACTION @t;
 
 -- ROLLBACK TRANSACTION <savepoint name>
 ROLLBACK
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^ meta.block.sql meta.statement.rollback.sql
 --^^^^^^ keyword.other.verb.sql
     TRANSACTION
--- <- meta.statement.transaction.sql
---^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.rollback.sql
+--^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
 --  ^^^^^^^^^^^ keyword.other.noun.sql
     sp;
--- <- meta.statement.transaction.sql
---^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.rollback.sql
+--^^^^ meta.block.sql meta.statement.rollback.sql
 --    ^ - meta.statement
 --  ^^ meta.transaction-name.tsql
 --    ^ punctuation.terminator.statement.sql
@@ -30712,8 +30880,8 @@ ROLLBACK
 
 -- SAVE TRANSACTION <savepoint variable> ;
 SAVE TRANSACTION @sp ;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.statement.save.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.save.sql
 --                   ^ - meta.statement
 --^^ keyword.other.verb.sql
 --   ^^^^^^^^^^^ keyword.other.noun.sql
@@ -30723,16 +30891,16 @@ SAVE TRANSACTION @sp ;
 
 -- SAVE TRANSACTION <savepoint name>
 SAVE
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^ meta.statement.transaction.sql
+-- <- meta.statement.save.sql keyword.other.verb.sql
+--^^ meta.statement.save.sql
 --^^ keyword.other.verb.sql
     TRANSACTION
--- <- meta.statement.transaction.sql
---^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.statement.save.sql
+--^^^^^^^^^^^^^ meta.statement.save.sql
 --  ^^^^^^^^^^^ keyword.other.noun.sql
     sp;
--- <- meta.statement.transaction.sql
---^^^^ meta.statement.transaction.sql
+-- <- meta.statement.save.sql
+--^^^^ meta.statement.save.sql
 --    ^ - meta.statement
 --  ^^ meta.savepoint-name.sql
 --    ^ punctuation.terminator.statement.sql
@@ -31788,8 +31956,8 @@ IF (@@ERROR <> 0 OR @ReturnCode <> 0) GOTO QuitWithRollback
 
 -- COMMIT TRANSACTION
 COMMIT TRANSACTION
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.statement.conditional
---^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.statement.conditional
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.statement.conditional
+--^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql - meta.statement.conditional
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.noun.sql
 
@@ -31811,10 +31979,10 @@ QuitWithRollback:
     IF (@@TRANCOUNT > 0) ROLLBACK TRANSACTION
 -- <- - meta.statement
 --^^ - meta.statement
---  ^^^ meta.statement.conditional.if.sql - meta.statement.transaction - meta.group
---     ^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.transaction
---                      ^ meta.statement.conditional.if.sql - meta.statement.transaction - meta.group
---                       ^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.statement.conditional
+--  ^^^ meta.statement.conditional.if.sql - meta.statement.rollback - meta.group
+--     ^^^^^^^^^^^^^^^^^ meta.statement.conditional.if.sql meta.group.sql - meta.statement.rollback
+--                      ^ meta.statement.conditional.if.sql - meta.statement.rollback - meta.group
+--                       ^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.conditional
 --  ^^ keyword.control.conditional.if.sql
 --     ^ punctuation.section.group.begin.sql
 --      ^^ variable.language.sql punctuation.definition.variable.sql
@@ -36349,7 +36517,7 @@ SELECT * FROM t AS a (NOLOCK);
 -- SELECT <column name> , ... FROM <table name> (Service Broker verbs as column names)
 SELECT send, receive, move, get FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.send - meta.statement.receive - meta.statement.conversation - meta.statement.get
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.send - meta.statement.receive - meta.statement.conversation - meta.statement.move - meta.statement.get
 --     ^^^^ meta.column-name.sql
 --           ^^^^^^^ meta.column-name.sql
 --                    ^^^^ meta.column-name.sql

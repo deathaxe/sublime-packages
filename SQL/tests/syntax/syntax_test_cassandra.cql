@@ -921,12 +921,12 @@ BEGIN BATCH
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.cql
   INSERT INTO t (a, b) VALUES (1, 2);
--- <- meta.statement.batch.sql - meta.statement.insert
---^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.insert.sql - meta.group
---              ^^^^^^ meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                    ^^^^^^^^ meta.statement.batch.sql meta.statement.insert.sql - meta.group
---                            ^^^^^^ meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                                  ^ meta.statement.batch.sql - meta.group - meta.statement.insert
+-- <- meta.block.sql meta.statement.batch.sql - meta.statement.insert
+--^^^^^^^^^^^^^^ meta.block.sql meta.statement.insert.sql - meta.group - meta.statement.batch
+--              ^^^^^^ meta.block.sql meta.statement.insert.sql meta.group.sql
+--                    ^^^^^^^^ meta.block.sql meta.statement.insert.sql - meta.group
+--                            ^^^^^^ meta.block.sql meta.statement.insert.sql meta.group.sql
+--                                  ^ meta.block.sql - meta.statement - meta.group
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^ keyword.other.sql
 --            ^ meta.table-name.sql
@@ -943,9 +943,9 @@ BEGIN BATCH
 --                                 ^ punctuation.section.group.end.sql
 --                                  ^ punctuation.terminator.statement.sql
   UPDATE t SET b = 3 WHERE a = 1;
--- <- meta.statement.batch.sql - meta.statement.update
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.update.sql
---                              ^ meta.statement.batch.sql - meta.statement.update
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.update.sql
+--                              ^ meta.block.sql - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^ meta.table-name.sql
 --         ^^^ keyword.other.verb.sql
@@ -958,8 +958,8 @@ BEGIN BATCH
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.terminator.statement.sql
 APPLY BATCH;
--- <- meta.statement.batch.sql keyword.other.sql
---^^^^^^^^^ meta.statement.batch.sql
+-- <- meta.block.sql meta.statement.apply.sql keyword.other.sql
+--^^^^^^^^^ meta.block.sql meta.statement.apply.sql
 --         ^ - meta.statement
 --^^^ keyword.other.sql
 --    ^^^^^ keyword.other.cql
@@ -970,11 +970,12 @@ BEGIN UNLOGGED BATCH USING TIMESTAMP 1 INSERT INTO t (a) VALUES (1); APPLY BATCH
 -- <- meta.block.sql keyword.other.verb.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.insert
---                                     ^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql - meta.group
---                                                   ^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                                                      ^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql - meta.group
---                                                              ^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                                                                 ^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.group - meta.statement.insert
+--                                     ^^^^^^^^^^^^^^ meta.block.sql meta.statement.insert.sql - meta.group
+--                                                   ^^^ meta.block.sql meta.statement.insert.sql meta.group.sql
+--                                                      ^^^^^^^^ meta.block.sql meta.statement.insert.sql - meta.group
+--                                                              ^^^ meta.block.sql meta.statement.insert.sql meta.group.sql
+--                                                                 ^^ meta.block.sql - meta.group - meta.statement
+--                                                                   ^^^^^^^^^^^ meta.block.sql meta.statement.apply.sql - meta.group
 --                                                                              ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ storage.modifier.cql
@@ -1002,8 +1003,8 @@ BEGIN COUNTER BATCH UPDATE t SET c = c + 1 WHERE a = 1 APPLY BATCH;
 -- <- meta.block.sql keyword.other.verb.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
 --    ^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.update
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.update.sql
---                                                     ^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.update
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.update.sql
+--                                                     ^^^^^^^^^^^ meta.block.sql meta.statement.apply.sql - meta.statement.update
 --                                                                ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^ storage.modifier.cql
@@ -1029,8 +1030,8 @@ BEGIN BATCH DELETE FROM t WHERE a = 1 APPLY BATCH ;
 -- <- meta.block.sql keyword.other.verb.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
 --    ^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.delete
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.delete.sql
---                                    ^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.delete
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.delete.sql
+--                                    ^^^^^^^^^^^^ meta.block.sql meta.statement.apply.sql - meta.statement.delete
 --                                                ^ - meta.statement - meta.block
 --          ^^^^^^ keyword.other.verb.sql
 --                                    ^^^^^ keyword.other.sql
@@ -1049,9 +1050,9 @@ BATCH
 --^^^ meta.statement.batch.sql
 --^^^ keyword.other.cql
   DELETE FROM t WHERE a = 1;
--- <- meta.statement.batch.sql - meta.statement.delete
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.delete.sql
---                         ^ meta.statement.batch.sql - meta.statement.delete
+-- <- meta.block.sql meta.statement.batch.sql - meta.statement.delete
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.delete.sql - meta.statement.batch
+--                         ^ meta.block.sql - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^ keyword.other.sql
 --            ^ meta.table-name.sql
@@ -1061,12 +1062,12 @@ BATCH
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.terminator.statement.sql
 APPLY
--- <- meta.statement.batch.sql keyword.other.sql
---^^^ meta.statement.batch.sql
+-- <- meta.block.sql meta.statement.apply.sql keyword.other.sql
+--^^^ meta.block.sql meta.statement.apply.sql
 --^^^ keyword.other.sql
 BATCH;
--- <- meta.statement.batch.sql keyword.other.cql
---^^^ meta.statement.batch.sql
+-- <- meta.block.sql meta.statement.apply.sql keyword.other.cql
+--^^^ meta.block.sql meta.statement.apply.sql
 --   ^ - meta.statement
 --^^^ keyword.other.cql
 --   ^ punctuation.terminator.statement.sql
@@ -1076,11 +1077,12 @@ BEGIN BATCH INSERT INTO t (a) VALUES (1); APPLY;
 -- <- meta.block.sql keyword.other.verb.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
 --    ^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.insert
---          ^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql - meta.group
---                        ^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                           ^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql - meta.group
---                                   ^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                                      ^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.group - meta.statement.insert
+--          ^^^^^^^^^^^^^^ meta.block.sql meta.statement.insert.sql - meta.group
+--                        ^^^ meta.block.sql meta.statement.insert.sql meta.group.sql
+--                           ^^^^^^^^ meta.block.sql meta.statement.insert.sql - meta.group
+--                                   ^^^ meta.block.sql meta.statement.insert.sql meta.group.sql
+--                                      ^^ meta.block.sql - meta.group - meta.statement
+--                                        ^^^^^ meta.block.sql meta.statement.apply.sql - meta.group
 --                                             ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.cql
@@ -1102,7 +1104,9 @@ BEGIN BATCH INSERT INTO t (a) VALUES (1); APPLY;
 BEGIN BATCH a APPLY BATCH; SELECT 1;
 -- <- meta.block.sql keyword.other.verb.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
---    ^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql
+--    ^^^^^^ meta.block.sql meta.statement.batch.sql
+--          ^^ meta.block.sql - meta.statement
+--            ^^^^^^^^^^^ meta.block.sql meta.statement.apply.sql
 --                       ^^ - meta.statement
 --                         ^^^^^^^^ meta.statement.select.sql
 --                                 ^ - meta.statement
@@ -1115,6 +1119,44 @@ BEGIN BATCH a APPLY BATCH; SELECT 1;
 --                         ^^^^^^ keyword.other.verb.sql
 --                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- <batch statement> : BEGIN BATCH, the modification statements and APPLY BATCH are
+-- statements of their own
+BEGIN BATCH USING TIMESTAMP 1
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql
+  DELETE FROM t WHERE k = 1;
+-- <- meta.block.sql meta.statement.batch.sql - meta.statement.delete
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.delete.sql - meta.statement.batch
+--                         ^ meta.block.sql - meta.statement
+APPLY BATCH ;
+-- <- meta.block.sql meta.statement.apply.sql
+--^^^^^^^^^^ meta.block.sql meta.statement.apply.sql
+--          ^ - meta.statement - meta.block
+
+-- <transaction statement> : BEGIN TRANSACTION, the statements and COMMIT TRANSACTION are
+-- statements of their own
+BEGIN TRANSACTION
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+  SELECT * FROM t WHERE k = 1;
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.statement.transaction
+--                           ^ meta.block.sql - meta.statement
+COMMIT TRANSACTION ;
+-- <- meta.block.sql meta.statement.commit.sql
+--^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
+--                 ^ - meta.statement - meta.block
+
+-- <batch statement> : a comment behind APPLY BATCH is not part of the statement
+BEGIN BATCH APPLY BATCH /* c */ ;
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.apply
+--          ^^^^^^^^^^^^ meta.block.sql meta.statement.apply.sql - meta.statement.batch
+--                      ^^^^^^^^^ - meta.statement - meta.block
 
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
@@ -1129,12 +1171,12 @@ BEGIN TRANSACTION
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
   LET row1 = (SELECT balance, status FROM accounts WHERE id = ?);
--- <- meta.statement.transaction.sql - meta.statement.declare
---^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.declare.sql - meta.group
---           ^ meta.statement.transaction.sql meta.statement.declare.sql meta.group.sql - meta.statement.select
---            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.declare.sql meta.group.sql meta.statement.select.sql
---                                                             ^ meta.statement.transaction.sql meta.statement.declare.sql meta.group.sql - meta.statement.select
---                                                              ^ meta.statement.transaction.sql - meta.statement.declare - meta.group
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^ meta.block.sql meta.statement.declare.sql - meta.group
+--           ^ meta.block.sql meta.statement.declare.sql meta.group.sql - meta.statement.select
+--            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.declare.sql meta.group.sql meta.statement.select.sql
+--                                                             ^ meta.block.sql meta.statement.declare.sql meta.group.sql - meta.statement.select
+--                                                              ^ meta.block.sql - meta.group - meta.statement
 --^^^ keyword.declaration.sql
 --    ^^^^ variable.other.sql
 --         ^ keyword.operator.assignment.sql
@@ -1152,9 +1194,9 @@ BEGIN TRANSACTION
 --                                                             ^ punctuation.section.group.end.sql
 --                                                              ^ punctuation.terminator.statement.sql
   SELECT row1.balance, row1.status;
--- <- meta.statement.transaction.sql - meta.statement.select
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.select.sql - meta.statement.declare
---                                ^ meta.statement.transaction.sql - meta.statement.select - meta.statement.declare
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.statement.declare
+--                                ^ meta.block.sql - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^ meta.table-name.sql
 --           ^ punctuation.accessor.dot.sql
@@ -1165,8 +1207,8 @@ BEGIN TRANSACTION
 --                          ^^^^^^ meta.column-name.sql
 --                                ^ punctuation.terminator.statement.sql
   IF row1.balance >= 100 AND row1.status IS NOT NULL THEN
--- <- meta.statement.transaction.sql - meta.statement.conditional.if
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.conditional.if.sql
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conditional.if.sql
 --^^ keyword.control.conditional.if.sql
 --   ^^^^ meta.table-name.sql
 --       ^ punctuation.accessor.dot.sql
@@ -1182,10 +1224,10 @@ BEGIN TRANSACTION
 --                                              ^^^^ constant.language.null.sql
 --                                                   ^^^^ keyword.control.conditional.then.sql
     UPDATE accounts SET balance = balance - 100 WHERE id = ?;
--- <- meta.statement.transaction.sql - meta.statement.update
---^^ meta.statement.transaction.sql - meta.statement.update
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.update.sql
---                                                          ^ meta.statement.transaction.sql - meta.statement.update
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.update.sql
+--                                                          ^ meta.block.sql - meta.statement
 --  ^^^^^^ keyword.other.verb.sql
 --         ^^^^^^^^ meta.table-name.sql
 --                  ^^^ keyword.other.verb.sql
@@ -1200,10 +1242,10 @@ BEGIN TRANSACTION
 --                                                         ^ variable.parameter.sql
 --                                                          ^ punctuation.terminator.statement.sql
   ELSE IF row1.balance < 0 THEN
--- <- meta.statement.transaction.sql - meta.statement.conditional.else
---^^^^ meta.statement.transaction.sql meta.statement.conditional.else.sql
---    ^ meta.statement.transaction.sql - meta.statement.conditional.else - meta.statement.conditional.if
---     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.conditional.if.sql
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql meta.statement.conditional.else.sql
+--    ^ meta.block.sql - meta.statement
+--     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conditional.if.sql
 --^^^^ keyword.control.conditional.else.sql
 --     ^^ keyword.control.conditional.if.sql
 --        ^^^^ meta.table-name.sql
@@ -1213,10 +1255,10 @@ BEGIN TRANSACTION
 --                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^^^^ keyword.control.conditional.then.sql
     DELETE FROM accounts WHERE id = ?;
--- <- meta.statement.transaction.sql - meta.statement.delete
---^^ meta.statement.transaction.sql - meta.statement.delete
---  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.delete.sql
---                                   ^ meta.statement.transaction.sql - meta.statement.delete
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.delete.sql
+--                                   ^ meta.block.sql - meta.statement
 --  ^^^^^^ keyword.other.verb.sql
 --         ^^^^ keyword.other.sql
 --              ^^^^^^^^ meta.table-name.sql
@@ -1226,17 +1268,17 @@ BEGIN TRANSACTION
 --                                  ^ variable.parameter.sql
 --                                   ^ punctuation.terminator.statement.sql
   ELSE
--- <- meta.statement.transaction.sql - meta.statement.conditional.else
---^^^^ meta.statement.transaction.sql meta.statement.conditional.else.sql
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql meta.statement.conditional.else.sql
 --^^^^ keyword.control.conditional.else.sql
     INSERT INTO accounts (id) VALUES (?);
--- <- meta.statement.transaction.sql - meta.statement.insert
---^^ meta.statement.transaction.sql - meta.statement.insert
---  ^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.insert.sql - meta.group
---                       ^^^^ meta.statement.transaction.sql meta.statement.insert.sql meta.group.sql
---                           ^^^^^^^^ meta.statement.transaction.sql meta.statement.insert.sql - meta.group
---                                   ^^^ meta.statement.transaction.sql meta.statement.insert.sql meta.group.sql
---                                      ^ meta.statement.transaction.sql - meta.statement.insert - meta.group
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.insert.sql - meta.group
+--                       ^^^^ meta.block.sql meta.statement.insert.sql meta.group.sql
+--                           ^^^^^^^^ meta.block.sql meta.statement.insert.sql - meta.group
+--                                   ^^^ meta.block.sql meta.statement.insert.sql meta.group.sql
+--                                      ^ meta.block.sql - meta.group - meta.statement
 --  ^^^^^^ keyword.other.verb.sql
 --         ^^^^ keyword.other.sql
 --              ^^^^^^^^ meta.table-name.sql
@@ -1249,14 +1291,14 @@ BEGIN TRANSACTION
 --                                     ^ punctuation.section.group.end.sql
 --                                      ^ punctuation.terminator.statement.sql
   END IF
--- <- meta.statement.transaction.sql
---^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql - meta.statement
+--^^^^^^ meta.block.sql - meta.statement
 --^^^ keyword.control.conditional.endif.sql
 --    ^^ keyword.control.conditional.endif.sql
   UPDATE accounts SET balance = 0 WHERE id = ?;
--- <- meta.statement.transaction.sql - meta.statement.update
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.update.sql
---                                            ^ meta.statement.transaction.sql - meta.statement.update
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.update.sql
+--                                            ^ meta.block.sql - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^^^^^ meta.table-name.sql
 --                ^^^ keyword.other.verb.sql
@@ -1269,8 +1311,8 @@ BEGIN TRANSACTION
 --                                           ^ variable.parameter.sql
 --                                            ^ punctuation.terminator.statement.sql
 COMMIT TRANSACTION;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --                ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.noun.sql
@@ -1297,9 +1339,9 @@ TRANSACTION
 --^^^^^^^^^ meta.statement.transaction.sql - meta.statement.batch
 --^^^^^^^^^ keyword.other.noun.sql
   SELECT * FROM t WHERE k = 1;
--- <- meta.statement.transaction.sql - meta.statement.select
---^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.select.sql - meta.statement.batch
---                           ^ meta.statement.transaction.sql - meta.statement.select - meta.statement.batch
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql - meta.statement.batch
+--                           ^ meta.block.sql - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^ constant.other.wildcard.asterisk.sql
 --         ^^^^ keyword.other.sql
@@ -1310,12 +1352,12 @@ TRANSACTION
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                           ^ punctuation.terminator.statement.sql
 COMMIT
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^ meta.block.sql meta.statement.commit.sql
 --^^^^ keyword.other.verb.sql
 TRANSACTION;
--- <- meta.statement.transaction.sql keyword.other.noun.sql
---^^^^^^^^^ meta.statement.transaction.sql - meta.statement.batch
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.noun.sql
+--^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --         ^ - meta.statement
 --^^^^^^^^^ keyword.other.noun.sql
 --         ^ punctuation.terminator.statement.sql
@@ -1328,9 +1370,9 @@ BEGIN TRANSACTION
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
   UPDATE t SET v = 1 WHERE k = 1;
--- <- meta.statement.transaction.sql - meta.statement.update
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.update.sql
---                              ^ meta.statement.transaction.sql - meta.statement.update
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.update.sql
+--                              ^ meta.block.sql - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^ meta.table-name.sql
 --         ^^^ keyword.other.verb.sql
@@ -1343,8 +1385,8 @@ BEGIN TRANSACTION
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.terminator.statement.sql
 COMMIT;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^ meta.block.sql meta.statement.commit.sql
 --    ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --    ^ punctuation.terminator.statement.sql
@@ -1366,9 +1408,9 @@ BEGIN TRANSACTION
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
   UPDATE t SET v = 1 WHERE k = 1;
--- <- meta.statement.transaction.sql - meta.statement.update
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.statement.update.sql
---                              ^ meta.statement.transaction.sql - meta.statement.update
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.update.sql
+--                              ^ meta.block.sql - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^ meta.table-name.sql
 --         ^^^ keyword.other.verb.sql
@@ -1381,9 +1423,8 @@ BEGIN TRANSACTION
 --                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^ punctuation.terminator.statement.sql
 COMMIT TRANSACTION
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
---                ^ - meta.statement
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.noun.sql
 SELECT * FROM t;
@@ -1408,8 +1449,8 @@ UNLOGGED BATCH
 --       ^^^^^ keyword.other.cql
   DELETE FROM t WHERE k = 1;
 -- <- meta.block.sql meta.statement.batch.sql - meta.statement.delete
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.delete.sql
---                         ^ meta.block.sql meta.statement.batch.sql - meta.statement.delete
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.delete.sql
+--                         ^ meta.block.sql - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^ keyword.other.sql
 --            ^ meta.table-name.sql
@@ -1419,8 +1460,8 @@ UNLOGGED BATCH
 --                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                         ^ punctuation.terminator.statement.sql
 APPLY BATCH;
--- <- meta.block.sql meta.statement.batch.sql keyword.other.sql
---^^^^^^^^^ meta.block.sql meta.statement.batch.sql
+-- <- meta.block.sql meta.statement.apply.sql keyword.other.sql
+--^^^^^^^^^ meta.block.sql meta.statement.apply.sql
 --         ^ - meta.statement - meta.block
 --^^^ keyword.other.sql
 --    ^^^^^ keyword.other.cql
@@ -1430,7 +1471,8 @@ APPLY BATCH;
 BEGIN TRANSACTION COMMIT TRANSACTION/* c */ ;
 -- <- meta.block.sql keyword.other.verb.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
---    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--    ^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--                ^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --                                  ^^^^^^^^^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
@@ -1440,6 +1482,17 @@ BEGIN TRANSACTION COMMIT TRANSACTION/* c */ ;
 --                                     ^ comment.block.sql
 --                                       ^^ comment.block.sql punctuation.definition.comment.end.sql
 --                                          ^ punctuation.terminator.statement.sql
+
+-- <begin transaction statement> followed by a comment
+BEGIN TRANSACTION /* c */
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--                ^^^^^^^ meta.block.sql - meta.statement
+COMMIT TRANSACTION;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
+--                ^ - meta.statement - meta.block
 
 -- ----------------------------------------------------------------------------
 -- CONNECT statements

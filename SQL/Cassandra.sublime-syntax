@@ -226,22 +226,23 @@ contexts:
     - include: immediately-pop
 
   cql-inside-batch-statement:
-    # see <batch statement>; the modification statements are terminated inside
+    # see <batch statement>; the modification statements are terminated inside, APPLY BATCH
+    # ends the block
+    - meta_content_scope: meta.block.sql
     - match: \b(?i:apply)\b
       scope: keyword.other.sql
-      push: cql-batch-end
-    - include: cql-update-parameter-clauses
+      set:
+        - cql-apply-meta
+        - pop-before-next-token
+        - cql-maybe-batch-keyword
     - include: statement-terminators
     - match: (?=\S)
       push: cql-batch-statement-list-item
 
-  cql-batch-end:
-    # see <batch statement>: APPLY BATCH (ends the batch statement)
-    - match: \b(?i:batch)\b
-      scope: keyword.other.cql
-      pop: 2
-    - match: (?=\S)
-      pop: 2
+  cql-apply-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.block.sql meta.statement.apply.sql
+    - include: immediately-pop
 
   cql-batch-statement-list-item:
     # a modification statement of a batch
@@ -253,9 +254,17 @@ contexts:
     # see <batch statement>: [ UNLOGGED | COUNTER ] BATCH
     - match: \b(?i:counter|unlogged)\b
       scope: storage.modifier.cql
+    - include: cql-maybe-batch-keyword
+
+  cql-maybe-batch-keyword:
     - match: \b(?i:batch)\b
       scope: keyword.other.cql
       pop: 1
+    - include: else-pop
+
+  cql-maybe-batch-using-clause:
+    # see <batch statement>: [ USING <update parameter> [ AND <update parameter> ... ] ]
+    - include: cql-update-parameter-clauses
     - include: else-pop
 
 ###[ DML COPY STATEMENTS ]#####################################################
@@ -291,21 +300,18 @@ contexts:
 ###[ DML TRANSACTION STATEMENTS ]##############################################
 
   cql-inside-transaction-statement:
-    # see <transaction statement>; the statements inside are terminated
+    # see <transaction statement>; the statements inside are terminated, COMMIT TRANSACTION
+    # ends the block
+    - meta_content_scope: meta.block.sql
     - match: \b(?i:commit)\b
       scope: keyword.other.verb.sql
-      push: cql-transaction-end
+      set:
+        - commit-meta
+        - pop-before-next-token
+        - maybe-transaction-work
     - include: statement-terminators
     - match: (?=\S)
       push: cql-transaction-statement-list-item
-
-  cql-transaction-end:
-    # see <transaction statement>: COMMIT TRANSACTION (ends the transaction statement)
-    - match: \b(?i:transaction)\b
-      scope: keyword.other.noun.sql
-      pop: 2
-    - match: (?=\S)
-      pop: 2
 
   cql-transaction-statement-list-item:
     # a statement of a transaction (ELSE and END IF follow the statements of a branch)
@@ -329,6 +335,13 @@ contexts:
     - include: pop-before-statement-end
     - include: assignment-operators
     - include: expressions
+
+  cql-transaction-meta:
+    # (meta.block of the whole transaction lies below; not over TRANSACTION, whose rule
+    # scope names both in order)
+    - meta_include_prototype: false
+    - meta_content_scope: meta.statement.transaction.sql
+    - include: immediately-pop
 
 ###[ DDL DROP FUNCTION STATEMENTS ]############################################
 
@@ -634,11 +647,11 @@ contexts:
     # <row reference> ::= <variable name> [ . <column name> ]
     # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/transactions.adoc
     - match: \b(?i:transaction)\b
-      scope: keyword.other.noun.sql
+      scope: meta.block.sql meta.statement.transaction.sql keyword.other.noun.sql
       set:
-        - block-meta
-        - transaction-meta
         - cql-inside-transaction-statement
+        - cql-transaction-meta
+        - pop-before-next-token
 
   begin-block-body:
     # (CQL has no compound statements: BEGIN begins a batch)
@@ -649,10 +662,9 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
     - match: (?=\S)
       set:
-        - block-meta
-        - cql-batch-meta
-        - pop-before-next-token
         - cql-inside-batch-statement
+        - cql-batch-meta
+        - cql-maybe-batch-using-clause
         - cql-maybe-batch-type
 
 ###[ DESCRIBE STATEMENTS ]#####################################################

@@ -3778,12 +3778,28 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/commit.html
     - meta_prepend: true
     - match: \b(?i:begin)\b
-      scope: keyword.other.verb.sql
-      set:
-        - block-meta
-        - transaction-meta
-        - pop-before-next-token
-        - maybe-transaction-work
+      scope: meta.block.sql keyword.other.verb.sql
+      set: mysql-maybe-begin-work-keyword
+
+  maybe-transaction-characteristics:
+    # <start transaction statement> ::= START TRANSACTION [ <transaction characteristic> [ , ... ] ]
+    # <transaction characteristic> ::= WITH CONSISTENT SNAPSHOT | READ WRITE | READ ONLY
+    # https://dev.mysql.com/doc/refman/26.10/en/commit.html
+    # (WITH and another name on the same line begin a common table expression)
+    - meta_prepend: true
+    - match: \b(?i:with)\b(?!\s+(?!(?i:consistent)\b){{identifier_begin}})
+      scope: keyword.other.sql
+      push:
+        - with-clause-meta
+        - mysql-inside-transaction-mode-with-clause
+
+  mysql-inside-transaction-mode-with-clause:
+    - match: \b(?i:consistent)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:snapshot)\b
+      scope: storage.modifier.mysql
+      pop: 1
+    - include: else-pop
 
   maybe-transaction-chain:
     # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ] [ [ NO ] RELEASE ]
@@ -3802,23 +3818,13 @@ contexts:
       scope: keyword.other.sql
       pop: 1
 
-  maybe-transaction-characteristics:
-    # <start transaction statement> ::= START TRANSACTION [ <transaction characteristic> [ , ... ] ]
-    # <transaction characteristic> ::= WITH CONSISTENT SNAPSHOT | READ WRITE | READ ONLY
-    # https://dev.mysql.com/doc/refman/26.10/en/commit.html
-    - meta_prepend: true
-    - match: \b(?i:with)\b
-      scope: keyword.other.sql
-      push:
-        - with-clause-meta
-        - mysql-inside-transaction-mode-with-clause
-
-  mysql-inside-transaction-mode-with-clause:
-    - match: \b(?i:consistent)\b
-      scope: storage.modifier.mysql
-    - match: \b(?i:snapshot)\b
-      scope: storage.modifier.mysql
-      pop: 1
+  mysql-maybe-begin-work-keyword:
+    - meta_content_scope: meta.block.sql
+    - match: \b{{transaction_work_keywords}}\b
+      scope: keyword.other.noun.sql
+      set:
+        - transaction-meta
+        - pop-before-next-token
     - include: else-pop
 
   mysql-xa-statement:
@@ -3829,6 +3835,13 @@ contexts:
     # <gtrid>, <bqual> ::= <string literal>
     # <format id> ::= <unsigned integer>
     # https://dev.mysql.com/doc/refman/26.10/en/xa-statements.html
+    # (the actions beginning or ending a transaction, on the same line)
+    - match: \b(?i:xa)\b(?=\s+(?i:begin|commit|end|rollback|start)\b)
+      scope: keyword.other.verb.sql
+      set:
+        - mysql-xa-block-meta
+        - mysql-inside-xa-statement
+        - mysql-maybe-xa-action
     - match: \b(?i:xa)\b
       scope: keyword.other.verb.sql
       set:
@@ -3836,19 +3849,25 @@ contexts:
         - mysql-maybe-xa-action
 
   mysql-inside-xa-statement:
-    # see <xa statement>
-    - meta_scope: meta.statement.transaction.sql
+    # see <xa statement>; anything but its arguments begins the next statement
+    - meta_scope: meta.statement.xa.sql
     - match: \b(?i:convert|for|join|migrate|one|phase|resume|suspend|xid)\b
       scope: storage.modifier.mysql
     - include: comma-separators
     - include: pop-before-statement-end
     - include: literals-and-variables
+    - include: else-pop
 
   mysql-maybe-xa-action:
     - match: \b(?i:begin|commit|end|prepare|recover|rollback|start)\b
       scope: keyword.other.verb.sql
       pop: 1
     - include: else-pop
+
+  mysql-xa-block-meta:
+    # below mysql-inside-xa-statement, which is used without a block, too
+    - meta_scope: meta.block.sql
+    - include: immediately-pop
 
 ###[ EXPRESSIONS ]#############################################################
 

@@ -7197,7 +7197,6 @@ contexts:
     # see <begin transaction statement>, <begin distributed transaction statement>
     - match: (?=\b(?i:distributed|tran(?:saction)?)\b)
       set:
-        - block-meta
         - transaction-meta
         - tsql-maybe-transaction-with-clause
         - tsql-maybe-transaction-name
@@ -7213,7 +7212,6 @@ contexts:
     - match: \b(?i:dialog)\b
       scope: keyword.other.noun.sql
       set:
-        - block-meta
         - tsql-conversation-meta
         - tsql-inside-begin-dialog-statement
         - tsql-maybe-conversation-statement-keyword
@@ -7223,7 +7221,6 @@ contexts:
     - match: \b(?i:conversation)\b
       scope: keyword.other.noun.sql
       set:
-        - block-meta
         - tsql-conversation-meta
         - tsql-inside-conversation-timer-statement
         - tsql-maybe-timeout-keyword
@@ -7642,6 +7639,11 @@ contexts:
 
 ###[ SERVICE BROKER STATEMENTS ]###############################################
 
+  tsql-conversation-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.block.sql meta.statement.conversation.sql
+    - include: immediately-pop
+
   tsql-inside-begin-dialog-statement:
     # see <begin dialog statement>
     - match: \b(?i:from|on)\b
@@ -7651,6 +7653,7 @@ contexts:
       scope: keyword.other.noun.sql
       push: tsql-maybe-broker-service-name
     - include: tsql-conversation-with-clauses
+    - include: tsql-pop-before-next-line-statement
     - include: pop-before-statement-end
     - include: expressions
 
@@ -7664,6 +7667,7 @@ contexts:
   tsql-inside-conversation-timer-statement:
     # <conversation timer statement> ::= <begin conversation timer statement>
     # see <begin conversation timer statement>: TIMEOUT = <timeout>
+    - include: tsql-pop-before-next-line-statement
     - include: pop-before-statement-end
     - include: expressions
 
@@ -7726,27 +7730,21 @@ contexts:
       captures:
         1: keyword.other.verb.sql
         2: keyword.other.noun.sql
-      set:
-        - tsql-conversation-meta
-        - tsql-inside-end-conversation-statement
+      set: tsql-inside-end-conversation-statement
     # <move conversation statement> ::= MOVE CONVERSATION <conversation handle>
     #   TO <conversation group id>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/move-conversation-transact-sql
     - match: \b(?i:move)\b
       scope: keyword.other.verb.sql
       set:
-        - tsql-conversation-meta
         - tsql-inside-move-conversation-statement
         - tsql-maybe-conversation-statement-keyword
 
-  tsql-conversation-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.conversation.sql
-    - include: immediately-pop
-
   tsql-inside-end-conversation-statement:
     # see <end conversation statement>
+    - meta_scope: meta.block.sql meta.statement.end.sql
     - include: tsql-conversation-with-clauses
+    - include: tsql-pop-before-next-line-statement
     - include: pop-before-statement-end
     - include: expressions
 
@@ -7775,7 +7773,9 @@ contexts:
 
   tsql-inside-move-conversation-statement:
     # see <move conversation statement>
+    - meta_scope: meta.statement.move.sql
     - include: tsql-to-keywords
+    - include: tsql-pop-before-next-line-statement
     - include: pop-before-statement-end
     - include: expressions
 
@@ -7911,10 +7911,18 @@ contexts:
     - match: \b(?i:save)\b
       scope: keyword.other.verb.sql
       set:
-        - transaction-meta
+        - tsql-save-meta
         - pop-before-next-token
         - expect-savepoint-name
         - tsql-maybe-transaction-keyword
+
+  maybe-transaction-characteristics:
+    # <set transaction isolation level statement> ::= SET TRANSACTION ISOLATION LEVEL
+    #   { READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SNAPSHOT | SERIALIZABLE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:snapshot)\b
+      scope: constant.language.transaction.tsql
 
   maybe-transaction-chain:
     # <commit transaction statement> ::= COMMIT [ { TRAN | TRANSACTION }
@@ -7937,6 +7945,7 @@ contexts:
     - include: comments
     - include: pop-before-statement-end
     - include: pop-before-reserved-word
+    - include: tsql-pop-before-next-line-statement
     # a label definition on the next line
     - match: (?={{simple_identifier}}:(?!:))
       pop: 1
@@ -7957,7 +7966,8 @@ contexts:
     - include: else-pop
 
   tsql-transaction-with-clause:
-    - match: \b(?i:with)\b
+    # (WITH and another name on the same line begin a common table expression)
+    - match: \b(?i:with)\b(?!\s+(?!(?i:mark)\b){{identifier_begin}})
       scope: keyword.other.sql
       set:
         - with-clause-meta
@@ -7975,14 +7985,6 @@ contexts:
     - include: tsql-with-group
     - include: else-pop
 
-  maybe-transaction-characteristics:
-    # <set transaction isolation level statement> ::= SET TRANSACTION ISOLATION LEVEL
-    #   { READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SNAPSHOT | SERIALIZABLE }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:snapshot)\b
-      scope: constant.language.transaction.tsql
-
   tsql-maybe-transaction-keyword:
     - match: \b(?i:distributed)\b
       scope: storage.modifier.tsql
@@ -7990,6 +7992,11 @@ contexts:
       scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
+
+  tsql-save-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.save.sql
+    - include: immediately-pop
 
 ###[ TRIGGER STATEMENTS ]######################################################
 
@@ -9729,6 +9736,11 @@ contexts:
 
   tsql-pop-before-go:
     - match: (?=^\s*(?i:go)\b)
+      pop: 1
+
+  tsql-pop-before-next-line-statement:
+    # statements beginning a line with a verb which the statement ends do not know
+    - match: (?=^\s*(?i:add|close|deallocate|get|move|open|receive|send)\b)
       pop: 1
 
   tsql-pop-before-options-end:

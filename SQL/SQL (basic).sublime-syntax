@@ -4069,7 +4069,6 @@ contexts:
     - match: \b{{transaction_work_keywords}}\b(?!\s*:)
       scope: keyword.other.noun.sql
       set:
-        - block-meta
         - transaction-meta
         - maybe-transaction-characteristics
     - include: begin-block-body
@@ -4105,12 +4104,6 @@ contexts:
     - include: control-statement
     - include: statement
     - include: expressions
-
-  block-meta:
-    # for the statements BEGIN begins, which stack their own meta on top
-    - meta_include_prototype: false
-    - meta_scope: meta.block.sql
-    - include: immediately-pop
 
   maybe-after-atomic-keyword:
     # hook for the options of dialect atomic blocks
@@ -4908,25 +4901,25 @@ contexts:
     # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#start-transaction-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#commit-statement
+    # (meta.statement covers a single statement, never the statements of a transaction;
+    # meta.block marks those beginning or ending one; as after BEGIN, meta.statement of a
+    # beginning one starts at the next word)
     - match: \b(?i:start)\b
-      scope: keyword.other.verb.sql
-      set:
-        - transaction-meta
-        - maybe-transaction-characteristics
-        - maybe-start-transaction-keyword
+      scope: meta.block.sql keyword.other.verb.sql
+      set: maybe-start-transaction-keyword
     - match: \b{{commit_keywords}}\b
       scope: keyword.other.verb.sql
       set:
-        - transaction-meta
+        - commit-meta
         - pop-before-next-token
         - maybe-transaction-chain
         - maybe-transaction-work
     # <rollback statement> ::= ROLLBACK [ WORK ] [ AND [ NO ] CHAIN ] [ <savepoint clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#rollback-statement
-    - match: \b(?i:rollback)\b
+    - match: \b{{rollback_keywords}}\b
       scope: keyword.other.verb.sql
       set:
-        - transaction-meta
+        - rollback-meta
         - pop-before-next-token
         - maybe-to-savepoint
         - maybe-transaction-chain
@@ -4938,22 +4931,74 @@ contexts:
     - match: \b(?i:savepoint)\b
       scope: keyword.other.verb.sql
       set:
-        - transaction-meta
+        - savepoint-meta
         - pop-before-next-token
         - expect-savepoint-name
     - match: \b(?i:release)\b
       scope: keyword.other.verb.sql
       set:
-        - transaction-meta
+        - release-meta
         - pop-before-next-token
         - expect-savepoint-name
         - maybe-savepoint-keyword
 
+  commit-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.block.sql meta.statement.commit.sql
+    - include: immediately-pop
+
   maybe-start-transaction-keyword:
+    - meta_content_scope: meta.block.sql
     - match: \b(?i:transaction)\b
       scope: keyword.other.noun.sql
+      set:
+        - transaction-meta
+        - maybe-transaction-characteristics
+    - include: else-pop
+
+  maybe-transaction-characteristics:
+    # <transaction characteristics> ::= [ <transaction mode> [ { , <transaction mode> }... ] ]
+    # <transaction mode> ::= <isolation level> | <transaction access mode> | <diagnostics size>
+    # <isolation level> ::= ISOLATION LEVEL <level of isolation>
+    # <level of isolation> ::= READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SERIALIZABLE
+    # <transaction access mode> ::= READ ONLY | READ WRITE
+    # <diagnostics size> ::= DIAGNOSTICS SIZE <number of conditions>
+    # <number of conditions> ::= <simple value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-characteristics
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-mode
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#isolation-level
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#level-of-isolation
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-access-mode
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#diagnostics-size
+    - match: \b(?i:isolation)\b
+      scope: variable.parameter.sql
+      push: maybe-isolation-level-keyword
+    # (no further word belongs to SERIALIZABLE, e.g. READ ONLY is the next mode)
+    - match: \b(?i:serializable)\b
+      scope: constant.language.transaction.sql
+    - match: \b(?i:diagnostics|read|repeatable)\b
+      scope: constant.language.transaction.sql
+      push: maybe-transaction-mode-keyword
+    - include: comma-separators
+    - include: numbers
+    - include: else-pop
+
+  maybe-isolation-level-keyword:
+    - match: \b(?i:level)\b
+      scope: variable.parameter.sql
       pop: 1
     - include: else-pop
+
+  maybe-transaction-mode-keyword:
+    - match: \b(?i:committed|only|read|size|uncommitted|write)\b
+      scope: constant.language.transaction.sql
+      pop: 1
+    - include: else-pop
+
+  transaction-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.block.sql meta.statement.transaction.sql
+    - include: immediately-pop
 
   maybe-to-savepoint:
     # <savepoint clause> ::= TO SAVEPOINT <savepoint name>
@@ -5003,54 +5048,25 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-transaction-characteristics:
-    # <transaction characteristics> ::= [ <transaction mode> [ { , <transaction mode> }... ] ]
-    # <transaction mode> ::= <isolation level> | <transaction access mode> | <diagnostics size>
-    # <isolation level> ::= ISOLATION LEVEL <level of isolation>
-    # <level of isolation> ::= READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SERIALIZABLE
-    # <transaction access mode> ::= READ ONLY | READ WRITE
-    # <diagnostics size> ::= DIAGNOSTICS SIZE <number of conditions>
-    # <number of conditions> ::= <simple value specification>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-characteristics
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-mode
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#isolation-level
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#level-of-isolation
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#transaction-access-mode
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#diagnostics-size
-    - match: \b(?i:isolation)\b
-      scope: variable.parameter.sql
-      push: maybe-isolation-level-keyword
-    # (no further word belongs to SERIALIZABLE, e.g. READ ONLY is the next mode)
-    - match: \b(?i:serializable)\b
-      scope: constant.language.transaction.sql
-    - match: \b(?i:diagnostics|read|repeatable)\b
-      scope: constant.language.transaction.sql
-      push: maybe-transaction-mode-keyword
-    - include: comma-separators
-    - include: numbers
-    - include: else-pop
-
-  maybe-isolation-level-keyword:
-    - match: \b(?i:level)\b
-      scope: variable.parameter.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-transaction-mode-keyword:
-    - match: \b(?i:committed|only|read|size|uncommitted|write)\b
-      scope: constant.language.transaction.sql
-      pop: 1
-    - include: else-pop
-
   maybe-transaction-work:
     - match: \b{{transaction_work_keywords}}\b
       scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
-  transaction-meta:
+  release-meta:
     - meta_include_prototype: false
-    - meta_scope: meta.statement.transaction.sql
+    - meta_scope: meta.statement.release.sql
+    - include: immediately-pop
+
+  rollback-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.block.sql meta.statement.rollback.sql
+    - include: immediately-pop
+
+  savepoint-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.savepoint.sql
     - include: immediately-pop
 
 ###[ USE STATEMENTS ]##########################################################
@@ -12180,6 +12196,7 @@ variables:
   # what follows an <ending label> (the terminator)
   ending_label_end: ;
   commit_keywords: (?i:commit)
+  rollback_keywords: (?i:rollback)
   fetch_keywords: (?i:fetch)
   fetch_orientations: |-
     (?xi: absolute | first | last | next | prior | relative )

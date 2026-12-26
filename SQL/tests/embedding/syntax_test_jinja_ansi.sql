@@ -1300,9 +1300,9 @@ MERGE /* c */ INTO /* c */ {{ t }} /* c */ USING /* c */ {{ s }} ON a = b WHEN N
 
 -- RELEASE SAVEPOINT <placeholder>; (comments before names)
 RELEASE /* c */ SAVEPOINT /* c */ {{ sp1 }};
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.interpolation
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.interpolation
---                                ^^^^^^^^^ meta.statement.transaction.sql meta.interpolation.test
+-- <- meta.statement.release.sql keyword.other.verb.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.release.sql - meta.interpolation
+--                                ^^^^^^^^^ meta.statement.release.sql meta.interpolation.test
 --                                         ^ - meta.statement - meta.interpolation
 --                                ^^^^^^^^^ meta.savepoint-name.sql
 --                                         ^ punctuation.terminator.statement.sql

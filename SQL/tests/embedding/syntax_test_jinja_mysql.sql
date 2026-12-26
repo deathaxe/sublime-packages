@@ -1326,9 +1326,9 @@ REPLACE LOW_PRIORITY INTO t SET /* c */ {{ a }} = 1;
 
 -- ROLLBACK TO <placeholder>; (comments before names)
 ROLLBACK TO /* c */ {{ sp1 }};
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.interpolation
--- ^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.interpolation
---                  ^^^^^^^^^ meta.statement.transaction.sql meta.interpolation.test
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql - meta.interpolation
+-- ^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.interpolation
+--                  ^^^^^^^^^ meta.block.sql meta.statement.rollback.sql meta.interpolation.test
 --                           ^ - meta.statement - meta.interpolation
 --                  ^^^^^^^^^ meta.savepoint-name.sql
 --                           ^ punctuation.terminator.statement.sql

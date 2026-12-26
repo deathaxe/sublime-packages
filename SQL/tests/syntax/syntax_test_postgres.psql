@@ -154,8 +154,8 @@ SELECT s.f(1), d . s . f (1), "s"."f"(1) FROM t;
 
 -- ABORT [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
 ABORT TRANSACTION AND NO CHAIN;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
 --                            ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
@@ -4986,16 +4986,17 @@ ASSERT;
 
 -- <begin statement> ::= BEGIN
 BEGIN;
--- <- meta.block.sql meta.statement.transaction.sql keyword.other.verb.sql
---^^^ meta.block.sql meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
 --   ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --   ^ punctuation.terminator.statement.sql
 
 -- BEGIN WORK
 BEGIN WORK;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^ meta.block.sql meta.statement.transaction.sql
 --        ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
@@ -5003,8 +5004,9 @@ BEGIN WORK;
 
 -- BEGIN TRANSACTION
 BEGIN TRANSACTION;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --               ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
@@ -5012,8 +5014,9 @@ BEGIN TRANSACTION;
 
 -- BEGIN TRANSACTION <transaction mode> [ , ... ]
 BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                                                       ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
@@ -5027,8 +5030,9 @@ BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY;
 
 -- BEGIN <transaction mode> [ , ... ]
 BEGIN READ WRITE, NOT DEFERRABLE;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                              ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^ constant.language.transaction.sql
@@ -5040,12 +5044,13 @@ BEGIN READ WRITE, NOT DEFERRABLE;
 
 -- BEGIN WORK
 BEGIN
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
 --^^^ keyword.other.verb.sql
     WORK;
--- <- meta.statement.transaction.sql
---^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^ meta.block.sql meta.statement.transaction.sql
 --      ^ - meta.statement
 --  ^^^^ keyword.other.noun.sql
 --      ^ punctuation.terminator.statement.sql
@@ -6134,8 +6139,8 @@ COMMENT ON TABLE t IS '\xDEADBEEF'::bytea;
 
 -- COMMIT [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
 COMMIT TRANSACTION AND CHAIN;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --                          ^ - meta.statement
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^^^ keyword.other.noun.sql
@@ -6145,9 +6150,9 @@ COMMIT TRANSACTION AND CHAIN;
 
 -- COMMIT PREPARED <transaction id>
 COMMIT PREPARED 'foo';
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.string
---^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.string
---              ^^^^^ meta.statement.transaction.sql meta.string.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql - meta.string
+--              ^^^^^ meta.block.sql meta.statement.commit.sql meta.string.sql
 --                   ^ - meta.statement - meta.string
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.sql
@@ -6156,11 +6161,28 @@ COMMIT PREPARED 'foo';
 
 -- COMMIT PREPARED (incomplete)
 COMMIT PREPARED;
--- <- meta.statement.transaction.sql
---^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql
+--^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --             ^ - meta.statement
 --     ^^^^^^^^ keyword.other.sql
 --             ^ punctuation.terminator.statement.sql
+
+-- <rollback statement> spelled ABORT ; <commit statement> spelled END
+ABORT WORK ;
+-- <- meta.block.sql meta.statement.rollback.sql - meta.statement.commit
+--^^^^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.commit
+--         ^ - meta.statement - meta.block
+END TRANSACTION ;
+-- <- meta.block.sql meta.statement.commit.sql
+--^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
+--              ^ - meta.statement - meta.block
+
+-- <begin statement> : the statement begins at WORK, behind a comment, too
+BEGIN /* c */ WORK;
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^^^^^^^^^ meta.block.sql - meta.statement
+--            ^^^^ meta.block.sql meta.statement.transaction.sql
+--                ^ - meta.block - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
@@ -19354,15 +19376,15 @@ DROP VIEW IF EXISTS foo;
 
 -- END [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
 END;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^ meta.block.sql meta.statement.commit.sql
 -- ^ - meta.statement
 -- ^ punctuation.terminator.statement.sql
 
 -- END [ WORK | TRANSACTION ] [ AND [ NO ] CHAIN ]
 END WORK AND CHAIN;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --                ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^ keyword.other.noun.sql
@@ -22277,8 +22299,8 @@ REINDEX SYSTEM d;
 
 -- RELEASE SAVEPOINT <savepoint name>
 RELEASE SAVEPOINT s;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.statement.release.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.release.sql
 --                 ^ - meta.statement
 --^^^^^ keyword.other.verb.sql
 --      ^^^^^^^^^ keyword.other.noun.sql
@@ -22557,8 +22579,8 @@ REVOKE a FROM GROUP b, GROUP c GRANTED BY GROUP d CASCADE;
 
 -- ROLLBACK [ WORK | TRANSACTION ] TO [ SAVEPOINT ] <savepoint name>
 ROLLBACK TRANSACTION TO SAVEPOINT s;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
 --                                 ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^^^^^^^^ keyword.other.noun.sql
@@ -22569,9 +22591,9 @@ ROLLBACK TRANSACTION TO SAVEPOINT s;
 
 -- ROLLBACK PREPARED <transaction id>
 ROLLBACK PREPARED 'foo';
--- <- meta.statement.transaction.sql - meta.string
---^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.string
---                ^^^^^ meta.statement.transaction.sql meta.string.sql
+-- <- meta.block.sql meta.statement.rollback.sql - meta.string
+--^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.string
+--                ^^^^^ meta.block.sql meta.statement.rollback.sql meta.string.sql
 --                     ^ - meta.statement - meta.string
 --       ^^^^^^^^ keyword.other.sql
 --                ^^^^^ string.quoted.single.sql
@@ -30600,8 +30622,9 @@ SHOW TIME
 
 -- START TRANSACTION <transaction mode> , ...
 START TRANSACTION ISOLATION LEVEL REPEATABLE READ, NOT DEFERRABLE;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                                                               ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
@@ -30615,8 +30638,9 @@ START TRANSACTION ISOLATION LEVEL REPEATABLE READ, NOT DEFERRABLE;
 
 -- START TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY
 START TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY;
--- <- meta.statement.transaction.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                                                      ^ - meta.statement
 --                ^^^^^^^^^ variable.parameter.sql
 --                          ^^^^^ variable.parameter.sql
