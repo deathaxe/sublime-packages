@@ -37619,6 +37619,46 @@ RECEIVE a, 2 * b, * FROM q;
 --                       ^ meta.other-name.sql
 --                        ^ punctuation.terminator.statement.sql
 
+-- <ai generate chunks function> ::= AI_GENERATE_CHUNKS ( SOURCE = <expression> , CHUNK_TYPE = FIXED )
+SELECT * FROM AI_GENERATE_CHUNKS(SOURCE = fixed, CHUNK_TYPE = FIXED) AS c;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                  ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                       ^ - meta.statement
+--                                        ^^^^^ meta.column-name.sql - constant.language
+--                                               ^^^^^^^^^^ variable.parameter.sql
+--                                                          ^ keyword.operator.assignment.sql
+--                                                            ^^^^^ constant.language.tsql - meta.column-name
+
+-- <predict function> ::= PREDICT ( ... [ , RUNTIME = ONNX ] )
+SELECT onnx FROM PREDICT(MODEL = @m, DATA = d AS e, RUNTIME = ONNX) WITH (s float) AS p;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--               ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                 ^ meta.statement.select.sql - meta.function-call - meta.group - meta.clause.with
+--                                                                  ^^^^^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                                                                       ^^^^^^^^^ meta.statement.select.sql meta.clause.with.sql meta.group.sql
+--                                                                                ^ meta.statement.select.sql meta.clause.with.sql - meta.group
+--                                                                                 ^^^^ meta.statement.select.sql - meta.clause.with
+--                                                                                     ^ - meta.statement
+--     ^^^^ meta.column-name.sql - constant.language
+--                                                  ^^^^^^^ variable.parameter.sql
+--                                                            ^^^^ constant.language.tsql - meta.column-name
+
+-- <ai generate chunks function> (CHUNK_TYPE, RUNTIME without a constant)
+SELECT * FROM AI_GENERATE_CHUNKS(CHUNK_TYPE = @t, RUNTIME = a) AS c;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--            ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                            ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                 ^ - meta.statement
+--                                            ^^ variable.other.sql
+--                                                          ^ meta.column-name.sql - constant.language
+
 -- <bulk option> ::= SINGLE_BLOB | SINGLE_CLOB | SINGLE_NCLOB
 SELECT single_blob FROM OPENROWSET(BULK 'f', SINGLE_BLOB) AS x;
 -- <- meta.statement.select.sql - meta.function-call

@@ -8882,8 +8882,20 @@ contexts:
       scope: storage.modifier.tsql
     - match: \b(?i:language)\b
       scope: variable.parameter.sql
+    # arguments taking a constant: CHUNK_TYPE = FIXED, RUNTIME = ONNX
+    - match: \b(?i:chunk_type|runtime)\b(?=\s*=)
+      scope: variable.parameter.sql
+      push:
+        - tsql-maybe-argument-constant
+        - maybe-equals-assignment-operator
     - include: tsql-named-arguments
     - include: inside-function-call-argument-list
+
+  tsql-maybe-argument-constant:
+    - match: \b(?i:fixed|onnx)\b
+      scope: constant.language.tsql
+      pop: 1
+    - include: else-pop
 
   tsql-named-arguments:
     # see <ai generate chunks function>, <bulk option>, <predict function>, <vector search
