@@ -4661,7 +4661,7 @@ BEGIN ATOMIC
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.declare.sql
 --                                                ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.declare
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ storage.modifier.handler.sql
+--          ^^^^ entity.name.handler.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^^^^^^^ constant.language.condition.sql
@@ -5108,7 +5108,7 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                                                     ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.declare.sql meta.statement.set.sql
 --                                                              ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.declare - meta.statement.set
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^^^^^ storage.modifier.handler.sql
+--          ^^^^^^^^ entity.name.handler.sql
 --                   ^^^^^^^ storage.type.handler.sql
 --                           ^^^ keyword.other.sql
 --                               ^^^^^^^^^^ constant.language.condition.sql
@@ -5131,7 +5131,7 @@ CREATE PROCEDURE p () BEGIN ATOMIC
 --                                                              ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.declare.sql meta.string.sql
 --                                                                     ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.declare - meta.string
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ storage.modifier.handler.sql
+--          ^^^^ entity.name.handler.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^^^^^^ keyword.other.sql
@@ -5495,7 +5495,7 @@ BEGIN
 --                                                       ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.declare.sql meta.statement.set.sql - meta.string
 --                                                                ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.declare - meta.statement.set - meta.string
 --  ^^^^^^^ keyword.declaration.sql
---          ^^^^ storage.modifier.handler.sql
+--          ^^^^ entity.name.handler.sql
 --               ^^^^^^^ storage.type.handler.sql
 --                       ^^^ keyword.other.sql
 --                           ^^^ variable.other.sql
