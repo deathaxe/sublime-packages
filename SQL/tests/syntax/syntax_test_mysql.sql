@@ -28801,6 +28801,38 @@ SELECT * FROM t, s.t, c . s . t, `s`.`t`;
 --                                   ^^^ meta.table-name.sql - meta.database-name
 --                                      ^ punctuation.terminator.statement.sql
 
+-- <temporal interval> ::= INTERVAL <expression> <unit> (a comment behind INTERVAL is none of it)
+SELECT INTERVAL/*c*/1 DAY, INTERVAL/*d*/(1, 2);
+-- <- meta.statement.select.sql - meta.function-call
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                         ^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                 ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                            ^ - meta.statement - meta.function-call - meta.group
+--     ^^^^^^^^ storage.type.sql
+--             ^^^^^ comment.block.sql - storage
+--                         ^^^^^^^^ support.function.sql
+--                                 ^^^^^ comment.block.sql - support.function
+
+-- <sounds like predicate> ::= <expression> SOUNDS LIKE <expression> (with a comment behind SOUNDS)
+SELECT a SOUNDS/*c*/
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--       ^^^^^^ keyword.operator.comparison.sql
+--             ^^^^^ comment.block.sql - keyword.operator
+LIKE 'b', sounds/*d*/
+-- <- meta.statement.select.sql keyword.operator.comparison.sql - meta.string
+-- ^^ meta.statement.select.sql - meta.string
+--   ^^^ meta.statement.select.sql meta.string.sql
+--      ^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+-- ^ keyword.operator.comparison.sql
+--        ^^^^^^ meta.column-name.sql
+--              ^^^^^ comment.block.sql - meta.column-name
+FROM t;
+-- <- meta.statement.select.sql
+-- ^^^ meta.statement.select.sql
+--    ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

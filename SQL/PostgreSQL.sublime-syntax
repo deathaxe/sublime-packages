@@ -5372,6 +5372,15 @@ contexts:
         - maybe-regexp-replacement-string
         - maybe-named-argument-operator
 
+  inside-function-call-argument-list:
+    # <function call> ::= <function name> ( [ <argument> , ... ] [ VARIADIC <argument> ] ... )
+    # <argument> ::= [ <parameter name> { => | := } ] <expression>
+    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-FUNCTION-CALLS
+    # https://www.postgresql.org/docs/current/xfunc-sql.html#XFUNC-SQL-VARIADIC-FUNCTIONS
+    - meta_prepend: true
+    - match: \b(?i:variadic)\b
+      scope: storage.modifier.sql
+
   inside-json-function-argument-list:
     # (also the arguments of XMLTABLE)
     - meta_prepend: true
@@ -5455,15 +5464,6 @@ contexts:
     - include: brackets-end
     - include: pop-before-reserved-word-except-call
     - include: expressions
-
-  inside-function-call-argument-list:
-    # <function call> ::= <function name> ( [ <argument> , ... ] [ VARIADIC <argument> ] ... )
-    # <argument> ::= [ <parameter name> { => | := } ] <expression>
-    # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-FUNCTION-CALLS
-    # https://www.postgresql.org/docs/current/xfunc-sql.html#XFUNC-SQL-VARIADIC-FUNCTIONS
-    - meta_prepend: true
-    - match: \b(?i:variadic)\b
-      scope: storage.modifier.sql
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 

@@ -6628,55 +6628,6 @@ contexts:
     - meta_content_scope: variable.function.sql
     - include: maybe-further-identifier
 
-  json-table-function:
-    # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
-    #   [ <JSON table plan clause> ] [ <JSON table error behavior> ON ERROR ] )
-    # <JSON table error behavior> ::= ERROR | EMPTY
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table
-    - match: \b(?i:json_table)(?=\s*\()
-      scope: support.function.sql
-      set:
-        - maybe-table-alias
-        - maybe-json-function-argument-list
-
-  maybe-json-function-argument-list:
-    - meta_scope: meta.function-call.sql
-    - match: \(
-      scope: meta.group.sql punctuation.section.arguments.begin.sql
-      set: inside-json-function-argument-list
-    - include: else-pop
-
-  inside-json-function-argument-list:
-    - meta_content_scope: meta.function-call.sql meta.group.sql
-    - include: function-call-argument-list-end
-    - include: function-call-argument-separators
-    - include: json-function-arguments
-
-  json-function-arguments:
-    - include: named-arguments
-    # see <JSON API common syntax>, <JSON argument>
-    # (path names and the variables of paths are no column aliases)
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      push: maybe-other-name
-    # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
-    #   [ <JSON input clause> ] [ <JSON output clause> ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
-    - include: select-statements
-    # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <expression>
-    #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
-    #   [ <JSON output clause> ] )
-    # <JSON array aggregate order by clause> ::= ORDER BY <sort specification list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
-    - include: sort-order-keywords
-    - include: json-clauses
-    - include: expressions
-
-  reserved-function-calls:
-    # (a reserved word is no name, but may be the one of a function)
-    - match: (?=\b{{reserved}}\s*\()
-      push: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
-
   maybe-function-call-argument-list:
     - meta_include_prototype: false
     - meta_scope: meta.function-call.sql
@@ -6709,6 +6660,30 @@ contexts:
     - include: all-quantifiers
     - include: expressions
 
+  json-table-function:
+    # <JSON table> ::= JSON_TABLE ( <JSON API common syntax> <JSON table columns clause>
+    #   [ <JSON table plan clause> ] [ <JSON table error behavior> ON ERROR ] )
+    # <JSON table error behavior> ::= ERROR | EMPTY
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-table
+    - match: \b(?i:json_table)(?=\s*\()
+      scope: support.function.sql
+      set:
+        - maybe-table-alias
+        - maybe-json-function-argument-list
+
+  maybe-json-function-argument-list:
+    - meta_scope: meta.function-call.sql
+    - match: \(
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
+      set: inside-json-function-argument-list
+    - include: else-pop
+
+  inside-json-function-argument-list:
+    - meta_content_scope: meta.function-call.sql meta.group.sql
+    - include: function-call-argument-list-end
+    - include: function-call-argument-separators
+    - include: json-function-arguments
+
   function-call-argument-list-end:
     - match: \)
       scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
@@ -6719,6 +6694,26 @@ contexts:
     - match: ','
       scope: punctuation.separator.arguments.sql
       push: maybe-wildcard-identifier
+
+  json-function-arguments:
+    - include: named-arguments
+    # see <JSON API common syntax>, <JSON argument>
+    # (path names and the variables of paths are no column aliases)
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: maybe-other-name
+    # <JSON array constructor by query> ::= JSON_ARRAY ( <query expression>
+    #   [ <JSON input clause> ] [ <JSON output clause> ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-constructor-by-query
+    - include: select-statements
+    # <JSON array aggregate constructor> ::= JSON_ARRAYAGG ( <expression>
+    #   [ <JSON array aggregate order by clause> ] [ <JSON constructor null clause> ]
+    #   [ <JSON output clause> ] )
+    # <JSON array aggregate order by clause> ::= ORDER BY <sort specification list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-array-aggregate-constructor
+    - include: sort-order-keywords
+    - include: json-clauses
+    - include: expressions
 
   named-arguments:
     # <named argument specification> ::= <parameter name> => <named argument SQL argument>
@@ -9859,8 +9854,8 @@ contexts:
   column-names-or-function-calls:
     # (names are told apart behind the gate, as each lookahead in an expression is tried
     # at all of its tokens)
-    - include: reserved-function-calls
-    - match: '{{name_begin}}'
+    # (a reserved word is no name, but may be the one of a function)
+    - match: '{{name_or_call_begin}}'
       push: [maybe-operator, column-name-or-function-call]
     - include: field-references
 
@@ -11229,8 +11224,10 @@ contexts:
     #   [ { <separator> ' [ <Unicode representation> ... ] ' }... ]
     #   <Unicode escape specifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#Unicode-character-string-literal
-    - match: (?=\b(?i:U&){{single_quote}})
-      push: maybe-single-string
+    # (consumed rather than looked for: this is tried at every token)
+    - match: \b(?i:U&)(?={{single_quote}})
+      scope: meta.string.sql storage.type.string.sql
+      push: unicode-character-string-literal
 
   single-quoted-unicode-string:
     # Unicode literals take the escape character of their UESCAPE clause:
@@ -11239,6 +11236,12 @@ contexts:
     # U & (the prefix, like those of Python strings)
     - match: (?i:U&)(?={{single_quote}})
       scope: meta.string.sql storage.type.string.sql
+      set: unicode-character-string-literal
+
+  unicode-character-string-literal:
+    # (entered in front of the quote; a context on its own, as a branch point can be
+    # defined just once)
+    - match: ''
       branch_point: unicode-character-string-literal
       branch:
         - unicode-character-string-literal-with-backslash-escape
@@ -11555,10 +11558,8 @@ contexts:
     - match: '=>'
       scope: keyword.operator.assignment.sql
       pop: 1
-    # see <bit operator>
-    - match: (?=<<|>>)
-      pop: 1
-    - match: '[!<>]?=|<>|<|>'
+    # (<< and >> are no comparisons but <bit operator>s: popped by else-pop)
+    - match: '[!<>]?=|<>|<(?!<)|>(?!>)'
       scope: keyword.operator.comparison.sql
       set: maybe-quantifier
     - match: '{{arithmetic_operators}}'
@@ -12010,6 +12011,10 @@ variables:
     | {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )* {{double_quote}} )
   # the begin of a name: reserved words are never names
   name_begin: '{{non_reserved_begin}}{{identifier_begin}}'
+  # the begin of a name or of a function call, which may have a reserved word as name
+  name_or_call_begin: |-
+    (?x: (?: (?=\W) | \b(?! {{reserved}}\b (?!\s*\() ) | \B(?=_[[:alpha:]]) )
+      {{identifier_begin}} )
   # the begin of a token which is no reserved word (a quote, punctuation or another word)
   # (\B_ is the rest of a name after a host's placeholder, e.g. %s_suffix)
   non_reserved_begin: |-

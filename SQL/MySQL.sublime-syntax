@@ -5574,7 +5574,9 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_date-add
     # https://dev.mysql.com/doc/refman/26.10/en/comparison-operators.html#function_interval
     # (a comma in the bracket, maybe lines later, makes it the function)
-    - match: (?=\b(?i:interval)\b)
+    # (the branches scope the consumed word by their meta scopes: cheaper than a
+    # lookahead, which is tried at every token)
+    - match: \b(?i:interval)\b
       branch_point: mysql-interval
       branch:
         - mysql-temporal-interval
@@ -5582,18 +5584,17 @@ contexts:
 
   mysql-interval-function:
     # see <interval function>
-    - match: \b(?i:interval)\b
-      scope: support.function.sql
+    - meta_include_prototype: false
+    - meta_scope: meta.function-call.sql support.function.sql
+    - match: ''
       set: maybe-function-call-argument-list
-    - include: else-pop
 
   mysql-temporal-interval:
     # see <temporal interval>
-    - match: \b(?i:interval)\b
-      scope: storage.type.sql
+    - meta_include_prototype: false
+    - meta_scope: storage.type.sql
+    - match: ''
       set: mysql-maybe-temporal-interval-group
-    - match: (?=\S)
-      fail: mysql-interval
 
   mysql-maybe-temporal-interval-group:
     - match: \(
@@ -6055,7 +6056,7 @@ contexts:
         1: keyword.operator.comparison.sql
         2: keyword.operator.comparison.sql
     # (LIKE may follow on a later line)
-    - match: (?={{sounds_before_line_end}})
+    - match: '{{sounds_before_line_end}}'
       branch_point: mysql-sounds-like
       branch:
         - mysql-sounds-like-operator
@@ -6072,17 +6073,15 @@ contexts:
         2: keyword.operator.comparison.sql
 
   mysql-sounds-column-name:
-    - match: \b(?i:sounds)\b
-      scope: meta.column-name.sql
-      pop: 1
-    - include: else-pop
+    - meta_include_prototype: false
+    - meta_scope: meta.column-name.sql
+    - include: immediately-pop
 
   mysql-sounds-like-operator:
-    - match: \b(?i:sounds)\b
-      scope: keyword.operator.comparison.sql
+    - meta_include_prototype: false
+    - meta_scope: keyword.operator.comparison.sql
+    - match: ''
       set: mysql-inside-sounds-like-operator
-    - match: (?=\S)
-      fail: mysql-sounds-like
 
   mysql-inside-sounds-like-operator:
     - match: \b(?i:like)\b
