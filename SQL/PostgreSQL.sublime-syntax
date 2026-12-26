@@ -7247,8 +7247,6 @@ variables:
   fetch_orientations: |-
     (?xi: absolute | all | backward | first | forward | last | next | prior
     | relative )
-  transaction_work_keywords: |-
-    (?xi: transaction | work )
   # <argmode> ::= IN | OUT | INOUT | VARIADIC
   # https://www.postgresql.org/docs/current/sql-createfunction.html
   parameter_modes: |-

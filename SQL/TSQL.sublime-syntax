@@ -10015,8 +10015,8 @@ variables:
   parameter_modifiers: |-
     (?xi: out(?:put)? | readonly | varying )
   routine_begin_exclusions: |-
-    (?xi: catch | conversation | dialog | distributed | tran(?:saction)?
-    | try )
+    (?xi: catch | conversation | dialog | distributed | tran(?:saction)? | try
+    | work )
   # (APPEND: <create trigger statement> WITH APPEND)
   routine_options: |-
     (?xi: append | encryption | native_compilation | recompile | schemabinding
@@ -10037,3 +10037,5 @@ variables:
     | numeric_roundabort | parseonly | query_governor_cost_limit
     | quoted_identifier | remote_proc_transactions | result_set_caching
     | rowcount | showplan_(?: all | text | xml ) | textsize | xact_abort )
+  # (TRAN[SACTION] of BEGIN, COMMIT and ROLLBACK precedes a transaction name)
+  transaction_work_keywords: (?i:work)

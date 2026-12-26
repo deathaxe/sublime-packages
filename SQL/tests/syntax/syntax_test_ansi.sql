@@ -2593,6 +2593,39 @@ ALTER VIEW x;
 --         ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
+-- BEGIN statements
+-- ----------------------------------------------------------------------------
+
+-- BEGIN { TRANSACTION | WORK } [ <transaction mode> ] (vendor extension)
+BEGIN TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--               ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
+--               ^ punctuation.terminator.statement.sql
+
+-- BEGIN WORK (vendor extension)
+BEGIN WORK;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^ meta.statement.transaction.sql
+--        ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^ keyword.other.noun.sql
+--        ^ punctuation.terminator.statement.sql
+
+-- BEGIN TRANSACTION <transaction characteristics> (vendor extension)
+BEGIN TRANSACTION READ ONLY;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                         ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
+--                ^^^^ constant.language.transaction.sql
+--                     ^^^^ constant.language.transaction.sql
+--                         ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- CALL statements
 -- ----------------------------------------------------------------------------
 
@@ -2818,6 +2851,15 @@ WORK;
 --  ^ - meta.statement
 --^^ keyword.other.noun.sql
 --  ^ punctuation.terminator.statement.sql
+
+-- COMMIT TRANSACTION (vendor extension)
+COMMIT TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
+--                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
@@ -13819,6 +13861,15 @@ SAVEPOINT sp;
 --^^^^^^^ keyword.other.noun.sql
 --        ^^ meta.savepoint-name.sql
 --          ^ punctuation.terminator.statement.sql
+
+-- ROLLBACK TRANSACTION (vendor extension)
+ROLLBACK TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                  ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^^^^ keyword.other.noun.sql
+--                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- SAVEPOINT statements

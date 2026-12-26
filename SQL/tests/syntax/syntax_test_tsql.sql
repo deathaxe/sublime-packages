@@ -9566,6 +9566,34 @@ END TRY
 -- <- meta.block.sql keyword.control.exception.sql - meta.statement
 --^^^^^ meta.block.sql - meta.statement
 
+-- BEGIN WORK (vendor extension)
+BEGIN WORK;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^ meta.statement.transaction.sql
+--        ^ - meta.statement
+--^^^ keyword.other.verb.sql
+--    ^^^^ keyword.other.noun.sql
+--        ^ punctuation.terminator.statement.sql
+
+-- BEGIN WORK within a block (vendor extension)
+BEGIN BEGIN WORK; COMMIT WORK; END;
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--              ^^ meta.block.sql - meta.statement
+--                ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--                           ^^^^^ meta.block.sql - meta.statement
+--                                ^ - meta.statement - meta.block
+--^^^ keyword.control.flow.begin.sql
+--    ^^^^^ keyword.other.verb.sql
+--          ^^^^ keyword.other.noun.sql
+--              ^ punctuation.terminator.statement.sql
+--                ^^^^^^ keyword.other.verb.sql
+--                       ^^^^ keyword.other.noun.sql
+--                           ^ punctuation.terminator.statement.sql
+--                             ^^^ keyword.control.flow.end.sql
+--                                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CHECKPOINT statements
 -- ----------------------------------------------------------------------------

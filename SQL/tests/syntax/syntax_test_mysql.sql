@@ -6690,6 +6690,15 @@ BEGIN
 -- ^^^ keyword.other.noun.sql
 --    ^ punctuation.terminator.statement.sql
 
+-- BEGIN { TRANSACTION | WORK } [ <transaction mode> ] (vendor extension)
+BEGIN TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--               ^ - meta.statement
+-- ^^ keyword.other.verb.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
+--               ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- BINLOG statements
 -- ----------------------------------------------------------------------------
@@ -7355,6 +7364,15 @@ FLUSH TABLES;
 -- ^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.noun.sql
 --          ^ punctuation.terminator.statement.sql
+
+-- COMMIT TRANSACTION (vendor extension)
+COMMIT TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
+--                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
@@ -23025,6 +23043,15 @@ ROLLBACK AND NO CHAIN RELEASE;
 --              ^^^^^ keyword.other.sql
 --                    ^^^^^^^ keyword.other.sql
 --                           ^ punctuation.terminator.statement.sql
+
+-- ROLLBACK TRANSACTION (vendor extension)
+ROLLBACK TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+--                  ^ - meta.statement
+-- ^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^^^^ keyword.other.noun.sql
+--                  ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- SAVEPOINT statements

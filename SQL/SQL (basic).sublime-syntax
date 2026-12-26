@@ -4878,6 +4878,18 @@ contexts:
     # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#start-transaction-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#commit-statement
+    # (vendor extensions, also TRANSACTION for WORK of COMMIT and ROLLBACK; BEGIN alone begins
+    # a <compound statement>)
+    # <begin transaction statement> ::= BEGIN { TRANSACTION | WORK }
+    #   [ <transaction characteristics> ]
+    # https://www.postgresql.org/docs/current/sql-begin.html
+    - match: \b(?i:(begin)\s+({{transaction_work_keywords}}))\b
+      captures:
+        1: keyword.other.verb.sql
+        2: keyword.other.noun.sql
+      set:
+        - transaction-meta
+        - maybe-transaction-characteristics
     - match: \b(?i:start)\b
       scope: keyword.other.verb.sql
       set:
@@ -12221,4 +12233,5 @@ variables:
     (?xi: command_function | command_function_code | dynamic_function
     | dynamic_function_code | more | number | row_count | transaction_active
     | transactions_committed | transactions_rolled_back )
-  transaction_work_keywords: (?i:work)
+  transaction_work_keywords: |-
+    (?xi: transaction | work )
