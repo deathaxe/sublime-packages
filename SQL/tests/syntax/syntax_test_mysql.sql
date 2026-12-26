@@ -28957,7 +28957,7 @@ SET SESSION sql_mode = 'TRADITIONAL';
 --                     ^^^^^^^^^^^^^ meta.statement.set.sql meta.string.sql
 --                                  ^ - meta.statement
 --  ^^^^^^^ storage.modifier.mysql
---          ^^^^^^^^ variable.other.member.sql
+--          ^^^^^^^^ variable.other.sql
 --                   ^ keyword.operator.assignment.sql
 --                     ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                      ^^^^^^^^^^^ string.quoted.single.sql
@@ -28971,7 +28971,7 @@ SET LOCAL sql_mode = 'TRADITIONAL';
 --                   ^^^^^^^^^^^^^ meta.statement.set.sql meta.string.sql
 --                                ^ - meta.statement
 --  ^^^^^ storage.modifier.mysql
---        ^^^^^^^^ variable.other.member.sql
+--        ^^^^^^^^ variable.other.sql
 --                 ^ keyword.operator.assignment.sql
 --                   ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                    ^^^^^^^^^^^ string.quoted.single.sql
@@ -29043,7 +29043,7 @@ SET PERSIST max_connections = 1000;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                ^ - meta.statement
 --  ^^^^^^^ storage.modifier.mysql
---          ^^^^^^^^^^^^^^^ variable.other.member.sql
+--          ^^^^^^^^^^^^^^^ variable.other.sql
 --                          ^ keyword.operator.assignment.sql
 --                            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                ^ punctuation.terminator.statement.sql
@@ -29067,7 +29067,7 @@ SET PERSIST_ONLY back_log = 100;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                             ^ - meta.statement
 --  ^^^^^^^^^^^^ storage.modifier.mysql
---               ^^^^^^^^ variable.other.member.sql
+--               ^^^^^^^^ variable.other.sql
 --                        ^ keyword.operator.assignment.sql
 --                          ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^ punctuation.terminator.statement.sql
@@ -29239,7 +29239,7 @@ SET GLOBAL a = 1, PERSIST b = 2, @@SESSION.c = 3;
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                              ^ - meta.statement
 --  ^^^^^^ storage.modifier.mysql
---         ^ variable.other.member.sql
+--         ^ variable.other.sql
 --           ^ keyword.operator.assignment.sql
 --             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --              ^ punctuation.separator.sequence.sql
@@ -29585,7 +29585,7 @@ SET GLOBAL hot_cache.key_buffer_size = 2;
 --                                      ^ - meta.statement
 --         ^^^^^^^^^ variable.namespace.sql - variable.other
 --                  ^ punctuation.accessor.dot.sql - variable.namespace - variable.other
---                   ^^^^^^^^^^^^^^^ variable.other.member.sql - variable.namespace
+--                   ^^^^^^^^^^^^^^^ variable.other.sql - variable.namespace
 --                                   ^ keyword.operator.assignment.sql
 
 -- SET TRANSACTION ISOLATION LEVEL SERIALIZABLE

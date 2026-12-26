@@ -2141,6 +2141,9 @@ contexts:
     - match: \b(?i:transaction)\b
       scope: keyword.other.sql
       push: maybe-transaction-characteristics
+    # a plain variable behind a modifier, a member behind @@SESSION.
+    - match: (?={{identifier_for_lookahead}}\s*:?=)
+      push: expect-variable-name
     - include: mysql-maybe-set-other-assignment
 
   mysql-maybe-set-other-assignment:

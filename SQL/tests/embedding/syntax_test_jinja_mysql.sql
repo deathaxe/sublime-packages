@@ -467,7 +467,7 @@ SET SESSION v_{{ x }} = {{ y }};
 --                   ^^^ meta.statement.set.sql - meta.interpolation
 --                      ^^^^^^^ meta.statement.set.sql meta.interpolation.test
 --                             ^ - meta.statement - meta.interpolation
---            ^^^^^^^ variable.other.member.sql
+--            ^^^^^^^ variable.other.sql
 --                    ^ keyword.operator.assignment.sql
 --                             ^ punctuation.terminator.statement.sql
 
@@ -1532,7 +1532,7 @@ SET SESSION {{ a }} = 1, b = 2;
 --          ^^^^^^^ meta.statement.set.sql meta.interpolation.test
 --                 ^^^^^^^^^^^ meta.statement.set.sql - meta.interpolation
 --                            ^ - meta.statement
---          ^^^^^^^ variable.other.member.sql
+--          ^^^^^^^ variable.other.sql
 --                  ^ keyword.operator.assignment.sql
 
 -- SET @@global.<placeholder> = 1;
