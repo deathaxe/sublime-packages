@@ -7740,6 +7740,10 @@ contexts:
 
   table-timespec-expression:
     - include: pop-before-next-item
+    # (operators are left to maybe-table-timespec-operator: a function without
+    # brackets has skipped the space in front of them)
+    - match: (?={{arithmetic_operators}})
+      pop: 1
     - include: expressions-except-column-names
     - include: immediately-pop
 

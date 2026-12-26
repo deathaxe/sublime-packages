@@ -24265,6 +24265,35 @@ SELECT a AS b.c, d FROM t AS u.v WHERE 1;
 --                             ^ meta.table-name.sql
 --                               ^^^^^ keyword.other.sql
 
+-- <point in time> ::= <datetime value expression> , an operand behind a function without brackets
+SELECT a FROM t FOR SYSTEM_TIME AS OF CURRENT_TIMESTAMP - INTERVAL '1' DAY x, u;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                    ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql
+--                                                      ^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
+--                                                                 ^^^ meta.statement.select.sql meta.string.sql
+--                                                                    ^^^^^^^^^ meta.statement.select.sql - meta.string
+--                                                                             ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^ keyword.other.sql
+--                  ^^^^^^^^^^^ keyword.other.sql
+--                              ^^ keyword.operator.assignment.as.sql
+--                                 ^^ keyword.operator.comparison.sql
+--                                    ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
+--                                                      ^ keyword.operator.arithmetic.sql
+--                                                        ^^^^^^^^ storage.type.sql
+--                                                                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                                                  ^ string.quoted.single.sql
+--                                                                   ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                                                     ^^^ keyword.other.unit.sql
+--                                                                         ^ meta.table-name.sql
+--                                                                          ^ punctuation.separator.sequence.sql
+--                                                                            ^ meta.table-name.sql
+--                                                                             ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
