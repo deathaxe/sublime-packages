@@ -19451,6 +19451,151 @@ EXPLAIN (SELECT a FROM t) UNION (SELECT b FROM u) LIMIT 1;
 --                                                ^^^^^ keyword.other.sql
 --                                                       ^ punctuation.terminator.statement.sql
 
+-- EXPLAIN without <statement> , followed by <set statement>
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+-- ^^^^ keyword.other.verb.sql
+SET a = 1;
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^ meta.statement.set.sql - meta.statement.explain
+--       ^ - meta.statement
+
+-- EXPLAIN without <statement> , followed by <truncate statement>
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+-- ^^^^ keyword.other.verb.sql
+TRUNCATE t;
+-- <- meta.statement.truncate.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^^ meta.statement.truncate.sql - meta.statement.explain
+--        ^ - meta.statement
+-- ^^^^^ keyword.other.verb.sql
+
+-- EXPLAIN without <statement> , followed by <load statement>
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+-- ^^^^ keyword.other.verb.sql
+LOAD DATA INFILE 'f' INTO TABLE t;
+-- <- meta.statement.load.sql keyword.other.verb.sql - meta.string - meta.statement.explain
+-- ^^^^^^^^^^^^^^ meta.statement.load.sql - meta.string - meta.statement.explain
+--               ^^^ meta.statement.load.sql meta.string.sql - meta.statement.explain
+--                  ^^^^^^^^^^^^^ meta.statement.load.sql - meta.string - meta.statement.explain
+--                               ^ - meta.statement
+-- ^ keyword.other.verb.sql
+
+-- EXPLAIN without <statement> , followed by <create statement>
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+-- ^^^^ keyword.other.verb.sql
+CREATE TABLE t (a int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table - meta.statement.explain
+-- ^^^^ meta.statement.create.sql - meta.table - meta.statement.explain
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^ - meta.statement - meta.table - meta.group
+-- ^^^ keyword.other.verb.sql
+
+-- EXPLAIN without <statement> , followed by statements beginning with a word which is
+--   reserved or EXECUTE
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+CALL p();
+-- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call.identifier - meta.statement.explain
+-- ^^ meta.statement.call.sql - meta.function-call.identifier - meta.statement.explain
+--   ^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--    ^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--      ^ - meta.statement - meta.group - meta.function-call.arguments
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+CHANGE REPLICATION SOURCE TO SOURCE_DELAY = 1;
+-- <- meta.statement.change.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql - meta.statement.explain
+--                                           ^ - meta.statement
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+CHECK TABLE t;
+-- <- meta.statement.check.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^^^^^ meta.statement.check.sql - meta.statement.explain
+--           ^ - meta.statement
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+EXECUTE s;
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^ meta.statement.execute.sql - meta.statement.explain
+--       ^ - meta.statement
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+GET DIAGNOSTICS @a = NUMBER;
+-- <- meta.statement.get.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql - meta.statement.explain
+--                         ^ - meta.statement
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+KILL 1;
+-- <- meta.statement.kill.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^ meta.statement.kill.sql - meta.statement.explain
+--    ^ - meta.statement
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+OPTIMIZE TABLE t;
+-- <- meta.statement.optimize.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^^^^^^^^ meta.statement.optimize.sql - meta.statement.explain
+--              ^ - meta.statement
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+PURGE BINARY LOGS;
+-- <- meta.statement.purge.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^^^^^^^^^ meta.statement.purge.sql - meta.statement.explain
+--               ^ - meta.statement
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+RELEASE SAVEPOINT s;
+-- <- meta.statement.release.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^^^^^^^^^^^ meta.statement.release.sql - meta.statement.explain
+--                 ^ - meta.statement
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+RESIGNAL SQLSTATE '1';
+-- <- keyword.control.flow.signal.sql - meta.statement - meta.string
+-- ^^^^^^^^^^^^^^^ - meta.statement - meta.string
+--                ^^^ meta.string.sql - meta.statement
+--                   ^ - meta.statement - meta.string
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+SIGNAL SQLSTATE '1';
+-- <- keyword.control.flow.signal.sql - meta.statement - meta.string
+-- ^^^^^^^^^^^^^ - meta.statement - meta.string
+--              ^^^ meta.string.sql - meta.statement
+--                 ^ - meta.statement - meta.string
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+UNLOCK TABLES;
+-- <- meta.statement.lock.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^^^^^^^^ meta.statement.lock.sql - meta.statement.explain
+--           ^ - meta.statement
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+-- ^^^^ meta.statement.explain.sql
+USE db;
+-- <- meta.statement.use.sql keyword.other.verb.sql - meta.statement.explain
+-- ^^^ meta.statement.use.sql - meta.statement.explain
+--    ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- FETCH statements
 -- ----------------------------------------------------------------------------

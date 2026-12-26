@@ -1757,23 +1757,21 @@ contexts:
   mysql-explain-target:
     # <explainable statement> ::= <select statement> | TABLE ... | DELETE ... | INSERT ...
     #   | REPLACE ... | UPDATE ...
+    # (VALUES is a query like SELECT; other statements end EXPLAIN, which may be incomplete)
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - meta_include_prototype: false
     - include: mysql-replace-statement
-    - include: table-statement
-    - include: declare-statement
-    - include: execute-statement
-    # DDL
-    - include: create-statement
-    # DML
-    - include: select-statement
-    - include: insert-statement
-    - include: update-statement
     - include: delete-statement
-    - include: merge-statement
+    - include: insert-statement
+    - include: select-statement
+    - include: table-statement
+    - include: update-statement
     - include: values-clause
     - include: with-clause
     - include: query-expression-group
+    # no table to describe: the EXPLAIN is incomplete
+    - match: (?=\b{{explain_end_keywords}}\b)
+      pop: 1
     - match: (?=\S)
       set:
         - mysql-describe-column
@@ -6408,6 +6406,10 @@ variables:
     (?xi: (?= \s+ (?: {{explainable_statements}} \b
       | (?: analyze | format ) \b
       | (?! (?: {{reserved}} | nulls ) \b ) (?: \w | {{backtick_quote}} ) ) ) )
+  # statements beginning with a reserved word, and EXECUTE, which is rather one than a table
+  explain_end_keywords: |-
+    (?xi: call | change | check | execute | get | kill | load | optimize
+    | purge | release | resignal | signal | unlock | use )
   explainable_statements: |-
     (?xi: delete | insert | replace | select | table | update | with )
   flush_options: |-

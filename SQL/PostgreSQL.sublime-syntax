@@ -3499,23 +3499,43 @@ contexts:
       scope: keyword.other.verb.sql
       set:
         - explain-meta
-        - pgsql-maybe-explain-target
-        - pgsql-maybe-maintenance-option-list
+        - pgsql-maybe-explain-group
+
+  pgsql-maybe-explain-group:
+    # (only right behind EXPLAIN: the bracket is an option list or the statement)
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: pgsql-inside-explain-group
+    - match: (?=\S)
+      set: pgsql-maybe-explain-target
+
+  pgsql-inside-explain-group:
+    # (the first word within tells which one, also on a line of its own)
+    - meta_scope: meta.group.sql
+    - match: (?=\(|\b{{subquery_begin}}\b)
+      set: [maybe-query-tail, inside-group, maybe-dml-statement]
+    - match: (?=\S)
+      set: [pgsql-maybe-explain-target, pgsql-inside-maintenance-option-list]
 
   pgsql-maybe-explain-target:
+    - match: \b(?i:analy[sz]e|verbose)\b
+      scope: storage.modifier.psql
     # Any SELECT, INSERT, UPDATE, DELETE, MERGE, VALUES, EXECUTE, DECLARE,
     # CREATE TABLE AS, or CREATE MATERIALIZED VIEW AS statement, whose
-    # execution plan you wish to see.
+    # execution plan you wish to see. (REFRESH MATERIALIZED VIEW by the server's grammar;
+    # other statements end EXPLAIN, which may be incomplete)
     - include: declare-statement
     - include: execute-statement
+    - include: pgsql-refresh-statement
     # DDL
     - include: create-statement
     # DML
-    - include: select-statement
-    - include: insert-statement
-    - include: update-statement
     - include: delete-statement
+    - include: insert-statement
     - include: merge-statement
+    - include: select-statement
+    - include: table-statement
+    - include: update-statement
     - include: values-clause
     - include: with-clause
     - include: query-expression-group

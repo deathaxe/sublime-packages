@@ -19885,10 +19885,163 @@ EXPLAIN CREATE MATERIALIZED VIEW v AS SELECT * FROM t;
 EXPLAIN TABLE t;
 -- <- meta.statement.explain.sql - meta.statement.table
 --^^^^^^ meta.statement.explain.sql - meta.statement.table
---      ^^^^^^^ meta.statement.table.sql - meta.statement.explain
+--      ^^^^^^^ meta.statement.explain.sql meta.statement.table.sql
 --             ^ - meta.statement
 --      ^^^^^ keyword.other.verb.sql
 --            ^ meta.table-name.sql
+
+-- <explain statement> ::= EXPLAIN ( <query expression> ) UNION ( <query expression> )
+EXPLAIN (SELECT 1) UNION (SELECT 2);
+-- <- meta.statement.explain.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.explain.sql - meta.group
+--      ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--       ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.select.sql
+--               ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                ^^^^^^^ meta.statement.explain.sql - meta.group
+--                       ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                        ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.select.sql
+--                                ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                                 ^ - meta.statement - meta.group
+--      ^ punctuation.section.group.begin.sql
+--       ^^^^^^ keyword.other.verb.sql
+--               ^ punctuation.section.group.end.sql
+--                 ^^^^^ keyword.other.sql
+
+-- EXPLAIN ( WITH <with list> <select statement> )
+EXPLAIN (WITH c AS (SELECT 1) SELECT * FROM c);
+-- <- meta.statement.explain.sql - meta.group
+--^^^^^^ meta.statement.explain.sql - meta.group
+--      ^^^^^^^^^^^ meta.statement.explain.sql meta.group.sql - meta.group meta.group
+--                 ^ meta.statement.explain.sql meta.group.sql meta.group.sql - meta.statement.select
+--                  ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                          ^ meta.statement.explain.sql meta.group.sql meta.group.sql - meta.statement.select
+--                           ^ meta.statement.explain.sql meta.group.sql - meta.statement.select - meta.group meta.group
+--                            ^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.select.sql
+--                                           ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                                            ^ - meta.statement - meta.group
+--      ^ punctuation.section.group.begin.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.cte-table-name.sql
+--                            ^^^^^^ keyword.other.verb.sql
+--                                           ^ punctuation.section.group.end.sql
+--                                            ^ punctuation.terminator.statement.sql
+
+-- EXPLAIN ( VALUES <row value expression list> )
+EXPLAIN (VALUES (1));
+-- <- meta.statement.explain.sql - meta.group
+--^^^^^^ meta.statement.explain.sql - meta.group
+--      ^ meta.statement.explain.sql meta.group.sql - meta.statement.values
+--       ^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.values.sql
+--              ^^^ meta.statement.explain.sql meta.group.sql meta.statement.values.sql meta.group.sql
+--                 ^ meta.statement.explain.sql meta.group.sql - meta.statement.values
+--                  ^ - meta.statement - meta.group
+--       ^^^^^^ keyword.other.verb.sql
+--                 ^ punctuation.section.group.end.sql
+
+-- EXPLAIN ( ( <query expression> ) )
+EXPLAIN ((SELECT 1));
+-- <- meta.statement.explain.sql - meta.group
+--^^^^^^ meta.statement.explain.sql - meta.group
+--      ^ meta.statement.explain.sql meta.group.sql - meta.group meta.group
+--       ^ meta.statement.explain.sql meta.group.sql meta.group.sql - meta.statement.select
+--        ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.group.sql meta.statement.select.sql
+--                ^ meta.statement.explain.sql meta.group.sql meta.group.sql - meta.statement.select
+--                 ^ meta.statement.explain.sql meta.group.sql - meta.group meta.group
+--                  ^ - meta.statement - meta.group
+--        ^^^^^^ keyword.other.verb.sql
+--                 ^ punctuation.section.group.end.sql
+
+-- EXPLAIN ( TABLE <table name> )
+EXPLAIN (TABLE t);
+-- <- meta.statement.explain.sql - meta.group
+--^^^^^^ meta.statement.explain.sql - meta.group
+--      ^ meta.statement.explain.sql meta.group.sql - meta.statement.table
+--       ^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.table.sql
+--              ^ meta.statement.explain.sql meta.group.sql - meta.statement.table
+--               ^ - meta.statement - meta.group
+--       ^^^^^ keyword.other.verb.sql
+--             ^ meta.table-name.sql
+
+-- EXPLAIN ANALYZE ( <query expression> )
+EXPLAIN ANALYZE (SELECT 1);
+-- <- meta.statement.explain.sql - meta.group
+--^^^^^^^^^^^^^^ meta.statement.explain.sql - meta.group
+--              ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--               ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.select.sql
+--                       ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                        ^ - meta.statement - meta.group
+--      ^^^^^^^ storage.modifier.psql
+--               ^^^^^^ keyword.other.verb.sql
+
+-- EXPLAIN ( <query expression> ) with a comment and on several lines
+EXPLAIN ( -- c
+-- <- meta.statement.explain.sql - meta.group
+--^^^^^^ meta.statement.explain.sql - meta.group
+--      ^^^^^^ meta.statement.explain.sql meta.group.sql
+    SELECT 1
+-- <- meta.statement.explain.sql meta.group.sql - meta.statement.select
+--^^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--  ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.select.sql
+--  ^^^^^^ keyword.other.verb.sql
+);
+-- <- meta.statement.explain.sql meta.group.sql
+
+-- EXPLAIN ( <explain option> ) on several lines
+EXPLAIN (
+-- <- meta.statement.explain.sql - meta.group
+--^^^^^^ meta.statement.explain.sql - meta.group
+--      ^ meta.statement.explain.sql meta.group.sql
+    FORMAT json
+-- <- meta.statement.explain.sql meta.group.sql
+--^^^^^^^^^^^^^ meta.statement.explain.sql meta.group.sql
+--  ^^^^^^ variable.parameter.sql
+) SELECT 1;
+-- <- meta.statement.explain.sql meta.group.sql
+--^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
+--        ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+
+-- EXPLAIN <comment> ( <query expression> )
+EXPLAIN /* c */ (SELECT 1);
+-- <- meta.statement.explain.sql - meta.group
+--^^^^^^^^^^^^^^ meta.statement.explain.sql - meta.group
+--              ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--               ^^^^^^^^ meta.statement.explain.sql meta.group.sql meta.statement.select.sql
+--                       ^ meta.statement.explain.sql meta.group.sql - meta.statement.select
+--                        ^ - meta.statement - meta.group
+--         ^ comment.block.sql
+--               ^^^^^^ keyword.other.verb.sql
+
+-- EXPLAIN without <statement> , followed by <set statement>
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+--^^^^^ meta.statement.explain.sql
+--^^^^^ keyword.other.verb.sql
+SET a = 1;
+-- <- meta.statement.set.sql keyword.other.verb.sql - meta.statement.explain
+--^^^^^^^ meta.statement.set.sql - meta.statement.explain
+--       ^ - meta.statement
+--^ keyword.other.verb.sql
+
+-- EXPLAIN without <statement> , followed by <truncate statement>
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+--^^^^^ meta.statement.explain.sql
+--^^^^^ keyword.other.verb.sql
+TRUNCATE t;
+-- <- meta.statement.truncate.sql keyword.other.verb.sql - meta.statement.explain
+--^^^^^^^^ meta.statement.truncate.sql - meta.statement.explain
+--        ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+
+-- EXPLAIN <refresh materialized view statement>
+EXPLAIN REFRESH MATERIALIZED VIEW v;
+-- <- meta.statement.explain.sql keyword.other.verb.sql - meta.statement.refresh
+--^^^^^^ meta.statement.explain.sql - meta.statement.refresh
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql meta.statement.refresh.sql
+--                                 ^ - meta.statement
+--      ^^^^^^^ keyword.other.verb.sql
+--                                ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
 -- FOR statements
