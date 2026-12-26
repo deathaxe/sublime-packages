@@ -3699,6 +3699,7 @@ CREATE DOMAIN d AS integer CHECK (VALUE > 0 AND f(VALUE, a) < 5 OR NOT (VALUE IN
 --                                          ^^^ keyword.operator.logical.sql
 --                                              ^ support.function.sql
 --                                                ^^^^^ constant.language.sql - meta.column-name
+--                                                     ^ punctuation.separator.arguments.sql
 --                                                       ^ meta.column-name.sql
 --                                                              ^^ keyword.operator.logical.sql
 --                                                                 ^^^ keyword.operator.logical.sql

@@ -383,6 +383,7 @@ contexts:
 
   inside-domain-check-argument-list:
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
+    - include: function-call-argument-separators
     - include: as-data-type-clauses
     - match: \b{{special_function_argument_keywords}}\b
       scope: keyword.other.sql
