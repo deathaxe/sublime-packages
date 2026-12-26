@@ -851,14 +851,14 @@ SELECT DATE_ADD(d, INTERVAL 1 DAY), d + INTERVAL 1 HOUR_MINUTE;
 --             ^ punctuation.section.arguments.begin.sql
 --              ^ meta.column-name.sql
 --               ^ punctuation.separator.arguments.sql
---                 ^^^^^^^^ storage.type.interval.sql
+--                 ^^^^^^^^ storage.type.sql
 --                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                            ^^^ keyword.other.unit.sql
 --                               ^ punctuation.section.arguments.end.sql
 --                                ^ punctuation.separator.sequence.sql
 --                                  ^ meta.column-name.sql
 --                                    ^ keyword.operator.arithmetic.sql
---                                      ^^^^^^^^ storage.type.interval.sql
+--                                      ^^^^^^^^ storage.type.sql
 --                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                 ^^^^^^^^^^^ keyword.other.unit.sql
 --                                                            ^ punctuation.terminator.statement.sql
@@ -873,14 +873,14 @@ SELECT INTERVAL '1-2' YEAR_MONTH + d, d - INTERVAL "1:30" MINUTE_SECOND 'x';
 --                                                 ^^^^^^ meta.statement.select.sql meta.string.sql
 --                                                       ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --                                                                         ^ - meta.statement
---     ^^^^^^^^ storage.type.interval.sql
+--     ^^^^^^^^ storage.type.sql
 --              ^^^^^ string.quoted.single.sql
 --              ^ punctuation.definition.string.begin.sql
 --                  ^ punctuation.definition.string.end.sql
 --                    ^^^^^^^^^^ keyword.other.unit.sql
 --                               ^ keyword.operator.arithmetic.sql
 --                                 ^ meta.column-name.sql
---                                        ^^^^^^^^ storage.type.interval.sql
+--                                        ^^^^^^^^ storage.type.sql
 --                                                 ^^^^^^ string.quoted.double.sql
 --                                                 ^ punctuation.definition.string.begin.sql
 --                                                      ^ punctuation.definition.string.end.sql
@@ -891,7 +891,7 @@ SELECT INTERVAL '1-2' YEAR_MONTH + d, d - INTERVAL "1:30" MINUTE_SECOND 'x';
 SELECT DISTINCT INTERVAL
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---              ^^^^^^^^ storage.type.interval.sql
+--              ^^^^^^^^ storage.type.sql
     '1' DAY;
 -- <- meta.statement.select.sql
 -- ^ meta.statement.select.sql - meta.string
@@ -1136,7 +1136,7 @@ CREATE TABLE t (a INT DEFAULT(a MOD (2)), b DATE DEFAULT (d + INTERVAL (1 + 1) D
 --                    ^^^^^^^ keyword.other.sql - support
 --                              ^^^ keyword.operator.arithmetic.sql - support
 --                                               ^^^^^^^ keyword.other.sql - support
---                                                            ^^^^^^^^ storage.type.interval.sql - support
+--                                                            ^^^^^^^^ storage.type.sql - support
 
 -- <char function> ::= CHAR ( <expression> [ , ... ] [ USING <character set name> ] )
 SELECT CHAR(77, 121), CHAR(77 USING utf8mb4) FROM t WHERE a = CHAR(65);
@@ -1428,7 +1428,7 @@ SELECT CAST(t AT TIME ZONE '+00:00' AS DATETIME), CAST(at AT TIME ZONE INTERVAL 
 --                                     ^^^^^^^^ storage.type.sql
 --                                                     ^^ meta.column-name.sql - keyword
 --                                                        ^^ keyword.other.sql
---                                                                     ^^^^^^^^ storage.type.interval.sql
+--                                                                     ^^^^^^^^ storage.type.sql
 --                                                                                       ^^ keyword.operator.assignment.as.sql
 --                                                                                          ^^^^^^^^ storage.type.sql
 
@@ -1976,11 +1976,11 @@ ALTER EVENT event_name
 --              ^^ keyword.other.sql
 --                 ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                                   ^ keyword.operator.arithmetic.sql
---                                     ^^^^^^^^ storage.type.interval.sql
+--                                     ^^^^^^^^ storage.type.sql
 --                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^^^^ keyword.other.unit.sql
 --                                                     ^ keyword.operator.arithmetic.sql
---                                                       ^^^^^^^^ storage.type.interval.sql
+--                                                       ^^^^^^^^ storage.type.sql
 --                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                  ^^^^^^ keyword.other.unit.sql
 
@@ -2011,7 +2011,7 @@ ALTER EVENT event_name
 --  ^^^^^^ keyword.other.sql
 --         ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                           ^ keyword.operator.arithmetic.sql
---                             ^^^^^^^^ storage.type.interval.sql
+--                             ^^^^^^^^ storage.type.sql
 --                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                        ^^^^^ keyword.other.unit.sql
 
@@ -2025,11 +2025,11 @@ ALTER EVENT event_name
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                         ^ keyword.operator.arithmetic.sql
---                           ^^^^^^^^ storage.type.interval.sql
+--                           ^^^^^^^^ storage.type.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                      ^^^^^ keyword.other.unit.sql
 --                                            ^ keyword.operator.arithmetic.sql
---                                              ^^^^^^^^ storage.type.interval.sql
+--                                              ^^^^^^^^ storage.type.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^^^^ keyword.other.unit.sql
 
@@ -5887,7 +5887,7 @@ ALTER USER IF EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
 --  ^^^^^^^^ variable.parameter.sql
 --           ^^^^^^ variable.parameter.sql
---                  ^^^^^^^^ storage.type.interval.sql
+--                  ^^^^^^^^ storage.type.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^^^ keyword.other.unit.sql
 
@@ -5971,7 +5971,7 @@ ALTER USER u PASSWORD HISTORY 5 PASSWORD REUSE INTERVAL 30 DAY COMMENT 'x';
 --                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^^^^^^^^ variable.parameter.sql
 --                                       ^^^^^ variable.parameter.sql
---                                             ^^^^^^^^ storage.type.interval.sql
+--                                             ^^^^^^^^ storage.type.sql
 --                                                      ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^^^ keyword.other.unit.sql
 --                                                             ^^^^^^^ variable.parameter.sql
@@ -7577,11 +7577,11 @@ CREATE EVENT event_name
 --              ^^ keyword.other.sql
 --                 ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                                   ^ keyword.operator.arithmetic.sql
---                                     ^^^^^^^^ storage.type.interval.sql
+--                                     ^^^^^^^^ storage.type.sql
 --                                              ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                ^^^^ keyword.other.unit.sql
 --                                                     ^ keyword.operator.arithmetic.sql
---                                                       ^^^^^^^^ storage.type.interval.sql
+--                                                       ^^^^^^^^ storage.type.sql
 --                                                                ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                  ^^^^^^ keyword.other.unit.sql
 
@@ -7612,7 +7612,7 @@ CREATE EVENT event_name
 --  ^^^^^^ keyword.other.sql
 --         ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                           ^ keyword.operator.arithmetic.sql
---                             ^^^^^^^^ storage.type.interval.sql
+--                             ^^^^^^^^ storage.type.sql
 --                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                        ^^^^^ keyword.other.unit.sql
 
@@ -7626,11 +7626,11 @@ CREATE EVENT event_name
 --  ^^^^ keyword.other.sql
 --       ^^^^^^^^^^^^^^^^^ support.function.scalar.sql
 --                         ^ keyword.operator.arithmetic.sql
---                           ^^^^^^^^ storage.type.interval.sql
+--                           ^^^^^^^^ storage.type.sql
 --                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                      ^^^^^ keyword.other.unit.sql
 --                                            ^ keyword.operator.arithmetic.sql
---                                              ^^^^^^^^ storage.type.interval.sql
+--                                              ^^^^^^^^ storage.type.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^^^^ keyword.other.unit.sql
 
@@ -13201,7 +13201,7 @@ CREATE
 -- <- meta.statement.create.sql meta.table.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql
 --      ^^^^^^^^^^^ keyword.other.sql
---                  ^^^^^^^^ storage.type.interval.sql
+--                  ^^^^^^^^ storage.type.sql
 --                           ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                              ^^^ keyword.other.unit.sql
 --                                  ^^^^^ keyword.other.sql
@@ -13670,7 +13670,7 @@ CREATE USER IF NOT EXISTS
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
 --  ^^^^^^^^ variable.parameter.sql
 --           ^^^^^^ variable.parameter.sql
---                  ^^^^^^^^ storage.type.interval.sql
+--                  ^^^^^^^^ storage.type.sql
 --                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                             ^^^ keyword.other.unit.sql
 
@@ -16416,7 +16416,7 @@ CREATE USER u PASSWORD HISTORY DEFAULT PASSWORD REUSE INTERVAL 30 DAY;
 --                             ^^^^^^^ constant.language.default.sql
 --                                     ^^^^^^^^ variable.parameter.sql
 --                                              ^^^^^ variable.parameter.sql
---                                                    ^^^^^^^^ storage.type.interval.sql
+--                                                    ^^^^^^^^ storage.type.sql
 --                                                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                ^^^ keyword.other.unit.sql
 --                                                                   ^ punctuation.terminator.statement.sql
@@ -25681,7 +25681,7 @@ SELECT * FROM t FOR SYSTEM_TIME AS OF NOW() - INTERVAL 1 DAY, u FOR SYSTEM_TIME 
 --                                       ^ punctuation.section.arguments.begin.sql
 --                                        ^ punctuation.section.arguments.end.sql
 --                                          ^ keyword.operator.arithmetic.sql
---                                            ^^^^^^^^ storage.type.interval.sql
+--                                            ^^^^^^^^ storage.type.sql
 --                                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                       ^^^ keyword.other.unit.sql
 --                                                          ^ punctuation.separator.sequence.sql
@@ -28248,11 +28248,11 @@ SELECT INTERVAL(23, 1, 15), INTERVAL (1 + 2) DAY, INTERVAL ((1), 2), INTERVAL a 
 --     ^^^^^^^^ support.function.sql
 --             ^ punctuation.section.arguments.begin.sql
 --                ^ punctuation.separator.arguments.sql
---                          ^^^^^^^^ storage.type.interval.sql
+--                          ^^^^^^^^ storage.type.sql
 --                                      ^ keyword.operator.arithmetic.sql
 --                                           ^^^ keyword.other.unit.sql
 --                                                ^^^^^^^^ support.function.sql
---                                                                   ^^^^^^^^ storage.type.interval.sql
+--                                                                   ^^^^^^^^ storage.type.sql
 --                                                                              ^^^ keyword.other.unit.sql
 --                                                                                  ^^^^ keyword.other.sql
 SELECT INTERVAL
@@ -28270,7 +28270,7 @@ SELECT INTERVAL
 SELECT INTERVAL -- unit
 -- <- meta.statement.select.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
---     ^^^^^^^^ storage.type.interval.sql
+--     ^^^^^^^^ storage.type.sql
     1 DAY;
 -- <- meta.statement.select.sql
 -- ^^^^^^ meta.statement.select.sql
@@ -28289,10 +28289,10 @@ SELECT INTERVAL (INTERVAL(1, 2) + 1) DAY, INTERVAL (SELECT 1, 2) DAY FROM t;
 --                                                             ^ meta.statement.select.sql meta.group.sql - meta.statement.select meta.statement.select
 --                                                              ^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --                                                                         ^ - meta.statement
---     ^^^^^^^^ storage.type.interval.sql
+--     ^^^^^^^^ storage.type.sql
 --               ^^^^^^^^ support.function.sql
 --                                   ^^^ keyword.other.unit.sql
---                                        ^^^^^^^^ storage.type.interval.sql
+--                                        ^^^^^^^^ storage.type.sql
 --                                                               ^^^ keyword.other.unit.sql
 
 -- <interval function> (incomplete)
@@ -28301,7 +28301,7 @@ SELECT INTERVAL (1;
 -- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --              ^^ meta.statement.select.sql meta.group.sql
 --                ^ - meta.statement - meta.group
---     ^^^^^^^^ storage.type.interval.sql
+--     ^^^^^^^^ storage.type.sql
 --                ^ punctuation.terminator.statement.sql
 SELECT INTERVAL (1,;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call

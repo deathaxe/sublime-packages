@@ -5567,7 +5567,7 @@ contexts:
   mysql-temporal-interval:
     # see <temporal interval>
     - match: \b(?i:interval)\b
-      scope: storage.type.interval.sql
+      scope: storage.type.sql
       set: mysql-maybe-temporal-interval-group
     - match: (?=\S)
       fail: mysql-interval
