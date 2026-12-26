@@ -10108,6 +10108,22 @@ RECEIVE TOP (1) * FROM q;
 --             ^^^^^^^^^ meta.statement.receive.sql - meta.group
 --                      ^ - meta.statement
 
+-- <merge statement> ::= MERGE INTO <target table> ... (ends ahead of COMMIT and ROLLBACK)
+MERGE INTO t USING u ON t.a = u.a WHEN MATCHED THEN DELETE
+-- <- meta.statement.merge.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
+COMMIT;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.statement.merge
+--^^^^ meta.block.sql meta.statement.commit.sql - meta.statement.merge
+--    ^ - meta.statement - meta.block
+MERGE INTO t
+-- <- meta.statement.merge.sql
+--^^^^^^^^^^ meta.statement.merge.sql
+ROLLBACK;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql - meta.statement.merge
+--^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.merge
+--      ^ - meta.statement - meta.block
+
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
 -- ----------------------------------------------------------------------------

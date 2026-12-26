@@ -981,9 +981,19 @@ contexts:
     - match: \b(?i:channel)\b
       scope: keyword.other.noun.sql
       push: maybe-other-name
+    # (ROLLBACK starts a statement, unless behind NO)
+    - match: \b(?i:no)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-rollback-keyword
     - match: \b{{alter_instance_keywords}}\b
       scope: keyword.other.sql
     - include: inside-alter-common-statement
+
+  mysql-maybe-rollback-keyword:
+    - match: \b(?i:rollback)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   mysql-instance-meta:
     - meta_include_prototype: false
@@ -6191,8 +6201,8 @@ variables:
 ###[ DATA DEFINITION ]#########################################################
 
   alter_instance_keywords: |-
-    (?xi: binlog | error | for | innodb | key | keyring | master | no | on
-    | redo_log | rollback | tls )
+    (?xi: binlog | error | for | innodb | key | keyring | master | on
+    | redo_log | tls )
   # ALTER <object> starts a new statement; else it alters a part of a table
   # (`event`, `user`, ... may be column names, followed by SET | DROP)
   alter_statement_lookahead: |-

@@ -2529,7 +2529,8 @@ contexts:
     - include: pop-before-terminator
     # (a data change statement of a <with list element>)
     - include: pop-before-group-end
-    - match: (?=\b{{schema_statement_begin}}\b)
+    # (schema statements, COMMIT and ROLLBACK are no parts of it)
+    - match: (?=\b(?:{{schema_statement_begin}}|{{commit_keywords}}|{{rollback_keywords}})\b)
       pop: 1
     - match: \b(?i:using)\b
       scope: keyword.other.sql
@@ -3609,7 +3610,7 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: maybe-window-specification
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push: [window-definition-name-meta, single-identifier]
     - include: else-pop
 
@@ -7366,7 +7367,7 @@ contexts:
     - match: \(
       scope: punctuation.section.group.begin.sql
       push: inside-graph-label-group
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push: [graph-label-meta, single-identifier]
 
   graph-label-meta:
@@ -12261,10 +12262,11 @@ variables:
     | do (?!\s*\() | explain )
   # SET starting a statement (not the MySQL SET data type `SET ( ... )`)
   set_statement_lookahead: (?!\s*\()
-  # reserved words starting a statement
+  # reserved words starting a statement (COMMIT and ROLLBACK in dialects not reserving
+  # them, too: they end unterminated statements)
   statement_begin: |-
-    (?xi: {{schema_statement_begin}} | delete | insert | merge | select | set
-    | truncate | update )
+    (?xi: {{schema_statement_begin}} | commit | delete | insert | merge
+    | rollback | select | set | truncate | update )
   # statement keywords which name a function before a bracket (MySQL INSERT(), TRUNCATE())
   statement_keyword_functions: (?!x)x
 

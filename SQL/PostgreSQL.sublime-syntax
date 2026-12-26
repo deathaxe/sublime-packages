@@ -7269,7 +7269,7 @@ variables:
     | on \s+ conflict )
   additional_statement_begin: |-
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
-    | {{loop_condition_keywords}} | begin | declare | end )
+    | {{loop_condition_keywords}} | abort | begin | declare | end )
   conditional_keywords: |-
     (?xi: els(?: e | eif | if ) | if | then )
   loop_condition_keywords: (?i:while)

@@ -1482,6 +1482,21 @@ COMMIT TRANSACTION;
 --^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
 --                ^ - meta.statement - meta.block
 
+-- BEGIN TRANSACTION <select statement> COMMIT TRANSACTION (COMMIT ends the unterminated statement)
+BEGIN TRANSACTION
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+  SELECT a FROM t
+-- <- meta.block.sql - meta.statement
+--^^^^^^^^^^^^^^^ meta.block.sql meta.statement.select.sql
+COMMIT TRANSACTION;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
+--                ^ - meta.statement - meta.block
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
+
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
 -- ----------------------------------------------------------------------------

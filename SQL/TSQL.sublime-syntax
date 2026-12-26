@@ -10059,10 +10059,10 @@ variables:
     | fetch )
   additional_statement_begin: |-
     (?xi: add(?=\s+sensitivity\s+classification\b) | backup | begin | break
-    | bulk | checkpoint | commit | continue | dbcc | declare | deny | else
-    | end | exec(?:ute)? | go | goto | if | kill | print | raiserror | readtext
-    | reconfigure | restore | return | revert | rollback | save | setuser
-    | shutdown | throw | updatetext | use | waitfor | while | writetext )
+    | bulk | checkpoint | continue | dbcc | declare | deny | else | end
+    | exec(?:ute)? | go | goto | if | kill | print | raiserror | readtext
+    | reconfigure | restore | return | revert | save | setuser | shutdown
+    | throw | updatetext | use | waitfor | while | writetext )
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 

@@ -3115,6 +3115,66 @@ SELECT 1;
 --^^^^^^ meta.statement.select.sql - meta.block
 --      ^ - meta.statement - meta.block
 
+-- <statement> ::= ... COMMIT [ WORK ] ; (COMMIT ends unterminated statements: it is reserved)
+SELECT a FROM t
+COMMIT;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.statement.select
+--^^^^ meta.block.sql meta.statement.commit.sql - meta.statement.select
+--    ^ - meta.statement - meta.block
+SELECT * FROM
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^ meta.statement.select.sql
+COMMIT WORK;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^ meta.block.sql meta.statement.commit.sql - meta.statement.select
+--         ^ - meta.statement - meta.block
+UPDATE t SET a = 1 WHERE b = 2
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+COMMIT;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.statement.update
+--^^^^ meta.block.sql meta.statement.commit.sql - meta.statement.update
+--    ^ - meta.statement - meta.block
+
+-- <merge statement> ::= MERGE INTO <target table> ... (ends ahead of COMMIT and ROLLBACK)
+MERGE INTO t USING u ON t.a = u.a WHEN MATCHED THEN DELETE
+-- <- meta.statement.merge.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.merge.sql
+COMMIT;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.statement.merge
+--^^^^ meta.block.sql meta.statement.commit.sql - meta.statement.merge
+--    ^ - meta.statement - meta.block
+MERGE INTO t
+-- <- meta.statement.merge.sql
+--^^^^^^^^^^ meta.statement.merge.sql
+ROLLBACK;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql - meta.statement.merge
+--^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.merge
+--      ^ - meta.statement - meta.block
+
+-- <window clause> ::= WINDOW <window definition list> (COMMIT is no <window name>)
+SELECT a FROM t WINDOW
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+COMMIT;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^ meta.block.sql meta.statement.commit.sql
+--    ^ - meta.statement - meta.block
+--^^^^ keyword.other.verb.sql
+
+-- <label expression> missing (COMMIT is no label name)
+SELECT * FROM GRAPH_TABLE (g MATCH (a IS
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier - meta.graph.vertex
+--                                 ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+COMMIT;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql - meta.statement.select
+--^^^^ meta.block.sql meta.statement.commit.sql - meta.statement.select
+--    ^ - meta.statement - meta.block
+--^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
 -- ----------------------------------------------------------------------------
@@ -14166,6 +14226,25 @@ ROLLBACK TRANSACTION;
 --^^^^^^ keyword.other.verb.sql
 --       ^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- <statement> ::= ... ROLLBACK [ WORK ] ; (ROLLBACK ends unterminated statements)
+SELECT a FROM t WHERE
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+ROLLBACK;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.select
+--      ^ - meta.statement - meta.block
+INSERT INTO t VALUES (1)
+ROLLBACK WORK;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql - meta.statement.insert
+--^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.insert
+--           ^ - meta.statement - meta.block
+DELETE FROM t
+ROLLBACK;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql - meta.statement.delete
+--^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.delete
+--      ^ - meta.statement - meta.block
 
 -- ----------------------------------------------------------------------------
 -- SAVEPOINT statements
