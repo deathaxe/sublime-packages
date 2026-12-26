@@ -1,0 +1,10 @@
+%YAML 1.2
+---
+# AnsiSQL as embedded by a host injecting Jinja
+scope: source.sql.embedded.jinja-ansi-test
+version: 2
+hidden: true
+
+extends:
+  - Packages/SQL/AnsiSQL.sublime-syntax
+  - Packages/SQL/Basic/tests/test_embed_sql_jinja.sublime-syntax

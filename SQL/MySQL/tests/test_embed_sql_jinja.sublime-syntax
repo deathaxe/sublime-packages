@@ -1,0 +1,15 @@
+%YAML 1.2
+---
+# MySQL as embedded by a host injecting Jinja
+scope: source.sql.embedded.jinja-mysql-test
+version: 2
+hidden: true
+
+extends:
+  - Packages/SQL/MySQL.sublime-syntax
+  - Packages/SQL/Basic/tests/test_embed_sql_jinja.sublime-syntax
+
+variables:
+  # see test_embed_sql_jinja: MySQL has a comment token of its own
+  comment_begin: |-
+    (?x: /\* | {{double_dash_comment_begin}} | \# | \{[%#] )

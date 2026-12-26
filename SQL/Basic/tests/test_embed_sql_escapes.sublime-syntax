@@ -1,0 +1,16 @@
+%YAML 1.2
+---
+scope: source.sql.embedded.escaped-test
+version: 2
+# a host writing SQL inside its own quoted strings, so quotes and
+# backslashes are escaped;
+# mixed into each dialect by the "test_embed_sql_escapes in ..." syntaxes
+hidden: true
+
+extends: Packages/SQL/SQL (basic).sublime-syntax
+
+variables:
+  double_quote: \\"
+  single_quote: \\'
+  # an SQL backslash is escaped by the host, too
+  backslash: \\\\

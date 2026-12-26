@@ -1,9 +1,0 @@
-%YAML 1.2
----
-scope: source.sql.embedded.escaped-quotes-ansi-test
-version: 2
-hidden: true
-
-extends:
-  - Packages/SQL/AnsiSQL.sublime-syntax
-  - Test Escaped Quotes.sublime-syntax

@@ -1,0 +1,39 @@
+%YAML 1.2
+---
+scope: source.sql.embedded.placeholders-test
+version: 2
+# a host injecting placeholders through the prototype hooks, as embedders do
+hidden: true
+
+extends: Packages/SQL/SQL (basic).sublime-syntax
+
+contexts:
+
+  prototype:
+    - meta_prepend: true
+    - include: test-placeholders
+
+  comment-prototype:
+    - meta_prepend: true
+    - include: test-placeholders
+
+  identifier-prototype:
+    - meta_prepend: true
+    - include: test-placeholders
+
+  string-prototype:
+    - meta_prepend: true
+    - include: test-placeholders
+
+  test-placeholders:
+    - match: \{\w*\}
+      scope: constant.other.placeholder.test
+    - match: '%s'
+      scope: constant.other.placeholder.test
+
+variables:
+  brace_start: \{\{
+  brace_end: \}\}
+
+  interpolation_start: |-
+    (?x: \{\w*\} | %s )

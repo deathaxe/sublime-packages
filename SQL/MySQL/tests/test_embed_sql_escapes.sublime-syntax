@@ -1,0 +1,10 @@
+%YAML 1.2
+---
+# MySQL as embedded by a host in quoted strings
+scope: source.sql.embedded.escaped-mysql-test
+version: 2
+hidden: true
+
+extends:
+  - Packages/SQL/MySQL.sublime-syntax
+  - Packages/SQL/Basic/tests/test_embed_sql_escapes.sublime-syntax
