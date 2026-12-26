@@ -8122,9 +8122,13 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
-  expressions-except-names:
+  expressions-except-column-names:
+    # (where names are columns: static-method-names)
     - meta_prepend: true
     - include: static-method-invocations
+
+  expressions-except-names:
+    - meta_prepend: true
     - include: tsql-with-table-options
     - include: tsql-graph-match-predicates
     # <output clause> ::= OUTPUT <column specifier> [ , ... ]
@@ -9566,6 +9570,10 @@ contexts:
 
 ###[ OBJECTS ]#################################################################
 
+  qualified-column-name-or-function-call:
+    - meta_prepend: true
+    - include: static-method-names
+
   expect-column-alias-name:
     # <column alias> ::= <identifier> | ' <column alias> '
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/select-clause-transact-sql
@@ -9960,6 +9968,8 @@ variables:
       | {{simple_identifier_start}} | {{interpolation_start}} ) )
   # (db..t omits the schema)
   identifier_accessor: \s*\.(?:\s*\.)?
+  member_accessors: |-
+    (?x: \. | :: )
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}
     | {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )* {{double_quote}}

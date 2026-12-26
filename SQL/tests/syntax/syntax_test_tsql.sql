@@ -19502,6 +19502,20 @@ CREATE TABLE c (a int REFERENCES p (a) ON DELETE SET NULL ON UPDATE SET DEFAULT)
 --                                                                             ^ punctuation.section.group.end.sql
 --                                                                              ^ punctuation.terminator.statement.sql
 
+-- <column definition> ::= <column name> <data type> DEFAULT <type name> :: <method name> ( )
+CREATE TABLE t (a hierarchyid DEFAULT hierarchyid::GetRoot());
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                 ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql
+--                                                        ^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                                          ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                                           ^ - meta.statement - meta.table - meta.group
+--                ^^^^^^^^^^^ storage.type.sql
+--                                    ^^^^^^^^^^^ support.type.sql - storage
+--                                                 ^^^^^^^ support.function.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -37779,6 +37793,28 @@ SELECT * FROM OPENROWSET(BULK 'f', SINGLE_NCLOB) AS x;
 --                                                   ^ - meta.statement
 --                                 ^^^^^^^^^^^^ storage.modifier.tsql - meta.column-name
 
+-- SELECT [ <schema name> . ] <type name> :: <method name> ... (a CLR system type is no data type before ::)
+SELECT geometry::Point(1, 2, 0), dbo.T::m FROM t WHERE hierarchyid::GetRoot() = h;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--               ^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                    ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                             ^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                      ^^ meta.statement.select.sql meta.function-call.sql
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--                                                                  ^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                                                                         ^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                                                                           ^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                                                                               ^ - meta.statement
+--     ^^^^^^^^ support.type.sql - storage
+--             ^^ punctuation.accessor.double-colon.sql
+--               ^^^^^ support.function.sql
+--                               ^^^ meta.database-name.sql
+--                                   ^ support.type.sql
+--                                      ^ support.function.sql
+--                                                     ^^^^^^^^^^^ support.type.sql - storage
+--                                                                  ^^^^^^^ support.function.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
@@ -38499,6 +38535,17 @@ SET OFFSETS;
 --^^^^^^^^^ meta.statement.set.sql
 --         ^ - meta.statement
 --  ^^^^^^^ variable.parameter.sql
+
+-- SET @local_variable = <type name> :: <method name> ( )
+SET @h = hierarchyid::GetRoot();
+-- <- meta.statement.set.sql - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.function-call
+--                    ^^^^^^^ meta.statement.set.sql meta.function-call.sql - meta.group
+--                           ^^ meta.statement.set.sql meta.function-call.sql meta.group.sql
+--                             ^ - meta.statement - meta.function-call - meta.group
+--       ^^^^^^^^^^^ support.type.sql - storage
+--                  ^^ punctuation.accessor.double-colon.sql
+--                    ^^^^^^^ support.function.sql
 
 -- ----------------------------------------------------------------------------
 -- SETUSER statements

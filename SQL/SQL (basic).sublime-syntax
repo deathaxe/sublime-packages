@@ -5293,6 +5293,24 @@ contexts:
     - include: sort-order-keywords
     - include: expressions
 
+  time-zone-expressions:
+    # used by ANSI SQL, PostgreSQL and T-SQL
+    # <time zone> ::= AT <time zone specifier>
+    # <time zone specifier> ::= LOCAL | TIME ZONE <interval primary>
+    # <interval primary> ::= <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone-specifier
+    # (the second keyword tells the operator from columns named at)
+    - match: \b(?i:(at)\s+(local))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+    - match: \b(?i:(at)\s+(time))\b
+      captures:
+        1: keyword.other.sql
+        2: storage.modifier.sql
+      push: maybe-time-zone-keyword
+
   static-method-invocations:
     # used by ANSI SQL and T-SQL
     # <static method invocation> ::= <user-defined type name> :: <method name>
@@ -5300,6 +5318,17 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#static-method-invocation
     - match: (?={{identifier_for_lookahead}}\s*::)
       push:
+        - inside-static-method-invocation
+        - user-defined-type-name-meta
+        - schema-qualified-identifier
+
+  static-method-names:
+    # used by ANSI SQL and T-SQL
+    # see <static method invocation>
+    # (in place of a qualified name: in expressions, this lookahead would be tried at
+    # every token)
+    - match: (?={{identifier_for_lookahead}}\s*::)
+      set:
         - inside-static-method-invocation
         - user-defined-type-name-meta
         - schema-qualified-identifier
@@ -5319,24 +5348,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: support.type.sql
     - include: maybe-further-identifier
-
-  time-zone-expressions:
-    # used by ANSI SQL, PostgreSQL and T-SQL
-    # <time zone> ::= AT <time zone specifier>
-    # <time zone specifier> ::= LOCAL | TIME ZONE <interval primary>
-    # <interval primary> ::= <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#time-zone-specifier
-    # (the second keyword tells the operator from columns named at)
-    - match: \b(?i:(at)\s+(local))\b
-      captures:
-        1: keyword.other.sql
-        2: storage.modifier.sql
-    - match: \b(?i:(at)\s+(time))\b
-      captures:
-        1: keyword.other.sql
-        2: storage.modifier.sql
-      push: maybe-time-zone-keyword
 
 ###[ ACCESS CONTROL EXPRESSIONS ]##############################################
 
@@ -9667,7 +9678,7 @@ contexts:
     # see <predefined type>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#predefined-type
     # (no qualifier of a column name, e.g. date.year)
-    - match: \b{{builtin_type_names}}\b(?!\s*\.)(?={{type_length_args}}|(?!\s*\())
+    - match: \b{{builtin_type_names}}\b(?!\s*{{member_accessors}})(?={{type_length_args}}|(?!\s*\())
       scope: storage.type.sql
       push:
         - maybe-time-zone-clause
@@ -9849,7 +9860,7 @@ contexts:
 
   column-name-or-function-call:
     - meta_include_prototype: false
-    - match: (?={{identifier_part_for_lookahead}}\s*[.(])
+    - match: (?={{identifier_part_for_lookahead}}\s*(?:{{member_accessors}}|\())
       set: qualified-column-name-or-function-call
     - match: (?=\S)
       set: [column-name-meta, identifier-part]
@@ -11985,6 +11996,8 @@ variables:
       {{identifier_part_for_lookahead}} )
   # the dot behind a qualifier (`..` is a range)
   identifier_accessor: \s*\.(?!\.)
+  # what follows a qualifier or the type of a method (ANSI SQL, T-SQL: ::, too)
+  member_accessors: \.
   # one part of it: dialects add their delimiters
   identifier_part_for_lookahead: |-
     (?x: {{simple_identifier}}

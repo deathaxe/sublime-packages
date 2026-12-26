@@ -1024,10 +1024,14 @@ contexts:
 
 ###[ EXPRESSIONS ]#############################################################
 
+  expressions-except-column-names:
+    # (where names are columns: static-method-names)
+    - meta_prepend: true
+    - include: static-method-invocations
+
   expressions-except-names:
     - meta_prepend: true
     - include: new-specifications
-    - include: static-method-invocations
     - include: table-value-constructors
     - include: time-zone-expressions
 
@@ -1239,6 +1243,10 @@ contexts:
 
 ###[ OBJECTS ]#################################################################
 
+  qualified-column-name-or-function-call:
+    - meta_prepend: true
+    - include: static-method-names
+
   maybe-after-table-alias-name:
     - meta_prepend: true
     - include: partitioned-join-clauses
@@ -1330,6 +1338,12 @@ variables:
 
   # routine types of CREATE | ALTER | DROP with METHOD
   ddl_target_routine: '{{routine_types}}'
+
+###[ IDENTIFIERS ]#############################################################
+
+  # static methods: <type name> :: <method name>
+  member_accessors: |-
+    (?x: \. | :: )
 
 ###[ LITERALS ]################################################################
 

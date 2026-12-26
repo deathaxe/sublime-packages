@@ -9932,6 +9932,20 @@ CREATE TABLE c.s.t (a s.ty);
 --                     ^ punctuation.accessor.dot.sql - support.type - meta.database-name
 --                      ^^ support.type.sql - meta.database-name
 
+-- <default option> ::= <static method invocation>
+CREATE TABLE t (a INT DEFAULT s.t::m());
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                 ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql
+--                                  ^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.sql meta.group.sql
+--                                    ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call
+--                                     ^ - meta.statement - meta.table - meta.group
+--                            ^ meta.database-name.sql
+--                              ^ support.type.sql
+--                                 ^ support.function.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -24587,6 +24601,21 @@ SELECT a FROM t FOR SYSTEM_TIME AS OF CURRENT_TIMESTAMP - INTERVAL '1' DAY x, u;
 --                                                                          ^ punctuation.separator.sequence.sql
 --                                                                            ^ meta.table-name.sql
 --                                                                             ^ punctuation.terminator.statement.sql
+
+-- <static method invocation> ::= [ <schema name> . ] <user-defined type name> :: <method name> [ <SQL argument list> ]
+SELECT date::m, s.t::m(1) FROM a;
+-- <- meta.statement.select.sql - meta.function-call
+--^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
+--           ^ meta.statement.select.sql meta.function-call.sql
+--            ^^^^^^^ meta.statement.select.sql - meta.function-call
+--                   ^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                    ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--                       ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group
+--                              ^ - meta.statement
+--     ^^^^ support.type.sql - storage
+--              ^ meta.database-name.sql
+--                ^ support.type.sql
+--                   ^ support.function.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements
