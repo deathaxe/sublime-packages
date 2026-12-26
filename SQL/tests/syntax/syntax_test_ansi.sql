@@ -13484,6 +13484,18 @@ INSERT INTO t (begin, end, set, truncate) VALUES (1);
 --                              ^^^^^^^^ - keyword.other.verb
 --                                        ^^^^^^ keyword.other.sql
 
+-- INSERT INTO <table name> ( <column name> [ , ... ] ) (words of types and clauses are column names there)
+INSERT INTO t (date, text, without) VALUES (1, 2, 3);
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                 ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                         ^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                                  ^ - meta.statement - meta.group
+--             ^^^^ meta.column-name.sql - storage
+--                   ^^^^ meta.column-name.sql - storage
+--                         ^^^^^^^ meta.column-name.sql - keyword
+
 -- ----------------------------------------------------------------------------
 -- MERGE statements
 -- ----------------------------------------------------------------------------

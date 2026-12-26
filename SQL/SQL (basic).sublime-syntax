@@ -5942,6 +5942,7 @@ contexts:
   inside-target-column-list:
     # see <column name list>
     - meta_scope: meta.group.sql
+    - include: target-column-names
     - include: inside-column-name-list
 
   inside-column-name-list:
@@ -5969,6 +5970,11 @@ contexts:
       scope: storage.modifier.sql
       pop: 1
     - include: else-pop
+
+  target-column-names:
+    # only names stand here: matching them spares the lookaheads of expressions
+    - match: '{{name_begin}}'
+      push: [column-name-meta, table-qualified-identifier]
 
 ###[ FILTER EXPRESSIONS ]######################################################
 

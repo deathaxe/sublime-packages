@@ -5147,10 +5147,8 @@ contexts:
       pop: 1
     - include: else-pop
 
-  inside-target-column-list:
-    - meta_prepend: true
+  target-column-names:
     # <column name> . <field name>: PostgreSQL takes no table name before a target
-    # (a name matched here skips the lookaheads of expressions)
     # https://www.postgresql.org/docs/current/rowtypes.html#ROWTYPES-MODIFYING
     - match: '{{name_begin}}'
       push: [column-name-meta, single-identifier]

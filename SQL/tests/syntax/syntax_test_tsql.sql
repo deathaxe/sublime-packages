@@ -28347,6 +28347,18 @@ INSERT INTO likes ($from_id, $to_id) VALUES (@a, @b);
 --                 ^^^^^^^^ variable.language.tsql
 --                           ^^^^^^ variable.language.tsql
 
+-- INSERT INTO <table name> ( <column name> [ , ... ] ) (words of types and clauses are column names there)
+INSERT INTO t (date, text, without) VALUES (1, 2, 3);
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                 ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                         ^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                                  ^ - meta.statement - meta.group
+--             ^^^^ meta.column-name.sql - storage
+--                   ^^^^ meta.column-name.sql - storage
+--                         ^^^^^^^ meta.column-name.sql - keyword
+
 -- ----------------------------------------------------------------------------
 -- KILL statements
 -- ----------------------------------------------------------------------------
