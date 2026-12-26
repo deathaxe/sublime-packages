@@ -382,9 +382,11 @@ contexts:
 
   alter-column-action:
     # <alter column action> ::= <column mask> | DROP MASKED
+    #   | <column constraints> | DROP CHECK
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
     - meta_prepend: true
     - include: cql-column-masks
+    - include: cql-column-constraints
 
   maybe-further-add-action-list:
     # see <alter table instruction>
@@ -839,12 +841,30 @@ contexts:
 
   column-modifiers:
     - meta_prepend: true
-    # <column definition> ::= <column name> <data type> [ STATIC ] [ <column mask> ]
-    #   [ PRIMARY KEY ]
+    # <column definition> ::= <column name> <data type> [ STATIC ] [ NOT NULL ]
+    #   [ <column mask> ] [ <column constraints> ] [ PRIMARY KEY ]
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#static-column
     - match: \b(?i:static)\b
       scope: storage.modifier.cql
     - include: cql-column-masks
+    - include: cql-column-constraints
+
+  cql-column-constraints:
+    # <column constraints> ::= CHECK <column constraint> [ AND <column constraint> ... ]
+    # <column constraint> ::= NOT NULL | <column name> <operator> <term>
+    #   | <function name> [ '(' [ <term> [ , <term> ... ] ] ')' ] [ <operator> <term> ]
+    # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/constraints.adoc
+    - match: \b(?i:check)\b
+      scope: keyword.other.verb.sql
+      push: cql-inside-column-constraint
+
+  cql-inside-column-constraint:
+    # see <column constraints> (no brackets around: it ends with the column)
+    - include: pop-before-next-item
+    - include: pop-before-terminator
+    - match: (?=\b(?i:primary)\b)
+      pop: 1
+    - include: expressions
 
   cql-column-masks:
     # <column mask> ::= MASKED <column mask with clause>
