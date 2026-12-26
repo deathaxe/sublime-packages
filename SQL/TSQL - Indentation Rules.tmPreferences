@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+	<key>scope</key>
+	<string>source.sql.tsql - string - comment.block</string>
+	<key>settings</key>
+	<dict>
+		<!--
+			IF, ELSE and WHILE indent the single statement following them
+			(bracketIndentNextLinePattern), so ELSE neither increases nor
+			decreases as in Indentation Rules.tmPreferences.
+		-->
+		<key>decreaseIndentPattern</key>
+		<string><![CDATA[(?xi)
+			^ \s*
+			(?:
+			  [)\]}]
+			# THEN | ELSE <value> END closes a CASE of an earlier line
+			| (?! .* \b (?: begin | case ) \b )
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b (?: then | else ) \b
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b end \b
+			| end \b (?! \s+ conversation \b )
+			| when \b (?! \s+ (?: not \s+ )? matched \s+ (?: and | by | then ) \b )
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b then \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			)
+		]]></string>
+
+		<key>increaseIndentPattern</key>
+		<string><![CDATA[(?xi)
+			^
+			(?:
+			  (?! \s* when \s+ (?: not \s+ )? matched \s+ (?: and | by | then ) \b )
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  (?: \b (?: begin | then ) | \{ )
+			  \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			# BEGIN of a block at the start of a line (not of a transaction)
+			| \s* (?: \w+ \s* : \s* )? begin \b
+			  (?! \s* ; )
+			  (?! \s+ (?: conversation | dialog | distributed | tran (?: saction )? ) \b )
+			  (?! .* \b end \b )
+			# CASE without END on its line
+			| (?! \s* end \b )
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b case \b (?! .* \b end \b )
+			)
+		]]></string>
+
+		<!--
+			IF and WHILE unless their statement follows on the same line, and
+			the single statement of a MERGE action
+		-->
+		<key>bracketIndentNextLinePattern</key>
+		<string><![CDATA[(?xi)
+			^ \s*
+			(?:
+			  when \s+ (?: not \s+ )? matched \s+ (?: and | by | then ) \b
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  (?<= \b then ) \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			| else \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			| (?: else \s+ )? (?: if | while ) \b
+			  # a statement outside of parentheses
+			  (?! (?: [^()'"] | '[^']*' | "[^"]*"
+			        | \( (?: [^()] | \( (?: [^()] | \( [^()]* \) )* \) )* \) )*?
+			      \b (?: alter | begin | break | continue | create | declare | delete
+			           | drop | exec (?: ute )? | goto | insert | print | raiserror
+			           | return | select | set | throw | truncate | update ) \b
+			      (?! \s* \( ) )
+			  (?! .* ; \s* (?: -- .* )? $ )
+			)
+		]]></string>
+
+		<!-- BEGIN of a block stays at the level of IF, ELSE and WHILE -->
+		<key>disableIndentNextLinePattern</key>
+		<string><![CDATA[(?i)^\s*begin\b(?!\s+(?:conversation|dialog|distributed|tran(?:saction)?)\b)]]></string>
+
+		<key>unIndentedLinePattern</key>
+		<string><![CDATA[(?i)^\s*go\b]]></string>
+	</dict>
+</dict>
+</plist>

@@ -2,27 +2,100 @@
 <plist version="1.0">
 <dict>
 	<key>scope</key>
-	<string>source.sql - string - comment</string>
+	<string>source.sql - string - comment.block</string>
 	<key>settings</key>
 	<dict>
+		<!--
+			Patterns match from the start of a line and see comments and
+			strings: the code in front of a keyword is skipped as strings,
+			quoted names, block comments and anything not starting one.
+			A dialect file replaces the patterns it defines as a whole.
+		-->
 		<key>decreaseIndentPattern</key>
-		<string>(?xi)
-			\)(?!=.*\()
-			|^\s*end\b
-		</string>
-		<key>increaseIndentPattern</key>
-		<string>(?xi)
-			^\s*
+		<string><![CDATA[(?xi)
+			^ \s*
 			(?:
-				(?:create|grant|delete|update|begin)\b
-			#|	select\s*$
+			  [)\]}]
+			# THEN | ELSE <value> END closes a CASE of an earlier line
+			| (?! .* \b (?: begin | case ) \b )
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b (?: then | else ) \b
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b end \b
+			| end \b
+			| elseif \b
+			| until \b
+			# ELSE of IF and CASE statements (not ELSE <value>)
+			| else \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			# a branch of CASE and MERGE statements (not WHEN ... THEN <value>)
+			| when \b (?! \s+ (?: not \s+ )? matched \s+ (?: and | by | then ) \b )
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b then \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
 			)
-			|\((?!.*\))
-		</string>
-		<key>unIndentedLinePattern</key>
-		<string>(?xi)
-			^go$
-		</string>
+		]]></string>
+
+		<key>increaseIndentPattern</key>
+		<string><![CDATA[(?xi)
+			^
+			(?:
+			# branch and loop headers ending a line
+			  (?! \s* when \s+ (?: not \s+ )? matched \s+ (?: and | by | then ) \b )
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b then \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			| \s* (?: (?: \w+ \s* : | << \s* \w+ \s* >> ) \s* )? (?: for | while ) \b
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b do \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			# blocks opened at the end of a line (not END LOOP)
+			| (?! \s* end \b )
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  (?: \b (?: begin | loop | repeat ) | [\[{] )
+			  \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			# BEGIN of a block at the start of a line (not of a transaction)
+			| \s* (?: \w+ \s* : \s* | << \s* \w+ \s* >> \s* )? begin \b
+			  (?! \s* ; )
+			  (?! \s+ (?: conversation | (?: not \s+ )? deferrable | dialog | distributed
+			            | isolation | read | tran (?: saction )? | work ) \b )
+			  (?! .* \b end \b )
+			# CASE without END on its line
+			| (?! \s* end \b )
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b case \b (?! .* \b end \b )
+			| \s* else \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			# UNTIL of REPEAT, its END REPEAT follows
+			| \s* until \b (?! .* \b end \s+ repeat \b )
+			)
+		]]></string>
+
+		<!--
+			Only the next line: actions of MERGE and DO of ON CONFLICT or
+			events are single statements, which nothing closes.
+		-->
+		<key>bracketIndentNextLinePattern</key>
+		<string><![CDATA[(?xi)
+			^
+			(?:
+			  \s* when \s+ (?: not \s+ )? matched \s+ (?: and | by | then ) \b
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  (?<= \b then ) \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			| (?! \s* (?: \w+ \s* : \s* )? (?: for | while ) \b )
+			  (?: [^-'"/\#] | -(?!-) | /(?!\*) | \#(?!\s) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b do \s* (?: /\*.*?\*/ \s* )* (?: (?: --|\#\s ) .* )? $
+			)
+		]]></string>
+
+		<!-- BEGIN of a block stays at the level of the line before it -->
+		<key>disableIndentNextLinePattern</key>
+		<string><![CDATA[(?xi)
+			^ \s*
+			(?:
+			  \{ [\]})]* \s* $
+			| begin \b (?! \s+ (?: conversation | dialog | distributed | tran (?: saction )?
+			                  | work ) \b )
+			)
+		]]></string>
+
+		<key>indentSquareBrackets</key>
+		<true/>
 	</dict>
 </dict>
 </plist>

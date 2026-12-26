@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+	<key>scope</key>
+	<string>source.sql.psql - string - comment.block</string>
+	<key>settings</key>
+	<dict>
+		<!--
+			The patterns of Indentation Rules.tmPreferences and those of
+			PL/pgSQL: ELSIF and the EXCEPTION section of blocks.
+		-->
+		<key>decreaseIndentPattern</key>
+		<string><![CDATA[(?xi)
+			^ \s*
+			(?:
+			  [)\]}]
+			# THEN | ELSE <value> END closes a CASE of an earlier line
+			| (?! .* \b (?: begin | case ) \b )
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b (?: then | else ) \b
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b end \b
+			| end \b
+			| (?: elseif | elsif | until ) \b
+			# ELSE of IF and CASE statements (not ELSE <value>), EXCEPTION
+			| (?: else | exception ) \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			# a branch of CASE and MERGE statements, an exception handler
+			| when \b (?! \s+ (?: not \s+ )? matched \s+ (?: and | by | then ) \b )
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b then \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			)
+		]]></string>
+
+		<key>increaseIndentPattern</key>
+		<string><![CDATA[(?xi)
+			^
+			(?:
+			# branch and loop headers ending a line
+			  (?! \s* when \s+ (?: not \s+ )? matched \s+ (?: and | by | then ) \b )
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b then \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			| \s* (?: (?: \w+ \s* : | << \s* \w+ \s* >> ) \s* )? (?: for | while ) \b
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b do \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			# blocks opened at the end of a line (not END LOOP)
+			| (?! \s* end \b )
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  (?: \b (?: begin | loop | repeat ) | [\[{] )
+			  \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			# BEGIN of a block at the start of a line (not of a transaction)
+			| \s* (?: << \s* \w+ \s* >> \s* )? begin \b
+			  (?! \s* ; )
+			  (?! \s+ (?: (?: not \s+ )? deferrable | isolation | read | transaction
+			            | work ) \b )
+			  (?! .* \b end \b )
+			# CASE without END on its line
+			| (?! \s* end \b )
+			  (?: [^-'"/] | -(?!-) | /(?!\*) | '[^']*' | "[^"]*" | /\*.*?\*/ )*?
+			  \b case \b (?! .* \b end \b )
+			| \s* (?: else | exception ) \s* (?: /\*.*?\*/ \s* )* (?: -- .* )? $
+			)
+		]]></string>
+	</dict>
+</dict>
+</plist>

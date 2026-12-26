@@ -1,0 +1,56 @@
+-- SYNTAX TEST reindent "Packages/SQL/PostgreSQL.sublime-syntax"
+CREATE FUNCTION f(a int) RETURNS int AS $$
+BEGIN
+    FOR r IN SELECT * FROM t LOOP
+        IF r.a > 0 THEN
+            RETURN NEXT r;
+        ELSIF r.a < 0 THEN
+            CONTINUE;
+        END IF;
+    END LOOP;
+    FOREACH x IN ARRAY arr
+    LOOP
+        NULL;
+    END LOOP;
+    <<outer>>
+    LOOP
+        EXIT outer;
+    END LOOP;
+    WHILE x > 0 LOOP
+        x := x - 1;
+    END LOOP;
+    BEGIN
+        x := 1 / 0;
+    EXCEPTION
+    WHEN division_by_zero THEN
+        RAISE NOTICE 'caught';
+    WHEN OTHERS THEN
+        RAISE EXCEPTION 'then';
+    END;
+    CASE x
+    WHEN 1, 2 THEN
+        NULL;
+    ELSE
+        NULL;
+    END CASE;
+    RETURN 1;
+END;
+$$ LANGUAGE plpgsql;
+
+BEGIN ISOLATION LEVEL SERIALIZABLE;
+SELECT ARRAY[
+    1,
+    2
+];
+MERGE INTO t
+USING s
+ON t.a = s.a
+WHEN MATCHED THEN
+    UPDATE SET b = s.b
+WHEN NOT MATCHED THEN
+    INSERT (a) VALUES (s.a);
+INSERT INTO t (a)
+VALUES (1)
+ON CONFLICT (a) DO
+    UPDATE SET a = 2;
+COMMIT;
