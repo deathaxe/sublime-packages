@@ -4799,6 +4799,7 @@ contexts:
     - match: \b(?i:begin)\b
       scope: keyword.other.verb.sql
       set:
+        - block-meta
         - transaction-meta
         - maybe-transaction-characteristics
         - maybe-transaction-work

@@ -21,9 +21,6 @@ contexts:
 
   dml-statement:
     - meta_prepend: true
-    # (BEGIN TRANSACTION before the BEGIN of batches)
-    - include: cql-transaction-statement
-    - include: cql-batch-statement
     - include: cql-copy-statement
 
   other-statement:
@@ -223,20 +220,6 @@ contexts:
 
 ###[ DML BATCH STATEMENTS ]####################################################
 
-  cql-batch-statement:
-    # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
-    #   [ USING <update parameter> [ AND <update parameter> ... ] ]
-    #   <modification statement> [ ; <modification statement> ... ] APPLY BATCH
-    # <modification statement> ::= <insert statement> | <update statement> | <delete statement>
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
-    - match: \b(?i:begin)\b
-      scope: keyword.other.verb.sql
-      set:
-        - cql-batch-meta
-        - pop-before-next-token
-        - cql-inside-batch-statement
-        - cql-maybe-batch-type
-
   cql-batch-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.batch.sql
@@ -273,13 +256,6 @@ contexts:
     - match: \b(?i:batch)\b
       scope: keyword.other.cql
       pop: 1
-    # see <transaction statement>, split over lines: not a batch after all
-    - match: \b(?i:transaction)\b
-      scope: keyword.other.noun.sql
-      pop: 4
-      push:
-        - transaction-meta
-        - cql-inside-transaction-statement
     - include: else-pop
 
 ###[ DML COPY STATEMENTS ]#####################################################
@@ -313,23 +289,6 @@ contexts:
     - include: else-pop
 
 ###[ DML TRANSACTION STATEMENTS ]##############################################
-
-  cql-transaction-statement:
-    # <transaction statement> ::= BEGIN TRANSACTION [ <let statement> ; ... ]
-    #   [ <select statement> ; | SELECT <row reference> [ , ... ] ; ]
-    #   [ IF <condition> [ AND <condition> ... ] THEN <modification statement> ; ...
-    #     [ ELSE IF <condition> ... THEN <modification statement> ; ... ] ...
-    #     [ ELSE <modification statement> ; ... ] END IF ]
-    #   [ <modification statement> ; ... ] COMMIT TRANSACTION
-    # <row reference> ::= <variable name> [ . <column name> ]
-    # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/transactions.adoc
-    - match: \b(?i:(begin)\s+(transaction))\b
-      captures:
-        1: keyword.other.verb.sql
-        2: keyword.other.noun.sql
-      set:
-        - transaction-meta
-        - cql-inside-transaction-statement
 
   cql-inside-transaction-statement:
     # see <transaction statement>; the statements inside are terminated
@@ -661,6 +620,40 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#update-statement
     - meta_prepend: true
     - include: cql-arrays
+
+###[ CONTROL STATEMENTS ]######################################################
+
+  inside-begin-block:
+    - meta_prepend: true
+    # <transaction statement> ::= BEGIN TRANSACTION [ <let statement> ; ... ]
+    #   [ <select statement> ; | SELECT <row reference> [ , ... ] ; ]
+    #   [ IF <condition> [ AND <condition> ... ] THEN <modification statement> ; ...
+    #     [ ELSE IF <condition> ... THEN <modification statement> ; ... ] ...
+    #     [ ELSE <modification statement> ; ... ] END IF ]
+    #   [ <modification statement> ; ... ] COMMIT TRANSACTION
+    # <row reference> ::= <variable name> [ . <column name> ]
+    # https://github.com/apache/cassandra/blob/trunk/doc/modules/cassandra/pages/developing/cql/transactions.adoc
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.noun.sql
+      set:
+        - block-meta
+        - transaction-meta
+        - cql-inside-transaction-statement
+
+  begin-block-body:
+    # (CQL has no compound statements: BEGIN begins a batch)
+    # <batch statement> ::= BEGIN [ UNLOGGED | COUNTER ] BATCH
+    #   [ USING <update parameter> [ AND <update parameter> ... ] ]
+    #   <modification statement> [ ; <modification statement> ... ] APPLY BATCH
+    # <modification statement> ::= <insert statement> | <update statement> | <delete statement>
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#batch_statement
+    - match: (?=\S)
+      set:
+        - block-meta
+        - cql-batch-meta
+        - pop-before-next-token
+        - cql-inside-batch-statement
+        - cql-maybe-batch-type
 
 ###[ DESCRIBE STATEMENTS ]#####################################################
 
@@ -1304,6 +1297,8 @@ contexts:
 ###############################################################################
 
 variables:
+  begin_without_end_words: |-
+    (?xi: batch | counter | tran(?:saction)? | unlogged | work )
 
 ###[ ACCESS CONTROL ]##########################################################
 

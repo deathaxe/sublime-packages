@@ -681,13 +681,14 @@ DECLARE {{ c }} CURSOR FOR SELECT a FROM t;
 
 -- output as <transaction name>
 BEGIN TRANSACTION {{ t }} WITH MARK 'a';
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.interpolation
---^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.interpolation
---                ^^^^^^^ meta.statement.transaction.sql meta.interpolation.test
---                       ^ meta.statement.transaction.sql - meta.clause.with - meta.interpolation
---                        ^^^^^^^^^^ meta.statement.transaction.sql meta.clause.with.sql - meta.string
---                                  ^^^ meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
---                                     ^ - meta.statement - meta.clause.with - meta.string
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.interpolation
+--^^^^ meta.block.sql - meta.statement - meta.interpolation
+--    ^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.interpolation
+--                ^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.interpolation.test
+--                       ^ meta.block.sql meta.statement.transaction.sql - meta.interpolation - meta.clause.with
+--                        ^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql - meta.string
+--                                  ^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
+--                                     ^ - meta.statement - meta.block - meta.string - meta.clause.with
 --                ^^^^^^^ meta.transaction-name.tsql
 --                        ^^^^ keyword.other.sql
 
@@ -1114,24 +1115,26 @@ ALTER TABLE t SWITCH TO /* c */ {{ dbo }}.u;
 
 -- BEGIN DIALOG @h FROM SERVICE <placeholder> TO SERVICE 't'; (comments before names)
 BEGIN DIALOG @h FROM SERVICE /* c */ {{ s }} TO SERVICE 't';
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.interpolation
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.interpolation
---                                   ^^^^^^^ meta.statement.conversation.sql meta.interpolation.test
---                                          ^^^^^^^^^^^^ meta.statement.conversation.sql - meta.interpolation - meta.string
---                                                      ^^^ meta.statement.conversation.sql meta.string.sql
---                                                         ^ - meta.statement - meta.string
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.interpolation
+--^^^^ meta.block.sql - meta.statement - meta.interpolation
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.interpolation
+--                                   ^^^^^^^ meta.block.sql meta.statement.conversation.sql meta.interpolation.test
+--                                          ^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.interpolation - meta.string
+--                                                      ^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql
+--                                                         ^ - meta.statement - meta.block - meta.string
 --                                   ^^^^^^^ meta.other-name.sql
 --                                           ^^ keyword.other.sql
 
 -- BEGIN TRANSACTION <placeholder> WITH MARK 'd'; (comments before names)
 BEGIN TRANSACTION /* c */ {{ t }} WITH MARK 'd';
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.interpolation
---^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.interpolation
---                        ^^^^^^^ meta.statement.transaction.sql meta.interpolation.test
---                               ^ meta.statement.transaction.sql - meta.clause.with - meta.interpolation
---                                ^^^^^^^^^^ meta.statement.transaction.sql meta.clause.with.sql - meta.string
---                                          ^^^ meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
---                                             ^ - meta.statement - meta.clause.with - meta.string
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.interpolation
+--^^^^ meta.block.sql - meta.statement - meta.interpolation
+--    ^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.interpolation
+--                        ^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.interpolation.test
+--                               ^ meta.block.sql meta.statement.transaction.sql - meta.interpolation - meta.clause.with
+--                                ^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql - meta.string
+--                                          ^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
+--                                             ^ - meta.statement - meta.block - meta.string - meta.clause.with
 --                        ^^^^^^^ meta.transaction-name.tsql
 --                                ^^^^ keyword.other.sql
 

@@ -2598,8 +2598,9 @@ ALTER VIEW x;
 
 -- BEGIN { TRANSACTION | WORK } [ <transaction mode> ] (vendor extension)
 BEGIN TRANSACTION;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --               ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
@@ -2607,8 +2608,9 @@ BEGIN TRANSACTION;
 
 -- BEGIN WORK (vendor extension)
 BEGIN WORK;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^ meta.block.sql meta.statement.transaction.sql
 --        ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
@@ -2616,8 +2618,9 @@ BEGIN WORK;
 
 -- BEGIN TRANSACTION <transaction characteristics> (vendor extension)
 BEGIN TRANSACTION READ ONLY;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                         ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
@@ -2631,8 +2634,8 @@ BEGIN
 --^^^ meta.block.sql - meta.statement
 --^^^ keyword.other.verb.begin.sql
 TRANSACTION;
--- <- meta.statement.transaction.sql keyword.other.noun.sql
---^^^^^^^^^ meta.statement.transaction.sql - meta.block
+-- <- meta.block.sql meta.statement.transaction.sql keyword.other.noun.sql
+--^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --         ^ - meta.statement - meta.block
 --^^^^^^^^^ keyword.other.noun.sql
 --         ^ punctuation.terminator.statement.sql
@@ -2684,13 +2687,34 @@ BEGIN
 --^^^ meta.block.sql - meta.statement
 --^^^ keyword.other.verb.begin.sql
 TRANSACTION READ ONLY;
--- <- meta.statement.transaction.sql keyword.other.noun.sql
---^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
+-- <- meta.block.sql meta.statement.transaction.sql keyword.other.noun.sql
+--^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                   ^ - meta.statement - meta.block
 --^^^^^^^^^ keyword.other.noun.sql
 --          ^^^^ constant.language.transaction.sql
 --               ^^^^ constant.language.transaction.sql
 --                   ^ punctuation.terminator.statement.sql
+
+-- <compound statement> with a loop labelled <label name> spelled like WORK
+BEGIN work: LOOP LEAVE work; END LOOP work; END;
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
+--^^^^^^^^^^ meta.block.sql - meta.statement
+--          ^^^^ meta.block.sql meta.statement.loop.sql
+--              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--                                             ^ - meta.statement - meta.block
+--^^^ keyword.other.verb.begin.sql
+--    ^^^^ entity.name.label.sql
+--        ^ punctuation.separator.label.sql
+--          ^^^^ keyword.control.loop.sql
+--               ^^^^^ keyword.control.flow.sql
+--                     ^^^^ meta.label-name.sql
+--                         ^ punctuation.terminator.statement.sql
+--                           ^^^ keyword.control.loop.end.sql
+--                               ^^^^ keyword.control.loop.end.sql
+--                                    ^^^^ meta.label-name.sql
+--                                        ^ punctuation.terminator.statement.sql
+--                                          ^^^ keyword.other.verb.end.sql
+--                                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CALL statements

@@ -7117,15 +7117,6 @@ contexts:
   control-statement:
     - meta_prepend: true
     - include: tsql-label-definitions
-    # <try catch statement> ::= BEGIN TRY { <statement> | <statement list> } END TRY
-    #   BEGIN CATCH [ { <statement> | <statement list> } ] END CATCH
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
-    # (the keyword pair tells BEGIN TRY from BEGIN ... END blocks)
-    - match: \b(?i:(begin)\s+(catch|try))\b
-      captures:
-        1: keyword.other.verb.begin.sql
-        2: keyword.control.exception.tsql
-      set: tsql-inside-try-catch-block
     # END TRY | END CATCH without matching BEGIN
     - match: \b(?i:(end)\s+(catch|try))\b
       captures:
@@ -7195,22 +7186,53 @@ contexts:
       scope: keyword.control.flow.waitfor.tsql
       set: tsql-maybe-waitfor-keyword
 
-  inside-compound-statement:
+  inside-begin-block:
     - meta_prepend: true
-    - include: tsql-pop-before-go
-
-  maybe-begin-atomic-keyword:
-    # see <begin transaction statement>, <begin distributed transaction statement>, split
-    # over lines: a transaction, no block
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-transaction-transact-sql
-    - meta_prepend: true
+    # <try catch statement> ::= BEGIN TRY { <statement> | <statement list> } END TRY
+    #   BEGIN CATCH [ { <statement> | <statement list> } ] END CATCH
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/try-catch-transact-sql
+    - match: \b(?i:catch|try)\b
+      scope: keyword.control.exception.tsql
+      set: tsql-inside-try-catch-block
+    # see <begin transaction statement>, <begin distributed transaction statement>
     - match: (?=\b(?i:distributed|tran(?:saction)?)\b)
-      pop: 2
-      push:
+      set:
+        - block-meta
         - transaction-meta
         - tsql-maybe-transaction-with-clause
         - tsql-maybe-transaction-name
         - tsql-maybe-transaction-keyword
+    # <begin dialog statement> ::= BEGIN DIALOG [ CONVERSATION ] <local variable>
+    #   FROM SERVICE <service name> TO SERVICE <service name>
+    #   [ , { <service broker guid> | 'CURRENT DATABASE' } ] [ ON CONTRACT <contract name> ]
+    #   [ WITH [ { RELATED_CONVERSATION = <conversation handle>
+    #   | RELATED_CONVERSATION_GROUP = <conversation group id> } ]
+    #   [ [ , ] LIFETIME = <dialog lifetime> ] [ [ , ] ENCRYPTION = { ON | OFF } ] ]
+    # <dialog lifetime> ::= <unsigned integer>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-dialog-conversation-transact-sql
+    - match: \b(?i:dialog)\b
+      scope: keyword.other.noun.sql
+      set:
+        - block-meta
+        - tsql-conversation-meta
+        - tsql-inside-begin-dialog-statement
+        - tsql-maybe-conversation-statement-keyword
+    # <begin conversation timer statement> ::= BEGIN CONVERSATION TIMER ( <conversation handle> )
+    #   TIMEOUT = <timeout>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-conversation-timer-transact-sql
+    - match: \b(?i:conversation)\b
+      scope: keyword.other.noun.sql
+      set:
+        - block-meta
+        - tsql-conversation-meta
+        - tsql-inside-conversation-timer-statement
+        - tsql-maybe-timeout-keyword
+        - maybe-group
+        - tsql-maybe-timer-keyword
+
+  inside-compound-statement:
+    - meta_prepend: true
+    - include: tsql-pop-before-go
 
   maybe-after-atomic-keyword:
     # see <atomic block>
@@ -7620,6 +7642,31 @@ contexts:
 
 ###[ SERVICE BROKER STATEMENTS ]###############################################
 
+  tsql-inside-begin-dialog-statement:
+    # see <begin dialog statement>
+    - match: \b(?i:from|on)\b
+      scope: keyword.other.sql
+    - include: tsql-to-keywords
+    - match: \b(?i:contract|service)\b
+      scope: keyword.other.noun.sql
+      push: tsql-maybe-broker-service-name
+    - include: tsql-conversation-with-clauses
+    - include: pop-before-statement-end
+    - include: expressions
+
+  tsql-maybe-broker-service-name:
+    # a service or contract name (TO SERVICE takes a string)
+    - meta_include_prototype: false
+    - match: (?=(?:\b(?i:N))?{{single_quote}})
+      pop: 1
+    - include: maybe-other-name
+
+  tsql-inside-conversation-timer-statement:
+    # <conversation timer statement> ::= <begin conversation timer statement>
+    # see <begin conversation timer statement>: TIMEOUT = <timeout>
+    - include: pop-before-statement-end
+    - include: expressions
+
   tsql-inside-get-conversation-group-statement:
     # see <get conversation group statement>
     - match: \b(?i:conversation|group)\b
@@ -7627,6 +7674,19 @@ contexts:
     - include: tsql-queue-from-clauses
     - include: pop-before-statement-end
     - include: expressions
+
+  tsql-maybe-timeout-keyword:
+    # TIMEOUT [ = ] <timeout> of WAITFOR, BEGIN CONVERSATION TIMER
+    - match: \b(?i:timeout)\b
+      scope: variable.parameter.sql
+      set: maybe-equals-assignment-operator
+    - include: else-pop
+
+  tsql-maybe-timer-keyword:
+    - match: \b(?i:timer)\b
+      scope: keyword.other.tsql
+      pop: 1
+    - include: else-pop
 
   tsql-service-broker-statement:
     # <send statement> ::= SEND ON CONVERSATION { <conversation handle>
@@ -7657,36 +7717,6 @@ contexts:
         - tsql-maybe-top-clause
     # see <get conversation group statement>
     - include: get-statement
-    # <begin dialog statement> ::= BEGIN DIALOG [ CONVERSATION ] <local variable>
-    #   FROM SERVICE <service name> TO SERVICE <service name>
-    #   [ , { <service broker guid> | 'CURRENT DATABASE' } ] [ ON CONTRACT <contract name> ]
-    #   [ WITH [ { RELATED_CONVERSATION = <conversation handle>
-    #   | RELATED_CONVERSATION_GROUP = <conversation group id> } ]
-    #   [ [ , ] LIFETIME = <dialog lifetime> ] [ [ , ] ENCRYPTION = { ON | OFF } ] ]
-    # <dialog lifetime> ::= <unsigned integer>
-    # <begin conversation timer statement> ::= BEGIN CONVERSATION TIMER ( <conversation handle> )
-    #   TIMEOUT = <timeout>
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-dialog-conversation-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/begin-conversation-timer-transact-sql
-    # (the keyword pair tells them from BEGIN ... END blocks)
-    - match: \b(?i:(begin)\s+(dialog))\b
-      captures:
-        1: keyword.other.verb.sql
-        2: keyword.other.noun.sql
-      set:
-        - tsql-conversation-meta
-        - tsql-inside-begin-dialog-statement
-        - tsql-maybe-conversation-statement-keyword
-    - match: \b(?i:(begin)\s+(conversation))\b
-      captures:
-        1: keyword.other.verb.sql
-        2: keyword.other.noun.sql
-      set:
-        - tsql-conversation-meta
-        - tsql-inside-conversation-timer-statement
-        - tsql-maybe-timeout-keyword
-        - maybe-group
-        - tsql-maybe-timer-keyword
     # <end conversation statement> ::= END CONVERSATION <conversation handle>
     #   [ WITH ERROR = <failure code> DESCRIPTION = <failure text> | WITH CLEANUP ]
     # <failure code> ::= <unsigned integer>
@@ -7713,31 +7743,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.conversation.sql
     - include: immediately-pop
-
-  tsql-inside-begin-dialog-statement:
-    # see <begin dialog statement>
-    - match: \b(?i:from|on)\b
-      scope: keyword.other.sql
-    - include: tsql-to-keywords
-    - match: \b(?i:contract|service)\b
-      scope: keyword.other.noun.sql
-      push: tsql-maybe-broker-service-name
-    - include: tsql-conversation-with-clauses
-    - include: pop-before-statement-end
-    - include: expressions
-
-  tsql-maybe-broker-service-name:
-    # a service or contract name (TO SERVICE takes a string)
-    - meta_include_prototype: false
-    - match: (?=(?:\b(?i:N))?{{single_quote}})
-      pop: 1
-    - include: maybe-other-name
-
-  tsql-inside-conversation-timer-statement:
-    # <conversation timer statement> ::= <begin conversation timer statement>
-    # see <begin conversation timer statement>: TIMEOUT = <timeout>
-    - include: pop-before-statement-end
-    - include: expressions
 
   tsql-inside-end-conversation-statement:
     # see <end conversation statement>
@@ -7805,19 +7810,6 @@ contexts:
     # CONVERSATION of BEGIN DIALOG CONVERSATION, END | MOVE CONVERSATION
     - match: \b(?i:conversation)\b
       scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
-
-  tsql-maybe-timeout-keyword:
-    # TIMEOUT [ = ] <timeout> of WAITFOR, BEGIN CONVERSATION TIMER
-    - match: \b(?i:timeout)\b
-      scope: variable.parameter.sql
-      set: maybe-equals-assignment-operator
-    - include: else-pop
-
-  tsql-maybe-timer-keyword:
-    - match: \b(?i:timer)\b
-      scope: keyword.other.tsql
       pop: 1
     - include: else-pop
 
@@ -7916,14 +7908,6 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-distributed-transaction-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/save-transaction-transact-sql
     - meta_prepend: true
-    # (the lookahead tells BEGIN TRAN from BEGIN ... END blocks)
-    - match: \b(?i:begin)\b(?=\s+(?i:distributed|tran(?:saction)?)\b)
-      scope: keyword.other.verb.sql
-      set:
-        - transaction-meta
-        - tsql-maybe-transaction-with-clause
-        - tsql-maybe-transaction-name
-        - tsql-maybe-transaction-keyword
     - match: \b(?i:save)\b
       scope: keyword.other.verb.sql
       set:
@@ -7947,22 +7931,6 @@ contexts:
         - tsql-maybe-transaction-with-clause
         - tsql-maybe-transaction-name
     - include: tsql-transaction-with-clause
-
-  maybe-transaction-characteristics:
-    # <set transaction isolation level statement> ::= SET TRANSACTION ISOLATION LEVEL
-    #   { READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SNAPSHOT | SERIALIZABLE }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:snapshot)\b
-      scope: constant.language.transaction.tsql
-
-  tsql-maybe-transaction-keyword:
-    - match: \b(?i:distributed)\b
-      scope: storage.modifier.tsql
-    - match: \b(?i:tran(?:saction)?)\b
-      scope: keyword.other.noun.sql
-      pop: 1
-    - include: else-pop
 
   tsql-maybe-transaction-name:
     - meta_include_prototype: false
@@ -8005,6 +7973,22 @@ contexts:
       scope: variable.parameter.sql
       set: maybe-single-string
     - include: tsql-with-group
+    - include: else-pop
+
+  maybe-transaction-characteristics:
+    # <set transaction isolation level statement> ::= SET TRANSACTION ISOLATION LEVEL
+    #   { READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SNAPSHOT | SERIALIZABLE }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:snapshot)\b
+      scope: constant.language.transaction.tsql
+
+  tsql-maybe-transaction-keyword:
+    - match: \b(?i:distributed)\b
+      scope: storage.modifier.tsql
+    - match: \b(?i:tran(?:saction)?)\b
+      scope: keyword.other.noun.sql
+      pop: 1
     - include: else-pop
 
 ###[ TRIGGER STATEMENTS ]######################################################
@@ -9756,6 +9740,8 @@ contexts:
 ###############################################################################
 
 variables:
+  begin_without_end_words: |-
+    (?xi: conversation | dialog | distributed | tran(?:saction)? | work )
   # the characters after the backslash of RE2 regular expressions
   # https://learn.microsoft.com/en-us/sql/relational-databases/regular-expressions/overview
   regexp_anchor_escapes: '[AzbB]'
@@ -10027,9 +10013,6 @@ variables:
     | OPTIMISTIC | READ_ONLY | SCROLL | SCROLL_LOCKS | STATIC | TYPE_WARNING )
   parameter_modifiers: |-
     (?xi: out(?:put)? | readonly | varying )
-  routine_begin_exclusions: |-
-    (?xi: catch | conversation | dialog | distributed | tran(?:saction)? | try
-    | work )
   # (APPEND: <create trigger statement> WITH APPEND)
   routine_options: |-
     (?xi: append | encryption | native_compilation | recompile | schemabinding

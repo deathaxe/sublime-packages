@@ -9043,7 +9043,7 @@ BEGIN TRY SELECT 1; END TRY BEGIN CATCH END CATCH;
 -- <begin end block> ::= BEGIN <sql statement> ... END
 BEGIN
 --^^^ meta.block.sql
--- <- meta.block.sql keyword.other.verb.begin.sql
+-- <- meta.block.sql keyword.other.verb.begin
 
 -- WAITFOR DELAY '<time to pass>' ;
     WAITFOR DELAY '02:00';
@@ -9073,7 +9073,7 @@ END;
 -- <begin end block> ::= BEGIN <sql statement> ... END
 BEGIN
 --^^^ meta.block.sql
--- <- meta.block.sql keyword.other.verb.begin.sql
+-- <- meta.block.sql keyword.other.verb.begin
 
 -- WAITFOR TIME '<time to execute>' ;
     WAITFOR TIME '22:20';
@@ -9102,8 +9102,9 @@ END;
 
 -- BEGIN TRAN ;
 BEGIN TRAN;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^ meta.block.sql meta.statement.transaction.sql
 --        ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
@@ -9111,8 +9112,9 @@ BEGIN TRAN;
 
 -- BEGIN TRANSACTION <tran name variable> ;
 BEGIN TRANSACTION @t;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                  ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
@@ -9122,11 +9124,12 @@ BEGIN TRANSACTION @t;
 
 -- BEGIN TRANSACTION <transaction name> WITH MARK '<description>' ;
 BEGIN TRANSACTION t WITH MARK 'd';
--- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.clause.with
---^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.clause.with - meta.string
---                  ^^^^^^^^^^ meta.statement.transaction.sql meta.clause.with.sql - meta.string
---                            ^^^ meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
---                               ^ - meta.statement - meta.clause.with
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.clause.with - meta.string
+--^^^^ meta.block.sql - meta.statement - meta.clause.with - meta.string
+--    ^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.clause.with - meta.string
+--                  ^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql - meta.string
+--                            ^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
+--                               ^ - meta.statement - meta.block - meta.string - meta.clause.with
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^ meta.transaction-name.tsql
@@ -9139,8 +9142,9 @@ BEGIN TRANSACTION t WITH MARK 'd';
 
 -- BEGIN TRANSACTION <transaction name> WITH MARK '<description>'
 BEGIN TRANSACTION t
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^ meta.transaction-name.tsql
@@ -9165,8 +9169,9 @@ BEGIN TRANSACTION t
 
 -- BEGIN DISTRIBUTED TRAN ;
 BEGIN DISTRIBUTED TRAN;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                    ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ storage.modifier.tsql
@@ -9175,8 +9180,9 @@ BEGIN DISTRIBUTED TRAN;
 
 -- BEGIN DISTRIBUTED TRANSACTION <transaction name>
 BEGIN DISTRIBUTED
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ storage.modifier.tsql
     TRANSACTION
@@ -9324,10 +9330,11 @@ SELECT 1;
 -- BEGIN DIALOG <dialog handle> FROM SERVICE <initiator service name>
 --   TO SERVICE '<target service name>' ;
 BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't';
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.string
---                                        ^^^ meta.statement.conversation.sql meta.string.sql
---                                           ^ - meta.statement
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.string
+--^^^^ meta.block.sql - meta.statement - meta.string
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.string
+--                                        ^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql
+--                                           ^ - meta.statement - meta.block - meta.string
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^ variable.other.sql
@@ -9342,13 +9349,14 @@ BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't';
 -- BEGIN DIALOG CONVERSATION <dialog handle> FROM SERVICE <initiator service name>
 --   TO SERVICE '<target service name>' , 'CURRENT DATABASE' ON CONTRACT <contract name> ;
 BEGIN DIALOG CONVERSATION @h FROM SERVICE [//a/s] TO SERVICE '//b/s', 'CURRENT DATABASE' ON CONTRACT [//c];
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.string
---                                                           ^^^^^^^ meta.statement.conversation.sql meta.string.sql
---                                                                  ^^ meta.statement.conversation.sql - meta.string
---                                                                    ^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.string.sql
---                                                                                      ^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.string
---                                                                                                        ^ - meta.statement
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.string
+--^^^^ meta.block.sql - meta.statement - meta.string
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.string
+--                                                           ^^^^^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql
+--                                                                  ^^ meta.block.sql meta.statement.conversation.sql - meta.string
+--                                                                    ^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql
+--                                                                                      ^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.string
+--                                                                                                        ^ - meta.statement - meta.block
 --    ^^^^^^ keyword.other.noun.sql
 --           ^^^^^^^^^^^^ keyword.other.noun.sql
 --                        ^^ variable.other.sql
@@ -9365,12 +9373,13 @@ BEGIN DIALOG CONVERSATION @h FROM SERVICE [//a/s] TO SERVICE '//b/s', 'CURRENT D
 --   TO SERVICE '<target service name>' WITH RELATED_CONVERSATION = <related conversation handle> ,
 --   LIFETIME = <dialog lifetime> , ENCRYPTION = OFF ;
 BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't' WITH RELATED_CONVERSATION = @r, LIFETIME = 60, ENCRYPTION = OFF;
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.string - meta.clause.with
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.string - meta.clause.with
---                                        ^^^ meta.statement.conversation.sql meta.string.sql - meta.clause.with
---                                           ^ meta.statement.conversation.sql - meta.string - meta.clause.with
---                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
---                                                                                                           ^ - meta.statement - meta.clause.with
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.string - meta.clause.with
+--^^^^ meta.block.sql - meta.statement - meta.string - meta.clause.with
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.string - meta.clause.with
+--                                        ^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql - meta.clause.with
+--                                           ^ meta.block.sql meta.statement.conversation.sql - meta.string - meta.clause.with
+--                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql meta.clause.with.sql
+--                                                                                                           ^ - meta.statement - meta.block - meta.clause.with
 --                                            ^^^^ keyword.other.sql
 --                                                 ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                      ^ keyword.operator.assignment.sql
@@ -9389,8 +9398,9 @@ BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't' WITH RELATED_CONVERSATION = @r, LI
 --   TO SERVICE '<target service name>' , '<service broker guid>' ON CONTRACT <contract name>
 --   WITH RELATED_CONVERSATION_GROUP = <related conversation group id> LIFETIME = <dialog lifetime> ;
 BEGIN DIALOG
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^^^^^^^^^ meta.statement.conversation.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^ meta.block.sql meta.statement.conversation.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^^^ keyword.other.noun.sql
     CONVERSATION @h
@@ -9446,11 +9456,12 @@ BEGIN DIALOG
 -- BEGIN DIALOG <dialog handle> FROM SERVICE <initiator service name>
 --   TO SERVICE '<target service name>' WITH LIFETIME = <dialog lifetime> (unterminated)
 BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't' WITH LIFETIME = 60
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.string
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.string
---                                        ^^^ meta.statement.conversation.sql meta.string.sql
---                                           ^ meta.statement.conversation.sql - meta.string - meta.clause.with
---                                            ^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql meta.clause.with.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.string
+--^^^^ meta.block.sql - meta.statement - meta.string
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.string
+--                                        ^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql
+--                                           ^ meta.block.sql meta.statement.conversation.sql - meta.string - meta.clause.with
+--                                            ^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql meta.clause.with.sql
 --                                                 ^^^^^^^^ variable.parameter.sql
 --                                                            ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 SELECT 1;
@@ -9460,11 +9471,12 @@ SELECT 1;
 
 -- BEGIN CONVERSATION TIMER ( <conversation handle> ) TIMEOUT = <timeout> ;
 BEGIN CONVERSATION TIMER (@h) TIMEOUT = 120;
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.group - meta.function-call
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group - meta.function-call
---                       ^^^^ meta.statement.conversation.sql meta.group.sql
---                           ^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group
---                                         ^ - meta.statement
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.group - meta.function-call
+--^^^^ meta.block.sql - meta.statement - meta.group - meta.function-call
+--    ^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group - meta.function-call
+--                       ^^^^ meta.block.sql meta.statement.conversation.sql meta.group.sql
+--                           ^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+--                                         ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^^^ keyword.other.tsql
@@ -9478,8 +9490,9 @@ BEGIN CONVERSATION TIMER (@h) TIMEOUT = 120;
 
 -- BEGIN CONVERSATION TIMER ( <conversation handle> ) TIMEOUT = <timeout> ;
 BEGIN CONVERSATION
--- <- meta.statement.conversation.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^ meta.statement.conversation.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^^ keyword.other.noun.sql
   TIMER
@@ -9504,10 +9517,11 @@ BEGIN CONVERSATION
 
 -- BEGIN CONVERSATION TIMER ( <conversation handle> ) TIMEOUT = <timeout> (unterminated)
 BEGIN CONVERSATION TIMER (@h) TIMEOUT = 120
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.group
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group
---                       ^^^^ meta.statement.conversation.sql meta.group.sql
---                           ^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.group
+--^^^^ meta.block.sql - meta.statement - meta.group
+--    ^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+--                       ^^^^ meta.block.sql meta.statement.conversation.sql meta.group.sql
+--                           ^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
 --                                      ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 SELECT 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.conversation
@@ -9516,11 +9530,12 @@ SELECT 1;
 
 -- BEGIN CONVERSATION ( <conversation handle> ) TIMEOUT = <timeout> (incomplete)
 BEGIN CONVERSATION (@h) TIMEOUT = 120;
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.group
---^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group
---                 ^^^^ meta.statement.conversation.sql meta.group.sql
---                     ^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group
---                                   ^ - meta.statement
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.group
+--^^^^ meta.block.sql - meta.statement - meta.group
+--    ^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+--                 ^^^^ meta.block.sql meta.statement.conversation.sql meta.group.sql
+--                     ^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+--                                   ^ - meta.statement - meta.block
 --    ^^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ punctuation.section.group.begin.sql
 --                    ^ punctuation.section.group.end.sql
@@ -9531,10 +9546,11 @@ BEGIN CONVERSATION (@h) TIMEOUT = 120;
 
 -- BEGIN CONVERSATION TIMER ( <conversation handle> ) (incomplete)
 BEGIN CONVERSATION TIMER (@h);
--- <- meta.statement.conversation.sql keyword.other.verb.sql - meta.group
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.conversation.sql - meta.group
---                       ^^^^ meta.statement.conversation.sql meta.group.sql
---                           ^ - meta.statement - meta.group
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement - meta.group
+--^^^^ meta.block.sql - meta.statement - meta.group
+--    ^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+--                       ^^^^ meta.block.sql meta.statement.conversation.sql meta.group.sql
+--                           ^ - meta.statement - meta.block - meta.group
 --                 ^^^^^ keyword.other.tsql
 --                       ^ punctuation.section.group.begin.sql
 --                          ^ punctuation.section.group.end.sql
@@ -9568,8 +9584,9 @@ END TRY
 
 -- BEGIN WORK (vendor extension)
 BEGIN WORK;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^ meta.block.sql meta.statement.transaction.sql
 --        ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^ keyword.other.noun.sql
@@ -9579,7 +9596,8 @@ BEGIN WORK;
 BEGIN BEGIN WORK; COMMIT WORK; END;
 -- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
---    ^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--    ^^^^^^ meta.block.sql meta.block.sql - meta.statement
+--          ^^^^ meta.block.sql meta.block.sql meta.statement.transaction.sql
 --              ^^ meta.block.sql - meta.statement
 --                ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --                           ^^^^^ meta.block.sql - meta.statement
@@ -9600,8 +9618,8 @@ BEGIN
 --^^^ meta.block.sql - meta.statement
 --^^^ keyword.other.verb.begin.sql
 TRANSACTION t;
--- <- meta.statement.transaction.sql keyword.other.noun.sql
---^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
+-- <- meta.block.sql meta.statement.transaction.sql keyword.other.noun.sql
+--^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --           ^ - meta.statement - meta.block
 --^^^^^^^^^ keyword.other.noun.sql
 --          ^ meta.transaction-name.tsql
@@ -9613,8 +9631,8 @@ BEGIN
 --^^^ meta.block.sql - meta.statement
 --^^^ keyword.other.verb.begin.sql
 DISTRIBUTED TRAN;
--- <- meta.statement.transaction.sql storage.modifier.tsql
---^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
+-- <- meta.block.sql meta.statement.transaction.sql storage.modifier.tsql
+--^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --              ^ - meta.statement - meta.block
 --^^^^^^^^^ storage.modifier.tsql
 --          ^^^^ keyword.other.noun.sql
@@ -9635,11 +9653,11 @@ BEGIN
 --^^^ meta.block.sql - meta.statement
 --^^^ keyword.other.verb.begin.sql
 TRANSACTION t WITH MARK 'd';
--- <- meta.statement.transaction.sql keyword.other.noun.sql - meta.clause.with
---^^^^^^^^^^^^ meta.statement.transaction.sql - meta.clause.with - meta.block
---            ^^^^^^^^^^ meta.statement.transaction.sql meta.clause.with.sql - meta.string - meta.block
---                      ^^^ meta.statement.transaction.sql meta.clause.with.sql meta.string.sql - meta.block
---                         ^ - meta.statement - meta.clause.with - meta.string - meta.block
+-- <- meta.block.sql meta.statement.transaction.sql keyword.other.noun.sql - meta.clause.with
+--^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.clause.with
+--            ^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql - meta.string
+--                      ^^^ meta.block.sql meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
+--                         ^ - meta.statement - meta.block - meta.string - meta.clause.with
 --^^^^^^^^^ keyword.other.noun.sql
 --          ^ meta.transaction-name.tsql
 --            ^^^^ keyword.other.sql
@@ -9648,6 +9666,80 @@ TRANSACTION t WITH MARK 'd';
 --                       ^ string.quoted.single.sql
 --                        ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                         ^ punctuation.terminator.statement.sql
+
+-- BEGIN DIALOG <dialog handle> FROM SERVICE ... (split over lines)
+BEGIN
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.other.verb.begin.sql
+DIALOG @h FROM SERVICE a TO SERVICE 'b';
+-- <- meta.block.sql meta.statement.conversation.sql keyword.other.noun.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.string
+--                                  ^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql
+--                                     ^ - meta.statement - meta.block - meta.string
+--^^^^ keyword.other.noun.sql
+--     ^ variable.other.sql punctuation.definition.variable.sql
+--      ^ variable.other.sql
+--        ^^^^ keyword.other.sql
+--             ^^^^^^^ keyword.other.noun.sql
+--                     ^ meta.other-name.sql
+--                       ^^ keyword.other.sql
+--                          ^^^^^^^ keyword.other.noun.sql
+--                                  ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                                   ^ string.quoted.single.sql
+--                                    ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- BEGIN CONVERSATION TIMER ( <conversation handle> ) TIMEOUT = <timeout> (split over lines)
+BEGIN
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.other.verb.begin.sql
+CONVERSATION TIMER (@h) TIMEOUT = 10;
+-- <- meta.block.sql meta.statement.conversation.sql keyword.other.noun.sql - meta.group
+--^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+--                 ^^^^ meta.block.sql meta.statement.conversation.sql meta.group.sql
+--                     ^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+--                                  ^ - meta.statement - meta.block
+--^^^^^^^^^^ keyword.other.noun.sql
+--           ^^^^^ keyword.other.tsql
+--                 ^ punctuation.section.group.begin.sql
+--                  ^ variable.other.sql punctuation.definition.variable.sql
+--                   ^ variable.other.sql
+--                    ^ punctuation.section.group.end.sql
+--                      ^^^^^^^ variable.parameter.sql
+--                              ^ keyword.operator.assignment.sql
+--                                ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                  ^ punctuation.terminator.statement.sql
+
+-- BEGIN TRY <statement> END TRY BEGIN CATCH END CATCH (split over lines)
+BEGIN
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.other.verb.begin.sql
+TRY SELECT 1;
+-- <- meta.block.sql keyword.control.exception.tsql - meta.statement
+--^^ meta.block.sql - meta.statement
+--  ^^^^^^^^ meta.block.sql meta.statement.select.sql
+--          ^ meta.block.sql - meta.statement
+--^ keyword.control.exception.tsql
+--  ^^^^^^ keyword.other.verb.sql
+--         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--          ^ punctuation.terminator.statement.sql
+END TRY
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
+--^^^^^ meta.block.sql - meta.statement
+--^ keyword.other.verb.end.sql
+--  ^^^ keyword.control.exception.tsql
+BEGIN CATCH END CATCH;
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
+--^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--                   ^ - meta.statement - meta.block
+--^^^ keyword.other.verb.begin.sql
+--    ^^^^^ keyword.control.exception.tsql
+--          ^^^ keyword.other.verb.end.sql
+--              ^^^^^ keyword.control.exception.tsql
+--                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CHECKPOINT statements
@@ -39145,9 +39237,9 @@ WHILE @@FETCH_STATUS = 0
 --                   ^ keyword.operator.comparison
 --                     ^ meta.number.integer.decimal constant.numeric.value
 BEGIN
--- <- meta.block.sql
---^^^ meta.block.sql
--- ^^ keyword.other.verb.begin.sql
+-- <- meta.block.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+-- ^^ keyword.other.verb.begin
 
 -- SET <local variable> = <expression>
       SET @fileName = @path + @name + '_' + @fileDate + '.BAK'
@@ -39207,7 +39299,7 @@ BEGIN
 --                                    ^^^^ variable.other.sql
 END
 --^ meta.block.sql
--- <- meta.block.sql keyword.other.verb.end.sql
+-- <- meta.block.sql keyword.other.verb.end
 
 -- WHILE <boolean expression> BREAK CONTINUE END
 WHILE TRUE
@@ -39222,7 +39314,7 @@ WHILE TRUE
     CONTINUE
 --  ^^^^^^^^ keyword.control.flow.continue
 END
--- <- keyword.other.verb.end.sql
+-- <- keyword.other.verb.end
 
 -- WHILE <boolean expression> <sql statement>
 WHILE @i < 10 SET @i += 1;

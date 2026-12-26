@@ -4555,9 +4555,9 @@ ALTER TABLE t ORDER BY a
 --    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                     ^ meta.column-name.sql
 BEGIN;
--- <- meta.statement.transaction.sql - meta.statement.alter - meta.column-name
--- ^^ meta.statement.transaction.sql - meta.statement.alter
---   ^ - meta.statement
+-- <- meta.block.sql meta.statement.transaction.sql - meta.statement.alter - meta.column-name
+-- ^^ meta.block.sql meta.statement.transaction.sql - meta.statement.alter
+--   ^ - meta.statement - meta.block
 
 -- ALTER INSTANCE <instance action> (scopes)
 ALTER INSTANCE RELOAD KEYRING;

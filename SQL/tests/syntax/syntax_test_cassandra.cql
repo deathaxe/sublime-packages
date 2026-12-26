@@ -915,8 +915,9 @@ ALTER USER 'u' WITH HASHED PASSWORD 'x' SUPERUSER;
 
 -- BEGIN BATCH <modification statement> ; <modification statement> ; APPLY BATCH
 BEGIN BATCH
--- <- meta.statement.batch.sql keyword.other.verb.sql
---^^^^^^^^^ meta.statement.batch.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^ meta.block.sql meta.statement.batch.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.cql
   INSERT INTO t (a, b) VALUES (1, 2);
@@ -966,14 +967,15 @@ APPLY BATCH;
 
 -- BEGIN UNLOGGED BATCH USING TIMESTAMP <integer> <modification statement> ; APPLY BATCH
 BEGIN UNLOGGED BATCH USING TIMESTAMP 1 INSERT INTO t (a) VALUES (1); APPLY BATCH;
--- <- meta.statement.batch.sql keyword.other.verb.sql - meta.statement.insert
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql - meta.statement.insert
---                                     ^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.insert.sql - meta.group
---                                                   ^^^ meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                                                      ^^^^^^^^ meta.statement.batch.sql meta.statement.insert.sql - meta.group
---                                                              ^^^ meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                                                                 ^^^^^^^^^^^^^ meta.statement.batch.sql - meta.group - meta.statement.insert
---                                                                              ^ - meta.statement
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.insert
+--                                     ^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql - meta.group
+--                                                   ^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
+--                                                      ^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql - meta.group
+--                                                              ^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
+--                                                                 ^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.group - meta.statement.insert
+--                                                                              ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ storage.modifier.cql
 --             ^^^^^ keyword.other.cql
@@ -997,11 +999,12 @@ BEGIN UNLOGGED BATCH USING TIMESTAMP 1 INSERT INTO t (a) VALUES (1); APPLY BATCH
 
 -- BEGIN COUNTER BATCH <modification statement> APPLY BATCH
 BEGIN COUNTER BATCH UPDATE t SET c = c + 1 WHERE a = 1 APPLY BATCH;
--- <- meta.statement.batch.sql keyword.other.verb.sql - meta.statement.update
---^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql - meta.statement.update
---                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.update.sql
---                                                     ^^^^^^^^^^^ meta.statement.batch.sql - meta.statement.update
---                                                                ^ - meta.statement
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.update
+--                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.update.sql
+--                                                     ^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.update
+--                                                                ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^ storage.modifier.cql
 --            ^^^^^ keyword.other.cql
@@ -1023,11 +1026,12 @@ BEGIN COUNTER BATCH UPDATE t SET c = c + 1 WHERE a = 1 APPLY BATCH;
 
 -- BEGIN BATCH <modification statement> APPLY BATCH ;
 BEGIN BATCH DELETE FROM t WHERE a = 1 APPLY BATCH ;
--- <- meta.statement.batch.sql keyword.other.verb.sql - meta.statement.delete
---^^^^^^^^^^ meta.statement.batch.sql - meta.statement.delete
---          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.delete.sql
---                                    ^^^^^^^^^^^^ meta.statement.batch.sql - meta.statement.delete
---                                                ^ - meta.statement
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.delete
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.delete.sql
+--                                    ^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.delete
+--                                                ^ - meta.statement - meta.block
 --          ^^^^^^ keyword.other.verb.sql
 --                                    ^^^^^ keyword.other.sql
 --                                          ^^^^^ keyword.other.cql
@@ -1035,8 +1039,9 @@ BEGIN BATCH DELETE FROM t WHERE a = 1 APPLY BATCH ;
 
 -- BEGIN UNLOGGED BATCH <modification statement> ; APPLY BATCH
 BEGIN UNLOGGED
--- <- meta.statement.batch.sql keyword.other.verb.sql
---^^^^^^^^^^^^ meta.statement.batch.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^ meta.block.sql meta.statement.batch.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^ storage.modifier.cql
 BATCH
@@ -1068,14 +1073,15 @@ BATCH;
 
 -- BEGIN BATCH <modification statement> ; APPLY (incomplete, ends the batch statement)
 BEGIN BATCH INSERT INTO t (a) VALUES (1); APPLY;
--- <- meta.statement.batch.sql keyword.other.verb.sql - meta.statement.insert
---^^^^^^^^^^ meta.statement.batch.sql - meta.statement.insert
---          ^^^^^^^^^^^^^^ meta.statement.batch.sql meta.statement.insert.sql - meta.group
---                        ^^^ meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                           ^^^^^^^^ meta.statement.batch.sql meta.statement.insert.sql - meta.group
---                                   ^^^ meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
---                                      ^^^^^^^ meta.statement.batch.sql - meta.group - meta.statement.insert
---                                             ^ - meta.statement
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^ meta.block.sql meta.statement.batch.sql - meta.statement.insert
+--          ^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql - meta.group
+--                        ^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
+--                           ^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql - meta.group
+--                                   ^^^ meta.block.sql meta.statement.batch.sql meta.statement.insert.sql meta.group.sql
+--                                      ^^^^^^^ meta.block.sql meta.statement.batch.sql - meta.group - meta.statement.insert
+--                                             ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --    ^^^^^ keyword.other.cql
 --          ^^^^^^ keyword.other.verb.sql
@@ -1094,8 +1100,9 @@ BEGIN BATCH INSERT INTO t (a) VALUES (1); APPLY;
 
 -- BEGIN BATCH <incomplete statement> APPLY BATCH
 BEGIN BATCH a APPLY BATCH; SELECT 1;
--- <- meta.statement.batch.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.batch.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql
 --                       ^^ - meta.statement
 --                         ^^^^^^^^ meta.statement.select.sql
 --                                 ^ - meta.statement
@@ -1116,8 +1123,9 @@ BEGIN BATCH a APPLY BATCH; SELECT 1;
 -- BEGIN TRANSACTION [ <let statement> ; ... ] [ <select statement> ; ] [ <conditional statement> ]
 --   [ <modification statement> ; ... ] COMMIT TRANSACTION
 BEGIN TRANSACTION
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
   LET row1 = (SELECT balance, status FROM accounts WHERE id = ?);
@@ -1281,9 +1289,9 @@ SELECT * FROM accounts;
 
 -- BEGIN TRANSACTION ... COMMIT TRANSACTION (split over lines)
 BEGIN
--- <- meta.statement.batch.sql keyword.other.verb.sql
---^^^ meta.statement.batch.sql
---^^^ keyword.other.verb.sql
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.other.verb.begin.sql
 TRANSACTION
 -- <- meta.statement.transaction.sql keyword.other.noun.sql
 --^^^^^^^^^ meta.statement.transaction.sql - meta.statement.batch
@@ -1314,8 +1322,9 @@ TRANSACTION;
 
 -- BEGIN TRANSACTION ... COMMIT (incomplete, ends the transaction statement)
 BEGIN TRANSACTION
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
   UPDATE t SET v = 1 WHERE k = 1;
@@ -1351,8 +1360,9 @@ SELECT * FROM t;
 
 -- COMMIT TRANSACTION without terminator ends the statement
 BEGIN TRANSACTION
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^ meta.statement.transaction.sql
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ keyword.other.noun.sql
   UPDATE t SET v = 1 WHERE k = 1;
@@ -1385,6 +1395,51 @@ SELECT * FROM t;
 --       ^^^^ keyword.other.sql
 --            ^ meta.table-name.sql
 --             ^ punctuation.terminator.statement.sql
+
+-- BEGIN UNLOGGED BATCH <modification statement> ; APPLY BATCH (split over lines)
+BEGIN
+-- <- meta.block.sql keyword.other.verb.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.other.verb.begin.sql
+UNLOGGED BATCH
+-- <- meta.block.sql meta.statement.batch.sql storage.modifier.cql
+--^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql
+--^^^^^^ storage.modifier.cql
+--       ^^^^^ keyword.other.cql
+  DELETE FROM t WHERE k = 1;
+-- <- meta.block.sql meta.statement.batch.sql - meta.statement.delete
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.batch.sql meta.statement.delete.sql
+--                         ^ meta.block.sql meta.statement.batch.sql - meta.statement.delete
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^ keyword.other.sql
+--            ^ meta.table-name.sql
+--              ^^^^^ keyword.other.sql
+--                    ^ meta.column-name.sql
+--                      ^ keyword.operator.comparison.sql
+--                        ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                         ^ punctuation.terminator.statement.sql
+APPLY BATCH;
+-- <- meta.block.sql meta.statement.batch.sql keyword.other.sql
+--^^^^^^^^^ meta.block.sql meta.statement.batch.sql
+--         ^ - meta.statement - meta.block
+--^^^ keyword.other.sql
+--    ^^^^^ keyword.other.cql
+--         ^ punctuation.terminator.statement.sql
+
+-- <begin transaction statement> COMMIT TRANSACTION followed by a comment
+BEGIN TRANSACTION COMMIT TRANSACTION/* c */ ;
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--                                  ^^^^^^^^^ - meta.statement - meta.block
+--^^^ keyword.other.verb.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
+--                ^^^^^^ keyword.other.verb.sql
+--                       ^^^^^^^^^^^ keyword.other.noun.sql
+--                                  ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                     ^ comment.block.sql
+--                                       ^^ comment.block.sql punctuation.definition.comment.end.sql
+--                                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CONNECT statements

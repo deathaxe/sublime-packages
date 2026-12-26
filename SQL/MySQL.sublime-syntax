@@ -3780,6 +3780,7 @@ contexts:
     - match: \b(?i:begin)\b
       scope: keyword.other.verb.sql
       set:
+        - block-meta
         - transaction-meta
         - pop-before-next-token
         - maybe-transaction-work

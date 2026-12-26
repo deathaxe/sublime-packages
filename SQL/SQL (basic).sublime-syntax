@@ -4041,12 +4041,43 @@ contexts:
     # <local handler declaration list> ::= <handler declaration> ; ...
     # (<compound statement> is SQL/PSM, ISO/IEC 9075-4)
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#compound-statement
-    # (.begin pairs with the .end of END to fold blocks)
-    - match: \b(?i:begin)\b(?!\s+{{routine_begin_exclusions}}\b)
-      scope: keyword.other.verb.begin.sql
+    # (BEGIN begins other constructs, too: inside-begin-block decides by the next word; the
+    # keyword takes meta.block itself, a meta_scope would apply twice to the word deciding)
+    # (.begin pairs with the .end of END to fold blocks, so not before a word on the same
+    # line beginning a statement which END does not close)
+    - match: \b(?i:begin)\b(?=\s+{{begin_without_end_words}}\b(?!\s*:))
+      scope: meta.block.sql keyword.other.verb.sql
+      set: inside-begin-block
+    - match: \b(?i:begin)\b
+      scope: meta.block.sql keyword.other.verb.begin.sql
+      set: inside-begin-block
+
+  inside-begin-block:
+    - meta_content_scope: meta.block.sql
+    # see <compound statement>: [ [ NOT ] ATOMIC ]
+    - include: not-operators
+    - match: \b(?i:atomic)\b
+      scope: keyword.other.sql
       set:
         - inside-compound-statement
-        - maybe-begin-atomic-keyword
+        - maybe-after-atomic-keyword
+    # (vendor extensions, also TRANSACTION for WORK of COMMIT and ROLLBACK; a label may be
+    # spelled alike)
+    # <begin transaction statement> ::= BEGIN { TRANSACTION | WORK }
+    #   [ <transaction characteristics> ]
+    # https://www.postgresql.org/docs/current/sql-begin.html
+    - match: \b{{transaction_work_keywords}}\b(?!\s*:)
+      scope: keyword.other.noun.sql
+      set:
+        - block-meta
+        - transaction-meta
+        - maybe-transaction-characteristics
+    - include: begin-block-body
+
+  begin-block-body:
+    # the statement list of a <compound statement> (hook for dialects without them)
+    - match: (?=\S)
+      set: inside-compound-statement
 
   inside-compound-statement:
     - meta_scope: meta.block.sql
@@ -4075,21 +4106,11 @@ contexts:
     - include: statement
     - include: expressions
 
-  maybe-begin-atomic-keyword:
-    # see <compound statement>: [ [ NOT ] ATOMIC ]
-    - include: not-operators
-    - match: \b(?i:atomic)\b
-      scope: keyword.other.sql
-      set: maybe-after-atomic-keyword
-    # see <begin transaction statement>, split over lines: a transaction, no block
-    # (a label may be spelled alike)
-    - match: (?=\b(?i:{{transaction_work_keywords}})\b(?!\s*:))
-      pop: 2
-      push:
-        - transaction-meta
-        - maybe-transaction-characteristics
-        - maybe-transaction-work
-    - include: else-pop
+  block-meta:
+    # for the statements BEGIN begins, which stack their own meta on top
+    - meta_include_prototype: false
+    - meta_scope: meta.block.sql
+    - include: immediately-pop
 
   maybe-after-atomic-keyword:
     # hook for the options of dialect atomic blocks
@@ -4887,18 +4908,6 @@ contexts:
     # <commit statement> ::= COMMIT [ WORK ] [ AND [ NO ] CHAIN ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#start-transaction-statement
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#commit-statement
-    # (vendor extensions, also TRANSACTION for WORK of COMMIT and ROLLBACK; BEGIN alone begins
-    # a <compound statement>)
-    # <begin transaction statement> ::= BEGIN { TRANSACTION | WORK }
-    #   [ <transaction characteristics> ]
-    # https://www.postgresql.org/docs/current/sql-begin.html
-    - match: \b(?i:(begin)\s+({{transaction_work_keywords}}))\b
-      captures:
-        1: keyword.other.verb.sql
-        2: keyword.other.noun.sql
-      set:
-        - transaction-meta
-        - maybe-transaction-characteristics
     - match: \b(?i:start)\b
       scope: keyword.other.verb.sql
       set:
@@ -12183,9 +12192,9 @@ variables:
     (?xi: for | loop | repeat | while )
   psm_labeled_statements: |-
     (?xi: begin | for | loop | repeat | while )
-  # BEGIN of a compound statement (not of a transaction)
-  routine_begin_exclusions: |-
+  begin_without_end_words: |-
     (?xi: tran(?:saction)? | work )
+  # BEGIN of a compound statement (not of a transaction)
   routine_body_begin: |-
     (?xi: begin | call | case | delete | if | insert | iterate | leave | loop
     | merge | repeat | resignal | return | select | set | signal | update

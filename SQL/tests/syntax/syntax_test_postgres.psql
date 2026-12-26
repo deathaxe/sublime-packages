@@ -4986,9 +4986,9 @@ ASSERT;
 
 -- <begin statement> ::= BEGIN
 BEGIN;
--- <- meta.statement.transaction.sql keyword.other.verb.sql
---^^^ meta.statement.transaction.sql
---   ^ - meta.statement
+-- <- meta.block.sql meta.statement.transaction.sql keyword.other.verb.sql
+--^^^ meta.block.sql meta.statement.transaction.sql
+--   ^ - meta.statement - meta.block
 --^^^ keyword.other.verb.sql
 --   ^ punctuation.terminator.statement.sql
 
@@ -7693,7 +7693,7 @@ DECLARE
 BEGIN
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql keyword.other.verb.begin.sql
 --^^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql
--- ^^ keyword.other.verb.begin.sql
+-- ^^ keyword.other.verb.begin
     FOR I IN array_lower(vals, 1)..array_upper(vals, 1) LOOP
 -- <- meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
 --^^ meta.statement.create.sql meta.function.body.sql meta.block.psql meta.block.sql - meta.statement.loop
