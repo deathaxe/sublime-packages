@@ -2139,7 +2139,7 @@ contexts:
     # SET { GLOBAL | SESSION | LOCAL } TRANSACTION <transaction characteristic> [ , ... ]
     # https://dev.mysql.com/doc/refman/26.10/en/set-transaction.html
     - match: \b(?i:transaction)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: maybe-transaction-characteristics
     # a plain variable behind a modifier, a member behind @@SESSION.
     - match: (?={{identifier_for_lookahead}}\s*:?=)

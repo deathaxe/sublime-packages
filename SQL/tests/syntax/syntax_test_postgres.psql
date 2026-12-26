@@ -158,7 +158,7 @@ ABORT TRANSACTION AND NO CHAIN;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                            ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^^^^ keyword.other.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^ keyword.other.sql
 --                    ^^ keyword.other.sql
 --                       ^^^^^ keyword.other.sql
@@ -4998,7 +4998,7 @@ BEGIN WORK;
 --^^^^^^^^ meta.statement.transaction.sql
 --        ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^ keyword.other.sql
+--    ^^^^ keyword.other.noun.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- BEGIN TRANSACTION
@@ -5007,7 +5007,7 @@ BEGIN TRANSACTION;
 --^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --               ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^^^^ keyword.other.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
 --               ^ punctuation.terminator.statement.sql
 
 -- BEGIN TRANSACTION <transaction mode> [ , ... ]
@@ -5016,7 +5016,7 @@ BEGIN TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                                                       ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^^^^ keyword.other.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^^^^^^^ variable.parameter.sql
 --                          ^^^^^ variable.parameter.sql
 --                                ^^^^^^^^^^^^ constant.language.transaction.sql
@@ -5047,7 +5047,7 @@ BEGIN
 -- <- meta.statement.transaction.sql
 --^^^^^^ meta.statement.transaction.sql
 --      ^ - meta.statement
---  ^^^^ keyword.other.sql
+--  ^^^^ keyword.other.noun.sql
 --      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -6138,7 +6138,7 @@ COMMIT TRANSACTION AND CHAIN;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                          ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^^^ keyword.other.sql
 --                     ^^^^^ keyword.other.sql
 --                          ^ punctuation.terminator.statement.sql
@@ -19365,7 +19365,7 @@ END WORK AND CHAIN;
 --^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^ keyword.other.sql
+--  ^^^^ keyword.other.noun.sql
 --       ^^^ keyword.other.sql
 --           ^^^^^ keyword.other.sql
 --                ^ punctuation.terminator.statement.sql
@@ -21911,7 +21911,7 @@ PREPARE TRANSACTION 'foo';
 --                  ^^^^^ meta.statement.prepare.sql meta.string.sql
 --                       ^ - meta.statement - meta.string
 --^^^^^ keyword.other.verb.sql
---      ^^^^^^^^^^^ keyword.other.sql - meta.other-name
+--      ^^^^^^^^^^^ keyword.other.noun.sql - meta.other-name
 --                  ^^^^^ string.quoted.single.sql
 --                       ^ punctuation.terminator.statement.sql
 
@@ -21921,7 +21921,7 @@ PREPARE TRANSACTION CLUSTER t;
 --^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql - meta.statement.maintenance
 --                  ^^^^^^^^^ meta.statement.maintenance.sql - meta.statement.prepare
 --                           ^ - meta.statement
---      ^^^^^^^^^^^ keyword.other.sql
+--      ^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^^^^ keyword.other.verb.sql
 --                          ^ meta.table-name.sql
 
@@ -22561,7 +22561,7 @@ ROLLBACK TRANSACTION TO SAVEPOINT s;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                                 ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
---       ^^^^^^^^^^^ keyword.other.sql
+--       ^^^^^^^^^^^ keyword.other.noun.sql
 --                   ^^ keyword.other.sql
 --                      ^^^^^^^^^ keyword.other.noun.sql
 --                                ^ meta.savepoint-name.sql
@@ -30408,7 +30408,7 @@ SET TRANSACTION ISOLATION LEVEL READ COMMITTED, DEFERRABLE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                                        ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^ variable.parameter.sql
 --                        ^^^^^ variable.parameter.sql
 --                              ^^^^ constant.language.transaction.sql
@@ -30426,7 +30426,7 @@ SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY;
 --  ^^^^^^^ storage.modifier.psql
 --          ^^^^^^^^^^^^^^^ keyword.other.sql
 --                          ^^ keyword.operator.assignment.as.sql
---                             ^^^^^^^^^^^ keyword.other.sql
+--                             ^^^^^^^^^^^ keyword.other.noun.sql
 --                                         ^^^^ constant.language.transaction.sql
 --                                              ^^^^ constant.language.transaction.sql
 --                                                  ^ punctuation.terminator.statement.sql
@@ -30438,7 +30438,7 @@ SET LOCAL TRANSACTION READ WRITE;
 --                              ^ - meta.statement
 --^ keyword.other.verb.sql
 --  ^^^^^ storage.modifier.psql
---        ^^^^^^^^^^^ keyword.other.sql
+--        ^^^^^^^^^^^ keyword.other.noun.sql
 --                    ^^^^ constant.language.transaction.sql
 --                         ^^^^^ constant.language.transaction.sql
 --                              ^ punctuation.terminator.statement.sql
@@ -30484,7 +30484,7 @@ SET TRANSACTION SNAPSHOT '0000-1';
 --^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql - meta.string
 --                       ^^^^^^^^ meta.statement.set.sql meta.string.sql
 --                               ^ - meta.statement - meta.string
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^ variable.parameter.sql
 --                       ^^^^^^^^ string.quoted.single.sql
 --                               ^ punctuation.terminator.statement.sql
@@ -30604,7 +30604,7 @@ START TRANSACTION ISOLATION LEVEL REPEATABLE READ, NOT DEFERRABLE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                                                               ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^^^^ keyword.other.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^^^^^^^^^ variable.parameter.sql
 --                          ^^^^^ variable.parameter.sql
 --                                ^^^^^^^^^^ constant.language.transaction.sql

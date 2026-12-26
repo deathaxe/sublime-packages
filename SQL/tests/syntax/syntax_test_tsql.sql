@@ -9106,7 +9106,7 @@ BEGIN TRAN;
 --^^^^^^^^ meta.statement.transaction.sql
 --        ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^ keyword.other.sql
+--    ^^^^ keyword.other.noun.sql
 --        ^ punctuation.terminator.statement.sql
 
 -- BEGIN TRANSACTION <tran name variable> ;
@@ -9115,7 +9115,7 @@ BEGIN TRANSACTION @t;
 --^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                  ^ - meta.statement
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^^^^ keyword.other.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^ meta.transaction-name.tsql variable.other.sql punctuation.definition.variable.sql
 --                 ^ meta.transaction-name.tsql variable.other.sql
 --                  ^ punctuation.terminator.statement.sql
@@ -9128,7 +9128,7 @@ BEGIN TRANSACTION t WITH MARK 'd';
 --                            ^^^ meta.statement.transaction.sql meta.clause.with.sql meta.string.sql
 --                               ^ - meta.statement - meta.clause.with
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^^^^ keyword.other.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^ meta.transaction-name.tsql
 --                  ^^^^ keyword.other.sql
 --                       ^^^^ variable.parameter.sql
@@ -9142,7 +9142,7 @@ BEGIN TRANSACTION t
 -- <- meta.statement.transaction.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --^^^ keyword.other.verb.sql
---    ^^^^^^^^^^^ keyword.other.sql
+--    ^^^^^^^^^^^ keyword.other.noun.sql
 --                ^ meta.transaction-name.tsql
     WITH
 -- <- meta.statement.transaction.sql - meta.clause.with
@@ -9170,7 +9170,7 @@ BEGIN DISTRIBUTED TRAN;
 --                    ^ - meta.statement
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ storage.modifier.tsql
---                ^^^^ keyword.other.sql
+--                ^^^^ keyword.other.noun.sql
 --                    ^ punctuation.terminator.statement.sql
 
 -- BEGIN DISTRIBUTED TRANSACTION <transaction name>
@@ -9182,7 +9182,7 @@ BEGIN DISTRIBUTED
     TRANSACTION
 -- <- meta.statement.transaction.sql
 --^^^^^^^^^^^^^ meta.statement.transaction.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
     t;
 -- <- meta.statement.transaction.sql
 --^^^ meta.statement.transaction.sql
@@ -9677,7 +9677,7 @@ COMMIT TRAN;
 --^^^^^^^^^ meta.statement.transaction.sql
 --         ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 --         ^ punctuation.terminator.statement.sql
 
 -- COMMIT TRANSACTION <tran name variable> ;
@@ -9686,7 +9686,7 @@ COMMIT TRANSACTION @t;
 --^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                   ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ meta.transaction-name.tsql variable.other.sql punctuation.definition.variable.sql
 --                  ^ meta.transaction-name.tsql variable.other.sql
 --                   ^ punctuation.terminator.statement.sql
@@ -9699,7 +9699,7 @@ COMMIT TRANSACTION t WITH (DELAYED_DURABILITY = ON);
 --                        ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql meta.clause.with.sql meta.group.sql
 --                                                 ^ - meta.statement - meta.group - meta.clause.with
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
 --                 ^ meta.transaction-name.tsql
 --                   ^^^^ keyword.other.sql
 --                        ^ punctuation.section.group.begin.sql
@@ -9733,7 +9733,7 @@ COMMIT
     TRANSACTION
 -- <- meta.statement.transaction.sql
 --^^^^^^^^^^^^^ meta.statement.transaction.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
     t;
 -- <- meta.statement.transaction.sql
 --^^^ meta.statement.transaction.sql
@@ -9746,7 +9746,7 @@ COMMIT TRAN
 -- <- meta.statement.transaction.sql keyword.other.verb.sql
 --^^^^^^^^^ meta.statement.transaction.sql
 --^^^^ keyword.other.verb.sql
---     ^^^^ keyword.other.sql
+--     ^^^^ keyword.other.noun.sql
 OPEN c;
 -- <- meta.statement.transaction.sql meta.transaction-name.tsql
 --^^^ meta.statement.transaction.sql
@@ -30501,7 +30501,7 @@ ROLLBACK TRAN;
 --^^^^^^^^^^^ meta.statement.transaction.sql
 --           ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
---       ^^^^ keyword.other.sql
+--       ^^^^ keyword.other.noun.sql
 --           ^ punctuation.terminator.statement.sql
 
 -- ROLLBACK TRANSACTION <tran name variable> ;
@@ -30510,7 +30510,7 @@ ROLLBACK TRANSACTION @t;
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                     ^ - meta.statement
 --^^^^^^ keyword.other.verb.sql
---       ^^^^^^^^^^^ keyword.other.sql
+--       ^^^^^^^^^^^ keyword.other.noun.sql
 --                   ^ meta.transaction-name.tsql variable.other.sql punctuation.definition.variable.sql
 --                    ^ meta.transaction-name.tsql variable.other.sql
 --                     ^ punctuation.terminator.statement.sql
@@ -30523,7 +30523,7 @@ ROLLBACK
     TRANSACTION
 -- <- meta.statement.transaction.sql
 --^^^^^^^^^^^^^ meta.statement.transaction.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
     sp;
 -- <- meta.statement.transaction.sql
 --^^^^ meta.statement.transaction.sql
@@ -30541,7 +30541,7 @@ SAVE TRANSACTION @sp ;
 --^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql
 --                   ^ - meta.statement
 --^^ keyword.other.verb.sql
---   ^^^^^^^^^^^ keyword.other.sql
+--   ^^^^^^^^^^^ keyword.other.noun.sql
 --               ^ meta.savepoint-name.sql variable.other.sql punctuation.definition.variable.sql
 --                ^^ meta.savepoint-name.sql variable.other.sql
 --                   ^ punctuation.terminator.statement.sql
@@ -30554,7 +30554,7 @@ SAVE
     TRANSACTION
 -- <- meta.statement.transaction.sql
 --^^^^^^^^^^^^^ meta.statement.transaction.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
     sp;
 -- <- meta.statement.transaction.sql
 --^^^^ meta.statement.transaction.sql
@@ -31616,7 +31616,7 @@ COMMIT TRANSACTION
 -- <- meta.statement.transaction.sql keyword.other.verb.sql - meta.statement.conditional
 --^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.statement.conditional
 --^^^^ keyword.other.verb.sql
---     ^^^^^^^^^^^ keyword.other.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
 
 -- GOTO <label>
 GOTO EndSave
@@ -31648,7 +31648,7 @@ QuitWithRollback:
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.section.group.end.sql
 --                       ^^^^^^^^ keyword.other.verb.sql
---                                ^^^^^^^^^^^ keyword.other.sql
+--                                ^^^^^^^^^^^ keyword.other.noun.sql
 
 -- <label definition> ::= <label> :
 EndSave:
@@ -37493,7 +37493,7 @@ set transaction isolation level read committed;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                            ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^ variable.parameter.sql
 --                        ^^^^^ variable.parameter.sql
 --                              ^^^^ constant.language.transaction.sql
@@ -37538,7 +37538,7 @@ SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                              ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^ variable.parameter.sql
 --                        ^^^^^ variable.parameter.sql
 --                              ^^^^ constant.language.transaction.sql
@@ -37551,7 +37551,7 @@ SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                             ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^ variable.parameter.sql
 --                        ^^^^^ variable.parameter.sql
 --                              ^^^^^^^^^^ constant.language.transaction.sql
@@ -37564,7 +37564,7 @@ SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                      ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^ variable.parameter.sql
 --                        ^^^^^ variable.parameter.sql
 --                              ^^^^^^^^ constant.language.transaction.tsql
@@ -37576,7 +37576,7 @@ SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                          ^ - meta.statement
 --^ keyword.other.verb.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
 --              ^^^^^^^^^ variable.parameter.sql
 --                        ^^^^^ variable.parameter.sql
 --                              ^^^^^^^^^^^^ constant.language.transaction.sql
@@ -37681,7 +37681,7 @@ SET TRANSACTION
 -- <- meta.statement.set.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^ meta.statement.set.sql
 --^ keyword.other.verb.sql
---  ^^^^^^^^^^^ keyword.other.sql
+--  ^^^^^^^^^^^ keyword.other.noun.sql
     ISOLATION
 -- <- meta.statement.set.sql
 --^^^^^^^^^^^ meta.statement.set.sql

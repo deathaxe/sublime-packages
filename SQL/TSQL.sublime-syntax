@@ -7929,7 +7929,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/rollback-transaction-transact-sql
     - meta_prepend: true
     - match: \b(?i:tran(?:saction)?)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set:
         - tsql-maybe-transaction-with-clause
         - tsql-maybe-transaction-name
@@ -7947,7 +7947,7 @@ contexts:
     - match: \b(?i:distributed)\b
       scope: storage.modifier.tsql
     - match: \b(?i:tran(?:saction)?)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 

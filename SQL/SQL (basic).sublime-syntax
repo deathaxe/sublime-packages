@@ -2894,7 +2894,7 @@ contexts:
 
   transaction-keyword:
     - match: \b(?i:transaction)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       set: maybe-transaction-characteristics
 
   transition-variables:
@@ -4921,7 +4921,7 @@ contexts:
 
   maybe-start-transaction-keyword:
     - match: \b(?i:transaction)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 
@@ -5014,7 +5014,7 @@ contexts:
 
   maybe-transaction-work:
     - match: \b{{transaction_work_keywords}}\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
 

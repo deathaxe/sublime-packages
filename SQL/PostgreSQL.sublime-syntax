@@ -4347,7 +4347,7 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-prepare-transaction.html
     - meta_prepend: true
     - match: \b(?i:transaction)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       pop: 1
 
 ###[ IMPORT STATEMENTS ]#######################################################
