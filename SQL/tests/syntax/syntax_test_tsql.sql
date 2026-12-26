@@ -33489,9 +33489,10 @@ SELECT a.*
    FROM OPENROWSET('Microsoft.Jet.OLEDB.4.0',
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---      ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql - meta.function-call
---                                          ^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.string
+--      ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
+--                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 -- ^^^^ keyword.other.sql
 --      ^^^^^^^^^^ support.function
 --                ^ punctuation.section.arguments.begin
@@ -33500,34 +33501,33 @@ SELECT a.*
 --                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                          ^ punctuation.separator.arguments.sql
                    'C:\SAMPLES\Northwind.mdb';
--- <- meta.statement.select.sql meta.group.sql - meta.string
---^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
---                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql
---                                           ^ meta.statement.select.sql meta.group.sql - meta.string
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                 ^^^^^^^^^^^^^^^^^^^^^^^^^^ string.quoted.single
 --                                           ^ punctuation.separator.sequence
                    'admin';
--- <- meta.statement.select.sql meta.group.sql - meta.string
---^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
---                 ^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql
---                        ^ meta.statement.select.sql meta.group.sql - meta.string
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                        ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                  ^^^^^ string.quoted.single.sql
 --                       ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                        ^ punctuation.separator.sequence.tsql
                    'password',
--- <- meta.statement.select.sql meta.group.sql - meta.string
---^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
---                 ^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql
---                           ^ meta.statement.select.sql meta.group.sql - meta.string
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                 ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                           ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                 ^ string.quoted.single.sql punctuation.definition.string.begin.sql
 --                  ^^^^^^^^ string.quoted.single.sql
 --                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                           ^ punctuation.separator.arguments.sql
                    Customers) AS a;
--- <- meta.statement.select.sql meta.group.sql - meta.function-call
---^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call
---                          ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+-- <- meta.statement.select.sql meta.function-call.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql
 --                           ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                ^ - meta.statement
 --                 ^^^^^^^^^ meta.column-name.sql
@@ -33538,13 +33538,12 @@ SELECT a.*
 
 -- SELECT * FROM OPENROWSET ( BULK '<data file>' , <bulk option> ) AS <table alias> ;
 SELECT * FROM OPENROWSET(BULK 'f.txt', SINGLE_CLOB) AS r;
--- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call - meta.string
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call - meta.string
---            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
---                       ^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.string
---                            ^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql - meta.function-call
---                                   ^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.string
---                                                ^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group - meta.string
+--                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                   ^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                                                 ^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                      ^ - meta.statement
 --            ^^^^^^^^^^ support.function.tsql
@@ -33562,15 +33561,14 @@ SELECT * FROM OPENROWSET(BULK 'f.txt', SINGLE_CLOB) AS r;
 SELECT * FROM OPENROWSET(BULK 'f.csv', DATA_SOURCE = 's', FORMAT='CSV', FIRSTROW = 2) AS r;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
 --^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
---            ^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
---                       ^^^^^ meta.statement.select.sql meta.group.sql - meta.function-call - meta.string
---                            ^^^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql
---                                   ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
---                                                   ^^^ meta.statement.select.sql meta.group.sql meta.string.sql
---                                                      ^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.string
---                                                               ^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql
---                                                                    ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.string - meta.function-call
---                                                                                  ^ meta.statement.select.sql meta.function-call.sql meta.group.sql
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql - meta.group
+--                      ^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                            ^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                   ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                   ^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                      ^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
+--                                                               ^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql meta.string.sql
+--                                                                    ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.sql meta.group.sql - meta.string
 --                                                                                   ^^^^^ meta.statement.select.sql - meta.function-call - meta.group
 --                                                                                        ^ - meta.statement
 --                       ^^^^ keyword.other.sql

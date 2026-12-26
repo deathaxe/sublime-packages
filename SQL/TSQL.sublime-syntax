@@ -8840,7 +8840,7 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.function-call.sql
     - match: \(
-      scope: punctuation.section.arguments.begin.sql
+      scope: meta.group.sql punctuation.section.arguments.begin.sql
       set: tsql-inside-openrowset-call
     - include: else-pop
 
@@ -8853,7 +8853,7 @@ contexts:
     #   | ORDER ( ... )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openrowset-bulk-transact-sql
-    - meta_content_scope: meta.group.sql
+    - meta_content_scope: meta.function-call.sql meta.group.sql
     - match: \)
       scope: meta.function-call.sql meta.group.sql punctuation.section.arguments.end.sql
       set: maybe-table-alias
