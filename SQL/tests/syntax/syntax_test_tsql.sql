@@ -2672,6 +2672,31 @@ WITH q AS (SELECT 1) SELECT * FROM q;
 --                                 ^ constant.language.tsql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- ALTER ENDPOINT <endpoint name> AS TCP ( LISTENER_IP = ( <four part ipv4 address> ) , LISTENER_PORT = <port> )
+ALTER ENDPOINT e AS TCP (LISTENER_IP = (10.0.75.1), LISTENER_PORT = 1);
+-- <- meta.statement.alter.sql - meta.endpoint
+--^^^^ meta.statement.alter.sql - meta.endpoint
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.endpoint.sql - meta.group
+--                      ^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.endpoint.sql meta.group.sql - meta.group meta.group
+--                                     ^^^^^^^^^^^ meta.statement.alter.sql meta.endpoint.sql meta.group.sql meta.group.sql
+--                                                ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.endpoint.sql meta.group.sql - meta.group meta.group
+--                                                                    ^ - meta.statement - meta.endpoint - meta.group
+--                       ^^^^^^^^^^^ variable.parameter.sql
+--                                     ^ punctuation.section.group.begin.sql
+--                                      ^^^^^^^^^ constant.other.sql - constant.numeric
+--                                               ^ punctuation.section.group.end.sql
+--                                                  ^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                  ^ constant.numeric.value.sql
+
+-- ALTER ENDPOINT <endpoint name> AS TCP ( LISTENER_IP = ALL , LISTENER_PORT = <port> )
+ALTER ENDPOINT e AS TCP (LISTENER_IP = ALL, LISTENER_PORT = 1);
+-- <- meta.statement.alter.sql - meta.endpoint
+--^^^^ meta.statement.alter.sql - meta.endpoint
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.endpoint.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.endpoint.sql meta.group.sql
+--                                                            ^ - meta.statement - meta.endpoint - meta.group
+--                                     ^^^ constant.language.sql - variable.parameter
+
 -- ----------------------------------------------------------------------------
 -- ALTER EVENT SESSION statements
 -- ----------------------------------------------------------------------------

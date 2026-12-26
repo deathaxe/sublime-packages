@@ -994,6 +994,22 @@ contexts:
       scope: constant.language.tsql
     - include: else-pop
 
+  tsql-maybe-listener-ip-value:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-listener-ip-group
+    # ALL and others like any option value
+    - match: (?=\S)
+      set: tsql-with-other-assignment
+
+  tsql-inside-listener-ip-group:
+    # ( <ipv4 address> ) | ( <ipv6 address> ), see <ip address option>
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - match: \b\d{1,3}(?:\.\d{1,3}){3}\b
+      scope: constant.other.sql
+    - include: literals-and-variables
+
 ###[ DDL CREATE EVENT STATEMENTS ]#############################################
 
   tsql-create-event:
@@ -9000,6 +9016,12 @@ contexts:
     - match: \b(?i:optimize)\b
       scope: keyword.other.sql
       push: tsql-inside-optimize-for-clause
+    # see <create endpoint statement>: LISTENER_IP = ALL | ( <ipv4 address> ) | ( <ipv6 address> )
+    - match: \b(?i:listener_ip)\b
+      scope: variable.parameter.sql
+      push:
+        - tsql-maybe-listener-ip-value
+        - maybe-equals-assignment-operator
     # see <table partition option>
     - match: \b(?i:partition)\b
       scope: keyword.other.sql
