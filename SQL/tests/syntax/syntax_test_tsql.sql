@@ -9594,6 +9594,61 @@ BEGIN BEGIN WORK; COMMIT WORK; END;
 --                             ^^^ keyword.control.flow.end.sql
 --                                ^ punctuation.terminator.statement.sql
 
+-- BEGIN TRANSACTION <transaction name> (split over lines, no <begin end block>)
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.control.flow.begin.sql
+TRANSACTION t;
+-- <- meta.statement.transaction.sql keyword.other.noun.sql
+--^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
+--           ^ - meta.statement - meta.block
+--^^^^^^^^^ keyword.other.noun.sql
+--          ^ meta.transaction-name.tsql
+--           ^ punctuation.terminator.statement.sql
+
+-- BEGIN DISTRIBUTED TRAN (split over lines)
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.control.flow.begin.sql
+DISTRIBUTED TRAN;
+-- <- meta.statement.transaction.sql storage.modifier.tsql
+--^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
+--              ^ - meta.statement - meta.block
+--^^^^^^^^^ storage.modifier.tsql
+--          ^^^^ keyword.other.noun.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- COMMIT TRAN behind it
+COMMIT TRAN;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^ meta.statement.transaction.sql - meta.block
+--         ^ - meta.statement - meta.block
+--^^^^ keyword.other.verb.sql
+--     ^^^^ keyword.other.noun.sql
+--         ^ punctuation.terminator.statement.sql
+
+-- BEGIN TRANSACTION <transaction name> WITH MARK (split over lines)
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.control.flow.begin.sql
+TRANSACTION t WITH MARK 'd';
+-- <- meta.statement.transaction.sql keyword.other.noun.sql - meta.clause.with
+--^^^^^^^^^^^^ meta.statement.transaction.sql - meta.clause.with - meta.block
+--            ^^^^^^^^^^ meta.statement.transaction.sql meta.clause.with.sql - meta.string - meta.block
+--                      ^^^ meta.statement.transaction.sql meta.clause.with.sql meta.string.sql - meta.block
+--                         ^ - meta.statement - meta.clause.with - meta.string - meta.block
+--^^^^^^^^^ keyword.other.noun.sql
+--          ^ meta.transaction-name.tsql
+--            ^^^^ keyword.other.sql
+--                 ^^^^ variable.parameter.sql
+--                      ^ string.quoted.single.sql punctuation.definition.string.begin.sql
+--                       ^ string.quoted.single.sql
+--                        ^ string.quoted.single.sql punctuation.definition.string.end.sql
+--                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CHECKPOINT statements
 -- ----------------------------------------------------------------------------

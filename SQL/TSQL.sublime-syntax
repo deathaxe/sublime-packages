@@ -7199,6 +7199,19 @@ contexts:
     - meta_prepend: true
     - include: tsql-pop-before-go
 
+  maybe-begin-atomic-keyword:
+    # see <begin transaction statement>, <begin distributed transaction statement>, split
+    # over lines: a transaction, no block
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/begin-transaction-transact-sql
+    - meta_prepend: true
+    - match: (?=\b(?i:distributed|tran(?:saction)?)\b)
+      pop: 2
+      push:
+        - transaction-meta
+        - tsql-maybe-transaction-with-clause
+        - tsql-maybe-transaction-name
+        - tsql-maybe-transaction-keyword
+
   maybe-after-atomic-keyword:
     # see <atomic block>
     # https://learn.microsoft.com/en-us/sql/relational-databases/in-memory-oltp/atomic-blocks-in-native-procedures

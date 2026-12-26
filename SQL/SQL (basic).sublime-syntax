@@ -4080,6 +4080,14 @@ contexts:
     - match: \b(?i:atomic)\b
       scope: keyword.control.flow.begin.sql
       set: maybe-after-atomic-keyword
+    # see <begin transaction statement>, split over lines: a transaction, no block
+    # (a label may be spelled alike)
+    - match: (?=\b(?i:{{transaction_work_keywords}})\b(?!\s*:))
+      pop: 2
+      push:
+        - transaction-meta
+        - maybe-transaction-characteristics
+        - maybe-transaction-work
     - include: else-pop
 
   maybe-after-atomic-keyword:

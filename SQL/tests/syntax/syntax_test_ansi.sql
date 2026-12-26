@@ -2625,6 +2625,73 @@ BEGIN TRANSACTION READ ONLY;
 --                     ^^^^ constant.language.transaction.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- BEGIN TRANSACTION (split over lines, no <compound statement>)
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.control.flow.begin.sql
+TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.noun.sql
+--^^^^^^^^^ meta.statement.transaction.sql - meta.block
+--         ^ - meta.statement - meta.block
+--^^^^^^^^^ keyword.other.noun.sql
+--         ^ punctuation.terminator.statement.sql
+
+-- COMMIT TRANSACTION behind it
+COMMIT TRANSACTION;
+-- <- meta.statement.transaction.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
+--                ^ - meta.statement - meta.block
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^^^ keyword.other.noun.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- <compound statement> beginning with a loop labelled work (no transaction)
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.control.flow.begin.sql
+work: LOOP
+-- <- meta.block.sql entity.name.label.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^ meta.block.sql meta.statement.loop.sql
+--^^ entity.name.label.sql
+--  ^ punctuation.separator.label.sql
+--    ^^^^ keyword.control.loop.sql
+LEAVE work;
+-- <- meta.block.sql keyword.control.flow.sql - meta.statement
+--^^^^^^^^^ meta.block.sql - meta.statement
+--^^^ keyword.control.flow.sql
+--    ^^^^ meta.label-name.sql
+--        ^ punctuation.terminator.statement.sql
+END LOOP work;
+-- <- meta.block.sql keyword.control.loop.end.sql - meta.statement
+--^^^^^^^^^^^^ meta.block.sql - meta.statement
+--^ keyword.control.loop.end.sql
+--  ^^^^ keyword.control.loop.end.sql
+--       ^^^^ meta.label-name.sql
+--           ^ punctuation.terminator.statement.sql
+END;
+-- <- meta.block.sql keyword.control.flow.end.sql - meta.statement
+--^ meta.block.sql - meta.statement
+-- ^ - meta.statement - meta.block
+--^ keyword.control.flow.end.sql
+-- ^ punctuation.terminator.statement.sql
+
+-- BEGIN TRANSACTION <transaction characteristics> (split over lines)
+BEGIN
+-- <- meta.block.sql keyword.control.flow.begin.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--^^^ keyword.control.flow.begin.sql
+TRANSACTION READ ONLY;
+-- <- meta.statement.transaction.sql keyword.other.noun.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.transaction.sql - meta.block
+--                   ^ - meta.statement - meta.block
+--^^^^^^^^^ keyword.other.noun.sql
+--          ^^^^ constant.language.transaction.sql
+--               ^^^^ constant.language.transaction.sql
+--                   ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CALL statements
 -- ----------------------------------------------------------------------------
@@ -24887,8 +24954,8 @@ START
 --^^^ keyword.other.verb.sql
 TRANSACTION;
 -- <- meta.statement.transaction.sql keyword.other.noun.sql
---^^^^^^^^^ meta.statement.transaction.sql
---         ^ - meta.statement
+--^^^^^^^^^ meta.statement.transaction.sql - meta.block
+--         ^ - meta.statement - meta.block
 --^^^^^^^^^ keyword.other.noun.sql
 --         ^ punctuation.terminator.statement.sql
 
