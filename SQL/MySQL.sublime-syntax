@@ -2041,7 +2041,6 @@ contexts:
     - meta_prepend: true
     # (no join condition: joins consume their ON)
     - include: pop-before-on
-    - include: pop-before-delimiter
 
   maybe-select-list:
     # <select list> ::= <select item> [ , ... ]
@@ -6130,11 +6129,6 @@ contexts:
     - match: \b(?i:json|traditional|tree)\b
       scope: constant.language.sql
 
-  pop-before-delimiter:
-    # custom statement delimiters end statements like ; does
-    - match: (?={{statement_delimiter}})
-      pop: 1
-
   statement-terminators:
     # custom statement delimiters, see <delimiter command>
     - meta_append: true
@@ -6166,24 +6160,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: variable.language.sql
     - include: immediately-pop
-
-###[ PROTOTYPES ]##############################################################
-
-  pop-before-reserved-word:
-    - meta_append: true
-    - include: pop-before-delimiter
-
-  pop-before-reserved-word-except-call:
-    - meta_append: true
-    - include: pop-before-delimiter
-
-  pop-before-dml-statement-end:
-    - meta_append: true
-    - include: pop-before-delimiter
-
-  pop-before-terminator:
-    - meta_append: true
-    - include: pop-before-delimiter
 
 ###############################################################################
 
@@ -6494,8 +6470,6 @@ variables:
     | rename | show )
   conditional_keywords: |-
     (?xi: else(?:if)? | if | then )
-  ending_label_end: |-
-    (?x: ; | {{statement_delimiter}} )
   line_statement_begin: |-
     (?xi: (?: analyze | optimize | repair ) \s+
       (?: (?: local | no_write_to_binlog ) \s+ )? tables? \b
@@ -6570,6 +6544,8 @@ variables:
     (?x: (?:{{dollar_quote}}){2} | // )
   statement_keyword_functions: |-
     (?xi: (?: insert | truncate ) \s* \( )
+  statement_terminator: |-
+    (?x: ; | {{statement_delimiter}} )
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 

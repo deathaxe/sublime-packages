@@ -11882,18 +11882,34 @@ contexts:
   pop-before-query-end:
     # a query goes on with set operations and ends before the trailing clauses of views
     - include: pop-before-line-statement
-    - match: (?=[;)]|\b(?:{{select_statement_end}}|{{additional_select_statement_end}}|{{create_query_trailing_clauses}})\b)
+    - match: |-
+        (?x)(?=
+          {{statement_terminator}}
+        | \)
+        | \b(?: {{select_statement_end}}
+            | {{additional_select_statement_end}}
+            | {{create_query_trailing_clauses}} )\b )
       pop: 1
 
   pop-before-reserved-word:
     - include: pop-before-line-statement
-    - match: (?=[;)]|{{brace_end}}|\b{{reserved}}\b)
+    - match: |-
+        (?x)(?=
+          {{statement_terminator}}
+        | \)
+        | {{brace_end}}
+        | \b{{reserved}}\b )
       pop: 1
 
   pop-before-reserved-word-except-call:
     # (contexts with a meta scope or a closing word must not end at functions like LEFT ( ... ))
     - include: pop-before-line-statement
-    - match: (?=[;)]|{{brace_end}}|\b{{reserved}}\b(?!\s*\())
+    - match: |-
+        (?x)(?=
+          {{statement_terminator}}
+        | \)
+        | {{brace_end}}
+        | \b{{reserved}}\b (?!\s*\() )
       pop: 1
 
   pop-before-routine-statement-end:
@@ -11912,8 +11928,12 @@ contexts:
     # keyword of the next statement
     - include: pop-before-line-statement
     - match: |-
-        (?x)(?= [;)] | \b(?: {{dml_statement_end}} | {{additional_select_statement_end}}
-               | {{additional_insert_statement_end}} )\b )
+        (?x)(?=
+          {{statement_terminator}}
+        | \)
+        | \b(?: {{dml_statement_end}}
+            | {{additional_select_statement_end}}
+            | {{additional_insert_statement_end}} )\b )
       pop: 1
 
   pop-before-line-statement:
@@ -11933,7 +11953,7 @@ contexts:
       pop: 1
 
   pop-before-terminator:
-    - match: (?=;)
+    - match: (?={{statement_terminator}})
       pop: 1
 
   pop-before-using:
@@ -12445,6 +12465,8 @@ variables:
     | rollback | select | set | truncate | update )
   # statement keywords which name a function before a bracket (MySQL INSERT(), TRUNCATE())
   statement_keyword_functions: (?!x)x
+  # what ends a statement (dialects add their delimiters)
+  statement_terminator: ;
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
@@ -12453,7 +12475,7 @@ variables:
     (?xi: case | for | if | loop | repeat | while )
   elseif_keywords: (?i:elseif)
   # what follows an <ending label> (the terminator)
-  ending_label_end: ;
+  ending_label_end: '{{statement_terminator}}'
   commit_keywords: (?i:commit)
   rollback_keywords: (?i:rollback)
   fetch_keywords: (?i:fetch)
