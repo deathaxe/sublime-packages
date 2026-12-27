@@ -4631,7 +4631,6 @@ contexts:
     # a declaration ends with its statement
     - meta_include_prototype: false
     - include: comments
-    - include: pop-before-statement-end
     # <handler declaration> ::=
     #   DECLARE <handler type> HANDLER FOR <condition value list> <handler action>
     # <handler type> ::= CONTINUE | EXIT | UNDO
@@ -12470,9 +12469,8 @@ variables:
   # keywords ending SELECT and data change statements (SELECT, SET and UPDATE <column> =
   # continue the latter)
   statement_end_keywords: |-
-    (?xi: explain
-    | (?! select\b | set\b | update\s+{{simple_identifier}}\s*=
-        | {{statement_keyword_functions}} )
+    (?xi: (?! select\b | set\b | update\s+{{simple_identifier}}\s*=
+          | {{statement_keyword_functions}} )
       {{statement_begin}} )
   # statement keywords which name a function before a bracket (MySQL INSERT(), TRUNCATE())
   statement_keyword_functions: (?!x)x

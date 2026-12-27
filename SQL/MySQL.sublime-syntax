@@ -6464,8 +6464,8 @@ variables:
       (?!\s*\() )
   additional_statement_begin: |-
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
-    | {{loop_condition_keywords}} | begin | declare | describe | end | lock
-    | rename | show )
+    | {{loop_condition_keywords}} | begin | declare | describe | end | explain
+    | lock | rename | show )
   conditional_keywords: |-
     (?xi: else(?:if)? | if | then )
   line_statement_begin: |-

@@ -7293,8 +7293,8 @@ variables:
       (?: {{single_quote}} | (?: stdin | stdout ) \b )
     | copy \s* \( \s* select \b
     | explain \s* (?: \(
-      | (?: analy[sz]e | delete | insert | select | update | verbose | with )
-        \b )
+      | (?: analy[sz]e | create | declare | delete | execute | insert | merge
+        | select | update | values | verbose | with ) \b )
     | (?: fetch | move ) \s+ (?: \w+ \s+ ){0,2} (?: from | in ) \s+
       {{line_name}} \s* {{statement_terminator}}
     | import \s+ foreign \b | load \s+ {{single_quote}} | lock \s+ table \b

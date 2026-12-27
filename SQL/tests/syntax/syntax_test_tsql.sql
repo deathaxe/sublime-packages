@@ -28296,6 +28296,15 @@ INSERT INTO t (date, text, without) VALUES (1, 2, 3);
 --                   ^^^^ meta.column-name.sql - storage
 --                         ^^^^^^^ meta.column-name.sql - keyword
 
+-- INSERT INTO <table name> VALUES ( <column reference named explain> )
+INSERT INTO t VALUES (explain);
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                   ^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                            ^ - meta.statement - meta.group
+--                    ^^^^^^^ meta.column-name.sql
+--                           ^ punctuation.section.group.end.sql
+
 -- ----------------------------------------------------------------------------
 -- KILL statements
 -- ----------------------------------------------------------------------------
@@ -37875,6 +37884,14 @@ SELECT x FROM t AS public, u rule WHERE x = 1;
 --                 ^^^^^^ keyword.other.sql - meta.table-name
 --                           ^^^^ keyword.other.sql - meta.table-name
 --                                ^^^^^ keyword.other.sql
+
+-- SELECT <column name explain> , <column reference> <column alias explain> FROM <table name> (no reserved word)
+SELECT explain, b explain FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                              ^ - meta.statement
+--     ^^^^^^^ meta.column-name.sql
+--                ^^^^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SEND statements

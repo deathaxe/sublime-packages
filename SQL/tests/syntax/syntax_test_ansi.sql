@@ -11599,11 +11599,12 @@ BEGIN DECLARE FROM x; END;
 --                       ^ - meta.statement - meta.block
 --            ^^^^ keyword.other.sql
 
--- DECLARE EXPLAIN (an unterminated declaration ends before EXPLAIN)
+-- DECLARE <variable name explain> (no reserved word)
 DECLARE explain;
 -- <- meta.statement.declare.sql
---^^^^^^ meta.statement.declare.sql
---      ^^^^^^^^ - meta.statement
+--^^^^^^^^^^^^^ meta.statement.declare.sql
+--             ^ - meta.statement
+--      ^^^^^^^ variable.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DELETE statements
@@ -13924,6 +13925,15 @@ INSERT INTO t (date, text, without) VALUES (1, 2, 3);
 --             ^^^^ meta.column-name.sql - storage
 --                   ^^^^ meta.column-name.sql - storage
 --                         ^^^^^^^ meta.column-name.sql - keyword
+
+-- INSERT INTO <table name> VALUES ( <column reference named explain> )
+INSERT INTO t VALUES (explain);
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                   ^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                            ^ - meta.statement - meta.group
+--                    ^^^^^^^ meta.column-name.sql
+--                           ^ punctuation.section.group.end.sql
 
 -- ----------------------------------------------------------------------------
 -- MERGE statements
@@ -25524,6 +25534,14 @@ SELECT a FROM t OFFSET );
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                     ^^ - meta.statement
 --                     ^ invalid.illegal.stray.sql
+
+-- SELECT <column name explain> , <column reference> <column alias explain> FROM <table name> (no reserved word)
+SELECT explain, b explain FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                              ^ - meta.statement
+--     ^^^^^^^ meta.column-name.sql
+--                ^^^^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

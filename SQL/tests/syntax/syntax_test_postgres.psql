@@ -20222,6 +20222,27 @@ EXPLAIN REFRESH MATERIALIZED VIEW v;
 --      ^^^^^^^ keyword.other.verb.sql
 --                                ^ meta.table-name.sql
 
+-- <unterminated statement> EXPLAIN { EXECUTE | VALUES } ... (a head at the beginning of a line)
+SELECT 1
+-- <- meta.statement.select.sql
+--^^^^^^ meta.statement.select.sql
+EXPLAIN EXECUTE p;
+-- <- meta.statement.explain.sql keyword.other.verb.sql - meta.statement.execute - meta.statement.select
+--^^^^^^ meta.statement.explain.sql - meta.statement.execute - meta.statement.select
+--      ^^^^^^^^^ meta.statement.explain.sql meta.statement.execute.sql - meta.statement.select
+--               ^ - meta.statement
+--^^^^^ keyword.other.verb.sql
+SELECT 2
+-- <- meta.statement.select.sql
+--^^^^^^ meta.statement.select.sql
+EXPLAIN VALUES (1);
+-- <- meta.statement.explain.sql keyword.other.verb.sql - meta.statement.values - meta.statement.select
+--^^^^^^ meta.statement.explain.sql - meta.statement.values - meta.statement.select
+--      ^^^^^^^ meta.statement.explain.sql meta.statement.values.sql - meta.group - meta.statement.select
+--             ^^^ meta.statement.explain.sql meta.statement.values.sql meta.group.sql - meta.statement.select
+--                ^ - meta.statement - meta.group
+--^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- FOR statements
 -- ----------------------------------------------------------------------------
@@ -21966,6 +21987,15 @@ INSERT INTO t VALUES (1) ON CONFLICT RETURNING *;
 --                                   ^^^^^^^^^ keyword.other.sql
 --                                             ^ constant.other.wildcard.asterisk.sql
 
+-- INSERT INTO <table name> VALUES ( <column reference named explain> )
+INSERT INTO t VALUES (explain);
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                   ^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                            ^ - meta.statement - meta.group
+--                    ^^^^^^^ meta.column-name.sql
+--                           ^ punctuation.section.group.end.sql
+
 -- ----------------------------------------------------------------------------
 -- LISTEN statements
 -- ----------------------------------------------------------------------------
@@ -22202,13 +22232,13 @@ LOCK TABLE a WHERE b;
 --           ^^^^^^^^ - meta.statement
 --           ^^^^^ keyword.other.sql
 
--- LOCK TABLE <table name> <explain statement> (no terminator)
-LOCK TABLE a EXPLAIN SELECT 1;
--- <- meta.statement.lock.sql - meta.statement.explain
---^^^^^^^^^^^ meta.statement.lock.sql - meta.statement.explain
---           ^^^^^^^^ meta.statement.explain.sql - meta.statement.lock - meta.statement.select
---                   ^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql - meta.statement.lock
---                           ^ - meta.statement
+-- LOCK TABLE <table name> <comment statement> (no terminator)
+LOCK TABLE a COMMENT ON TABLE b IS 'x';
+-- <- meta.statement.lock.sql - meta.statement.comment
+--^^^^^^^^^^^ meta.statement.lock.sql - meta.statement.comment
+--           ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.comment.sql - meta.string - meta.statement.lock
+--                                 ^^^ meta.statement.comment.sql meta.string.sql
+--                                    ^ - meta.statement - meta.string
 --           ^^^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
@@ -31529,6 +31559,14 @@ SELECT x FROM t AS verbose, u analyze WHERE x = 1;
 --                 ^^^^^^^ keyword.other.sql - meta.table-name
 --                            ^^^^^^^ keyword.other.sql - meta.table-name
 --                                    ^^^^^ keyword.other.sql
+
+-- SELECT <column name explain> , <column reference> <column alias explain> FROM <table name> (no reserved word)
+SELECT explain, b explain FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                              ^ - meta.statement
+--     ^^^^^^^ meta.column-name.sql
+--                ^^^^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements
