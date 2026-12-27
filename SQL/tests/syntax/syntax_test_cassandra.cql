@@ -6722,6 +6722,14 @@ SELECT a AS schema, token FROM t;
 --                        ^^^^ keyword.other.sql
 --                             ^ meta.table-name.sql
 
+-- SELECT ... FROM <table name> (reserved keywords are no table names)
+SELECT a FROM schema WHERE a = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                              ^ - meta.statement
+--            ^^^^^^ keyword.other.sql - meta.table-name
+--                   ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------

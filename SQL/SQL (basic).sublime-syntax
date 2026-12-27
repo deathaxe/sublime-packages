@@ -7614,8 +7614,7 @@ contexts:
         - maybe-after-table-name
         - maybe-table-alias
         - maybe-table-name-fail-if-function-call
-        - table-name-meta
-        - schema-qualified-identifier
+        - expect-table-name
 
   maybe-after-table-name:
     # hook for clauses following a table name and its alias (e.g. index hints)
@@ -10373,13 +10372,6 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: expect-table-name
 
-  expect-table-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [table-name-meta, schema-qualified-identifier]
-
   maybe-to-role-name:
     # used by MySQL and PostgreSQL
     - match: \b(?i:to)\b
@@ -10454,7 +10446,21 @@ contexts:
     # <table name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-name
     - match: '{{name_begin}}'
-      push: [table-name-meta, schema-qualified-identifier]
+      push: expect-table-name
+
+  expect-table-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    # (boundaries stay with the host, which takes their clauses)
+    - include: pop-before-reserved-word
+    # (no qualifier either, but the name behind it stays one)
+    - match: \b{{never_names}}\b(?=\s*\.)
+      scope: keyword.other.sql
+      set: [table-name-meta, schema-qualified-identifier, schema-qualifier]
+    - include: never-name
+    - match: (?=\S)
+      set: [table-name-meta, schema-qualified-identifier]
 
   table-name-meta:
     - meta_include_prototype: false

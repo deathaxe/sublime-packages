@@ -4554,8 +4554,7 @@ contexts:
     - match: '{{name_begin}}'
       push:
         - maybe-column-name-list
-        - table-name-meta
-        - schema-qualified-identifier
+        - expect-table-name
     - include: wildcard-identifiers
     - include: expressions
 

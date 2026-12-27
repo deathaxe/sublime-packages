@@ -1795,7 +1795,7 @@ foo << bar.to_s if baz.include?(x)
 #               ^^ keyword.control.conditional.if.ruby
 
 _query = <<-SQL
-  INSERT INTO table
+  INSERT INTO items
 #^^^^^^^^^^^^^^^^^^ meta.string.heredoc.ruby source.sql.embedded.ruby
 # ^^^^^^ keyword.other.verb.sql
 #        ^^^^ keyword.other.sql

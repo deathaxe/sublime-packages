@@ -8783,7 +8783,7 @@ $BODY$;
 -- ----------------------------------------------------------------------------
 
 -- DECLARE <cursor name> CURSOR FOR <query expression>
-    DECLARE cursor CURSOR FOR SELECT * FROM table;
+    DECLARE cursor CURSOR FOR SELECT * FROM items;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
 --                            ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
 --                                               ^ meta.statement.declare.sql - meta.statement.select
@@ -8798,7 +8798,7 @@ $BODY$;
 --                                               ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> CURSOR HOLD FOR <query expression>
-    DECLARE cursor CURSOR HOLD FOR SELECT * FROM table;
+    DECLARE cursor CURSOR HOLD FOR SELECT * FROM items;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
 --                                 ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
@@ -8815,7 +8815,7 @@ $BODY$;
 --                                                    ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> CURSOR WITH HOLD FOR <query expression>
-    DECLARE cursor CURSOR WITH HOLD FOR SELECT * FROM table;
+    DECLARE cursor CURSOR WITH HOLD FOR SELECT * FROM items;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
 --                                      ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
@@ -8833,7 +8833,7 @@ $BODY$;
 --                                                         ^ punctuation.terminator.statement.sql
 
 -- DECLARE <cursor name> CURSOR WITHOUT HOLD FOR <query expression>
-    DECLARE cursor CURSOR WITHOUT HOLD FOR SELECT * FROM table;
+    DECLARE cursor CURSOR WITHOUT HOLD FOR SELECT * FROM items;
 -- <- meta.statement.declare.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
 --                                         ^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
@@ -22081,6 +22081,14 @@ LOCK t IN ACCESS
 --  ^^^^ keyword.other.sql
 --      ^ punctuation.terminator.statement.sql
 
+-- LOCK TABLE <table name> [ , ... ] (reserved words are no table names)
+LOCK TABLE verbose, t;
+-- <- meta.statement.lock.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
+--                   ^ - meta.statement
+--         ^^^^^^^ keyword.other.sql - meta.table-name
+--                  ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- LOOP statements
 -- ----------------------------------------------------------------------------
@@ -23352,7 +23360,7 @@ SELECT schedule[1:2][2] FROM sal_emp WHERE name = 'Bill';
 --                                                      ^ punctuation.terminator.statement.sql
 
 -- SELECT <column name> FROM <table name> WHERE <column name> LIKE <pattern>
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -23374,7 +23382,7 @@ SELECT columns FROM table WHERE
 --                     ^ punctuation.definition.string.end.sql
 
 -- SELECT <column name> FROM <table name> WHERE <column name> ILIKE <pattern>
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -31380,6 +31388,15 @@ SELECT concurrently, verbose FROM t;
 --                   ^^^^^^^ keyword.other.sql
 --                           ^^^^ keyword.other.sql
 --                                ^ meta.table-name.sql
+
+-- SELECT ... FROM <table name> , <table name> (reserved words are no table names)
+SELECT a FROM verbose, analyze WHERE a = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                        ^ - meta.statement
+--            ^^^^^^^ keyword.other.sql - meta.table-name
+--                     ^^^^^^^ keyword.other.sql - meta.table-name
+--                             ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

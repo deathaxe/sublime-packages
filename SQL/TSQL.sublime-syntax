@@ -6208,7 +6208,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: '{{name_begin}}'
-      set: [table-name-meta, schema-qualified-identifier]
+      set: expect-table-name
     - include: else-pop
 
   tsql-inside-alter-table-with-clause:

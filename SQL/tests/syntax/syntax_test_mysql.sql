@@ -19876,6 +19876,14 @@ FLUSH
 -- ^^^ storage.modifier.mysql
 --    ^ punctuation.terminator.statement.sql
 
+-- FLUSH TABLES <table name> [ , ... ] (reserved words are no table names)
+FLUSH TABLES force, t;
+-- <- meta.statement.flush.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.flush.sql
+--                   ^ - meta.statement
+--           ^^^^^ keyword.other.sql - meta.table-name
+--                  ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- FREE statements
 -- ----------------------------------------------------------------------------
@@ -23384,7 +23392,7 @@ SAVEPOINT sp1;
 -- ----------------------------------------------------------------------------
 
 -- SELECT * FROM <table name> FORCE INDEX FOR GROUP BY ( <index name> )
-SELECT * FROM table FORCE INDEX FOR GROUP BY (Name)
+SELECT * FROM items FORCE INDEX FOR GROUP BY (Name)
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --                                           ^^^^^^ meta.statement.select.sql meta.group.sql
@@ -23430,7 +23438,7 @@ SELECT CAST(a AS CHAR ( 10 )), DATE (d) FROM t;
 --                                            ^ punctuation.terminator.statement.sql
 
 -- SELECT * FROM <table name> USE INDEX FOR GROUP BY ( <index name> )
-SELECT * FROM table USE INDEX FOR GROUP BY (Name)
+SELECT * FROM items USE INDEX FOR GROUP BY (Name)
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --                                         ^^^^^^ meta.statement.select.sql meta.group.sql
@@ -25312,7 +25320,7 @@ SELECT
 -- ----------------------------------------------------------------------------
 
 -- <cursor declaration> ::= DECLARE <cursor name> CURSOR FOR <query expression>
-    DECLARE cursor CURSOR FOR SELECT * FROM table;
+    DECLARE cursor CURSOR FOR SELECT * FROM items;
 -- <- meta.statement.select.sql
 -- ^ meta.statement.select.sql - meta.statement.declare
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
@@ -29888,6 +29896,15 @@ SELECT a AS force, b key, ssl FROM t;
 --                        ^^^ keyword.other.sql
 --                            ^^^^ keyword.other.sql
 --                                 ^ meta.table-name.sql
+
+-- SELECT ... FROM <table name> , <table name> (reserved words are no table names)
+SELECT a FROM force, ssl WHERE a = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                  ^ - meta.statement
+--            ^^^^^ keyword.other.sql - meta.table-name
+--                   ^^^ keyword.other.sql - meta.table-name
+--                       ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

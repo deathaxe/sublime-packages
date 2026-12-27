@@ -6,7 +6,7 @@
 
 -- <joined table>: JOIN <table name> AS (incomplete, no <table alias>)
 -- Test incomplete table alias assignment
-JOIN table AS WHERE
+JOIN items AS WHERE
 -- <- keyword.other.sql
 --^^ keyword.other.sql
 --   ^^^^^ meta.table-name.sql
@@ -6407,7 +6407,7 @@ ALTER TABLE t ADD DEFAULT 0 FOR /* c */ a, b int DEFAULT 1 FOR ;
 --                                                             ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ADD <column name> <data type> NOT NULL ;
-ALTER TABLE schema.table
+ALTER TABLE owner1.table
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
@@ -6428,7 +6428,7 @@ ALTER TABLE schema.table
 --                                ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLE <table name> ADD <column name> <data type> ;
-ALTER TABLE schema.table
+ALTER TABLE owner1.table
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
@@ -30915,7 +30915,7 @@ SELECT a FROM t ORDER BY a OFFSET @o ROWS FETCH NEXT @n ROWS ONLY;
 --                                                               ^ punctuation.terminator.statement.sql
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<like wildcard> ...'
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -30943,7 +30943,7 @@ SELECT columns FROM table WHERE
 --                                       ^^ - string
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<like wildcard> ...'
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -30971,7 +30971,7 @@ SELECT columns FROM table WHERE
 --                                     ^^ - string
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<like wildcard> ...'
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -31126,7 +31126,7 @@ SELECT * FROM t WHERE a LIKE N'[0-9]!%%' ESCAPE N'!';
 --                                                 ^ string.quoted.single.sql punctuation.definition.string.end.sql
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<like wildcard> ...'
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -31149,7 +31149,7 @@ SELECT columns FROM table WHERE
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<pattern>' ESCAPE
 --   '<escape character>'
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -31184,7 +31184,7 @@ SELECT columns FROM table WHERE
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<pattern>' ESCAPE
 --   '<escape character>'
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -31221,7 +31221,7 @@ SELECT columns FROM table WHERE
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<pattern>' ESCAPE
 --   '<escape character>'
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -31583,7 +31583,7 @@ IF @a LIKE 'x%' PRINT '50%' ELSE IF @a LIKE ('x%') PRINT '50%';
 
 -- SELECT <select list> FROM <table name> WHERE <column name> LIKE '<pattern>' ESCAPE
 --   '<escape character>'
-SELECT columns FROM table WHERE
+SELECT columns FROM items WHERE
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -34095,7 +34095,7 @@ GO
 -- <- keyword.control.flow.go.tsql
 
 -- SELECT * FROM <table name> FOR SYSTEM_TIME AS OF <date time> <table alias>
-SELECT * FROM table FOR SYSTEM_TIME AS OF 131512 alias
+SELECT * FROM items FOR SYSTEM_TIME AS OF 131512 alias
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^^^ keyword.other.verb.sql
@@ -34111,7 +34111,7 @@ SELECT * FROM table FOR SYSTEM_TIME AS OF 131512 alias
 
 -- SELECT * FROM <table name> FOR SYSTEM_TIME CONTAINED IN ( <start date time> , <end date time> )
 --   <table alias>
-SELECT * FROM table FOR SYSTEM_TIME CONTAINED IN (131512, 231) alias
+SELECT * FROM items FOR SYSTEM_TIME CONTAINED IN (131512, 231) alias
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
 --                                               ^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
@@ -37761,6 +37761,15 @@ SELECT a AS key, b public, rule FROM t;
 --                         ^^^^ keyword.other.sql
 --                              ^^^^ keyword.other.sql
 --                                   ^ meta.table-name.sql
+
+-- SELECT ... FROM <table name> , <table name> (reserved keywords are no table names)
+SELECT a FROM public, rule WHERE a = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
+--            ^^^^^^ keyword.other.sql - meta.table-name
+--                    ^^^^ keyword.other.sql - meta.table-name
+--                         ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SEND statements

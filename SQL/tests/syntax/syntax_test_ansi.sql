@@ -10544,7 +10544,7 @@ SELECT 1;
 -- CREATE TRIGGER <schema name> . <trigger name> AFTER UPDATE OF <trigger column list>
 --   ON <table name> REFERENCING OLD ROW AS <name> NEW ROW AS <name> FOR EACH ROW
 --   WHEN ( <search condition> ) <triggered SQL statement>
-CREATE TRIGGER s.tr AFTER UPDATE OF a, b ON s.t REFERENCING OLD ROW AS o NEW ROW AS n FOR EACH ROW WHEN (o.a <> n.a) INSERT INTO log VALUES (n.a);
+CREATE TRIGGER s.tr AFTER UPDATE OF a, b ON s.t REFERENCING OLD ROW AS o NEW ROW AS n FOR EACH ROW WHEN (o.a <> n.a) INSERT INTO aud VALUES (n.a);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.trigger
 --^^^^^ meta.statement.create.sql - meta.trigger
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.group
@@ -12290,6 +12290,26 @@ DROP TABLE t RESTRICT;
 --         ^ meta.table-name.sql
 --           ^^^^^^^^ keyword.other.sql
 --                   ^ punctuation.terminator.statement.sql
+
+-- DROP TABLE <table name> (reserved words are no table names)
+DROP TABLE both CASCADE;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
+--              ^^^^^^^ meta.statement.drop.sql - meta.table
+--                     ^ - meta.statement
+--         ^^^^ keyword.other.sql - meta.table-name
+--              ^^^^^^^ keyword.other.sql
+
+-- DROP TABLE (incomplete) <statement>
+DROP TABLE
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^ meta.statement.drop.sql meta.table.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.drop
+--^^^^^^ meta.statement.select.sql - meta.statement.drop
+--      ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSFORM statements
@@ -25219,6 +25239,24 @@ SELECT a AS check, b primary, both FROM t;
 --                            ^^^^ keyword.other.sql
 --                                 ^^^^ keyword.other.sql
 --                                      ^ meta.table-name.sql
+
+-- SELECT ... FROM <table name> , <table name> (reserved words are no table names)
+SELECT a FROM array, both WHERE a = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                   ^ - meta.statement
+--            ^^^^^ keyword.other.sql - meta.table-name
+--                   ^^^^ keyword.other.sql - meta.table-name
+--                        ^^^^^ keyword.other.sql
+
+-- SELECT ... FROM <schema name> . <table name> (a reserved word is no schema name)
+SELECT a FROM check.t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                   ^ - meta.statement
+--            ^^^^^ keyword.other.sql - meta.database-name
+--                 ^ punctuation.accessor.dot.sql
+--                  ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements
