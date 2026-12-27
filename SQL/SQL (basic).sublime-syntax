@@ -3369,7 +3369,6 @@ contexts:
     # <update source> ::= <expression> | <contextually typed value specification>
     # <contextually typed value specification> ::= <default specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#update-source
-    - include: pop-before-terminator
     - include: pop-before-comma
     - include: set-clause-list-end
     - include: default-constants

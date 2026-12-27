@@ -1944,7 +1944,6 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push: tsql-inside-master-key-with-clause
-    - include: pop-before-statement-end
     - include: else-pop
 
   tsql-inside-master-key-with-clause:
@@ -7431,7 +7430,6 @@ contexts:
     - match: \b(?i:keys?|master)\b
       scope: keyword.other.noun.sql
     - include: tsql-encryption-clauses
-    - include: pop-before-query
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       set: tsql-inside-open-key-with-clause
@@ -9507,7 +9505,6 @@ contexts:
         - tsql-maybe-parameter-default-value
 
   tsql-maybe-parameter-default-value:
-    - include: pop-before-comma
     - match: (?=\b{{parameter_modifiers}}\b)
       pop: 1
     - include: maybe-inside-default-value
