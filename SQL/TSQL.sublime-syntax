@@ -6895,6 +6895,7 @@ contexts:
       set:
         - tsql-deny-meta
         - inside-grant-statement
+        - inside-privilege-list
 
   tsql-deny-meta:
     - meta_include_prototype: false

@@ -20783,6 +20783,14 @@ GRANT a TO GROUP;
 --         ^^^^^ keyword.other.noun.sql
 --              ^ punctuation.terminator.statement.sql
 
+-- GRANT <privilege> ON <grant object> TO <role specification> (unterminated), SET follows
+GRANT SELECT ON t TO u
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+SET a = 1;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^ meta.statement.set.sql - meta.statement.grant
+
 -- ----------------------------------------------------------------------------
 -- FETCH statements
 -- ----------------------------------------------------------------------------
@@ -23048,6 +23056,16 @@ REVOKE a FROM GROUP b, GROUP c GRANTED BY GROUP d CASCADE;
 --                                        ^^^^^ keyword.other.noun.sql
 --                                              ^ meta.role-name.sql
 --                                                ^^^^^^^ keyword.other.sql
+
+-- REVOKE <privilege> ON (incomplete), ALTER TABLE follows
+REVOKE SELECT ON
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^ meta.statement.revoke.sql
+ALTER TABLE t2 ADD c int;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table - meta.statement.revoke
+--^^^^ meta.statement.alter.sql - meta.table - meta.statement.revoke
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.statement.revoke
+--                      ^ - meta.statement - meta.table
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements

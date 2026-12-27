@@ -4963,6 +4963,16 @@ GRANT ALL
 --             ^ meta.role-name.sql
 --              ^ punctuation.terminator.statement.sql
 
+-- GRANT <permissions> ON <resource> TO <role name> (unterminated), DROP TABLE follows
+GRANT SELECT ON t TO r
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+DROP TABLE t2;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table - meta.statement.grant
+--^^^ meta.statement.drop.sql - meta.table - meta.statement.grant
+--   ^^^^^^^^ meta.statement.drop.sql meta.table.sql - meta.statement.grant
+--           ^ - meta.statement - meta.table
+
 -- ----------------------------------------------------------------------------
 -- INSERT statements
 -- ----------------------------------------------------------------------------
@@ -5561,6 +5571,14 @@ REVOKE MODIFY ON MBEAN 'org.apache.cassandra.db:type=Tables' FROM r;
 --                                                           ^^^^ keyword.other.sql
 --                                                                ^ meta.role-name.sql
 --                                                                 ^ punctuation.terminator.statement.sql
+
+-- REVOKE <permissions> ON (incomplete), TRUNCATE follows
+REVOKE SELECT ON
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^ meta.statement.revoke.sql
+TRUNCATE t2;
+-- <- meta.statement.truncate.sql keyword.other.verb.sql
+--^^^^^^^^^ meta.statement.truncate.sql - meta.statement.revoke
 
 -- ----------------------------------------------------------------------------
 -- SELECT statements

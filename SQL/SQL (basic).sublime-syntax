@@ -3870,6 +3870,7 @@ contexts:
       set:
         - grant-meta
         - inside-grant-statement
+        - inside-privilege-list
 
   grant-meta:
     - meta_include_prototype: false
@@ -3891,8 +3892,19 @@ contexts:
       set:
         - revoke-meta
         - inside-revoke-statement
+        - inside-privilege-list
         - maybe-revoke-option-extension
         - maybe-if-exists-clause
+
+  inside-privilege-list:
+    # <object privileges> or <role name> [ , ... ] in front of ON | TO | FROM, the only place
+    # for them: behind it, verbs like DROP or SELECT start the next statement
+    - include: comma-separators
+    - include: user-privileges
+    - include: pop-before-grant-keywords
+    - include: pop-before-reserved-word
+    # see <grant role statement>, <revoke role statement>
+    - include: role-names
 
   inside-revoke-statement:
     # <revoke privilege statement> ::= REVOKE [ <revoke option extension> ] <privileges>
@@ -3918,6 +3930,8 @@ contexts:
     # (the rest of GRANT and REVOKE, T-SQL DENY; TO | FROM <grantee> lists are their own)
     - include: comma-separators
     - include: grant-on-clauses
+    # (the columns of an <object name>: T-SQL; brackets are matched in all dialects)
+    - include: column-name-lists
     # <grantor> ::= CURRENT_USER | CURRENT_ROLE
     # (GRANTED BY <grantor> belongs to GRANT and REVOKE)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#grantor
@@ -3933,7 +3947,6 @@ contexts:
       push:
         - maybe-grant-with-option-list
         - inside-grant-with-clause
-    - include: user-privileges
     - include: pop-before-reserved-word
     # see <grant role statement>, <revoke role statement>
     - include: role-names
@@ -11761,6 +11774,11 @@ contexts:
 
   pop-before-for:
     - match: (?=\b(?i:for)\b)
+      pop: 1
+
+  pop-before-grant-keywords:
+    # keywords of access control statements which are no reserved words
+    - match: (?=\b(?:{{drop_behaviors}}|(?i:as|granted|to|with))\b)
       pop: 1
 
   pop-before-group-end:

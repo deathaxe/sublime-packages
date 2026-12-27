@@ -22019,6 +22019,16 @@ DENY CREATE DEFAULT TO a;
 --          ^^^^^^^ keyword.other.noun.sql - meta.role-name - constant
 --                     ^ meta.role-name.sql
 
+-- DENY <permission> ON <other name> TO <role name> (unterminated), DROP TABLE follows
+DENY SELECT ON t TO u
+-- <- meta.statement.deny.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.deny.sql
+DROP TABLE t2;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table - meta.statement.deny
+--^^^ meta.statement.drop.sql - meta.table - meta.statement.deny
+--   ^^^^^^^^ meta.statement.drop.sql meta.table.sql - meta.statement.deny
+--           ^ - meta.statement - meta.table
+
 -- ----------------------------------------------------------------------------
 -- DISABLE TRIGGER statements
 -- ----------------------------------------------------------------------------
@@ -26827,6 +26837,17 @@ GRANT SEND ON SERVICE: TO u;
 --                     ^^ keyword.other.sql
 --                        ^ meta.role-name.sql
 --                         ^ punctuation.terminator.statement.sql
+
+-- GRANT <permission> ON (incomplete), DELETE follows indented
+GRANT SELECT ON
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.grant.sql
+    DELETE FROM t2;
+-- <- meta.statement.grant.sql - meta.statement.delete
+--^^ meta.statement.grant.sql - meta.statement.delete
+--  ^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.statement.grant
+--                ^ - meta.statement
+--  ^^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- IF statements

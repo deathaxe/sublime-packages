@@ -13239,6 +13239,44 @@ GRANT r1, r2 TO u1, u2 WITH ADMIN OPTION;
 --                                ^^^^^^ keyword.other.sql
 --                                      ^ punctuation.terminator.statement.sql
 
+-- GRANT <privileges> ON <object name> TO <grantee> (unterminated), DROP TABLE follows
+GRANT SELECT ON t TO u
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+DROP TABLE t2;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table - meta.statement.grant
+--^^^ meta.statement.drop.sql - meta.table - meta.statement.grant
+--   ^^^^^^^^ meta.statement.drop.sql meta.table.sql - meta.statement.grant
+--           ^ - meta.statement - meta.table
+
+-- GRANT <privileges> ON (incomplete), DELETE follows
+GRANT SELECT ON
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.grant.sql
+DELETE FROM t2;
+-- <- meta.statement.delete.sql keyword.other.verb.sql
+--^^^^^^^^^^^^ meta.statement.delete.sql - meta.statement.grant
+
+-- GRANT <role name> GRANTED BY <grantor> (incomplete, TO missing)
+GRANT r GRANTED BY CURRENT_USER;
+-- <- meta.statement.grant.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^ meta.statement.grant.sql - meta.function-call.identifier
+--                 ^^^^^^^^^^^^ meta.statement.grant.sql meta.function-call.identifier.sql
+--                             ^ - meta.statement - meta.function-call.identifier
+--    ^ meta.role-name.sql
+--      ^^^^^^^ keyword.other.sql - meta.role-name
+--              ^^ keyword.other.sql
+
+-- GRANT <role name> WITH ADMIN OPTION (incomplete, TO missing)
+GRANT r WITH ADMIN OPTION;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                       ^ - meta.statement
+--    ^ meta.role-name.sql
+--      ^^^^ keyword.other.sql - meta.role-name
+--           ^^^^^ keyword.other.sql
+--                 ^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- HOLD statements
 -- ----------------------------------------------------------------------------
@@ -14141,6 +14179,14 @@ REVOKE r FROM u, PUBLIC CASCADE;
 --               ^^^^^^ constant.language.public.sql
 --                      ^^^^^^^ keyword.other.sql
 --                             ^ punctuation.terminator.statement.sql
+
+-- REVOKE <privileges> ON <object name> FROM <grantee> (unterminated), SELECT follows
+REVOKE SELECT ON t FROM u
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.revoke.sql
+SELECT c FROM t2;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.revoke
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements

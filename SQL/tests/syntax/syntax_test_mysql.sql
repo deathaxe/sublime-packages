@@ -20620,6 +20620,23 @@ GRANT EXECUTE ON LIBRARY *.* TO u;
 --                         ^ meta.other-name.sql constant.other.wildcard.asterisk.sql - meta.database-name
 --                              ^ meta.role-name.sql
 
+-- GRANT <privilege type> ON <privilege level> TO <role name> (unterminated), SHOW follows
+GRANT SELECT ON d.t TO u
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+SHOW TABLES;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+-- ^^^^^^^^ meta.statement.show.sql - meta.statement.grant
+
+-- GRANT <role name> AS <role name> (incomplete, TO missing)
+GRANT r AS a;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+-- ^^^^^^^^^ meta.statement.grant.sql
+--          ^ - meta.statement
+--    ^ meta.role-name.sql
+--      ^^ keyword.operator.assignment.as.sql - meta.role-name
+--         ^ meta.role-name.sql
+
 -- ----------------------------------------------------------------------------
 -- HANDLER statements
 -- ----------------------------------------------------------------------------
@@ -23200,6 +23217,14 @@ REVOKE r FROM u IGNORE;
 --                    ^ - meta.statement
 --              ^^^^^^ storage.modifier.mysql
 --                    ^ punctuation.terminator.statement.sql
+
+-- REVOKE <privilege type> ON (incomplete), SELECT follows
+REVOKE SELECT ON
+-- <- meta.statement.revoke.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^ meta.statement.revoke.sql
+SELECT c FROM t2;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.revoke
 
 -- ----------------------------------------------------------------------------
 -- ROLLBACK statements

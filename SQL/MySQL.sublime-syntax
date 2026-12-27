@@ -2483,6 +2483,18 @@ contexts:
 
 ###[ ACCESS CONTROL STATEMENTS ]###############################################
 
+  inside-privilege-list:
+    - meta_prepend: true
+    - match: \b(?i:proxy)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-proxy-on-keyword
+
+  mysql-maybe-proxy-on-keyword:
+    # PROXY ON <role name> (the role name: role-names of inside-privilege-list)
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+    - include: else-pop
+
   inside-revoke-statement:
     # <revoke statement> ::=
     #     REVOKE [ IF EXISTS ] <privilege type> [ ( <column name> [ , ... ] ) ] [ , ... ]
@@ -2512,19 +2524,10 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/grant.html
     # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/grant
     - meta_prepend: true
-    - match: \b(?i:proxy)\b
-      scope: keyword.other.sql
-      push: mysql-maybe-proxy-on-keyword
     # (wildcard levels of LIBRARY and PACKAGE, others are names of tables or functions)
     - match: (?=\*)
       push: [other-name-meta, schema-qualified-identifier]
     - include: grant-as-clauses
-
-  mysql-maybe-proxy-on-keyword:
-    # PROXY ON <role name> (the role name: role-names of inside-access-control-statement)
-    - match: \b(?i:on)\b
-      scope: keyword.other.sql
-    - include: else-pop
 
   mysql-maybe-ignore-unknown-user-keyword:
     - match: \b(?i:unknown)\b
