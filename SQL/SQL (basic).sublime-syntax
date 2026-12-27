@@ -7649,7 +7649,7 @@ contexts:
     - include: pop-before-for
     - include: as-table-name-clause
     - match: '{{identifier_begin}}'
-      set: [maybe-after-table-alias-name, table-name-meta, single-identifier]
+      set: expect-table-alias-name
     - include: else-pop
 
   row-pattern-recognition-clauses:
@@ -10219,7 +10219,19 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - match: (?=\S)
-      set: [maybe-after-table-alias-name, table-name-meta, single-identifier]
+      set: [maybe-after-table-alias-name, expect-correlation-name]
+
+  expect-correlation-name:
+    # <correlation name> ::= <identifier>
+    # (without what may follow a <table alias>: LOCK TABLES, INSERT INTO ... AS)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#correlation-name
+    - meta_include_prototype: false
+    - include: comments
+    # (boundaries stay with the host, which takes their clauses)
+    - include: pop-before-reserved-word
+    - include: never-name
+    - match: (?=\S)
+      set: [table-name-meta, single-identifier]
 
   maybe-after-table-alias-name:
     # <table factor> ::= <table or subquery> [ <sample clause> ]

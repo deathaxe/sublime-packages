@@ -22517,6 +22517,18 @@ LOCK TABLES WHERE, t WHERE;
 --                   ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
+-- LOCK TABLES statements
+-- ----------------------------------------------------------------------------
+
+-- LOCK TABLES <table name> <alias> <lock type> (a reserved alias)
+LOCK TABLES t force READ;
+-- <- meta.statement.lock.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
+--                      ^ - meta.statement
+--            ^^^^^ keyword.other.sql - meta.table-name
+--                  ^^^^ constant.language.lock-type.mysql
+
+-- ----------------------------------------------------------------------------
 -- OPEN statements
 -- ----------------------------------------------------------------------------
 
@@ -29905,6 +29917,16 @@ SELECT a FROM force, ssl WHERE a = 1;
 --            ^^^^^ keyword.other.sql - meta.table-name
 --                   ^^^ keyword.other.sql - meta.table-name
 --                       ^^^^^ keyword.other.sql
+
+-- SELECT ... FROM <table name> [ AS ] <table alias> (reserved words are no table aliases)
+SELECT x FROM t AS force, u ssl WHERE x = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ - meta.statement
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^^^^^ keyword.other.sql - meta.table-name
+--                          ^^^ keyword.other.sql - meta.table-name
+--                              ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

@@ -6730,6 +6730,14 @@ SELECT a FROM schema WHERE a = 1;
 --            ^^^^^^ keyword.other.sql - meta.table-name
 --                   ^^^^^ keyword.other.sql
 
+-- SELECT ... FROM <table name> AS <table alias> (reserved keywords are no table aliases)
+SELECT x FROM t AS schema WHERE x = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                   ^ - meta.statement
+--                 ^^^^^^ keyword.other.sql - meta.table-name
+--                        ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------

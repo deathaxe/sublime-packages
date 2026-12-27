@@ -21860,6 +21860,26 @@ INSERT INTO t (without, period) VALUES (1, 2);
 --             ^^^^^^^ meta.column-name.sql - keyword
 --                      ^^^^^^ meta.column-name.sql - storage.modifier
 
+-- INSERT INTO <table name> AS <table alias> ( <column name> ) VALUES ... (a reserved alias)
+INSERT INTO t AS verbose (a) VALUES (1);
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                       ^^^ meta.statement.insert.sql meta.group.sql
+--                          ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                  ^^^ meta.statement.insert.sql meta.group.sql
+--                                     ^ - meta.statement - meta.group
+--               ^^^^^^^ keyword.other.sql - meta.table-name
+--                        ^ meta.column-name.sql
+
+-- INSERT INTO <table name> AS <comment> <table alias> VALUES ...
+INSERT INTO t AS /* c */ u VALUES (1);
+-- <- meta.statement.insert.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                ^^^ meta.statement.insert.sql meta.group.sql
+--                                   ^ - meta.statement - meta.group
+--               ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                       ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- LISTEN statements
 -- ----------------------------------------------------------------------------
@@ -31397,6 +31417,16 @@ SELECT a FROM verbose, analyze WHERE a = 1;
 --            ^^^^^^^ keyword.other.sql - meta.table-name
 --                     ^^^^^^^ keyword.other.sql - meta.table-name
 --                             ^^^^^ keyword.other.sql
+
+-- SELECT ... FROM <table name> [ AS ] <table alias> (reserved words are no table aliases)
+SELECT x FROM t AS verbose, u analyze WHERE x = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                               ^ - meta.statement
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^^^^^^^ keyword.other.sql - meta.table-name
+--                            ^^^^^^^ keyword.other.sql - meta.table-name
+--                                    ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

@@ -25258,6 +25258,35 @@ SELECT a FROM check.t;
 --                 ^ punctuation.accessor.dot.sql
 --                  ^ meta.table-name.sql
 
+-- SELECT ... FROM <table name> [ AS ] <table alias> (reserved words are no table aliases)
+SELECT x FROM t AS both, u array WHERE x = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                          ^ - meta.statement
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^^^^ keyword.other.sql - meta.table-name
+--                         ^^^^^ keyword.other.sql - meta.table-name
+--                               ^^^^^ keyword.other.sql
+
+-- SELECT ... FROM <table name> AS <table alias> ( <column name list> ) (a reserved alias)
+SELECT x FROM t AS array (x, y);
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                       ^^^^^^ meta.statement.select.sql meta.group.sql
+--                             ^ - meta.statement - meta.group
+--                 ^^^^^ keyword.other.sql - meta.table-name
+--                        ^ meta.column-name.sql
+--                           ^ meta.column-name.sql
+
+-- SELECT ... FROM <table name> AS (incomplete) <statement>
+SELECT x FROM t AS
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.select.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

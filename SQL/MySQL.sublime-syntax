@@ -3190,7 +3190,7 @@ contexts:
       pop: 1
     - include: assignment-as-operators
     - match: (?=\S)
-      set: [table-name-meta, single-identifier]
+      set: expect-correlation-name
 
   mysql-maybe-lock-type:
     # <lock type> ::= READ [ LOCAL ] | [ LOW_PRIORITY ] WRITE

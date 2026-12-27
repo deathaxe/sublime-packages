@@ -21704,10 +21704,10 @@ DECLARE c CURSOR KEYSET READ_ONLY FOR SELECT a FROM t
 --                                             ^^^^ keyword.other.sql
 --                                                  ^ meta.table-name.sql
 OPEN c;
--- <- meta.statement.declare.sql meta.statement.select.sql meta.table-name.sql
+-- <- meta.statement.declare.sql meta.statement.select.sql keyword.other.sql - meta.table-name
 --^^^^ meta.statement.declare.sql meta.statement.select.sql
 --    ^ - meta.statement
---^^ meta.table-name.sql
+--^^ keyword.other.sql - meta.table-name
 --   ^ meta.column-name.sql
 --    ^ punctuation.terminator.statement.sql
 
@@ -37771,6 +37771,16 @@ SELECT a FROM public, rule WHERE a = 1;
 --                    ^^^^ keyword.other.sql - meta.table-name
 --                         ^^^^^ keyword.other.sql
 
+-- SELECT ... FROM <table name> [ AS ] <table alias> (reserved words are no table aliases)
+SELECT x FROM t AS public, u rule WHERE x = 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                           ^ - meta.statement
+--              ^^ keyword.operator.assignment.as.sql
+--                 ^^^^^^ keyword.other.sql - meta.table-name
+--                           ^^^^ keyword.other.sql - meta.table-name
+--                                ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
@@ -38906,7 +38916,7 @@ INNER JOIN some_view AS AS    WITH (NOLOCK) ON v.some_id = TableAlias.some_id
 --                  ^ - meta.table-name
 --                   ^^ keyword.operator.assignment.as
 --                     ^ - meta.table-name
---                      ^^ meta.table-name
+--                      ^^ keyword.other.sql - meta.table-name
 --                        ^ - meta.table-name
 --                            ^^^^ keyword.other.sql
 --                                 ^ punctuation.section.group.begin

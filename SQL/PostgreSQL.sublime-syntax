@@ -3565,7 +3565,7 @@ contexts:
     - meta_prepend: true
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
-      push: [table-name-meta, single-identifier]
+      push: expect-correlation-name
 
 ###[ DML MERGE STATEMENTS ]####################################################
 
