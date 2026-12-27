@@ -2673,10 +2673,7 @@ contexts:
     # <query expression> ::= [ <with clause> ] <query expression body> [ <order by clause> ]
     #   [ <result offset clause> ] [ <fetch first clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
-    # (inline: a query continues after set operations and ends before the
-    # trailing clauses of views)
-    - match: (?=[;)]|\b(?:{{select_statement_end}}|{{additional_select_statement_end}}|{{create_query_trailing_clauses}})\b)
-      pop: 1
+    - include: pop-before-query-end
     # (behind a bracketed query; SELECT statements take the next SELECT themselves)
     - include: select-statements
     - include: dml-clauses
@@ -11792,6 +11789,11 @@ contexts:
     - include: single-quoted-string-escapes
     - include: string-escapes
     - match: (?={{single_quote}})
+      pop: 1
+
+  pop-before-query-end:
+    # a query goes on with set operations and ends before the trailing clauses of views
+    - match: (?=[;)]|\b(?:{{select_statement_end}}|{{additional_select_statement_end}}|{{create_query_trailing_clauses}})\b)
       pop: 1
 
   pop-before-reserved-word:
