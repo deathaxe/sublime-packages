@@ -2924,7 +2924,10 @@ contexts:
   tsql-inside-create-statistics-statement:
     - include: on-table-name-clauses
     - include: column-name-lists
-    - include: create-with-clauses
+    # (the options of UPDATE STATISTICS)
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      push: tsql-inside-update-statistics-with-clause
     - include: inside-create-common-statement
 
 ###[ DDL CREATE SYNONYM STATEMENTS ]###########################################
@@ -5888,8 +5891,10 @@ contexts:
     # <alter database with clause> ::= WITH <termination>
     # <termination> ::= ROLLBACK AFTER <numeric literal> [ SECONDS ] | ROLLBACK IMMEDIATE | NO_WAIT
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
-    - match: \b(?i:after|immediate|no_wait|rollback|seconds)\b
+    - match: \b(?i:after|immediate|no_wait|rollback)\b
       scope: storage.modifier.tsql
+    - match: \b(?i:seconds)\b
+      scope: keyword.other.unit.sql
     - include: numbers
     - include: else-pop
 
@@ -6328,6 +6333,7 @@ contexts:
 
   tsql-maybe-literal-value:
     - include: literals-and-variables
+    - include: tsql-option-units
     - include: else-pop
 
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
@@ -6642,6 +6648,7 @@ contexts:
     - match: \b(?i:resample)\b
       scope: storage.modifier.tsql
       push: tsql-maybe-resample-on-keyword
+    - include: tsql-sample-units
     # (the sample size precedes the option names, which would take digits)
     - include: numbers
     - include: tsql-with-simple-option-list
@@ -6657,6 +6664,12 @@ contexts:
       scope: variable.parameter.sql
       set: tsql-maybe-partitions-group
     - include: else-pop
+
+  tsql-sample-units:
+    # <sample size> ::= <n> { PERCENT | ROWS }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/update-statistics-transact-sql
+    - match: \b(?i:percent|rows)\b
+      scope: keyword.other.unit.sql
 
 ###[ DML JOIN CLAUSES ]########################################################
 
@@ -8845,8 +8858,7 @@ contexts:
   tsql-inside-tablesample-group:
     - meta_scope: meta.group.tablesample.sql
     - include: group-end
-    - match: \b(?i:percent|rows)\b
-      scope: constant.language.sql
+    - include: tsql-sample-units
     - include: expressions-except-column-names
 
   tsql-maybe-openrowset-argument-list:
@@ -9243,6 +9255,11 @@ contexts:
     - include: pop-before-reserved-word
     # a string value ends the assignment (PASSWORD = <password> MUST_CHANGE)
     - include: string
+    - include: tsql-option-units
+    - match: '%(?=\s*(?:[,);]|$))'
+      scope: keyword.other.unit.sql
+      pop: 1
+    - include: tsql-size-literals
     # other unquoted words are names
     - match: \b{{option_values}}\b
       scope: constant.language.tsql
@@ -9299,6 +9316,14 @@ contexts:
     - meta_scope: constant.other.sql
     - include: pop-on-identifier-break
     - include: string-prototype
+
+  tsql-option-units:
+    # <option value unit> ::= KB | MB | GB | TB | MILLISECONDS | SECONDS | MINUTES
+    #   | HOURS | DAYS | WEEKS | MONTHS | YEARS | PERCENT
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
+    - match: \b{{option_units}}\b
+      scope: keyword.other.unit.sql
+      pop: 1
 
   tsql-with-table-options:
     # <table hint clause> ::= WITH ( <table hint> [ [ , ] ... ] )
@@ -9685,10 +9710,10 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/datepart-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/dateadd-transact-sql
     - match: \b{{datepart_names}}\b(?!\s*\.)
-      scope: constant.language.tsql
+      scope: keyword.other.unit.sql
     # (not the N prefix of national strings)
     - match: \b{{datepart_abbreviations}}\b(?!\s*\.|{{single_quote}})
-      scope: constant.language.tsql
+      scope: keyword.other.unit.sql
 
 ###[ LITERAL NUMBERS ]#########################################################
 
@@ -9716,6 +9741,15 @@ contexts:
       captures:
         1: constant.numeric.base.tsql
         2: constant.numeric.value.tsql
+
+  tsql-size-literals:
+    # <file size> ::= <unsigned integer> [ KB | MB | GB | TB ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-database-transact-sql
+    - match: \b({{decimal_digits}})((?i:[kmgt]b))\b
+      scope: meta.number.integer.decimal.sql
+      captures:
+        1: constant.numeric.value.sql
+        2: keyword.other.unit.sql
 
 ###[ OPERATORS ]###############################################################
 
@@ -10053,18 +10087,21 @@ variables:
   option_name_heads: |-
     (?xi: active | affinity | buffer | cluster | diagnostics | failover | for
     | hadr | log | memory_optimized | pool | process | property | search )
+  # units of sizes, periods and percentages behind a number
+  option_units: |-
+    (?xi: days? | hours? | [kmgt]b | milliseconds | minutes? | months?
+    | percent | seconds | weeks? | years? )
   # fixed values of options (<option> = <value>)
   option_values: |-
     (?xi: above_normal | aes_(?: 128 | 192 | 256 )
     | allow_(?: multiple | single )_event_loss | auto | automatic | blockers
-    | bulk_logged | certificate | columnstore(?:_archive)? | copy_only | days?
+    | bulk_logged | certificate | columnstore(?:_archive)? | copy_only
     | delimitedtext | deterministic | disabled | dynamic | embeddings | enabled
-    | full | hadoop | high | inbound | infinite | java | [kmgt]b | linux
-    | local | low | manual | medium | minutes | months? | outbound | page
-    | parquet | paused | per_(?: cpu | node ) | randomized | read_only
-    | read_write | replicated | row | safe | seconds | self | simple | snapshot
-    | supported | system | triple_des_3key | unlimited | value | weeks?
-    | when_supported | windows | years? )
+    | full | hadoop | high | inbound | infinite | java | linux | local | low
+    | manual | medium | outbound | page | parquet | paused
+    | per_(?: cpu | node ) | randomized | read_only | read_write | replicated
+    | row | safe | self | simple | snapshot | supported | system
+    | triple_des_3key | unlimited | value | when_supported | windows )
   # options without a value (table hints, BACKUP | RESTORE, routine options)
   option_flags: |-
     (?xi: {{legacy_table_hints}} | copy_only | dependents | drop_existing

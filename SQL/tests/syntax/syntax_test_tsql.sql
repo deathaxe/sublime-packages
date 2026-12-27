@@ -1545,7 +1545,7 @@ ALTER SERVER CONFIGURATION SET DIAGNOSTICS LOG MAX_SIZE = 10 MB;
 --                                             ^^^^^^^^ variable.parameter.sql
 --                                                      ^ keyword.operator.assignment.sql
 --                                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                           ^^ constant.language.tsql
+--                                                           ^^ keyword.other.unit.sql
 --                                                             ^ punctuation.terminator.statement.sql
 
 -- ALTER SERVER CONFIGURATION SET FAILOVER CLUSTER PROPERTY <option name> = <expression>
@@ -1622,7 +1622,7 @@ ALTER SERVER CONFIGURATION SET BUFFER POOL EXTENSION ON (FILENAME = 'F:\a.BPE', 
 --                                                                              ^^^^ variable.parameter.sql
 --                                                                                   ^ keyword.operator.assignment.sql
 --                                                                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                        ^^ constant.language.tsql
+--                                                                                        ^^ keyword.other.unit.sql
 --                                                                                          ^ punctuation.section.group.end.sql
 --                                                                                           ^ punctuation.terminator.statement.sql
 
@@ -2080,7 +2080,7 @@ ALTER DATABASE d MODIFY FILE (NAME = a, SIZE = 20 MB);
 --                                   ^ constant.other.sql
 --                                      ^^^^ variable.parameter.sql
 --                                             ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                ^^ constant.language.tsql
+--                                                ^^ keyword.other.unit.sql
 --                                                  ^ punctuation.section.group.end.sql
 --                                                   ^ punctuation.terminator.statement.sql
 
@@ -2187,7 +2187,7 @@ ALTER DATABASE d SET OFFLINE WITH ROLLBACK AFTER 30 SECONDS;
 --                                ^^^^^^^^ storage.modifier.tsql
 --                                         ^^^^^ storage.modifier.tsql
 --                                               ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                  ^^^^^^^ storage.modifier.tsql
+--                                                  ^^^^^^^ keyword.other.unit.sql
 --                                                         ^ punctuation.terminator.statement.sql
 
 -- ALTER DATABASE <database name> SET READ_ONLY WITH NO_WAIT
@@ -2259,7 +2259,7 @@ ALTER DATABASE d SET CHANGE_TRACKING = ON (CHANGE_RETENTION = 2 DAYS, AUTO_CLEAN
 --                                        ^ punctuation.section.group.begin.sql
 --                                         ^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                            ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                              ^^^^ constant.language.tsql
+--                                                              ^^^^ keyword.other.unit.sql
 --                                                                    ^^^^^^^^^^^^ variable.parameter.sql
 --                                                                                   ^^ constant.language.boolean.true.sql
 --                                                                                     ^ punctuation.section.group.end.sql
@@ -2422,6 +2422,16 @@ ALTER DATABASE db MODIFY NAME = public;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
 --                                    ^ - meta.statement - meta.schema
 --                              ^^^^^^ keyword.other.sql - entity.name
+
+-- CHANGE_RETENTION = <retention period> { DAYS | HOURS | MINUTES } (units)
+ALTER DATABASE d SET CHANGE_TRACKING = ON (CHANGE_RETENTION = 12 HOURS);
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql
+--                                                                     ^ - meta.statement - meta.schema - meta.group
+--                                                            ^^ constant.numeric.value.sql
+--                                                               ^^^^^ keyword.other.unit.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE AUDIT SPECIFICATION statements
@@ -5290,7 +5300,7 @@ ALTER SERVER AUDIT [HIPAA_Audit] TO FILE (
 --^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.group.sql
 --  ^^^^^^^ variable.parameter.sql
 --            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                 ^^ constant.language.tsql
+--                 ^^ keyword.other.unit.sql
     RESERVE_DISK_SPACE = OFF
 -- <- meta.statement.alter.sql meta.audit.sql meta.group.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.audit.sql meta.group.sql
@@ -6820,7 +6830,7 @@ SELECT * FROM t TABLESAMPLE SYSTEM (10 PERCENT) REPEATABLE (5), u TABLESAMPLE (1
 --                          ^^^^^^ constant.other.sql
 --                                 ^ punctuation.section.group.begin.sql
 --                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                     ^^^^^^^ constant.language.sql
+--                                     ^^^^^^^ keyword.other.unit.sql
 --                                            ^ punctuation.section.group.end.sql
 --                                              ^^^^^^^^^^ keyword.other.sql - constant
 --                                                         ^ punctuation.section.group.begin.sql
@@ -6831,7 +6841,7 @@ SELECT * FROM t TABLESAMPLE SYSTEM (10 PERCENT) REPEATABLE (5), u TABLESAMPLE (1
 --                                                                ^^^^^^^^^^^ keyword.other.sql - support.function
 --                                                                            ^ punctuation.section.group.begin.sql
 --                                                                             ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                 ^^^^ constant.language.sql
+--                                                                                 ^^^^ keyword.other.unit.sql
 --                                                                                     ^ punctuation.section.group.end.sql
 --                                                                                       ^^^^^ keyword.other.sql
 --                                                                                             ^ meta.column-name.sql
@@ -8094,42 +8104,42 @@ ALTER TABLE t SET (DATA_DELETION = ON (RETENTION_PERIOD = INFINITE, a = 1 DAY, b
 --                                                                  ^ variable.parameter.sql
 --                                                                    ^ keyword.operator.assignment.sql
 --                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                        ^^^ constant.language.tsql
+--                                                                        ^^^ keyword.other.unit.sql
 --                                                                           ^ punctuation.separator.sequence.sql
 --                                                                             ^ variable.parameter.sql
 --                                                                               ^ keyword.operator.assignment.sql
 --                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                   ^^^^ constant.language.tsql
+--                                                                                   ^^^^ keyword.other.unit.sql
 --                                                                                       ^ punctuation.separator.sequence.sql
 --                                                                                         ^ variable.parameter.sql
 --                                                                                           ^ keyword.operator.assignment.sql
 --                                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                               ^^^^ constant.language.tsql
+--                                                                                               ^^^^ keyword.other.unit.sql
 --                                                                                                   ^ punctuation.separator.sequence.sql
 --                                                                                                     ^ variable.parameter.sql
 --                                                                                                       ^ keyword.operator.assignment.sql
 --                                                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                           ^^^^^ constant.language.tsql
+--                                                                                                           ^^^^^ keyword.other.unit.sql
 --                                                                                                                ^ punctuation.separator.sequence.sql
 --                                                                                                                  ^ variable.parameter.sql
 --                                                                                                                    ^ keyword.operator.assignment.sql
 --                                                                                                                      ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                                        ^^^^^ constant.language.tsql
+--                                                                                                                        ^^^^^ keyword.other.unit.sql
 --                                                                                                                             ^ punctuation.separator.sequence.sql
 --                                                                                                                               ^ variable.parameter.sql
 --                                                                                                                                 ^ keyword.operator.assignment.sql
 --                                                                                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                                                     ^^^^^^ constant.language.tsql
+--                                                                                                                                     ^^^^^^ keyword.other.unit.sql
 --                                                                                                                                           ^ punctuation.separator.sequence.sql
 --                                                                                                                                             ^ variable.parameter.sql
 --                                                                                                                                               ^ keyword.operator.assignment.sql
 --                                                                                                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                                                                   ^^^^ constant.language.tsql
+--                                                                                                                                                   ^^^^ keyword.other.unit.sql
 --                                                                                                                                                       ^ punctuation.separator.sequence.sql
 --                                                                                                                                                         ^ variable.parameter.sql
 --                                                                                                                                                           ^ keyword.operator.assignment.sql
 --                                                                                                                                                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                                                                                               ^^^^^ constant.language.tsql
+--                                                                                                                                                               ^^^^^ keyword.other.unit.sql
 --                                                                                                                                                                    ^ punctuation.section.group.end.sql
 --                                                                                                                                                                     ^ punctuation.section.group.end.sql
 --                                                                                                                                                                      ^ punctuation.terminator.statement.sql
@@ -11599,7 +11609,7 @@ ON PRIMARY
 --                                 ^^^^ variable.parameter.sql
 --                                      ^ keyword.operator.assignment.sql
 --                                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                           ^^ constant.language.tsql
+--                                           ^^ keyword.other.unit.sql
 --                                             ^ punctuation.separator.sequence.sql
 --                                               ^^^^^^^ variable.parameter.sql
 --                                                       ^ keyword.operator.assignment.sql
@@ -11804,7 +11814,7 @@ CREATE DATABASE d (EDITION = 'GeneralPurpose', MAXSIZE = 100 GB);
 --                                             ^^^^^^^ variable.parameter.sql
 --                                                     ^ keyword.operator.assignment.sql
 --                                                       ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                           ^^ constant.language.tsql
+--                                                           ^^ keyword.other.unit.sql
 --                                                             ^ punctuation.section.group.end.sql
 --                                                              ^ punctuation.terminator.statement.sql
 
@@ -11972,6 +11982,36 @@ CREATE DATABASE public;
 --     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
 --                    ^ - meta.statement - meta.schema
 --              ^^^^^^ keyword.other.sql - entity.name
+
+-- <size> [ KB | MB | GB | TB ], <percentage> % (units)
+CREATE DATABASE d ON (NAME = n, SIZE = 10MB, MAXSIZE = 1 GB, FILEGROWTH = 10%);
+-- <- meta.statement.create.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+--                                                                            ^ - meta.statement - meta.schema - meta.group
+--                                     ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                       ^^ meta.number.integer.decimal.sql keyword.other.unit.sql
+--                                                     ^ constant.numeric.value.sql
+--                                                       ^^ keyword.other.unit.sql
+--                                                                        ^^ constant.numeric.value.sql
+--                                                                          ^ keyword.other.unit.sql
+
+-- CREATE DATABASE d ON ( NAME = <name> , SIZE = <size> FILEGROWTH = <percentage> % MAXSIZE = <size> ) (missing commas)
+CREATE DATABASE d ON (NAME = n, SIZE = 10 MB FILEGROWTH = 10%
+-- <- meta.statement.create.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql - meta.group
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+--                                        ^^ keyword.other.unit.sql
+--                                           ^^^^^^^^^^ variable.parameter.sql
+--                                                          ^ keyword.other.unit.sql
+    MAXSIZE = 1 GB);
+-- <- meta.statement.create.sql meta.schema.sql meta.group.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql meta.group.sql
+--                 ^ - meta.statement - meta.schema - meta.group
+--  ^^^^^^^ variable.parameter.sql
+--              ^^ keyword.other.unit.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE AUDIT SPECIFICATION statements
@@ -12637,7 +12677,7 @@ WITH (MAX_MEMORY = 4 MB, EVENT_RETENTION_MODE = ALLOW_SINGLE_EVENT_LOSS,
 --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql
 --    ^^^^^^^^^^ variable.parameter.sql
 --                 ^ constant.numeric.value.sql
---                   ^^ constant.language.tsql
+--                   ^^ keyword.other.unit.sql
 --                       ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                              ^^^^^^^^^^^^^^^^^^^^^^^ constant.language.tsql
     MAX_DISPATCH_LATENCY = 30 SECONDS, MEMORY_PARTITION_MODE = PER_CPU, TRACK_CAUSALITY = ON);
@@ -12645,7 +12685,7 @@ WITH (MAX_MEMORY = 4 MB, EVENT_RETENTION_MODE = ALLOW_SINGLE_EVENT_LOSS,
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql
 --                                                                                           ^ - meta.statement - meta.event-session - meta.group
 --  ^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
---                            ^^^^^^^ constant.language.tsql
+--                            ^^^^^^^ keyword.other.unit.sql
 --                                     ^^^^^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                             ^^^^^^^ constant.language.tsql
 --                                                                      ^^^^^^^^^^^^^^^ variable.parameter.sql
@@ -12772,6 +12812,16 @@ CREATE EVENT SESSION es ON SERVER ADD EVENT p.e (WHERE p.like_unicode(q.app, N'%
 --                                                                         ^ punctuation.separator.arguments.sql
 --                                                                                 ^ punctuation.section.arguments.end.sql
 --                                                                                                 ^^^^^^^^ meta.column-name.sql - meta.other-name
+
+-- CREATE EVENT SESSION <session> ON SERVER ADD TARGET <target> ( SET <attribute> = <size> MB ) (units)
+CREATE EVENT SESSION s ON SERVER ADD TARGET package0.ring_buffer (SET max_memory = 4 MB);
+-- <- meta.statement.create.sql - meta.event-session
+--^^^^^ meta.statement.create.sql - meta.event-session
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql - meta.group
+--                                                               ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event-session.sql meta.group.sql
+--                                                                                      ^ - meta.statement - meta.event-session - meta.group
+--                                                                                 ^ constant.numeric.value.sql
+--                                                                                   ^^ keyword.other.unit.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE EXTERNAL DATA SOURCE statements
@@ -17541,7 +17591,7 @@ TO FILE (
 --  ^^^^^^^ variable.parameter.sql
 --          ^ keyword.operator.assignment.sql
 --            ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                 ^^ constant.language.tsql
+--                 ^^ keyword.other.unit.sql
 --                   ^ punctuation.separator.sequence.sql
     MAX_ROLLOVER_FILES = UNLIMITED,
 -- <- meta.statement.create.sql meta.audit.sql meta.group.sql
@@ -18118,6 +18168,17 @@ CREATE STATISTICS st ON dbo.t (a, b) WITH FULLSCAN;
 --                                   ^^^^ keyword.other.sql
 --                                        ^^^^^^^^ variable.parameter.sql
 --                                                ^ punctuation.terminator.statement.sql
+
+-- SAMPLE <n> { PERCENT | ROWS } (units)
+CREATE STATISTICS s ON t (a) WITH SAMPLE 100 ROWS;
+-- <- meta.statement.create.sql - meta.statistics
+--^^^^^ meta.statement.create.sql - meta.statistics
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statistics.sql - meta.group
+--                       ^^^ meta.statement.create.sql meta.statistics.sql meta.group.sql
+--                          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statistics.sql - meta.group
+--                                               ^ - meta.statement - meta.statistics
+--                                       ^^^ constant.numeric.value.sql
+--                                           ^^^^ keyword.other.unit.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE SYMMETRIC KEY statements
@@ -27095,7 +27156,7 @@ IF DATENAME(weekday, GETDATE()) IN (N'Saturday', N'Sunday')
 --                                                        ^ meta.statement.conditional.if.sql meta.group.sql - meta.string
 -- ^^^^^^^^ support.function
 --         ^ punctuation.section.arguments.begin.sql
---          ^^^^^^^ constant.language.tsql
+--          ^^^^^^^ keyword.other.unit.sql
 --                 ^ punctuation.separator.arguments.sql
 --                   ^^^^^^^ support.function.scalar.sql
 --                          ^ punctuation.section.arguments.begin.sql
@@ -32434,13 +32495,13 @@ select A.A
 --                                       ^^^^ keyword.control.conditional.else.sql
 --                                            ^^^^^^^ support.function.sql
 --                                                   ^ punctuation.section.arguments.begin.sql
---                                                    ^ constant.language.tsql
+--                                                    ^ keyword.other.unit.sql
 --                                                     ^ punctuation.separator.arguments.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                         ^ keyword.operator.arithmetic.sql
 --                                                           ^^^^^^^^ support.function.sql
 --                                                                   ^ punctuation.section.arguments.begin.sql
---                                                                    ^ constant.language.tsql
+--                                                                    ^ keyword.other.unit.sql
 --                                                                     ^ punctuation.separator.arguments.sql
 --                                                                       ^^^^^^^ support.function.scalar.sql
 --                                                                              ^ punctuation.section.arguments.begin.sql
@@ -32449,7 +32510,7 @@ select A.A
 --                                                                                 ^ punctuation.separator.arguments.sql
 --                                                                                   ^^^^^^^ support.function.sql
 --                                                                                          ^ punctuation.section.arguments.begin.sql
---                                                                                           ^ constant.language.tsql
+--                                                                                           ^ keyword.other.unit.sql
 --                                                                                            ^ punctuation.separator.arguments.sql
 --                                                                                              ^ meta.table-name.sql
 --                                                                                               ^ punctuation.accessor.dot.sql
@@ -32457,11 +32518,11 @@ select A.A
 --                                                                                                              ^ punctuation.separator.arguments.sql
 --                                                                                                                ^^^^^^^ support.function.sql
 --                                                                                                                       ^ punctuation.section.arguments.begin.sql
---                                                                                                                        ^^ constant.language.tsql
+--                                                                                                                        ^^ keyword.other.unit.sql
 --                                                                                                                          ^ punctuation.separator.arguments.sql
 --                                                                                                                            ^^^^^^^^ support.function.sql
 --                                                                                                                                    ^ punctuation.section.arguments.begin.sql
---                                                                                                                                     ^^ constant.language.tsql
+--                                                                                                                                     ^^ keyword.other.unit.sql
 --                                                                                                                                       ^ punctuation.separator.arguments.sql
 --                                                                                                                                         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                                                                                          ^ punctuation.separator.arguments.sql
@@ -33437,7 +33498,7 @@ FROM   Person.Person AS p TABLESAMPLE (10 PERCENT) REPEATABLE (123)
 --                        ^^^^^^^^^^^ keyword.other
 --                                    ^ punctuation.section.group.begin
 --                                     ^^ meta.number.integer.decimal constant.numeric.value
---                                        ^^^^^^^ constant.language
+--                                        ^^^^^^^ keyword.other.unit.sql
 --                                               ^ punctuation.section.group.end
 --                                                 ^^^^^^^^^^ keyword.other.sql
 --                                                            ^ punctuation.section.group.begin
@@ -33459,7 +33520,7 @@ FROM   Person.Person AS p TABLESAMPLE (10 PERCENT) REPEATABLE (123)
 --                                                          ^^^^^^ constant.other.sql
 --                                                                 ^ punctuation.section.group.begin.sql
 --                                                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                     ^^^^ constant.language.sql
+--                                                                     ^^^^ keyword.other.unit.sql
 --                                                                         ^ punctuation.section.group.end.sql
            ON pp.BusinessEntityID = p.BusinessEntityID
 -- <- meta.statement.select.sql
@@ -34716,7 +34777,7 @@ SELECT * FROM t TABLESAMPLE (10 PERCENT)
 --              ^^^^^^^^^^^ keyword.other.sql
 --                          ^ punctuation.section.group.begin.sql
 --                           ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                              ^^^^^^^ constant.language.sql
+--                              ^^^^^^^ keyword.other.unit.sql
 --                                     ^ punctuation.section.group.end.sql
 
 -- SELECT * FROM OPENJSON ( <json expression> ) WITH ( <column name> <type> <column path> )
@@ -35290,7 +35351,7 @@ SELECT DATEADD(month, 1, GETDATE()), DATEDIFF(dd, a, b) FROM t;
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^ support.function.sql
 --            ^ punctuation.section.arguments.begin.sql
---             ^^^^^ constant.language.tsql
+--             ^^^^^ keyword.other.unit.sql
 --                  ^ punctuation.separator.arguments.sql
 --                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                     ^ punctuation.separator.arguments.sql
@@ -35301,7 +35362,7 @@ SELECT DATEADD(month, 1, GETDATE()), DATEDIFF(dd, a, b) FROM t;
 --                                 ^ punctuation.separator.sequence.sql
 --                                   ^^^^^^^^ support.function.sql
 --                                           ^ punctuation.section.arguments.begin.sql
---                                            ^^ constant.language.tsql
+--                                            ^^ keyword.other.unit.sql
 --                                              ^ punctuation.separator.arguments.sql
 --                                                ^ meta.column-name.sql
 --                                                 ^ punctuation.separator.arguments.sql
@@ -35334,14 +35395,14 @@ SELECT DATEPART(m, m), DATEDIFF(day, dd, d), DATE_BUCKET(wk, 1, a), CONCAT(a, d)
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ support.function.sql
 --             ^ punctuation.section.arguments.begin.sql
---              ^ constant.language.tsql
+--              ^ keyword.other.unit.sql
 --               ^ punctuation.separator.arguments.sql
 --                 ^ meta.column-name.sql - constant
 --                  ^ punctuation.section.arguments.end.sql
 --                   ^ punctuation.separator.sequence.sql
 --                     ^^^^^^^^ support.function.sql
 --                             ^ punctuation.section.arguments.begin.sql
---                              ^^^ constant.language.tsql
+--                              ^^^ keyword.other.unit.sql
 --                                 ^ punctuation.separator.arguments.sql
 --                                   ^^ meta.column-name.sql - constant
 --                                     ^ punctuation.separator.arguments.sql
@@ -35350,7 +35411,7 @@ SELECT DATEPART(m, m), DATEDIFF(day, dd, d), DATE_BUCKET(wk, 1, a), CONCAT(a, d)
 --                                         ^ punctuation.separator.sequence.sql
 --                                           ^^^^^^^^^^^ support.function.sql
 --                                                      ^ punctuation.section.arguments.begin.sql
---                                                       ^^ constant.language.tsql
+--                                                       ^^ keyword.other.unit.sql
 --                                                         ^ punctuation.separator.arguments.sql
 --                                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                            ^ punctuation.separator.arguments.sql
@@ -35392,7 +35453,7 @@ SELECT DATEADD(mm, 1, d), DATENAME(yy, a), DATETRUNC(qq, a), DATEDIFF_BIG(ms, a,
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^ support.function.sql
 --            ^ punctuation.section.arguments.begin.sql
---             ^^ constant.language.tsql
+--             ^^ keyword.other.unit.sql
 --               ^ punctuation.separator.arguments.sql
 --                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                  ^ punctuation.separator.arguments.sql
@@ -35401,21 +35462,21 @@ SELECT DATEADD(mm, 1, d), DATENAME(yy, a), DATETRUNC(qq, a), DATEDIFF_BIG(ms, a,
 --                      ^ punctuation.separator.sequence.sql
 --                        ^^^^^^^^ support.function.sql
 --                                ^ punctuation.section.arguments.begin.sql
---                                 ^^ constant.language.tsql
+--                                 ^^ keyword.other.unit.sql
 --                                   ^ punctuation.separator.arguments.sql
 --                                     ^ meta.column-name.sql
 --                                      ^ punctuation.section.arguments.end.sql
 --                                       ^ punctuation.separator.sequence.sql
 --                                         ^^^^^^^^^ support.function.sql
 --                                                  ^ punctuation.section.arguments.begin.sql
---                                                   ^^ constant.language.tsql
+--                                                   ^^ keyword.other.unit.sql
 --                                                     ^ punctuation.separator.arguments.sql
 --                                                       ^ meta.column-name.sql
 --                                                        ^ punctuation.section.arguments.end.sql
 --                                                         ^ punctuation.separator.sequence.sql
 --                                                           ^^^^^^^^^^^^ support.function.sql
 --                                                                       ^ punctuation.section.arguments.begin.sql
---                                                                        ^^ constant.language.tsql
+--                                                                        ^^ keyword.other.unit.sql
 --                                                                          ^ punctuation.separator.arguments.sql
 --                                                                            ^ meta.column-name.sql
 --                                                                             ^ punctuation.separator.arguments.sql
@@ -35450,21 +35511,21 @@ SELECT DATENAME(weekday, a), DATEPART(dw, a), DATEADD(w, 1, a), DATENAME(tzoffse
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ support.function.sql
 --             ^ punctuation.section.arguments.begin.sql
---              ^^^^^^^ constant.language.tsql
+--              ^^^^^^^ keyword.other.unit.sql
 --                     ^ punctuation.separator.arguments.sql
 --                       ^ meta.column-name.sql
 --                        ^ punctuation.section.arguments.end.sql
 --                         ^ punctuation.separator.sequence.sql
 --                           ^^^^^^^^ support.function.sql
 --                                   ^ punctuation.section.arguments.begin.sql
---                                    ^^ constant.language.tsql
+--                                    ^^ keyword.other.unit.sql
 --                                      ^ punctuation.separator.arguments.sql
 --                                        ^ meta.column-name.sql
 --                                         ^ punctuation.section.arguments.end.sql
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^^^^^^^ support.function.sql
 --                                                   ^ punctuation.section.arguments.begin.sql
---                                                    ^ constant.language.tsql
+--                                                    ^ keyword.other.unit.sql
 --                                                     ^ punctuation.separator.arguments.sql
 --                                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                        ^ punctuation.separator.arguments.sql
@@ -35473,14 +35534,14 @@ SELECT DATENAME(weekday, a), DATEPART(dw, a), DATEADD(w, 1, a), DATENAME(tzoffse
 --                                                            ^ punctuation.separator.sequence.sql
 --                                                              ^^^^^^^^ support.function.sql
 --                                                                      ^ punctuation.section.arguments.begin.sql
---                                                                       ^^^^^^^^ constant.language.tsql
+--                                                                       ^^^^^^^^ keyword.other.unit.sql
 --                                                                               ^ punctuation.separator.arguments.sql
 --                                                                                 ^ meta.column-name.sql
 --                                                                                  ^ punctuation.section.arguments.end.sql
 --                                                                                   ^ punctuation.separator.sequence.sql
 --                                                                                     ^^^^^^^^ support.function.sql
 --                                                                                             ^ punctuation.section.arguments.begin.sql
---                                                                                              ^^ constant.language.tsql
+--                                                                                              ^^ keyword.other.unit.sql
 --                                                                                                ^ punctuation.separator.arguments.sql
 --                                                                                                  ^ meta.column-name.sql
 --                                                                                                   ^ punctuation.section.arguments.end.sql
@@ -35505,21 +35566,21 @@ SELECT DATEPART(iso_week, a), DATEPART(isowk, a), DATEPART(isoww, a), weekday, w
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ support.function.sql
 --             ^ punctuation.section.arguments.begin.sql
---              ^^^^^^^^ constant.language.tsql
+--              ^^^^^^^^ keyword.other.unit.sql
 --                      ^ punctuation.separator.arguments.sql
 --                        ^ meta.column-name.sql
 --                         ^ punctuation.section.arguments.end.sql
 --                          ^ punctuation.separator.sequence.sql
 --                            ^^^^^^^^ support.function.sql
 --                                    ^ punctuation.section.arguments.begin.sql
---                                     ^^^^^ constant.language.tsql
+--                                     ^^^^^ keyword.other.unit.sql
 --                                          ^ punctuation.separator.arguments.sql
 --                                            ^ meta.column-name.sql
 --                                             ^ punctuation.section.arguments.end.sql
 --                                              ^ punctuation.separator.sequence.sql
 --                                                ^^^^^^^^ support.function.sql
 --                                                        ^ punctuation.section.arguments.begin.sql
---                                                         ^^^^^ constant.language.tsql
+--                                                         ^^^^^ keyword.other.unit.sql
 --                                                              ^ punctuation.separator.arguments.sql
 --                                                                ^ meta.column-name.sql
 --                                                                 ^ punctuation.section.arguments.end.sql
@@ -36454,7 +36515,7 @@ SELECT a FROM t
 --              ^ - meta.statement - meta.group.tablesample
 --  ^ punctuation.section.group.begin.sql
 --   ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---      ^^^^^^^ constant.language.sql
+--      ^^^^^^^ keyword.other.unit.sql
 --             ^ punctuation.section.group.end.sql
 --              ^ punctuation.terminator.statement.sql
 
@@ -39480,7 +39541,7 @@ UPDATE STATISTICS t WITH SAMPLE 50 PERCENT, NORECOMPUTE;
 --                  ^^^^ keyword.other.sql
 --                       ^^^^^^ variable.parameter.sql
 --                              ^^ meta.number.integer.decimal.sql constant.numeric.value.sql - constant.language
---                                 ^^^^^^^ variable.parameter.sql
+--                                 ^^^^^^^ keyword.other.unit.sql
 --                                        ^ punctuation.separator.sequence.sql
 --                                          ^^^^^^^^^^^ variable.parameter.sql
 --                                                     ^ punctuation.terminator.statement.sql
@@ -39492,7 +39553,7 @@ UPDATE STATISTICS t WITH SAMPLE 1000 ROWS;
 --                                       ^ - meta.statement
 --                       ^^^^^^ variable.parameter.sql
 --                              ^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql - constant.language
---                                   ^^^^ variable.parameter.sql
+--                                   ^^^^ keyword.other.unit.sql
 
 -- UPDATE STATISTICS <table name>
 UPDATE STATISTICS t
@@ -39573,6 +39634,18 @@ UPDATE t SET returning = 1, limit = 2 WHERE natural = 3;
 --           ^^^^^^^^^ meta.column-name.sql
 --                          ^^^^^ meta.column-name.sql
 --                                          ^^^^^^^ meta.column-name.sql
+
+-- ----------------------------------------------------------------------------
+-- UPDATE STATISTICS statements
+-- ----------------------------------------------------------------------------
+
+-- SAMPLE <n> { PERCENT | ROWS } (units)
+UPDATE STATISTICS t WITH SAMPLE 50 PERCENT, NORECOMPUTE;
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                                     ^ - meta.statement
+--                              ^^ constant.numeric.value.sql
+--                                 ^^^^^^^ keyword.other.unit.sql
 
 -- ----------------------------------------------------------------------------
 -- USE statements

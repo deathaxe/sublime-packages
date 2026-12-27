@@ -5735,7 +5735,7 @@ ALTER TABLESPACE ts AUTOEXTEND_SIZE 64M;
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
 --                                     ^ - meta.statement - meta.tablespace
 --                                  ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                    ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                    ^ meta.number.integer.decimal.sql keyword.other.unit.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -15446,7 +15446,7 @@ CREATE TABLE t (a int) AUTOEXTEND_SIZE = 4M;
 --                    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --                                         ^ - meta.statement - meta.table
 --                                       ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                        ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                        ^ meta.number.integer.decimal.sql keyword.other.unit.sql
 
 -- <enum type> ::= ENUM ( <string literal> [ , ... ] ) followed by <character set clause> and
 --   <collate clause>
@@ -15988,9 +15988,9 @@ CREATE TABLESPACE ts ADD DATAFILE 'a.ibd' FILE_BLOCK_SIZE = 8K AUTOEXTEND_SIZE =
 --                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql - meta.string
 --                                                                                 ^ - meta.statement - meta.tablespace
 --                                                          ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                           ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                                           ^ meta.number.integer.decimal.sql keyword.other.unit.sql
 --                                                                               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                                                                ^ meta.number.integer.decimal.sql keyword.other.unit.sql
 
 -- CREATE TABLESPACE <tablespace name> USE LOGFILE GROUP <logfile group name>
 --   EXTENT_SIZE [ = ] <size number> INITIAL_SIZE [ = ] <size number> MAX_SIZE [ = ] <size number>
@@ -16000,11 +16000,11 @@ CREATE TABLESPACE ts USE LOGFILE GROUP lg EXTENT_SIZE 1M INITIAL_SIZE 256m MAX_S
 --     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
 --                                                                                      ^ - meta.statement - meta.tablespace
 --                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                     ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                                     ^ meta.number.integer.decimal.sql keyword.other.unit.sql
 --                                                                    ^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                       ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                                                       ^ meta.number.integer.decimal.sql keyword.other.unit.sql
 --                                                                                    ^ meta.number.integer.decimal.sql constant.numeric.value.sql
---                                                                                     ^ meta.number.integer.decimal.sql constant.numeric.suffix.sql
+--                                                                                     ^ meta.number.integer.decimal.sql keyword.other.unit.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements

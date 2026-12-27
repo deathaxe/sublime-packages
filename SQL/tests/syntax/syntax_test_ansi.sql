@@ -9335,7 +9335,8 @@ CREATE TABLE ty (a CHAR LARGE OBJECT(1M), b NCHAR LARGE OBJECT, c NATIONAL CHARA
 --                 ^^^^ storage.type.sql
 --                      ^^^^^ storage.type.sql
 --                            ^^^^^^ storage.type.sql
---                                   ^^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                   ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                    ^ storage.type.sql meta.number.integer.decimal.sql keyword.other.unit.sql
 --                                        ^ variable.other.member.declaration.sql
 --                                          ^^^^^ storage.type.sql
 --                                                ^^^^^ storage.type.sql
@@ -9681,7 +9682,8 @@ CREATE TABLE t (c CHARACTER LARGE OBJECT(1M), b INTERVAL SECOND(3));
 --                          ^^^^^ storage.type.sql
 --                                ^^^^^^ storage.type.sql
 --                                      ^ storage.type.sql punctuation.definition.parens.begin.sql
---                                       ^^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                       ^ storage.type.sql meta.number.integer.decimal.sql constant.numeric.value.sql
+--                                        ^ storage.type.sql meta.number.integer.decimal.sql keyword.other.unit.sql
 --                                         ^ storage.type.sql punctuation.definition.parens.end.sql
 --                                          ^ punctuation.separator.sequence.sql
 --                                            ^ meta.column-name.sql variable.other.member.declaration.sql

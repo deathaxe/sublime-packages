@@ -9896,8 +9896,11 @@ contexts:
     - match: \)
       scope: punctuation.definition.parens.end.sql
       pop: 1
-    - match: \d+{{large_object_length_multiplier}}
-      scope: meta.number.integer.decimal.sql constant.numeric.value.sql
+    - match: (\d+)({{large_object_length_multiplier}})
+      scope: meta.number.integer.decimal.sql
+      captures:
+        1: constant.numeric.value.sql
+        2: keyword.other.unit.sql
     - include: comma-separators
     - include: pop-before-terminator
 
