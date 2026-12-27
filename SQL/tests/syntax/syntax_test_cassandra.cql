@@ -3519,6 +3519,18 @@ CREATE TABLE t (c text NOT NULL CHECK JSON(), d date CHECK d >= '1900-01-01' AND
 --                                                                                                     ^ punctuation.section.group.end.sql
 --                                                                                                      ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE <table name> ( <column definition> , ... ) (reserved words are no column names)
+CREATE TABLE t (schema int, token int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                    ^ - meta.statement - meta.table - meta.group
+--              ^^^^^^ keyword.other.sql - meta.column-name
+--                     ^^^ storage.type.sql
+--                          ^^^^^ keyword.other.sql - meta.column-name
+--                                ^^^ storage.type.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------

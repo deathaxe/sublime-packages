@@ -5562,8 +5562,7 @@ contexts:
       set:
         - maybe-column-modifier
         - expect-type
-        - column-declaration-name-meta
-        - single-identifier
+        - expect-column-declaration-name
 
   maybe-column-declaration-list:
     - include: column-declaration-list
@@ -5616,8 +5615,7 @@ contexts:
       push:
         - maybe-column-modifier
         - expect-type
-        - column-declaration-name-meta
-        - single-identifier
+        - expect-column-declaration-name
 
   column-declaration:
     # see <column definition>
@@ -5625,8 +5623,7 @@ contexts:
       set:
         - maybe-column-modifier
         - expect-type
-        - column-declaration-name-meta
-        - single-identifier
+        - expect-column-declaration-name
 
   maybe-column-modifier:
     - include: column-modifiers
@@ -9729,6 +9726,12 @@ contexts:
       scope: keyword.other.sql
       pop: 1
 
+  never-name:
+    # (in a position expecting a name such a word ends it)
+    - match: \b{{never_names}}\b
+      scope: keyword.other.sql
+      pop: 1
+
   reserved-words:
     # reserved words are never names: one that no rule of its context takes stays a keyword
     # (name collections start at name_begin, which excludes reserved words);
@@ -10002,6 +10005,9 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    # (boundaries stay with the host, which takes their clauses)
+    - include: pop-before-reserved-word
+    - include: never-name
     - match: (?=\S)
       set: [column-declaration-name-meta, single-identifier]
 

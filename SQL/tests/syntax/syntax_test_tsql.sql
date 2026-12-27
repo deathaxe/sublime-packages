@@ -18991,7 +18991,7 @@ CREATE TABLE t (a int IDENTITY(1, 1) NOT FOR REPLICATION NOT NULL, b int CHECK N
 --                                                                                                 ^ punctuation.section.group.begin.sql
 --                                                                                                  ^ meta.column-name.sql - variable.other.member
 --                                                                                                    ^ keyword.operator.comparison.sql
---                                                                                                          ^^^^^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                                                          ^^^^^^^^^^^ keyword.other.sql - meta.column-name
 
 -- CREATE TABLE <table name> ( <column name> <data type> NOT FOR , ... ) ; (incomplete)
 CREATE TABLE t (a int NOT FOR, b int);
@@ -19364,6 +19364,18 @@ CREATE TABLE t (a hierarchyid DEFAULT hierarchyid::GetRoot());
 --                ^^^^^^^^^^^ storage.type.sql
 --                                    ^^^^^^^^^^^ support.type.sql - storage
 --                                                 ^^^^^^^ support.function.sql
+
+-- CREATE TABLE <table name> ( <column definition> , ... ) (reserved words are no column names)
+CREATE TABLE t (public int, rule int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                   ^ - meta.statement - meta.table - meta.group
+--              ^^^^^^ keyword.other.sql - meta.column-name
+--                     ^^^ storage.type.sql
+--                          ^^^^ keyword.other.sql - meta.column-name
+--                               ^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
@@ -37734,7 +37746,7 @@ receive int,
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
 --^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 deallocate int
--- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql keyword.other.sql - meta.column-name
 --^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 );
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql

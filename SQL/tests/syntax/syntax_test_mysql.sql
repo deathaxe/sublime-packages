@@ -12818,7 +12818,7 @@ create table fancy_table (
 --                                                   ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                     ^ variable.parameter.sql punctuation.definition.variable.sql
 --                                                      ^^^^^^^^^ variable.parameter.sql
---                                                                ^^^^^^^ meta.column-name.sql variable.other.member.declaration.sql
+--                                                                ^^^^^^^ keyword.other.sql - meta.column-name
 --                                                                       ^ punctuation.separator.sequence.sql
     mytime timestamp(3) without time zone DEFAULT now(),
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
@@ -15738,6 +15738,18 @@ CREATE TABLE t (
 --         ^^^^^^ storage.modifier.sql
 --                ^^^^^^^^^^ storage.modifier.sql
 --                          ^ punctuation.terminator.statement.sql
+
+-- CREATE TABLE <table name> ( <column definition> , ... ) (reserved words are no column names)
+CREATE TABLE t (force int, ssl int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                 ^ - meta.statement - meta.table - meta.group
+--              ^^^^^ keyword.other.sql - meta.column-name
+--                    ^^^ storage.type.sql
+--                         ^^^ keyword.other.sql - meta.column-name
+--                             ^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
@@ -29818,7 +29830,7 @@ CREATE TABLE t (
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --             ^ meta.statement.create.sql meta.table.sql meta.group.sql
 signal int,
--- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql keyword.other.sql - meta.column-name
 -- ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 flush int
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql

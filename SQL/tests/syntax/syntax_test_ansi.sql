@@ -2490,6 +2490,17 @@ START TRANSACTION;
 --    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
 --               ^ - meta.statement - meta.block
 
+-- ALTER TABLE <table name> ADD COLUMN (incomplete) <statement>
+ALTER TABLE t ADD COLUMN
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.alter
+--^^^^^^ meta.statement.select.sql - meta.statement.alter
+--      ^ - meta.statement
+--      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -10173,6 +10184,18 @@ CREATE TABLE t (a INT DEFAULT s.t::m());
 --                            ^ meta.database-name.sql
 --                              ^ support.type.sql
 --                                 ^ support.function.sql
+
+-- CREATE TABLE <table name> ( <column definition> , ... ) (reserved words are no column names)
+CREATE TABLE t (both int, array int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                  ^ - meta.statement - meta.table - meta.group
+--              ^^^^ keyword.other.sql - meta.column-name
+--                   ^^^ storage.type.sql
+--                        ^^^^^ keyword.other.sql - meta.column-name
+--                              ^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
@@ -25138,10 +25161,10 @@ CREATE TABLE t (
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
 --             ^ meta.statement.create.sql meta.table.sql meta.group.sql
 call int,
--- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql keyword.other.sql - meta.column-name
 --^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 open int
--- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql keyword.other.sql - meta.column-name
 --^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
 );
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql
