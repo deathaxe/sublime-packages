@@ -709,6 +709,8 @@ contexts:
         - maybe-if-exists-clause
 
   inside-create-sequence-statement:
+    # (START TRANSACTION and CACHE INDEX are no options)
+    - include: pop-before-line-statement
     - include: as-data-type-clauses
     - include: sequence-options
     - include: inside-create-common-statement
@@ -2010,6 +2012,7 @@ contexts:
         - maybe-if-exists-clause
 
   inside-alter-sequence-statement:
+    - include: pop-before-line-statement
     - include: as-data-type-clauses
     - include: sequence-options
     - include: sign-operators
@@ -2089,6 +2092,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-column-action
     # <alter column data type clause> ::= SET DATA TYPE <data type>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#alter-column-data-type-clause
+    - include: pop-before-line-statement
     - match: \b(?i:drop|set)\b
       scope: keyword.other.verb.sql
       push: inside-alter-column-action

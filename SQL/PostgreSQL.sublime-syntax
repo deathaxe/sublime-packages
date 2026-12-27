@@ -3019,6 +3019,8 @@ contexts:
     #   | DETACH PARTITION <partition name> [ CONCURRENTLY | FINALIZE ] }
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
+    # (CLUSTER <table name>; is a statement, unlike CLUSTER ON)
+    - include: pop-before-line-statement
     - include: wildcard-identifiers
     - match: \b(?i:rename)\b
       scope: keyword.other.verb.sql

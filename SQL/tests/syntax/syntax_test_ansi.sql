@@ -1792,6 +1792,17 @@ ALTER SEQUENCE s MINVALUE -5 MAXVALUE +5 CYCLE;
 --                                     ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                       ^^^^^ storage.modifier.sql
 
+-- ALTER SEQUENCE <sequence name> RESTART (unterminated), START TRANSACTION follows
+ALTER SEQUENCE s RESTART
+-- <- meta.statement.alter.sql - meta.sequence
+--^^^^ meta.statement.alter.sql - meta.sequence
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+START TRANSACTION;
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--               ^ - meta.statement - meta.block
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLE statements
 -- ----------------------------------------------------------------------------
@@ -2467,6 +2478,17 @@ ALTER TABLE t ALTER COLUMN c ADD SCOPE s.u ;
 --                               ^^^^^ keyword.other.sql
 --                                     ^ meta.database-name.sql
 --                                       ^ meta.table-name.sql
+
+-- ALTER TABLE <table name> ALTER COLUMN <column name> SET DEFAULT <value> (unterminated), START TRANSACTION follows
+ALTER TABLE t ALTER COLUMN a SET DEFAULT 0
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+START TRANSACTION;
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--               ^ - meta.statement - meta.block
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -8317,6 +8339,17 @@ CREATE SEQUENCE seq NO MAXVALUE NO MINVALUE NO CYCLE;
 --                                          ^^ storage.modifier.sql
 --                                             ^^^^^ storage.modifier.sql
 --                                                  ^ punctuation.terminator.statement.sql
+
+-- CREATE SEQUENCE <sequence name> (unterminated), START TRANSACTION follows
+CREATE SEQUENCE s
+-- <- meta.statement.create.sql - meta.sequence
+--^^^^^ meta.statement.create.sql - meta.sequence
+--     ^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
+START TRANSACTION;
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql
+--               ^ - meta.statement - meta.block
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLE statements

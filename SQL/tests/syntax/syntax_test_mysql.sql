@@ -2746,6 +2746,16 @@ ALTER SEQUENCE s MINVALUE = -5 NOMAXVALUE CACHE = 10 NOCYCLE RESTART 5;
 --                                                           ^^^^^^^ variable.parameter.sql
 --                                                                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
+-- ALTER SEQUENCE <sequence name> RESTART (unterminated), CACHE INDEX follows
+ALTER SEQUENCE s RESTART
+-- <- meta.statement.alter.sql - meta.sequence
+-- ^^^ meta.statement.alter.sql - meta.sequence
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+CACHE INDEX t IN c;
+-- <- meta.statement.cache.sql keyword.other.verb.sql - meta.statement.alter
+-- ^^^^^^^^^^^^^^^ meta.statement.cache.sql - meta.statement.alter
+--                ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER SERVER statements
 -- ----------------------------------------------------------------------------
@@ -5477,6 +5487,16 @@ ALTER TABLE t ADD FOREIGN KEY (a) REFERENCES p (id), DROP CONSTRAINT c, RENAME C
 --                                                                                         ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                                                                          ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> FORCE (unterminated), ANALYZE TABLE follows
+ALTER TABLE t FORCE
+-- <- meta.statement.alter.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+ANALYZE TABLE t2;
+-- <- meta.statement.analyze.sql keyword.other.verb.sql - meta.statement.alter
+-- ^^^^^^^^^^^^^ meta.statement.analyze.sql - meta.statement.alter
+--              ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -6358,6 +6378,16 @@ ALTER USER a DISCARD;
 --                  ^ - meta.statement - meta.role
 --           ^^^^^^^ keyword.other.verb.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- ALTER USER <role name> ACCOUNT LOCK (unterminated), UNLOCK TABLES follows
+ALTER USER u ACCOUNT LOCK
+-- <- meta.statement.alter.sql - meta.role
+-- ^^^ meta.statement.alter.sql - meta.role
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.role.sql
+UNLOCK TABLES;
+-- <- meta.statement.lock.sql keyword.other.verb.sql - meta.statement.alter
+-- ^^^^^^^^^^ meta.statement.lock.sql - meta.statement.alter
+--           ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- ALTER VIEW statements
@@ -12098,6 +12128,16 @@ SELECT NEXT VALUE FOR db.s, next, value FROM t;
 --                                      ^^^^ keyword.other.sql
 --                                           ^ meta.table-name.sql
 --                                            ^ punctuation.terminator.statement.sql
+
+-- CREATE SEQUENCE <sequence name> (unterminated), CACHE INDEX follows
+CREATE SEQUENCE s
+-- <- meta.statement.create.sql - meta.sequence
+-- ^^^^ meta.statement.create.sql - meta.sequence
+--     ^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
+CACHE INDEX t IN c;
+-- <- meta.statement.cache.sql keyword.other.verb.sql - meta.statement.create
+-- ^^^^^^^^^^^^^^^ meta.statement.cache.sql - meta.statement.create
+--                ^ - meta.statement
 
 -- ----------------------------------------------------------------------------
 -- CREATE SERVER statements

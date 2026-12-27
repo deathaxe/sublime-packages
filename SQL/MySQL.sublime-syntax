@@ -1150,6 +1150,8 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/alter-table.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-definition/alter/alter-table
     - meta_prepend: true
+    # (ANALYZE TABLE, IMPORT TABLE, ... are statements, unlike ANALYZE PARTITION)
+    - include: pop-before-line-statement
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
       push: mysql-alter-table-add-target
@@ -4018,6 +4020,8 @@ contexts:
     - include: else-pop
 
   mysql-user-option-list:
+    # (UNLOCK TABLES and REPLACE INTO are no options)
+    - include: pop-before-line-statement
     - include: mysql-user-account-options
     - include: mysql-user-default-role-options
     - include: mysql-user-password-options

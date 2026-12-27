@@ -4365,6 +4365,16 @@ ALTER TABLE t OF;
 --            ^^ keyword.other.sql
 --              ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ENABLE ROW LEVEL SECURITY (unterminated), CLUSTER follows
+ALTER TABLE t ENABLE ROW LEVEL SECURITY
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+CLUSTER t2;
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.statement.alter
+--^^^^^^^^ meta.statement.maintenance.sql - meta.statement.alter
+--        ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
