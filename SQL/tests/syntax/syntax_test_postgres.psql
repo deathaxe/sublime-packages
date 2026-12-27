@@ -15059,6 +15059,21 @@ CREATE TABLE t (a int) WITH (fillfactor = ;
 --                                        ^ - meta.statement - meta.table - meta.group
 --                                        ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLE ... <unique constraint definition> | <referential constraint definition> (reserved words are no column names)
+CREATE TABLE t (a int REFERENCES u (verbose, b), PRIMARY KEY (verbose));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                             ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                           ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                    ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                     ^ - meta.statement - meta.table - meta.group
+--                                  ^^^^^^^ keyword.other.sql
+--                                           ^ meta.column-name.sql
+--                                                            ^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -21995,6 +22010,17 @@ INSERT INTO t VALUES (explain);
 --                            ^ - meta.statement - meta.group
 --                    ^^^^^^^ meta.column-name.sql
 --                           ^ punctuation.section.group.end.sql
+
+-- INSERT INTO <table name> ( <column name> [ , ... ] ) ... (reserved words are no column names)
+INSERT INTO t (placing, b) VALUES (1, 2);
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                        ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                ^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                      ^ - meta.statement - meta.group
+--             ^^^^^^^ keyword.other.sql
+--                      ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- LISTEN statements
@@ -32152,6 +32178,27 @@ UPDATE t SET (where.a, from.b) = (1, 2);
 --                                     ^ - meta.statement - meta.group
 --            ^^^^^ keyword.other.sql - meta.column-name
 --                     ^^^^ keyword.other.sql - meta.column-name
+
+-- UPDATE <table name> SET <column name> = <value expression> [ , ... ] (reserved words are no column names)
+UPDATE t SET placing = 1, b = 2, placing = 3;
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                          ^ - meta.statement
+--           ^^^^^^^ keyword.other.sql
+--                        ^ meta.column-name.sql
+--                               ^^^^^^^ keyword.other.sql
+
+-- UPDATE <table name> SET ( <column name> , <qualifier> . <column name> ) = <row value> (reserved words are no names)
+UPDATE t SET (placing, placing.a) = (1, 2);
+-- <- meta.statement.update.sql - meta.group
+--^^^^^^^^^^^ meta.statement.update.sql - meta.group
+--           ^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.group.sql
+--                               ^^^ meta.statement.update.sql - meta.group
+--                                  ^^^^^^ meta.statement.update.sql meta.group.sql
+--                                        ^ - meta.statement - meta.group
+--            ^^^^^^^ keyword.other.sql
+--                     ^^^^^^^ keyword.other.sql
+--                             ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- VACUUM statements

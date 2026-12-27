@@ -3791,7 +3791,7 @@ contexts:
     - include: table-name-clause
     - include: expect-table-name
 
-  set-clause-target:
+  set-clause-target-name:
     - meta_prepend: true
     # <update target> ::= <column name> [ . <field name> ]...
     # https://www.postgresql.org/docs/current/sql-update.html

@@ -3358,11 +3358,17 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#multiple-column-assignment
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#set-target-list
     - meta_include_prototype: false
+    - include: never-qualified-name
     - include: target-column-list
     - include: set-clause-target-variable
-    - include: expect-column-name
+    - include: set-clause-target-name
 
   # dialects with variables as SET targets (e.g. T-SQL `SET @var = ...`)
+  set-clause-target-name:
+    - include: comments
+    - match: (?=\S)
+      set: [column-name-meta, table-qualified-identifier]
+
   set-clause-target-variable: []
 
   set-clause-value:
@@ -5557,6 +5563,33 @@ contexts:
       scope: punctuation.section.group.begin.sql
       set: inside-column-name-list
 
+  inside-column-name-list:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    - include: without-overlap-specifications
+    # <referencing period specification> ::= PERIOD <application time period name>
+    # (PERIOD without a name is a column)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referencing-period-specification
+    - match: \b(?i:period)\b(?=\s*{{identifier_begin}})
+      scope: storage.modifier.sql
+    - include: never-names
+    - include: expressions
+
+  without-overlap-specifications:
+    # used by MySQL
+    # <without overlap specification> ::= <application time period name> WITHOUT OVERLAPS
+    # <application time period name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#without-overlap-specification
+    - match: \b(?i:without)\b
+      scope: keyword.other.sql
+      push: maybe-overlaps-keyword
+
+  maybe-overlaps-keyword:
+    - match: \b(?i:overlaps)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
   expect-column-declaration:
     # used by MySQL
     - meta_include_prototype: false
@@ -5993,34 +6026,11 @@ contexts:
   inside-target-column-list:
     # see <column name list>
     - meta_scope: meta.group.sql
+    # (words which are no names first)
+    - include: never-names
     - include: target-column-names
-    - include: inside-column-name-list
-
-  inside-column-name-list:
-    - meta_scope: meta.group.sql
     - include: group-end
-    - include: without-overlap-specifications
-    # <referencing period specification> ::= PERIOD <application time period name>
-    # (PERIOD without a name is a column)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#referencing-period-specification
-    - match: \b(?i:period)\b(?=\s*{{identifier_begin}})
-      scope: storage.modifier.sql
     - include: expressions
-
-  without-overlap-specifications:
-    # used by MySQL
-    # <without overlap specification> ::= <application time period name> WITHOUT OVERLAPS
-    # <application time period name> ::= <identifier>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#without-overlap-specification
-    - match: \b(?i:without)\b
-      scope: keyword.other.sql
-      push: maybe-overlaps-keyword
-
-  maybe-overlaps-keyword:
-    - match: \b(?i:overlaps)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
 
   target-column-names:
     # only names stand here: matching them spares the lookaheads of expressions
@@ -9733,17 +9743,22 @@ contexts:
       scope: keyword.other.sql
       pop: 1
 
-  never-qualified-name:
-    # (boundaries stay with the host, which takes their clauses)
-    - include: pop-before-reserved-word
-    - include: never-qualifier
-    - include: never-name
+  never-names:
+    # (in a list of names such a word is none; before a bracket it calls a function)
+    - match: \b{{never_names}}\b(?!\s*\()
+      scope: keyword.other.sql
 
   never-name:
     # (in a position expecting a name such a word ends it)
     - match: \b{{never_names}}\b
       scope: keyword.other.sql
       pop: 1
+
+  never-qualified-name:
+    # (boundaries stay with the host, which takes their clauses)
+    - include: pop-before-reserved-word
+    - include: never-qualifier
+    - include: never-name
 
   never-qualifier:
     # (no qualifier either, but the name behind it stays one)
@@ -10350,6 +10365,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [column-name-meta, table-qualified-identifier]
 

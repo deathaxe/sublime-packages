@@ -1355,6 +1355,7 @@ contexts:
     - include: sort-order-keywords
     - include: without-overlap-specifications
     # (before functions: a function call is only valid as ( <expression> ))
+    - include: never-names
     - include: column-names
     - include: expressions-except-column-names
     - include: reserved-words

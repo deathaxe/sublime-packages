@@ -2501,6 +2501,14 @@ SELECT 1;
 --      ^ - meta.statement
 --      ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> DROP COLUMN <column name> (reserved words are no column names)
+ALTER TABLE t DROP COLUMN between;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                               ^ - meta.statement - meta.table
+--                        ^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -10247,6 +10255,21 @@ CREATE TABLE user (a int);
 --           ^^^^ keyword.other.sql - entity.name
 --                 ^ variable.other.member.declaration.sql
 
+-- CREATE TABLE ... <unique constraint definition> | <referential constraint definition> (reserved words are no column names)
+CREATE TABLE t (a int REFERENCES u (between, b), PRIMARY KEY (between));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                             ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                           ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                    ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                     ^ - meta.statement - meta.table - meta.group
+--                                  ^^^^^^^ keyword.other.sql
+--                                           ^ meta.column-name.sql
+--                                                            ^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -13914,7 +13937,7 @@ INSERT INTO t (begin, end, set, truncate) VALUES (1);
 --                              ^^^^^^^^ - keyword.other.verb
 --                                        ^^^^^^ keyword.other.sql
 
--- INSERT INTO <table name> ( <column name> [ , ... ] ) (words of types and clauses are column names there)
+-- INSERT INTO <table name> ( <column name> [ , ... ] ) (reserved words of types and clauses are none there)
 INSERT INTO t (date, text, without) VALUES (1, 2, 3);
 -- <- meta.statement.insert.sql - meta.group
 --^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
@@ -13922,9 +13945,9 @@ INSERT INTO t (date, text, without) VALUES (1, 2, 3);
 --                                 ^^^^^^^^ meta.statement.insert.sql - meta.group
 --                                         ^^^^^^^^^ meta.statement.insert.sql meta.group.sql
 --                                                  ^ - meta.statement - meta.group
---             ^^^^ meta.column-name.sql - storage
+--             ^^^^ keyword.other.sql - storage
 --                   ^^^^ meta.column-name.sql - storage
---                         ^^^^^^^ meta.column-name.sql - keyword
+--                         ^^^^^^^ keyword.other.sql
 
 -- INSERT INTO <table name> VALUES ( <column reference named explain> )
 INSERT INTO t VALUES (explain);
@@ -13934,6 +13957,17 @@ INSERT INTO t VALUES (explain);
 --                            ^ - meta.statement - meta.group
 --                    ^^^^^^^ meta.column-name.sql
 --                           ^ punctuation.section.group.end.sql
+
+-- INSERT INTO <table name> ( <column name> [ , ... ] ) ... (reserved words are no column names)
+INSERT INTO t (between, b) VALUES (1, 2);
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                        ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                ^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                      ^ - meta.statement - meta.group
+--             ^^^^^^^ keyword.other.sql
+--                      ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- MERGE statements
@@ -26404,6 +26438,27 @@ WITH x AS (SELECT 1) SELECT * FROM x;
 --                            ^^^^ keyword.other.sql
 --                                 ^ meta.table-name.sql
 --                                  ^ punctuation.terminator.statement.sql
+
+-- UPDATE <table name> SET <column name> = <value expression> [ , ... ] (reserved words are no column names)
+UPDATE t SET between = 1, b = 2, between = 3;
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                          ^ - meta.statement
+--           ^^^^^^^ keyword.other.sql
+--                        ^ meta.column-name.sql
+--                               ^^^^^^^ keyword.other.sql
+
+-- UPDATE <table name> SET ( <column name> , <qualifier> . <column name> ) = <row value> (reserved words are no names)
+UPDATE t SET (between, between.a) = (1, 2);
+-- <- meta.statement.update.sql - meta.group
+--^^^^^^^^^^^ meta.statement.update.sql - meta.group
+--           ^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.group.sql
+--                               ^^^ meta.statement.update.sql - meta.group
+--                                  ^^^^^^ meta.statement.update.sql meta.group.sql
+--                                        ^ - meta.statement - meta.group
+--            ^^^^^^^ keyword.other.sql
+--                     ^^^^^^^ keyword.other.sql
+--                             ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- VALUES statements

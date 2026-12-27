@@ -15795,6 +15795,21 @@ CREATE TABLE t (force int, ssl int);
 --                         ^^^ keyword.other.sql - meta.column-name
 --                             ^^^ storage.type.sql
 
+-- CREATE TABLE ... <unique constraint definition> | <referential constraint definition> (reserved words are no column names)
+CREATE TABLE t (a int REFERENCES u (between, b), PRIMARY KEY (between));
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                             ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                           ^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                                    ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                                     ^ - meta.statement - meta.table - meta.group
+--                                  ^^^^^^^ keyword.other.sql
+--                                           ^ meta.column-name.sql
+--                                                            ^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -17695,7 +17710,7 @@ DEALLOCATE PREPARE stmt ;
 
 -- <local variable declaration> ::= DECLARE <variable name> <anchored data type> DEFAULT <value>
 --   (TYPE OF <column name>)
-    DECLARE var TYPE OF table.column DEFAULT 0;
+    DECLARE var TYPE OF tbl_1.col_12 DEFAULT 0;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                            ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
@@ -21591,6 +21606,17 @@ INSERT INTO t (date, text, without) VALUES (1, 2, 3);
 --             ^^^^ meta.column-name.sql - storage
 --                   ^^^^ meta.column-name.sql - storage
 --                         ^^^^^^^ meta.column-name.sql - keyword
+
+-- INSERT INTO <table name> ( <column name> [ , ... ] ) ... (reserved words are no column names)
+INSERT INTO t (between, b) VALUES (1, 2);
+-- <- meta.statement.insert.sql - meta.group
+-- ^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                        ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                ^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                      ^ - meta.statement - meta.group
+--             ^^^^^^^ keyword.other.sql
+--                      ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- INSTALL statements
@@ -32559,6 +32585,27 @@ UPDATE t FOR PORTION OF p FROM '2000-01-01' TO '2001-01-01' SET a = 1;
 --                                                                ^ keyword.operator.assignment.sql
 --                                                                  ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                   ^ punctuation.terminator.statement.sql
+
+-- UPDATE <table name> SET <column name> = <value expression> [ , ... ] (reserved words are no column names)
+UPDATE t SET between = 1, b = 2, between = 3;
+-- <- meta.statement.update.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                          ^ - meta.statement
+--           ^^^^^^^ keyword.other.sql
+--                        ^ meta.column-name.sql
+--                               ^^^^^^^ keyword.other.sql
+
+-- UPDATE <table name> SET ( <column name> , <qualifier> . <column name> ) = <row value> (reserved words are no names)
+UPDATE t SET (between, between.a) = (1, 2);
+-- <- meta.statement.update.sql - meta.group
+-- ^^^^^^^^^^ meta.statement.update.sql - meta.group
+--           ^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.group.sql
+--                               ^^^ meta.statement.update.sql - meta.group
+--                                  ^^^^^^ meta.statement.update.sql meta.group.sql
+--                                        ^ - meta.statement - meta.group
+--            ^^^^^^^ keyword.other.sql
+--                     ^^^^^^^ keyword.other.sql
+--                             ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- USE statements

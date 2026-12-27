@@ -935,6 +935,7 @@ contexts:
       scope: punctuation.separator.sequence.cql
       set: inside-group
     - include: reserved-words
+    - include: never-names
     - include: column-names
 
   cql-inside-partition-key-group:
@@ -944,6 +945,7 @@ contexts:
     - include: pop-before-statement-end
     - include: comma-separators
     - include: reserved-words
+    - include: never-names
     - include: column-names
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################

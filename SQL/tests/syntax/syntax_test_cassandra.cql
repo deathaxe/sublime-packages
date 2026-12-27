@@ -3540,6 +3540,31 @@ CREATE TABLE t (schema int, token int);
 --                          ^^^^^ keyword.other.sql - meta.column-name
 --                                ^^^ storage.type.sql
 
+-- CREATE TABLE ... <unique constraint definition> | <referential constraint definition> (reserved words are no column names)
+CREATE TABLE t (a int, PRIMARY KEY ((allow, allow), allow));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                 ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql - meta.group.sql meta.group.sql
+--                                                ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql - meta.group.partition-key
+--                                                        ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                         ^ - meta.statement - meta.table - meta.group
+--                                   ^^^^^ keyword.other.sql
+--                                          ^^^^^ keyword.other.sql
+--                                                  ^^^^^ keyword.other.sql
+
+-- CREATE TABLE ... PRIMARY KEY ( <column name> ) (reserved words are no column names)
+CREATE TABLE t (a int, PRIMARY KEY (allow));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                 ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql
+--                                        ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                         ^ - meta.statement - meta.table - meta.group
+--                                  ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -5388,6 +5413,17 @@ INSERT INTO t (u) VALUES ({name: 'x', "Age": 3});
 --                                        ^ punctuation.definition.identifier.end.sql
 --                                         ^ punctuation.separator.key-value
 
+-- INSERT INTO <table name> ( <column name> [ , ... ] ) ... (reserved words are no column names)
+INSERT INTO t (allow, b) VALUES (1, 2);
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--            ^^^^^^^^^^ meta.statement.insert.sql meta.group.sql
+--                      ^^^^^^^^ meta.statement.insert.sql - meta.group
+--                              ^^^^^^ meta.statement.insert.sql meta.group.sql
+--                                    ^ - meta.statement - meta.group
+--             ^^^^^ keyword.other.sql
+--                    ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- LIST statements
 -- ----------------------------------------------------------------------------
@@ -7163,3 +7199,24 @@ UPDATE t SET a = 7 % 3, b = c % f(2 % 1) WHERE d = 1;
 --                                               ^ keyword.operator.comparison.sql
 --                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                  ^ punctuation.terminator.statement.sql
+
+-- UPDATE <table name> SET <column name> = <value expression> [ , ... ] (reserved words are no column names)
+UPDATE t SET allow = 1, b = 2, allow = 3;
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                      ^ - meta.statement
+--           ^^^^^ keyword.other.sql
+--                      ^ meta.column-name.sql
+--                             ^^^^^ keyword.other.sql
+
+-- UPDATE <table name> SET ( <column name> , <qualifier> . <column name> ) = <row value> (reserved words are no names)
+UPDATE t SET (allow, allow.a) = (1, 2);
+-- <- meta.statement.update.sql - meta.group
+--^^^^^^^^^^^ meta.statement.update.sql - meta.group
+--           ^^^^^^^^^^^^^^^^ meta.statement.update.sql meta.group.sql
+--                           ^^^ meta.statement.update.sql - meta.group
+--                              ^^^^^^ meta.statement.update.sql meta.group.sql
+--                                    ^ - meta.statement - meta.group
+--            ^^^^^ keyword.other.sql
+--                   ^^^^^ keyword.other.sql
+--                         ^ meta.column-name.sql
