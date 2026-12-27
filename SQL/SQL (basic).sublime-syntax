@@ -12159,8 +12159,13 @@ variables:
 
   # the begin of a declaration: a name, a type or a variable
   declaration_begin: '{{token_begin}}{{identifier_begin}}'
+  # a quoted name and its opening quote (dialects override both)
+  delimited_identifier: |-
+    (?x: {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )*
+      {{double_quote}} )
+  delimited_identifier_start: '{{double_quote}}'
   identifier_begin: |-
-    (?x: (?= {{double_quote}} | {{simple_identifier_start}}
+    (?x: (?= {{delimited_identifier_start}} | {{simple_identifier_start}}
       | {{interpolation_start}} ) )
   # a possibly qualified name, ahead of a function call
   identifier_for_lookahead: |-
@@ -12170,10 +12175,9 @@ variables:
   identifier_accessor: \s*\.(?!\.)
   # what follows a qualifier or the type of a method (ANSI SQL, T-SQL: ::, too)
   member_accessors: \.
-  # one part of it: dialects add their delimiters
+  # one part of it
   identifier_part_for_lookahead: |-
-    (?x: {{simple_identifier}}
-    | {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )* {{double_quote}} )
+    (?x: {{simple_identifier}} | {{delimited_identifier}} )
   # the begin of a name: reserved words are never names
   name_begin: '{{non_reserved_begin}}{{identifier_begin}}'
   # the begin of a name or of a function call, which may have a reserved word as name

@@ -9918,19 +9918,18 @@ variables:
 
   declaration_begin: |-
     (?x: (?=@) | {{token_begin}} {{identifier_begin}} )
-  identifier_begin: |-
-    (?x: (?= {{enclosed_identifier_start}} | {{double_quote}}
-      | {{simple_identifier_start}} | {{interpolation_start}} ) )
+  delimited_identifier: |-
+    (?x: {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )*
+      {{double_quote}}
+    | {{enclosed_identifier_start}}
+      (?: [^\]] | {{enclosed_identifier_end}}{2} )*
+      {{enclosed_identifier_end}} )
+  delimited_identifier_start: |-
+    (?x: {{enclosed_identifier_start}} | {{double_quote}} )
   # (db..t omits the schema)
   identifier_accessor: \s*\.(?:\s*\.)?
   member_accessors: |-
     (?x: \. | :: )
-  identifier_part_for_lookahead: |-
-    (?x: {{simple_identifier}}
-    | {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )* {{double_quote}}
-    | {{enclosed_identifier_start}}
-      (?: [^\]] | {{enclosed_identifier_end}}{2} )*
-      {{enclosed_identifier_end}} )
   enclosed_identifier_start: \[
   enclosed_identifier_end: \]
   simple_identifier_break: (?![[:alnum:]_#@])

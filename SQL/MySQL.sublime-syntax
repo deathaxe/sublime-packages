@@ -6326,15 +6326,13 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
-  identifier_begin: |-
-    (?x: (?= {{backtick_quote}} | {{double_quote}}
-      | {{simple_identifier_start}} | {{interpolation_start}} ) )
-  identifier_part_for_lookahead: |-
-    (?x: {{simple_identifier}}
-    | {{backtick_quote}}
+  delimited_identifier: |-
+    (?x: {{backtick_quote}}
       (?: [^`] | (?:{{backtick_quote}}){2} )*
       {{backtick_quote}}
     | {{double_quote}} (?: [^"] | (?:{{double_quote}}){2} )* {{double_quote}} )
+  delimited_identifier_start: |-
+    (?x: {{backtick_quote}} | {{double_quote}} )
   # unquoted names may contain $ and start with digits, but do not consist of
   # digits only; $$ is no part of them (see <delimiter command>)
   simple_identifier_start: |-
