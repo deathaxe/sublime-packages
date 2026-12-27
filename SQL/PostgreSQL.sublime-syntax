@@ -3900,7 +3900,10 @@ contexts:
         - pgsql-maybe-statement-label-name
 
   pgsql-maybe-statement-label-end:
+    - meta_include_prototype: false
     - meta_scope: entity.name.label.sql
+    - include: comments
+    - include: identifier-prototype
     - match: '>>'
       scope: punctuation.definition.label.end.psql
       pop: 1
@@ -3908,6 +3911,8 @@ contexts:
 
   pgsql-maybe-statement-label-name:
     # (a label is one token: the quotes of a delimited name have no scopes)
+    - meta_include_prototype: false
+    - include: comments
     - match: (?i:U&)?{{double_quote}}
       set: pgsql-inside-double-quoted-label-name
     - match: '{{identifier_begin}}'

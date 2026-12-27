@@ -617,6 +617,7 @@ contexts:
     - include: tsql-inside-with-group
 
   tsql-maybe-broker-priority-criterion-value:
+    - meta_include_prototype: false
     - match: \b(?i:any)\b
       scope: constant.language.tsql
       pop: 1
@@ -6748,6 +6749,8 @@ contexts:
     - include: strings
 
   tsql-maybe-xml-namespace-prefix:
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{simple_identifier_begin}}'
       set: [tsql-xml-namespace-prefix-meta, inside-unquoted-identifier-part]
     - include: else-pop
@@ -7011,6 +7014,8 @@ contexts:
     - include: immediately-pop
 
   tsql-maybe-dbcc-command:
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{simple_identifier_begin}}'
       set:
         - maybe-function-call-argument-list
@@ -9177,7 +9182,9 @@ contexts:
     - include: else-pop
 
   tsql-inside-partition-column-group:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - match: \b(?i:for|range|values)\b

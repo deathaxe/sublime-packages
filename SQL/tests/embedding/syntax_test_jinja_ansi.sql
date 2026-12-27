@@ -1832,3 +1832,38 @@ CALL
 --^^^^^ meta.statement.call.sql meta.function-call.identifier.sql meta.interpolation.test - meta.group
 --     ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --        ^ - meta.statement - meta.function-call - meta.group
+
+-- FOR <loop variable> AS <output> CURSOR FOR ... : outputs as <cursor name>s
+FOR r AS /* c */ {{c}} CURSOR FOR SELECT a FROM t DO END FOR;
+-- <- meta.statement.loop.for.sql - meta.interpolation
+--^^^^^^^^^^^^^^^ meta.statement.loop.for.sql - meta.interpolation
+--               ^^^^^ meta.statement.loop.for.sql meta.interpolation.test
+--                    ^^^^^^^^^^^^ meta.statement.loop.for.sql - meta.interpolation - meta.statement.select
+--                                ^^^^^^^^^^^^^^^^ meta.statement.loop.for.sql meta.statement.select.sql
+--                                                ^^ meta.statement.loop.for.sql - meta.statement.select
+--                                                  ^^^^^^^^^ - meta.statement
+--               ^^^^^ meta.cursor-name.sql
+--                     ^^^^^^ keyword.other.noun.sql
+
+-- END WHILE <output> : outputs as <ending label>s
+BEGIN WHILE 1 = 1 DO SET x = 1; END WHILE /* c */ {{l}}; END;
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^ meta.block.sql meta.statement.loop.while.sql
+--                  ^ meta.block.sql - meta.statement
+--                   ^^^^^^^^^ meta.block.sql meta.statement.set.sql
+--                            ^^^^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement - meta.interpolation
+--                                                ^^^^^ meta.block.sql meta.interpolation.test - meta.statement
+--                                                     ^^^^^ meta.block.sql - meta.statement - meta.interpolation
+--                                                          ^ - meta.statement - meta.block
+--                                                ^^^^^ meta.label-name.sql
+
+-- FOR <loop variable> AS <comment> <query> DO : no cursor name
+FOR r AS /* c */ SELECT a FROM t DO END FOR;
+-- <- meta.statement.loop.for.sql - meta.statement.select
+--^^^^^^^^^^^^^^^ meta.statement.loop.for.sql - meta.statement.select
+--               ^^^^^^^^^^^^^^^^ meta.statement.loop.for.sql meta.statement.select.sql
+--                               ^^ meta.statement.loop.for.sql - meta.statement.select
+--                                 ^^^^^^^^^ - meta.statement
+--       ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--               ^^^^^^ keyword.other.verb.sql

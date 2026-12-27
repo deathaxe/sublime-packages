@@ -690,3 +690,45 @@ CREATE EVENT SESSION s ON SERVER ADD EVENT a.b (WHERE sqlserver.{p} = 1 AND p.x_
 --                                                              ^^^ meta.other-name.sql constant.other.placeholder.test
 --                                                                            ^^^^ meta.other-name.sql - meta.column-name
 --                                                                                     ^ punctuation.terminator.statement.sql
+
+-- outputs as <partition column name>s
+ALTER TABLE t DROP CONSTRAINT c WITH (MOVE TO ps ({col}));
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group
+--                                   ^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                               ^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                      ^ meta.statement.alter.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                       ^ - meta.statement - meta.table - meta.group
+--                                                ^^^^^ meta.column-name.sql
+
+-- outputs as XML namespace prefixes
+WITH XMLNAMESPACES ('u' AS {n}) SELECT 1;
+-- <- meta.statement.with.sql - meta.group
+--^^^^^^^^^^^^^^^^^ meta.statement.with.sql - meta.group
+--                 ^ meta.statement.with.sql meta.group.sql - meta.string
+--                  ^^^ meta.statement.with.sql meta.group.sql meta.string.sql
+--                     ^^^^^^^^ meta.statement.with.sql meta.group.sql - meta.string
+--                             ^ meta.statement.with.sql - meta.group - meta.statement.select
+--                              ^^^^^^^^ meta.statement.select.sql - meta.statement.with
+--                                      ^ - meta.statement
+--                         ^^^ entity.name.namespace.tsql
+
+-- outputs as DBCC commands
+DBCC {cmd} (t);
+-- <- meta.statement.dbcc.sql - meta.function-call.identifier
+--^^^ meta.statement.dbcc.sql - meta.function-call.identifier
+--   ^^^^^^ meta.statement.dbcc.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--         ^^^ meta.statement.dbcc.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--            ^ - meta.statement - meta.group - meta.function-call.arguments
+--   ^^^^^ support.function.dbcc.tsql
+--         ^ punctuation.section.arguments.begin.sql
+
+-- outputs as names in <broker priority> criteria
+CREATE BROKER PRIORITY p FOR CONVERSATION SET (CONTRACT_NAME = {c});
+-- <- meta.statement.create.sql - meta.broker-priority
+--^^^^^ meta.statement.create.sql - meta.broker-priority
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql - meta.group
+--                                            ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.broker-priority.sql meta.group.sql
+--                                                                 ^ - meta.statement - meta.broker-priority - meta.group
+--                                                             ^^^ meta.other-name.sql

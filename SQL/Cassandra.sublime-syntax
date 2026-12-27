@@ -87,7 +87,9 @@ contexts:
     - include: cql-option-list-with-clauses
 
   cql-inside-index-identifier:
+    - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - match: \b(?i:entries|full|keys|values)\b
@@ -690,6 +692,8 @@ contexts:
 
   cql-maybe-keyspace-name:
     # (a reserved word is no name)
+    - meta_include_prototype: false
+    - include: comments
     - match: (?!\b(?i:with)\b){{identifier_begin}}
       set: expect-database-name
     - include: else-pop
@@ -933,6 +937,8 @@ contexts:
     - include: column-names
 
   cql-inside-partition-key-group:
+    - meta_include_prototype: false
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators

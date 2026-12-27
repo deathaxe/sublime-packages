@@ -941,3 +941,26 @@ UPDATE t SET cc.{f} = 1, cc.r_%s = 2;
 --                       ^^ meta.column-name.sql - meta.table-name
 --                          ^^^^ meta.column-name.sql
 --                                  ^ punctuation.terminator.statement.sql
+
+-- comments and outputs behind a name in << <label name> >>
+DO $$ << a {x} /* c */ >> BEGIN END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--                        ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                                 ^^^^ meta.statement.do.sql meta.block.psql
+--                                     ^ - meta.statement - meta.block
+--         ^^^ entity.name.label.sql
+--                     ^^ entity.name.label.sql punctuation.definition.label.end.psql
+
+-- an output beginning a <label name>
+DO $$ <<{a}_b>> BEGIN END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--              ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                       ^^^^ meta.statement.do.sql meta.block.psql
+--                           ^ - meta.statement - meta.block
+--      ^^^ entity.name.label.sql
+--         ^^ entity.name.label.sql
+--           ^^ entity.name.label.sql punctuation.definition.label.end.psql

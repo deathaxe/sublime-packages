@@ -4274,7 +4274,9 @@ contexts:
 
   maybe-label-name:
     # the label follows on the same line
-    - match: (?=\b{{simple_identifier}}\s*{{ending_label_end}})
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?={{simple_identifier}}\s*{{ending_label_end}})
       set: expect-label-name
     - include: pop-at-end-of-line
     - include: else-pop

@@ -714,3 +714,13 @@ SELECT a LIKE_REGEX '--/*({x}[{y}])', a LIKE_REGEX 'b' FLAG '{f}' FROM t;
 --                        ^^^ constant.other.placeholder.test
 --                            ^^^ constant.other.placeholder.test
 --                                                           ^^^ constant.other.placeholder.test
+
+-- FOR <loop variable> AS <output> CURSOR FOR ... : outputs as <cursor name>s
+FOR r AS {c} CURSOR FOR SELECT a FROM t DO END FOR;
+-- <- meta.statement.loop.for.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.loop.for.sql - meta.statement.select
+--                      ^^^^^^^^^^^^^^^^ meta.statement.loop.for.sql meta.statement.select.sql
+--                                      ^^ meta.statement.loop.for.sql - meta.statement.select
+--                                        ^^^^^^^^^ - meta.statement
+--       ^^^ meta.cursor-name.sql
+--           ^^^^^^ keyword.other.noun.sql

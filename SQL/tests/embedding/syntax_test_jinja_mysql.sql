@@ -1752,3 +1752,62 @@ CALL
 -- ^^^^ meta.statement.call.sql meta.function-call.identifier.sql meta.interpolation.test - meta.group
 --     ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.interpolation
 --        ^ - meta.statement - meta.function-call - meta.group
+
+-- CALL ... : outputs as aliases of a library in <routine> USING
+ALTER PROCEDURE p USING (lib1 AS /* c */ {{a}});
+-- <- meta.statement.alter.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier
+--                      ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.interpolation
+--                                       ^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql meta.interpolation.test
+--                                            ^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.interpolation
+--                                             ^ - meta.statement - meta.function - meta.group
+--                                       ^^^^^ meta.other-name.sql
+
+-- END LOOP <output> : outputs as <ending label>s
+CREATE PROCEDURE p() BEGIN LOOP SET x = 1; END LOOP {{l}}; END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.block - meta.function.parameters - meta.function.body
+--                   ^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop
+--                         ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.loop.sql
+--                             ^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.loop - meta.statement.set
+--                              ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.set.sql
+--                                       ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.interpolation - meta.statement.set
+--                                                  ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.interpolation.test
+--                                                       ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.interpolation
+--                                                            ^ - meta.statement - meta.block - meta.function.body
+--                                                  ^^^^^ meta.label-name.sql
+
+-- outputs as library aliases without AS
+ALTER PROCEDURE p USING (lib1 {{a}});
+-- <- meta.statement.alter.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier
+--                      ^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.interpolation
+--                            ^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql meta.interpolation.test
+--                                 ^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.interpolation
+--                                  ^ - meta.statement - meta.function - meta.group
+--                            ^^^^^ meta.other-name.sql
+
+-- a comment in front of AS <table alias> of a library
+ALTER PROCEDURE p USING (lib1 /* c */ AS {{a}});
+-- <- meta.statement.alter.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier
+--                      ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.interpolation
+--                                       ^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql meta.interpolation.test
+--                                            ^ meta.statement.alter.sql meta.function.sql meta.group.sql - meta.interpolation
+--                                             ^ - meta.statement - meta.function - meta.group
+--                            ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                    ^^ keyword.operator.assignment.as.sql
+--                                       ^^^^^ meta.other-name.sql

@@ -4859,12 +4859,15 @@ contexts:
         - maybe-other-name
 
   mysql-maybe-library-alias-clause:
+    - meta_include_prototype: false
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: mysql-maybe-library-alias
     - include: mysql-maybe-library-alias
 
   mysql-maybe-library-alias:
+    - meta_include_prototype: false
+    - include: comments
     - match: '{{name_begin}}'
       set: [other-name-meta, single-identifier]
     - include: else-pop

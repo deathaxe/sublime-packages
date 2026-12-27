@@ -1902,3 +1902,42 @@ UPDATE t SET c_{{ i }}.f = 1;
 --           ^^^^^^^^^ meta.column-name.sql - meta.table-name
 --                     ^ meta.column-name.sql
 --                          ^ punctuation.terminator.statement.sql
+
+-- comments and outputs behind a name in << <label name> >>
+DO $$ << a {{x}} /* c */ >> BEGIN END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^^^ meta.statement.do.sql meta.block.psql - meta.interpolation
+--         ^^^^^ meta.statement.do.sql meta.block.psql meta.interpolation.test
+--              ^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql - meta.interpolation
+--                          ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                                   ^^^^ meta.statement.do.sql meta.block.psql
+--                                       ^ - meta.statement - meta.block
+--         ^^^^^ entity.name.label.sql
+--                       ^^ entity.name.label.sql punctuation.definition.label.end.psql
+
+-- an output beginning a <label name>
+DO $$ <<{{a}}_b>> BEGIN END; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^ meta.statement.do.sql meta.block.psql - meta.interpolation
+--      ^^^^^ meta.statement.do.sql meta.block.psql meta.interpolation.test
+--           ^^^^^ meta.statement.do.sql meta.block.psql - meta.interpolation
+--                ^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                         ^^^^ meta.statement.do.sql meta.block.psql
+--                             ^ - meta.statement - meta.block
+--      ^^^^^ entity.name.label.sql
+--           ^^ entity.name.label.sql
+--             ^^ entity.name.label.sql punctuation.definition.label.end.psql
+
+-- END <output> : outputs as <ending label>s
+DO $$ BEGIN NULL; END {{l}}; $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                   ^ meta.statement.do.sql meta.block.psql - meta.interpolation
+--                    ^^^^^ meta.statement.do.sql meta.block.psql meta.interpolation.test
+--                         ^^^^ meta.statement.do.sql meta.block.psql - meta.interpolation
+--                             ^ - meta.statement - meta.block
+--                    ^^^^^ meta.label-name.sql

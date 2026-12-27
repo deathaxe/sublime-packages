@@ -796,6 +796,7 @@ contexts:
 
   for-cursor-declaration:
     # [ <cursor name> [ <cursor sensitivity> ] CURSOR FOR ] (the cursor specification follows)
+    - meta_include_prototype: false
     - match: (?=\(|\b{{subquery_begin}}\b)
       pop: 1
     - match: (?=\S)

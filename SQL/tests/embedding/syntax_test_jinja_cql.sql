@@ -516,3 +516,61 @@ INDEX
 -- <- meta.statement.drop.sql meta.index.sql meta.index-name.sql meta.interpolation.test
 --^^^^^ meta.statement.drop.sql meta.index.sql meta.interpolation.test
 --     ^ - meta.statement - meta.index - meta.interpolation
+
+-- outputs as columns of an index
+CREATE INDEX i ON t (/* c */ {{b}});
+-- <- meta.statement.create.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                  ^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.interpolation
+--                           ^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.interpolation.test
+--                                ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.interpolation
+--                                 ^ - meta.statement - meta.index - meta.group
+--                           ^^^^^ meta.column-name.sql
+
+-- outputs as columns of a partition key
+CREATE TABLE t (a int, b int, PRIMARY KEY ((/* c */ {{a}}, b)));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                        ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql - meta.interpolation
+--                                                  ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql meta.interpolation.test
+--                                                       ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql - meta.interpolation
+--                                                            ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                                             ^ - meta.statement - meta.table - meta.group
+--                                                  ^^^^^ meta.column-name.sql
+
+-- outputs as <keyspace name>s of DESCRIBE
+DESCRIBE KEYSPACE /* c */ {{k}};
+-- <- meta.statement.describe.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql - meta.interpolation
+--                        ^^^^^ meta.statement.describe.sql meta.interpolation.test
+--                             ^ - meta.statement - meta.interpolation
+--                        ^^^^^ meta.database-name.sql
+
+-- comments in the column lists of an index and a partition key
+CREATE INDEX i ON t (b, /* c */ {{d}});
+-- <- meta.statement.create.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                  ^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.interpolation
+--                              ^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql meta.interpolation.test
+--                                   ^ meta.statement.create.sql meta.index.sql meta.group.sql - meta.interpolation
+--                                    ^ - meta.statement - meta.index - meta.group
+--                      ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                              ^^^^^ meta.column-name.sql
+
+-- comments behind a column of a partition key
+CREATE TABLE t (a int, PRIMARY KEY ((a, /* c */ {{b}})));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql - meta.interpolation
+--                                              ^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql meta.interpolation.test
+--                                                   ^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql - meta.interpolation
+--                                                     ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                                      ^ - meta.statement - meta.table - meta.group
+--                                      ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                              ^^^^^ meta.column-name.sql

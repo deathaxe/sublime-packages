@@ -395,3 +395,30 @@ SELECT a FROM {db}.{t};
 --                    ^ - meta.statement
 --            ^^^^ meta.table-name.sql constant.other.placeholder.test
 --                 ^^^ meta.table-name.sql constant.other.placeholder.test
+
+-- outputs as columns of an index
+CREATE INDEX i ON t ({b});
+-- <- meta.statement.create.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                  ^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                       ^ - meta.statement - meta.index - meta.group
+--                   ^^^ meta.column-name.sql
+
+-- outputs as columns of a partition key
+CREATE TABLE t (a int, b int, PRIMARY KEY (({a}, b)));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                        ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.partition-key.cql
+--                                                  ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group.partition-key
+--                                                   ^ - meta.statement - meta.table - meta.group
+--                                          ^^^ meta.column-name.sql
+
+-- outputs as <keyspace name>s of DESCRIBE
+DESCRIBE KEYSPACE {k};
+-- <- meta.statement.describe.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.describe.sql
+--                   ^ - meta.statement
+--                ^^^ meta.database-name.sql

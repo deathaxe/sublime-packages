@@ -818,3 +818,25 @@ CHANGE REPLICATION FILTER REPLICATE_WILD_DO_TABLE = ('{d}%', "{e}");
 --                                                                 ^ - meta.statement - meta.group
 --                                                    ^^^ constant.other.placeholder.test
 --                                                            ^^^ constant.other.placeholder.test
+
+-- CALL ... : outputs as aliases of a library in <routine> USING
+ALTER PROCEDURE p USING (lib1 AS {a});
+-- <- meta.statement.alter.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier
+--                      ^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql
+--                                   ^ - meta.statement - meta.function - meta.group
+--                               ^^^ meta.other-name.sql
+
+-- outputs as library aliases without AS
+ALTER PROCEDURE p USING (lib1 {a});
+-- <- meta.statement.alter.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier
+--                      ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql
+--                                ^ - meta.statement - meta.function - meta.group
+--                            ^^^ meta.other-name.sql
