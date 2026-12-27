@@ -5734,6 +5734,7 @@ contexts:
     - include: comments
     - include: group-end
     - include: comma-separators
+    - include: never-names
     - match: '{{identifier_begin}}'
       push:
         - expect-type

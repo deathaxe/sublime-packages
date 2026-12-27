@@ -2120,6 +2120,15 @@ INDEX
 x;
 -- <- meta.statement.create.sql meta.index.sql
 
+-- CREATE INDEX ON <table name> ( <index identifier> ) (reserved words are no column names)
+CREATE INDEX i ON t (allow);
+-- <- meta.statement.create.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                  ^^^^^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                         ^ - meta.statement - meta.index - meta.group
+--                   ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE KEYSPACE statements
 -- ----------------------------------------------------------------------------

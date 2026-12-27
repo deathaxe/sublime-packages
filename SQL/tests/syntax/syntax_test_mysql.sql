@@ -17315,6 +17315,18 @@ CREATE VIEW range.v AS SELECT 1;
 --               ^ punctuation.accessor.dot.sql
 --                ^ entity.name.struct.other.sql
 
+-- CREATE VIEW <view name> ( <column name> [ , ... ] ) AS ... (reserved words are no column names)
+CREATE VIEW v (between, b) AS SELECT 1, 2;
+-- <- meta.statement.create.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^ meta.statement.create.sql meta.view.sql - meta.group
+--            ^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.group.sql
+--                        ^^^^ meta.statement.create.sql meta.view.sql - meta.group - meta.statement.select
+--                            ^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                       ^ - meta.statement - meta.view
+--             ^^^^^^^ keyword.other.sql
+--                      ^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
 -- ----------------------------------------------------------------------------

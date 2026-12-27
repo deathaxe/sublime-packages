@@ -682,6 +682,7 @@ contexts:
       push:
         - maybe-after-column-declaration-list
         - inside-column-declaration-list
+        - maybe-table-element
 
   mysql-maybe-create-view-definer:
     - match: \b(?i:materialized)\b

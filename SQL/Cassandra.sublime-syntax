@@ -96,6 +96,7 @@ contexts:
       scope: meta.function-call.identifier.sql support.function.scalar.cql
       push: maybe-function-call-argument-list
     - include: reserved-words
+    - include: never-names
     - include: column-names
 
 ###[ DDL CREATE ROLE STATEMENTS ]##############################################
