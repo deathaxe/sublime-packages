@@ -949,11 +949,6 @@ contexts:
         - maybe-described-object
         - maybe-describe-direction-keyword
 
-  describe-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.describe.sql
-    - include: immediately-pop
-
   inside-describe-statement:
     # <nesting option> ::= WITH NESTING | WITHOUT NESTING
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nesting-option

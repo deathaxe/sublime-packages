@@ -3225,6 +3225,12 @@ contexts:
       set: expect-cursor-name
     - include: else-pop
 
+  describe-meta:
+    # used by ANSI and Cassandra
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.describe.sql
+    - include: immediately-pop
+
   expect-target-table-clause:
     # <target table> [ FOR PORTION OF ... ] [ [ AS ] <table alias> ]
     # of DELETE and UPDATE statements

@@ -645,14 +645,9 @@ contexts:
     - match: \b(?i:desc\b(?=\s+[\w"])|describe)\b
       scope: keyword.other.verb.sql
       set:
-        - cql-describe-meta
+        - describe-meta
         - cql-maybe-internals-clause
         - cql-inside-describe-statement
-
-  cql-describe-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.describe.sql
-    - include: immediately-pop
 
   cql-inside-describe-statement:
     # <described object> ::= CLUSTER | [ FULL ] SCHEMA | KEYSPACES
