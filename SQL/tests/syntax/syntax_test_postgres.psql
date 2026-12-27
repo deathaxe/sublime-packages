@@ -5161,6 +5161,18 @@ BEGIN
 --  ^^^^ keyword.other.noun.sql
 --      ^ punctuation.terminator.statement.sql
 
+-- << <label> >> ... EXIT <label> ; END <label> (PL/pgSQL has reserved words of its own)
+DO $$ <<outer>> BEGIN EXIT outer; END outer $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--              ^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                                   ^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--                                            ^ - meta.statement - meta.block
+--      ^^^^^ entity.name.label.sql
+--                         ^^^^^ meta.label-name.sql
+--                                    ^^^^^ meta.label-name.sql
+
 -- << <label> >> ... (reserved words are no label names)
 DO $$ <<from>> BEGIN <<if>> LOOP END LOOP; <<while>> LOOP END LOOP; END $$;
 -- <- meta.statement.do.sql - meta.block

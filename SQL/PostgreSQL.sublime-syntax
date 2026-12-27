@@ -3958,6 +3958,9 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: pop-before-when
+    # (PL/pgSQL takes words as labels which end SQL statements and clauses)
+    - match: (?!{{never_variable_names}}\b)(?={{simple_identifier}}\s*(?:{{statement_terminator}}|(?i:when)\b))
+      set: [label-name-meta, identifier-part]
     - include: never-qualified-variable-name
     - match: '{{identifier_begin}}'
       set: [label-name-meta, single-identifier]
@@ -4101,6 +4104,12 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: constant.other.sql
     - include: immediately-pop
+
+  maybe-label-name:
+    # (PL/pgSQL takes words as ending labels which end SQL statements and clauses)
+    - meta_prepend: true
+    - match: (?!{{never_variable_names}}\b)(?={{simple_identifier}}\s*{{ending_label_end}})
+      set: [label-name-meta, identifier-part]
 
   inside-return-statement:
     # <return statement> ::= RETURN <expression> | RETURN NEXT <expression>
