@@ -12358,10 +12358,7 @@ variables:
     | returning | right | union | where | window )
   # keywords starting a new statement, which terminate INSERT, UPDATE and DELETE statements
   dml_statement_end: |-
-    (?xi: (?! select\b | set\b | update\s+{{simple_identifier}}\s*=
-        | {{statement_keyword_functions}} )
-      {{statement_begin}}
-    | explain | when \s+ (?: not \s+ )? matched )
+    (?xi: {{statement_end_keywords}} | when \s+ (?: not \s+ )? matched )
   # flow control keywords ending statements (dialects with SQL/PSM-like bodies)
   flow_keywords: |-
     (?xi: continue | exit | return )
@@ -12451,11 +12448,10 @@ variables:
   # (SET ( ... ) is the multiset <set function> there: SQL/PSM multiple variable assignments
   # are terminated statements of their bodies)
   select_statement_end: |-
-    (?xi: (?! select\b | set\s*\( | update\s+{{simple_identifier}}\s*=
-        | {{statement_keyword_functions}} )
-      {{statement_begin}}
-    # FOR <name> AS <query> DO ... (SQL/PSM), ON CONFLICT ... DO
-    | do (?!\s*\() | explain )
+    (?xi: {{statement_end_keywords}}
+    # FOR <name> AS <query> DO ... (SQL/PSM), ON CONFLICT ... DO;
+    # SET starting a statement
+    | do (?!\s*\() | set (?!\s*\() )
   # SET starting a statement (not the MySQL SET data type `SET ( ... )`)
   set_statement_lookahead: (?!\s*\()
   # reserved words starting a statement (COMMIT and ROLLBACK in dialects not reserving
@@ -12463,6 +12459,13 @@ variables:
   statement_begin: |-
     (?xi: {{schema_statement_begin}} | commit | delete | insert | merge
     | rollback | select | set | truncate | update )
+  # keywords ending SELECT and data change statements (SELECT, SET and UPDATE <column> =
+  # continue the latter)
+  statement_end_keywords: |-
+    (?xi: explain
+    | (?! select\b | set\b | update\s+{{simple_identifier}}\s*=
+        | {{statement_keyword_functions}} )
+      {{statement_begin}} )
   # statement keywords which name a function before a bracket (MySQL INSERT(), TRUNCATE())
   statement_keyword_functions: (?!x)x
   # what ends a statement (dialects add their delimiters)
