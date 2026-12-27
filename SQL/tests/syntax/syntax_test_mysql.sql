@@ -30160,6 +30160,31 @@ SELECT 1 FROM t PARTITION (analyze, add);
 --                         ^^^^^^^ keyword.other.sql
 --                                  ^^^ keyword.other.sql
 
+-- SELECT <column name> FROM <table name> AS <correlation name> (FULL is no reserved word)
+SELECT full FROM t AS full WHERE full = 1;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                       ^ - meta.statement
+--     ^^^^ meta.column-name.sql
+--                    ^^^^ meta.table-name.sql
+--                               ^^^^ meta.column-name.sql
+
+-- <table reference> FULL [ OUTER ] JOIN <table reference>
+SELECT 1 FROM t FULL OUTER JOIN u ON 1;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
+--              ^^^^ keyword.other.sql
+
+-- <table reference> RIGHT [ OUTER ] JOIN <table reference> <join specification>
+SELECT 1 FROM t RIGHT OUTER JOIN u ON 1;
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                     ^ - meta.statement
+--              ^^^^^ keyword.other.sql
+--                    ^^^^^ keyword.other.sql
+--                          ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

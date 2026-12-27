@@ -3066,7 +3066,7 @@ contexts:
     #   | <query term> INTERSECT [ ALL | DISTINCT ] <query primary>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression-body
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-term
-    - match: \b(?i:except|intersect|union)\b
+    - match: \b{{set_operators}}\b
       scope: keyword.other.sql
       push:
         - maybe-set-operand
@@ -3083,7 +3083,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#group-by-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#having-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#order-by-clause
-    - match: \b(?i:having|where)\b
+    - match: \b{{filter_keywords}}\b
       scope: keyword.other.sql
     - include: order-by-keywords
     - include: grouping-elements
@@ -3103,7 +3103,7 @@ contexts:
     #   [ , ... ]
     # (vendor extension: PostgreSQL, SQLite, MariaDB; not ISO)
     # https://www.postgresql.org/docs/current/dml-returning.html
-    - match: \b(?i:returning)\b
+    - match: \b{{returning_keywords}}\b
       scope: keyword.other.sql
       push: maybe-wildcard-identifier
     # (a WITH no rule of the host took)
@@ -3382,7 +3382,7 @@ contexts:
 
   set-clause-list-end:
     - include: pop-before-reserved-word
-    - match: (?=\b(?i:option|output|returning|when|with)\b)
+    - match: (?=\b(?i:option|output|when|with|{{returning_keywords}})\b)
       pop: 1
 
 ###[ DML JOIN CLAUSES ]########################################################
@@ -3402,7 +3402,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#join-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#outer-join-type
     # (LEFT ( ... ) and RIGHT ( ... ) are functions)
-    - match: \b(?i:cross|full|inner|left|natural|outer|right)\b(?!\s*\()
+    - match: \b{{join_type_keywords}}\b(?!\s*\()
       scope: keyword.other.sql
     - match: \b(?i:join)\b
       scope: keyword.other.sql
@@ -3481,7 +3481,7 @@ contexts:
     #   { ONLY | WITH TIES }
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#fetch-first-clause
     # (dml-clauses: a FETCH at the top level or in a routine body is a FETCH statement)
-    - match: \b(?i:fetch)\b
+    - match: \b{{fetch_clause_keywords}}\b
       scope: keyword.other.sql
       push:
         - maybe-fetch-first-row-keyword
@@ -3491,12 +3491,12 @@ contexts:
     # <limit clause> ::= LIMIT { <row count> | ALL }
     # (not ISO, but supported by most dialects)
     # https://www.postgresql.org/docs/current/sql-select.html#SQL-LIMIT
-    - match: \b(?i:limit)\b
+    - match: \b{{limit_keywords}}\b
       scope: keyword.other.sql
       push: maybe-limit-value
     # <result offset clause> ::= OFFSET <row count> { ROW | ROWS }
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#result-offset-clause
-    - match: \b(?i:offset)\b
+    - match: \b{{offset_keywords}}\b
       scope: keyword.other.sql
       push: maybe-offset-row-count
 
@@ -3600,7 +3600,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-definition-list
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-definition
-    - match: \b(?i:window)\b
+    - match: \b{{window_keywords}}\b
       scope: keyword.other.sql
       push:
         - maybe-window-definition-list
@@ -12393,18 +12393,29 @@ variables:
 
 ###[ QUERIES ]#################################################################
 
+  # the words of clauses which a dialect may lack: it overrides them with
+  # (?!x)x, so they are names there
+  fetch_clause_keywords: (?i:fetch)
+  # <where clause>, <having clause>
+  filter_keywords: |-
+    (?xi: having | where )
   # SQL/PGQ
   graph_path_prefixes: |-
     (?xi: acyclic | all | any | groups? | paths? | shortest | simple | trail
     | walk )
   graph_pattern_end: |-
     (?xi: columns | one )
+  # <join type>, CROSS and NATURAL
+  join_type_keywords: |-
+    (?xi: cross | full | inner | left | natural | outer | right )
+  limit_keywords: (?i:limit)
   # <updatability clause>, <locking clause>
   locking_clause_keywords: |-
     (?xi: key | no | only | read | share | update )
   match_recognize_option_arguments: |-
     (?xi: empty | first | last | match | matches | next | past | per | row
     | rows | skip | to )
+  offset_keywords: (?i:offset)
   # <window partition clause>, <window order clause>, <row pattern recognition clause>
   partition_or_order_keywords: |-
     (?xi: order | partition )
@@ -12414,6 +12425,10 @@ variables:
   # see maybe-query-tail
   query_tail_begin: |-
     (?xi: except | fetch | intersect | limit | offset | order | union )
+  # DML RETURNING (the one of JSON functions stays)
+  returning_keywords: (?i:returning)
+  set_operators: |-
+    (?xi: except | intersect | union )
   subquery_begin: |-
     (?xi: select | table | values | with )
   # keywords which can't be table aliases
@@ -12428,6 +12443,7 @@ variables:
   window_frame_units: |-
     (?xi: groups | range | rows )
   # see <with clause> (a query starting a statement)
+  window_keywords: (?i:window)
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 

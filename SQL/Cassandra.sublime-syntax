@@ -1348,9 +1348,16 @@ variables:
 
 ###[ QUERIES ]#################################################################
 
+  # CQL has no set operations, HAVING, FETCH, OFFSET, RETURNING or WINDOW
+  fetch_clause_keywords: (?!x)x
+  filter_keywords: (?i:where)
+  offset_keywords: (?!x)x
+  returning_keywords: (?!x)x
+  set_operators: (?!x)x
   # CQL has no correlation names: words following a table name in a SELECT statement
   table_alias_end: |-
     (?xi: allow | per | primary | using )
+  window_keywords: (?!x)x
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
@@ -1361,6 +1368,10 @@ variables:
   # (APPLY BATCH ends the last statement of a batch)
   additional_statement_begin: |-
     (?xi: apply | begin | describe | use )
+  # CQL has no joins, set operations, HAVING, OFFSET or RETURNING: apart from
+  # reserved words, its clauses begin with these
+  clause_begin: |-
+    (?xi: from | full | group | limit | on | order | where )
   # (CQL reserves all its statement verbs)
   line_statement_begin: (?!x)x
   # words which are no names (reserved_keywords.txt)

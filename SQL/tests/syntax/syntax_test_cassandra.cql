@@ -1935,7 +1935,7 @@ CREATE INDEX i ON t ("c");
 --                     ^ punctuation.definition.identifier.end.sql
 
 -- CREATE INDEX <index name> ON <table name> ( <reserved word> ) (a reserved word stays a keyword)
-CREATE INDEX i ON t (JOIN);
+CREATE INDEX i ON t (INTO);
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
 --^^^^^ meta.statement.create.sql - meta.index
 --     ^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
@@ -2911,7 +2911,7 @@ CREATE TABLE IF NOT EXISTS test_by_userid_otherid (
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql punctuation.section.group.end
 
 -- CREATE TABLE <table name> ( ... , PRIMARY KEY ( <reserved word> ) ) (a reserved word stays a keyword)
-CREATE TABLE t (a int, PRIMARY KEY (JOIN));
+CREATE TABLE t (a int, PRIMARY KEY (INTO));
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
@@ -2922,7 +2922,7 @@ CREATE TABLE t (a int, PRIMARY KEY (JOIN));
 --                                  ^^^^ keyword.other.sql - meta.column-name
 
 -- CREATE TABLE <table name> ( ... , PRIMARY KEY ( ( <column name> , <reserved word> ) , <column name> ) ) (a reserved word stays a keyword)
-CREATE TABLE t (a int, PRIMARY KEY ((a, JOIN), b));
+CREATE TABLE t (a int, PRIMARY KEY ((a, INTO), b));
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
 --^^^^^ meta.statement.create.sql - meta.table
 --     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
@@ -3882,7 +3882,7 @@ DELETE b, m['k'] FROM t USING TIMESTAMP 123 WHERE a = 1 IF EXISTS;
 --                                                               ^ punctuation.terminator.statement.sql
 
 -- DELETE <selection> <reserved word> FROM <table name> WHERE ... (a reserved word stays a keyword)
-DELETE a JOIN FROM t WHERE k = 1;
+DELETE a INTO FROM t WHERE k = 1;
 -- <- meta.statement.delete.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
 --                              ^ - meta.statement
@@ -5775,11 +5775,11 @@ from test_by_example
 --^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --^^ keyword.other.sql
 --   ^^^^^^^^^^^^^^^ meta.table-name.sql
-join fred -- there are no joins in CQL, but a reserved word is no name
+join fred -- there are no joins in CQL, so JOIN is no keyword
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
--- <- keyword.other.sql - meta.column-name
---^^ keyword.other.sql - meta.column-name
+-- <- - keyword.other.sql
+--^^ - keyword.other.sql
 --   ^^^^ meta.column-name.sql
 
 -- USE <keyspace name>
@@ -6807,6 +6807,35 @@ SELECT * FROM t ORDER BY add DESC;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                               ^ - meta.statement
 --                       ^^^ keyword.other.sql
+
+-- SELECT <column name> , ... FROM <table name> (no reserved words of CQL)
+SELECT left, offset, union FROM window WHERE having = 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                     ^ - meta.statement
+--     ^^^^ meta.column-name.sql
+--           ^^^^^^ meta.column-name.sql
+--                   ^^^^^ meta.column-name.sql
+--                              ^^^^^^ meta.table-name.sql
+--                                           ^^^^^^ meta.column-name.sql
+
+-- SELECT <column name> , ... (no reserved words of CQL)
+SELECT cross, except, fetch, having, inner, intersect, join, natural, outer, returning, right, window FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                          ^ - meta.statement
+--     ^^^^^ meta.column-name.sql
+--            ^^^^^^ meta.column-name.sql
+--                    ^^^^^ meta.column-name.sql
+--                           ^^^^^^ meta.column-name.sql
+--                                   ^^^^^ meta.column-name.sql
+--                                          ^^^^^^^^^ meta.column-name.sql
+--                                                     ^^^^ meta.column-name.sql
+--                                                           ^^^^^^^ meta.column-name.sql
+--                                                                    ^^^^^ meta.column-name.sql
+--                                                                           ^^^^^^^^^ meta.column-name.sql
+--                                                                                      ^^^^^ meta.column-name.sql
+--                                                                                             ^^^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SOURCE statements

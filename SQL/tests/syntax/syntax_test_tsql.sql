@@ -38004,6 +38004,41 @@ SELECT explain, b explain FROM t;
 --     ^^^^^^^ meta.column-name.sql
 --                ^^^^^^^ meta.column-name.sql
 
+-- SELECT <column name> , ... FROM <table name> AS <correlation name> (no reserved words of T-SQL)
+SELECT limit, natural, returning FROM returning AS limit;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                      ^ - meta.statement
+--     ^^^^^ meta.column-name.sql
+--            ^^^^^^^ meta.column-name.sql
+--                     ^^^^^^^^^ meta.column-name.sql
+--                                    ^^^^^^^^^ meta.table-name.sql
+--                                                 ^^^^^ meta.table-name.sql
+
+-- <table name> <correlation name> (NATURAL is no reserved word of T-SQL)
+SELECT a FROM t natural;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                     ^ - meta.statement
+--              ^^^^^^^ meta.table-name.sql
+
+-- <table source> <join type> JOIN <table source> ON <search condition>
+SELECT 1 FROM a CROSS JOIN b FULL OUTER JOIN c ON 1 INNER JOIN d ON 1 LEFT JOIN e ON 1 RIGHT JOIN g ON 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                                                                                      ^ - meta.statement
+--              ^^^^^ keyword.other.sql
+--                    ^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.sql
+--                                ^^^^^ keyword.other.sql
+--                                      ^^^^ keyword.other.sql
+--                                                  ^^^^^ keyword.other.sql
+--                                                        ^^^^ keyword.other.sql
+--                                                                    ^^^^ keyword.other.sql
+--                                                                         ^^^^ keyword.other.sql
+--                                                                                     ^^^^^ keyword.other.sql
+--                                                                                           ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
@@ -39529,6 +39564,15 @@ UPDATE STATISTICS t add;
 --^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
 --                     ^ - meta.statement
 --                  ^^^ keyword.other.sql
+
+-- UPDATE <table name> SET <column name> = <value> , ... (no reserved words of T-SQL)
+UPDATE t SET returning = 1, limit = 2 WHERE natural = 3;
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                                                     ^ - meta.statement
+--           ^^^^^^^^^ meta.column-name.sql
+--                          ^^^^^ meta.column-name.sql
+--                                          ^^^^^^^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- USE statements

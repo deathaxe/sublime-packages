@@ -6443,6 +6443,11 @@ variables:
 
 ###[ QUERIES ]#################################################################
 
+  # MySQL has no FULL JOIN: FULL is a name unless a join follows
+  full_join_keyword: full(?=\s*(?:$|(?:join|outer)\b))
+  join_type_keywords: |-
+    (?xi: cross | {{full_join_keyword}} | inner | left | natural | outer
+    | right )
   # clauses after a select list: words which are not reserved or may precede a bracket
   select_list_end: |-
     (?xi: except | for | from | having | intersect | into | procedure | union
@@ -6470,6 +6475,11 @@ variables:
     (?xi: {{conditional_keywords}} | {{flow_keywords}} | {{loop_keywords}}
     | {{loop_condition_keywords}} | begin | declare | describe | end | explain
     | lock | rename | show )
+  # (base, FULL before a join only)
+  clause_begin: |-
+    (?xi: cross | except | fetch | from | {{full_join_keyword}} | group
+    | having | inner | intersect | join | left | limit | natural | offset | on
+    | order | outer | returning | right | union | where | window )
   conditional_keywords: |-
     (?xi: else(?:if)? | if | then )
   line_statement_begin: |-
