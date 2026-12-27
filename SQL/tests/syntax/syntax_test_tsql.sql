@@ -9753,6 +9753,29 @@ BEGIN CATCH END CATCH;
 --              ^^^^^ keyword.control.exception.tsql
 --                   ^ punctuation.terminator.statement.sql
 
+-- BEGIN DIALOG ... (unterminated), OPEN <cursor name> follows
+BEGIN DIALOG @h FROM SERVICE s TO SERVICE 't'
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.string
+--                                        ^^^ meta.block.sql meta.statement.conversation.sql meta.string.sql
+OPEN c;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.conversation
+--^^^^ meta.statement.cursor.sql - meta.statement.conversation
+--    ^ - meta.statement
+
+-- BEGIN CONVERSATION TIMER ( <conversation handle> ) TIMEOUT = <timeout> (unterminated), CLOSE follows
+BEGIN CONVERSATION TIMER (@h) TIMEOUT = 10
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+--                       ^^^^ meta.block.sql meta.statement.conversation.sql meta.group.sql
+--                           ^^^^^^^^^^^^^ meta.block.sql meta.statement.conversation.sql - meta.group
+CLOSE c;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.conversation
+--^^^^^ meta.statement.cursor.sql - meta.statement.conversation
+--     ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- CHECKPOINT statements
 -- ----------------------------------------------------------------------------
