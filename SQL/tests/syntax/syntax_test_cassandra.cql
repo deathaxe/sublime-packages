@@ -6801,6 +6801,13 @@ SELECT x FROM t AS schema WHERE x = 1;
 --                 ^^^^^^ keyword.other.sql - meta.table-name
 --                        ^^^^^ keyword.other.sql
 
+-- ORDER BY <column name> DESC (reserved words are no column names)
+SELECT * FROM t ORDER BY add DESC;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                               ^ - meta.statement
+--                       ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SOURCE statements
 -- ----------------------------------------------------------------------------

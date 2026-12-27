@@ -3618,6 +3618,7 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: maybe-window-specification
+    - include: never-qualified-name
     - match: '{{name_begin}}'
       push: [window-definition-name-meta, single-identifier]
     - include: else-pop
@@ -3740,6 +3741,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#existing-window-name
     - match: (?=\b(?:{{partition_or_order_keywords}}|{{window_frame_units}})\b)
       pop: 1
+    - include: never-qualified-name
     - match: '{{identifier_begin}}'
       set: [window-name-meta, single-identifier]
     - include: else-pop
@@ -4021,6 +4023,7 @@ contexts:
       push: [call-qualifier-meta, identifier-part]
     - match: \.
       scope: punctuation.accessor.dot.sql
+    - include: never-function-name
     - match: '{{identifier_begin}}'
       set: [routine-name-meta, identifier-part]
     - include: else-pop
@@ -4292,6 +4295,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-variable-name
     - match: (?=\S)
       set: [label-name-meta, single-identifier]
 
@@ -4413,6 +4417,7 @@ contexts:
     - match: \b(?i:not)\b
       scope: keyword.operator.logical.sql
       set: maybe-not-found-keyword
+    - include: never-qualified-name
     - match: '{{identifier_begin}}'
       set: [variable-name-meta, namespace-qualified-identifier]
     - include: else-pop
@@ -4438,8 +4443,14 @@ contexts:
     - match: '(?={{non_reserved_begin}}{{identifier_part_for_lookahead}}\s*:\s*{{psm_labeled_statements}}\b)'
       push:
         - maybe-label-separator
-        - label-definition-name-meta
-        - single-identifier
+        - expect-label-definition-name
+
+  expect-label-definition-name:
+    # (not single-identifier: T-SQL ends names before label definitions there)
+    - meta_include_prototype: false
+    - include: never-variable-name
+    - match: (?=\S)
+      set: [label-definition-name-meta, identifier-part]
 
   maybe-label-separator:
     - match: ':'
@@ -5079,6 +5090,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [savepoint-name-meta, single-identifier]
 
@@ -7171,6 +7183,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-name
     - meta_include_prototype: false
     - include: comments
+    - include: never-function-name
     - match: (?=\S)
       set:
         - variable-parameter
@@ -9737,6 +9750,18 @@ contexts:
       pop: 1
     - include: else-pop
 
+  never-function-names:
+    - match: \b{{never_function_names}}\b(?!\s*\()
+      scope: keyword.other.sql
+
+  never-function-name:
+    # (function, type, parameter and role names)
+    - include: pop-before-reserved-word
+    - include: never-qualifier
+    - match: \b{{never_function_names}}\b
+      scope: keyword.other.sql
+      pop: 1
+
   never-label:
     # (behind AS; PostgreSQL takes any word there)
     - match: \b{{never_labels}}\b(?!\s*\()
@@ -9766,6 +9791,24 @@ contexts:
       captures:
         1: keyword.other.sql
         2: punctuation.accessor.dot.sql
+
+  never-qualified-variable-name:
+    - include: pop-before-reserved-word
+    - match: \b({{never_variable_names}})\s*(\.)
+      captures:
+        1: keyword.other.sql
+        2: punctuation.accessor.dot.sql
+    - include: never-variable-name
+
+  never-variable-names:
+    - match: \b{{never_variable_names}}\b(?!\s*\()
+      scope: keyword.other.sql
+
+  never-variable-name:
+    # (variable and label names)
+    - match: \b{{never_variable_names}}\b
+      scope: keyword.other.sql
+      pop: 1
 
   reserved-words:
     # reserved words are never names: one that no rule of its context takes stays a keyword
@@ -9873,6 +9916,8 @@ contexts:
 
   expect-user-defined-type:
     # reserved words are no type names
+    - match: (?=\b{{never_function_names}}\b(?!\s*\())
+      pop: 1
     - match: '{{name_begin}}'
       set:
         - maybe-after-type
@@ -9915,6 +9960,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#user-defined-type-name
     - meta_include_prototype: false
     - include: comments
+    - include: never-function-name
     - match: '{{name_begin}}'
       set: [user-defined-type-name-meta, schema-qualified-identifier]
     - include: else-pop
@@ -9989,6 +10035,7 @@ contexts:
   constraint-names:
     # <constraint name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#constraint-name
+    - include: never-names
     - match: '{{name_begin}}'
       push: [constraint-name-meta, schema-qualified-identifier]
 
@@ -10057,6 +10104,7 @@ contexts:
     - match: (?=(?i:check|foreign|index|key|primary|unique|using|with)\b)
       pop: 1
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [constraint-name-meta, schema-qualified-identifier]
 
@@ -10072,6 +10120,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [cursor-name-meta, namespace-qualified-identifier]
 
@@ -10126,6 +10175,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-function-name
     - match: (?=\S)
       set: [function-creation-name-meta, schema-qualified-identifier]
 
@@ -10143,6 +10193,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-function-name
     - match: (?=\S)
       set: [function-name-meta, schema-qualified-identifier]
 
@@ -10156,6 +10207,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-function-name
     - match: (?=\S)
       set: [function-signature-name-meta, schema-qualified-identifier]
 
@@ -10172,6 +10224,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [group-name-meta, single-identifier]
 
@@ -10211,6 +10264,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [partition-creation-name-meta, single-identifier]
 
@@ -10224,6 +10278,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [partition-name-meta, single-identifier]
 
@@ -10233,6 +10288,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [query-name-meta, single-identifier]
 
@@ -10245,6 +10301,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-function-name
     - match: (?=\S)
       set: [role-name-declaration, user-identifier]
 
@@ -10300,6 +10357,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-function-name
     - match: (?=\S)
       set: [type-creation-name-meta, schema-qualified-identifier]
 
@@ -10312,6 +10370,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-variable-name
     - match: (?=\S)
       set: [variable-name-meta, namespace-qualified-identifier]
 
@@ -10321,6 +10380,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [window-name-meta, single-identifier]
 
@@ -10442,6 +10502,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: built-in-user-function-call
+    - include: never-function-name
     - match: (?=\S)
       set: [role-name-meta, user-identifier]
 
@@ -10471,6 +10532,7 @@ contexts:
   partition-names:
     # used by MySQL
     # <partition name> ::= <identifier>
+    - include: never-names
     - match: '{{name_begin}}'
       push: [partition-name-meta, single-identifier]
 
@@ -10482,6 +10544,7 @@ contexts:
   role-names:
     # <role name>, <user name> ::= <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#role-name
+    - include: never-function-names
     - match: '{{name_begin}}'
       push: [role-name-meta, user-identifier]
 
@@ -10521,6 +10584,7 @@ contexts:
 
   variable-names:
     # <variable name> ::= <identifier chain>
+    - include: never-variable-names
     - match: '{{name_begin}}'
       push: [variable-name-meta, namespace-qualified-identifier]
 
@@ -12405,6 +12469,9 @@ variables:
     | start \s+ transaction \b )
   # words which are no names behind AS
   never_labels: '{{never_names}}'
+  # words which are no function, type, parameter or role names (PostgreSQL takes
+  # some of never_names there)
+  never_function_names: '{{never_names}}'
   # words which are no names (the <reserved word> list of SQL Foundation, see grammar/ansi.bnf)
   never_names: |-
     (?xi: abs | acos | all | allocate | alter | and | any | are | array
@@ -12459,6 +12526,9 @@ variables:
     | upper | user | using | value | value_of | values | var_pop | var_samp
     | varbinary | varchar | varying | versioning | when | whenever | where
     | width_bucket | window | with | within | without | year )
+  # words which are no variable or label names (PL/pgSQL has reserved words of
+  # its own)
+  never_variable_names: '{{never_names}}'
   # reserved words start statements or clauses, so they are never names
   # (dialects extend the additional_* variables)
   reserved: |-

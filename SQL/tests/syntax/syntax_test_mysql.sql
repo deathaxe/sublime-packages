@@ -5520,6 +5520,23 @@ ANALYZE TABLE t2;
 -- ^^^^^^^^^^^^^ meta.statement.analyze.sql - meta.statement.alter
 --              ^ - meta.statement
 
+-- ADD PARTITION ( PARTITION <partition name> ) (reserved words are no partition names)
+ALTER TABLE t ADD PARTITION (PARTITION analyze);
+-- <- meta.statement.alter.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group.partitions
+--                          ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.partitions.sql
+--                                             ^ - meta.statement - meta.table - meta.group.partitions
+--                                     ^^^^^^^ keyword.other.sql
+
+-- TRUNCATE PARTITION <partition name> (reserved words are no partition names)
+ALTER TABLE t TRUNCATE PARTITION before;
+-- <- meta.statement.alter.sql - meta.table
+-- ^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                                     ^ - meta.statement - meta.table
+--                               ^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -7991,7 +8008,7 @@ CREATE DEFINER = CURRENT_ROLE AGGREGATE FUNCTION foo
 --                                               ^^^ entity.name.function.sql
 
 -- CREATE FUNCTION <function name> ( IN <parameter name> <data type> , IN OUT ... ) RETURN
-CREATE FUNCTION func_name(IN param_name number, IN OUT out varchar) RETURN
+CREATE FUNCTION func_name(IN param_name number, IN OUT res varchar) RETURN
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
 -- ^^^^ meta.statement.create.sql - meta.function
 --     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
@@ -11955,7 +11972,7 @@ CREATE OR REPLACE ROLE IF NOT EXISTS role
 --                                   ^^^^ entity.name.role.sql
 
 -- CREATE OR REPLACE ROLE <role name> <with admin clause>
-CREATE OR REPLACE ROLE with WITH ADMIN lorinda@localhost
+CREATE OR REPLACE ROLE wade WITH ADMIN lorinda@localhost
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
 -- ^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.role
 --                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
@@ -15810,6 +15827,19 @@ CREATE TABLE t (a int REFERENCES u (between, b), PRIMARY KEY (between));
 --                                           ^ meta.column-name.sql
 --                                                            ^^^^^^^ keyword.other.sql
 
+-- FOREIGN KEY <index name> ( ... ) (reserved words are no index names)
+CREATE TABLE t (a int, FOREIGN KEY before (a) REFERENCES u (b));
+-- <- meta.statement.create.sql - meta.table
+-- ^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                        ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                           ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                         ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                                            ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                                             ^ - meta.statement - meta.table - meta.group
+--                                 ^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -17344,14 +17374,14 @@ DEALLOCATE PREPARE stmt ;
 -- ----------------------------------------------------------------------------
 
 -- <condition declaration> ::= DECLARE <condition name> CONDITION (incomplete)
-    DECLARE condition CONDITION
+    DECLARE cond_name CONDITION
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
 --          ^^^^^^^^^ variable.other.sql
 --                    ^^^^^^^^^ storage.type.condition.sql
 
 -- <condition declaration> ::= DECLARE <condition name> CONDITION FOR <mysql error code>
-    DECLARE condition CONDITION FOR 102044
+    DECLARE cond_name CONDITION FOR 102044
 -- <- meta.statement.declare.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --  ^^^^^^^ keyword.declaration.sql
@@ -17361,7 +17391,7 @@ DEALLOCATE PREPARE stmt ;
 --                                  ^^^^^^ meta.number.integer.decimal.sql constant.numeric.value.sql
 
 -- <condition declaration> ::= DECLARE <condition name> CONDITION FOR SQLSTATE <sqlstate value>
-    DECLARE condition CONDITION FOR SQLSTATE "0005";
+    DECLARE cond_name CONDITION FOR SQLSTATE "0005";
 -- <- meta.statement.declare.sql
 -- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.string
 --                                           ^^^^^^ meta.statement.declare.sql meta.string.sql
@@ -17378,7 +17408,7 @@ DEALLOCATE PREPARE stmt ;
 
 -- <condition declaration> ::= DECLARE <condition name> CONDITION
 --   FOR SQLSTATE VALUE <sqlstate value>
-    DECLARE condition CONDITION FOR SQLSTATE VALUE '0000';
+    DECLARE cond_name CONDITION FOR SQLSTATE VALUE '0000';
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.string
 --                                                 ^^^^^^ meta.statement.declare.sql meta.string.sql
 --                                                       ^ - meta.statement
@@ -17469,7 +17499,7 @@ DEALLOCATE PREPARE stmt ;
 --                                                ^ punctuation.terminator.statement.sql
 
 -- <handler declaration> ::= DECLARE EXIT HANDLER FOR <condition name> , <condition name>
-    DECLARE EXIT HANDLER FOR condition, other_condition;
+    DECLARE EXIT HANDLER FOR cond_name, other_condition;
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
 --                                                     ^ - meta.statement
 --  ^^^^^^^ keyword.declaration.sql
@@ -17674,7 +17704,7 @@ DEALLOCATE PREPARE stmt ;
 
 -- <local variable declaration> ::= DECLARE <variable name> <data type> <character set clause>
 --   DEFAULT <value>
-    DECLARE varchar VARCHAR(20) CHARSET UTF8 DEFAULT 'varchar';
+    DECLARE str_var VARCHAR(20) CHARSET UTF8 DEFAULT 'varchar';
 --  ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens - meta.string
 --                         ^^^^ meta.statement.declare.sql meta.parens.sql - meta.string
 --                             ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.parens - meta.string
@@ -17903,6 +17933,14 @@ DECLARE c CURSOR (IN a INT, b CHAR(3)) FOR SELECT a;
 --                                         ^^^^^^ keyword.other.verb.sql
 --                                                ^ meta.column-name.sql
 --                                                 ^ punctuation.terminator.statement.sql
+
+-- DECLARE EXIT HANDLER FOR <condition name> ... (reserved words are no condition names)
+DECLARE EXIT HANDLER FOR analyze SELECT 1;
+-- <- meta.statement.declare.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
+--                               ^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                                       ^ - meta.statement
+--                       ^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DELETE statements
@@ -25509,7 +25547,7 @@ SELECT
 -- ----------------------------------------------------------------------------
 
 -- <cursor declaration> ::= DECLARE <cursor name> CURSOR FOR <query expression>
-    DECLARE cursor CURSOR FOR SELECT * FROM items;
+    DECLARE cur_01 CURSOR FOR SELECT * FROM items;
 -- <- meta.statement.select.sql
 -- ^ meta.statement.select.sql - meta.statement.declare
 --  ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
@@ -30112,6 +30150,15 @@ SELECT a FROM t WHERE b SIMILAR "x";
 --                              ^^^ meta.statement.select.sql meta.string.sql
 --                                 ^ - meta.statement - meta.string
 --                               ^ string.quoted.double.sql
+
+-- PARTITION ( <partition name> , ... ) (reserved words are no partition names)
+SELECT 1 FROM t PARTITION (analyze, add);
+-- <- meta.statement.select.sql - meta.group.partitions
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.partitions
+--                        ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.partitions.sql
+--                                      ^ - meta.statement - meta.group.partitions
+--                         ^^^^^^^ keyword.other.sql
+--                                  ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

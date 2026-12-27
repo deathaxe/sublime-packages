@@ -2281,6 +2281,7 @@ contexts:
   tsql-maybe-filegroup-name:
     - meta_include_prototype: false
     - include: comments
+    - include: tsql-never-filegroup-name
     - match: '{{identifier_begin}}'
       set: [tsql-filegroup-name-meta, single-identifier]
     - include: else-pop
@@ -4294,6 +4295,7 @@ contexts:
   tsql-maybe-table-statistics-name:
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: '{{identifier_begin}}'
       set: [other-name-meta, table-qualified-identifier]
     - include: else-pop
@@ -6536,6 +6538,7 @@ contexts:
   tsql-maybe-statistics-name:
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: '{{identifier_begin}}'
       set: [index-name-meta, schema-qualified-identifier]
     - include: else-pop
@@ -7310,8 +7313,7 @@ contexts:
     - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}:(?!:))
       push:
         - maybe-label-separator
-        - label-definition-name-meta
-        - inside-unquoted-identifier-part
+        - expect-label-definition-name
 
   tsql-maybe-condition-operator:
     # after an operand: an operator continues the condition, a bracket starts the statement,
@@ -7475,6 +7477,10 @@ contexts:
     #   [ FOR UPDATE [ OF <column name> [ , ... ] ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/declare-cursor-transact-sql
     # (names without @ are cursor names)
+    - include: pop-before-reserved-word
+    - match: \b{{never_names}}\b
+      scope: keyword.other.sql
+      set: variable-declaration-type
     - match: (?=\w|\[|{{interpolation_start}})
       set:
         - variable-declaration-type
@@ -7986,6 +7992,7 @@ contexts:
     # a label definition on the next line
     - match: (?={{simple_identifier}}:(?!:))
       pop: 1
+    - include: never-name
     - match: (?=[\w@\[]|{{interpolation_start}})
       set:
         - tsql-transaction-name-meta
@@ -9581,12 +9588,25 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: tsql-never-filegroup-name
     - match: (?=\S)
       set: [tsql-filegroup-name-meta, single-identifier]
 
   tsql-filegroup-names:
+    - include: tsql-never-filegroup-names
     - match: '{{name_begin}}'
       push: [tsql-filegroup-name-meta, single-identifier]
+
+  tsql-never-filegroup-names:
+    - match: (?=\b(?i:default|primary)\b)
+      push: [tsql-filegroup-name-meta, single-identifier]
+    - include: never-names
+
+  tsql-never-filegroup-name:
+    # (PRIMARY and DEFAULT name filegroups)
+    - match: (?=\b(?i:default|primary)\b)
+      set: [tsql-filegroup-name-meta, single-identifier]
+    - include: never-name
 
   tsql-filegroup-name-meta:
     - meta_include_prototype: false

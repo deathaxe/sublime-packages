@@ -4196,6 +4196,14 @@ SCHEME
 x;
 -- <- meta.statement.alter.sql meta.partition-scheme.sql
 
+-- NEXT USED <filegroup name> (reserved words are no filegroup names)
+ALTER PARTITION SCHEME s NEXT USED browse;
+-- <- meta.statement.alter.sql - meta.partition-scheme
+--^^^^ meta.statement.alter.sql - meta.partition-scheme
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.partition-scheme.sql
+--                                       ^ - meta.statement - meta.partition-scheme
+--                                 ^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER PROCEDURE statements
 -- ----------------------------------------------------------------------------
@@ -10183,6 +10191,13 @@ COMMIT TRAN ENABLE TRIGGER t ON u;
 --                               ^ - meta.statement
 --          ^^^^^^ keyword.other.verb.sql
 
+-- COMMIT TRANSACTION <transaction name> (reserved words are no transaction names)
+COMMIT TRANSACTION browse;
+-- <- meta.block.sql meta.statement.commit.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
+--                       ^ - meta.statement - meta.block
+--                 ^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
 -- ----------------------------------------------------------------------------
@@ -15690,6 +15705,16 @@ SCHEME
 x;
 -- <- meta.statement.create.sql meta.partition-scheme.sql
 
+-- TO ( <file group name> | PRIMARY , ... ) (reserved words are no filegroup names)
+CREATE PARTITION SCHEME s AS PARTITION f TO (primary, add);
+-- <- meta.statement.create.sql - meta.partition-scheme
+--^^^^^ meta.statement.create.sql - meta.partition-scheme
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.partition-scheme.sql - meta.group
+--                                          ^^^^^^^^^^^^^^ meta.statement.create.sql meta.partition-scheme.sql meta.group.sql
+--                                                        ^ - meta.statement - meta.partition-scheme - meta.group
+--                                           ^^^^^^^ meta.filegroup-name.tsql
+--                                                    ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROCEDURE statements
 -- ----------------------------------------------------------------------------
@@ -19457,6 +19482,26 @@ CREATE TABLE t (a int REFERENCES u (between, b), PRIMARY KEY (between));
 --                                           ^ meta.column-name.sql
 --                                                            ^^^^^^^ keyword.other.sql
 
+-- CREATE TABLE ... ON <filegroup name> (reserved words are no filegroup names)
+CREATE TABLE t (a int) ON add;
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                           ^ - meta.statement - meta.table
+--                        ^^^ keyword.other.sql
+
+-- CREATE TABLE ... ON PRIMARY (the primary filegroup)
+CREATE TABLE t (a int) ON primary;
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                               ^ - meta.statement - meta.table
+--                        ^^^^^^^ meta.filegroup-name.tsql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -21898,6 +21943,23 @@ DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ;
 --                                             ^^ - meta.statement - meta.function-call - meta.group
 --                            ^^^ - entity.name.struct.table
 
+-- DECLARE <cursor name> CURSOR FOR ... (reserved words are no cursor names)
+DECLARE add CURSOR FOR SELECT 1;
+-- <- meta.statement.declare.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
+--                     ^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                             ^ - meta.statement
+--      ^^^ keyword.other.sql
+--          ^^^^^^ keyword.other.noun.sql
+
+-- DECLARE (without a name)
+DECLARE SELECT 1;
+-- <- meta.statement.declare.sql - meta.statement.select
+--^^^^^^ meta.statement.declare.sql - meta.statement.select
+--      ^^^^^^^^ meta.statement.select.sql - meta.statement.declare
+--              ^ - meta.statement
+--      ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------
@@ -24125,6 +24187,14 @@ DROP STATISTICS /* c */ t.a;
 --              ^^^^^^^ comment.block.sql
 --                      ^ meta.table-name.sql - meta.other-name
 
+-- DROP STATISTICS <table name> . <statistics name> , ... (reserved words are no table names)
+DROP STATISTICS t.s, browse;
+-- <- meta.statement.drop.sql - meta.statistics
+--^^^ meta.statement.drop.sql - meta.statistics
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.statistics.sql
+--                         ^ - meta.statement - meta.statistics
+--                   ^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP SYMMETRIC KEY statements
 -- ----------------------------------------------------------------------------
@@ -25533,6 +25603,14 @@ SET @a = b lbl3: SELECT a lbl4: DELETE t
 lbl5:
 -- <- entity.name.label.sql - meta.statement
 --  ^ punctuation.separator.label.sql
+
+-- <label> : (reserved words are no label names)
+all: SELECT 1;
+-- <- keyword.other.sql - meta.statement
+--^^^ - meta.statement
+--   ^^^^^^^^ meta.statement.select.sql
+--           ^ - meta.statement
+--^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- GRANT statements
@@ -31023,6 +31101,13 @@ SAVE
 --    ^ - meta.statement
 --  ^^ meta.savepoint-name.sql
 --    ^ punctuation.terminator.statement.sql
+
+-- SAVE TRANSACTION <savepoint name> (reserved words are no transaction names)
+SAVE TRANSACTION add;
+-- <- meta.statement.save.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.save.sql
+--                  ^ - meta.statement
+--               ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SELECT statements
@@ -39397,10 +39482,10 @@ UPDATE STATISTICS t
 --     ^^^^^^^^^^ keyword.other.noun.sql
 --                ^ meta.table-name.sql
 CLOSE c;
--- <- meta.statement.update.sql meta.index-name.sql
+-- <- meta.statement.update.sql keyword.other.sql
 --^^^^^ meta.statement.update.sql
 --     ^ - meta.statement
---^^^ meta.index-name.sql
+--^^^ keyword.other.sql
 --    ^ meta.column-name.sql
 --     ^ punctuation.terminator.statement.sql
 
@@ -39437,6 +39522,13 @@ UPDATE t SET (between, between.a) = (1, 2);
 --            ^^^^^^^ keyword.other.sql
 --                     ^^^^^^^ keyword.other.sql
 --                             ^ meta.column-name.sql
+
+-- UPDATE STATISTICS <table name> <statistics name> (reserved words are no statistics names)
+UPDATE STATISTICS t add;
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+--                     ^ - meta.statement
+--                  ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- USE statements

@@ -2833,6 +2833,15 @@ BEGIN work: LOOP LEAVE work; END LOOP work; END;
 --                                          ^^^ keyword.other.verb.end.sql
 --                                             ^ punctuation.terminator.statement.sql
 
+-- <beginning label> BEGIN END <ending label> (reserved words are no label names)
+abs: BEGIN END abs;
+-- <- keyword.other.sql - meta.statement - meta.block
+--^^^ - meta.statement - meta.block
+--   ^^^^^^^^^ meta.block.sql - meta.statement
+--            ^^^^^ - meta.statement - meta.block
+--^ keyword.other.sql
+--             ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CALL statements
 -- ----------------------------------------------------------------------------
@@ -3000,6 +3009,15 @@ CALL a.b.c(3);
 --         ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --          ^ punctuation.section.arguments.end.sql
 --           ^ punctuation.terminator.statement.sql
+
+-- CALL <routine name> ( ... ) (reserved words are no routine names)
+CALL abs(1);
+-- <- meta.statement.call.sql - meta.function-call.identifier
+--^^^ meta.statement.call.sql - meta.function-call.identifier
+--   ^^^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--      ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--         ^ - meta.statement - meta.group - meta.function-call.arguments
+--   ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- CLOSE statements
@@ -4838,6 +4856,20 @@ CREATE FUNCTION f () RETURNS TABLE (/* c */ a INT) RETURN TABLE (SELECT a FROM t
 --                                                                               ^ - meta.statement - meta.group - meta.function.body
 --                                  ^^ punctuation.definition.comment.begin.sql
 --                                            ^^^ storage.type.sql
+
+-- CREATE FUNCTION <routine name> ( <parameter name> <data type> ) ... (reserved words are no names)
+CREATE FUNCTION abs(acos int) RETURNS int RETURN 1;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                 ^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                           ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.function.return-value
+--                                                ^ - meta.statement - meta.function.body
+--              ^^^ keyword.other.sql
+--                  ^^^^ keyword.other.sql
+--                       ^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
@@ -8200,6 +8232,15 @@ CREATE PROPERTY GRAPH g VERTEX TABLES (t PROPERTIES (a AS b; SELECT 1;
 --                                                         ^ punctuation.terminator.statement.sql
 --                                                           ^^^^^^ keyword.other.verb.sql
 
+-- ... LABEL <label name> (reserved words are no label names)
+CREATE PROPERTY GRAPH g VERTEX TABLES (t LABEL abs);
+-- <- meta.statement.create.sql - meta.graph
+--^^^^^ meta.statement.create.sql - meta.graph
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql - meta.group
+--                                    ^^^^^^^^^^^^^ meta.statement.create.sql meta.graph.sql meta.group.sql
+--                                                 ^ - meta.statement - meta.graph - meta.group
+--                                             ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE ROLE statements
 -- ----------------------------------------------------------------------------
@@ -8238,6 +8279,14 @@ CREATE ROLE r WITH;
 --                ^ - meta.statement - meta.role
 --            ^^^^ keyword.other.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- CREATE ROLE <role name> (reserved words are no role names)
+CREATE ROLE abs;
+-- <- meta.statement.create.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^ meta.statement.create.sql meta.role.sql
+--             ^ - meta.statement - meta.role
+--          ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE SCHEMA statements
@@ -10270,6 +10319,17 @@ CREATE TABLE t (a int REFERENCES u (between, b), PRIMARY KEY (between));
 --                                           ^ meta.column-name.sql
 --                                                            ^^^^^^^ keyword.other.sql
 
+-- CREATE TABLE <table name> ( CONSTRAINT <constraint name> ... ) (reserved words are no constraint names)
+CREATE TABLE t (CONSTRAINT abs UNIQUE (a));
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                    ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
+--                                       ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
+--                                        ^ - meta.statement - meta.table - meta.group
+--                         ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -11038,6 +11098,15 @@ CREATE TYPE p AS ( a INT ) NOT FINAL INSTANCE METHOD m ( x INT ) RETURNS INT SEL
 --                                                                                                                                                                              ^^^^^^ keyword.other.noun.sql
 --                                                                                                                                                                                     ^^ entity.name.function.sql
 
+-- CREATE TYPE <user-defined type name> AS ( ... ) (reserved words are no type names)
+CREATE TYPE abs AS (a int);
+-- <- meta.statement.create.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.group
+--                 ^^^^^^^ meta.statement.create.sql meta.type.sql meta.group.sql
+--                        ^ - meta.statement - meta.type - meta.group
+--          ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------
@@ -11629,6 +11698,21 @@ DECLARE explain;
 --             ^ - meta.statement
 --      ^^^^^^^ variable.other.sql
 
+-- DECLARE <variable name> <data type> (reserved words are no variable names)
+DECLARE abs int;
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^ meta.statement.declare.sql
+--             ^ - meta.statement
+--      ^^^ keyword.other.sql
+
+-- DECLARE EXIT HANDLER FOR <condition name> ... (reserved words are no condition names)
+DECLARE EXIT HANDLER FOR abs SELECT 1;
+-- <- meta.statement.declare.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.select
+--                           ^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                                   ^ - meta.statement
+--                       ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------
@@ -12219,6 +12303,42 @@ DROP FUNCTION f (0x1F);
 --               ^^^^ - storage.type - support.type
 --                   ^ punctuation.section.group.end.sql
 
+-- DROP FUNCTION <routine name> (reserved words are no routine names)
+DROP FUNCTION abs;
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--               ^ - meta.statement - meta.function
+--            ^^^ keyword.other.sql
+
+-- DROP SPECIFIC FUNCTION <specific name> (reserved words are no specific names)
+DROP SPECIFIC FUNCTION abs;
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                        ^ - meta.statement - meta.function
+--                     ^^^ keyword.other.sql
+
+-- DROP FUNCTION <schema name> . <routine name> (reserved words are no schema names)
+DROP FUNCTION abs.f;
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--                ^ meta.statement.drop.sql meta.function.identifier.sql
+--                 ^ - meta.statement - meta.function.identifier
+--            ^^^ keyword.other.sql
+--               ^ punctuation.accessor.dot.sql
+
+-- DROP FUNCTION <routine name> ( <data type> ) (reserved words are no routine names)
+DROP FUNCTION abs (int);
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.group - meta.function.parameters
+--                ^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
+--                     ^ - meta.statement - meta.group - meta.function.parameters
+--            ^^^ keyword.other.sql
+--                 ^^^ storage.type.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP METHOD statements
 -- ----------------------------------------------------------------------------
@@ -12292,6 +12412,16 @@ DROP ORDERING FOR t RESTRICT ;
 --                ^ support.type.sql
 --                  ^^^^^^^^ keyword.other.sql
 
+-- DROP ORDERING FOR <user-defined type name> RESTRICT (reserved words are no type names)
+DROP ORDERING FOR abs RESTRICT;
+-- <- meta.statement.drop.sql - meta.ordering
+--^^^ meta.statement.drop.sql - meta.ordering
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.ordering.sql
+--                    ^^^^^^^^ meta.statement.drop.sql - meta.ordering
+--                            ^ - meta.statement
+--                ^^^ keyword.other.sql
+--                    ^^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -12347,6 +12477,14 @@ DROP ROLE a/* c */;
 --                ^ - meta.statement - meta.role
 --        ^ meta.role-name.sql
 --         ^^ comment.block.sql - meta.role-name
+
+-- DROP ROLE <role name> (reserved words are no role names)
+DROP ROLE abs;
+-- <- meta.statement.drop.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^^ meta.statement.drop.sql meta.role.sql
+--           ^ - meta.statement - meta.role
+--        ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP ROUTINE statements
@@ -12931,6 +13069,14 @@ FETCH RELATIVE -1 FROM c INTO v;
 --                            ^ variable.other.sql
 --                             ^ punctuation.terminator.statement.sql
 
+-- FETCH <cursor name> INTO <target specification> , ... (reserved words are no variable names)
+FETCH c INTO abs, acos;
+-- <- meta.statement.cursor.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql
+--                    ^ - meta.statement
+--           ^^^ keyword.other.sql
+--                ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- FOR statements
 -- ----------------------------------------------------------------------------
@@ -13092,6 +13238,14 @@ GET DIAGNOSTICS :a = ALL STATEMENT ;
 --                 ^ keyword.operator.assignment.sql
 --                   ^^^ keyword.other.sql
 --                       ^^^^^^^^^ keyword.other.sql
+
+-- GET DIAGNOSTICS <target> = <item name> , ... (reserved words are no variable names)
+GET DIAGNOSTICS abs = ROW_COUNT, acos = MORE;
+-- <- meta.statement.get.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql
+--                                          ^ - meta.statement
+--              ^^^ keyword.other.sql
+--                               ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- GRANT statements
@@ -13539,6 +13693,21 @@ GRANT r WITH ADMIN OPTION;
 --      ^^^^ keyword.other.sql - meta.role-name
 --           ^^^^^ keyword.other.sql
 --                 ^^^^^^ keyword.other.sql
+
+-- GRANT <privileges> ON <object name> TO <grantee> , ... (reserved words are no role names)
+GRANT SELECT ON t TO abs, acos;
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                            ^ - meta.statement
+--                   ^^^ keyword.other.sql
+--                        ^^^^ keyword.other.sql
+
+-- GRANT <role name> TO <grantee> (reserved words are no role names)
+GRANT abs TO b;
+-- <- meta.statement.grant.sql
+--^^^^^^^^^^^^ meta.statement.grant.sql
+--            ^ - meta.statement
+--    ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- HOLD statements
@@ -14285,6 +14454,13 @@ OPEN c ;
 --   ^ meta.cursor-name.sql
 --     ^ punctuation.terminator.statement.sql
 
+-- OPEN <cursor name> (reserved words are no cursor names)
+OPEN abs;
+-- <- meta.statement.cursor.sql
+--^^^^^^ meta.statement.cursor.sql
+--      ^ - meta.statement
+--   ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- PIPE statements
 -- ----------------------------------------------------------------------------
@@ -14587,6 +14763,13 @@ SAVEPOINT sp ;
 --^^^^^^^ keyword.other.verb.sql
 --        ^^ meta.savepoint-name.sql
 --           ^ punctuation.terminator.statement.sql
+
+-- SAVEPOINT <savepoint name> (reserved words are no savepoint names)
+SAVEPOINT abs;
+-- <- meta.statement.savepoint.sql
+--^^^^^^^^^^^ meta.statement.savepoint.sql
+--           ^ - meta.statement
+--        ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SELECT statements
@@ -25577,6 +25760,56 @@ SELECT explain, b explain FROM t;
 --     ^^^^^^^ meta.column-name.sql
 --                ^^^^^^^ meta.column-name.sql
 
+-- <window name> (reserved words are no window names)
+SELECT sum(a) OVER abs, sum(a) OVER (acos ORDER BY a) FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--        ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--           ^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments - meta.function-call.identifier
+--                      ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                            ^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                  ^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                   ^^^^^^^ meta.statement.select.sql - meta.group
+--                                                          ^ - meta.statement
+--                 ^^^ keyword.other.sql
+--                                   ^^^^ keyword.other.sql
+
+-- WINDOW <new window name> AS ( ... ) (reserved words are no window names)
+SELECT 1 FROM t WINDOW abs AS ();
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                            ^^ meta.statement.select.sql meta.group.sql
+--                              ^ - meta.statement - meta.group
+--                     ^^^ keyword.other.sql
+
+-- INTO <target specification> (reserved words are no variable names)
+SELECT a INTO abs FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                      ^ - meta.statement
+--            ^^^ keyword.other.sql
+
+-- CAST ( <value expression> AS <user-defined type name> ) (reserved words are no type names)
+SELECT CAST(a AS abs) FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--         ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                   ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                          ^ - meta.statement
+--               ^^^ keyword.other.sql
+
+-- INTO <schema name> . <target> (reserved words are no variable names)
+SELECT a INTO abs.x FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                        ^ - meta.statement
+--            ^^^ keyword.other.sql
+--               ^ punctuation.accessor.dot.sql
+--                ^ variable.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -25958,6 +26191,21 @@ SET FETCH = 'x';
 --             ^ - meta.statement - meta.string
 --  ^^^^^ keyword.other.sql
 --        ^ keyword.operator.assignment.sql
+
+-- SET CONSTRAINTS <constraint name> , ... (reserved words are no constraint names)
+SET CONSTRAINTS abs, acos DEFERRED;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                ^ - meta.statement
+--              ^^^ keyword.other.sql
+--                   ^^^^ keyword.other.sql
+
+-- SET TRANSFORM GROUP FOR TYPE <type name> <group name> (reserved words are no group names)
+SET TRANSFORM GROUP FOR TYPE t abs;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                ^ - meta.statement
+--                             ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- START statements
@@ -27232,3 +27480,15 @@ WITH s.cte AS (SELECT 1) SELECT 1;
 --     ^^^ meta.cte-table-name.sql
 --         ^^ keyword.operator.assignment.as.sql
 --                               ^ punctuation.terminator.statement.sql
+
+-- WITH <query name> AS ... (reserved words are no query names)
+WITH abs AS (SELECT 1) SELECT 1;
+-- <- meta.statement.with.sql - meta.group
+--^^^^^^^^^^ meta.statement.with.sql - meta.group
+--          ^ meta.statement.with.sql meta.group.sql - meta.statement.select
+--           ^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql
+--                   ^ meta.statement.with.sql meta.group.sql - meta.statement.select
+--                    ^ meta.statement.with.sql - meta.group - meta.statement.select
+--                     ^^^^^^^^ meta.statement.select.sql - meta.statement.with
+--                             ^ - meta.statement
+--   ^^^ keyword.other.sql

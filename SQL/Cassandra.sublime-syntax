@@ -562,6 +562,7 @@ contexts:
     # (its position tells a column name from ANN, which is no reserved word)
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: '{{name_begin}}'
       set: [column-name-meta, single-identifier]
     - include: else-pop

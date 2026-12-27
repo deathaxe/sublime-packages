@@ -310,6 +310,7 @@ contexts:
   maybe-label-definition-name:
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: '{{identifier_begin}}'
       set: [label-definition-name-meta, single-identifier]
     - include: else-pop

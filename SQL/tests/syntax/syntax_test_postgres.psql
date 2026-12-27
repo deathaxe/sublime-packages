@@ -5161,6 +5161,32 @@ BEGIN
 --  ^^^^ keyword.other.noun.sql
 --      ^ punctuation.terminator.statement.sql
 
+-- << <label> >> ... (reserved words are no label names)
+DO $$ <<from>> BEGIN <<if>> LOOP END LOOP; <<while>> LOOP END LOOP; END $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql
+--             ^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
+--                          ^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--                              ^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
+--                                                   ^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.loop.sql
+--                                                       ^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.loop
+--                                                                     ^^^ meta.statement.do.sql meta.block.psql
+--                                                                        ^ - meta.statement - meta.block
+--      ^^^^ keyword.other.sql
+--                     ^^ keyword.other.sql
+--                                           ^^^^^ keyword.other.sql
+
+-- EXIT <label> (PL/pgSQL reserved words are no label names)
+DO $$ BEGIN EXIT all; END $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql
+--                       ^^^ meta.statement.do.sql meta.block.psql
+--                          ^ - meta.statement - meta.block
+--               ^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CALL statements
 -- ----------------------------------------------------------------------------
@@ -7245,6 +7271,18 @@ CREATE DEFAULT CONVERSION myconv FOR 'UTF8' TO 'LATIN1' FROM myfunc;
 --                                                           ^^^^^^ meta.procedure-name.sql
 --                                                                 ^ punctuation.terminator.statement.sql
 
+-- FROM <function name> (reserved words are no function names)
+CREATE CONVERSION c FOR 'a' TO 'b' FROM both;
+-- <- meta.statement.create.sql - meta.conversion
+--^^^^^ meta.statement.create.sql - meta.conversion
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.conversion.sql - meta.string
+--                      ^^^ meta.statement.create.sql meta.conversion.sql meta.string.sql
+--                         ^^^^ meta.statement.create.sql meta.conversion.sql - meta.string
+--                             ^^^ meta.statement.create.sql meta.conversion.sql meta.string.sql
+--                                ^^^^^^^^^^ meta.statement.create.sql meta.conversion.sql - meta.string
+--                                          ^ - meta.statement - meta.conversion
+--                                      ^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE statements
 -- ----------------------------------------------------------------------------
@@ -7817,6 +7855,14 @@ SELECT 1;
 --^^^^ keyword.other.verb.sql
 --     ^ constant.numeric.value.sql
 --      ^ punctuation.terminator.statement.sql
+
+-- CREATE EXTENSION <extension name> (reserved words are no extension names)
+CREATE EXTENSION analyse;
+-- <- meta.statement.create.sql - meta.extension
+--^^^^^ meta.statement.create.sql - meta.extension
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.extension.sql
+--                      ^ - meta.statement - meta.extension
+--               ^^^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE FOREIGN DATA WRAPPER statements
@@ -11045,6 +11091,48 @@ CREATE FUNCTION f(a int DEFAULT ('x'::p).c, b int = (g(1)).d) RETURNS int;
 --                                          ^ variable.parameter.sql
 --                                                        ^ punctuation.accessor.dot.sql
 --                                                         ^ meta.column-name.sql - support.type
+
+-- CREATE FUNCTION <name> () RETURNS <type> ... (reserved key words are no function names)
+CREATE FUNCTION all() RETURNS int RETURN 1;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                 ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                   ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                    ^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--                                ^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.function.return-value
+--                                        ^ - meta.statement - meta.function.body
+--              ^^^ keyword.other.sql
+
+-- CREATE FUNCTION <name> () RETURNS <type> ... (type function name key words are names)
+CREATE FUNCTION verbose() RETURNS verbose RETURN 1;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^^^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                     ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                       ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                        ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.function.return-value
+--                                                ^ - meta.statement - meta.function.body
+--              ^^^^^^^ entity.name.function.sql
+--                                ^^^^^^^ support.type.sql
+
+-- CREATE FUNCTION <name> ( <parameter name> <type> ) RETURNS <type> (type function name key words are names)
+CREATE FUNCTION concurrently(freeze int, similar int) RETURNS tablesample RETURN 1;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^^^^^^^^^^^^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                                                   ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                                    ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
+--                                                                        ^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.function.return-value
+--                                                                                ^ - meta.statement - meta.function.body
+--              ^^^^^^^^^^^^ entity.name.function.sql
+--                           ^^^^^^ variable.parameter.sql
+--                                       ^^^^^^^ variable.parameter.sql
+--                                                            ^^^^^^^^^^^ support.type.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
@@ -16683,6 +16771,12 @@ DECLARE LOCAL TEMPORARY TABLE tmp ( a INTEGER ) ;
 --                                             ^^ meta.statement.declare.sql - meta.group
 --                            ^^^ - entity.name.struct.table
 
+-- DECLARE <name> ALIAS FOR <old name> (reserved words are no variable names)
+DECLARE x ALIAS FOR to;
+-- <- meta.statement.declare.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql
+--                  ^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------
@@ -18552,6 +18646,14 @@ DROP EXTENSION e;
 --   ^^^^^^^^^ keyword.other.noun.sql
 --             ^ meta.extension-name.psql
 --              ^ punctuation.terminator.statement.sql
+
+-- DROP EXTENSION <name> (reserved words are no extension names)
+DROP EXTENSION both;
+-- <- meta.statement.drop.sql - meta.extension
+--^^^ meta.statement.drop.sql - meta.extension
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.extension.sql
+--                 ^ - meta.statement - meta.extension
+--             ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP FOREIGN DATA WRAPPER statements
@@ -20521,6 +20623,18 @@ DO $$ BEGIN GET DIAGNOSTICS n = ROW_COUNT ; GET STACKED DIAGNOSTICS n := PG_EXCE
 --                                              ^^^^^^^ keyword.other.sql
 --                                                                    ^^ keyword.operator.assignment.sql
 --                                                                       ^^^^^^^^^^^^^^^^^^^ variable.language.diagnostics.sql
+
+-- GET DIAGNOSTICS <variable> = <item> (reserved words are no variable names)
+DO $$ BEGIN GET DIAGNOSTICS into = ROW_COUNT; END $$;
+-- <- meta.statement.do.sql - meta.block
+--^ meta.statement.do.sql - meta.block
+-- ^^^ meta.statement.do.sql meta.block.psql
+--    ^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.get
+--          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql meta.statement.get.sql
+--                                          ^^^^^ meta.statement.do.sql meta.block.psql meta.block.sql - meta.statement.get
+--                                               ^^^ meta.statement.do.sql meta.block.psql
+--                                                  ^ - meta.statement - meta.block
+--                          ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- GRANT statements

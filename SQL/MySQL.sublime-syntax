@@ -2972,6 +2972,7 @@ contexts:
       set: maybe-not-found-keyword
     - match: (?=\d)
       set: mysql-maybe-error-code
+    - include: never-qualified-name
     - match: (?=\S)
       set:
         - variable-name-meta
@@ -4391,6 +4392,7 @@ contexts:
     #   <references specification>
     # https://dev.mysql.com/doc/refman/26.10/en/create-table.html
     - meta_prepend: true
+    - include: never-qualified-name
     - match: '{{name_begin}}'
       set: [index-name-meta, schema-qualified-identifier]
 

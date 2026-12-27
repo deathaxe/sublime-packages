@@ -3916,6 +3916,7 @@ contexts:
     # (a label is one token: the quotes of a delimited name have no scopes)
     - meta_include_prototype: false
     - include: comments
+    - include: never-variable-name
     - match: (?i:U&)?{{double_quote}}
       set: pgsql-inside-double-quoted-label-name
     - match: '{{identifier_begin}}'
@@ -3957,6 +3958,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: pop-before-when
+    - include: never-qualified-variable-name
     - match: '{{identifier_begin}}'
       set: [label-name-meta, single-identifier]
     - include: else-pop
@@ -4292,6 +4294,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: pgsql-positional-parameters
+    - include: never-qualified-variable-name
     - match: '{{identifier_begin}}'
       set: [variable-name-meta, namespace-qualified-identifier]
     - include: else-pop
@@ -6492,6 +6495,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [pgsql-extension-declaration-name-meta, single-identifier]
 
@@ -6505,6 +6509,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [pgsql-extension-name-meta, single-identifier]
 
@@ -7308,6 +7313,8 @@ variables:
   loop_keywords: (?i:loop)
   # every word is a label behind AS
   never_labels: (?!x)x
+  # function, type, parameter and role names take the <type function name> key words
+  never_function_names: (?!{{type_function_name_keywords}}\b){{never_names}}
   # words which are no names (the reserved and the type or function name key words)
   never_names: |-
     (?xi: all | analyse | analyze | and | any | array | as | asc | asymmetric
@@ -7324,6 +7331,19 @@ variables:
     | symmetric | system_user | table | tablesample | then | to | trailing
     | true | union | unique | user | using | variadic | verbose | when | where
     | window | with )
+  # variable and label names belong to PL/pgSQL: its reserved key words
+  # https://github.com/postgres/postgres/blob/master/src/pl/plpgsql/src/pl_reserved_kwlist.h
+  never_variable_names: |-
+    (?xi: all | begin | by | case | declare | else | end | for | foreach | from
+    | if | in | into | loop | not | null | or | then | to | using | when
+    | while )
+  # <type function name> key words: function, type, parameter and role names
+  # https://www.postgresql.org/docs/current/sql-keywords-appendix.html
+  type_function_name_keywords: |-
+    (?xi: authorization | binary | collation | concurrently | cross
+    | current_schema | freeze | full | ilike | inner | is | isnull | join
+    | left | like | natural | notnull | outer | overlaps | right | similar
+    | tablesample | verbose )
 
 ###[ ROUTINES AND CONTROL FLOW ]###############################################
 
