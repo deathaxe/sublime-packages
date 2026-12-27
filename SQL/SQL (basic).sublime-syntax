@@ -12006,7 +12006,7 @@ contexts:
 
   pop-before-statement-end:
     # statements end with a terminator or with the first keyword of the next statement
-    - match: (?=\b(?i:set){{set_statement_lookahead}}\b)
+    - match: (?=\b(?i:set)\b{{set_statement_lookahead}})
       pop: 1
     - include: pop-before-query
     - include: pop-before-dml-statement-end
