@@ -12908,6 +12908,23 @@ FETCH RELATIVE -1 FROM c INTO v;
 --                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- FOR statements
+-- ----------------------------------------------------------------------------
+
+-- FOR <table value constructor> DO <statement> END FOR (a query is no cursor name)
+FOR VALUES (1) DO SELECT 1; END FOR;
+-- <- meta.statement.loop.for.sql - meta.statement.values
+--^^ meta.statement.loop.for.sql - meta.statement.values
+--  ^^^^^^^ meta.statement.loop.for.sql meta.statement.values.sql - meta.group
+--         ^^^ meta.statement.loop.for.sql meta.statement.values.sql meta.group.sql
+--            ^ meta.statement.loop.for.sql meta.statement.values.sql - meta.group
+--             ^^ meta.statement.loop.for.sql - meta.statement.values
+--               ^ - meta.statement
+--                ^^^^^^^^ meta.statement.select.sql
+--                        ^^^^^^^^^^ - meta.statement
+--  ^^^^^^ keyword.other.verb.sql - meta.cursor-name
+
+-- ----------------------------------------------------------------------------
 -- FREE statements
 -- ----------------------------------------------------------------------------
 
