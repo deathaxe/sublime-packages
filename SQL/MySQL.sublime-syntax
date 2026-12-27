@@ -3911,7 +3911,7 @@ contexts:
       scope: keyword.other.sql
     # <json table columns clause> ::= COLUMNS ( <json table column> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/json-table-functions.html
-    - match: \b(?i:columns)\b(?=\s*\()
+    - match: \b(?i:columns)(?=\s*\()
       scope: keyword.other.sql
       push: maybe-column-declaration-list
 

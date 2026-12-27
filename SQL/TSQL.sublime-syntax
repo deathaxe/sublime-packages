@@ -6066,7 +6066,7 @@ contexts:
       scope: keyword.other.verb.sql
       push: tsql-maybe-alter-table-set-group
     # see <edge constraint>: ADD ... , CONSTRAINT <constraint name> CONNECTION ( ... )
-    - match: \b(?i:connection)\b(?=\s*\()
+    - match: \b(?i:connection)(?=\s*\()
       scope: storage.modifier.tsql
       push: tsql-edge-constraint
 
@@ -8423,7 +8423,7 @@ contexts:
     - include: regexp-function-calls
     # <patindex function> ::= PATINDEX ( <pattern> , <expression> )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/patindex-transact-sql
-    - match: \b(?i:patindex)\b(?=\s*\()
+    - match: \b(?i:patindex)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: tsql-maybe-patindex-argument-list
     # <try cast function> ::= TRY_CAST ( <expression> AS <data type> [ ( <length> ) ] )
@@ -8624,7 +8624,7 @@ contexts:
   tsql-graph-match-predicates:
     # <graph match predicate> ::= MATCH ( <graph search pattern> )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/match-sql-graph
-    - match: \b(?i:match)\b(?=\s*\()
+    - match: \b(?i:match)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: tsql-maybe-graph-argument-list
 
@@ -8759,7 +8759,7 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/ai-generate-chunks-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql
     # see <regexp function>
-    - match: \b(?i:regexp_(?:matches|split_to_table))\b(?=\s*\()
+    - match: \b(?i:regexp_(?:matches|split_to_table))(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.tsql
       set:
         - maybe-table-alias
@@ -9061,7 +9061,7 @@ contexts:
       push: tsql-maybe-partition-column-group
     # see <table hint>: INDEX ( <expression> [ , ... ] ) | INDEX = ( <expression> )
     #   | FORCESEEK [ ( <expression> ( <column name> [ , ... ] ) ) ]
-    - match: \b(?i:forceseek\b(?=\s*\()|index\b)
+    - match: \b(?i:forceseek(?=\s*\()|index\b)
       scope: variable.parameter.sql
       push: tsql-maybe-index-hint-value
     # see <governor action>

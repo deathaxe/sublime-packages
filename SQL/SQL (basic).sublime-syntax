@@ -6570,16 +6570,16 @@ contexts:
   regexp-function-calls:
     # used by MySQL, PostgreSQL and T-SQL (<regexp function>)
     # (the functions differ in the position of their flags)
-    - match: \b{{regexp_third_flags_functions}}\b(?=\s*\()
+    - match: \b{{regexp_third_flags_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regexp-flags-third-argument-list
-    - match: \b{{regexp_fourth_flags_functions}}\b(?=\s*\()
+    - match: \b{{regexp_fourth_flags_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regexp-flags-fourth-argument-list
-    - match: \b{{regexp_fifth_flags_functions}}\b(?=\s*\()
+    - match: \b{{regexp_fifth_flags_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regexp-flags-fifth-argument-list
-    - match: \b{{regexp_sixth_flags_functions}}\b(?=\s*\()
+    - match: \b{{regexp_sixth_flags_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-regexp-flags-sixth-argument-list
 
@@ -9842,7 +9842,7 @@ contexts:
     # <row type body> ::= ( <column definition> [ { , <column definition> }... ] )
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-type
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-type-body
-    - match: \b(?i:row)\b(?=\s*\()
+    - match: \b(?i:row)(?=\s*\()
       scope: storage.type.sql
       set:
         - maybe-after-type
@@ -11686,7 +11686,7 @@ contexts:
       scope: keyword.operator.comparison.sql
     # <overlaps predicate part 2> ::= OVERLAPS <expression>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
-    - match: \b(?i:overlaps)\b(?=\s*\()
+    - match: \b(?i:overlaps)(?=\s*\()
       scope: keyword.operator.comparison.sql
     # <unique predicate> ::= UNIQUE <query expression group>
     # <match predicate part 2> ::= MATCH [ UNIQUE ]

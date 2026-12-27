@@ -7356,6 +7356,18 @@ ALTER TABLE e ADD CONNECTION (a TO order);
 --                                       ^ - meta.statement - meta.table - meta.group
 --                                 ^^^^^ keyword.other.sql - meta.table-name
 
+-- ALTER TABLE <table name> CONNECTION ( <node table> TO <node table> ) (ADD missing)
+ALTER TABLE e CONNECTION (a TO b);
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.group - meta.function-call
+--                       ^^^^^^^^ meta.statement.alter.sql meta.table.sql meta.group.sql
+--                               ^ - meta.statement - meta.table - meta.group
+--            ^^^^^^^^^^ storage.modifier.tsql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^ meta.table-name.sql
+--                          ^^ keyword.other.sql
+
 -- <switch action> ::= SWITCH TO <target table>
 ALTER TABLE t SWITCH TO dbo.u;
 -- <- meta.statement.alter.sql - meta.table

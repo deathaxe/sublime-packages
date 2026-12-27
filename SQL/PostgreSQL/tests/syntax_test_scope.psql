@@ -236,6 +236,18 @@ SELECT regexp_replace (s, 'a', 'b'),
 --                  ^ punctuation.section.arguments.begin.sql
 --                         ^ punctuation.section.arguments.end.sql
 
+-- <overlaps predicate> ::= <row value predicand> OVERLAPS <row value predicand>
+SELECT (d1, d2) OVERLAPS (e1, e2);
+-- <- meta.statement.select.sql - meta.group
+--^^^^^ meta.statement.select.sql - meta.group
+--     ^^^^^^^^ meta.statement.select.sql meta.group.sql
+--             ^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call
+--                       ^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                               ^ - meta.statement - meta.group
+--              ^^^^^^^^ keyword.operator.comparison.sql
+--                       ^ punctuation.section.group.begin.sql
+--                        ^^ meta.column-name.sql
+
 -- ----------------------------------------------------------------------------
 -- ABORT statements
 -- ----------------------------------------------------------------------------

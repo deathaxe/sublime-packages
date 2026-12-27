@@ -466,10 +466,10 @@ contexts:
   domain-check-operands:
     # (the first argument of a function with patterns may be VALUE)
     - meta_prepend: true
-    - match: \b(?i:substring)\b(?=\s*\()
+    - match: \b(?i:substring)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: pgsql-maybe-domain-check-substring-argument-list
-    - match: \b{{regexp_third_flags_functions}}\b(?=\s*\()
+    - match: \b{{regexp_third_flags_functions}}(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: pgsql-maybe-domain-check-regexp-argument-list
 
@@ -5200,7 +5200,7 @@ contexts:
     #     SUBSTRING ( <expression> { FROM | , } <pattern> [ { FOR | , } <escape character> ] )
     #   | SUBSTRING ( <expression> SIMILAR <pattern> ESCAPE <escape character> ) | ...
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
-    - match: \b(?i:substring)\b(?=\s*\()
+    - match: \b(?i:substring)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: pgsql-maybe-substring-argument-list
     # <regexp function> ::=
@@ -5218,7 +5218,7 @@ contexts:
     # <regexp flags> ::= <string literal> of the <embedded option>s and the flag g
     # https://www.postgresql.org/docs/current/functions-string.html#FUNCTIONS-STRING-OTHER
     - include: regexp-function-calls
-    - match: \b(?i:regexp_replace)\b(?=\s*\()
+    - match: \b(?i:regexp_replace)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: pgsql-maybe-regexp-replace-argument-list
 
