@@ -345,7 +345,7 @@
 
 -- <regex position expression> ::= POSITION_REGEX ( <XQuery pattern> IN <regex subject string> )
 --   (START and AFTER as column names)
-    POSITION_REGEX ( 'a' IN after ) , SUBSTRING_REGEX ( 'a' IN start )
+    POSITION_REGEX ( 'a' IN after ) , SUBSTRING_REGEX ( 'a' IN first )
 --  ^^^^^^^^^^^^^^^ meta.function-call.identifier.sql - meta.statement - meta.group
 --                 ^^ meta.function-call.arguments.sql meta.group.sql - meta.statement - meta.string
 --                   ^^^ meta.function-call.arguments.sql meta.group.sql meta.string.regexp.sql - meta.statement
@@ -673,7 +673,7 @@ SELECT NTH_VALUE ( a , 2 ) FROM FIRST OVER w FROM t ;
 --                                       ^ punctuation.accessor.dot.sql
 --                                        ^^^ meta.other-name.sql
 --                                              ^^^^ meta.column-name.sql
---                                                     ^^^^^ meta.column-name.sql
+--                                                     ^^^^^ keyword.other.sql
 
 -- <subtype treatment> ::= TREAT ( <subtype operand> AS <target subtype> )
     TREAT ( a AS person )
@@ -2568,7 +2568,7 @@ ALTER TRANSLATION x;
 -- <- meta.statement.alter.sql
 --^^^^ meta.statement.alter.sql
 --    ^^^^^^^^^^^^^^ - meta.statement
---    ^^^^^^^^^^^ - keyword.other
+--    ^^^^^^^^^^^ keyword.other.sql
 --                ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -2580,7 +2580,7 @@ ALTER TRIGGER x;
 -- <- meta.statement.alter.sql
 --^^^^ meta.statement.alter.sql
 --    ^^^^^^^^^^ - meta.statement
---    ^^^^^^^ - keyword.other
+--    ^^^^^^^ keyword.other.sql
 --            ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -3620,7 +3620,7 @@ CREATE COLUMN x;
 -- <- meta.statement.create.sql
 --^^^^^ meta.statement.create.sql
 --     ^^^^^^^^^ - meta.statement
---     ^^^^^^ - keyword.other
+--     ^^^^^^ keyword.other.sql
 --            ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -10018,7 +10018,7 @@ CREATE TABLE t (UNIQUE (period, b WITHOUT));
 --                     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
 --                                        ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                         ^ - meta.statement - meta.table - meta.group
---                      ^^^^^^ meta.column-name.sql
+--                      ^^^^^^ keyword.other.sql
 --                              ^ meta.column-name.sql
 --                                ^^^^^^^ keyword.other.sql
 --                                       ^ punctuation.section.group.end.sql
@@ -10129,7 +10129,7 @@ CREATE TABLE t (value int CHECK (value > 0));
 --                              ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.group.sql
 --                                         ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.group meta.group
 --                                          ^ - meta.statement - meta.table - meta.group
---                               ^^^^^ meta.column-name.sql - constant
+--                               ^^^^^ keyword.other.sql - constant
 
 -- CREATE TABLE <table name> ( <column name> <data type> DEFAULT USER NOT NULL , ... )
 CREATE TABLE t (a text DEFAULT USER NOT NULL, b int);
@@ -14832,7 +14832,7 @@ SELECT filter FROM t;
 --^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                  ^ - meta.statement
 --^^^^ keyword.other.verb.sql
---     ^^^^^^ meta.column-name.sql
+--     ^^^^^^ keyword.other.sql
 --            ^^^^ keyword.other.sql
 --                 ^ meta.table-name.sql
 --                  ^ punctuation.terminator.statement.sql
@@ -22899,7 +22899,7 @@ SELECT ordering , flag , overflow , descriptor , plan , nested , uescape , octet
 --                                  ^^^^^^^^^^ meta.column-name.sql
 --                                               ^^^^ meta.column-name.sql
 --                                                      ^^^^^^ meta.column-name.sql
---                                                               ^^^^^^^ meta.column-name.sql
+--                                                               ^^^^^^^ keyword.other.sql
 --                                                                         ^^^^^^ meta.column-name.sql
 --                                                                                  ^^^^^^^^^^ meta.column-name.sql
 --                                                                                               ^^^^ meta.column-name.sql
@@ -23298,8 +23298,8 @@ SELECT date.x, timestamp . y FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                 ^ - meta.statement
---     ^^^^ meta.table-name.sql
---             ^^^^^^^^^ meta.table-name.sql
+--     ^^^^ keyword.other.sql
+--             ^^^^^^^^^ keyword.other.sql
 
 -- <regex like predicate> with an <XQuery pattern> (XQuery regular expressions)
 SELECT a LIKE_REGEX '^(?:\p{L}+|\i\c*)\d{2,}?[a-z\.-[aeiou]](b)\1$' FLAG 'smix' FROM t;
@@ -23679,13 +23679,13 @@ SELECT escape, a LIKE b FROM t WHERE c LIKE d AND escape = 1;
 -- <- meta.statement.select.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
 --                                                          ^ - meta.statement
---     ^^^^^^ meta.column-name.sql
+--     ^^^^^^ keyword.other.sql
 --           ^ punctuation.separator.sequence.sql
 --                    ^ meta.column-name.sql
 --                      ^^^^ keyword.other.sql
 --                                          ^ meta.column-name.sql
 --                                            ^^^ keyword.operator.logical.sql
---                                                ^^^^^^ meta.column-name.sql
+--                                                ^^^^^^ keyword.other.sql
 
 -- <like predicate> without a <pattern> or with an incomplete one
 SELECT a LIKE, b LIKE c ||, d LIKE FROM t WHERE e LIKE;
@@ -24630,10 +24630,10 @@ SELECT JSON_OBJECT(key : value, 'a' : key), JSON_VALUE(value, '$.a'), JSON_ARRAY
 --                                                                                   ^ - meta.statement - meta.function-call - meta.group
 --                 ^^^ meta.column-name.sql - keyword
 --                     ^ punctuation.separator.key-value.sql
---                       ^^^^^ meta.column-name.sql - keyword
+--                       ^^^^^ keyword.other.sql
 --                                  ^ punctuation.separator.key-value.sql
 --                                    ^^^ meta.column-name.sql - keyword
---                                                     ^^^^^ meta.column-name.sql - keyword
+--                                                     ^^^^^ keyword.other.sql
 --                                                                               ^^^ meta.column-name.sql - keyword
 
 -- SELECT JSON_VALUE ( <host parameter name> , <host parameter name> DEFAULT <host parameter name> ON EMPTY ) , JSON_ARRAY ( <host parameter name> )
@@ -24736,7 +24736,7 @@ SELECT JSON_OBJECTAGG(key:value), JSON_OBJECT(key VALUE key FORMAT JSON NULL ON 
 --                                                                                   ^ - meta.statement - meta.function-call - meta.group
 --                    ^^^ meta.column-name.sql - keyword
 --                       ^ punctuation.separator.key-value.sql
---                        ^^^^^ meta.column-name.sql - keyword - variable
+--                        ^^^^^ keyword.other.sql - variable
 --                                                ^^^^^ keyword.other.sql
 --                                                      ^^^ meta.column-name.sql - keyword
 --                                                          ^^^^^^ keyword.other.sql
@@ -24858,7 +24858,7 @@ SELECT a FROM t FOR SYSTEM_TIME AS OF CURRENT_TIMESTAMP - INTERVAL '1' DAY x, u;
 --                                                                             ^ punctuation.terminator.statement.sql
 
 -- <static method invocation> ::= [ <schema name> . ] <user-defined type name> :: <method name> [ <SQL argument list> ]
-SELECT date::m, s.t::m(1) FROM a;
+SELECT udty::m, s.t::m(1) FROM a;
 -- <- meta.statement.select.sql - meta.function-call
 --^^^^^^^^^^^ meta.statement.select.sql - meta.function-call
 --           ^ meta.statement.select.sql meta.function-call.identifier.sql
@@ -25116,18 +25116,18 @@ SELECT x,
 -- <- meta.statement.select.sql
 --^^^^^^^ meta.statement.select.sql
 close,
--- <- meta.statement.select.sql meta.column-name.sql
+-- <- meta.statement.select.sql keyword.other.sql
 --^^^^ meta.statement.select.sql
---^^^ meta.column-name.sql
+--^^^ keyword.other.sql
 execute y
--- <- meta.statement.select.sql meta.column-name.sql
+-- <- meta.statement.select.sql keyword.other.sql
 --^^^^^^^ meta.statement.select.sql
---^^^^^ meta.column-name.sql
+--^^^^^ keyword.other.sql
 FROM t ORDER BY
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^ meta.statement.select.sql
 start DESC;
--- <- meta.statement.select.sql meta.column-name.sql
+-- <- meta.statement.select.sql keyword.other.sql
 --^^^^^^^^ meta.statement.select.sql
 --        ^ - meta.statement
 
@@ -25179,12 +25179,23 @@ SELECT x,
 -- <- meta.statement.select.sql
 --^^^^^^^ meta.statement.select.sql
 allocate y
--- <- meta.statement.select.sql meta.column-name.sql
+-- <- meta.statement.select.sql keyword.other.sql
 --^^^^^^^^ meta.statement.select.sql
 FROM t;
 -- <- meta.statement.select.sql
 --^^^^ meta.statement.select.sql
 --    ^ - meta.statement
+
+-- SELECT <value expression> [ AS ] <column name> (reserved words are no column names)
+SELECT a AS check, b primary, both FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                       ^ - meta.statement
+--          ^^^^^ keyword.other.sql
+--                   ^^^^^^^ keyword.other.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^^^^ keyword.other.sql
+--                                      ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

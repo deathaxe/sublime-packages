@@ -1294,7 +1294,9 @@ ALTER COLUMN MASTER KEY MyCMK;
 -- <- meta.statement.alter.sql keyword.other.verb.sql
 --^^^^ meta.statement.alter.sql
 --    ^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.key
---    ^^^^^^^^^^^^^^^^^^^^^^^ - keyword.other
+--    ^^^^^^ keyword.other.sql
+--           ^^^^^^ meta.column-name.sql - keyword
+--                  ^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER CONFIGURATION statements
@@ -3051,7 +3053,7 @@ ALTER EXTERNAL FILE FORMAT ff;
 --^^^^^^^^^^^^^ meta.statement.alter.sql
 --             ^^^^^^^^^^^^^^^ - meta.statement - meta.file-format
 --    ^^^^^^^^ keyword.other.noun.sql
---             ^^^^ - keyword.other
+--             ^^^^ keyword.other.sql
 --                         ^^ - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -3401,7 +3403,7 @@ ALTER EXTERNAL TABLE t;
 --^^^^^^^^^^^^^ meta.statement.alter.sql
 --             ^^^^^^^^ - meta.statement - meta.table
 --    ^^^^^^^^ keyword.other.noun.sql
---             ^^^^^ - keyword.other
+--             ^^^^^ keyword.other.sql
 --                   ^ - meta.table-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -4868,7 +4870,7 @@ ALTER RULE x;
 -- <- meta.statement.alter.sql
 --^^^^ meta.statement.alter.sql
 --    ^^^^^^^ - meta.statement
---    ^^^^ - keyword.other
+--    ^^^^ keyword.other.sql
 --         ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -5785,7 +5787,7 @@ ALTER STATISTICS x;
 -- <- meta.statement.alter.sql
 --^^^^ meta.statement.alter.sql
 --    ^^^^^^^^^^^^^ - meta.statement
---    ^^^^^^^^^^ - keyword.other
+--    ^^^^^^^^^^ keyword.other.sql
 --               ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -8159,7 +8161,7 @@ ALTER TABLE t DISABLE FILETABLE_NAMESPACE trigger;
 --^^^^ meta.statement.alter.sql - meta.table
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
 --                                               ^ - meta.statement - meta.table
---                                        ^^^^^^^ - keyword.other
+--                                        ^^^^^^^ keyword.other.sql
 
 -- ALTER TABLE <table name> REBUILD (incomplete)
 ALTER TABLE t REBUILD
@@ -11089,7 +11091,7 @@ CREATE COLUMN c;
 -- <- meta.statement.create.sql keyword.other.verb.sql
 --^^^^^ meta.statement.create.sql
 --     ^^^^^^^^^ - meta.statement - meta.key
---     ^^^^^^ - keyword.other
+--     ^^^^^^ keyword.other.sql
 --            ^ - entity.name
 
 -- CREATE COLUMN ENCRYPTION KEY (one word per line)
@@ -22279,7 +22281,7 @@ DROP COLUMN x;
 -- <- meta.statement.drop.sql
 --^^^ meta.statement.drop.sql
 --   ^^^^^^^^^ - meta.statement
---   ^^^^^^ - keyword.other
+--   ^^^^^^ keyword.other.sql
 --          ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -26469,7 +26471,7 @@ GRANT ALTER ON SERVER ROLE::auditors TO l;
 
 -- GRANT <privilege> ( <column name> [ , ... ] ) ON <table name> TO <principal>
 --   (columns named like privilege target words)
-GRANT SELECT (master, encryption, policy, security), UPDATE (column) ON t TO u;
+GRANT SELECT (master, encryption, policy, security), UPDATE (colval) ON t TO u;
 -- <- meta.statement.grant.sql keyword.other.verb.sql - meta.group
 --^^^^^^^^^^^ meta.statement.grant.sql - meta.group
 --           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql meta.group.sql
@@ -27000,9 +27002,9 @@ ELSIF
 
 -- THEN (no T-SQL keyword outside CASE)
 THEN
--- <- meta.column-name.sql - meta.statement - keyword.control
+-- <- keyword.other.sql - meta.statement - keyword.control
 --^^ - meta.statement
---^^ meta.column-name.sql - keyword.control
+--^^ keyword.other.sql - keyword.control
 
 -- BEGIN THEN ELSEIF UNTIL END (no T-SQL keywords in blocks either)
 BEGIN
@@ -27011,7 +27013,7 @@ BEGIN
   THEN
 -- <- meta.block.sql - meta.statement
 --^^^^ meta.block.sql - meta.statement
---^^^^ meta.column-name.sql - keyword.control
+--^^^^ keyword.other.sql - keyword.control
   ELSEIF
 -- <- meta.block.sql - meta.statement
 --^^^^^^ meta.block.sql - meta.statement
@@ -27543,6 +27545,15 @@ IF @a = 1 GO (SELECT 1);
 --                   ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                    ^ punctuation.section.group.end.sql
 --                     ^ punctuation.terminator.statement.sql
+
+-- IF <expression> (incomplete) <statement>
+IF @a > SELECT 1;
+-- <- meta.statement.conditional.if.sql keyword.control.conditional.if.sql - meta.statement.select
+--^^^^^^ meta.statement.conditional.if.sql - meta.statement.select
+--      ^^^^^^^^ meta.statement.select.sql - meta.statement.conditional
+--              ^ - meta.statement
+--      ^^^^^^ keyword.other.verb.sql
+--              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- INSERT statements
@@ -30900,7 +30911,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column LIKE '%[[]SQL Server Driver]%'
+    colval LIKE '%[[]SQL Server Driver]%'
 -- <- meta.statement.select.sql - meta.string
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --              ^^ meta.statement.select.sql meta.string.like.sql - meta.set.like
@@ -30928,7 +30939,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column LIKE '%[SQL Server Driver]%'
+    colval LIKE '%[SQL Server Driver]%'
 -- <- meta.statement.select.sql - meta.string
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --              ^^ meta.statement.select.sql meta.string.like.sql - meta.set.like
@@ -30956,7 +30967,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column LIKE '%[^a-f]%'
+    colval LIKE '%[^a-f]%'
 -- <- meta.statement.select.sql - meta.string
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --              ^^ meta.statement.select.sql meta.string.like.sql - meta.set.like
@@ -31111,7 +31122,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column LIKE 'hello_world'
+    colval LIKE 'hello_world'
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --              ^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
@@ -31134,7 +31145,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column LIKE '%\[SQL Server Driver]^%\__' ESCAPE '\'
+    colval LIKE '%\[SQL Server Driver]^%\__' ESCAPE '\'
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
@@ -31169,7 +31180,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column LIKE '%\[SQL Server Driver]^%\__'
+    colval LIKE '%\[SQL Server Driver]^%\__'
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
@@ -31206,7 +31217,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column LIKE '%\^[SQL Server Driver]^%_^_' ESCAPE '^'
+    colval LIKE '%\^[SQL Server Driver]^%_^_' ESCAPE '^'
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.string.like.sql
@@ -31568,7 +31579,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column LIKE '%\^[SQL Server Driver]^%_^_\_{{--' ESCAPE '{' -- uncommon escape char, scope operators without it as unescaped
+    colval LIKE '%\^[SQL Server Driver]^%_^_\_{{--' ESCAPE '{' -- uncommon escape char, scope operators without it as unescaped
 -- <- meta.statement.select.sql - meta.string
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --              ^^^^ meta.statement.select.sql meta.string.like.sql - meta.set.like
@@ -37728,6 +37739,17 @@ deallocate int
 );
 -- <- meta.statement.create.sql meta.table.sql meta.group.sql
 
+-- SELECT <expression> [ AS ] <column alias> (reserved keywords are no column names)
+SELECT a AS key, b public, rule FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                    ^ - meta.statement
+--          ^^^ keyword.other.sql
+--                 ^^^^^^ keyword.other.sql
+--                         ^^^^ keyword.other.sql
+--                              ^^^^ keyword.other.sql
+--                                   ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
@@ -39718,8 +39740,8 @@ END WHILE;
 
 -- EXIT (no T-SQL keyword, T-SQL leaves loops with BREAK)
 EXIT
--- <- meta.column-name.sql - keyword.control
---^^ meta.column-name.sql - keyword.control
+-- <- keyword.other.sql - keyword.control
+--^^ keyword.other.sql - keyword.control
 
 -- WHILE ( <query expression> ) > <value> <sql statement>
 WHILE (SELECT a FROM t) > 0 BREAK;

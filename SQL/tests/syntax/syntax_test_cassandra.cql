@@ -140,7 +140,7 @@ ALTER INDEX i RENAME TO j;
 -- <- meta.statement.alter.sql
 --^^^^ meta.statement.alter.sql
 --    ^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.index
---    ^^^^^ - keyword.other
+--    ^^^^^ keyword.other.sql
 --          ^ - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
@@ -6699,6 +6699,16 @@ SELECT a FROM t WHERE a BETWEEN 1 AND 9 AND token(k) BETWEEN 0 AND 5;
 --                                                             ^^^ keyword.operator.comparison.sql
 --                                                                 ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                                                  ^ punctuation.terminator.statement.sql
+
+-- SELECT <selector> [ AS <identifier> ] (reserved keywords are no column names)
+SELECT a AS schema, token FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                              ^ - meta.statement
+--          ^^^^^^ keyword.other.sql
+--                  ^^^^^ keyword.other.sql
+--                        ^^^^ keyword.other.sql
+--                             ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SOURCE statements

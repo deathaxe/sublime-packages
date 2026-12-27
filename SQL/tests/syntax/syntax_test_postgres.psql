@@ -18270,7 +18270,7 @@ DROP COLUMN x;
 -- <- meta.statement.drop.sql
 --^^^ meta.statement.drop.sql
 --   ^^^^^^^^^ - meta.statement
---   ^^^^^^ - keyword.other
+--   ^^^^^^ keyword.other.sql
 --          ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -20147,7 +20147,7 @@ SELECT (FOR), (RAISE) FROM t;
 --            ^^^^^^^ meta.statement.select.sql meta.group.sql - meta.statement.raise
 --                   ^^^^^^^ meta.statement.select.sql - meta.group
 --                          ^ - meta.statement
---      ^^^ meta.column-name.sql - keyword.control
+--      ^^^ keyword.other.sql - keyword.control
 --             ^^^^^ meta.column-name.sql - keyword.control
 
 -- <query for loop> ::= FOR <target> IN <query expression> LOOP <statements> END LOOP
@@ -23348,7 +23348,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column LIKE 'a_b_c%'
+    colval LIKE 'a_b_c%'
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --              ^^^^^^^^ meta.statement.select.sql meta.string.like.sql
@@ -23370,7 +23370,7 @@ SELECT columns FROM table WHERE
 --             ^^^^ keyword.other.sql
 --                  ^^^^^ meta.table-name.sql
 --                        ^^^^^ keyword.other.sql
-    column ILIKE 'a_b_c%'
+    colval ILIKE 'a_b_c%'
 -- <- meta.statement.select.sql
 --^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
 --               ^^^^^^^^ meta.statement.select.sql meta.string.like.sql
@@ -30049,7 +30049,7 @@ SELECT COLLATION FOR (description) AS c, collation FROM t;
 --                                 ^^ keyword.operator.assignment.as.sql
 --                                    ^ meta.column-name.sql
 --                                     ^ punctuation.separator.sequence.sql
---                                       ^^^^^^^^^ meta.column-name.sql
+--                                       ^^^^^^^^^ keyword.other.sql
 --                                                 ^^^^ keyword.other.sql
 --                                                      ^ meta.table-name.sql
 --                                                       ^ punctuation.terminator.statement.sql
@@ -31301,9 +31301,9 @@ SELECT x,
 -- <- meta.statement.select.sql
 --^^^^^^^ meta.statement.select.sql
 analyze,
--- <- meta.statement.select.sql meta.column-name.sql
+-- <- meta.statement.select.sql keyword.other.sql
 --^^^^^^ meta.statement.select.sql
---^^^^^ meta.column-name.sql
+--^^^^^ keyword.other.sql
 start y
 -- <- meta.statement.select.sql meta.column-name.sql
 --^^^^^ meta.statement.select.sql
@@ -31349,6 +31349,25 @@ move IN (1);
 --^^^^^^ meta.statement.select.sql - meta.group
 --      ^^^ meta.statement.select.sql meta.group.sql
 --         ^ - meta.statement - meta.group
+
+-- SELECT <expression> AS <output name> (any word is a label behind AS)
+SELECT a AS user, b AS verbose FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                   ^ - meta.statement
+--       ^^ keyword.operator.assignment.as.sql
+--          ^^^^ meta.column-name.sql
+--                     ^^^^^^^ meta.column-name.sql
+
+-- SELECT <column name> , <column name> (reserved words are no column names)
+SELECT concurrently, verbose FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                 ^ - meta.statement
+--     ^^^^^^^^^^^^ keyword.other.sql
+--                   ^^^^^^^ keyword.other.sql
+--                           ^^^^ keyword.other.sql
+--                                ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

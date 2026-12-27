@@ -2292,7 +2292,7 @@ ALTER INDEX i RENAME TO j;
 --    ^^^^^^^^ - meta.statement - meta.index
 --            ^^^^^^^ meta.statement.rename.sql
 --                   ^^^^^ - meta.statement
---    ^^^^^ - keyword.other
+--    ^^^^^ keyword.other.sql
 --          ^ - entity.name - meta.other-name
 
 -- ----------------------------------------------------------------------------
@@ -5724,7 +5724,7 @@ ALTER TRIGGER x;
 -- <- meta.statement.alter.sql
 -- ^^^ meta.statement.alter.sql
 --    ^^^^^^^^^^ - meta.statement
---    ^^^^^^^ - keyword.other
+--    ^^^^^^^ keyword.other.sql
 --            ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -18356,7 +18356,7 @@ SELECT force;
 -- ^^^^^^^^^ meta.statement.select.sql - meta.statement.drop - meta.resource-group
 --          ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
---     ^^^^^ meta.column-name.sql
+--     ^^^^^ keyword.other.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -18548,7 +18548,7 @@ DROP COLUMN x;
 -- <- meta.statement.drop.sql
 -- ^^ meta.statement.drop.sql
 --   ^^^^^^^^^ - meta.statement
---   ^^^^^^ - keyword.other
+--   ^^^^^^ keyword.other.sql
 --          ^ - meta.other-name - entity.name
 
 -- ----------------------------------------------------------------------------
@@ -29807,7 +29807,7 @@ FROM t ORDER BY
 -- <- meta.statement.select.sql
 -- ^^^^^^^^^^^^ meta.statement.select.sql
 kill DESC;
--- <- meta.statement.select.sql meta.column-name.sql
+-- <- meta.statement.select.sql keyword.other.sql
 -- ^^^^^^ meta.statement.select.sql
 --       ^ - meta.statement
 
@@ -29865,6 +29865,17 @@ FROM t;
 -- <- meta.statement.select.sql
 -- ^^^ meta.statement.select.sql
 --    ^ - meta.statement
+
+-- SELECT <value expression> [ AS ] <column alias> (reserved words are no column names)
+SELECT a AS force, b key, ssl FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                  ^ - meta.statement
+--          ^^^^^ keyword.other.sql
+--                   ^^^ keyword.other.sql
+--                        ^^^ keyword.other.sql
+--                            ^^^^ keyword.other.sql
+--                                 ^ meta.table-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements
