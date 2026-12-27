@@ -6812,6 +6812,54 @@ BEGIN TRANSACTION;
 --    ^^^^^^^^^^^ keyword.other.noun.sql
 --               ^ punctuation.terminator.statement.sql
 
+-- BEGIN NOT ATOMIC <statement list> END (compound statement outside routines, MariaDB)
+BEGIN NOT ATOMIC
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+-- ^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--    ^^^ keyword.operator.logical.sql
+--        ^^^^^^ keyword.other.sql
+    SELECT 1;
+-- <- meta.block.sql - meta.statement
+-- ^ meta.block.sql - meta.statement
+--  ^^^^^^^^ meta.block.sql meta.statement.select.sql
+--          ^ meta.block.sql - meta.statement
+--  ^^^^^^ keyword.other.verb.sql
+END;
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
+-- ^ - meta.statement - meta.block
+-- ^ punctuation.terminator.statement.sql
+
+-- <label> : BEGIN NOT ATOMIC <statement list> END <label> (MariaDB)
+lbl: BEGIN NOT ATOMIC SELECT 1; END lbl;
+-- <- - meta.statement - meta.block
+-- ^^ - meta.statement - meta.block
+--   ^^^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+--                    ^^^^^^^^ meta.block.sql meta.statement.select.sql
+--                            ^^^^^ meta.block.sql - meta.statement
+--                                 ^^^^^ - meta.statement - meta.block
+--   ^^^^^ keyword.other.verb.sql
+--             ^^^^^^ keyword.other.sql
+--                              ^^^ keyword.other.verb.end.sql
+--                                  ^^^ meta.label-name.sql
+
+-- BEGIN NOT ATOMIC <statement list> END (split over lines)
+BEGIN
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+-- ^^ meta.block.sql - meta.statement
+    NOT ATOMIC
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^^^^^^ meta.block.sql - meta.statement
+--  ^^^ keyword.operator.logical.sql
+--      ^^^^^^ keyword.other.sql
+    SELECT 1;
+-- <- meta.block.sql - meta.statement
+-- ^ meta.block.sql - meta.statement
+--  ^^^^^^^^ meta.block.sql meta.statement.select.sql
+--          ^ meta.block.sql - meta.statement
+END;
+-- <- meta.block.sql keyword.other.verb.end.sql - meta.statement
+-- ^ - meta.statement - meta.block
+
 -- ----------------------------------------------------------------------------
 -- BINLOG statements
 -- ----------------------------------------------------------------------------

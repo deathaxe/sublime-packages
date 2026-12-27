@@ -3830,6 +3830,11 @@ contexts:
 
   mysql-maybe-begin-work-keyword:
     - meta_content_scope: meta.block.sql
+    # see <compound statement>: BEGIN NOT ATOMIC ... END outside stored programs (MariaDB)
+    # https://mariadb.com/kb/en/begin-end/
+    - match: \b(?i:not)\b
+      scope: meta.block.sql keyword.operator.logical.sql
+      set: inside-begin-block
     - match: \b{{transaction_work_keywords}}\b
       scope: keyword.other.noun.sql
       set:
