@@ -679,6 +679,7 @@ contexts:
     - meta_include_prototype: false
     - match: (?=\b(?i:authorization)\b)
       pop: 1
+    - include: never-qualified-name
     - match: '{{identifier_begin}}'
       set: [database-creation-name-meta, schema-qualified-identifier]
     - include: else-pop
@@ -9725,11 +9726,24 @@ contexts:
       scope: keyword.other.sql
       pop: 1
 
+  never-qualified-name:
+    # (boundaries stay with the host, which takes their clauses)
+    - include: pop-before-reserved-word
+    - include: never-qualifier
+    - include: never-name
+
   never-name:
     # (in a position expecting a name such a word ends it)
     - match: \b{{never_names}}\b
       scope: keyword.other.sql
       pop: 1
+
+  never-qualifier:
+    # (no qualifier either, but the name behind it stays one)
+    - match: \b({{never_names}})\s*(\.)
+      captures:
+        1: keyword.other.sql
+        2: punctuation.accessor.dot.sql
 
   reserved-words:
     # reserved words are never names: one that no rule of its context takes stays a keyword
@@ -9961,7 +9975,7 @@ contexts:
     # <database name>, <schema name>, <catalog name> ::= <identifier chain>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#schema-name
     - match: '{{name_begin}}'
-      push: [database-name-meta, schema-qualified-identifier]
+      push: expect-database-name
 
   expect-character-set-name:
     # <character set name> ::= <identifier chain>
@@ -10048,6 +10062,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [database-creation-name-meta, schema-qualified-identifier]
 
@@ -10061,6 +10076,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [event-creation-name-meta, schema-qualified-identifier]
 
@@ -10075,6 +10091,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [event-name-meta, schema-qualified-identifier]
 
@@ -10145,6 +10162,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [index-creation-name-meta, schema-qualified-identifier]
 
@@ -10157,6 +10175,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [other-creation-name-meta, schema-qualified-identifier]
 
@@ -10245,6 +10264,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [table-creation-name-meta, schema-qualified-identifier]
 
@@ -10294,18 +10314,19 @@ contexts:
       scope: punctuation.separator.sequence.sql
       push: expect-index-name
 
-  expect-index-name:
-    # prevent prototypes from inheriting syntaxes
-    - meta_include_prototype: false
-    - include: comments
-    - match: (?=\S)
-      set: [index-name-meta, schema-qualified-identifier]
-
   index-names:
     # used by MySQL and T-SQL
     # <index name> ::= <identifier chain>
     - match: '{{name_begin}}'
-      push: [index-name-meta, schema-qualified-identifier]
+      push: expect-index-name
+
+  expect-index-name:
+    # prevent prototypes from inheriting syntaxes
+    - meta_include_prototype: false
+    - include: comments
+    - include: never-qualified-name
+    - match: (?=\S)
+      set: [index-name-meta, schema-qualified-identifier]
 
   index-name-meta:
     - meta_include_prototype: false
@@ -10342,6 +10363,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: never-qualified-name
     - match: (?=\S)
       set: [database-name-meta, schema-qualified-identifier]
 
@@ -10363,9 +10385,10 @@ contexts:
   maybe-other-name:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
+    - include: comments
+    - include: never-qualified-name
     - match: '{{identifier_begin}}'
       set: [other-name-meta, schema-qualified-identifier]
-    - include: comments
     - include: else-pop
 
   maybe-role-name-list:
@@ -10464,13 +10487,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
-    # (boundaries stay with the host, which takes their clauses)
-    - include: pop-before-reserved-word
-    # (no qualifier either, but the name behind it stays one)
-    - match: \b{{never_names}}\b(?=\s*\.)
-      scope: keyword.other.sql
-      set: [table-name-meta, schema-qualified-identifier, schema-qualifier]
-    - include: never-name
+    - include: never-qualified-name
     - match: (?=\S)
       set: [table-name-meta, schema-qualified-identifier]
 

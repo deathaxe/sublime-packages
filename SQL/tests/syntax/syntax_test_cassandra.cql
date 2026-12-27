@@ -2481,6 +2481,15 @@ VIEW
 x;
 -- <- meta.statement.create.sql meta.view.sql
 
+-- CREATE MATERIALIZED VIEW <view name> AS <query> (reserved keywords are no view names)
+CREATE MATERIALIZED VIEW schema AS SELECT * FROM t;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                                 ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                                                ^ - meta.statement - meta.view
+--                       ^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE ORDERING statements
 -- ----------------------------------------------------------------------------

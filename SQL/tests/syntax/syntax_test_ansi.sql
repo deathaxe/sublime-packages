@@ -3260,7 +3260,7 @@ COPY source TO dest;
 --             ^^^^ meta.other-name.sql
 --                 ^ punctuation.terminator.statement.sql
 
-COPY PTF value TO PTF dest;
+COPY PTF items TO PTF dest;
 -- <- meta.statement.copy.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.copy.sql
 --^^ keyword.other.verb.sql
@@ -3271,7 +3271,7 @@ COPY PTF value TO PTF dest;
 --                    ^^^^ meta.other-name.sql
 --                        ^ punctuation.terminator.statement.sql
 
-COPY VALUE VALUE (NAME, TYPE) TO VALUE VALUE (DATA);
+COPY ITEMS VALUE (NAME, TYPE) TO ITEMS VALUE (DATA);
 -- <- meta.statement.copy.sql keyword.other.verb.sql - meta.group
 --^^^^^^^^^^^^^^^ meta.statement.copy.sql - meta.group
 --               ^^^^^^^^^^^^ meta.statement.copy.sql meta.group.sql
@@ -8282,6 +8282,15 @@ CREATE SCHEMA ;
 --     ^^^^^^ keyword.other.noun.sql
 --            ^ punctuation.terminator.statement.sql
 
+-- CREATE SCHEMA <comment> <schema name> (a reserved word is no schema name)
+CREATE SCHEMA /* c */ user;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                        ^ - meta.statement - meta.schema
+--            ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                    ^^^^ keyword.other.sql - entity.name
+
 -- ----------------------------------------------------------------------------
 -- CREATE SEQUENCE statements
 -- ----------------------------------------------------------------------------
@@ -10197,6 +10206,16 @@ CREATE TABLE t (both int, array int);
 --                        ^^^^^ keyword.other.sql - meta.column-name
 --                              ^^^ storage.type.sql
 
+-- CREATE TABLE <table name> ( <column definition> ) (a reserved word is no table name)
+CREATE TABLE user (a int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                       ^ - meta.statement - meta.table - meta.group
+--           ^^^^ keyword.other.sql - entity.name
+--                 ^ variable.other.member.declaration.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -11191,6 +11210,27 @@ CREATE VIEW v AS TABLE t WITH CHECK OPTION;
 --                       ^^^^ keyword.other.sql
 --                            ^^^^^ keyword.other.verb.sql
 --                                        ^ punctuation.terminator.statement.sql
+
+-- CREATE VIEW <view name> AS <query> (reserved words are no view names)
+CREATE VIEW array AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                   ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                           ^ - meta.statement - meta.view
+--          ^^^^^ keyword.other.sql
+--                ^^ keyword.operator.assignment.as.sql
+
+-- CREATE VIEW <schema name> . <view name> AS <query> (a reserved word is no schema name)
+CREATE VIEW check.v AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                     ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                             ^ - meta.statement - meta.view
+--          ^^^^^ keyword.other.sql - meta.database-name
+--               ^ punctuation.accessor.dot.sql
+--                ^ entity.name.struct.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
@@ -12244,6 +12284,15 @@ DROP SCHEMA s RESTRICT;
 --            ^^^^^^^^ keyword.other.sql
 --                    ^ punctuation.terminator.statement.sql
 
+-- DROP SCHEMA <schema name> RESTRICT (a reserved word is no schema name)
+DROP SCHEMA user RESTRICT;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.schema
+--^^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
+--               ^^^^^^^^ meta.statement.drop.sql - meta.schema
+--                       ^ - meta.statement
+--          ^^^^ keyword.other.sql - meta.database-name
+
 -- ----------------------------------------------------------------------------
 -- DROP SEQUENCE statements
 -- ----------------------------------------------------------------------------
@@ -12444,6 +12493,15 @@ DROP VIEW v CASCADE;
 --          ^^^^^^^ keyword.other.sql
 --                 ^ punctuation.terminator.statement.sql
 
+-- DROP VIEW <view name> , <view name> (reserved words are no view names)
+DROP VIEW both, window;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--            ^^^^^^^^^ - meta.statement - meta.view
+--        ^^^^ keyword.other.sql - meta.other-name
+--              ^^^^^^ keyword.other.sql - meta.other-name
+
 -- ----------------------------------------------------------------------------
 -- EXECUTE statements
 -- ----------------------------------------------------------------------------
@@ -12457,7 +12515,7 @@ EXECUTE statement ;
 --                ^ punctuation.terminator.statement.sql
 
 -- EXECUTE <SQL statement name> INTO USING  (clauses without arguments)
-EXECUTE any.statement INTO USING ;
+EXECUTE own.statement INTO USING ;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --^^^^^ keyword.other.verb.sql
@@ -12470,7 +12528,7 @@ EXECUTE any.statement INTO USING ;
 
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
 --   USING DESCRIPTOR <descriptor name>  (non-reserved words as names)
-EXECUTE INTO INTO DESCRIPTOR USING USING DESCRIPTOR USING;
+EXECUTE STMT INTO DESCRIPTOR DESCR USING DESCRIPTOR DESCR;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --^^^^^ keyword.other.verb.sql
@@ -12485,7 +12543,7 @@ EXECUTE INTO INTO DESCRIPTOR USING USING DESCRIPTOR USING;
 
 -- EXECUTE <SQL statement name> INTO SQL DESCRIPTOR <descriptor name>
 --   USING SQL DESCRIPTOR <descriptor name>
-EXECUTE INTO INTO SQL DESCRIPTOR USING USING SQL DESCRIPTOR USING;
+EXECUTE STMT INTO SQL DESCRIPTOR DESCR USING SQL DESCRIPTOR DESCR;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --^^^^^ keyword.other.verb.sql
@@ -12502,7 +12560,7 @@ EXECUTE INTO INTO SQL DESCRIPTOR USING USING SQL DESCRIPTOR USING;
 
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
 --   USING <general value specification>
-EXECUTE INTO INTO DESCRIPTOR what USING CURRENT_CATALOG;
+EXECUTE STMT INTO DESCRIPTOR what USING CURRENT_CATALOG;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --                                                     ^ - meta.statement
@@ -12530,7 +12588,7 @@ EXECUTE what USING value, session_user;
 
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
 --   USING <current collation specification>
-EXECUTE INTO INTO DESCRIPTOR what USING COLLATION FOR ('values');
+EXECUTE STMT INTO DESCRIPTOR what USING COLLATION FOR ('values');
 -- <- meta.statement.execute.sql keyword.other.verb.sql - meta.group - meta.string
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.group - meta.string
 --                                                    ^ meta.statement.execute.sql meta.group.sql - meta.string
@@ -12554,7 +12612,7 @@ EXECUTE INTO INTO DESCRIPTOR what USING COLLATION FOR ('values');
 
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
 --   USING <dynamic parameter specification>
-EXECUTE INTO INTO DESCRIPTOR what USING ?;
+EXECUTE STMT INTO DESCRIPTOR what USING ?;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --                                       ^ - meta.statement
@@ -12598,7 +12656,7 @@ EXECUTE s USING a, JOIN;
 
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
 --   USING <host parameter name> INDICATOR <host parameter name>
-EXECUTE INTO INTO DESCRIPTOR what USING :host INDICATOR :param;
+EXECUTE STMT INTO DESCRIPTOR what USING :host INDICATOR :param;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --                                                            ^ - meta.statement
@@ -12617,7 +12675,7 @@ EXECUTE INTO INTO DESCRIPTOR what USING :host INDICATOR :param;
 
 -- EXECUTE <SQL statement name> INTO DESCRIPTOR <descriptor name>
 --   USING <identifier> INDICATOR <identifier>  (non-reserved words as names)
-EXECUTE INTO INTO DESCRIPTOR what USING sql INDICATOR sql;
+EXECUTE STMT INTO DESCRIPTOR what USING own INDICATOR own;
 -- <- meta.statement.execute.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
 --                                                       ^ - meta.statement

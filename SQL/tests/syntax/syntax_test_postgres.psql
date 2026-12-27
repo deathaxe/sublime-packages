@@ -11344,6 +11344,16 @@ CREATE INDEX i ON
 --           ^ punctuation.section.group.end.sql
 --            ^ punctuation.terminator.statement.sql
 
+-- CREATE INDEX <index name> ON <table name> (a reserved word is no index name)
+CREATE INDEX check ON t (a);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.index
+--^^^^^ meta.statement.create.sql - meta.index
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.index.sql - meta.group
+--                      ^^^ meta.statement.create.sql meta.index.sql meta.group.sql
+--                         ^ - meta.statement - meta.index - meta.group
+--           ^^^^^ keyword.other.sql - entity.name
+--                    ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE LANGUAGE statements
 -- ----------------------------------------------------------------------------
@@ -16535,6 +16545,27 @@ CREATE RECURSIVE VIEW v (n) AS VALUES (1), (2) UNION ALL SELECT n + 1 FROM v;
 --                                                       ^^^^^^ keyword.other.verb.sql
 --                                                                         ^ meta.table-name.sql
 
+-- CREATE VIEW <view name> AS <query> (reserved words are no view names)
+CREATE VIEW verbose AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                     ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                             ^ - meta.statement - meta.view
+--          ^^^^^^^ keyword.other.sql
+--                  ^^ keyword.operator.assignment.as.sql
+
+-- CREATE VIEW <schema name> . <view name> AS <query> (a reserved word is no schema name)
+CREATE VIEW check.v AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                     ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                             ^ - meta.statement - meta.view
+--          ^^^^^ keyword.other.sql - meta.database-name
+--               ^ punctuation.accessor.dot.sql
+--                ^ entity.name.struct.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -18756,6 +18787,14 @@ DROP INDEX /* c */ CONCURRENTLY i;
 --                              ^ meta.index-name.sql
 --                               ^ punctuation.terminator.statement.sql
 
+-- DROP INDEX <index name> (a reserved word is no index name)
+DROP INDEX user;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--             ^ - meta.statement - meta.index
+--         ^^^^ keyword.other.sql - meta.index-name
+
 -- ----------------------------------------------------------------------------
 -- DROP LANGUAGE statements
 -- ----------------------------------------------------------------------------
@@ -19654,6 +19693,15 @@ DROP VIEW IF EXISTS foo;
 --           ^^^^^^ support.function.sql
 --                  ^^^ meta.other-name.sql
 --                     ^ punctuation.terminator.statement.sql
+
+-- DROP VIEW <view name> , <view name> (reserved words are no view names)
+DROP VIEW analyze, user;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                     ^ - meta.statement - meta.view
+--        ^^^^^^^ keyword.other.sql - meta.other-name
+--                 ^^^^ keyword.other.sql - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- END statements

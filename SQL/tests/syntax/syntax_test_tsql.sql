@@ -2415,6 +2415,14 @@ ALTER DATABASE AUDIT;
 --                  ^ - meta.statement - meta.schema
 --                  ^ punctuation.terminator.statement.sql
 
+-- ALTER DATABASE <database name> MODIFY NAME = <new database name> (no reserved word)
+ALTER DATABASE db MODIFY NAME = public;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                    ^ - meta.statement - meta.schema
+--                              ^^^^^^ keyword.other.sql - entity.name
+
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE AUDIT SPECIFICATION statements
 -- ----------------------------------------------------------------------------
@@ -11916,6 +11924,14 @@ CREATE DATABASE AUDIT;
 --                   ^ - meta.statement - meta.schema
 --                   ^ punctuation.terminator.statement.sql
 
+-- CREATE DATABASE <database name> (a reserved word is no database name)
+CREATE DATABASE public;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                    ^ - meta.statement - meta.schema
+--              ^^^^^^ keyword.other.sql - entity.name
+
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE AUDIT SPECIFICATION statements
 -- ----------------------------------------------------------------------------
@@ -20137,6 +20153,27 @@ CREATE VIEW v AS SELECT a FROM t WITH CHECK OPTION;
 --                                          ^^^^^^ keyword.other.sql
 --                                                ^ punctuation.terminator.statement.sql
 
+-- CREATE VIEW <view name> AS <query> (reserved words are no view names)
+CREATE VIEW public AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                    ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                            ^ - meta.statement - meta.view
+--          ^^^^^^ keyword.other.sql
+--                 ^^ keyword.operator.assignment.as.sql
+
+-- CREATE VIEW <schema name> . <view name> AS <query> (a reserved word is no schema name)
+CREATE VIEW check.v AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                     ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                             ^ - meta.statement - meta.view
+--          ^^^^^ keyword.other.sql - meta.database-name
+--               ^ punctuation.accessor.dot.sql
+--                ^ entity.name.struct.other.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE WORKLOAD CLASSIFIER statements
 -- ----------------------------------------------------------------------------
@@ -24343,6 +24380,15 @@ DROP VIEW v1, v2;
 --          ^ punctuation.separator.sequence.sql
 --            ^^ meta.other-name.sql
 --              ^ punctuation.terminator.statement.sql
+
+-- DROP VIEW <view name> , <view name> (reserved words are no view names)
+DROP VIEW rule, user;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                  ^ - meta.statement - meta.view
+--        ^^^^ keyword.other.sql - meta.other-name
+--              ^^^^ keyword.other.sql - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- DROP WORKLOAD CLASSIFIER statements

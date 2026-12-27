@@ -7939,6 +7939,15 @@ CREATE DEFINER EVENT e;
 --                   ^ entity.name.event.sql
 --                    ^ punctuation.terminator.statement.sql
 
+-- CREATE EVENT <event name> ON SCHEDULE ... DO ... (a reserved word is no event name)
+CREATE EVENT force ON SCHEDULE EVERY 1 DAY DO SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.event
+-- ^^^^ meta.statement.create.sql - meta.event
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event.sql - meta.statement.select
+--                                            ^^^^^^^^ meta.statement.create.sql meta.event.sql meta.statement.select.sql
+--                                                    ^ - meta.statement - meta.event
+--           ^^^^^ keyword.other.sql - entity.name
+
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements
 -- ----------------------------------------------------------------------------
@@ -17235,6 +17244,27 @@ CREATE VIEW v AS VALUES ROW(1) WITH LOCAL CHECK OPTION;
 --                                              ^^^^^^ keyword.other.sql
 --                                                    ^ punctuation.terminator.statement.sql
 
+-- CREATE VIEW <view name> AS <query> (reserved words are no view names)
+CREATE VIEW force AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                   ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                           ^ - meta.statement - meta.view
+--          ^^^^^ keyword.other.sql
+--                ^^ keyword.operator.assignment.as.sql
+
+-- CREATE VIEW <schema name> . <view name> AS <query> (a reserved word is no schema name)
+CREATE VIEW range.v AS SELECT 1;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.select
+--                     ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.select.sql
+--                             ^ - meta.statement - meta.view
+--          ^^^^^ keyword.other.sql - meta.database-name
+--               ^ punctuation.accessor.dot.sql
+--                ^ entity.name.struct.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -18671,6 +18701,14 @@ DROP EVENT IF EXISTS db.e;
 --                      ^ meta.event-name.sql
 --                       ^ punctuation.terminator.statement.sql
 
+-- DROP EVENT <event name> (a reserved word is no event name)
+DROP EVENT force;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.event
+-- ^^ meta.statement.drop.sql - meta.event
+--   ^^^^^^^^^^^ meta.statement.drop.sql meta.event.sql
+--              ^ - meta.statement - meta.event
+--         ^^^^^ keyword.other.sql - meta.event-name
+
 -- ----------------------------------------------------------------------------
 -- DROP FUNCTION statements
 -- ----------------------------------------------------------------------------
@@ -19227,6 +19265,15 @@ DROP VIEW IF EXISTS v1, v2 RESTRICT;
 --                      ^^ meta.other-name.sql
 --                         ^^^^^^^^ keyword.other.sql
 --                                 ^ punctuation.terminator.statement.sql
+
+-- DROP VIEW <view name> , <view name> (reserved words are no view names)
+DROP VIEW ssl, key;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
+-- ^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                ^ - meta.statement - meta.view
+--        ^^^ keyword.other.sql - meta.other-name
+--             ^^^ keyword.other.sql - meta.other-name
 
 -- ----------------------------------------------------------------------------
 -- EXECUTE statements
