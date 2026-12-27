@@ -24793,6 +24793,320 @@ SELECT date::m, s.t::m(1) FROM a;
 --                ^ support.type.sql
 --                   ^ support.function.sql
 
+-- <statement> behind an unterminated statement: a statement verb at the beginning of a line starts it
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+ALLOCATE SQL DESCRIPTOR d1;
+-- <- meta.statement.allocate.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.allocate.sql - meta.statement.select
+--                        ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+DEALLOCATE PREPARE s1;
+-- <- meta.statement.deallocate.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^ meta.statement.deallocate.sql - meta.statement.select
+--                   ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+ALLOCATE DESCRIPTOR d1;
+-- <- meta.statement.allocate.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.allocate.sql - meta.statement.select
+--                    ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+CALL p1(1);
+-- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call.identifier - meta.statement.select
+--^^^ meta.statement.call.sql - meta.function-call.identifier - meta.statement.select
+--   ^^ meta.statement.call.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments - meta.statement.select
+--     ^^^ meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier - meta.statement.select
+--        ^ - meta.statement - meta.group - meta.function-call.arguments
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+CALL p1;
+-- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call.identifier - meta.statement.select
+--^^^ meta.statement.call.sql - meta.function-call.identifier - meta.statement.select
+--   ^^ meta.statement.call.sql meta.function-call.identifier.sql - meta.statement.select
+--     ^ - meta.statement - meta.function-call.identifier
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+CLOSE c1;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^ meta.statement.cursor.sql - meta.statement.select
+--      ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+CONNECT TO DEFAULT;
+-- <- meta.statement.connect.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^ meta.statement.connect.sql - meta.statement.select
+--                ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+DESCRIBE INPUT s1;
+-- <- meta.statement.describe.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^ meta.statement.describe.sql - meta.statement.select
+--               ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+DESCRIBE OUTPUT s1;
+-- <- meta.statement.describe.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^ meta.statement.describe.sql - meta.statement.select
+--                ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+DISCONNECT ALL;
+-- <- meta.statement.disconnect.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^ meta.statement.disconnect.sql - meta.statement.select
+--            ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+DISCONNECT CURRENT;
+-- <- meta.statement.disconnect.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql - meta.statement.select
+--                ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+DISCONNECT DEFAULT;
+-- <- meta.statement.disconnect.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^ meta.statement.disconnect.sql - meta.statement.select
+--                ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+EXECUTE s1;
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^ meta.statement.execute.sql - meta.statement.select
+--        ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+EXECUTE IMMEDIATE :s;
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.statement.select
+--                  ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+EXECUTE s1 INTO :a;
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.statement.select
+--                ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+EXECUTE s1 USING :a;
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.statement.select
+--                 ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+FREE LOCATOR :l1;
+-- <- meta.statement.free.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^ meta.statement.free.sql - meta.statement.select
+--              ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+HOLD LOCATOR :l1;
+-- <- meta.statement.hold.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^ meta.statement.hold.sql - meta.statement.select
+--              ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+GET SQL DESCRIPTOR d1 :n = COUNT;
+-- <- meta.statement.get.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql - meta.statement.select
+--                              ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+GET DESCRIPTOR d1 :n = COUNT;
+-- <- meta.statement.get.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql - meta.statement.select
+--                          ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+GET DIAGNOSTICS :n = NUMBER;
+-- <- meta.statement.get.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql - meta.statement.select
+--                         ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+OPEN c1;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^ meta.statement.cursor.sql - meta.statement.select
+--     ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+PREPARE s1 FROM 'x';
+-- <- meta.statement.prepare.sql keyword.other.verb.sql - meta.string - meta.statement.select
+--^^^^^^^^^^^^^^ meta.statement.prepare.sql - meta.string - meta.statement.select
+--              ^^^ meta.statement.prepare.sql meta.string.sql - meta.statement.select
+--                 ^ - meta.statement - meta.string
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+RELEASE SAVEPOINT s1;
+-- <- meta.statement.release.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^ meta.statement.release.sql - meta.statement.select
+--                  ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+RETURN a;
+-- <- keyword.control.flow.return.sql - meta.statement.select
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+RETURN 1;
+-- <- keyword.control.flow.return.sql - meta.statement.select
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+RETURN 'x';
+-- <- keyword.control.flow.return.sql - meta.statement - meta.string
+--^^^^^ - meta.statement - meta.string
+--     ^^^ meta.string.sql - meta.statement
+--        ^ - meta.statement - meta.string
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+SAVEPOINT s1;
+-- <- meta.statement.savepoint.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^ meta.statement.savepoint.sql - meta.statement.select
+--          ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+START TRANSACTION;
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.statement.select
+--               ^ - meta.statement - meta.block
+
+-- <statement> behind an unterminated UPDATE, DROP or CASE expression
+UPDATE t SET a = 1 WHERE b = 2
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+CLOSE c1;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.update
+--^^^^^^ meta.statement.cursor.sql - meta.statement.update
+--      ^ - meta.statement
+DROP TABLE t
+-- <- meta.statement.drop.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql
+CLOSE c1;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.drop
+--^^^^^^ meta.statement.cursor.sql - meta.statement.drop
+--      ^ - meta.statement
+SELECT CASE WHEN a THEN 1
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+CLOSE c1;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^ meta.statement.cursor.sql - meta.statement.select
+--      ^ - meta.statement
+
+-- <statement> behind an unterminated statement, indented like it
+    UPDATE t SET a = 1
+--  ^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+    CLOSE c1;
+--  ^^^^^^^^ meta.statement.cursor.sql - meta.statement.update
+--          ^ - meta.statement
+--  ^^^^^ keyword.other.verb.sql
+
+-- SELECT <name> , <name> <alias> FROM <table name> ORDER BY <name> DESC (names spelled like statement verbs)
+SELECT x,
+-- <- meta.statement.select.sql
+--^^^^^^^ meta.statement.select.sql
+close,
+-- <- meta.statement.select.sql meta.column-name.sql
+--^^^^ meta.statement.select.sql
+--^^^ meta.column-name.sql
+execute y
+-- <- meta.statement.select.sql meta.column-name.sql
+--^^^^^^^ meta.statement.select.sql
+--^^^^^ meta.column-name.sql
+FROM t ORDER BY
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+start DESC;
+-- <- meta.statement.select.sql meta.column-name.sql
+--^^^^^^^^ meta.statement.select.sql
+--        ^ - meta.statement
+
+-- CREATE TABLE <table name> ( <column definition> , ... ) (columns spelled like statement verbs)
+CREATE TABLE t (
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^ meta.statement.create.sql meta.table.sql meta.group.sql
+call int,
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+open int
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+);
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+
+-- CREATE PROCEDURE <name> () <statement> (the body begins a line, indented)
+CREATE PROCEDURE p()
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+    CALL p();
+-- <- meta.statement.create.sql meta.function.body.sql - meta.statement.call
+--^^ meta.statement.create.sql meta.function.body.sql - meta.statement.call
+--  ^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.call.sql - meta.function-call.identifier
+--       ^ meta.statement.create.sql meta.function.body.sql meta.statement.call.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--        ^^ meta.statement.create.sql meta.function.body.sql meta.statement.call.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--          ^ - meta.statement - meta.group - meta.function.body - meta.function-call.arguments
+
+-- CREATE PROCEDURE <name> () <statement> (the body is no <routine body> verb)
+CREATE PROCEDURE p()
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+START TRANSACTION;
+-- <- meta.statement.create.sql meta.function.body.sql meta.block.sql keyword.other.verb.sql - meta.statement.transaction
+--^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.statement.transaction
+--    ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.statement.transaction.sql
+--               ^ - meta.statement - meta.block - meta.function.body
+
+-- SELECT ... <name> ALLOCATE at the beginning of a line (no statement of this form)
+SELECT x,
+-- <- meta.statement.select.sql
+--^^^^^^^ meta.statement.select.sql
+allocate y
+-- <- meta.statement.select.sql meta.column-name.sql
+--^^^^^^^^ meta.statement.select.sql
+FROM t;
+-- <- meta.statement.select.sql
+--^^^^ meta.statement.select.sql
+--    ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

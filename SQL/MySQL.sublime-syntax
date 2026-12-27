@@ -6473,6 +6473,35 @@ variables:
     (?xi: else(?:if)? | if | then )
   ending_label_end: |-
     (?x: ; | {{statement_delimiter}} )
+  line_statement_begin: |-
+    (?xi: (?: analyze | optimize | repair ) \s+
+      (?: (?: local | no_write_to_binlog ) \s+ )? tables? \b
+    | (?: binlog | help ) \s+ {{single_quote}} | cache \s+ index \b
+    | call \s+ {{line_name}} \s* [(;] | clone \s+ (?: instance | local ) \b
+    | (?: close | execute | iterate | leave | open | savepoint | signal | use )
+      \s+ {{line_name}} \s* ;
+    | execute \s+ (?: immediate \b | {{line_name}} \s+ using \b )
+    | fetch \s+ (?: (?: next \s+ )? from \s+ )? {{line_name}} \s+ into \b
+    | flush \s+ (?: (?: local | no_write_to_binlog ) \s+ )? (?: binary | engine
+      | error | general | hosts | logs | privileges | relay | slow | status
+      | tables? | user_resources ) \b
+    | get \s+ (?: (?: current | stacked ) \s+ )? diagnostics \b
+    | handler \s+ {{line_name}} \s+ (?: close | open | read ) \b
+    | import \s+ table \b
+    | (?: install | uninstall ) \s+ (?: component | plugin | soname ) \b
+    | kill \s+ (?: \d | connection \b | query \b )
+    | load \s+ (?: data | index | xml ) \b
+    | prepare \s+ {{line_name}} \s+ from \b
+    | purge \s+ (?: binary | master ) \s+ logs \b
+    | replace \s+ (?: (?: delayed | low_priority ) \s+ )? into \b
+    | reset \s+ (?: binary | master | persist | replica | slave ) \b
+    | resignal \s* (?: ; | (?: set | sqlstate ) \b )
+    | signal \s+ (?: sqlstate \b | {{line_name}} \s+ set \b )
+    | start \s+ (?: group_replication | replica | slave | transaction ) \b
+    | stop \s+ (?: group_replication | replica | slave ) \b
+    | unlock \s+ (?: instance | tables ) \b
+    | xa \s+ (?: begin | commit | end | prepare | recover | rollback | start )
+      \b )
   loop_condition_keywords: (?i:while)
   loop_keywords: |-
     (?xi: do | loop | repeat )

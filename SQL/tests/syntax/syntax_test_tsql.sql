@@ -37564,6 +37564,126 @@ SELECT geometry::Point(1, 2, 0), dbo.T::m FROM t WHERE hierarchyid::GetRoot() = 
 --                                                     ^^^^^^^^^^^ support.type.sql - storage
 --                                                                  ^^^^^^^ support.function.sql
 
+-- <statement> behind an unterminated statement: a statement verb at the beginning of a line starts it
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+DEALLOCATE c1;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.select
+--           ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+DEALLOCATE GLOBAL c1;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.select
+--                  ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+DEALLOCATE @c;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^ meta.statement.cursor.sql - meta.statement.select
+--           ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+GET CONVERSATION GROUP @g FROM q;
+-- <- meta.statement.get.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.get.sql - meta.statement.select
+--                              ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+MOVE CONVERSATION @h TO @g;
+-- <- meta.statement.move.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.move.sql - meta.statement.select
+--                        ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+RECEIVE TOP (1) * FROM q;
+-- <- meta.statement.receive.sql keyword.other.verb.sql - meta.group - meta.statement.select
+--^^^^^^^^^^ meta.statement.receive.sql - meta.group - meta.statement.select
+--          ^^^ meta.statement.receive.sql meta.group.sql - meta.statement.select
+--             ^^^^^^^^^ meta.statement.receive.sql - meta.group - meta.statement.select
+--                      ^ - meta.statement
+SELECT a FROM t
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+SEND ON CONVERSATION @h;
+-- <- meta.statement.send.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.statement.select
+--                     ^ - meta.statement
+
+-- <statement> behind an unterminated UPDATE, DROP or CASE expression
+UPDATE t SET a = 1 WHERE b = 2
+-- <- meta.statement.update.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+SEND ON CONVERSATION @h;
+-- <- meta.statement.send.sql keyword.other.verb.sql - meta.statement.update
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.statement.update
+--                     ^ - meta.statement
+DROP TABLE t
+-- <- meta.statement.drop.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^ meta.statement.drop.sql meta.table.sql
+SEND ON CONVERSATION @h;
+-- <- meta.statement.send.sql keyword.other.verb.sql - meta.statement.drop
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.statement.drop
+--                     ^ - meta.statement
+SELECT CASE WHEN a THEN 1
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+SEND ON CONVERSATION @h;
+-- <- meta.statement.send.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.statement.select
+--                     ^ - meta.statement
+
+-- <statement> behind an unterminated statement, indented like it
+    UPDATE t SET a = 1
+--  ^^^^^^^^^^^^^^^^^^ meta.statement.update.sql
+    SEND ON CONVERSATION @h;
+--  ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.send.sql - meta.statement.update
+--                         ^ - meta.statement
+--  ^^^^ keyword.other.verb.sql
+
+-- SELECT <name> , <name> <alias> FROM <table name> ORDER BY <name> DESC (names spelled like statement verbs)
+SELECT x,
+-- <- meta.statement.select.sql
+--^^^^^^^ meta.statement.select.sql
+send,
+-- <- meta.statement.select.sql meta.column-name.sql
+--^^^ meta.statement.select.sql
+--^^ meta.column-name.sql
+move y
+-- <- meta.statement.select.sql meta.column-name.sql
+--^^^^ meta.statement.select.sql
+--^^ meta.column-name.sql
+FROM t ORDER BY
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+get DESC;
+-- <- meta.statement.select.sql meta.column-name.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+
+-- CREATE TABLE <table name> ( <column definition> , ... ) (columns spelled like statement verbs)
+CREATE TABLE t (
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^ meta.statement.create.sql meta.table.sql meta.group.sql
+receive int,
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+deallocate int
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql meta.column-name.sql variable.other.member.declaration.sql
+--^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+);
+-- <- meta.statement.create.sql meta.table.sql meta.group.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------

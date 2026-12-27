@@ -1350,3 +1350,5 @@ variables:
   # (APPLY BATCH ends the last statement of a batch)
   additional_statement_begin: |-
     (?xi: apply | begin | describe | use )
+  # (CQL reserves all its statement verbs)
+  line_statement_begin: (?!x)x
