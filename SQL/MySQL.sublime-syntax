@@ -326,9 +326,10 @@ contexts:
     # <policy argument> ::= <parameter name> (no data type)
     - meta_include_prototype: false
     - meta_scope: meta.function.parameters.sql meta.group.sql
+    - include: comments
     - include: group-end
     - include: reserved-words
-    - match: (?=\S)
+    - match: (?={{declaration_begin}})
       push: expect-parameter-name
 
 ###[ DDL CREATE RESOURCE GROUP STATEMENTS ]####################################
@@ -2151,7 +2152,7 @@ contexts:
       scope: keyword.other.noun.sql
       push: maybe-transaction-characteristics
     # a plain variable behind a modifier, a member behind @@SESSION.
-    - match: (?={{identifier_for_lookahead}}\s*:?=)
+    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*:?=)
       push: expect-variable-name
     - include: mysql-maybe-set-other-assignment
 
@@ -2165,7 +2166,7 @@ contexts:
     #   | { PERSIST_ONLY | @@PERSIST_ONLY. } <variable name>
     #   | [ SESSION | @@SESSION. | @@ ] <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
-    - match: (?={{identifier_for_lookahead}}\s*:?=)
+    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*:?=)
       push:
         - mysql-variable-member
         - namespace-qualified-identifier
@@ -3176,10 +3177,11 @@ contexts:
   mysql-lock-tables-list:
     # see <lock tables statement>
     - meta_include_prototype: false
+    - include: comments
     - include: comma-separators
     - include: pop-before-statement-end
     - include: reserved-words
-    - match: (?=\S)
+    - match: (?={{declaration_begin}})
       push:
         - mysql-maybe-lock-type
         - mysql-lock-table-alias
@@ -4654,11 +4656,12 @@ contexts:
   mysql-inside-current-user-in-argument-list:
     - meta_include_prototype: false
     - meta_scope: meta.function-call.arguments.sql meta.group.sql
+    - include: comments
     - include: function-call-argument-list-end
     - include: function-call-argument-separators
     - include: pop-before-statement-end
     - include: reserved-words
-    - match: (?=\S)
+    - match: (?={{declaration_begin}}|{{single_quote}})
       push: expect-role-name
 
   mysql-maybe-json-duality-object-argument-list:
@@ -4850,10 +4853,11 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/create-procedure.html
     - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: comma-separators
     - include: reserved-words
-    - match: (?=\S)
+    - match: (?={{declaration_begin}})
       push:
         - mysql-maybe-library-alias-clause
         - maybe-other-name
@@ -5480,6 +5484,15 @@ contexts:
     - include: like-double-backslash-escapes
     - include: mysql-inside-double-quoted-string
     - include: like-wildcards
+
+###[ SIMILAR PREDICATES ]######################################################
+
+  maybe-similar-string:
+    # (SIMILAR TO is no MySQL syntax: a string quoted like any other)
+    - meta_prepend: true
+    - match: '{{double_quote}}'
+      scope: punctuation.definition.string.begin.sql
+      set: mysql-inside-double-quoted-string
 
 ###[ CHARACTER SET CLAUSES ]###################################################
 

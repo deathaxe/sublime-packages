@@ -11962,6 +11962,22 @@ CREATE POLICY p ON t WITH;
 --                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- CREATE PROCEDURE statements
+-- ----------------------------------------------------------------------------
+
+-- CREATE PROCEDURE <name> ( ) BEGIN ATOMIC RETURN = <value> (invalid)
+CREATE PROCEDURE p() BEGIN ATOMIC RETURN = 1; END;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.block - meta.function.parameters - meta.function.body
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql
+--                                               ^ - meta.statement - meta.block - meta.function.body
+--                                ^^^^^^ keyword.control.flow.return.sql
+
+-- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
 

@@ -1903,14 +1903,17 @@ contexts:
     - meta_prepend: true
     - include: function-name-separators
 
+  inside-function-signature:
+    # see <aggregate signature>: *
+    - meta_prepend: true
+    - match: \*
+      scope: constant.other.wildcard.asterisk.sql
+
   function-signature-item:
     # [ <argmode> ] [ <parameter name> ] <data type> (a single word is the argument type)
     # https://www.postgresql.org/docs/current/sql-dropfunction.html
     - meta_prepend: true
-    # see <aggregate signature>: * | ... ORDER BY ...
-    - match: \*
-      scope: constant.other.wildcard.asterisk.sql
-      pop: 1
+    # see <aggregate signature>: ... ORDER BY ...
     - match: \b(?i:by|order)\b
       scope: keyword.other.sql
       pop: 1
@@ -3669,7 +3672,7 @@ contexts:
     - include: pop-before-reserved-word
     - include: comma-separators
     - include: literals-and-variables
-    - match: (?=\S)
+    - match: '{{identifier_begin}}'
       push: [column-name-meta, table-qualified-identifier]
 
 ###[ DML TABLE STATEMENTS ]####################################################
@@ -3848,7 +3851,7 @@ contexts:
     # <assignment> ::= <variable name> { := | = } <expression> ;
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
     # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
-    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:?=)
+    - match: (?={{non_reserved_begin}}(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}(?:\s*\[[^\]]*\])?\s*:?=)
       set:
         - pgsql-assignment
         - pgsql-maybe-assignment-operator

@@ -3920,6 +3920,15 @@ INDEX
 x;
 -- <- meta.statement.alter.sql meta.index.sql
 
+-- ALTER INDEX <index name> ON <table name> FOR ( <reserved word> ) (invalid)
+ALTER INDEX ix ON t FOR (THROW);
+-- <- meta.statement.alter.sql - meta.index
+--^^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql - meta.group
+--                      ^^^^^^^ meta.statement.alter.sql meta.index.sql meta.group.sql
+--                             ^ - meta.statement - meta.index - meta.group
+--                       ^^^^^ keyword.other.sql - meta.column-name
+
 -- ----------------------------------------------------------------------------
 -- ALTER LOGIN statements
 -- ----------------------------------------------------------------------------
@@ -4145,6 +4154,15 @@ FUNCTION
 --^^^^^^ meta.statement.alter.sql meta.partition-function.sql
 x;
 -- <- meta.statement.alter.sql meta.partition-function.sql
+
+-- ALTER PARTITION FUNCTION <partition function name> ( <reserved word> ) (invalid)
+ALTER PARTITION FUNCTION pf (FROM);
+-- <- meta.statement.alter.sql - meta.partition-function
+--^^^^ meta.statement.alter.sql - meta.partition-function
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.partition-function.sql - meta.group
+--                          ^^^^^^ meta.statement.alter.sql meta.partition-function.sql meta.group.sql
+--                                ^ - meta.statement - meta.partition-function - meta.group
+--                           ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER PARTITION SCHEME statements
@@ -15569,6 +15587,16 @@ FUNCTION
 --^^^^^^ meta.statement.create.sql meta.partition-function.sql
 x;
 -- <- meta.statement.create.sql meta.partition-function.sql
+
+-- CREATE PARTITION FUNCTION <partition function name> ( (incomplete) <commit statement>
+CREATE PARTITION FUNCTION f (COMMIT;
+-- <- meta.statement.create.sql - meta.partition-function
+--^^^^^ meta.statement.create.sql - meta.partition-function
+--     ^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.partition-function.sql - meta.group
+--                          ^ meta.statement.create.sql meta.partition-function.sql meta.group.sql - meta.block - meta.statement.commit
+--                           ^^^^^^ meta.block.sql meta.statement.commit.sql - meta.partition-function - meta.group - meta.statement.create
+--                                 ^ - meta.statement - meta.block
+--                           ^^^^^^ keyword.other.verb.sql - meta.filegroup-name
 
 -- ----------------------------------------------------------------------------
 -- CREATE PARTITION SCHEME statements

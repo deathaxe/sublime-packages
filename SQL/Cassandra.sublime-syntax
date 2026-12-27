@@ -442,6 +442,7 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#delete_statement
     - meta_prepend: true
     # (the selection comes before the required FROM)
+    - include: pop-before-statement-end
     - match: (?={{name_begin}})
       push: cql-delete-selection
 

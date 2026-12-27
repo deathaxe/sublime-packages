@@ -1633,7 +1633,8 @@ contexts:
     - include: equals-assignment-operators
     - include: groups
     - include: strings
-    - match: (?={{identifier_for_lookahead}})
+    - include: reserved-words
+    - match: '{{identifier_begin}}'
       push: expect-column-declaration-name
 
   tsql-maybe-index-path-type:
@@ -2293,7 +2294,9 @@ contexts:
     - include: group-end
     - include: comma-separators
     - include: literals-and-variables
+    - include: pop-before-statement-end
     - include: tsql-filegroup-names
+    - include: reserved-words
 
   tsql-partition-scheme-meta:
     - meta_include_prototype: false
@@ -9585,7 +9588,7 @@ contexts:
       set: [tsql-filegroup-name-meta, single-identifier]
 
   tsql-filegroup-names:
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push: [tsql-filegroup-name-meta, single-identifier]
 
   tsql-filegroup-name-meta:
@@ -9916,6 +9919,8 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
+  declaration_begin: |-
+    (?x: (?=@) | (?: (?=\W) | \b | \B(?=_[[:alpha:]]) ) {{identifier_begin}} )
   identifier_begin: |-
     (?x: (?= {{enclosed_identifier_start}} | {{double_quote}}
       | {{simple_identifier_start}} | {{interpolation_start}} ) )

@@ -3926,6 +3926,15 @@ DELETE "Col" FROM t WHERE k = 1;
 --           ^^^^ keyword.other.sql
 --                ^ meta.table-name.sql
 
+-- DELETE <reserved word> ... (invalid: PRIMARY ends the statement)
+DELETE PRIMARY KEY (b);
+-- <- meta.statement.delete.sql - meta.group
+--^^^^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.group
+--                 ^^^ meta.statement.delete.sql meta.group.sql
+--                    ^ - meta.statement - meta.group
+--     ^^^^^^^ keyword.other.sql
+--             ^^^ - support.function
+
 -- ----------------------------------------------------------------------------
 -- DESCRIBE statements
 -- ----------------------------------------------------------------------------

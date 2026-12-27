@@ -3544,6 +3544,17 @@ CREATE CAST (WHERE AS FROM) WITH FUNCTION f(ON);
 --                    ^^^^ keyword.other.sql
 --                                          ^^ keyword.other.sql
 
+-- CREATE CAST ( <source data type> AS <target data type> ) WITH FUNCTION <function name> (comment)
+CREATE CAST (/* c */ t1 AS t2) WITH FUNCTION f;
+-- <- meta.statement.create.sql - meta.cast
+--^^^^^ meta.statement.create.sql - meta.cast
+--     ^^^^^ meta.statement.create.sql meta.cast.sql - meta.group
+--          ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.group.sql
+--                            ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql - meta.group
+--                                            ^ - meta.statement - meta.cast
+--           ^^ punctuation.definition.comment.begin.sql
+--                   ^^ - comment
+
 -- ----------------------------------------------------------------------------
 -- CREATE CHARACTER SET statements
 -- ----------------------------------------------------------------------------
@@ -4799,6 +4810,26 @@ CREATE FUNCTION f(WHERE x int, a int FROM b int) RETURNS TABLE (WHERE c int, d i
 --                                                              ^^^^^ keyword.other.sql
 --                                                                    ^ variable.other.member.declaration.sql
 --                                                                                 ^^ keyword.other.sql
+
+-- CREATE FUNCTION <name> ( ) RETURNS TABLE ( <column name> <data type> ) <routine body> (comment)
+CREATE FUNCTION f () RETURNS TABLE (/* c */ a INT) RETURN TABLE (SELECT a FROM t);
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                   ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.group
+--                                 ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql meta.group.sql
+--                                                ^ meta.statement.create.sql meta.function.return-value.sql - meta.group - meta.function.body
+--                                                 ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.group - meta.function.return-value
+--                                                              ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--                                                               ^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.group.sql meta.statement.select.sql
+--                                                                              ^ meta.statement.create.sql meta.function.body.sql meta.group.sql - meta.statement.select
+--                                                                               ^ - meta.statement - meta.group - meta.function.body
+--                                  ^^ punctuation.definition.comment.begin.sql
+--                                            ^^^ storage.type.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
@@ -11537,6 +11568,17 @@ DECLARE a TIMESTAMP WITH TIME ZONE DEFAULT NULL;
 --                                         ^^^^ constant.language.null.sql
 --                                             ^ punctuation.terminator.statement.sql
 
+-- DECLARE <cursor name> CURSOR ( <parameter> ) FOR <query expression> (comment)
+DECLARE c CURSOR (/* c */ a INT) FOR SELECT a FROM t;
+-- <- meta.statement.declare.sql - meta.group
+--^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.group
+--               ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.group.sql
+--                              ^^^^^ meta.statement.declare.sql - meta.group - meta.statement.select
+--                                   ^^^^^^^^^^^^^^^ meta.statement.declare.sql meta.statement.select.sql
+--                                                  ^ - meta.statement
+--                ^^ punctuation.definition.comment.begin.sql
+--                          ^^^ storage.type.sql
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------
@@ -12106,6 +12148,18 @@ DROP FUNCTION f(WHERE, int);
 --                         ^ - meta.statement - meta.group - meta.function.parameters
 --              ^^^^^ keyword.other.sql
 --                     ^^^ storage.type.sql
+
+-- DROP FUNCTION <routine name> ( <number> ) (invalid: a number is no data type)
+DROP FUNCTION f (0x1F);
+-- <- meta.statement.drop.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.drop.sql meta.function.identifier.sql
+--             ^ meta.statement.drop.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--              ^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql
+--                    ^ - meta.statement - meta.group - meta.function.parameters
+--               ^^^^ - storage.type - support.type
+--                   ^ punctuation.section.group.end.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP METHOD statements
@@ -25345,6 +25399,43 @@ SELECT 1;
 --^^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
 
+-- SELECT * FROM GRAPH_TABLE ( <graph name> MATCH ( <reserved word> ) <edge pattern> ) (invalid)
+SELECT * FROM GRAPH_TABLE (g MATCH (FROM) -[ORDER]-> (b) COLUMNS (a));
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                        ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier - meta.graph.vertex
+--                                 ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                       ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex - meta.graph.edge
+--                                        ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.edge.sql
+--                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.edge - meta.graph.vertex
+--                                                   ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.graph.vertex.sql
+--                                                      ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.graph.vertex - meta.group meta.group
+--                                                               ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql
+--                                                                  ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                   ^ - meta.statement - meta.group - meta.function-call.arguments
+--                                  ^^^^ keyword.other.sql
+--                                          ^^^^^ keyword.other.sql
+
+-- MATCH_RECOGNIZE ( PATTERN ( <row pattern variable name> <reserved word> ) ) (invalid)
+SELECT * FROM t MATCH_RECOGNIZE (PATTERN (a GROUP));
+-- <- meta.statement.select.sql - meta.group.match-recognize
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group.match-recognize
+--                              ^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql - meta.group.row-pattern
+--                                       ^^^^^^^^^ meta.statement.select.sql meta.group.match-recognize.sql meta.group.row-pattern.sql
+--                                                ^ meta.statement.select.sql meta.group.match-recognize.sql - meta.group.row-pattern
+--                                                 ^ - meta.statement - meta.group.match-recognize
+--                                          ^^^^^ keyword.other.sql
+
+-- <value> IS OF ( ONLY <type name> <reserved word> ) (invalid)
+SELECT * FROM t WHERE p IS OF (ONLY s ORDER);
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                            ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                          ^ - meta.statement - meta.group
+--                             ^^^^ storage.modifier.sql
+--                                    ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -25717,6 +25808,15 @@ SET NO COLLATION FOR cs ;
 --     ^^^^^^^^^ variable.parameter.sql
 --               ^^^ keyword.other.sql
 --                   ^^ meta.other-name.sql
+
+-- SET <reserved word> = <value> (invalid)
+SET FETCH = 'x';
+-- <- meta.statement.set.sql - meta.string
+--^^^^^^^^^^ meta.statement.set.sql - meta.string
+--          ^^^ meta.statement.set.sql meta.string.sql
+--             ^ - meta.statement - meta.string
+--  ^^^^^ keyword.other.sql
+--        ^ keyword.operator.assignment.sql
 
 -- ----------------------------------------------------------------------------
 -- START statements

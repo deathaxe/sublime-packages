@@ -1609,11 +1609,12 @@ contexts:
     - meta_include_prototype: false
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
     - include: reserved-words
-    - match: (?=\S)
+    - match: (?={{declaration_begin}})
       push: function-signature-item
 
   function-signature-item:
@@ -2719,7 +2720,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#assignment-statement
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#singleton-variable-assignment
     # https://jakewheat.github.io/sql-overview/sql-2011-psm-grammar.html#multiple-variable-assignment
-    - match: (?=(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}\s*:?=(?!=))
+    - match: (?={{non_reserved_begin}}(?:{{simple_identifier}}\s*\.\s*)*{{simple_identifier}}\s*:?=(?!=))
       push: expect-variable-name
     - match: ':?=(?!=)'
       scope: keyword.operator.assignment.sql
@@ -4664,7 +4665,7 @@ contexts:
     - include: maybe-for-keyword
 
   variable-declarations:
-    - match: (?=\S)
+    - match: (?={{declaration_begin}})
       push:
         - variable-declaration-type
         - maybe-variable-declaration-separator
@@ -4734,11 +4735,12 @@ contexts:
   inside-cursor-parameter-list:
     - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
     - include: reserved-words
-    - match: (?=\S)
+    - match: (?={{declaration_begin}})
       push:
         - maybe-type-modifier
         - expect-type
@@ -5372,7 +5374,7 @@ contexts:
     # <static method invocation> ::= <user-defined type name> :: <method name>
     #   [ <SQL argument list> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#static-method-invocation
-    - match: (?={{identifier_for_lookahead}}\s*::)
+    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*::)
       push:
         - inside-static-method-invocation
         - user-defined-type-name-meta
@@ -5383,7 +5385,7 @@ contexts:
     # see <static method invocation>
     # (in place of a qualified name: in expressions, this lookahead would be tried at
     # every token)
-    - match: (?={{identifier_for_lookahead}}\s*::)
+    - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*::)
       set:
         - inside-static-method-invocation
         - user-defined-type-name-meta
@@ -7058,10 +7060,11 @@ contexts:
   inside-table-function-column-list:
     - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: comma-separators
     - include: reserved-words
-    - match: (?=\S)
+    - match: (?={{declaration_begin}})
       push:
         - maybe-type-modifier
         - expect-type
@@ -7136,6 +7139,7 @@ contexts:
     - meta_include_prototype: false
     - clear_scopes: 1
     - meta_scope: meta.function.parameters.sql meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: comma-separators
@@ -7144,7 +7148,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-type
     - include: reserved-words
-    - match: (?=\S)
+    - match: (?={{declaration_begin}})
       push:
         - maybe-default-value
         - maybe-result-keyword
@@ -7352,6 +7356,7 @@ contexts:
       push: maybe-graph-label-expression
     - include: graph-pattern-where-clauses
     - include: graph-variables
+    - include: reserved-words
 
   graph-pattern-where-clauses:
     # <graph pattern where clause>, <element pattern where clause> ::= WHERE <search condition>
@@ -7430,7 +7435,7 @@ contexts:
     - include: graph-variables
 
   graph-variables:
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push: [graph-variable-meta, single-identifier]
 
   graph-variable-meta:
@@ -7771,6 +7776,7 @@ contexts:
     - match: \b(?i:permute)\b
       scope: support.function.sql
     - include: row-pattern-variables
+    - include: reserved-words
     - include: comma-separators
 
   maybe-row-pattern-variable-list:
@@ -7788,7 +7794,7 @@ contexts:
 
   row-pattern-variables:
     # <row pattern variable name> ::= <identifier>
-    - match: '{{identifier_begin}}'
+    - match: '{{name_begin}}'
       push: [row-pattern-variable-meta, single-identifier]
 
   row-pattern-variable-meta:
@@ -8058,9 +8064,9 @@ contexts:
     - include: comma-separators
     - match: \b(?i:only)\b
       scope: storage.modifier.sql
-      push: expect-user-defined-type-name
-    - match: (?=\S)
-      push: expect-user-defined-type-name
+    - include: reserved-words
+    - match: '{{identifier_begin}}'
+      push: [user-defined-type-name-meta, schema-qualified-identifier]
 
 ###[ LIKE PREDICATES ]#########################################################
 
@@ -9122,6 +9128,7 @@ contexts:
   inside-cast-data-type-list:
     - meta_include_prototype: false
     - meta_scope: meta.group.sql
+    - include: comments
     - include: group-end
     - include: pop-before-statement-end
     - include: assignment-as-operators
@@ -9839,7 +9846,7 @@ contexts:
     - include: pop-before-terminator
 
   expect-types:
-    - match: (?=\S)
+    - match: (?={{declaration_begin}})
       push: expect-type
 
   expect-type:
@@ -12131,6 +12138,8 @@ variables:
 
 ###[ IDENTIFIERS ]#############################################################
 
+  # the begin of a declaration: a name, a type or a variable
+  declaration_begin: '(?:(?=\W)|\b|\B(?=_[[:alpha:]])){{identifier_begin}}'
   identifier_begin: |-
     (?x: (?= {{double_quote}} | {{simple_identifier_start}}
       | {{interpolation_start}} ) )

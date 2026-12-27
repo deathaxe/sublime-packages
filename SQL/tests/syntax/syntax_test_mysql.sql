@@ -2632,6 +2632,18 @@ ALTER PROCEDURE p USING (lib1 SELECT, lib2 AS FROM, WHERE);
 --                                            ^^^^ keyword.other.sql
 --                                                  ^^^^^ keyword.other.sql - meta.other-name
 
+-- ALTER PROCEDURE <name> USING ( <library reference> ) (comment)
+ALTER PROCEDURE p USING (/* c */ lib1);
+-- <- meta.statement.alter.sql - meta.function
+-- ^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier
+--                      ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.function.sql meta.group.sql
+--                                    ^ - meta.statement - meta.function - meta.group
+--                       ^^ punctuation.definition.comment.begin.sql
+--                               ^^^^ meta.other-name.sql - comment
+
 -- ----------------------------------------------------------------------------
 -- ALTER PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -9587,6 +9599,18 @@ CREATE MASKING POLICY p(WHERE) RETURNS 'a';
 --                                     ^^^ meta.statement.create.sql meta.policy.sql meta.string.sql
 --                                        ^ - meta.statement - meta.policy - meta.string
 --                      ^^^^^ keyword.other.sql
+
+-- CREATE MASKING POLICY <policy name> ( <column> ) <masking expression> (comment)
+CREATE MASKING POLICY p(/* c */ a) RETURNS 'a';
+-- <- meta.statement.create.sql - meta.policy
+-- ^^^^ meta.statement.create.sql - meta.policy
+--     ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.group - meta.function.parameters
+--                     ^^^^^^^^^^^ meta.statement.create.sql meta.policy.sql meta.function.parameters.sql meta.group.sql
+--                                ^^^^^^^^^ meta.statement.create.sql meta.policy.sql - meta.group - meta.string - meta.function.parameters
+--                                         ^^^ meta.statement.create.sql meta.policy.sql meta.string.sql
+--                                            ^ - meta.statement - meta.policy - meta.string
+--                      ^^ punctuation.definition.comment.begin.sql
+--                              ^ - comment
 
 -- ----------------------------------------------------------------------------
 -- CREATE MEMBER statements
@@ -29975,6 +29999,14 @@ SELECT x FROM t AS force, u ssl WHERE x = 1;
 --                          ^^^ keyword.other.sql - meta.table-name
 --                              ^^^^^ keyword.other.sql
 
+-- <predicate> SIMILAR <character string literal> (SIMILAR TO is no MySQL syntax)
+SELECT a FROM t WHERE b SIMILAR "x";
+-- <- meta.statement.select.sql - meta.string
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.string
+--                              ^^^ meta.statement.select.sql meta.string.sql
+--                                 ^ - meta.statement - meta.string
+--                               ^ string.quoted.double.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -30839,6 +30871,27 @@ SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 --                        ^^^^^ variable.parameter.sql
 --                              ^^^^^^^^^^^^ constant.language.transaction.sql
 --                                          ^ punctuation.terminator.statement.sql
+
+-- SET <reserved word> = <value> (invalid)
+SET ON = 1;
+-- <- meta.statement.set.sql
+-- ^^^^^^^ meta.statement.set.sql
+--        ^ - meta.statement
+--  ^^ keyword.other.sql
+
+-- SET <variable name> . <reserved word> = <value> (invalid)
+SET NEW. WINDOW = 1;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                 ^ - meta.statement
+--       ^^^^^^ keyword.other.sql
+
+-- SET GLOBAL <component name> . <reserved word> = <value> (invalid)
+SET GLOBAL hot_cache. ON = 2;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                          ^ - meta.statement
+--                    ^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- SHOW statements
