@@ -15186,6 +15186,22 @@ CREATE TABLE t (a int REFERENCES u (verbose, b), PRIMARY KEY (verbose));
 --                                           ^ meta.column-name.sql
 --                                                            ^^^^^^^ keyword.other.sql
 
+-- <exact numeric type> ::= NUMERIC ( <precision> , <scale> ) , a scale may be negative
+CREATE TABLE t (a numeric(10, -2), b int);
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--                       ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.parens.sql
+--                               ^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.parens
+--                                       ^ - meta.statement - meta.table - meta.group
+--                ^^^^^^^ storage.type.sql - support.type
+--                       ^ punctuation.definition.parens.begin.sql
+--                        ^^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                             ^ meta.number.integer.decimal.sql constant.numeric.value.sql
+--                              ^ punctuation.definition.parens.end.sql
+--                                 ^ meta.column-name.sql variable.other.member.declaration.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
