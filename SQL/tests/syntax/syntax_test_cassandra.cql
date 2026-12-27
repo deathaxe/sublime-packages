@@ -3872,6 +3872,39 @@ FROM t WHERE a = 1;
 --               ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                ^ punctuation.terminator.statement.sql
 
+-- DELETE <simple selection> (FROM missing, ends at the terminator)
+DELETE c;
+-- <- meta.statement.delete.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.delete.sql
+--      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+--      ^ punctuation.terminator.statement.sql
+
+-- DELETE <simple selection> (FROM missing, ends at the next statement)
+DELETE c
+-- <- meta.statement.delete.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.delete.sql
+--^^^^ keyword.other.verb.sql
+--     ^ meta.column-name.sql
+SELECT a FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.statement.delete
+--^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.delete
+--             ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- DELETE <quoted column name> FROM <table name> WHERE <where clause>
+DELETE "Col" FROM t WHERE k = 1;
+-- <- meta.statement.delete.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                             ^ - meta.statement
+--     ^ meta.column-name.sql punctuation.definition.identifier.begin.sql
+--      ^^^ meta.column-name.sql
+--         ^ meta.column-name.sql punctuation.definition.identifier.end.sql
+--           ^^^^ keyword.other.sql
+--                ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- DESCRIBE statements
 -- ----------------------------------------------------------------------------

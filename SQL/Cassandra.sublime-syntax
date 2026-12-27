@@ -440,14 +440,14 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#delete_statement
     - meta_prepend: true
     # (the selection comes before the required FROM)
-    - match: (?=\b(?!(?i:from)\b)\w)
+    - match: (?={{name_begin}})
       push: cql-delete-selection
 
   cql-delete-selection:
     # see <delete statement>: [ <simple selection> [ , <simple selection> ... ] ] FROM
-    # (it ends at FROM only)
     - match: (?=\b(?i:from)\b)
       pop: 1
+    - include: pop-before-statement-end
     - include: expressions
 
 ###[ DML INSERT STATEMENTS ]###################################################

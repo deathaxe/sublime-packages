@@ -93,7 +93,7 @@ DELETE {t};
 -- <- meta.statement.delete.sql
 --^^^^^^^^ meta.statement.delete.sql
 --        ^ - meta.statement
---     ^^^ meta.table-name.sql constant.other.placeholder.test
+--     ^^^ constant.other.placeholder.test - meta.table-name
 
 -- comments before FROM and the target of DELETE
 DELETE /* c */ FROM /* d */ {t};
@@ -111,7 +111,16 @@ DELETE /* c */ {t};
 --^^^^^^^^^^^^^^^^ meta.statement.delete.sql
 --                ^ - meta.statement
 --     ^^^^^^^ comment.block.sql
---             ^^^ meta.table-name.sql constant.other.placeholder.test
+--             ^^^ constant.other.placeholder.test - meta.table-name
+
+-- DELETE <placeholder> FROM <placeholder>
+DELETE {c} FROM {t};
+-- <- meta.statement.delete.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.delete.sql
+--                 ^ - meta.statement
+--     ^^^ constant.other.placeholder.test - meta.table-name
+--         ^^^^ keyword.other.sql
+--              ^^^ meta.table-name.sql constant.other.placeholder.test
 
 -- comments on their own lines of DELETE
 DELETE
