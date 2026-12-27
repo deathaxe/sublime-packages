@@ -14363,6 +14363,19 @@ CREATE METHOD m ( ) FOR p ;
 --                 ^^^^^^^^ - meta.statement - meta.function-call - meta.group
 --     ^^^^^^ - keyword.other
 
+-- CREATE FUNCTION <function name> ( <parameter name without @> <data type> )
+--   (incomplete: the @ of the parameter is missing)
+CREATE FUNCTION f (a int);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                       ^ - meta.statement - meta.group - meta.function
+--                 ^ variable.parameter.sql
+--                   ^^^ storage.type.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE GROUP statements
 -- ----------------------------------------------------------------------------

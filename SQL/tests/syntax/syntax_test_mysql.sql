@@ -1533,6 +1533,17 @@ SELECT {d '2020-01-01'}, {ts'2020-01-01 10:00:00'} x, {fn NOW()} FROM t;
 --                                                     ^^ keyword.other.sql - meta.column-name
 --                                                               ^^^^ keyword.other.sql
 
+-- <odbc escape> ::= { <identifier> <expression> } (a CASE expression without END)
+SELECT {x CASE a} FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.braces
+-- ^^^^ meta.statement.select.sql - meta.braces
+--     ^^^^^^^^^^ meta.statement.select.sql meta.braces.mysql
+--               ^^^^^^^ meta.statement.select.sql - meta.braces
+--                      ^ - meta.statement
+--              ^ punctuation.section.braces.end.sql
+--                ^^^^ keyword.other.sql
+--                     ^ meta.table-name.sql
+
 -- <odbc escape> in a <search condition> (incomplete escapes end with the statement)
 SELECT a FROM t WHERE b = {t '10:00'} AND c = {x 1;
 -- <- meta.statement.select.sql - meta.braces
