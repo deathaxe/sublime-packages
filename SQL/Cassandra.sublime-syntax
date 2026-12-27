@@ -443,7 +443,7 @@ contexts:
     - meta_prepend: true
     # (the selection comes before the required FROM)
     - include: pop-before-statement-end
-    - match: (?={{name_begin}})
+    - match: '{{name_begin}}'
       push: cql-delete-selection
 
   cql-delete-selection:

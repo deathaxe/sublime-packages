@@ -329,7 +329,7 @@ contexts:
     - include: comments
     - include: group-end
     - include: reserved-words
-    - match: (?={{declaration_begin}})
+    - match: '{{declaration_begin}}'
       push: expect-parameter-name
 
 ###[ DDL CREATE RESOURCE GROUP STATEMENTS ]####################################
@@ -554,7 +554,7 @@ contexts:
 
   mysql-inside-create-table-query-group:
     - meta_scope: meta.group.sql
-    - match: (?=\b{{subquery_begin}}\b|\()
+    - match: '{{query_or_group_begin}}'
       set:
         - maybe-query-tail
         - inside-group
@@ -3180,7 +3180,7 @@ contexts:
     - include: comma-separators
     - include: pop-before-statement-end
     - include: reserved-words
-    - match: (?={{declaration_begin}})
+    - match: '{{declaration_begin}}'
       push:
         - mysql-maybe-lock-type
         - mysql-lock-table-alias
@@ -4856,7 +4856,7 @@ contexts:
     - include: group-end
     - include: comma-separators
     - include: reserved-words
-    - match: (?={{declaration_begin}})
+    - match: '{{declaration_begin}}'
       push:
         - mysql-maybe-library-alias-clause
         - maybe-other-name

@@ -865,7 +865,7 @@ contexts:
     # <as subquery clause> ::=
     #   [ ( <column name list> ) ] AS <query expression group> <with or without data>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#as-subquery-clause
-    - match: (?=\(|\b{{subquery_begin}}\b)
+    - match: '{{query_or_group_begin}}'
       set:
         - maybe-create-query-option-list
         - maybe-dml-statement
@@ -1614,7 +1614,7 @@ contexts:
     - include: pop-before-statement-end
     - include: comma-separators
     - include: reserved-words
-    - match: (?={{declaration_begin}})
+    - match: '{{declaration_begin}}'
       push: function-signature-item
 
   function-signature-item:
@@ -2509,7 +2509,7 @@ contexts:
   inside-insert-column-group-start:
     # the first token tells which one it is
     - meta_scope: meta.group.sql
-    - match: (?=\b{{subquery_begin}}\b|\()
+    - match: '{{query_or_group_begin}}'
       set:
         - inside-group
         - maybe-dml-statement
@@ -3776,7 +3776,7 @@ contexts:
     # (no <query name>; add no option words of single statements)
     - match: (?=\b(?:(?i:cube|rollup|ties)|{{reserved}})\b)
       pop: 1
-    - match: (?={{identifier_begin}})
+    - match: '{{identifier_begin}}'
       set:
         - with-list-element
         - maybe-column-name-list
@@ -4664,7 +4664,7 @@ contexts:
     - include: maybe-for-keyword
 
   variable-declarations:
-    - match: (?={{declaration_begin}})
+    - match: '{{declaration_begin}}'
       push:
         - variable-declaration-type
         - maybe-variable-declaration-separator
@@ -4739,7 +4739,7 @@ contexts:
     - include: pop-before-statement-end
     - include: comma-separators
     - include: reserved-words
-    - match: (?={{declaration_begin}})
+    - match: '{{declaration_begin}}'
       push:
         - maybe-type-modifier
         - expect-type
@@ -7063,7 +7063,7 @@ contexts:
     - include: group-end
     - include: comma-separators
     - include: reserved-words
-    - match: (?={{declaration_begin}})
+    - match: '{{declaration_begin}}'
       push:
         - maybe-type-modifier
         - expect-type
@@ -7147,7 +7147,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-type
     - include: reserved-words
-    - match: (?={{declaration_begin}})
+    - match: '{{declaration_begin}}'
       push:
         - maybe-default-value
         - maybe-result-keyword
@@ -9845,7 +9845,7 @@ contexts:
     - include: pop-before-terminator
 
   expect-types:
-    - match: (?={{declaration_begin}})
+    - match: '{{declaration_begin}}'
       push: expect-type
 
   expect-type:
@@ -12329,6 +12329,9 @@ variables:
   # <window partition clause>, <window order clause>, <row pattern recognition clause>
   partition_or_order_keywords: |-
     (?xi: order | partition )
+  # a query or a bracket, which may hold one
+  query_or_group_begin: |-
+    (?x: (?= \( | \b{{subquery_begin}}\b ) )
   # see maybe-query-tail
   query_tail_begin: |-
     (?xi: except | fetch | intersect | limit | offset | order | union )

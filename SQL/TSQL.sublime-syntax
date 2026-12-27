@@ -6090,7 +6090,7 @@ contexts:
     # (ADD and DROP start <column option>s)
     - match: (?=\b(?i:add|drop)\b)
       pop: 1
-    - match: (?={{name_begin}})
+    - match: '{{name_begin}}'
       set: expect-type
 
   inside-alter-table-drop-action:
@@ -8320,7 +8320,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: tsql-replication-modifier
-    - match: (?={{name_begin}})
+    - match: '{{name_begin}}'
       set: expect-column-name
     - include: else-pop
 
@@ -8995,7 +8995,7 @@ contexts:
     - include: pop-before-statement-end
     - include: pop-before-as
     - include: tsql-pop-before-options-end
-    - match: (?={{simple_identifier_begin}})
+    - match: '{{simple_identifier_begin}}'
       set: [tsql-option-value-meta, inside-unquoted-identifier-part]
     - include: else-pop
 
