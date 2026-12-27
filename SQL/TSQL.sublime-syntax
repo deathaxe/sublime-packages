@@ -10073,7 +10073,8 @@ variables:
     | reconfigure | restore | return | revert | save | setuser | shutdown
     | throw | updatetext | use | waitfor | while | writetext )
   line_statement_begin: |-
-    (?xi: deallocate \s+ (?: global \s+ )? @?{{line_name}} \s* ;
+    (?xi: deallocate \s+ (?: global \s+ )? @?{{line_name}} \s*
+      {{statement_terminator}}
     | (?: get | move ) \s+ conversation \b | receive \s+ top \b
     | send \s+ on \s+ conversation \b )
   # words which are no names (the reserved keywords)

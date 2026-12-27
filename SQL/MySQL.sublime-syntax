@@ -6472,9 +6472,10 @@ variables:
     (?xi: (?: analyze | optimize | repair ) \s+
       (?: (?: local | no_write_to_binlog ) \s+ )? tables? \b
     | (?: binlog | help ) \s+ {{single_quote}} | cache \s+ index \b
-    | call \s+ {{line_name}} \s* [(;] | clone \s+ (?: instance | local ) \b
+    | call \s+ {{line_name}} \s* (?: \( | {{statement_terminator}} )
+    | clone \s+ (?: instance | local ) \b
     | (?: close | execute | iterate | leave | open | savepoint | signal | use )
-      \s+ {{line_name}} \s* ;
+      \s+ {{line_name}} \s* {{statement_terminator}}
     | execute \s+ (?: immediate \b | {{line_name}} \s+ using \b )
     | fetch \s+ (?: (?: next \s+ )? from \s+ )? {{line_name}} \s+ into \b
     | flush \s+ (?: (?: local | no_write_to_binlog ) \s+ )? (?: binary | engine
@@ -6490,7 +6491,7 @@ variables:
     | purge \s+ (?: binary | master ) \s+ logs \b
     | replace \s+ (?: (?: delayed | low_priority ) \s+ )? into \b
     | reset \s+ (?: binary | master | persist | replica | slave ) \b
-    | resignal \s* (?: ; | (?: set | sqlstate ) \b )
+    | resignal \s* (?: {{statement_terminator}} | (?: set | sqlstate ) \b )
     | signal \s+ (?: sqlstate \b | {{line_name}} \s+ set \b )
     | start \s+ (?: group_replication | replica | slave | transaction ) \b
     | stop \s+ (?: group_replication | replica | slave ) \b

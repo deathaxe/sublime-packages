@@ -7282,10 +7282,11 @@ variables:
   conditional_keywords: |-
     (?xi: els(?: e | eif | if ) | if | then )
   line_statement_begin: |-
-    (?xi: (?: analy[sz]e | close | cluster | deallocate | execute | fetch
-      | listen | lock | notify | release | reset | savepoint | show | unlisten
-      | vacuum ) \s+ {{line_name}} \s* ;
-    | (?: analy[sz]e | checkpoint | cluster | repack | vacuum ) \s* ;
+    (?xi: (?: analy[sz]e | checkpoint | cluster | repack | vacuum ) \s*
+      {{statement_terminator}}
+    | (?: analy[sz]e | close | cluster | deallocate | execute | fetch | listen
+      | lock | notify | release | reset | savepoint | show | unlisten
+      | vacuum ) \s+ {{line_name}} \s* {{statement_terminator}}
     | (?: call | execute ) \s+ {{line_name}} \s* \(
     | comment \s+ on \s+ \w+ \s+ (?: \w | {{double_quote}} )
     | copy \s+ {{line_name}} \s+ (?: from | to ) \s+
@@ -7295,7 +7296,7 @@ variables:
       | (?: analy[sz]e | delete | insert | select | update | verbose | with )
         \b )
     | (?: fetch | move ) \s+ (?: \w+ \s+ ){0,2} (?: from | in ) \s+
-      {{line_name}} \s* ;
+      {{line_name}} \s* {{statement_terminator}}
     | import \s+ foreign \b | load \s+ {{single_quote}} | lock \s+ table \b
     | prepare \s+ {{line_name}} \s* (?: \( [^)]* \) \s* )? as \b
     | reassign \s+ owned \b | refresh \s+ materialized \b

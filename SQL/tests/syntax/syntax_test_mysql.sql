@@ -18163,6 +18163,63 @@ CREATE PROCEDURE q() lbl2: BEGIN END lbl2$$
 --                                       ^^ - meta.statement - meta.function.body
 --                                   ^^^^ meta.label-name.sql
 --                                       ^^ punctuation.terminator.mysql
+-- <create procedure statement> ; SELECT (single statement bodies end at custom delimiters)
+CREATE PROCEDURE r() SELECT 1//
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.statement.select - meta.function.parameters - meta.function.body
+--                   ^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.statement.select.sql
+--                           ^^ - meta.statement - meta.function
+--                           ^^ punctuation.terminator.mysql
+SELECT 3//
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql - meta.function
+--      ^^ - meta.statement - meta.function
+CREATE TRIGGER t BEFORE INSERT ON u FOR EACH ROW SET a = 1$$
+-- <- meta.statement.create.sql - meta.trigger
+-- ^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.statement.set
+--                                               ^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.set.sql
+--                                                        ^^ - meta.statement - meta.trigger
+SELECT 4$$
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql - meta.trigger
+--      ^^ - meta.statement - meta.trigger
+CREATE EVENT e ON SCHEDULE EVERY 1 DAY DO DELETE FROM u//
+-- <- meta.statement.create.sql - meta.event
+-- ^^^^ meta.statement.create.sql - meta.event
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.event.sql - meta.statement.delete
+--                                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.event.sql meta.statement.delete.sql
+--                                                     ^^ - meta.statement - meta.event
+SELECT 5//
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql - meta.event
+--      ^^ - meta.statement - meta.event
+SELECT a
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+close c1$$
+-- <- meta.statement.cursor.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.cursor.sql - meta.statement.select
+--      ^^ - meta.statement
+--    ^^ meta.cursor-name.sql
+SELECT a
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+call p//
+-- <- meta.statement.call.sql keyword.other.verb.sql - meta.function-call.identifier - meta.statement.select
+-- ^^ meta.statement.call.sql - meta.function-call.identifier - meta.statement.select
+--   ^ meta.statement.call.sql meta.function-call.identifier.sql - meta.statement.select
+--    ^^ - meta.statement - meta.function-call.identifier
+--   ^ support.function.sql
+SELECT a
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+resignal//
+-- <- keyword.control.flow.signal.sql - meta.statement.select
 DELIMITER ;
 -- <- meta.statement.delimiter.sql keyword.other.verb.sql
 -- ^^^^^^^^ meta.statement.delimiter.sql

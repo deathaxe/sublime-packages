@@ -12374,15 +12374,16 @@ variables:
   line_statement_begin: |-
     (?xi: (?: allocate | deallocate ) \s+
       (?: descriptor | prepare | sql \s+ descriptor ) \b
-    | call \s+ {{line_name}} \s* [(;]
+    | call \s+ {{line_name}} \s* (?: \( | {{statement_terminator}} )
     | (?: close | disconnect | execute | open | savepoint ) \s+ {{line_name}}
-      \s* ;
+      \s* {{statement_terminator}}
     | connect \s+ to \b | describe \s+ (?: input | output ) \b
     | execute \s+ (?: immediate \b | {{line_name}} \s+ (?: into | using ) \b )
     | (?: free | hold ) \s+ locator \b
     | get \s+ (?: descriptor | diagnostics | sql \s+ descriptor ) \b
     | prepare \s+ {{line_name}} \s+ from \b | release \s+ savepoint \b
-    | return \s+ (?: \d | {{single_quote}} | {{line_name}} \s* ; )
+    | return \s+
+      (?: \d | {{single_quote}} | {{line_name}} \s* {{statement_terminator}} )
     | start \s+ transaction \b )
   # words which are no names behind AS
   never_labels: '{{never_names}}'
@@ -12506,7 +12507,8 @@ variables:
     | while )
   # a single statement routine body ends with the statement or before the next DDL statement
   routine_statement_end: |-
-    (?xi: ; | \b (?: {{schema_statement_begin}} | rename ) \b )
+    (?xi: {{statement_terminator}}
+    | \b (?: {{schema_statement_begin}} | rename ) \b )
   # SPECIFIC, [ INSTANCE | STATIC | CONSTRUCTOR ] METHOD (see <specific routine designator>):
   # ISO SQL only, opt-in (AnsiSQL)
   routine_type_modifiers: (?!x)x
