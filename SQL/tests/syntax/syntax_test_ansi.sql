@@ -25341,6 +25341,15 @@ FROM t;
 --^^^^ meta.statement.select.sql
 --    ^ - meta.statement
 
+-- SELECT ... <name> RETURN at the beginning of a line (no statement of this form)
+SELECT x FROM t WHERE
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+return = 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^ meta.statement.select.sql
+--        ^ - meta.statement
+
 -- SELECT <value expression> [ AS ] <column name> (reserved words are no column names)
 SELECT a AS check, b primary, both FROM t;
 -- <- meta.statement.select.sql keyword.other.verb.sql
