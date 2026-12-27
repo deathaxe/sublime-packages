@@ -9917,7 +9917,7 @@ variables:
 ###[ IDENTIFIERS ]#############################################################
 
   declaration_begin: |-
-    (?x: (?=@) | (?: (?=\W) | \b | \B(?=_[[:alpha:]]) ) {{identifier_begin}} )
+    (?x: (?=@) | {{token_begin}} {{identifier_begin}} )
   identifier_begin: |-
     (?x: (?= {{enclosed_identifier_start}} | {{double_quote}}
       | {{simple_identifier_start}} | {{interpolation_start}} ) )
