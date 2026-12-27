@@ -10175,6 +10175,14 @@ ROLLBACK;
 --^^^^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.merge
 --      ^ - meta.statement - meta.block
 
+-- COMMIT TRAN <enable trigger statement> (no terminator, no transaction name)
+COMMIT TRAN ENABLE TRIGGER t ON u;
+-- <- meta.block.sql meta.statement.commit.sql - meta.statement.enable
+--^^^^^^^^^^ meta.block.sql meta.statement.commit.sql - meta.statement.enable
+--          ^^^^^^^^^^^^^^^^^^^^^ meta.statement.enable.sql - meta.block - meta.statement.commit
+--                               ^ - meta.statement
+--          ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
 -- ----------------------------------------------------------------------------

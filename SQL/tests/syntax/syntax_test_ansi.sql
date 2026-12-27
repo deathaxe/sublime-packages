@@ -10762,6 +10762,17 @@ CREATE TRIGGER tr AFTER DELETE ON t REFERENCING OLD TABLE ot FOR EACH STATEMENT 
 --                                                                                          ^ meta.table-name.sql
 --                                                                                           ^ punctuation.terminator.statement.sql
 
+-- CREATE TRIGGER <trigger name> ... WHEN ( <search condition> <statement> (the group ends before a reserved word)
+CREATE TRIGGER t AFTER UPDATE ON u FOR EACH ROW WHEN (a UPDATE b SET c = 1;
+-- <- meta.statement.create.sql - meta.trigger
+--^^^^^ meta.statement.create.sql - meta.trigger
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql - meta.group
+--                                                   ^^^ meta.statement.create.sql meta.trigger.sql meta.group.sql - meta.statement.update
+--                                                      ^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.trigger.sql meta.statement.update.sql - meta.group
+--                                                                        ^ - meta.statement - meta.trigger
+--                                                      ^^^^^^ keyword.other.verb.sql
+--                                                             ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TYPE statements
 -- ----------------------------------------------------------------------------
@@ -11579,6 +11590,21 @@ DECLARE c CURSOR (/* c */ a INT) FOR SELECT a FROM t;
 --                ^^ punctuation.definition.comment.begin.sql
 --                          ^^^ storage.type.sql
 
+-- DECLARE <reserved word> (no declaration)
+BEGIN DECLARE FROM x; END;
+-- <- meta.block.sql - meta.statement
+--^^^^ meta.block.sql - meta.statement
+--    ^^^^^^^^ meta.block.sql meta.statement.declare.sql
+--            ^^^^^^^^^^^ meta.block.sql - meta.statement
+--                       ^ - meta.statement - meta.block
+--            ^^^^ keyword.other.sql
+
+-- DECLARE EXPLAIN (an unterminated declaration ends before EXPLAIN)
+DECLARE explain;
+-- <- meta.statement.declare.sql
+--^^^^^^ meta.statement.declare.sql
+--      ^^^^^^^^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- DELETE statements
 -- ----------------------------------------------------------------------------
@@ -11819,6 +11845,14 @@ WITH x AS (SELECT 1) SELECT * FROM x;
 --                            ^^^^ keyword.other.sql
 --                                 ^ meta.table-name.sql
 --                                  ^ punctuation.terminator.statement.sql
+
+-- DELETE FROM <table name> FOR PORTION OF <period name> FROM <point> TO <point> WHERE( <search condition> )
+DELETE FROM t FOR PORTION OF p FROM 1 TO 2 WHERE(a = 1);
+-- <- meta.statement.delete.sql - meta.group - meta.function-call
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.delete.sql - meta.group - meta.function-call
+--                                              ^^^^^^^ meta.statement.delete.sql meta.group.sql - meta.function-call
+--                                                     ^ - meta.statement - meta.group
+--                                         ^^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- DESCRIBE statements
@@ -25444,6 +25478,35 @@ SELECT * FROM t WHERE p IS OF (ONLY s ORDER);
 --                                          ^ - meta.statement - meta.group
 --                             ^^^^ storage.modifier.sql
 --                                    ^^^^^ keyword.other.sql
+
+-- SELECT ... FROM <routine name> ( TABLE <table name> <statement> (no closing bracket)
+SELECT * FROM f(TABLE t
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--             ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+call p(1);
+-- <- meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--   ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.identifier.sql
+--    ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--       ^ - meta.statement - meta.group - meta.function-call
+--       ^ punctuation.terminator.statement.sql
+
+-- SELECT ... FETCH FIRST <reserved word>
+SELECT a FROM t FETCH FIRST WHERE b;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                 ^ - meta.statement
+--                          ^^^^^ keyword.other.sql
+--                                 ^ punctuation.terminator.statement.sql
+
+-- SELECT ... OFFSET )
+SELECT a FROM t OFFSET );
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                     ^^ - meta.statement
+--                     ^ invalid.illegal.stray.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

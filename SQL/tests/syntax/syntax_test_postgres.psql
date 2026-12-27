@@ -15048,6 +15048,17 @@ CREATE TABLE t (user int, verbose int);
 --                        ^^^^^^^ keyword.other.sql - meta.column-name
 --                                ^^^ storage.type.sql
 
+-- CREATE TABLE <table name> ( ... ) WITH ( <storage parameter> = ;
+CREATE TABLE t (a int) WITH (fillfactor = ;
+-- <- meta.statement.create.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                    ^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--                          ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql
+--                                        ^ - meta.statement - meta.table - meta.group
+--                                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -16920,6 +16931,7 @@ DO $$ BEGIN a[1 JOIN] := 1; END $$;
 --                             ^^^ meta.statement.do.sql meta.block.psql
 --                                ^ - meta.statement - meta.block
 --              ^^^^ keyword.other.sql
+--                  ^ invalid.illegal.stray.sql
 
 -- << <label name> >> BEGIN <statement list> END <label name> (no semicolon after the last END of a block)
 DO $$ <<l1>> BEGIN NULL; END l1 $$;
@@ -21944,6 +21956,16 @@ INSERT INTO t AS /* c */ u VALUES (1);
 --               ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                       ^ meta.table-name.sql
 
+-- INSERT ... ON CONFLICT RETURNING <select list> (no conflict action)
+INSERT INTO t VALUES (1) ON CONFLICT RETURNING *;
+-- <- meta.statement.insert.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                   ^^^ meta.statement.insert.sql meta.group.sql
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.insert.sql - meta.group
+--                                              ^ - meta.statement
+--                                   ^^^^^^^^^ keyword.other.sql
+--                                             ^ constant.other.wildcard.asterisk.sql
+
 -- ----------------------------------------------------------------------------
 -- LISTEN statements
 -- ----------------------------------------------------------------------------
@@ -22172,6 +22194,22 @@ LOCK TABLE verbose, t;
 --                   ^ - meta.statement
 --         ^^^^^^^ keyword.other.sql - meta.table-name
 --                  ^ meta.table-name.sql
+
+-- LOCK TABLE <table name> <reserved word>
+LOCK TABLE a WHERE b;
+-- <- meta.statement.lock.sql
+--^^^^^^^^^^^ meta.statement.lock.sql
+--           ^^^^^^^^ - meta.statement
+--           ^^^^^ keyword.other.sql
+
+-- LOCK TABLE <table name> <explain statement> (no terminator)
+LOCK TABLE a EXPLAIN SELECT 1;
+-- <- meta.statement.lock.sql - meta.statement.explain
+--^^^^^^^^^^^ meta.statement.lock.sql - meta.statement.explain
+--           ^^^^^^^^ meta.statement.explain.sql - meta.statement.lock - meta.statement.select
+--                   ^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql - meta.statement.lock
+--                           ^ - meta.statement
+--           ^^^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- LOOP statements
