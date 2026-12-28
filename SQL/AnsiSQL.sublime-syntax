@@ -689,10 +689,6 @@ contexts:
     - include: join-clauses
     - include: select-into-clauses
 
-  further-table-references:
-    - meta_prepend: true
-    - include: join-clauses
-
 ###[ DML WINDOW CLAUSES ]######################################################
 
   inside-window-specification:
@@ -1158,9 +1154,13 @@ contexts:
     - meta_prepend: true
     - include: interval-qualifier
 
-###[ TABLE NAMES OR SUBQUERIES ]###############################################
+###[ SUBQUERY AND TABLE REFERENCE EXPRESSIONS ]################################
 
-  maybe-table-or-subquery:
+  further-table-references:
+    - meta_prepend: true
+    - include: join-clauses
+
+  table-function-call:
     - meta_prepend: true
     - include: json-table-function
 

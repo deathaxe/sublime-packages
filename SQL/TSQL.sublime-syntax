@@ -6571,23 +6571,6 @@ contexts:
       push: tsql-maybe-with-group
     - include: merge-on-conditions
 
-  further-table-references:
-    - meta_prepend: true
-    - include: join-clauses
-    - include: tsql-pivot-clauses
-
-  tsql-pivot-clauses:
-    # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
-    # <unpivoted table> ::= <table source> UNPIVOT <unpivot clause> [ [ AS ] <table alias> ]
-    # <pivot clause> ::= ( <aggregate function> ( <expression> [ [ , ] ... ] )
-    #   FOR <column name> IN ( <column name list> ) )
-    # <unpivot clause> ::= ( <expression> FOR <column name> IN ( <column name list> ) )
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot
-    - match: \b(?i:pivot|unpivot)\b
-      scope: keyword.other.tsql
-      push: [maybe-table-alias, maybe-group]
-
   maybe-into:
     # see <insert statement>, <merge statement>: [ TOP ( <expression> ) [ PERCENT ] ] [ INTO ]
     - meta_prepend: true
@@ -6680,7 +6663,7 @@ contexts:
     # (CROSS and OUTER are matched by the base rules)
     - match: \b(?i:apply)\b
       scope: keyword.other.sql
-      push: maybe-table-or-subquery
+      push: maybe-table-reference
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
@@ -8700,9 +8683,14 @@ contexts:
     - include: group-end
     - include: tsql-graph-search-patterns
 
-###[ TABLE NAMES OR SUBQUERIES ]###############################################
+###[ SUBQUERY AND TABLE REFERENCE EXPRESSIONS ]################################
 
-  maybe-table-or-subquery:
+  further-table-references:
+    - meta_prepend: true
+    - include: join-clauses
+    - include: tsql-pivot-clauses
+
+  table-function-call:
     - meta_prepend: true
     # <openxml function> ::= OPENXML ( <document handle> , <XPath pattern> [ , <flags> ] )
     #   [ WITH ( <schema declaration> | <table name> ) ]
@@ -8716,7 +8704,7 @@ contexts:
     #   ( { <column name> <data type> [ <column path> ] [ AS JSON ] } [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openxml-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/openjson-transact-sql
-    - match: \b(?i:openjson|openxml|predict)(?=\s*\()
+    - match: \b(?i:openjson|openxml|predict)\b
       scope: meta.function-call.identifier.sql support.function.tsql
       set:
         - maybe-table-alias
@@ -8759,107 +8747,20 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/ai-generate-chunks-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql
     # see <regexp function>
-    - match: \b(?i:regexp_(?:matches|split_to_table))(?=\s*\()
+    - match: \b(?i:regexp_(?:matches|split_to_table))\b
       scope: meta.function-call.identifier.sql support.function.tsql
       set:
         - maybe-table-alias
         - maybe-regexp-flags-third-argument-list
-    - match: \b{{table_valued_functions}}(?=\s*\()
+    - match: \b{{table_valued_functions}}\b
       scope: meta.function-call.identifier.sql support.function.tsql
       set:
         - maybe-table-alias
         - tsql-maybe-table-function-argument-list
     # see <openrowset function>
-    - match: \b(?i:openrowset)(?=\s*\()
+    - match: \b(?i:openrowset)\b
       scope: meta.function-call.identifier.sql support.function.tsql
       set: tsql-maybe-openrowset-argument-list
-    - include: tsql-temporary-table-name
-
-  maybe-table-name-fail-if-function-call:
-    - meta_prepend: true
-    - include: tsql-legacy-table-hints
-
-  maybe-table-alias:
-    - meta_prepend: true
-    - match: (?=\b(?i:tablesample)\b)
-      set: tsql-maybe-table-sample
-    # FOR SYSTEM_TIME must be matched before the base context pops before FOR
-    - include: table-timespecs
-    - include: tsql-with-table-options
-    # see <table source>: <table name> FOR PATH [ [ AS ] <table alias> ]
-    # https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-shortest-path#for-path
-    - match: \b(?i:(for)\s+(path))\b
-      captures:
-        1: keyword.other.sql
-        2: keyword.other.tsql
-    - match: (?=\b(?i:pivot|unpivot)\b)
-      pop: 1
-
-  inside-table-timespec-clause:
-    # <table timespec clause> ::= FOR SYSTEM_TIME <system time>
-    # <system time> ::= AS OF <date time> | FROM <date time> TO <date time>
-    #   | BETWEEN <date time> AND <date time>
-    #   | CONTAINED IN ( <date time> , <date time> ) | ALL
-    # <date time> ::= <expression>
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:contained)\b
-      scope: keyword.operator.comparison.tsql
-      set: tsql-inside-contained-in-clause
-
-  tsql-inside-contained-in-clause:
-    - match: \b(?i:in)\b
-      scope: keyword.operator.comparison.sql
-      set: maybe-group
-    - include: else-pop
-
-  tsql-maybe-table-sample:
-    - include: tsql-table-sample-hints
-    - include: else-pop
-
-  tsql-table-sample-hints:
-    # <tablesample clause> ::= TABLESAMPLE [ SYSTEM ] ( <sample number> [ PERCENT | ROWS ] )
-    #   [ REPEATABLE ( <repeat seed> ) ]
-    # <sample number> ::= <numeric literal>
-    # <repeat seed> ::= <unsigned integer>
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
-    - include: tsql-legacy-table-hints
-    - match: \b(?i:tablesample)\b
-      scope: keyword.other.sql
-      push:
-        - tsql-maybe-after-tablesample-group
-        - tsql-maybe-table-sample-group
-        - maybe-table-sample-method
-
-  tsql-legacy-table-hints:
-    # deprecated: <table name> ( <table hint> ) without WITH
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table#arguments
-    - match: (\()\s*({{legacy_table_hints}})\s*(\))
-      scope: meta.group.sql invalid.deprecated.table-hint-without-with.tsql
-      captures:
-        1: punctuation.section.group.begin.sql
-        2: storage.modifier.tsql
-        3: punctuation.section.group.end.sql
-
-  tsql-maybe-after-tablesample-group:
-    # <repeat clause> ::= REPEATABLE ( <repeat seed> )
-    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
-    - match: \b(?i:repeatable)\b
-      scope: keyword.other.sql
-      set: maybe-group
-    - include: else-pop
-
-  tsql-maybe-table-sample-group:
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: tsql-inside-tablesample-group
-    - include: else-pop
-
-  tsql-inside-tablesample-group:
-    - meta_scope: meta.group.tablesample.sql
-    - include: group-end
-    - include: tsql-sample-units
-    - include: expressions-except-column-names
 
   tsql-maybe-openrowset-argument-list:
     - meta_include_prototype: false
@@ -8938,15 +8839,103 @@ contexts:
       set: maybe-column-declaration-list
     - include: else-pop
 
-  tsql-temporary-table-name:
-    - match: \#{1,2}
-      scope: punctuation.definition.variable.tsql
-      set: tsql-inside-temporary-table-name
+  maybe-table-alias:
+    - meta_prepend: true
+    - match: (?=\b(?i:tablesample)\b)
+      set: tsql-maybe-table-sample
+    # FOR SYSTEM_TIME must be matched before the base context pops before FOR
+    - include: table-timespecs
+    - include: tsql-with-table-options
+    # see <table source>: <table name> FOR PATH [ [ AS ] <table alias> ]
+    # https://learn.microsoft.com/en-us/sql/relational-databases/graphs/sql-graph-shortest-path#for-path
+    - match: \b(?i:(for)\s+(path))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.tsql
+    - match: (?=\b(?i:pivot|unpivot)\b)
+      pop: 1
 
-  tsql-inside-temporary-table-name:
-    - meta_include_prototype: false
-    - meta_scope: meta.table-name.sql
-    - include: inside-unquoted-identifier-part
+  inside-table-timespec-clause:
+    # <table timespec clause> ::= FOR SYSTEM_TIME <system time>
+    # <system time> ::= AS OF <date time> | FROM <date time> TO <date time>
+    #   | BETWEEN <date time> AND <date time>
+    #   | CONTAINED IN ( <date time> , <date time> ) | ALL
+    # <date time> ::= <expression>
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:contained)\b
+      scope: keyword.operator.comparison.tsql
+      set: tsql-inside-contained-in-clause
+
+  tsql-inside-contained-in-clause:
+    - match: \b(?i:in)\b
+      scope: keyword.operator.comparison.sql
+      set: maybe-group
+    - include: else-pop
+
+  tsql-maybe-table-sample:
+    - include: tsql-table-sample-hints
+    - include: else-pop
+
+  tsql-table-sample-hints:
+    # <tablesample clause> ::= TABLESAMPLE [ SYSTEM ] ( <sample number> [ PERCENT | ROWS ] )
+    #   [ REPEATABLE ( <repeat seed> ) ]
+    # <sample number> ::= <numeric literal>
+    # <repeat seed> ::= <unsigned integer>
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
+    - include: tsql-legacy-table-hints
+    - match: \b(?i:tablesample)\b
+      scope: keyword.other.sql
+      push:
+        - tsql-maybe-after-tablesample-group
+        - tsql-maybe-table-sample-group
+        - maybe-table-sample-method
+
+  tsql-maybe-after-tablesample-group:
+    # <repeat clause> ::= REPEATABLE ( <repeat seed> )
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
+    - match: \b(?i:repeatable)\b
+      scope: keyword.other.sql
+      set: maybe-group
+    - include: else-pop
+
+  tsql-maybe-table-sample-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: tsql-inside-tablesample-group
+    - include: else-pop
+
+  tsql-inside-tablesample-group:
+    - meta_scope: meta.group.tablesample.sql
+    - include: group-end
+    - include: tsql-sample-units
+    - include: expressions-except-column-names
+
+  maybe-table-name-fail-if-function-call:
+    - meta_prepend: true
+    - include: tsql-legacy-table-hints
+
+  tsql-legacy-table-hints:
+    # deprecated: <table name> ( <table hint> ) without WITH
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table#arguments
+    - match: (\()\s*({{legacy_table_hints}})\s*(\))
+      scope: meta.group.sql invalid.deprecated.table-hint-without-with.tsql
+      captures:
+        1: punctuation.section.group.begin.sql
+        2: storage.modifier.tsql
+        3: punctuation.section.group.end.sql
+
+  tsql-pivot-clauses:
+    # <pivoted table> ::= <table source> PIVOT <pivot clause> [ [ AS ] <table alias> ]
+    # <unpivoted table> ::= <table source> UNPIVOT <unpivot clause> [ [ AS ] <table alias> ]
+    # <pivot clause> ::= ( <aggregate function> ( <expression> [ [ , ] ... ] )
+    #   FOR <column name> IN ( <column name list> ) )
+    # <unpivot clause> ::= ( <expression> FOR <column name> IN ( <column name list> ) )
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/from-using-pivot-and-unpivot
+    - match: \b(?i:pivot|unpivot)\b
+      scope: keyword.other.tsql
+      push: [maybe-table-alias, maybe-group]
 
   tsql-temporary-table-creation-name:
     - match: \#{1,2}
@@ -8956,6 +8945,16 @@ contexts:
   tsql-inside-temporary-table-creation-name:
     - meta_include_prototype: false
     - meta_scope: entity.name.struct.table.sql
+    - include: inside-unquoted-identifier-part
+
+  tsql-temporary-table-name:
+    - match: \#{1,2}
+      scope: punctuation.definition.variable.tsql
+      set: tsql-inside-temporary-table-name
+
+  tsql-inside-temporary-table-name:
+    - meta_include_prototype: false
+    - meta_scope: meta.table-name.sql
     - include: inside-unquoted-identifier-part
 
 ###[ WITH EXPRESSIONS ]########################################################

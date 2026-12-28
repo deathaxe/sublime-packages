@@ -25812,6 +25812,21 @@ SELECT a INTO abs.x FROM t;
 --               ^ punctuation.accessor.dot.sql
 --                ^ variable.other.sql
 
+-- <table function call> , a comment before its arguments
+SELECT * FROM f /* c */ (1) AS y, t /* c */ , u;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^ meta.statement.select.sql meta.function-call.identifier.sql
+--              ^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.identifier - meta.function-call.arguments
+--                      ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql
+--                         ^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                             ^ - meta.statement
+--            ^ support.function.sql
+--                      ^ punctuation.section.arguments.begin.sql
+--                             ^ meta.table-name.sql
+--                                ^ meta.table-name.sql
+--                                            ^ meta.table-name.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------

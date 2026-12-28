@@ -2421,7 +2421,7 @@ contexts:
       scope: keyword.other.sql
       push:
         - maybe-table-reference-list
-        - maybe-table-or-subquery
+        - maybe-table-reference
 
   maybe-delete-from-keyword:
     # see <delete statement>: FROM (dialects prepend their modifiers)
@@ -2540,7 +2540,7 @@ contexts:
       pop: 1
     - match: \b(?i:using)\b
       scope: keyword.other.sql
-      push: maybe-table-or-subquery
+      push: maybe-table-reference
     - include: merge-on-conditions
     # <merge when clause> ::= <merge when matched clause> | <merge when not matched clause>
     # <merge when matched clause> ::= WHEN MATCHED [ AND <search condition> ]
@@ -3093,7 +3093,7 @@ contexts:
       scope: keyword.other.sql
       push:
         - maybe-table-reference-list
-        - maybe-table-or-subquery
+        - maybe-table-reference
     # see <ordering specification>
     - include: sort-order-keywords
     - include: window-clauses
@@ -3172,10 +3172,6 @@ contexts:
     - match: \b(?i:all|distinct)\b
       scope: keyword.other.sql
       pop: 1
-    - include: else-pop
-
-  maybe-table-reference-list:
-    - include: further-table-references
     - include: else-pop
 
   order-by-keywords:
@@ -3282,14 +3278,6 @@ contexts:
   maybe-further-target-list:
     # hook for statements with multiple tables (MySQL)
     - include: else-pop
-
-  further-table-references:
-    # what continues a list of tables: dialects prepend join clauses
-    # <table reference list> ::= <table or subquery> [ { , <table or subquery> }... ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: maybe-table-or-subquery
 
   explain-meta:
     # used by MySQL and PostgreSQL
@@ -3414,7 +3402,7 @@ contexts:
       scope: keyword.other.sql
       push:
         - maybe-join-condition
-        - maybe-table-or-subquery
+        - maybe-table-reference
 
   maybe-join-condition:
     # <join specification> ::= <join condition> | <named columns join>
@@ -7565,9 +7553,21 @@ contexts:
       set: inside-query-expression
     - include: maybe-after-group
 
-###[ TABLE NAMES OR SUBQUERIES ]###############################################
+###[ SUBQUERY AND TABLE REFERENCE EXPRESSIONS ]################################
 
-  maybe-table-or-subquery:
+  maybe-table-reference-list:
+    - include: further-table-references
+    - include: else-pop
+
+  further-table-references:
+    # what continues a list of tables: dialects prepend join clauses
+    # <table reference list> ::= <table or subquery> [ { , <table or subquery> }... ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-reference-list
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: maybe-table-reference
+
+  maybe-table-reference:
     # <table or subquery> ::= [ LATERAL ]
     #   { <table name> | ONLY ( <table name> ) | <query expression group> | <table function call>
     #   | ... } [ <table alias> ]
@@ -7576,6 +7576,17 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
     - meta_include_prototype: false
     - include: comments
+    # <derived table> ::= <query expression group>
+    # <parenthesized joined table> ::= ( <table reference list> )
+    # (ISO has one <joined table>, MySQL a list)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-table
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set:
+        - maybe-table-alias
+        - inside-joined-table-group
+        - maybe-query-or-table-reference
     # <lateral derived table> ::= LATERAL <query expression group>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#lateral-derived-table
     - match: \b(?i:lateral)\b
@@ -7588,32 +7599,13 @@ contexts:
         - maybe-after-table-name
         - maybe-table-alias
         - inside-only-table-name-clause
-    # SQL/PGQ: <graph table> ::= GRAPH_TABLE ( <property graph reference>
-    #   MATCH <graph pattern> [ <graph table rows clause> ] <graph table columns clause> )
-    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph_table-operator.html
-    - match: \b(?i:graph_table)(?=\s*\()
-      scope: meta.function-call.identifier.sql support.function.sql
-      set:
-        - maybe-table-alias
-        - maybe-graph-table-argument-list
-    # <derived table> ::= <query expression group>
-    # <parenthesized joined table> ::= ( <table reference list> )
-    # (ISO has one <joined table>, MySQL a list)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#derived-table
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set:
-        - maybe-table-alias
-        - inside-joined-table-group
-        - maybe-query-or-table-reference
     # (UNNEST ( ... ) and TABLE ( ... ) are function calls, too)
     - match: (?=\S)
-      pop: 1 # pop `maybe-table-or-subquery` before evaluating branches
+      pop: 1 # pop `maybe-table-reference` before evaluating branches
       branch_point: table-name-or-function-call
       branch:
         - table-name-not-function-call
-        - table-valued-function-call
+        - table-function-call
 
   inside-joined-table-group:
     # see <derived table>, <parenthesized joined table>
@@ -7633,14 +7625,27 @@ contexts:
 
   maybe-query-or-table-reference:
     - meta_include_prototype: false
-    - include: comments
-    # (a bracket may begin with either of them)
     - match: (?=\()
-      set: maybe-table-or-subquery
+      set: maybe-table-reference
     - include: dml-statement
-    - match: (?=[^\s)])
-      set: maybe-table-or-subquery
-    - include: else-pop
+    - include: maybe-table-reference
+
+  table-function-call:
+    - meta_include_prototype: false
+    # SQL/PGQ: <graph table> ::= GRAPH_TABLE ( <property graph reference>
+    #   MATCH <graph pattern> [ <graph table rows clause> ] <graph table columns clause> )
+    # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph_table-operator.html
+    - match: \b(?i:graph_table)\b
+      scope: meta.function-call.identifier.sql support.function.sql
+      set:
+        - maybe-table-alias
+        - maybe-graph-table-argument-list
+    - match: ''
+      set:
+        - maybe-table-alias
+        - maybe-function-call-argument-list
+        - routine-name-meta
+        - namespace-qualified-identifier
 
   table-name-not-function-call:
     - meta_include_prototype: false
@@ -7654,21 +7659,6 @@ contexts:
   maybe-after-table-name:
     # hook for clauses following a table name and its alias (e.g. index hints)
     - include: else-pop
-
-  maybe-table-name-fail-if-function-call:
-    - meta_include_prototype: false
-    - match: (?=\()
-      fail: table-name-or-function-call
-    - include: else-pop
-
-  table-valued-function-call:
-    - meta_include_prototype: false
-    - match: ''
-      set:
-        - maybe-table-alias
-        - maybe-function-call-argument-list
-        - routine-name-meta
-        - namespace-qualified-identifier
 
   maybe-table-alias:
     # <correlation or recognition> ::= [ AS ] <table alias>
@@ -7921,6 +7911,13 @@ contexts:
       captures:
         1: keyword.other.sql
         2: storage.modifier.sql
+
+  maybe-table-name-fail-if-function-call:
+    - meta_include_prototype: false
+    - match: (?=\()
+      fail: table-name-or-function-call
+    - include: comments
+    - include: else-pop
 
 ###[ OTHER EXPRESSIONS ]#######################################################
 

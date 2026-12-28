@@ -31757,6 +31757,36 @@ SELECT 1 FROM t AS u (verbose, b);
 --                    ^^^^^^^ keyword.other.sql
 --                             ^ meta.column-name.sql
 
+-- <rows from item> ::= ROWS FROM ( <function call> [ , ... ] ) (stray token)
+SELECT * FROM ROWS FROM (f() 1, g()) x;
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                      ^ meta.statement.select.sql meta.group.sql - meta.function-call.identifier
+--                       ^ meta.statement.select.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                        ^^ meta.statement.select.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                          ^^^^ meta.statement.select.sql meta.group.sql - meta.function-call.arguments - meta.function-call.identifier
+--                              ^ meta.statement.select.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                               ^^ meta.statement.select.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                 ^ meta.statement.select.sql meta.group.sql - meta.function-call.arguments
+--                                  ^^ meta.statement.select.sql - meta.group
+--                                    ^ - meta.statement
+--                       ^ support.function.sql
+--                              ^ support.function.sql
+--                                 ^ punctuation.section.group.end.sql
+--                                   ^ meta.table-name.sql
+
+-- <rows from item> ::= ROWS FROM ( <function call> [ , ... ] ) (unterminated)
+SELECT * FROM ROWS FROM (f()
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                      ^ meta.statement.select.sql meta.group.sql - meta.function-call.identifier
+--                       ^ meta.statement.select.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                        ^^ meta.statement.select.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.select.sql - meta.group
+--      ^ - meta.statement
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
