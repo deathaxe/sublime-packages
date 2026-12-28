@@ -18,7 +18,7 @@ contexts:
 
   dml-statement:
     - meta_append: true
-    - include: table-statement
+    - include: table-name-clause
 
   other-statement:
     - meta_prepend: true
@@ -1154,7 +1154,7 @@ contexts:
     - meta_prepend: true
     - include: interval-qualifier
 
-###[ SUBQUERY AND TABLE REFERENCE EXPRESSIONS ]################################
+###[ TABLE REFERENCE EXPRESSIONS ]#############################################
 
   further-table-references:
     - meta_prepend: true

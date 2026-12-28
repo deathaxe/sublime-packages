@@ -1765,14 +1765,13 @@ MERGE INTO ONLY {{ t }} USING u ON a = b WHEN MATCHED THEN DO NOTHING;
 --                      ^^^^^ keyword.other.sql
 
 -- TABLE <table name> (interpolated names)
-TABLE {{ t }} ORDER BY a;
--- <- meta.statement.table.sql keyword.other.noun.sql - meta.interpolation
---^^^^ meta.statement.table.sql - meta.interpolation
---    ^^^^^^^ meta.statement.table.sql meta.interpolation.test
---           ^^^^^^^^^^^ meta.statement.table.sql - meta.interpolation
---                      ^ - meta.statement
---    ^^ meta.table-name.sql
---            ^^^^^ keyword.other.sql
+SELECT 1 UNION TABLE {{ t }};
+-- <- meta.statement.select.sql - meta.interpolation
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.interpolation
+--                   ^^^^^^^ meta.statement.select.sql meta.interpolation.test
+--                          ^ - meta.statement - meta.interpolation
+--             ^^^^^ keyword.other.noun.sql
+--                   ^^ meta.table-name.sql
 
 -- SELECT XMLELEMENT ( NAME <element name> ) (interpolated names)
 SELECT XMLELEMENT(NAME {{ n }}, a), XMLPI(NAME p{{ e }}/* c */);

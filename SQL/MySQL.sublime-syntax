@@ -17,7 +17,7 @@ contexts:
     - meta_append: true
     - include: mysql-load-statement
     - include: mysql-replace-statement
-    - include: table-statement
+    - include: mysql-table-statement
 
   other-statement:
     - meta_prepend: true
@@ -1776,10 +1776,10 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/explain.html
     - meta_include_prototype: false
     - include: mysql-replace-statement
+    - include: mysql-table-statement
     - include: delete-statement
     - include: insert-statement
     - include: select-statement
-    - include: table-statement
     - include: update-statement
     - include: values-clause
     - include: with-clause
@@ -2340,6 +2340,27 @@ contexts:
         - maybe-role-name-list
         - expect-role-name
     - include: else-pop
+
+###[ DML TABLE STATEMENTS ]####################################################
+
+  mysql-table-statement:
+    # <table statement> ::= TABLE <table name> [ ORDER BY <column name> ]
+    #   [ LIMIT <count> [ OFFSET <count> ] ]
+    # https://dev.mysql.com/doc/refman/26.10/en/table.html
+    - match: \b(?i:table)\b
+      scope: keyword.other.noun.sql
+      set:
+        - mysql-inside-table-statement
+        - expect-target-table-name
+
+  mysql-inside-table-statement:
+    - meta_scope: meta.statement.table.sql
+    - include: pop-before-statement-end
+    # (WITH CHECK OPTION of a view)
+    - match: (?=\b(?i:with)\b)
+      pop: 1
+    - include: dml-clauses
+    - include: expressions
 
 ###[ DML UPDATE STATEMENTS ]###################################################
 
@@ -5238,7 +5259,7 @@ contexts:
       set: mysql-maybe-storage-media-value
     - include: else-pop
 
-###[ SUBQUERY AND TABLE REFERENCE EXPRESSIONS ]################################
+###[ TABLE REFERENCE EXPRESSIONS ]#############################################
 
   further-table-references:
     - meta_prepend: true

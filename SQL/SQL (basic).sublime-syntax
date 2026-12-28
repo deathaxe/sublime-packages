@@ -2962,28 +2962,6 @@ contexts:
         2: punctuation.accessor.dot.sql
       push: expect-column-name
 
-###[ DML TABLE STATEMENTS ]####################################################
-
-  table-statement:
-    # <explicit table> ::= TABLE <target table> [ <order by clause> ] [ <result offset clause> ]
-    #   [ <fetch first clause> ]
-    # (opt-in: ANSI, MySQL and PostgreSQL)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
-    - match: \b(?i:table)\b
-      scope: keyword.other.noun.sql
-      set:
-        - inside-table-statement
-        - expect-target-table-name
-
-  inside-table-statement:
-    - meta_scope: meta.statement.table.sql
-    - include: pop-before-statement-end
-    # (WITH CHECK OPTION of a view)
-    - match: (?=\b(?i:with)\b)
-      pop: 1
-    - include: dml-clauses
-    - include: expressions
-
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
   truncate-statement:
@@ -3166,6 +3144,10 @@ contexts:
       scope: keyword.other.sql
       set: maybe-column-name-list
     - include: else-pop
+
+  maybe-set-operand:
+    - include: values-clause
+    - include: maybe-table-name-clause
 
   maybe-set-quantifier-keyword:
     # see <query expression body>: [ ALL | DISTINCT ]
@@ -7553,7 +7535,7 @@ contexts:
       set: inside-query-expression
     - include: maybe-after-group
 
-###[ SUBQUERY AND TABLE REFERENCE EXPRESSIONS ]################################
+###[ TABLE REFERENCE EXPRESSIONS ]#############################################
 
   maybe-table-reference-list:
     - include: further-table-references
@@ -7571,8 +7553,6 @@ contexts:
     # <table or subquery> ::= [ LATERAL ]
     #   { <table name> | ONLY ( <table name> ) | <query expression group> | <table function call>
     #   | ... } [ <table alias> ]
-    # <table function call> ::= <function call>
-    # (dialects prepend their built-in table functions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-primary
     - meta_include_prototype: false
     - include: comments
@@ -7632,6 +7612,9 @@ contexts:
 
   table-function-call:
     - meta_include_prototype: false
+    # <table function call> ::= <function call>
+    # (dialects prepend their built-in table functions)
+    #
     # SQL/PGQ: <graph table> ::= GRAPH_TABLE ( <property graph reference>
     #   MATCH <graph pattern> [ <graph table rows clause> ] <graph table columns clause> )
     # https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/graph_table-operator.html
@@ -9620,23 +9603,14 @@ contexts:
 
 ###[ TABLE CLAUSES ]###########################################################
 
-  maybe-set-operand:
-    # the <explicit table> or <table value constructor> operand of a set operator
-    # (other operands are matched by the enclosing statement)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-primary
-    - include: table-name-clause
-    - match: \b(?i:values)\b
-      scope: keyword.other.verb.sql
-      pop: 1
-    - include: else-pop
-
   maybe-table-name-clause:
-    # used by MySQL (IMPORT TABLE)
     - include: table-name-clause
     - include: else-pop
 
   table-name-clause:
-    - match: \b(?i:table)\b
+    # <explicit table> ::= TABLE <table name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
+    - match: \b(?i:table)\b(?!\s*\()
       scope: keyword.other.noun.sql
       set: expect-table-name
 

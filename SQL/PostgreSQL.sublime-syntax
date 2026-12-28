@@ -16,7 +16,7 @@ contexts:
 
   dml-statement:
     - meta_append: true
-    - include: table-statement
+    - include: table-name-clause
 
   other-statement:
     - meta_prepend: true
@@ -3539,7 +3539,6 @@ contexts:
     - include: insert-statement
     - include: merge-statement
     - include: select-statement
-    - include: table-statement
     - include: update-statement
     - include: values-clause
     - include: with-clause
@@ -3674,14 +3673,6 @@ contexts:
     - include: literals-and-variables
     - match: '{{identifier_begin}}'
       push: [column-name-meta, table-qualified-identifier]
-
-###[ DML TABLE STATEMENTS ]####################################################
-
-  inside-table-statement:
-    # <table statement> ::= TABLE [ ONLY ] <table name> [ * ] ...
-    # https://www.postgresql.org/docs/current/sql-select.html#SQL-TABLE
-    - meta_prepend: true
-    - include: wildcard-identifiers
 
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
@@ -5666,7 +5657,7 @@ contexts:
         - maybe-data-type-list
         - pgsql-maybe-operator-name
 
-###[ SUBQUERY AND TABLE REFERENCE EXPRESSIONS ]################################
+###[ TABLE REFERENCE EXPRESSIONS ]#############################################
 
   further-table-references:
     - meta_prepend: true

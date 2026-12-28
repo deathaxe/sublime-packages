@@ -8683,7 +8683,7 @@ contexts:
     - include: group-end
     - include: tsql-graph-search-patterns
 
-###[ SUBQUERY AND TABLE REFERENCE EXPRESSIONS ]################################
+###[ TABLE REFERENCE EXPRESSIONS ]#############################################
 
   further-table-references:
     - meta_prepend: true
