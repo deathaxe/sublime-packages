@@ -1606,8 +1606,8 @@ contexts:
       pop: 1
 
   inside-function-signature:
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: comments
     - include: group-end
@@ -6867,8 +6867,8 @@ contexts:
       set: [function-body-meta, routine-body]
 
   function-body-meta:
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_scope: meta.function.body.sql
     - include: immediately-pop
 
@@ -7097,8 +7097,8 @@ contexts:
         - expect-column-declaration-name
 
   function-return-value-meta:
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_scope: meta.function.return-value.sql
     - include: immediately-pop
 
@@ -7162,8 +7162,8 @@ contexts:
     - include: else-pop
 
   inside-function-parameter-list:
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - include: comments
     - include: group-end
@@ -10189,8 +10189,8 @@ contexts:
 
   function-creation-name-meta:
     # replaces meta.function (function-meta) by its own scope
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_scope: meta.function.identifier.sql
     - meta_content_scope: entity.name.function.sql
     - include: maybe-further-identifier
@@ -10221,8 +10221,8 @@ contexts:
 
   function-signature-name-meta:
     # replaces meta.function (function-meta) by its own scope
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_scope: meta.function.identifier.sql
     - meta_content_scope: meta.procedure-name.sql
     - include: maybe-further-identifier
@@ -10611,8 +10611,8 @@ contexts:
     - include: immediately-pop
 
   qualifier-accessor:
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - include: qualifier-end
 
   maybe-single-quoted-identifier-part:
@@ -10646,8 +10646,8 @@ contexts:
     - include: field-identifier
 
   namespace-qualifier:
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_content_scope: variable.namespace.sql
     - include: qualifier-end
 
@@ -10847,15 +10847,15 @@ contexts:
 
   schema-qualifier:
     # schemas, databases, catalogs and servers
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_content_scope: meta.database-name.sql
     - include: qualifier-end
 
   table-qualifier:
     # tables and their aliases
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_content_scope: meta.table-name.sql
     - include: qualifier-end
 

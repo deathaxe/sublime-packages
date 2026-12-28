@@ -4121,12 +4121,12 @@ CREATE FUNCTION f (x integer) RETURNS integer RETURN x + 1;
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
 --^^^^^ meta.statement.create.sql - meta.function
 --     ^^^^^^^^^ meta.statement.create.sql meta.function.sql
---              ^ meta.statement.create.sql meta.function.identifier.sql
+--              ^ meta.statement.create.sql meta.function.identifier.sql - meta.function meta.function
 --               ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
---                ^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                ^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function meta.function
 --                           ^ meta.statement.create.sql meta.function.sql - meta.function.parameters - meta.group
---                            ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body
---                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql
+--                            ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql - meta.function.body - meta.function meta.function
+--                                            ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql - meta.function meta.function
 --                                                        ^ - meta.statement - meta.function.body
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^ keyword.other.noun.sql
@@ -12162,9 +12162,9 @@ DROP FUNCTION f (INT, VARCHAR(10) ARRAY) CASCADE;
 -- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
 --^^^ meta.statement.drop.sql - meta.function
 --   ^^^^^^^^^ meta.statement.drop.sql meta.function.sql - meta.function.identifier
---            ^ meta.statement.drop.sql meta.function.identifier.sql
+--            ^ meta.statement.drop.sql meta.function.identifier.sql - meta.function meta.function
 --             ^ meta.statement.drop.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
---              ^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.parens
+--              ^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.parens - meta.function meta.function
 --                           ^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql meta.parens.sql
 --                               ^^^^^^^ meta.statement.drop.sql meta.function.parameters.sql meta.group.sql - meta.parens
 --                                      ^^^^^^^^ meta.statement.drop.sql - meta.group - meta.function

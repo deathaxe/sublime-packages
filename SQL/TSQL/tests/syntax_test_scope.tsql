@@ -16267,7 +16267,7 @@ CREATE PROCEDURE p @x INT
 --     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql
 --               ^ meta.statement.create.sql meta.function.identifier.sql
 --                ^ meta.statement.create.sql meta.function.sql - meta.function.parameters
---                 ^^^^^^ meta.statement.create.sql meta.function.parameters.sql
+--                 ^^^^^^ meta.statement.create.sql meta.function.parameters.sql - meta.function meta.function
 --^^^^ keyword.other.verb.sql
 --     ^^^^^^^^^ keyword.other.noun.sql
 --               ^ entity.name.function.sql

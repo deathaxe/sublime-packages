@@ -418,8 +418,8 @@ contexts:
 
   pgsql-inside-aggregate-signature:
     # (an assignment belongs to a definition)
-    - meta_include_prototype: false
     - clear_scopes: 1
+    - meta_include_prototype: false
     - meta_scope: meta.function.parameters.sql meta.group.sql
     - match: (?==)
       fail: pgsql-aggregate-signature
@@ -6973,7 +6973,7 @@ contexts:
     # <qualified operator> ::= OPERATOR ( [ <schema name> . ] <operator characters> )
     # (the lookahead decides whether OPERATOR is a function name)
     # https://www.postgresql.org/docs/current/sql-expressions.html#SQL-EXPRESSIONS-OPERATOR-CALLS
-    - match: \b(?i:operator)\b(?=\s*\(\s*(?:{{identifier_part_for_lookahead}}\s*\.\s*)?{{operator_chars}})
+    - match: \b(?i:operator)(?=\s*\(\s*(?:{{identifier_part_for_lookahead}}\s*\.\s*)?{{operator_chars}})
       scope: keyword.other.sql
       push: pgsql-maybe-operator-name-group
     # operators of geometric, network, range, text search, extension and user-defined types;
