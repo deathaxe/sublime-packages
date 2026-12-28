@@ -8580,7 +8580,7 @@ contexts:
   maybe-xquery-regexp-string:
     # see <regex like predicate part 2>: <XQuery pattern>
     # (other kinds of string literals are no patterns to look into)
-    - include: regexp-strings
+    - include: regexp-string
     - include: maybe-single-string
 
   pattern-operators:
@@ -11125,7 +11125,7 @@ contexts:
       scope: constant.character.escape.sql
 
   maybe-regexp-string:
-    - include: regexp-strings
+    - include: regexp-string
     # REGEXP CONCAT('^', b, '$') (see like-pattern-parts)
     - match: '{{pattern_function_call_begin}}'
       captures:
@@ -11147,7 +11147,7 @@ contexts:
     - include: pattern-function-argument-list-end
     - include: inside-function-call-argument-list
 
-  regexp-strings:
+  regexp-string:
     # string literals holding a regular expression
     - match: \b(?i:n)(?={{single_quote}})
       scope: meta.string.regexp.sql storage.type.string.sql

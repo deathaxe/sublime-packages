@@ -6404,7 +6404,7 @@ contexts:
 
   pgsql-maybe-from-regexp:
     # (other expressions are consumed too, to see a following FOR)
-    - include: regexp-strings
+    - include: regexp-string
     - include: string
     - include: maybe-pattern-operand
 
@@ -6618,11 +6618,11 @@ contexts:
     - include: pgsql-regexp-arrays
     - include: expressions
 
-  regexp-strings:
+  regexp-string:
     # string ~ E'pattern' (see <posix regex match>)
     - meta_prepend: true
-    - include: pgsql-regexp-dollar-strings
-    - include: pgsql-regexp-escape-strings
+    - include: pgsql-regexp-dollar-string
+    - include: pgsql-regexp-escape-string
     - match: '{{single_quote}}'
       scope: punctuation.definition.string.begin.sql
       set: [maybe-adjacent-regexp-string, inside-regexp-string, pgsql-maybe-regexp-prefix]
@@ -6691,7 +6691,7 @@ contexts:
     - include: pop-before-pattern-end
     - include: string-prototype
 
-  pgsql-regexp-dollar-strings:
+  pgsql-regexp-dollar-string:
     # <regular expression> given as <dollar-quoted string constant>
     # https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-DOLLAR-QUOTING
     - match: '{{dollar_quote}}({{dollar_quote_tag}}){{dollar_quote}}'
@@ -6800,7 +6800,7 @@ contexts:
     - match: (?={{dollar_quote}}{{dollar_quote_tag}}{{dollar_quote}})
       pop: 1
 
-  pgsql-regexp-escape-strings:
+  pgsql-regexp-escape-string:
     # <regular expression> given as <escape string constant>
     - match: \b((?i:E))({{single_quote}})
       captures:
