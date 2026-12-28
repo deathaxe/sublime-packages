@@ -10207,7 +10207,7 @@ CREATE TABLE a AS TABLE b WITH NO DATA;
 --                        ^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.statement.table
 --                                    ^ - meta.statement - meta.table
 --     ^^^^^ keyword.other.noun.sql
---                ^^^^^ keyword.other.verb.sql
+--                ^^^^^ keyword.other.noun.sql
 --                      ^ meta.table-name.sql
 --                        ^^^^ keyword.other.sql
 --                                    ^ punctuation.terminator.statement.sql
@@ -11341,7 +11341,7 @@ CREATE VIEW v AS TABLE t WITH CHECK OPTION;
 --               ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.statement.table.sql
 --                       ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.statement.table
 --                                        ^ - meta.statement - meta.view
---               ^^^^^ keyword.other.verb.sql
+--               ^^^^^ keyword.other.noun.sql
 --                     ^ meta.table-name.sql
 --                       ^^^^ keyword.other.sql
 --                            ^^^^^ keyword.other.verb.sql
@@ -11481,7 +11481,7 @@ DECLARE c CURSOR FOR TABLE t;
 --^^^^^^^^^^^^^^^^^^^ meta.statement.declare.sql - meta.statement.table
 --                   ^^^^^^^ meta.statement.declare.sql meta.statement.table.sql
 --                          ^ - meta.statement
---                   ^^^^^ keyword.other.verb.sql
+--                   ^^^^^ keyword.other.noun.sql
 --                         ^ meta.table-name.sql
 --                          ^ punctuation.terminator.statement.sql
 
@@ -24991,10 +24991,10 @@ SELECT * FROM (TABLE t) AS x WHERE a IN (TABLE u);
 --                                       ^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.table.sql
 --                                              ^ meta.statement.select.sql meta.group.sql - meta.statement.table
 --                                               ^ - meta.statement - meta.group
---             ^^^^^ keyword.other.verb.sql
+--             ^^^^^ keyword.other.noun.sql
 --                   ^ meta.table-name.sql
 --                         ^ meta.table-name.sql
---                                       ^^^^^ keyword.other.verb.sql
+--                                       ^^^^^ keyword.other.noun.sql
 --                                             ^ meta.table-name.sql
 --                                               ^ punctuation.terminator.statement.sql
 
@@ -26359,10 +26359,10 @@ TRANSACTION;
 
 -- TABLE <table name>
 TABLE s.t;
--- <- meta.statement.table.sql keyword.other.verb.sql
+-- <- meta.statement.table.sql keyword.other.noun.sql
 --^^^^^^^ meta.statement.table.sql
 --       ^ - meta.statement
---^^^ keyword.other.verb.sql
+--^^^ keyword.other.noun.sql
 --    ^ meta.database-name.sql
 --     ^ punctuation.accessor.dot.sql
 --      ^ meta.table-name.sql
@@ -26370,10 +26370,10 @@ TABLE s.t;
 
 -- TABLE <table name> ORDER BY <column name> <fetch first clause>
 TABLE t ORDER BY a FETCH FIRST ROW ONLY;
--- <- meta.statement.table.sql keyword.other.verb.sql
+-- <- meta.statement.table.sql keyword.other.noun.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.table.sql
 --                                     ^ - meta.statement
---^^^ keyword.other.verb.sql
+--^^^ keyword.other.noun.sql
 --    ^ meta.table-name.sql
 --      ^^^^^ keyword.other.sql
 --               ^ meta.column-name.sql
@@ -26382,7 +26382,7 @@ TABLE t ORDER BY a FETCH FIRST ROW ONLY;
 
 -- TABLE <table name> UNION TABLE <table name> (split over lines)
 TABLE t
--- <- meta.statement.table.sql keyword.other.verb.sql
+-- <- meta.statement.table.sql keyword.other.noun.sql
 --^^^^^ meta.statement.table.sql
 --    ^ meta.table-name.sql
   UNION
@@ -26407,15 +26407,15 @@ TABLE t
 --               ^^^^^^^ meta.group.sql meta.statement.table.sql
 --                      ^ meta.group.sql - meta.statement
 --                       ^ - meta.statement - meta.group
---^^^^ keyword.other.verb.sql
+--^^^^ keyword.other.noun.sql
 --     ^ meta.table-name.sql
 --        ^^^^^ keyword.other.sql
---               ^^^^^ keyword.other.verb.sql
+--               ^^^^^ keyword.other.noun.sql
 --                     ^ meta.table-name.sql
 
 -- TABLE (incomplete)
 TABLE;
--- <- meta.statement.table.sql keyword.other.verb.sql
+-- <- meta.statement.table.sql keyword.other.noun.sql
 --^^^ meta.statement.table.sql
 --   ^ - meta.statement
 --   ^ punctuation.terminator.statement.sql
@@ -27476,9 +27476,9 @@ WITH x AS (TABLE t) TABLE x;
 --                 ^ meta.statement.with.sql - meta.group
 --                  ^^^^^^^ meta.statement.table.sql - meta.statement.with
 --                         ^ - meta.statement
---         ^^^^^ keyword.other.verb.sql
+--         ^^^^^ keyword.other.noun.sql
 --               ^ meta.table-name.sql
---                  ^^^^^ keyword.other.verb.sql
+--                  ^^^^^ keyword.other.noun.sql
 --                        ^ meta.table-name.sql
 --                         ^ punctuation.terminator.statement.sql
 

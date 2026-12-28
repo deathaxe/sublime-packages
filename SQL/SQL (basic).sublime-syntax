@@ -2970,7 +2970,7 @@ contexts:
     # (opt-in: ANSI, MySQL and PostgreSQL)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
     - match: \b(?i:table)\b
-      scope: keyword.other.verb.sql
+      scope: keyword.other.noun.sql
       set:
         - inside-table-statement
         - expect-target-table-name

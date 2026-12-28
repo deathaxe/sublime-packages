@@ -1766,7 +1766,7 @@ MERGE INTO ONLY {{ t }} USING u ON a = b WHEN MATCHED THEN DO NOTHING;
 
 -- TABLE <table name> (interpolated names)
 TABLE {{ t }} ORDER BY a;
--- <- meta.statement.table.sql keyword.other.verb.sql - meta.interpolation
+-- <- meta.statement.table.sql keyword.other.noun.sql - meta.interpolation
 --^^^^ meta.statement.table.sql - meta.interpolation
 --    ^^^^^^^ meta.statement.table.sql meta.interpolation.test
 --           ^^^^^^^^^^^ meta.statement.table.sql - meta.interpolation
