@@ -12879,6 +12879,17 @@ EXECUTE s INTO a, JOIN;
 --                    ^ - meta.statement
 --                ^^^^ keyword.other.sql - meta.other-name
 
+-- <into arguments> ::= INTO <into argument> [ { , <into argument> } ... ]
+EXECUTE s INTO a, b.c USING d;
+-- <- meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                           ^ - meta.statement
+--        ^^^^ keyword.other.sql
+--             ^ meta.other-name.sql
+--                ^ meta.database-name.sql
+--                  ^ meta.other-name.sql
+--                    ^^^^^ keyword.other.sql
+
 -- EXECUTE <other name> USING CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name> , <other name>
 EXECUTE s USING CURRENT_TRANSFORM_GROUP_FOR_TYPE a.b, c;
 -- <- meta.statement.execute.sql keyword.other.verb.sql

@@ -946,9 +946,9 @@ contexts:
         - maybe-describe-direction-keyword
 
   inside-describe-statement:
+    - include: dynamic-using-clauses
     # <nesting option> ::= WITH NESTING | WITHOUT NESTING
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nesting-option
-    - include: using-clauses
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push: maybe-nesting-keyword

@@ -4905,9 +4905,8 @@ contexts:
     # (the arguments: the <SQL statement variable> of EXECUTE IMMEDIATE, vendor parameter lists)
     - meta_scope: meta.statement.execute.sql
     - include: pop-before-statement-end
-    - include: using-clauses
-    - include: into-clauses
-    - include: host-parameters
+    - include: dynamic-into-clauses
+    - include: dynamic-using-clauses
     - include: expressions
 
   maybe-sql-statement-name:
@@ -4940,7 +4939,6 @@ contexts:
     - match: \b(?i:attributes|from)\b
       scope: keyword.other.sql
     - include: pop-before-statement-end
-    - include: host-parameters
     - include: expressions-except-column-names
     - include: else-pop
 
@@ -9211,6 +9209,108 @@ contexts:
     - include: single-quoted-string
     - include: maybe-parameter
 
+###[ DYNAMIC INTO CLAUSES ]####################################################
+
+  dynamic-into-clauses:
+    # <dynamic into clause> ::= <into clause>
+    # <into clause> ::= <output using clause>
+    # <output using clause> ::= <into arguments> | <into descriptor>
+    # <into arguments> ::= INTO <into argument> [ { , <into argument> }... ]
+    # <into argument> ::= <target specification>
+    # <into descriptor> ::= INTO [ SQL ] DESCRIPTOR <descriptor name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#output-using-clause
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      push: inside-dynamic-into-clause
+
+  inside-dynamic-into-clause:
+    - include: descriptor-clause
+    - match: (?=\S)
+      set: inside-dynamic-into-arguments-clause
+
+  inside-dynamic-into-arguments-clause:
+    # <dynamic into arguments clause> ::= <into arguments clause>
+    # <into arguments clause> ::= <target specification> [ , ... ]
+    # see <target specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-specification
+    - include: pop-before-using
+    - include: comma-separators
+    - include: dynamic-parameters
+    - include: host-parameters
+    - include: indicator-parameter-clauses
+    - include: other-names
+    - include: else-pop
+
+###[ DYNAMIC USING CLAUSES ]###################################################
+
+  dynamic-using-clauses:
+    # <dynamic using clause> ::= <using clause>
+    # <using clause> ::= <using arguments> | <using input descriptor>
+    # <using arguments> ::= USING <using argument> [ { , <using argument> }... ]
+    # <using argument> ::= <general value specification>
+    # <using input descriptor> ::= <using descriptor>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#input-using-clause
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
+      push: inside-dynamic-using-clause
+
+  inside-dynamic-using-clause:
+    - include: descriptor-clause
+    - match: (?=\S)
+      set: inside-dynamic-using-arguments-clause
+
+  inside-dynamic-using-arguments-clause:
+    # <dynamic using arguments clause> ::= <using arguments clause>
+    # <using arguments clause> ::= USING <general value specification> [ , ... ]
+    # <general value specification> ::=
+    #     <host parameter specification>
+    #   | <SQL parameter reference>
+    #   | <dynamic parameter specification>
+    #   | <embedded variable specification>
+    #   | <collation for clause>
+    #   | CURRENT_CATALOG
+    #   | CURRENT_DEFAULT_TRANSFORM_GROUP
+    #   | CURRENT_PATH
+    #   | CURRENT_ROLE
+    #   | CURRENT_SCHEMA
+    #   | CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name>
+    #   | CURRENT_USER
+    #   | SESSION_USER
+    #   | SYSTEM_USER
+    #   | USER
+    #   | VALUE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
+    - include: comma-separators
+    - include: dynamic-parameters
+    - include: host-parameters
+    - include: collation-for-clauses
+    - include: indicator-parameter-clauses
+    - include: current-transform-group-functions
+    - match: \b{{general_value_specification_constants}}\b
+      scope: constant.language.sql
+    - include: other-names
+    - include: else-pop
+
+  collation-for-clauses:
+    # <collation for clause> ::=
+    #   COLLATION FOR ( <expression> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#current-collation-specification
+    - match: \b(?i:collation)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-group
+        - maybe-for-keyword
+
+  indicator-parameter-clauses:
+    # <indicator parameter clause> ::= <indicator parameter> | <indicator variable>
+    # <indicator parameter> ::= [ INDICATOR ] <host parameter name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-parameter
+    # <indicator variable> ::= [ INDICATOR ] <embedded variable name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-variable
+    - match: \b(?i:indicator)\b
+      scope: keyword.other.sql
+      push: maybe-parameter
+
 ###[ FOR CLAUSES ]#############################################################
 
   for-type-clauses:
@@ -9228,36 +9328,6 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       set: expect-user-defined-type-name
-    - include: else-pop
-
-###[ INTO CLAUSES ]############################################################
-
-  into-clauses:
-    # <into clause> ::= <output using clause>
-    # <output using clause> ::= <into arguments> | <into descriptor>
-    # <into arguments> ::= INTO <into argument> [ { , <into argument> }... ]
-    # <into argument> ::= <target specification>
-    # <into descriptor> ::= INTO [ SQL ] DESCRIPTOR <descriptor name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#output-using-clause
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-      push: inside-into-clause
-
-  inside-into-clause:
-    - include: descriptor-clause
-    - match: (?=\S)
-      set: inside-into-arguments-clause
-
-  inside-into-arguments-clause:
-    # <into arguments clause> ::= <target specification> [ , ... ]
-    # see <target specification>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-specification
-    - include: pop-before-using
-    - include: comma-separators
-    - include: dynamic-parameters
-    - include: host-parameters
-    - include: indicator-parameter-clauses
-    - include: other-names
     - include: else-pop
 
 ###[ JSON CLAUSES ]############################################################
@@ -9624,77 +9694,6 @@ contexts:
     - match: \b(?i:table)\b(?!\s*\()
       scope: keyword.other.noun.sql
       set: expect-table-name
-
-###[ USING CLAUSES ]###########################################################
-
-  using-clauses:
-    # <using clause> ::= <using arguments> | <using input descriptor>
-    # <using arguments> ::= USING <using argument> [ { , <using argument> }... ]
-    # <using argument> ::= <general value specification>
-    # <using input descriptor> ::= <using descriptor>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#input-using-clause
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-      push: inside-using-clause
-
-  inside-using-clause:
-    - include: descriptor-clause
-    - include: expect-using-arguments-clause
-
-  expect-using-arguments-clause:
-    - match: (?=\S)
-      set: inside-using-arguments-clause
-
-  inside-using-arguments-clause:
-    # <using arguments clause> ::= USING <general value specification> [ , ... ]
-    # <general value specification> ::=
-    #     <host parameter specification>
-    #   | <SQL parameter reference>
-    #   | <dynamic parameter specification>
-    #   | <embedded variable specification>
-    #   | <collation for clause>
-    #   | CURRENT_CATALOG
-    #   | CURRENT_DEFAULT_TRANSFORM_GROUP
-    #   | CURRENT_PATH
-    #   | CURRENT_ROLE
-    #   | CURRENT_SCHEMA
-    #   | CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name>
-    #   | CURRENT_USER
-    #   | SESSION_USER
-    #   | SYSTEM_USER
-    #   | USER
-    #   | VALUE
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
-    - include: comma-separators
-    - include: dynamic-parameters
-    - include: host-parameters
-    - include: collation-for-clauses
-    - include: indicator-parameter-clauses
-    - include: current-transform-group-functions
-    - match: \b{{general_value_specification_constants}}\b
-      scope: constant.language.sql
-    - include: other-names
-    - include: else-pop
-
-  collation-for-clauses:
-    # <collation for clause> ::=
-    #   COLLATION FOR ( <expression> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#current-collation-specification
-    - match: \b(?i:collation)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-group
-        - maybe-for-keyword
-
-  indicator-parameter-clauses:
-    # <indicator parameter clause> ::= <indicator parameter> | <indicator variable>
-    # <indicator parameter> ::= [ INDICATOR ] <host parameter name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-parameter
-    # <indicator variable> ::= [ INDICATOR ] <embedded variable name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-variable
-    - match: \b(?i:indicator)\b
-      scope: keyword.other.sql
-      push: maybe-parameter
 
 ###[ KEYWORDS ]################################################################
 
