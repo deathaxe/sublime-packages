@@ -3291,7 +3291,7 @@ contexts:
   inside-override-clause:
     - match: \b(?i:system|user)\b
       scope: storage.modifier.sql
-    - include: maybe-value
+    - include: maybe-value-keyword
 
   partition-or-order-keywords:
     # PARTITION BY, ORDER BY (window specification, MATCH_RECOGNIZE)
@@ -6296,7 +6296,7 @@ contexts:
     - match: \b(?i:nth_value)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push:
-        - maybe-from-first-or-last
+        - maybe-from-first-or-last-keyword
         - maybe-function-call-argument-list
     - match: \b(?i:normalize)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
@@ -6375,7 +6375,7 @@ contexts:
     - match: \b(?i:from)\b
       scope: keyword.other.sql
 
-  maybe-from-first-or-last:
+  maybe-from-first-or-last-keyword:
     # (FROM FIRST | LAST is no FROM clause: FIRST and LAST are reserved)
     - match: \b(?i:(from)\s+(first|last))\b
       captures:
@@ -9721,7 +9721,7 @@ contexts:
       pop: 1
     - include: else-pop
 
-  maybe-value:
+  maybe-value-keyword:
     - match: \b(?i:value)\b
       scope: storage.modifier.sql
       pop: 1

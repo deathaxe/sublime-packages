@@ -4384,8 +4384,7 @@ contexts:
     # SERIAL DEFAULT VALUE (see <column attribute>)
     - match: \b(?i:default)\b
       scope: storage.modifier.sql
-      set: maybe-value
-    - include: else-pop
+    - include: maybe-value-keyword
 
   mysql-maybe-storage-media-value:
     # { DISK | MEMORY | DEFAULT }
