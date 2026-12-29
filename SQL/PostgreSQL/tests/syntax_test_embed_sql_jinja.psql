@@ -1800,9 +1800,20 @@ PREPARE {{ p }} AS SELECT 1;
 --             ^^^^ meta.statement.prepare.sql - meta.interpolation - meta.statement.select
 --                 ^^^^^^^^ meta.statement.prepare.sql meta.statement.select.sql
 --                         ^ - meta.statement
---      ^^ meta.other-name.sql
+--      ^^ entity.name.function.statement.sql
 --              ^^ keyword.operator.assignment.as.sql
 --                 ^^^^^^ keyword.other.verb.sql
+
+-- PREPARE <statement name> AS <statement> (name composed with an interpolation)
+PREPARE {{ p }}_v2 AS SELECT 1;
+-- <- meta.statement.prepare.sql - meta.interpolation
+--^^^^^^ meta.statement.prepare.sql - meta.interpolation
+--      ^^^^^^^ meta.statement.prepare.sql meta.interpolation.test
+--             ^^^^^^^ meta.statement.prepare.sql - meta.interpolation - meta.statement.select
+--                    ^^^^^^^^ meta.statement.prepare.sql meta.statement.select.sql
+--                            ^ - meta.statement
+--             ^^^ entity.name.function.statement.sql
+--                 ^^ keyword.operator.assignment.as.sql
 
 -- IMPORT FOREIGN SCHEMA <schema name> LIMIT TO ( <table name> ) FROM SERVER <server name> INTO <schema name> (interpolated names)
 IMPORT FOREIGN SCHEMA {{ s }} LIMIT TO ({{ t }}) FROM SERVER {{ v }} INTO {{ x }};

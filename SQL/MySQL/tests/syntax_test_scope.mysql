@@ -22870,8 +22870,36 @@ PREPARE stmt FROM @sql ;
 -- <- meta.statement.prepare.sql keyword.other.verb.sql
 -- ^^^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
 --                     ^ - meta.statement
---      ^^^^ meta.other-name.sql
+--      ^^^^ entity.name.function.statement.sql
 --           ^^^^ keyword.other.sql
+--                ^^^^ variable.other.sql
+
+-- PREPARE <statement name> FROM <system variable>
+PREPARE stmt FROM @@global.sql_mode;
+-- <- meta.statement.prepare.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
+--                                 ^ - meta.statement
+--      ^^^^ entity.name.function.statement.sql
+--                ^^ variable.language.sql punctuation.definition.variable.sql
+--                  ^^^^^^ variable.language.sql
+--                         ^^^^^^^^ variable.other.member.sql
+
+-- PREPARE <statement name> FROM <named parameter marker>
+PREPARE stmt FROM :q;
+-- <- meta.statement.prepare.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
+--                  ^ - meta.statement
+--                ^ variable.parameter.sql punctuation.definition.variable.sql
+--                 ^ variable.parameter.sql
+
+-- PREPARE <statement name> FROM <user variable> , a comment before the name
+PREPARE /* c */ stmt FROM @sql;
+-- <- meta.statement.prepare.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
+--                            ^ - meta.statement
+--      ^^^^^^^ comment.block.sql - entity.name
+--              ^^^^ entity.name.function.statement.sql
+--                        ^ variable.other.sql punctuation.definition.variable.sql
 
 -- ----------------------------------------------------------------------------
 -- PURGE statements

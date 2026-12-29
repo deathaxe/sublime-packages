@@ -6170,6 +6170,20 @@ contexts:
 
 ###[ VARIABLES ]###############################################################
 
+  maybe-parameter:
+    - meta_prepend: true
+    # see <system variable>
+    - match: '@@(?={{simple_identifier_start}}|{{backtick_quote}})'
+      scope: punctuation.definition.variable.sql
+      set:
+        - mysql-maybe-system-variable-member
+        - mysql-system-variable-name-meta
+        - identifier-part
+    # see <user variable>
+    - match: '{{user_variable_begin}}'
+      scope: punctuation.definition.variable.sql
+      set: [variable-name-meta, mysql-identifier-or-string-part]
+
   mysql-variables:
     # <named parameter marker> ::= : <parameter name>
     # https://mariadb.com/docs/server/editions-and-compatibility/comparisons-with-other-databases/sql_modeoracle#prepared-statements

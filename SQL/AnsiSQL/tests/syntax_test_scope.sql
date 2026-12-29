@@ -14492,7 +14492,7 @@ PREPARE s FROM 'SELECT 1' ;
 --             ^^^^^^^^^^ meta.statement.prepare.sql meta.string.sql
 --                       ^ meta.statement.prepare.sql - meta.string
 --                        ^ - meta.statement
---      ^ meta.other-name.sql
+--      ^ entity.name.function.statement.sql
 --        ^^^^ keyword.other.sql
 --             ^^^^^^^^^^ string.quoted.single.sql
 
@@ -14501,7 +14501,7 @@ PREPARE s ATTRIBUTES :attr FROM :src ;
 -- <- meta.statement.prepare.sql keyword.other.verb.sql
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
 --                                   ^ - meta.statement
---      ^ meta.other-name.sql
+--      ^ entity.name.function.statement.sql
 --        ^^^^^^^^^^ keyword.other.sql
 --                   ^^^^^ variable.parameter.sql
 --                   ^ punctuation.definition.variable.sql

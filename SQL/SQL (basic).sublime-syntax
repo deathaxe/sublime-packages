@@ -4889,24 +4889,35 @@ contexts:
       scope: keyword.other.verb.sql
       set:
         - prepare-meta
-        - inside-prepare-statement
-        - maybe-prepare-target
-
-  inside-prepare-statement:
-    - match: \b(?i:attributes|from)\b
-      scope: keyword.other.sql
-    - include: pop-before-statement-end
-    - include: expressions-except-column-names
-    - include: else-pop
-
-  maybe-prepare-target:
-    # (dialects prepend their keywords)
-    - meta_include_prototype: false
-    - include: maybe-other-name
+        - prepare-target
 
   prepare-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.prepare.sql
+    - include: immediately-pop
+
+  prepare-target:
+    # (dialects prepend their targets)
+    - meta_include_prototype: false
+    - include: comments
+    - match: (?=\S)
+      set:
+        - inside-prepare-statement
+        - prepare-statement-name-meta
+        - single-identifier
+
+  inside-prepare-statement:
+    - match: \b(?i:attributes)\b
+      scope: keyword.other.sql
+      push: maybe-simple-value
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+      push: maybe-simple-value
+    - include: else-pop
+
+  prepare-statement-name-meta:
+    - meta_include_prototype: false
+    - meta_scope: entity.name.function.statement.sql
     - include: immediately-pop
 
 ###[ TRANSACTION STATEMENTS ]##################################################
@@ -9203,7 +9214,7 @@ contexts:
     #   | <SQL parameter reference> | <embedded variable name>
     # (a string literal, a host parameter or a name)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
-    - include: single-quoted-string
+    - include: string
     - include: maybe-parameter
 
 ###[ DYNAMIC INTO CLAUSES ]####################################################

@@ -22732,7 +22732,7 @@ PREPARE q ( int , text ) AS SELECT $1 ;
 --                      ^^^^ meta.statement.prepare.sql - meta.statement.select - meta.group
 --                          ^^^^^^^^^^ meta.statement.prepare.sql meta.statement.select.sql
 --                                    ^ - meta.statement
---      ^ meta.other-name.sql
+--      ^ entity.name.function.statement.sql
 --        ^ punctuation.section.group.begin.sql
 --          ^^^ storage.type.sql
 --              ^ punctuation.separator.sequence.sql
@@ -22748,7 +22748,7 @@ PREPARE p AS; SELECT 1;
 --          ^^ - meta.statement
 --            ^^^^^^^^ meta.statement.select.sql
 --                    ^ - meta.statement
---      ^ meta.other-name.sql
+--      ^ entity.name.function.statement.sql
 --        ^^ keyword.operator.assignment.as.sql
 --          ^ punctuation.terminator.statement.sql
 --            ^^^^^^ keyword.other.verb.sql

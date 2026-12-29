@@ -4347,6 +4347,14 @@ contexts:
     - include: pop-before-reserved-word-except-call
     - include: expressions
 
+  prepare-target:
+    # <prepare transaction statement> ::= PREPARE TRANSACTION <transaction id>
+    # https://www.postgresql.org/docs/current/sql-prepare-transaction.html
+    - meta_prepend: true
+    - match: \b(?i:transaction)\b
+      scope: keyword.other.noun.sql
+      set: maybe-single-string
+
   inside-prepare-statement:
     - meta_prepend: true
     # <prepare statement> ::= PREPARE <statement name> [ ( <data type>
@@ -4358,14 +4366,6 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: maybe-statement
-
-  maybe-prepare-target:
-    # <prepare transaction statement> ::= PREPARE TRANSACTION <transaction id>
-    # https://www.postgresql.org/docs/current/sql-prepare-transaction.html
-    - meta_prepend: true
-    - match: \b(?i:transaction)\b
-      scope: keyword.other.noun.sql
-      pop: 1
 
 ###[ IMPORT STATEMENTS ]#######################################################
 
