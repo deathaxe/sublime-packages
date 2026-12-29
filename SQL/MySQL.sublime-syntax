@@ -3074,6 +3074,13 @@ contexts:
       pop: 1
     - include: else-pop
 
+###[ GET STATEMENTS ]##########################################################
+
+  inside-get-statement:
+    # <get statement> ::= <get diagnostics statement>
+    - meta_prepend: true
+    - include: get-diagnostics-statement
+
 ###[ HANDLER STATEMENTS ]######################################################
 
   mysql-handler-statement:
@@ -3454,6 +3461,33 @@ contexts:
       scope: keyword.other.sql
     - include: else-pop
 
+###[ SET STATEMENTS ]##########################################################
+
+  inside-set-statement:
+    # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
+    - meta_prepend: true
+    - include: mysql-variable-scope-modifiers
+    - include: mysql-on-off-constants
+
+  maybe-set-target:
+    - meta_prepend: true
+    # <transition variable assignment> ::= SET NEW . <column name> = <expression>
+    # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
+    - include: transition-variables
+    - include: mysql-set-password
+    - include: mysql-set-role
+    - include: mysql-set-names-target
+    - include: mysql-set-resource-group
+    - match: \b{{variable_scope_modifiers}}\b
+      scope: storage.modifier.mysql
+      set: mysql-maybe-set-scope-target
+    - match: ((@@){{variable_scope_modifiers}})(\.)
+      captures:
+        1: variable.language.mysql
+        2: punctuation.definition.variable.mysql
+        3: punctuation.accessor.dot.mysql
+      set: mysql-maybe-set-other-assignment
+
 ###[ SHOW STATEMENTS ]#########################################################
 
   mysql-show-statement:
@@ -3637,40 +3671,6 @@ contexts:
         - maybe-role-name-list
         - expect-role-name
     - include: else-pop
-
-###[ DIAGNOSTICS STATEMENTS ]##################################################
-
-  inside-get-statement:
-    # <get statement> ::= <get diagnostics statement>
-    - meta_prepend: true
-    - include: get-diagnostics-branch
-
-###[ SET STATEMENTS ]##########################################################
-
-  inside-set-statement:
-    # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
-    - meta_prepend: true
-    - include: mysql-variable-scope-modifiers
-    - include: mysql-on-off-constants
-
-  maybe-set-target:
-    - meta_prepend: true
-    # <transition variable assignment> ::= SET NEW . <column name> = <expression>
-    # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
-    - include: transition-variables
-    - include: mysql-set-password
-    - include: mysql-set-role
-    - include: mysql-set-names-target
-    - include: mysql-set-resource-group
-    - match: \b{{variable_scope_modifiers}}\b
-      scope: storage.modifier.mysql
-      set: mysql-maybe-set-scope-target
-    - match: ((@@){{variable_scope_modifiers}})(\.)
-      captures:
-        1: variable.language.mysql
-        2: punctuation.definition.variable.mysql
-        3: punctuation.accessor.dot.mysql
-      set: mysql-maybe-set-other-assignment
 
 ###[ TABLE MAINTENANCE STATEMENTS ]############################################
 

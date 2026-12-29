@@ -830,17 +830,6 @@ contexts:
     - include: create-table
     - include: else-pop
 
-###[ DIAGNOSTICS STATEMENTS ]##################################################
-
-  inside-get-statement:
-    # <get statement> ::= <get diagnostics statement> | <get descriptor statement>
-    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
-    #   <get descriptor information>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
-    - meta_prepend: true
-    - include: get-diagnostics-branch
-    - include: descriptor-information-clause
-
 ###[ DYNAMIC STATEMENTS ]######################################################
 
   maybe-allocate-with-clause:
@@ -981,6 +970,17 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.pipe.sql
     - include: immediately-pop
+
+###[ GET STATEMENTS ]##########################################################
+
+  inside-get-statement:
+    # <get statement> ::= <get diagnostics statement> | <get descriptor statement>
+    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
+    #   <get descriptor information>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
+    - meta_prepend: true
+    - include: get-diagnostics-statement
+    - include: descriptor-information-clause
 
 ###[ EXPRESSIONS ]#############################################################
 

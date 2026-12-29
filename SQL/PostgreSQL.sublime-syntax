@@ -4280,18 +4280,6 @@ contexts:
     - meta_scope: meta.statement.do.sql
     - include: immediately-pop
 
-###[ DIAGNOSTICS STATEMENTS ]##################################################
-
-  inside-get-statement:
-    # <get statement> ::= <get diagnostics statement> | <get descriptor statement>
-    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
-    #   <get descriptor information>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
-    # https://www.postgresql.org/docs/19/ecpg-sql-get-descriptor.html
-    - meta_prepend: true
-    - include: get-diagnostics-branch
-    - include: descriptor-information-clause
-
 ###[ DYNAMIC STATEMENTS ]######################################################
 
   inside-deallocate-statement:
@@ -4337,6 +4325,18 @@ contexts:
     - match: \b(?i:as)\b
       scope: keyword.operator.assignment.as.sql
       set: maybe-statement
+
+###[ GET STATEMENTS ]##########################################################
+
+  inside-get-statement:
+    # <get statement> ::= <get diagnostics statement> | <get descriptor statement>
+    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
+    #   <get descriptor information>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
+    # https://www.postgresql.org/docs/19/ecpg-sql-get-descriptor.html
+    - meta_prepend: true
+    - include: get-diagnostics-statement
+    - include: descriptor-information-clause
 
 ###[ IMPORT STATEMENTS ]#######################################################
 

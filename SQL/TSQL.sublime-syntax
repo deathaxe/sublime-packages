@@ -7471,18 +7471,6 @@ contexts:
     - match: \b{{cursor_options}}\b
       scope: storage.modifier.tsql
 
-###[ DIAGNOSTICS STATEMENTS ]##################################################
-
-  inside-get-statement:
-    # <get statement> ::= <get conversation group statement>
-    # <get conversation group statement> ::= [ WAITFOR ( ] GET CONVERSATION GROUP
-    #   <local variable> FROM <queue name> [ ) ] [ , TIMEOUT <timeout> ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/get-conversation-group-transact-sql
-    - meta_prepend: true
-    - match: \b(?i:conversation)\b
-      scope: keyword.other.noun.sql
-      set: tsql-inside-get-conversation-group-statement
-
 ###[ DYNAMIC STATEMENTS ]######################################################
 
   tsql-execute-statement:
@@ -7599,6 +7587,18 @@ contexts:
       scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
+
+###[ GET STATEMENTS ]##########################################################
+
+  inside-get-statement:
+    # <get statement> ::= <get conversation group statement>
+    # <get conversation group statement> ::= [ WAITFOR ( ] GET CONVERSATION GROUP
+    #   <local variable> FROM <queue name> [ ) ] [ , TIMEOUT <timeout> ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/get-conversation-group-transact-sql
+    - meta_prepend: true
+    - match: \b(?i:conversation)\b
+      scope: keyword.other.noun.sql
+      set: tsql-inside-get-conversation-group-statement
 
 ###[ PRINT STATEMENTS ]########################################################
 
