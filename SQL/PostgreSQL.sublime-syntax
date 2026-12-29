@@ -3612,41 +3612,6 @@ contexts:
 
 ###[ DML SET STATEMENTS ]######################################################
 
-  maybe-set-target:
-    # <set statement> ::= SET [ SESSION | LOCAL ] <configuration parameter>
-    #   { { TO | = } { <expression> [ , ... ] | DEFAULT } | FROM CURRENT }
-    #   | SET [ SESSION | LOCAL ] TIME ZONE { <expression> | LOCAL | DEFAULT }
-    # https://www.postgresql.org/docs/current/sql-set.html
-    # <set role statement> ::= SET [ SESSION | LOCAL ] ROLE { <role name> | NONE }
-    # <set transaction statement> ::= SET TRANSACTION <transaction mode> [ , ... ]
-    #   | SET SESSION CHARACTERISTICS AS TRANSACTION <transaction mode> [ , ... ]
-    # https://www.postgresql.org/docs/current/sql-set-role.html
-    # https://www.postgresql.org/docs/current/sql-set-transaction.html
-    - meta_prepend: true
-    - match: \b(?i:local)\b
-      scope: storage.modifier.psql
-    - match: \b(?i:session)\b
-      scope: storage.modifier.psql
-      push: inside-set-session-clause
-    - match: '{{configuration_parameter_begin}}'
-      set: [pgsql-set-value, variable-name-meta, namespace-qualified-identifier]
-    # <set xml option statement> ::= SET [ SESSION | LOCAL ] XML OPTION { DOCUMENT | CONTENT }
-    # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
-    - match: \b(?i:xml)\b
-      scope: variable.parameter.sql
-      set: pgsql-maybe-xml-option
-
-  inside-set-session-clause:
-    # <set session clause> ::= SESSION AUTHORIZATION { <user name> | DEFAULT }
-    #   | SESSION CHARACTERISTICS AS TRANSACTION <transaction mode> [ , ... ]
-    # <set session authorization statement> ::= SET [ SESSION | LOCAL ]
-    #   SESSION AUTHORIZATION { <user name> | DEFAULT }
-    # https://www.postgresql.org/docs/current/sql-set-session-authorization.html
-    - meta_prepend: true
-    - match: \b(?i:authorization)\b
-      scope: variable.parameter.sql
-      set: pgsql-expect-session-authorization-value
-
   pgsql-expect-session-authorization-value:
     - meta_include_prototype: false
     - include: default-constant
@@ -4766,6 +4731,43 @@ contexts:
       scope: keyword.other.sql
       set: maybe-other-name
     - include: else-pop
+
+###[ SET STATEMENTS ]##########################################################
+
+  maybe-set-target:
+    # <set statement> ::= SET [ SESSION | LOCAL ] <configuration parameter>
+    #   { { TO | = } { <expression> [ , ... ] | DEFAULT } | FROM CURRENT }
+    #   | SET [ SESSION | LOCAL ] TIME ZONE { <expression> | LOCAL | DEFAULT }
+    # https://www.postgresql.org/docs/current/sql-set.html
+    # <set role statement> ::= SET [ SESSION | LOCAL ] ROLE { <role name> | NONE }
+    # <set transaction statement> ::= SET TRANSACTION <transaction mode> [ , ... ]
+    #   | SET SESSION CHARACTERISTICS AS TRANSACTION <transaction mode> [ , ... ]
+    # https://www.postgresql.org/docs/current/sql-set-role.html
+    # https://www.postgresql.org/docs/current/sql-set-transaction.html
+    - meta_prepend: true
+    - match: \b(?i:local)\b
+      scope: storage.modifier.psql
+    - match: \b(?i:session)\b
+      scope: storage.modifier.psql
+      push: inside-set-session-clause
+    - match: '{{configuration_parameter_begin}}'
+      set: [pgsql-set-value, variable-name-meta, namespace-qualified-identifier]
+    # <set xml option statement> ::= SET [ SESSION | LOCAL ] XML OPTION { DOCUMENT | CONTENT }
+    # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
+    - match: \b(?i:xml)\b
+      scope: variable.parameter.sql
+      set: pgsql-maybe-xml-option
+
+  inside-set-session-clause:
+    # <set session clause> ::= SESSION AUTHORIZATION { <user name> | DEFAULT }
+    #   | SESSION CHARACTERISTICS AS TRANSACTION <transaction mode> [ , ... ]
+    # <set session authorization statement> ::= SET [ SESSION | LOCAL ]
+    #   SESSION AUTHORIZATION { <user name> | DEFAULT }
+    # https://www.postgresql.org/docs/current/sql-set-session-authorization.html
+    - meta_prepend: true
+    - match: \b(?i:authorization)\b
+      scope: variable.parameter.sql
+      set: pgsql-expect-session-authorization-value
 
 ###[ SHOW STATEMENTS ]#########################################################
 

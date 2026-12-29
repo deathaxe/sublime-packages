@@ -6458,44 +6458,6 @@ contexts:
 
 ###[ DML SET STATEMENTS ]######################################################
 
-  maybe-set-target:
-    # <set statement> ::= SET <set option> { ON | OFF }
-    #   | SET <local variable> [ . <property name> ] { = | += | -= | *= | /= | %= | &= | ^= | '|=' }
-    #   <expression>
-    # <set option> ::= ANSI_NULLS | ANSI_WARNINGS | NOCOUNT | NOEXEC | QUOTED_IDENTIFIER
-    #   | SHOWPLAN_ALL | SHOWPLAN_TEXT | SHOWPLAN_XML | XACT_ABORT | ...
-    # <set statistics statement> ::= SET STATISTICS <statistics option> [ , ... ] { ON | OFF }
-    # <statistics option> ::= IO | TIME | XML | PROFILE
-    # <set offsets statement> ::= SET OFFSETS <offset keyword> [ , ... ] { ON | OFF }
-    # <offset keyword> ::= SELECT | FROM | ORDER | TABLE | PROCEDURE | STATEMENT | PARAM
-    #   | EXECUTE
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statements-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-local-variable-transact-sql
-    - meta_prepend: true
-    - match: \b{{set_switches}}\b
-      scope: variable.parameter.sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-io-transact-sql
-    - match: \b(?i:statistics)\b
-      scope: variable.parameter.sql
-      push: tsql-maybe-statistics-option-list
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-offsets-transact-sql
-    - match: \b(?i:offsets)\b
-      scope: variable.parameter.sql
-      push: tsql-maybe-offset-keyword-list
-    # <set identity insert statement> ::= SET IDENTITY_INSERT <table name> { ON | OFF }
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-identity-insert-transact-sql
-    - match: \b(?i:identity_insert)\b
-      scope: variable.parameter.sql
-      push: expect-table-name
-    - match: \b(?i:deadlock_priority)\b
-      scope: variable.parameter.sql
-      set: tsql-maybe-deadlock-priority
-    - include: onoff-constants
-    - include: tsql-variables
-    - match: =(?!=)
-      scope: keyword.operator.assignment.sql
-    - include: comma-separators
-
   tsql-maybe-deadlock-priority:
     # <set deadlock priority statement> ::= SET DEADLOCK_PRIORITY
     #   { LOW | NORMAL | HIGH | <numeric priority> | <local variable> }
@@ -7863,6 +7825,46 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.statement.send.sql
     - include: immediately-pop
+
+###[ SET STATEMENTS ]##########################################################
+
+  maybe-set-target:
+    # <set statement> ::= SET <set option> { ON | OFF }
+    #   | SET <local variable> [ . <property name> ] { = | += | -= | *= | /= | %= | &= | ^= | '|=' }
+    #   <expression>
+    # <set option> ::= ANSI_NULLS | ANSI_WARNINGS | NOCOUNT | NOEXEC | QUOTED_IDENTIFIER
+    #   | SHOWPLAN_ALL | SHOWPLAN_TEXT | SHOWPLAN_XML | XACT_ABORT | ...
+    # <set statistics statement> ::= SET STATISTICS <statistics option> [ , ... ] { ON | OFF }
+    # <statistics option> ::= IO | TIME | XML | PROFILE
+    # <set offsets statement> ::= SET OFFSETS <offset keyword> [ , ... ] { ON | OFF }
+    # <offset keyword> ::= SELECT | FROM | ORDER | TABLE | PROCEDURE | STATEMENT | PARAM
+    #   | EXECUTE
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statements-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/set-local-variable-transact-sql
+    - meta_prepend: true
+    - match: \b{{set_switches}}\b
+      scope: variable.parameter.sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-statistics-io-transact-sql
+    - match: \b(?i:statistics)\b
+      scope: variable.parameter.sql
+      push: tsql-maybe-statistics-option-list
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-offsets-transact-sql
+    - match: \b(?i:offsets)\b
+      scope: variable.parameter.sql
+      push: tsql-maybe-offset-keyword-list
+    # <set identity insert statement> ::= SET IDENTITY_INSERT <table name> { ON | OFF }
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/set-identity-insert-transact-sql
+    - match: \b(?i:identity_insert)\b
+      scope: variable.parameter.sql
+      push: expect-table-name
+    - match: \b(?i:deadlock_priority)\b
+      scope: variable.parameter.sql
+      set: tsql-maybe-deadlock-priority
+    - include: onoff-constants
+    - include: tsql-variables
+    - match: =(?!=)
+      scope: keyword.operator.assignment.sql
+    - include: comma-separators
 
 ###[ TEXT STATEMENTS ]#########################################################
 

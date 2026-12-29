@@ -2110,42 +2110,6 @@ contexts:
 
 ###[ DML SET STATEMENTS ]######################################################
 
-  mysql-maybe-system-variable-member:
-    - match: \s*(\.)
-      captures:
-        1: punctuation.accessor.dot.sql
-      set: [mysql-variable-member, namespace-qualified-identifier]
-    - include: immediately-pop
-
-  inside-set-statement:
-    # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
-    - meta_prepend: true
-    - include: mysql-variable-scope-modifiers
-    - include: mysql-on-off-constants
-
-  mysql-variable-scope-modifiers:
-    - match: \b{{variable_scope_modifiers}}\b
-      scope: storage.modifier.mysql
-
-  maybe-set-target:
-    - meta_prepend: true
-    # <transition variable assignment> ::= SET NEW . <column name> = <expression>
-    # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
-    - include: transition-variables
-    - include: mysql-set-password
-    - include: mysql-set-role
-    - include: mysql-set-names-target
-    - include: mysql-set-resource-group
-    - match: \b{{variable_scope_modifiers}}\b
-      scope: storage.modifier.mysql
-      set: mysql-maybe-set-scope-target
-    - match: ((@@){{variable_scope_modifiers}})(\.)
-      captures:
-        1: variable.language.mysql
-        2: punctuation.definition.variable.mysql
-        3: punctuation.accessor.dot.mysql
-      set: mysql-maybe-set-other-assignment
-
   mysql-maybe-set-scope-target:
     - meta_include_prototype: false
     # SET { GLOBAL | SESSION | LOCAL } TRANSACTION <transaction characteristic> [ , ... ]
@@ -2193,6 +2157,13 @@ contexts:
     # see <set variable value> (no variable if assigned to)
     - match: \b(?i:off|on)\b(?!\s*:?=)
       scope: constant.language.sql
+
+  mysql-maybe-system-variable-member:
+    - match: \s*(\.)
+      captures:
+        1: punctuation.accessor.dot.sql
+      set: [mysql-variable-member, namespace-qualified-identifier]
+    - include: immediately-pop
 
   mysql-variable-member:
     - meta_include_prototype: false
@@ -2341,6 +2312,10 @@ contexts:
         - maybe-role-name-list
         - expect-role-name
     - include: else-pop
+
+  mysql-variable-scope-modifiers:
+    - match: \b{{variable_scope_modifiers}}\b
+      scope: storage.modifier.mysql
 
 ###[ DML TABLE STATEMENTS ]####################################################
 
@@ -3669,6 +3644,33 @@ contexts:
     # <get statement> ::= <get diagnostics statement>
     - meta_prepend: true
     - include: get-diagnostics-branch
+
+###[ SET STATEMENTS ]##########################################################
+
+  inside-set-statement:
+    # see <set variable statement>: GLOBAL a = 1, PERSIST b = 2
+    - meta_prepend: true
+    - include: mysql-variable-scope-modifiers
+    - include: mysql-on-off-constants
+
+  maybe-set-target:
+    - meta_prepend: true
+    # <transition variable assignment> ::= SET NEW . <column name> = <expression>
+    # https://dev.mysql.com/doc/refman/26.10/en/trigger-syntax.html
+    - include: transition-variables
+    - include: mysql-set-password
+    - include: mysql-set-role
+    - include: mysql-set-names-target
+    - include: mysql-set-resource-group
+    - match: \b{{variable_scope_modifiers}}\b
+      scope: storage.modifier.mysql
+      set: mysql-maybe-set-scope-target
+    - match: ((@@){{variable_scope_modifiers}})(\.)
+      captures:
+        1: variable.language.mysql
+        2: punctuation.definition.variable.mysql
+        3: punctuation.accessor.dot.mysql
+      set: mysql-maybe-set-other-assignment
 
 ###[ TABLE MAINTENANCE STATEMENTS ]############################################
 
