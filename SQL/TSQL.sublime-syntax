@@ -9811,7 +9811,6 @@ contexts:
       captures:
         1: punctuation.definition.variable.sql
       push: tsql-maybe-variable-member
-    - include: default-constants
 
   tsql-maybe-variable-member:
     # see <table source>: <local variable> . <function call> ( <expression> [ , ... ] )

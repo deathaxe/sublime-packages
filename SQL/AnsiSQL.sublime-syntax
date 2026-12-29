@@ -679,7 +679,7 @@ contexts:
     - match: \b(?i:locator)\b
       scope: keyword.other.sql
     - include: comma-separators
-    - include: host-parameters
+    - include: host-parameter-names
     - include: else-pop
 
 ###[ DML CLAUSES ]#############################################################
@@ -870,7 +870,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#occurrences
     - match: \b(?i:max)\b
       scope: keyword.other.sql
-    - include: host-parameters
+    - include: host-parameter-names
     - include: numbers
     - include: else-pop
 

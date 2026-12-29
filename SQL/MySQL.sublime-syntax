@@ -1815,6 +1815,7 @@ contexts:
     - match: \b(?i:for)\b
       scope: keyword.other.sql
       push: mysql-inside-explain-for-clause
+    - include: host-parameter-names
     - include: mysql-variables
     - include: else-pop
 
@@ -5565,6 +5566,16 @@ contexts:
     - include: equals-assignment-operators
     - include: maybe-single-string
 
+###[ VALUES ]##################################################################
+
+  maybe-general-value:
+    - meta_prepend: true
+    - include: mysql-variable
+
+  maybe-simple-value:
+    - meta_prepend: true
+    - include: mysql-variable
+
 ###[ TYPES ]###################################################################
 
   built-in-types:
@@ -6170,24 +6181,7 @@ contexts:
 
 ###[ VARIABLES ]###############################################################
 
-  maybe-parameter:
-    - meta_prepend: true
-    # see <system variable>
-    - match: '@@(?={{simple_identifier_start}}|{{backtick_quote}})'
-      scope: punctuation.definition.variable.sql
-      set:
-        - mysql-maybe-system-variable-member
-        - mysql-system-variable-name-meta
-        - identifier-part
-    # see <user variable>
-    - match: '{{user_variable_begin}}'
-      scope: punctuation.definition.variable.sql
-      set: [variable-name-meta, mysql-identifier-or-string-part]
-
   mysql-variables:
-    # <named parameter marker> ::= : <parameter name>
-    # https://mariadb.com/docs/server/editions-and-compatibility/comparisons-with-other-databases/sql_modeoracle#prepared-statements
-    - include: host-parameters
     # <system variable> ::= @@ [ { GLOBAL | SESSION | PERSIST | PERSIST_ONLY } . ] <variable name>
     # https://dev.mysql.com/doc/refman/26.10/en/set-variable.html
     - match: '@@(?={{simple_identifier_start}}|{{backtick_quote}})'
@@ -6202,6 +6196,19 @@ contexts:
     - match: '{{user_variable_begin}}'
       scope: punctuation.definition.variable.sql
       push: [variable-name-meta, mysql-identifier-or-string-part]
+
+  mysql-variable:
+    # see <system variable>
+    - match: '@@(?={{simple_identifier_start}}|{{backtick_quote}})'
+      scope: punctuation.definition.variable.sql
+      set:
+        - mysql-maybe-system-variable-member
+        - mysql-system-variable-name-meta
+        - identifier-part
+    # see <user variable>
+    - match: '{{user_variable_begin}}'
+      scope: punctuation.definition.variable.sql
+      set: [variable-name-meta, mysql-identifier-or-string-part]
 
   mysql-system-variable-name-meta:
     - meta_include_prototype: false

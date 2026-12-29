@@ -19683,6 +19683,15 @@ EXPLAIN ANALYZE FORMAT = JSON INTO @v SELECT 1;
 --                                           ^ meta.number.integer.decimal.sql constant.numeric.value.sql
 --                                            ^ punctuation.terminator.statement.sql
 
+-- EXPLAIN INTO <named parameter marker> <explainable statement> (Oracle mode of MariaDB)
+EXPLAIN INTO :plan SELECT 1;
+-- <- meta.statement.explain.sql - meta.statement.select
+-- ^^^^^^^^^^^^^^^^ meta.statement.explain.sql - meta.statement.select
+--                 ^^^^^^^^ meta.statement.explain.sql meta.statement.select.sql
+--                         ^ - meta.statement
+--           ^ variable.parameter.sql punctuation.definition.variable.sql
+--            ^^^^ variable.parameter.sql
+
 -- EXPLAIN <explainable statement>
 EXPLAIN INSERT INTO t VALUES (1);
 -- <- meta.statement.explain.sql keyword.other.verb.sql - meta.statement.insert

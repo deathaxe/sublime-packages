@@ -4543,11 +4543,11 @@ contexts:
     # <column reference> ::=
     #   <identifier chain>
     #
-    # <host parameter specification> ::= <host parameter name> [ <indicator parameter> ]
+    # see <host parameter specification>
     #
     # <dynamic parameter specification> ::= ?
     #
-    # <embedded variable specification> ::= <embedded variable name> [ <indicator variable> ]
+    # see <embedded variable specification>
     #
     # <target array element specification> ::=
     #   <identifier chain>
@@ -5136,7 +5136,7 @@ contexts:
     # (all but the names of columns and user-defined functions; dialects add their expressions)
     - include: expressions-except-calls
     - include: built-in-function-calls
-    - include: host-parameters
+    - include: host-parameter-names
     - include: dynamic-parameters
     - include: illegal-stray-brackets
     - include: illegal-stray-parens
@@ -6386,7 +6386,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#JSON-name-and-value
     - match: \b(?i:key)\b(?!:|\s*:(?!{{simple_identifier_begin}}))
       scope: keyword.other.sql
-      push: maybe-host-parameter
+      push: maybe-host-parameter-name
     - match: \b(?i:value)\b
       scope: keyword.other.sql
       push: inside-json-object-value
@@ -6403,7 +6403,7 @@ contexts:
 
   maybe-json-name:
     # (at the beginning of an argument VALUE is no keyword)
-    - include: host-parameter
+    - include: host-parameter-name
     - match: (?=\b(?i:value)\b)
       set: [maybe-operator, column-name-meta, table-qualified-identifier]
     - include: else-pop
@@ -9209,14 +9209,6 @@ contexts:
       scope: storage.modifier.sql
     - include: maybe-simple-value
 
-  maybe-simple-value:
-    # <simple value specification> ::= <literal> | <host parameter name>
-    #   | <SQL parameter reference> | <embedded variable name>
-    # (a string literal, a host parameter or a name)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
-    - include: string
-    - include: maybe-parameter
-
 ###[ DYNAMIC INTO CLAUSES ]####################################################
 
   dynamic-into-clauses:
@@ -9234,20 +9226,10 @@ contexts:
   inside-dynamic-into-clause:
     - include: descriptor-name-clause
     - match: (?=\S)
-      set: inside-dynamic-into-arguments-clause
-
-  inside-dynamic-into-arguments-clause:
-    # <dynamic into arguments clause> ::= <into arguments clause>
-    # <into arguments clause> ::= <target specification> [ , ... ]
-    # see <target specification>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#target-specification
-    - include: pop-before-using
-    - include: comma-separators
-    - include: dynamic-parameters
-    - include: host-parameters
-    - include: indicator-parameter-clauses
-    - include: other-names
-    - include: else-pop
+      set:
+        - maybe-simple-value-sequence
+        - maybe-indicator-clause
+        - maybe-simple-value
 
 ###[ DYNAMIC USING CLAUSES ]###################################################
 
@@ -9265,59 +9247,10 @@ contexts:
   inside-dynamic-using-clause:
     - include: descriptor-name-clause
     - match: (?=\S)
-      set: inside-dynamic-using-arguments-clause
-
-  inside-dynamic-using-arguments-clause:
-    # <dynamic using arguments clause> ::= <using arguments clause>
-    # <using arguments clause> ::= USING <general value specification> [ , ... ]
-    # <general value specification> ::=
-    #     <host parameter specification>
-    #   | <SQL parameter reference>
-    #   | <dynamic parameter specification>
-    #   | <embedded variable specification>
-    #   | <collation for clause>
-    #   | CURRENT_CATALOG
-    #   | CURRENT_DEFAULT_TRANSFORM_GROUP
-    #   | CURRENT_PATH
-    #   | CURRENT_ROLE
-    #   | CURRENT_SCHEMA
-    #   | CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name>
-    #   | CURRENT_USER
-    #   | SESSION_USER
-    #   | SYSTEM_USER
-    #   | USER
-    #   | VALUE
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
-    - include: comma-separators
-    - include: dynamic-parameters
-    - include: host-parameters
-    - include: collation-for-clauses
-    - include: indicator-parameter-clauses
-    - include: current-transform-group-functions
-    - match: \b{{general_value_specification_constants}}\b
-      scope: constant.language.sql
-    - include: other-names
-    - include: else-pop
-
-  collation-for-clauses:
-    # <collation for clause> ::=
-    #   COLLATION FOR ( <expression> )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#current-collation-specification
-    - match: \b(?i:collation)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-group
-        - maybe-for-keyword
-
-  indicator-parameter-clauses:
-    # <indicator parameter clause> ::= <indicator parameter> | <indicator variable>
-    # <indicator parameter> ::= [ INDICATOR ] <host parameter name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-parameter
-    # <indicator variable> ::= [ INDICATOR ] <embedded variable name>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-variable
-    - match: \b(?i:indicator)\b
-      scope: keyword.other.sql
-      push: maybe-parameter
+      set:
+        - maybe-general-value-sequence
+        - maybe-indicator-clause
+        - maybe-general-value
 
 ###[ FOR CLAUSES ]#############################################################
 
@@ -9596,7 +9529,7 @@ contexts:
     # (a value may be a <host parameter name>)
     - match: ':'
       scope: punctuation.separator.key-value.sql
-      push: maybe-host-parameter
+      push: maybe-host-parameter-name
 
 ###[ ON TABLE NAME CLAUSES ]###################################################
 
@@ -9702,6 +9635,70 @@ contexts:
     - match: \b(?i:table)\b(?!\s*\()
       scope: keyword.other.noun.sql
       set: expect-table-name
+
+###[ VALUES ]##################################################################
+
+  maybe-general-value-sequence:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: [maybe-indicator-clause, maybe-general-value]
+    - include: else-pop
+
+  maybe-general-value:
+    # <general value specification> ::=
+    #     <host parameter specification>
+    #   | <SQL parameter reference>
+    #   | <dynamic parameter specification>
+    #   | <embedded variable specification>
+    #   | <collation for clause>
+    #   | CURRENT_CATALOG
+    #   | CURRENT_DEFAULT_TRANSFORM_GROUP
+    #   | CURRENT_PATH
+    #   | CURRENT_ROLE
+    #   | CURRENT_SCHEMA
+    #   | CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name>
+    #   | CURRENT_USER
+    #   | SESSION_USER
+    #   | SYSTEM_USER
+    #   | USER
+    #   | VALUE
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
+    - match: \b(?i:current_transform_group_for_type)\b
+      scope: support.function.scalar.sql
+      set: expect-user-defined-type-name
+    - match: \b{{general_value_specification_constants}}\b
+      scope: constant.language.sql
+      pop: 1
+    - include: collation-for-clause
+    - include: dynamic-parameter
+    - include: host-parameter
+    - include: maybe-other-name
+
+  collation-for-clause:
+    # <collation for clause> ::=
+    #   COLLATION FOR ( <expression> )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#current-collation-specification
+    - match: \b(?i:collation)\b
+      scope: keyword.other.sql
+      set:
+        - maybe-group
+        - maybe-for-keyword
+
+  maybe-simple-value-sequence:
+    - match: ','
+      scope: punctuation.separator.sequence.sql
+      push: [maybe-indicator-clause, maybe-simple-value]
+    - include: else-pop
+
+  maybe-simple-value:
+    # <simple value specification> ::= <literal> | <host parameter name>
+    #   | <SQL parameter reference> | <embedded variable name>
+    # (a string literal, a host parameter or a name)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
+    # - include: number
+    - include: string
+    - include: host-parameter
+    - include: maybe-other-name
 
 ###[ KEYWORDS ]################################################################
 
@@ -11829,35 +11826,65 @@ contexts:
     - match: \?
       scope: variable.parameter.sql
 
-  host-parameters:
+  dynamic-parameter:
+    # see <dynamic parameter specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#dynamic-parameter-specification
+    - match: \?
+      scope: variable.parameter.sql
+      pop: 1
+
+  host-parameter:
+    # <host parameter specification> ::= : <host parameter name> [ <indicator parameter> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#host-parameter-specification
+    # <embedded variable specification> ::= : <embedded variable name> [ <indicator variable> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#embedded-variable-specification
+    - match: :{{simple_identifier_begin}}
+      scope: punctuation.definition.variable.sql
+      set:
+        - maybe-indicator-clause
+        - inside-host-parameter-name
+
+  maybe-indicator-clause:
+    # <indicator parameter clause> ::= <indicator parameter> | <indicator variable>
+    # <indicator parameter> ::= [ INDICATOR ] <host parameter name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-parameter
+    # <indicator variable> ::= [ INDICATOR ] <embedded variable name>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#indicator-variable
+    - match: \b(?i:indicator)\b
+      scope: keyword.other.sql
+      set: maybe-indicator-parameter
+    - include: else-pop
+
+  maybe-indicator-parameter:
+    # (names, as interpolation of embedding syntaxes)
+    - meta_include_prototype: false
+    - include: host-parameter-name
+    - include: maybe-other-name
+
+  host-parameter-names:
     # <embedded variable name> ::= : <host identifier>
     # <host identifier> ::= <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#embedded-variable-name
     # <host parameter name> ::= : <identifier>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#host-parameter-name
-    - match: ':{{simple_identifier_begin}}'
+    - match: :{{simple_identifier_begin}}
       scope: punctuation.definition.variable.sql
-      push: inside-host-parameter
+      push: inside-host-parameter-name
 
-  host-parameter:
-    - match: ':{{simple_identifier_begin}}'
+  host-parameter-name:
+    - match: :{{simple_identifier_begin}}
       scope: punctuation.definition.variable.sql
-      set: inside-host-parameter
+      set: inside-host-parameter-name
 
-  inside-host-parameter:
+  inside-host-parameter-name:
     # note: may contain foreign variable interpolation
     - meta_include_prototype: false
     - meta_scope: variable.parameter.sql
     - include: inside-unquoted-identifier-part
 
-  maybe-host-parameter:
-    - include: host-parameter
+  maybe-host-parameter-name:
+    - include: host-parameter-name
     - include: else-pop
-
-  maybe-parameter:
-    - meta_include_prototype: false
-    - include: host-parameter
-    - include: maybe-other-name
 
   maybe-wildcard-identifier:
     - meta_include_prototype: false

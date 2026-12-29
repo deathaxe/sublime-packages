@@ -771,7 +771,7 @@ contexts:
       scope: punctuation.section.braces.begin.sql
       push:
         - cql-inside-dict-or-set
-        - maybe-host-parameter
+        - maybe-host-parameter-name
 
   cql-inside-dict-or-set:
     - meta_scope: meta.braces.cql
@@ -779,7 +779,7 @@ contexts:
     # (a colon before a name begins a <bind marker>, unless it follows a key)
     - match: ','
       scope: punctuation.separator.sequence.sql
-      push: maybe-host-parameter
+      push: maybe-host-parameter-name
     - include: key-value-separators
     - include: expressions-except-column-names
     # <udt literal> field names are identifiers
@@ -1253,7 +1253,7 @@ contexts:
       push: [parameter-name-meta, identifier-part]
     - include: dynamic-parameters
 
-  maybe-host-parameter:
+  maybe-host-parameter-name:
     - meta_prepend: true
     # see <bind marker>
     - match: (:){{identifier_begin}}

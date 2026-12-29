@@ -3273,6 +3273,17 @@ CONNECT TO DEFAULT ;
 --      ^^ keyword.other.sql
 --         ^^^^^^^ constant.language.default.sql
 
+-- <connection target> with indicator parameters (lenient)
+CONNECT TO :s INDICATOR :i AS :n INDICATOR :j USER :u;
+-- <- meta.statement.connect.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.connect.sql
+--                                                   ^ - meta.statement
+--            ^^^^^^^^^ keyword.other.sql
+--                         ^^ keyword.operator.assignment.as.sql
+--                               ^^^^^^^^^ keyword.other.sql
+--                                            ^^^^ keyword.other.noun.sql
+--                                                  ^ variable.parameter.sql
+
 -- ----------------------------------------------------------------------------
 -- COPY DESCRRIPTOR statements
 -- ----------------------------------------------------------------------------
@@ -12889,6 +12900,61 @@ EXECUTE s INTO a, b.c USING d;
 --                ^ meta.database-name.sql
 --                  ^ meta.other-name.sql
 --                    ^^^^^ keyword.other.sql
+
+-- EXECUTE <statement name> USING <host parameter name> INDICATOR <name> , USER
+EXECUTE s USING :a INDICATOR x, USER;
+-- <- meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                                  ^ - meta.statement
+--              ^ variable.parameter.sql punctuation.definition.variable.sql
+--               ^ variable.parameter.sql
+--                 ^^^^^^^^^ keyword.other.sql
+--                           ^ meta.other-name.sql
+--                            ^ punctuation.separator.sequence.sql
+--                              ^^^^ constant.language.sql
+
+-- EXECUTE <statement name> INTO <name> INDICATOR <name> , <name> USING <name> INDICATOR <name> , <name>
+EXECUTE s INTO a INDICATOR b, c USING d INDICATOR e, f INDICATOR g;
+-- <- meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                                                                ^ - meta.statement
+--             ^ meta.other-name.sql
+--               ^^^^^^^^^ keyword.other.sql
+--                         ^ meta.other-name.sql
+--                            ^ meta.other-name.sql
+--                                    ^ meta.other-name.sql
+--                                                ^ meta.other-name.sql
+--                                                   ^ meta.other-name.sql
+--                                                     ^^^^^^^^^ keyword.other.sql
+--                                                               ^ meta.other-name.sql
+
+-- EXECUTE <statement name> USING <dynamic parameter specification> , <other name>
+EXECUTE s USING ?, c;
+-- <- meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                  ^ - meta.statement
+--              ^ variable.parameter.sql
+--                 ^ meta.other-name.sql
+
+-- EXECUTE <statement name> USING USER , VALUE , <other name>
+EXECUTE s USING USER, VALUE, c;
+-- <- meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                            ^ - meta.statement
+--              ^^^^ constant.language.sql
+--                    ^^^^^ constant.language.sql
+--                           ^ meta.other-name.sql
+
+-- EXECUTE <statement name> INTO <name> INDICATOR <host parameter name> , <name>
+EXECUTE s INTO a INDICATOR :b, c;
+-- <- meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                              ^ - meta.statement
+--               ^^^^^^^^^ keyword.other.sql
+--                         ^ variable.parameter.sql punctuation.definition.variable.sql
+--                          ^ variable.parameter.sql
+--                           ^ punctuation.separator.sequence.sql
+--                             ^ meta.other-name.sql
 
 -- EXECUTE <other name> USING CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name> , <other name>
 EXECUTE s USING CURRENT_TRANSFORM_GROUP_FOR_TYPE a.b, c;
@@ -26232,6 +26298,17 @@ SET TRANSFORM GROUP FOR TYPE t abs;
 --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
 --                                ^ - meta.statement
 --                             ^^^ keyword.other.sql
+
+-- <set catalog statement> ::= SET CATALOG <host parameter name> INDICATOR <host parameter name>
+SET CATALOG :c INDICATOR :i;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                         ^ - meta.statement
+--          ^ variable.parameter.sql punctuation.definition.variable.sql
+--           ^ variable.parameter.sql
+--             ^^^^^^^^^ keyword.other.sql
+--                       ^ variable.parameter.sql punctuation.definition.variable.sql
+--                        ^ variable.parameter.sql
 
 -- ----------------------------------------------------------------------------
 -- START statements
