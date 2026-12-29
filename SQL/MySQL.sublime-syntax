@@ -2158,13 +2158,6 @@ contexts:
     - match: \b(?i:off|on)\b(?!\s*:?=)
       scope: constant.language.sql
 
-  mysql-maybe-system-variable-member:
-    - match: \s*(\.)
-      captures:
-        1: punctuation.accessor.dot.sql
-      set: [mysql-variable-member, namespace-qualified-identifier]
-    - include: immediately-pop
-
   mysql-variable-member:
     - meta_include_prototype: false
     - meta_content_scope: variable.other.member.sql
@@ -6205,6 +6198,13 @@ contexts:
     - match: '{{user_variable_begin}}'
       scope: punctuation.definition.variable.sql
       set: [variable-name-meta, mysql-identifier-or-string-part]
+
+  mysql-maybe-system-variable-member:
+    - match: \s*(\.)
+      captures:
+        1: punctuation.accessor.dot.sql
+      set: [mysql-variable-member, namespace-qualified-identifier]
+    - include: immediately-pop
 
   mysql-system-variable-name-meta:
     - meta_include_prototype: false
