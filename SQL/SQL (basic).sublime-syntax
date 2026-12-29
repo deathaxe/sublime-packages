@@ -4820,6 +4820,30 @@ contexts:
 
 ###[ DYNAMIC STATEMENTS ]######################################################
 
+  allocate-statement:
+    # <allocate descriptor statement> ::= ALLOCATE [ SQL ] DESCRIPTOR <conventional descriptor name>
+    #   [ WITH MAX <occurrences> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#allocate-descriptor-statement
+    # ALLOCATE DESCRIPTOR <conventional descriptor name>
+    # https://www.postgresql.org/docs/19/ecpg-sql-allocate-descriptor.html
+    - match: \b(?i:allocate)\b
+      scope: keyword.other.verb.sql
+      set:
+        - allocate-meta
+        - maybe-allocate-with-clause
+        - maybe-descriptor-name-clause
+
+  allocate-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.allocate.sql
+    - include: else-pop
+
+  maybe-allocate-with-clause:
+    # <occurrences> ::= <simple value specification>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#occurrences
+    # (AnsiSQL prepends the keywords)
+    - include: maybe-simple-value
+
   deallocate-statement:
     # used by ANSI SQL, MySQL and PostgreSQL
     # <deallocate statement> ::= DEALLOCATE PREPARE <statement name>
@@ -9185,6 +9209,10 @@ contexts:
     - include: assignment-operators
     - include: expressions-except-column-names
     - include: variable-names
+
+  maybe-descriptor-name-clause:
+    - include: descriptor-name-clause
+    - include: else-pop
 
   descriptor-name-clause:
     # <using descriptor> ::= USING [ SQL ] DESCRIPTOR <descriptor name>

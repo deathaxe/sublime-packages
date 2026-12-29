@@ -35,6 +35,7 @@ contexts:
     - include: pgsql-security-label-statement
     - include: pgsql-show-statement
     - include: pgsql-wait-statement
+    - include: allocate-statement
     - include: deallocate-statement
     - include: get-statement
     - include: prepare-statement

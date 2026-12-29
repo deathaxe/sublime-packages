@@ -291,9 +291,15 @@ ABORT;
 -- ALLOCATE statements
 -- ----------------------------------------------------------------------------
 
--- ALLOCATE <descriptor name> (ISO SQL only)
+-- ALLOCATE <descriptor name>
 ALLOCATE DESCRIPTOR d ;
--- <- - keyword.other.verb - meta.statement.allocate
+-- <- meta.statement.allocate.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.allocate.sql
+--                    ^ - meta.statement
+--^^^^^^ keyword.other.verb.sql
+--       ^^^^^^^^^^ keyword.other.sql
+--                  ^ meta.other-name.sql
+--                    ^ punctuation.terminator.statement.sql
 
 -- GET <descriptor name> (ISO SQL only)
 GET DESCRIPTOR d ;

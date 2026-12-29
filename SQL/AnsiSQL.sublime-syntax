@@ -843,30 +843,13 @@ contexts:
 
 ###[ DYNAMIC STATEMENTS ]######################################################
 
-  allocate-statement:
-    # <allocate descriptor statement> ::= ALLOCATE [ SQL ] DESCRIPTOR <conventional descriptor name>
-    #   [ WITH MAX <occurrences> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#allocate-descriptor-statement
-    - match: \b(?i:allocate)\b
-      scope: keyword.other.verb.sql
-      set:
-        - allocate-meta
-        - maybe-allocate-with-clause
-        - maybe-descriptor-name-clause
-
-  allocate-meta:
-    - meta_include_prototype: false
-    - meta_scope: meta.statement.allocate.sql
-    - include: else-pop
-
   maybe-allocate-with-clause:
+    - meta_prepend: true
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-    # <occurrences> ::= <simple value specification>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#occurrences
+    # see <occurrences>
     - match: \b(?i:max)\b
       scope: keyword.other.sql
-    - include: maybe-simple-value
 
   copy-statement:
     # <copy descriptor statement> ::=
@@ -1213,12 +1196,6 @@ contexts:
 
   maybe-as-table-name-clause:
     - include: as-table-name-clause
-    - include: else-pop
-
-###[ DESCRIPTOR CLAUSES ]######################################################
-
-  maybe-descriptor-name-clause:
-    - include: descriptor-name-clause
     - include: else-pop
 
 ###[ OBJECTS ]#################################################################
