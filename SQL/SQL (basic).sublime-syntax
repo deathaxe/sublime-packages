@@ -3065,13 +3065,7 @@ contexts:
       scope: keyword.other.sql
     - include: order-by-keywords
     - include: grouping-elements
-    # <from clause> ::= FROM <table reference list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-clause
-    - match: \b(?i:from)\b
-      scope: keyword.other.sql
-      push:
-        - maybe-table-reference-list
-        - maybe-table-reference
+    - include: from-table-reference-clauses
     # see <ordering specification>
     - include: sort-order-keywords
     - include: window-clauses
@@ -3360,6 +3354,18 @@ contexts:
     - include: pop-before-reserved-word
     - match: (?=\b(?i:option|output|when|with|{{returning_keywords}})\b)
       pop: 1
+
+###[ DML FROM CLAUSES ]########################################################
+
+  from-table-reference-clauses:
+    # <from table reference clause> ::= <from clause>
+    # <from clause> ::= FROM <table reference list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#from-clause
+    - match: \b(?i:from)\b
+      scope: keyword.other.sql
+      push:
+        - maybe-table-reference-list
+        - maybe-table-reference
 
 ###[ DML JOIN CLAUSES ]########################################################
 
