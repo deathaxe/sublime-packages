@@ -3730,13 +3730,6 @@ contexts:
       scope: keyword.operator.assignment.as.sql
       push: expect-table-alias-name
 
-  sort-order-keywords:
-    # <ordering specification> ::= ASC | DESC | USING <operator>
-    # https://www.postgresql.org/docs/current/sql-select.html#SQL-ORDERBY
-    - meta_prepend: true
-    - match: \b(?i:using)\b
-      scope: keyword.other.sql
-
   pgsql-inside-on-conflict-clause:
     - match: \b(?i:conflict)\b
       scope: keyword.other.psql
@@ -3784,6 +3777,15 @@ contexts:
     # https://www.postgresql.org/docs/current/sql-update.html
     - match: '{{name_begin}}'
       set: [column-name-meta, single-identifier]
+
+###[ DML ORDER BY CLAUSES ]####################################################
+
+  sort-order-keywords:
+    # <ordering specification> ::= ASC | DESC | USING <operator>
+    # https://www.postgresql.org/docs/current/sql-select.html#SQL-ORDERBY
+    - meta_prepend: true
+    - match: \b(?i:using)\b
+      scope: keyword.other.sql
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 

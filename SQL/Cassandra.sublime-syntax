@@ -1076,7 +1076,6 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#clustering-order
     - match: \b(?i:clustering)\b
       scope: storage.modifier.cql
-    - include: order-by-keywords
 
   cql-hashed-password-modifiers:
     - match: \b(?i:hashed)\b

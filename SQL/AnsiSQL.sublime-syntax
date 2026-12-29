@@ -1114,7 +1114,6 @@ contexts:
       push: maybe-when-empty-keyword
     - include: sort-order-keywords
     - include: pop-before-reserved-word-except-call
-    - include: partition-or-order-keywords
     - include: expressions
 
   maybe-when-empty-keyword:

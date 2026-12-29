@@ -5348,7 +5348,8 @@ contexts:
     - match: \b(?i:join)\b
       scope: keyword.other.sql
       pop: 1
-    - include: order-by-keywords
+    - include: group-by-clauses
+    - include: order-by-clauses
     - include: else-pop
 
   mysql-maybe-index-name-list:

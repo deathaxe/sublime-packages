@@ -3052,18 +3052,13 @@ contexts:
         - maybe-set-quantifier-keyword
     - include: distinct-quantifiers
     # <where clause> ::= WHERE <search condition>
-    # <group by clause> ::= GROUP BY [ <set quantifier> ] <grouping element list>
     # <having clause> ::= HAVING <search condition>
-    # <order by clause> ::= ORDER BY <sort specification list>
     # <sort specification list> ::= <expression> [ <ordering specification> ] [ <null ordering> ]
     #   [ , ... ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#where-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#group-by-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#having-clause
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#order-by-clause
     - match: \b{{filter_keywords}}\b
       scope: keyword.other.sql
-    - include: order-by-keywords
     - include: grouping-elements
     - include: from-table-reference-clauses
     # see <ordering specification>
@@ -3146,28 +3141,6 @@ contexts:
   maybe-set-quantifier-keyword:
     # see <query expression body>: [ ALL | DISTINCT ]
     - match: \b(?i:all|distinct)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
-  order-by-keywords:
-    # GROUP BY, ORDER BY
-    - match: \b(?i:group|order)\b
-      scope: keyword.other.sql
-      push: maybe-by-keyword
-
-  sort-order-keywords:
-    # <ordering specification> ::= ASC | DESC
-    # <null ordering> ::= NULLS FIRST | NULLS LAST
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sort-specification
-    - match: \b(?i:asc|desc)\b
-      scope: keyword.other.sql
-    - match: \b(?i:nulls)\b
-      scope: keyword.other.sql
-      push: maybe-null-ordering-keyword
-
-  maybe-null-ordering-keyword:
-    - match: \b(?i:first|last)\b
       scope: keyword.other.sql
       pop: 1
     - include: else-pop
@@ -3287,18 +3260,6 @@ contexts:
       scope: storage.modifier.sql
     - include: maybe-value-keyword
 
-  partition-or-order-keywords:
-    # PARTITION BY, ORDER BY (window specification, MATCH_RECOGNIZE)
-    - match: \b{{partition_or_order_keywords}}\b
-      scope: keyword.other.sql
-      push: maybe-by-keyword
-
-  maybe-by-keyword:
-    - match: \b(?i:by)\b
-      scope: keyword.other.sql
-      pop: 1
-    - include: else-pop
-
   set-clause-list:
     # <set clause list> ::= <set clause> [ { , <set clause> }... ]
     # <set clause> ::= <set target> = <update source>
@@ -3367,6 +3328,15 @@ contexts:
         - maybe-table-reference-list
         - maybe-table-reference
 
+###[ DML GROUP BY CLAUSES ]####################################################
+
+  group-by-clauses:
+    # <group by clause> ::= GROUP BY [ <set quantifier> ] <grouping element list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#group-by-clause
+    - match: \b(?i:group)\b
+      scope: keyword.other.sql
+      push: maybe-by-keyword
+
 ###[ DML JOIN CLAUSES ]########################################################
 
   join-clauses:
@@ -3416,6 +3386,41 @@ contexts:
     - include: pop-before-for
     - include: pop-before-reserved-word
     - include: expressions
+
+###[ DML ORDER BY CLAUSES ]####################################################
+
+  order-by-clauses:
+    # <order by clause> ::= ORDER BY <sort specification list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#order-by-clause
+    - match: \b(?i:order)\b
+      scope: keyword.other.sql
+      push: maybe-by-keyword
+
+  sort-order-keywords:
+    # <ordering specification> ::= ASC | DESC
+    # <null ordering> ::= NULLS FIRST | NULLS LAST
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#sort-specification
+    - match: \b(?i:asc|desc)\b
+      scope: keyword.other.sql
+    - match: \b(?i:nulls)\b
+      scope: keyword.other.sql
+      push: maybe-null-ordering-keyword
+
+  maybe-null-ordering-keyword:
+    - match: \b(?i:first|last)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
+
+###[ DML PARTITION BY CLAUSES ]################################################
+
+  partition-by-clauses:
+    # <partition by clause> ::= PARTITION BY <column reference> [ , ... ]
+    # (window specification, MATCH_RECOGNIZE)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-partition-clause
+    - match: \b(?i:partition)\b
+      scope: keyword.other.sql
+      push: maybe-by-keyword
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
@@ -3659,7 +3664,7 @@ contexts:
     # <window order clause> ::= ORDER BY <sort specification list>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-partition-clause
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#window-order-clause
-    - include: partition-or-order-keywords
+    - include: partition-by-clauses
     - include: sort-order-keywords
     # <window frame clause> ::= [ <row pattern measures> ] <window frame units>
     #   <window frame extent> [ <window frame exclusion> ] [ <row pattern common syntax> ]
@@ -3721,7 +3726,7 @@ contexts:
   maybe-existing-window-name:
     # <existing window name> ::= <window name>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#existing-window-name
-    - match: (?=\b(?:{{partition_or_order_keywords}}|{{window_frame_units}})\b)
+    - match: (?=\b(?i:order|partition|{{window_frame_units}})\b)
       pop: 1
     - include: never-qualified-name
     - match: '{{identifier_begin}}'
@@ -5186,7 +5191,8 @@ contexts:
     - include: similar-predicates
     - include: literals-and-variables
     - include: next-value-expressions
-    - include: order-by-keywords
+    - include: group-by-clauses
+    - include: order-by-clauses
     - include: window-function-clauses
     - include: within-group-clauses
 
@@ -7685,7 +7691,6 @@ contexts:
   inside-match-recognize:
     - meta_scope: meta.group.match-recognize.sql
     - include: group-end
-    - include: partition-or-order-keywords
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       push: inside-match-recognize-with-clause
@@ -9697,6 +9702,12 @@ contexts:
     # a <drop behavior> | <alter routine behavior> in a list of options
     - match: \b{{drop_behaviors}}\b
       scope: keyword.other.sql
+
+  maybe-by-keyword:
+    - match: \b(?i:by)\b
+      scope: keyword.other.sql
+      pop: 1
+    - include: else-pop
 
   maybe-column:
     # used by MySQL
@@ -12401,9 +12412,6 @@ variables:
     (?xi: empty | first | last | match | matches | next | past | per | row
     | rows | skip | to )
   offset_keywords: (?i:offset)
-  # <window partition clause>, <window order clause>, <row pattern recognition clause>
-  partition_or_order_keywords: |-
-    (?xi: order | partition )
   # a query or a bracket, which may hold one
   query_or_group_begin: |-
     (?x: (?= \( | \b{{subquery_begin}}\b ) )
