@@ -3284,6 +3284,58 @@ CONNECT TO :s INDICATOR :i AS :n INDICATOR :j USER :u;
 --                                            ^^^^ keyword.other.noun.sql
 --                                                  ^ variable.parameter.sql
 
+-- CONNECT TO <hexadecimal> AS <octal> USER <name>
+CONNECT TO 0x1F AS 0o17 USER u;
+-- <- meta.statement.connect.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.connect.sql
+--                            ^ - meta.statement
+--         ^^^^ meta.number.integer.hexadecimal.sql
+--         ^^ constant.numeric.base.sql
+--           ^^ constant.numeric.value.sql
+--                 ^^^^ meta.number.integer.octal.sql
+--                 ^^ constant.numeric.base.sql
+--                   ^^ constant.numeric.value.sql
+--                      ^^^^ keyword.other.noun.sql
+
+-- CONNECT TO <binary> AS <approximate numeric> USER <name>
+CONNECT TO 0b101 AS 1.5E3 USER u;
+-- <- meta.statement.connect.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.connect.sql
+--                              ^ - meta.statement
+--         ^^^^^ meta.number.integer.binary.sql
+--         ^^ constant.numeric.base.sql
+--           ^^^ constant.numeric.value.sql
+--                  ^^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                   ^ punctuation.separator.decimal.sql
+--                        ^^^^ keyword.other.noun.sql
+
+-- CONNECT TO <decimal without integer part> AS <decimal without fraction> USER <name>
+CONNECT TO .5 AS 5. USER u;
+-- <- meta.statement.connect.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.connect.sql
+--                        ^ - meta.statement
+--         ^^ meta.number.float.decimal.sql constant.numeric.value.sql
+--         ^ punctuation.separator.decimal.sql
+--               ^^ meta.number.float.decimal.sql constant.numeric.value.sql
+--                ^ punctuation.separator.decimal.sql
+--                  ^^^^ keyword.other.noun.sql
+
+-- CONNECT TO <integer> USER <name>
+CONNECT TO 1 USER u;
+-- <- meta.statement.connect.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.connect.sql
+--                 ^ - meta.statement
+--           ^^^^ keyword.other.noun.sql
+
+-- CONNECT TO <approximate numeric without integer part> USER <name>
+CONNECT TO .5E1 USER u;
+-- <- meta.statement.connect.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.connect.sql
+--                    ^ - meta.statement
+--         ^^^^ meta.number.float.decimal.sql constant.numeric.value.sql
+--         ^ punctuation.separator.decimal.sql
+--              ^^^^ keyword.other.noun.sql
+
 -- ----------------------------------------------------------------------------
 -- COPY DESCRRIPTOR statements
 -- ----------------------------------------------------------------------------
@@ -16691,6 +16743,17 @@ SELECT * FROM h FOR SYSTEM_TIME AS OF TIMESTAMP '2024-01-01';
 --                                               ^^^^^^^^^^ string.quoted.single.sql
 --                                                         ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                                          ^ punctuation.terminator.statement.sql
+
+-- FOR SYSTEM_TIME AS OF TIMESTAMP <comment> <function call> <correlation name>
+SELECT * FROM h FOR SYSTEM_TIME AS OF TIMESTAMP /* c */ now() u;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--                                                      ^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                                         ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                           ^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                             ^ - meta.statement
+--                                                      ^^^ support.function.sql
+--                                                            ^ meta.table-name.sql
 
 -- <array aggregate function> , <extract expression> , <cast specification>
 SELECT ARRAY_AGG(x ORDER BY y DESC NULLS LAST), EXTRACT(TIMEZONE_HOUR FROM ts), CAST(a AS INTERVAL YEAR TO MONTH) FROM t;

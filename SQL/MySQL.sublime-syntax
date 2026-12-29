@@ -392,7 +392,7 @@ contexts:
   mysql-maybe-database-read-only-value:
     # READ ONLY [ = ] { DEFAULT | 0 | 1 }
     - include: assignment-operators
-    - include: numbers
+    - include: number
     - include: maybe-default-constant
 
 ###[ DDL CREATE SEQUENCE STATEMENTS ]##########################################
@@ -1829,7 +1829,7 @@ contexts:
     - include: else-pop
 
   mysql-maybe-number:
-    - include: numbers
+    - include: number
     - include: else-pop
 
 ###[ DML INSERT STATEMENTS ]###################################################
@@ -1934,7 +1934,9 @@ contexts:
   mysql-dml-load-data-after-infile:
     - match: \b(?i:ignore)\b
       scope: storage.modifier.mysql
-      push: mysql-maybe-ignored-row-count
+      push:
+        - mysql-maybe-rows-keyword
+        - mysql-maybe-number
     - match: \b(?i:replace)\b
       scope: keyword.other.verb.sql
     - match: \b(?i:rows)\b
@@ -1975,12 +1977,10 @@ contexts:
       set: maybe-single-string
     - include: else-pop
 
-  mysql-maybe-ignored-row-count:
-    # [ IGNORE <unsigned integer> ROWS ] (LINES is scoped like the export option)
+  mysql-maybe-rows-keyword:
     - match: \b(?i:rows)\b
       scope: storage.modifier.mysql
       pop: 1
-    - include: numbers
     - include: else-pop
 
   mysql-meta-filepath:
@@ -2988,18 +2988,12 @@ contexts:
     - match: \b(?i:not)\b
       scope: keyword.operator.logical.sql
       set: maybe-not-found-keyword
-    - match: (?=\d)
-      set: mysql-maybe-error-code
+    - include: number
     - include: never-qualified-name
     - match: (?=\S)
       set:
         - variable-name-meta
         - namespace-qualified-identifier
-
-  mysql-maybe-error-code:
-    # see <condition value>
-    - include: numbers
-    - include: immediately-pop
 
   mysql-maybe-type-of-keyword:
     - match: (?i:of)\b

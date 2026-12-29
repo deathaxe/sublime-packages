@@ -9695,7 +9695,7 @@ contexts:
     #   | <SQL parameter reference> | <embedded variable name>
     # (a string literal, a host parameter or a name)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#simple-value-specification
-    # - include: number
+    - include: number
     - include: string
     - include: host-parameter
     - include: maybe-other-name
@@ -11014,6 +11014,49 @@ contexts:
         1: punctuation.separator.decimal.sql
     - match: \b{{decimal_digits}}\b
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
+
+  number:
+    # (see numbers)
+    - match: \b({{hex_integer_prefix}})({{hex_digits}})\b
+      scope: meta.number.integer.hexadecimal.sql
+      captures:
+        1: constant.numeric.base.sql
+        2: constant.numeric.value.sql
+      pop: 1
+    - match: \b({{octal_integer_prefix}})({{octal_digits}})\b
+      scope: meta.number.integer.octal.sql
+      captures:
+        1: constant.numeric.base.sql
+        2: constant.numeric.value.sql
+      pop: 1
+    - match: \b({{binary_integer_prefix}})({{binary_digits}})\b
+      scope: meta.number.integer.binary.sql
+      captures:
+        1: constant.numeric.base.sql
+        2: constant.numeric.value.sql
+      pop: 1
+    # approximate numeric literals: 1.5E10, .5e-3, 1E3
+    - match: (?:\b{{decimal_digits}}(?:(\.)(?:{{decimal_digits}})?)?|(\.){{decimal_digits}})[eE][-+]?{{decimal_digits}}\b
+      scope: meta.number.float.decimal.sql constant.numeric.value.sql
+      captures:
+        1: punctuation.separator.decimal.sql
+        2: punctuation.separator.decimal.sql
+      pop: 1
+    # `\B` ensures no word character precedes the dot (no lookbehind needed)
+    - match: \B(\.){{decimal_digits}}\b
+      scope: meta.number.float.decimal.sql constant.numeric.value.sql
+      captures:
+        1: punctuation.separator.decimal.sql
+      pop: 1
+    # 5.5, 5. (but 1..10 is a range and 5.a an incomplete name)
+    - match: \b{{decimal_digits}}(\.)(?:{{decimal_digits}}\b|(?![.\w]))
+      scope: meta.number.float.decimal.sql constant.numeric.value.sql
+      captures:
+        1: punctuation.separator.decimal.sql
+      pop: 1
+    - match: \b{{decimal_digits}}\b
+      scope: meta.number.integer.decimal.sql constant.numeric.value.sql
+      pop: 1
 
 ###[ LITERAL REGULAR EXPRESSIONS ]#############################################
 

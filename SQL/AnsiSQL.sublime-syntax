@@ -857,22 +857,16 @@ contexts:
   allocate-meta:
     - meta_include_prototype: false
     - meta_scope: meta.statement.allocate.sql
-    - include: immediately-pop
+    - include: else-pop
 
   maybe-allocate-with-clause:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
-      set: maybe-occurrences
-    - include: else-pop
-
-  maybe-occurrences:
     # <occurrences> ::= <simple value specification>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#occurrences
     - match: \b(?i:max)\b
       scope: keyword.other.sql
-    - include: host-parameter-names
-    - include: numbers
-    - include: else-pop
+    - include: maybe-simple-value
 
   copy-statement:
     # <copy descriptor statement> ::=
