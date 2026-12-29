@@ -13281,14 +13281,6 @@ GET DESCRIPTOR d VALUE 1 t = TYPE;
 --                       ^ variable.other.sql
 --                           ^^^^ variable.language.descriptor.sql
 
--- SET DESCRIPTOR <descriptor name> VALUE <item number> <descriptor item name> = <local variable>
-SET DESCRIPTOR d VALUE 1 DATA = v;
--- <- meta.statement.set.sql keyword.other.verb.sql
---^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
---                               ^ - meta.statement
---                       ^^^^ variable.language.descriptor.sql
---                              ^ variable.other.sql
-
 -- GET followed by something else stays one statement
 GET x y;
 -- <- meta.statement.get.sql
@@ -25968,6 +25960,15 @@ SELECT * FROM f /* c */ (1) AS y, t /* c */ , u;
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
+
+-- SET DESCRIPTOR <descriptor name> VALUE <item number> <descriptor item name> = <local variable>
+SET DESCRIPTOR d VALUE 1 DATA = v;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                               ^ - meta.statement
+--                       ^^^^ variable.language.descriptor.sql
+--                            ^ keyword.operator.assignment.sql
+--                              ^ variable.other.sql
 
 -- SET TRANSACTION ISOLATION LEVEL SERIALIZABLE , READ ONLY
 SET TRANSACTION ISOLATION LEVEL SERIALIZABLE, READ ONLY;

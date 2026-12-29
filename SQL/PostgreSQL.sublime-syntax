@@ -4318,9 +4318,14 @@ contexts:
 ###[ DIAGNOSTICS STATEMENTS ]##################################################
 
   inside-get-statement:
-    # <get statement> ::= <get diagnostics statement>
+    # <get statement> ::= <get diagnostics statement> | <get descriptor statement>
+    # <get descriptor statement> ::= GET [ SQL ] DESCRIPTOR <descriptor name>
+    #   <get descriptor information>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
+    # https://www.postgresql.org/docs/19/ecpg-sql-get-descriptor.html
     - meta_prepend: true
     - include: get-diagnostics-branch
+    - include: descriptor-information-clause
 
 ###[ DYNAMIC STATEMENTS ]######################################################
 
