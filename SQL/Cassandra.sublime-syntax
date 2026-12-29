@@ -43,16 +43,13 @@ contexts:
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/indexes.html#create-index-statement
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#create-function-statement
     - meta_prepend: true
-    - include: cql-create-target-prefixes
-    - include: cql-create-aggregate
-    - include: cql-create-user
-    - include: create-type
-
-  cql-create-target-prefixes:
-    - include: create-materialized-view
     - match: \b(?i:custom)\b
       scope: meta.index.sql keyword.other.noun.sql
       set: maybe-create-index
+    - include: cql-create-aggregate
+    - include: cql-create-user
+    - include: create-materialized-view
+    - include: create-type
 
 ###[ DDL CREATE AGGREGATE STATEMENTS ]#########################################
 
@@ -323,33 +320,10 @@ contexts:
 
   maybe-alter-target:
     - meta_prepend: true
-    - include: cql-alter-target-prefixes
     - include: cql-alter-user
     - include: cql-alter-view
     - include: alter-role
     - include: alter-type
-
-  cql-alter-target-prefixes:
-    - match: \b(?i:materialized)\b
-      scope: meta.view.sql keyword.other.noun.sql
-      set: cql-maybe-alter-materialized-view
-
-  cql-maybe-alter-materialized-view:
-    - meta_content_scope: meta.view.sql
-    - include: cql-alter-view
-    - include: else-pop
-
-  cql-alter-user:
-    # <alter user statement> ::= ALTER USER [ IF EXISTS ] <role name>
-    #   [ WITH [ HASHED ] PASSWORD <string literal> ] [ <user option> ]
-    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-user-statement
-    - match: \b(?i:user)\b
-      scope: keyword.other.noun.sql
-      set:
-        - role-meta
-        - cql-maybe-user-option-list
-        - expect-role-name
-        - maybe-if-exists-clause
 
   cql-inside-alter-with-options-statement:
     - include: cql-option-list-with-clauses
@@ -416,12 +390,29 @@ contexts:
         - maybe-if-exists-clause
     - include: alter-rename-clause
 
+###[ DDL ALTER USER STATEMENTS ]###############################################
+
+  cql-alter-user:
+    # <alter user statement> ::= ALTER USER [ IF EXISTS ] <role name>
+    #   [ WITH [ HASHED ] PASSWORD <string literal> ] [ <user option> ]
+    # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/security.html#alter-user-statement
+    - match: \b(?i:user)\b
+      scope: keyword.other.noun.sql
+      set:
+        - role-meta
+        - cql-maybe-user-option-list
+        - expect-role-name
+        - maybe-if-exists-clause
+
 ###[ DDL ALTER VIEW STATEMENTS ]###############################################
 
   cql-alter-view:
     # <alter materialized view statement> ::= ALTER MATERIALIZED VIEW [ IF EXISTS ] <view name>
     #   WITH <table options>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/mvs.html#alter-materialized-view-statement
+    - match: \b(?i:materialized)\b
+      scope: meta.view.sql keyword.other.noun.sql
+      set: cql-maybe-alter-materialized-view
     - match: \b(?i:view)\b
       scope: keyword.other.noun.sql
       set:
@@ -429,6 +420,11 @@ contexts:
         - cql-inside-alter-with-options-statement
         - maybe-other-name
         - maybe-if-exists-clause
+
+  cql-maybe-alter-materialized-view:
+    - meta_content_scope: meta.view.sql
+    - include: cql-alter-view
+    - include: else-pop
 
 ###[ DML DELETE STATEMENTS ]###################################################
 
