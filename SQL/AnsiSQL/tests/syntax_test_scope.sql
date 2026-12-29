@@ -25516,6 +25516,13 @@ START TRANSACTION;
 --    ^^^^^^^^^^^ meta.block.sql meta.statement.transaction.sql - meta.statement.select
 --               ^ - meta.statement - meta.block
 
+-- <allocate descriptor statement> ::= ALLOCATE [ SQL ] DESCRIPTOR <descriptor name> (incomplete)
+ALLOCATE;
+-- <- meta.statement.allocate.sql
+--^^^^^^ meta.statement.allocate.sql
+--      ^ - meta.statement
+--      ^ punctuation.terminator.statement.sql
+
 -- <statement> behind an unterminated UPDATE, DROP or CASE expression
 UPDATE t SET a = 1 WHERE b = 2
 -- <- meta.statement.update.sql

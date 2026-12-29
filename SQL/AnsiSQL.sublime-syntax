@@ -839,10 +839,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#get-descriptor-statement
     - meta_prepend: true
     - include: get-diagnostics-branch
-    - match: (?=\b(?i:descriptor|sql)\b)
-      set:
-        - inside-descriptor-information
-        - maybe-descriptor-clause
+    - include: descriptor-information-clause
 
 ###[ DYNAMIC STATEMENTS ]######################################################
 
@@ -855,7 +852,7 @@ contexts:
       set:
         - allocate-meta
         - maybe-allocate-with-clause
-        - maybe-descriptor-clause
+        - maybe-descriptor-name-clause
 
   allocate-meta:
     - meta_include_prototype: false
@@ -1226,8 +1223,8 @@ contexts:
 
 ###[ DESCRIPTOR CLAUSES ]######################################################
 
-  maybe-descriptor-clause:
-    - include: descriptor-clause
+  maybe-descriptor-name-clause:
+    - include: descriptor-name-clause
     - include: else-pop
 
 ###[ OBJECTS ]#################################################################
