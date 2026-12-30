@@ -6550,7 +6550,7 @@ contexts:
 
   pgsql-maybe-unsigned-integer:
     # <unsigned integer> (strategy, support and column numbers)
-    - match: \d+
+    - match: '{{decimal_digits}}'
       scope: meta.number.integer.decimal.sql constant.numeric.value.sql
       pop: 1
     - include: else-pop
