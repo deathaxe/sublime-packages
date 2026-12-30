@@ -1115,7 +1115,7 @@ contexts:
     - meta_include_prototype: false
     - include: comments
     - include: equals-assignment-operators
-    - match: (?!\b(?:{{database_options}}|{{database_option_constants}}|(?i:connection))\b){{identifier_begin}}
+    - match: (?!\b(?i:{{database_options}}|{{database_option_constants}}|connection)){{identifier_begin}}
       set:
         - pgsql-database-option-value-meta
         - identifier-part
@@ -3914,7 +3914,7 @@ contexts:
     - include: comments
     - include: pop-before-when
     # (PL/pgSQL takes words as labels which end SQL statements and clauses)
-    - match: (?!{{never_variable_names}}\b)(?={{simple_identifier}}\s*(?:{{statement_terminator}}|(?i:when)\b))
+    - match: (?!{{never_variable_names}}\b)(?={{simple_identifier}}\s*(?i:{{statement_terminator}}|when\b))
       set: [label-name-meta, identifier-part]
     - include: never-qualified-variable-name
     - match: '{{identifier_begin}}'
@@ -4269,7 +4269,7 @@ contexts:
     # <do statement> ::= DO [ LANGUAGE <language name> ] <code>
     # <code> ::= <dollar-quoted string constant> | <string literal>
     # https://www.postgresql.org/docs/current/sql-do.html
-    - match: \b(?i:do)\b(?=\s*(?:{{dollar_quote}}|(?i:e)?{{single_quote}}|\b(?i:language)\b|$))
+    - match: \b(?i:do)\b(?=\s*(?i:{{dollar_quote}}|e?{{single_quote}}|\blanguage\b|$))
       scope: keyword.other.verb.sql
       set:
         - pgsql-do-meta
@@ -4927,7 +4927,7 @@ contexts:
     # <abbreviated grant object> ::= TABLES | SEQUENCES | FUNCTIONS | ROUTINES | TYPES | SCHEMAS
     #   | LARGE OBJECTS
     # https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html
-    - match: \b(?:{{plural_object_types}}|(?i:schemas|types))\b
+    - match: \b(?i:{{plural_object_types}}|schemas|types)\b
       scope: keyword.other.noun.sql
       pop: 1
     - match: \b(?i:foreign)\b
@@ -5631,7 +5631,7 @@ contexts:
     - match: \b(?i:cast)\b
       scope: keyword.other.noun.sql
       push: [cast-meta, maybe-cast-data-type-list]
-    - match: \b(?:{{ddl_target_routine}}|(?i:aggregate))\b
+    - match: \b(?i:{{ddl_target_routine}}|aggregate)\b
       scope: keyword.other.noun.sql
       push:
         - function-meta
@@ -5648,9 +5648,9 @@ contexts:
       scope: keyword.other.sql
       push: expect-type
     # first words of multi-word object types
-    - match: \b(?:{{ddl_target_other_prefixes}}|(?i:large|transform))\b
+    - match: \b(?i:{{ddl_target_other_prefixes}}|large|transform)\b
       scope: keyword.other.noun.sql
-    - match: \b(?:{{ddl_target_other}}|(?i:index))\b
+    - match: \b(?i:{{ddl_target_other}}|index)\b
       scope: keyword.other.noun.sql
       push: maybe-other-name
     # LARGE OBJECT <large object oid>

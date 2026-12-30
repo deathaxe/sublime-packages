@@ -359,7 +359,7 @@ contexts:
       scope: keyword.control.conditional.case.sql
       push: inside-domain-check-case-expression
     - include: expressions-except-calls
-    - match: \b(?:{{special_argument_functions}}|(?i:cast|treat))(?=\s*\()
+    - match: \b(?i:{{special_argument_functions}}|cast|treat)(?=\s*\()
       scope: meta.function-call.identifier.sql support.function.sql
       push: maybe-domain-check-argument-list
     # (functions with clauses need domain variants of their argument lists)
@@ -3504,10 +3504,10 @@ contexts:
     - match: \b(?i:ordinality)\b(?!\s*(?i:as)\s*\()
       scope: storage.modifier.sql
       pop: 1
-    - match: (?=\b(?:{{create_query_option_modifiers}}|(?i:data)(?!\s*(?:\(|(?i:as)\b)))\b)
+    - match: (?=\b(?i:{{create_query_option_modifiers}}|data(?!\s*(?:\(|as)))\b)
       set: inside-create-query-with-clause
     # (no <query name>; add no option words of single statements)
-    - match: (?=\b(?:(?i:cube|rollup|ties)|{{reserved}})\b)
+    - match: (?=\b(?i:cube|rollup|ties|{{reserved}})\b)
       pop: 1
     - match: '{{identifier_begin}}'
       set:
@@ -5536,7 +5536,7 @@ contexts:
   maybe-privilege-target-keyword:
     # the object type of ALTER | CREATE | DROP | EXECUTE <object type> privileges
     - include: ddl-target-modifiers
-    - match: \b(?:{{ddl_target_other}}|{{ddl_target_function}}|(?i:index|table))\b
+    - match: \b(?i:{{ddl_target_other}}|{{ddl_target_function}}|index|table)\b
       scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
@@ -5939,7 +5939,7 @@ contexts:
     # <like option> ::= { INCLUDING | EXCLUDING } { IDENTITY | DEFAULTS | GENERATION }
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-options
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#like-option
-    - match: \b(?:{{like_options}}|(?i:excluding|including))\b
+    - match: \b(?i:{{like_options}}|excluding|including)\b
       scope: keyword.other.sql
     - include: else-pop
 
@@ -12025,7 +12025,7 @@ contexts:
 
   pop-before-grant-keywords:
     # keywords of access control statements which are no reserved words
-    - match: (?=\b(?:{{drop_behaviors}}|(?i:as|granted|to|with))\b)
+    - match: (?=\b(?i:{{drop_behaviors}}|as|granted|to|with)\b)
       pop: 1
 
   pop-before-group-end:
@@ -12129,7 +12129,7 @@ contexts:
 
   pop-before-statement-list-end:
     # the keywords ending a branch or the body of a control statement, and END of a block
-    - match: (?=\b(?:{{elseif_keywords}}|(?i:else|end|until|when))\b)
+    - match: (?=\b(?i:{{elseif_keywords}}|else|end|until|when)\b)
       pop: 1
 
   pop-before-terminator:

@@ -1027,7 +1027,7 @@ contexts:
   expect-alter-schema-name:
     # the database name is optional
     - meta_prepend: true
-    - match: (?=\b(?:{{database_option_keywords}}|(?i:charset|collate|upgrade))\b)
+    - match: (?=\b(?i:{{database_option_keywords}}|charset|collate|upgrade)\b)
       pop: 1
 
   inside-alter-schema-statement:
@@ -4335,7 +4335,7 @@ contexts:
     - match: \b(?i:exists)\b(?!\s*\()
       scope: keyword.other.sql
     # (NOT SECONDARY: column-modifiers)
-    - match: \b(?:{{charset_shorthands}}|(?i:auto_increment|secondary))\b
+    - match: \b(?i:{{charset_shorthands}}|auto_increment|secondary)\b
       scope: storage.modifier.sql
     - match: \b(?i:srid)\b
       scope: variable.parameter.sql
