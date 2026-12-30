@@ -1907,8 +1907,7 @@ contexts:
   inside-function-signature:
     # see <aggregate signature>: *
     - meta_prepend: true
-    - match: \*
-      scope: constant.other.wildcard.asterisk.sql
+    - include: wildcard-identifiers
 
   function-signature-item:
     # [ <argmode> ] [ <parameter name> ] <data type> (a single word is the argument type)
@@ -4147,9 +4146,7 @@ contexts:
 
   pgsql-maybe-copy-force-column-list:
     - meta_include_prototype: false
-    - match: \*
-      scope: constant.other.wildcard.asterisk.sql
-      pop: 1
+    - include: wildcard-identifier
     - match: '{{identifier_begin}}'
       set:
         - maybe-column-name-sequence
