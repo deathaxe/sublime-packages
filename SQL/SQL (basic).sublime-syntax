@@ -7602,13 +7602,13 @@ contexts:
     - include: pop-before-statement-end
     - include: further-table-references
     # nested joins: a JOIN b JOIN c ON ... ON ...
-    - match: (?=\b(?i:on|using)\b)
-      push: maybe-join-condition
+    # see <join condition>
+    # (expressions take USING and its list)
+    - match: \b(?i:on)\b
+      scope: keyword.control.conditional.sql
     # ( ( <query expression> ) UNION <query expression> )
     - match: (?=\b{{query_tail_begin}}\b)
-      set:
-        - maybe-group-end
-        - inside-query-expression
+      push: inside-query-expression
     - include: expressions
 
   maybe-query-or-table-reference:

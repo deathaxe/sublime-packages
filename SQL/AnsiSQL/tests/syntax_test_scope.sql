@@ -19832,6 +19832,20 @@ SELECT * FROM (a LEFT JOIN b ON a.x = b.x) JOIN c USING (x);
 --                                                        ^ punctuation.section.group.end.sql
 --                                                         ^ punctuation.terminator.statement.sql
 
+-- <parenthesized joined table> ::= ( <table reference> JOIN <table reference> USING ( <column name list> ) AS <join correlation name> )
+SELECT * FROM (a JOIN b USING (x) AS j) AS t;
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--            ^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
+--                            ^^^ meta.statement.select.sql meta.group.sql meta.group.sql
+--                               ^^^^^^ meta.statement.select.sql meta.group.sql - meta.group meta.group
+--                                     ^^^^^ meta.statement.select.sql - meta.group
+--                                          ^ - meta.statement
+--                      ^^^^^ keyword.other.sql
+--                             ^ meta.column-name.sql
+--                                ^^ keyword.operator.assignment.as.sql
+--                                   ^ meta.table-name.sql
+
 -- SELECT * FROM ( <table name> AS <table alias> ( <column name> ) NATURAL JOIN ( <query expression> ) <table alias> ) <table alias>
 SELECT * FROM (s.a AS x (c) NATURAL JOIN (SELECT 1) y) z;
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.group
