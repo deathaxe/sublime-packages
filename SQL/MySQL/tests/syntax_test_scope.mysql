@@ -5575,7 +5575,7 @@ ALTER UNDO TABLESPACE ts SET INACTIVE;
 --         ^^^^^^^^^^ keyword.other.noun.sql
 --                    ^^ meta.other-name.sql
 --                       ^^^ keyword.other.verb.sql
---                           ^^^^^^^^ constant.language.sql
+--                           ^^^^^^^^ constant.language.boolean.false.sql
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ALTER UNDO TABLESPACE <tablespace name> SET ACTIVE
@@ -5589,7 +5589,7 @@ ALTER UNDO TABLESPACE ts SET ACTIVE;
 --         ^^^^^^^^^^ keyword.other.noun.sql
 --                    ^^ meta.other-name.sql
 --                       ^^^ keyword.other.verb.sql
---                           ^^^^^^ constant.language.sql
+--                           ^^^^^^ constant.language.boolean.true.sql
 --                                 ^ punctuation.terminator.statement.sql
 
 -- ALTER TABLESPACE <tablespace name> ADD DATAFILE <file name> INITIAL_SIZE = <value> WAIT
@@ -5699,7 +5699,7 @@ ALTER UNDO TABLESPACE ts SET ACTIVE ACTIVE;
 -- ^^^ meta.statement.alter.sql - meta.tablespace
 --    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
 --                                        ^ - meta.statement - meta.tablespace
---                           ^^^^^^ constant.language.sql
+--                           ^^^^^^ constant.language.boolean.true.sql
 --                                  ^^^^^^ - keyword - storage - constant - variable.parameter
 --                                        ^ punctuation.terminator.statement.sql
 

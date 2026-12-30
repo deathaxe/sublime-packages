@@ -637,8 +637,11 @@ contexts:
 
   mysql-maybe-tablespace-state:
     # SET { ACTIVE | INACTIVE } of <alter tablespace statement>
-    - match: \b(?i:active|inactive)\b
-      scope: constant.language.sql
+    - match: \b(?i:active)\b
+      scope: constant.language.boolean.true.sql
+      pop: 1
+    - match: \b(?i:inactive)\b
+      scope: constant.language.boolean.false.sql
       pop: 1
     - include: else-pop
 
