@@ -4451,6 +4451,26 @@ contexts:
       set: mysql-inside-json-accessor-string
     - include: else-pop
 
+  mysql-inside-json-accessor-string:
+    # <json path> ::= $ [ { . <key name> | '[' <array index> ']' } ... ] (string content)
+    # <array index> ::= <unsigned integer> | *
+    # https://dev.mysql.com/doc/refman/26.10/en/json.html
+    - meta_include_prototype: false
+    - meta_content_scope: meta.string.mysql meta.json-accessor.mysql
+    - match: '{{single_quote}}'
+      scope: meta.string.mysql punctuation.definition.string.end.mysql
+      pop: 1
+    - include: string-prototype
+    # <key name> ::= <ECMAScript identifier> | " <character> ... "
+    # <ECMAScript identifier> ::= <regular identifier>
+    # https://dev.mysql.com/doc/refman/26.10/en/json.html
+    - match: '{{double_quote}}[^"'']*{{double_quote}}'
+      scope: variable.other.member.mysql
+    - match: '[$.\[\]]'
+      scope: punctuation.accessor.mysql
+    - match: \w+
+      scope: variable.other.member.mysql
+
 ###[ EVENT EXPRESSIONS ]#######################################################
 
   mysql-event-option-list:
@@ -5978,26 +5998,6 @@ contexts:
       pop: 1
 
 ###[ LITERAL STRINGS ]#########################################################
-
-  mysql-inside-json-accessor-string:
-    # <json path> ::= $ [ { . <key name> | '[' <array index> ']' } ... ] (string content)
-    # <array index> ::= <unsigned integer> | *
-    # https://dev.mysql.com/doc/refman/26.10/en/json.html
-    - meta_include_prototype: false
-    - meta_content_scope: meta.string.mysql meta.json-accessor.mysql
-    - match: '{{single_quote}}'
-      scope: meta.string.mysql punctuation.definition.string.end.mysql
-      pop: 1
-    - include: string-prototype
-    # <key name> ::= <ECMAScript identifier> | " <character> ... "
-    # <ECMAScript identifier> ::= <regular identifier>
-    # https://dev.mysql.com/doc/refman/26.10/en/json.html
-    - match: '{{double_quote}}[^"'']*{{double_quote}}'
-      scope: variable.other.member.mysql
-    - match: '[$.\[\]]'
-      scope: punctuation.accessor.mysql
-    - match: \w+
-      scope: variable.other.member.mysql
 
   strings:
     - meta_append: true
