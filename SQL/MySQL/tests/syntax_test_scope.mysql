@@ -25470,6 +25470,17 @@ SELECT 1 MEMBER OF ('[1, 2]'), member FROM t;
 --                                         ^ meta.table-name.sql
 --                                          ^ punctuation.terminator.statement.sql
 
+-- <member of operator> ::= <expression> MEMBER <comment> OF ( <json array> )
+SELECT 1 MEMBER/* c */ OF ('[1]');
+-- <- meta.statement.select.sql - meta.group
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                        ^ meta.statement.select.sql meta.group.sql - meta.string
+--                         ^^^^^ meta.statement.select.sql meta.group.sql meta.string.sql
+--                              ^ meta.statement.select.sql meta.group.sql - meta.string
+--                               ^ - meta.statement - meta.group
+--             ^^^^^^^ comment.block.sql - keyword.operator
+--                     ^^ keyword.operator.comparison.sql
+
 -- SELECT * FROM JSON_TABLE ( <expression> , <json path> <json table columns clause> ) <alias>
 --   LEFT JOIN ...
 select *
