@@ -14,7 +14,7 @@ file_extensions:
 
 contexts:
 
-  dml-statement:
+  query-statement:
     - meta_append: true
     - include: table-name-clause
 

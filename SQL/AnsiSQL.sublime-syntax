@@ -16,7 +16,7 @@ extends: Packages/SQL/SQL (basic).sublime-syntax
 
 contexts:
 
-  dml-statement:
+  query-statement:
     - meta_append: true
     - include: table-name-clause
 

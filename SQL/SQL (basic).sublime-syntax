@@ -61,14 +61,17 @@ contexts:
     #   | <truncate statement> | <update statement>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-data-statement
     - include: query-expression-group
-    - include: values-clause
-    - include: with-clause
+    - include: query-statement
     - include: delete-statement
     - include: insert-statement
     - include: merge-statement
-    - include: select-statement
     - include: truncate-statement
     - include: update-statement
+
+  query-statement:
+    - include: select-statement
+    - include: values-clause
+    - include: with-clause
 
   other-statement:
     # <other statement> ::= <call statement> | <open statement> | <close statement>
@@ -7606,9 +7609,7 @@ contexts:
 
   maybe-query-or-table-reference:
     - meta_include_prototype: false
-    - match: (?=\()
-      set: maybe-table-reference
-    - include: dml-statement
+    - include: query-statement
     - include: maybe-table-reference
 
   table-function-call:

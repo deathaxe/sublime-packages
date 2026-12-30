@@ -17,6 +17,9 @@ contexts:
     - meta_append: true
     - include: mysql-load-statement
     - include: mysql-replace-statement
+
+  query-statement:
+    - meta_append: true
     - include: mysql-table-statement
 
   other-statement:
