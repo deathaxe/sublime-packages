@@ -394,7 +394,7 @@ contexts:
 
   mysql-maybe-database-read-only-value:
     # READ ONLY [ = ] { DEFAULT | 0 | 1 }
-    - include: assignment-operators
+    - include: equals-assignment-operators
     - include: number
     - include: maybe-default-constant
 

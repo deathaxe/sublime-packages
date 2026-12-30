@@ -1943,6 +1943,15 @@ ALTER DATABASE d READ ONLY DEFAULT;
 --                         ^^^^^^^ constant.language.default.sql
 --                                ^ punctuation.terminator.statement.sql
 
+-- ALTER DATABASE <database name> READ ONLY = DEFAULT
+ALTER DATABASE d READ ONLY = DEFAULT;
+-- <- meta.statement.alter.sql - meta.schema
+-- ^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                  ^ - meta.statement - meta.schema
+--                         ^ keyword.operator.assignment.sql
+--                           ^^^^^^^ constant.language.default.sql
+
 -- ALTER DATABASE CHARACTER SET <character set name>
 ALTER DATABASE CHARACTER SET utf8mb4;
 -- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
