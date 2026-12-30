@@ -4095,6 +4095,31 @@ CREATE DOMAIN d AS date CHECK (EXTRACT(YEAR FROM VALUE) > 0 AND SUBSTRING(VALUE 
 --                                                                                                                  ^^^^^ constant.language.sql
 --                                                                                                                       ^ punctuation.separator.arguments.sql
 
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( CHAR_LENGTH ( VALUE <char length units clause> ) ... <named argument> ... EXTRACT ( <field> FROM VALUE , ... ) )
+CREATE DOMAIN d AS u CHECK (CHAR_LENGTH(VALUE USING CHARACTERS) < f(a => VALUE) AND EXTRACT(YEAR FROM VALUE, 1) > 0);
+-- <- meta.statement.create.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                         ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.identifier
+--                          ^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                     ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                             ^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments - meta.function-call.identifier
+--                                                                ^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                                 ^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                             ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments - meta.function-call.identifier
+--                                                                                  ^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                                                         ^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                                                             ^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
+--                                                                                                                  ^ - meta.statement - meta.domain - meta.group
+--                                      ^^^^^ constant.language.sql
+--                                            ^^^^^ keyword.other.sql
+--                                                  ^^^^^^^^^^ keyword.other.unit.sql
+--                                                                  ^ variable.parameter.sql
+--                                                                    ^^ keyword.operator.assignment.sql
+--                                                                       ^^^^^ constant.language.sql
+--                                                                                                    ^^^^^ constant.language.sql
+--                                                                                                         ^ punctuation.separator.arguments.sql
+
 -- CREATE DOMAIN <domain name> AS <data type> CHECK ( SUBSTRING_REGEX ( <XQuery pattern> FLAG <XQuery option flag> IN VALUE FROM <start position> USING <char length units> OCCURRENCE <regex occurrence> GROUP <regex capture group> ) ... OCCURRENCES_REGEX ( <XQuery pattern> IN VALUE ) ... )
 CREATE DOMAIN d AS text CHECK (SUBSTRING_REGEX ('a+' FLAG 'i' IN VALUE FROM n USING CHARACTERS OCCURRENCE 2 GROUP 1) = 'a' AND OCCURRENCES_REGEX ('a' IN VALUE) > 0);
 -- <- meta.statement.create.sql - meta.domain
