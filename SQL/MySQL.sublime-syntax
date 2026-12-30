@@ -5283,8 +5283,7 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/join.html
     # https://mariadb.com/docs/server/reference/sql-statements/data-manipulation/selecting-data/joins/join-syntax
     - meta_prepend: true
-    # ({name} is no braced join: a host's placeholder; template hosts override brace_start)
-    - match: '{{brace_start}}(?!\w*{{brace_end}})'
+    - match: '{{brace_start}}'
       scope: punctuation.section.braces.begin.sql
       set:
         - mysql-table-braced-subquery-body
