@@ -7268,7 +7268,7 @@ contexts:
   tsql-label-definitions:
     # <label definition> ::= <label name> :
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/goto-transact-sql
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}:(?!:))
+    - match: \b(?={{simple_identifier}}:(?!:))
       push:
         - maybe-label-separator
         - expect-label-definition-name

@@ -375,7 +375,7 @@ contexts:
     # (the remaining ones keep their argument lists, VALUE is a name there)
     - include: built-in-scalar-function-calls
     # see <routine invocation>
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*\()
+    - match: \b(?={{simple_identifier}}\s*\()
       push: [maybe-domain-check-argument-list, routine-name-meta, inside-unquoted-identifier-part]
     - match: (?={{identifier_for_lookahead}}\s*\()
       push:
@@ -6669,7 +6669,7 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-name
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#direct-invocation
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*\()
+    - match: \b(?={{simple_identifier}}\s*\()
       push: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
     # (qualified routine names and methods look alike)
     - match: (?={{identifier_for_lookahead}}\s*\()

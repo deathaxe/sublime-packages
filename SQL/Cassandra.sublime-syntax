@@ -1062,7 +1062,7 @@ contexts:
       scope: storage.modifier.cql
       push: cql-maybe-compact-storage-keyword
     # (the assignment decides whether an identifier is an option name)
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=(?!=))
+    - match: \b(?={{simple_identifier}}\s*=(?!=))
       push:
         - cql-maybe-option-value
         - maybe-equals-assignment-operator

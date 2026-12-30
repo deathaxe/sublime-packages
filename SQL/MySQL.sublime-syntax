@@ -3404,7 +3404,7 @@ contexts:
       push:
         - mysql-maybe-replication-wild-table-list
         - maybe-equals-assignment-operator
-    - match: \b{{simple_identifier_begin}}(?={{simple_identifier}}\s*=)
+    - match: \b(?={{simple_identifier}}\s*=)
       push:
         - mysql-maybe-replication-option-constant
         - maybe-equals-assignment-operator
