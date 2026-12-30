@@ -2640,9 +2640,7 @@ contexts:
     #   | { INDEX | KEY } ( <index name> [ , ... ] ) | IGNORE LEAVES
     # <partition list> ::= <partition name> [ , ... ] | ALL
     # https://dev.mysql.com/doc/refman/26.10/en/load-index.html
-    - match: ','
-      scope: punctuation.separator.sequence.sql
-      push: expect-table-name
+    - include: table-name-separators
     - match: \b(?i:index|key)\b
       scope: keyword.other.noun.sql
       push: mysql-maybe-index-name-list
