@@ -11744,33 +11744,10 @@ contexts:
       scope: keyword.operator.bitwise.sql
 
   logical-operators:
-    - include: is-predicates
-    # <in predicate> ::= <expression> [ NOT ] IN <in predicate value>
-    # <in predicate value> ::= <query expression group> | ( <expression> [ , ... ] )
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
-    - match: \b(?i:in)\b
-      scope: keyword.operator.comparison.sql
-    # <overlaps predicate part 2> ::= OVERLAPS <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
-    - match: \b(?i:overlaps)(?=\s*\()
-      scope: keyword.operator.comparison.sql
-    # <unique predicate> ::= UNIQUE <query expression group>
-    # <match predicate part 2> ::= MATCH [ UNIQUE ]
-    #   [ SIMPLE | PARTIAL | FULL ] <query expression group>
-    # UNIQUE and MATCH predicates take a table subquery
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2
-    # (the lookaheads leave MySQL MATCH ... AGAINST and UNIQUE constraints alone)
-    - match: \b(?i:unique)\b(?=\s*\(\s*{{subquery_begin}}\b)
-      scope: support.function.sql
-    - match: |-
-        (?x)\b(?i:match)\b
-        (?= \s+ (?i: full | partial | simple | unique ) \b | \s* \( \s* {{subquery_begin}} \b )
-      scope: keyword.operator.comparison.sql
-      push: maybe-match-predicate-keyword
     # <exists predicate> ::= EXISTS <query expression group>
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#exists-predicate
     - include: exists-keywords
+    - include: is-predicates
     # <between predicate part 2> ::= [ NOT ] BETWEEN [ ASYMMETRIC | SYMMETRIC ]
     #   <expression> AND <expression>
     # <boolean value expression> ::= <boolean term> | <boolean value expression> OR <boolean term>
@@ -11781,11 +11758,32 @@ contexts:
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-value-expression
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-term
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#boolean-factor
-    - match: \b{{logical_operator_keywords}}\b
-      scope: keyword.operator.logical.sql
     - match: \b(?i:between)\b
       scope: keyword.operator.comparison.sql
       push: inside-between-predicate
+    - match: \b{{logical_operator_keywords}}\b
+      scope: keyword.operator.logical.sql
+    # <in predicate> ::= <expression> [ NOT ] IN <in predicate value>
+    # <in predicate value> ::= <query expression group> | ( <expression> [ , ... ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#in-predicate
+    # <overlaps predicate part 2> ::= OVERLAPS <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#overlaps-predicate
+    - match: \b(?i:in|overlaps)\b
+      scope: keyword.operator.comparison.sql
+    # <match predicate part 2> ::= MATCH [ UNIQUE ]
+    #   [ SIMPLE | PARTIAL | FULL ] <query expression group>
+    # UNIQUE and MATCH predicates take a table subquery
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#match-predicate-part-2
+    # (the lookaheads leave MySQL MATCH ... AGAINST and UNIQUE constraints alone)
+    - match: |-
+        (?xi)\bmatch
+        (?= \s+ (?: full | partial | simple | unique ) \b | \s* \( \s* {{subquery_begin}} \b )
+      scope: keyword.operator.comparison.sql
+      push: maybe-match-predicate-keyword
+    # <unique predicate> ::= UNIQUE <query expression group>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#unique-predicate
+    - match: \b(?i:unique)\b
+      scope: support.function.sql
 
   inside-between-predicate:
     # <between predicate> ::= <expression> <between predicate part 2>

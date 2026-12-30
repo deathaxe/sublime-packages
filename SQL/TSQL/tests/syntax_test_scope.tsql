@@ -37262,9 +37262,10 @@ SELECT PATINDEX('%a[^b-c]_%', x), patindex(N'x%', y) FROM t;
 --                                                  ^^^^^^^ meta.statement.select.sql - meta.function-call - meta.group - meta.string
 --                                                         ^ - meta.statement
 --     ^^^^^^^^ support.function.sql
---                                ^^^^^^^^ support.function.sql
 --               ^ constant.other.wildcard.percent.sql
 --                       ^ constant.other.wildcard.underscore.sql
+--                        ^ constant.other.wildcard.percent.sql
+--                                ^^^^^^^^ support.function.sql
 --                                         ^ storage.type.string.sql
 SELECT PATINDEX(
 -- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call
