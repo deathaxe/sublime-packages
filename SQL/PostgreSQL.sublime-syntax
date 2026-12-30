@@ -43,11 +43,11 @@ contexts:
 ###[ DDL CREATE STATEMENTS ]###################################################
 
   maybe-create-target:
+    - meta_prepend: true
+    - include: pgsql-create-target-prefixes
     # see <create constraint trigger statement>
     # https://www.postgresql.org/docs/current/sql-createtrigger.html
     # (CONSTRAINT is an object type of ALTER | DROP ... CONSTRAINT, but a modifier here)
-    - meta_prepend: true
-    - include: pgsql-create-target-prefixes
     - match: \b(?i:constraint)\b
       scope: keyword.other.noun.sql
     - include: pgsql-create-access-method
@@ -3788,14 +3788,14 @@ contexts:
     # https://www.postgresql.org/docs/current/plpgsql-control-structures.html#PLPGSQL-CONTROL-STRUCTURES-LOOPS-LOOP
     # (control statements of PL/pgSQL blocks and function bodies, also taken outside of them)
     - meta_prepend: true
-    - include: case-statement
-    - include: if-statement
-    - include: loop-statement
     - include: pgsql-assert-statement
     - include: pgsql-exit-statement
     - include: pgsql-for-statement
     - include: pgsql-foreach-statement
     - include: pgsql-raise-statement
+    - include: case-statement
+    - include: if-statement
+    - include: loop-statement
     - include: while-statement
     - include: psm-control-statement
 
