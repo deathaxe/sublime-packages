@@ -2576,6 +2576,18 @@ CREATE ROLE r WITH PASSWORD = 'x' AND LOGIN = true;
 --                                            ^^^^ constant.language.boolean.true.sql
 --                                                ^ punctuation.terminator.statement.sql
 
+-- CREATE ROLE <role name> WITH LOGIN = <identifier> AND SUPERUSER = <constant>
+CREATE ROLE r WITH LOGIN = yes AND SUPERUSER = 1;
+-- <- meta.statement.create.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                                              ^ - meta.statement - meta.role
+--                 ^^^^^ variable.parameter.sql
+--                       ^ keyword.operator.assignment.sql
+--                         ^^^ constant.other.sql
+--                                 ^^^^^^^^^ variable.parameter.sql
+--                                           ^ keyword.operator.assignment.sql
+
 -- CREATE ROLE IF NOT EXISTS <role name> WITH SUPERUSER = <boolean> AND OPTIONS = <map literal>
 CREATE ROLE IF NOT EXISTS r WITH SUPERUSER = true AND OPTIONS = {'k': 'v'};
 -- <- meta.statement.create.sql keyword.other.verb.sql - meta.role - meta.string

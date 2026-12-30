@@ -1051,7 +1051,9 @@ contexts:
     # (OPTIONS = <map literal> is also the option of CREATE INDEX)
     - match: \b(?i:login|options|password|superuser)\b
       scope: variable.parameter.sql
-      push: cql-maybe-option-assignment
+      push:
+        - cql-maybe-option-value
+        - maybe-equals-assignment-operator
     - include: cql-hashed-password-modifiers
     - match: \b(?i:access)\b
       scope: variable.parameter.sql
@@ -1062,7 +1064,7 @@ contexts:
       scope: storage.modifier.cql
       push: cql-maybe-compact-storage-keyword
     # (the assignment decides whether an identifier is an option name)
-    - match: \b(?={{simple_identifier}}\s*=(?!=))
+    - match: \b(?={{simple_identifier}}\s*{{equal_operators}})
       push:
         - cql-maybe-option-value
         - maybe-equals-assignment-operator
@@ -1080,12 +1082,6 @@ contexts:
   cql-maybe-compact-storage-keyword:
     - match: \b(?i:storage)\b
       scope: storage.modifier.cql
-      pop: 1
-    - include: else-pop
-
-  cql-maybe-option-assignment:
-    - match: =(?!=)
-      scope: keyword.operator.assignment.sql
       pop: 1
     - include: else-pop
 
@@ -1323,6 +1319,8 @@ variables:
       (?: t (?:\d+h)? (?:\d+m)? (?:\d+s)? )?
     | p\d+w | p\d{4}-\d{2}-\d{2}t\d{2}:\d{2}:\d{2} )
   octal_integer_prefix: (?!x)x
+
+  equal_operators: '=(?!=)'
 
 ###[ OBJECT TYPES ]############################################################
 

@@ -11818,7 +11818,7 @@ contexts:
     - include: else-pop
 
   maybe-equals-assignment-operator:
-    - match: '='
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       pop: 1
     - include: else-pop
@@ -11850,11 +11850,11 @@ contexts:
 
   colon-equals-assignment-operators:
     # used by MySQL and PostgreSQL
-    - match: ':='
+    - match: '{{colon_equal_operators}}'
       scope: keyword.operator.assignment.sql
 
   equals-assignment-operators:
-    - match: '='
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
 
   maybe-quantifier:
@@ -12454,6 +12454,9 @@ variables:
   dollar_quote: \$
   double_quote: \"
   single_quote: \'
+
+  colon_equal_operators: ':='
+  equal_operators: '='
 
 ###[ OBJECT TYPES ]############################################################
 

@@ -232,7 +232,7 @@ contexts:
     - include: else-pop
 
   pgsql-maybe-definition-constant:
-    - match: '='
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: pgsql-inside-definition-constant
     - include: else-pop
@@ -248,13 +248,13 @@ contexts:
     - include: pgsql-inside-definition-value
 
   pgsql-maybe-definition-type:
-    - match: '='
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: expect-type
     - include: else-pop
 
   pgsql-maybe-definition-value:
-    - match: '='
+    - match: '{{equal_operators}}'
       scope: keyword.operator.assignment.sql
       set: pgsql-inside-definition-value
     - include: else-pop
@@ -4169,8 +4169,7 @@ contexts:
     - match: \b(?i:stdin|stdout)\b
       scope: constant.language.psql
       pop: 1
-    - include: literals-and-variables
-    - include: else-pop
+    - include: maybe-simple-value
 
   pgsql-maybe-copy-target:
     # (COPY BINARY <table name>: before version 7.3)
