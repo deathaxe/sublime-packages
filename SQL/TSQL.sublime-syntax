@@ -6626,6 +6626,26 @@ contexts:
     - match: \b(?i:apply)\b
       scope: keyword.other.sql
       push: maybe-table-reference
+    # [ INNER ] <join hint> JOIN of Azure Synapse and PDW: a hint without join type
+    # (see table_alias_end)
+    - match: \b(?i:redistribute|reduce|replicate)\b(?=\s+(?i:join)\b)
+      scope: storage.modifier.tsql
+
+  maybe-join-hint:
+    # <join hint> ::= LOOP | HASH | MERGE | REMOTE | REDUCE | REPLICATE
+    #   | REDISTRIBUTE [ ( <unsigned integer> ) ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-join
+    - meta_prepend: true
+    - match: \b(?i:hash|loop|reduce|remote|replicate)\b
+      scope: storage.modifier.tsql
+      pop: 1
+    # (else it may begin a MERGE statement after an unfinished join)
+    - match: \b(?i:merge)\b(?=\s*(?:$|--|/\*|(?i:join)\b))
+      scope: storage.modifier.tsql
+      pop: 1
+    - match: \b(?i:redistribute)\b
+      scope: storage.modifier.tsql
+      set: maybe-group
 
 ###[ DML ROW LIMITING CLAUSES ]################################################
 
@@ -10117,7 +10137,8 @@ variables:
   returning_keywords: (?!x)x
   # (base without NATURAL)
   table_alias_end: |-
-    (?xi: do | into | match_recognize | output | tablesample | using | with )
+    (?xi: do | into | match_recognize | output | (?: redistribute | reduce
+      | replicate ) \s+ join | tablesample | using | with )
 
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 

@@ -3098,6 +3098,7 @@ contexts:
     # (LEFT ( ... ) and RIGHT ( ... ) are functions)
     - match: \b{{join_type_keywords}}\b(?!\s*\()
       scope: keyword.other.sql
+      push: maybe-join-hint
     - match: \b(?i:join)\b
       scope: keyword.other.sql
       push:
@@ -3128,6 +3129,10 @@ contexts:
     - include: pop-before-for
     - include: pop-before-reserved-word
     - include: expressions
+
+  maybe-join-hint:
+    # hook for join hints behind the join type (T-SQL)
+    - include: else-pop
 
 ###[ DML ORDER BY CLAUSES ]####################################################
 
