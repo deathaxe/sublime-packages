@@ -287,6 +287,14 @@ ABORT;
 --^^^ meta.block.sql meta.statement.rollback.sql - meta.statement.merge
 --   ^ - meta.statement - meta.block
 
+-- ABORT WORK AND NO
+ABORT WORK AND NO;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
+--               ^ - meta.statement - meta.block
+--             ^^ keyword.other.sql
+--               ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -425,6 +433,19 @@ ALTER AGGREGATE n (*) OWNER TO SESSION_USER;
 --                                         ^ - meta.statement - meta.function-call.identifier
 --                             ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER AGGREGATE <name> (*) OWNER TO
+ALTER AGGREGATE n (*) OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
+--                   ^^^^^^^^^ meta.statement.alter.sql - meta.group - meta.function.parameters
+--                            ^ - meta.statement
+--                          ^^ keyword.other.sql
+--                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER COLLATION statements
@@ -565,6 +586,15 @@ ALTER CONVERSION n OWNER TO SESSION_USER;
 --                                      ^ - meta.statement - meta.conversion - meta.function-call.identifier
 --                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
+
+-- ALTER CONVERSION <name> OWNER TO
+ALTER CONVERSION n OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.conversion
+--^^^^ meta.statement.alter.sql - meta.conversion
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.conversion.sql
+--                         ^ - meta.statement - meta.conversion
+--                       ^^ keyword.other.sql
+--                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE statements
@@ -2399,6 +2429,19 @@ ALTER FUNCTION n OWNER TO SESSION_USER;
 --                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
+-- ALTER FUNCTION <name> () OWNER TO
+ALTER FUNCTION n () OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--             ^ meta.statement.alter.sql meta.function.identifier.sql
+--              ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--               ^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
+--                 ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.parameters
+--                          ^ - meta.statement - meta.function
+--                        ^^ keyword.other.sql
+--                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER INDEX statements
 -- ----------------------------------------------------------------------------
@@ -2540,6 +2583,16 @@ ALTER INDEX n RESET (p);
 --                     ^ - meta.statement - meta.index - meta.group
 --            ^^^^^ keyword.other.verb.sql
 --                     ^ punctuation.terminator.statement.sql
+
+-- ALTER INDEX ALL IN TABLESPACE <name> SET TABLESPACE
+ALTER INDEX ALL IN TABLESPACE n SET TABLESPACE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.index
+--^^^^ meta.statement.alter.sql - meta.index
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.index.sql
+--                                            ^ - meta.statement - meta.index
+--                 ^^^^^^^^^^ keyword.other.noun.sql
+--                                  ^^^^^^^^^^ keyword.other.noun.sql
+--                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER LANGUAGE statements
@@ -3278,6 +3331,18 @@ ALTER OPERATOR @@ (int, int) OWNER TO SESSION_USER;
 --                                    ^^^^^^^^^^^^ variable.language.sql
 --                                                ^ punctuation.terminator.statement.sql
 
+-- ALTER OPERATOR <name> (<left type>, <right type>) SET (HASHES
+ALTER OPERATOR @@ (int, int) SET (HASHES;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.operator
+--^^^^ meta.statement.alter.sql - meta.operator
+--    ^^^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group
+--                ^^^^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.group.sql
+--                          ^^^^^ meta.statement.alter.sql meta.operator.sql - meta.group
+--                               ^^^^^^^ meta.statement.alter.sql meta.operator.sql meta.group.sql
+--                                      ^ - meta.statement - meta.operator - meta.group
+--                                ^^^^^^ variable.parameter.sql
+--                                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER POLICY statements
 -- ----------------------------------------------------------------------------
@@ -3349,6 +3414,15 @@ ALTER POLICY n ON t TO CURRENT_USER, SESSION_USER;
 --                     ^^^^^^^^^^^^ variable.language.sql
 --                                   ^^^^^^^^^^^^ variable.language.sql
 --                                               ^ punctuation.terminator.statement.sql
+
+-- ALTER POLICY <name> ON <table name> TO
+ALTER POLICY n ON t TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.policy
+--^^^^ meta.statement.alter.sql - meta.policy
+--    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.policy.sql
+--                    ^ - meta.statement - meta.policy
+--                  ^^ keyword.other.sql
+--                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER PROCEDURE statements
@@ -3471,6 +3545,19 @@ ALTER PROCEDURE n OWNER TO SESSION_USER;
 --                                     ^ - meta.statement - meta.function - meta.function-call.identifier
 --                         ^^^^^^^^^^^^ variable.language.sql
 --                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER PROCEDURE <name> () OWNER TO
+ALTER PROCEDURE n () OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.alter.sql meta.function.identifier.sql
+--               ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
+--                  ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.parameters
+--                           ^ - meta.statement - meta.function
+--                         ^^ keyword.other.sql
+--                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER PROPERTY GRAPH statements
@@ -3611,6 +3698,15 @@ ALTER PUBLICATION n OWNER TO SESSION_USER;
 --                                       ^ - meta.statement - meta.publication - meta.function-call.identifier
 --                           ^^^^^^^^^^^^ variable.language.sql
 --                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER PUBLICATION <name> OWNER TO
+ALTER PUBLICATION n OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.publication
+--^^^^ meta.statement.alter.sql - meta.publication
+--    ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.publication.sql
+--                          ^ - meta.statement - meta.publication
+--                        ^^ keyword.other.sql
+--                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER ROLE statements
@@ -4072,6 +4168,19 @@ ALTER ROUTINE n OWNER TO SESSION_USER;
 --                       ^^^^^^^^^^^^ variable.language.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- ALTER ROUTINE <name> () OWNER TO
+ALTER ROUTINE n () OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.function
+--^^^^ meta.statement.alter.sql - meta.function
+--    ^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.function.identifier
+--            ^ meta.statement.alter.sql meta.function.identifier.sql
+--             ^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--              ^^ meta.statement.alter.sql meta.function.parameters.sql meta.group.sql
+--                ^^^^^^^^^ meta.statement.alter.sql meta.function.sql - meta.group - meta.function.parameters
+--                         ^ - meta.statement - meta.function
+--                       ^^ keyword.other.sql
+--                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER RULE statements
 -- ----------------------------------------------------------------------------
@@ -4091,6 +4200,15 @@ ALTER RULE r ON t RENAME TO s;
 --                       ^^ keyword.other.sql
 --                          ^ entity.name.struct.other.sql
 --                           ^ punctuation.terminator.statement.sql
+
+-- ALTER RULE <name> ON <table name> RENAME TO
+ALTER RULE n ON t RENAME TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.rule
+--^^^^ meta.statement.alter.sql - meta.rule
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.rule.sql
+--                         ^ - meta.statement - meta.rule
+--                       ^^ keyword.other.sql
+--                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER SCHEMA statements
@@ -4136,6 +4254,15 @@ ALTER SCHEMA n OWNER TO SESSION_USER;
 --                                  ^ - meta.statement - meta.schema - meta.function-call.identifier
 --                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
+
+-- ALTER SCHEMA <name> OWNER TO
+ALTER SCHEMA n OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                     ^ - meta.statement - meta.schema
+--                   ^^ keyword.other.sql
+--                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER SEQUENCE statements
@@ -4299,6 +4426,15 @@ ALTER SEQUENCE n OWNER TO SESSION_USER;
 --                        ^^^^^^^^^^^^ variable.language.sql
 --                                    ^ punctuation.terminator.statement.sql
 
+-- ALTER SEQUENCE IF EXISTS <name> AS <data type> INCREMENT
+ALTER SEQUENCE IF EXISTS n AS int INCREMENT;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.sequence
+--^^^^ meta.statement.alter.sql - meta.sequence
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.sequence.sql
+--                                         ^ - meta.statement - meta.sequence
+--                                ^^^^^^^^^ variable.parameter.sql
+--                                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER SERVER statements
 -- ----------------------------------------------------------------------------
@@ -4411,6 +4547,17 @@ ALTER SERVER n OWNER TO SESSION_USER;
 --                      ^^^^^^^^^^^^ variable.language.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- ALTER SERVER <name> VERSION 'x' OPTIONS
+ALTER SERVER n VERSION 'x' OPTIONS;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.server
+--^^^^ meta.statement.alter.sql - meta.server
+--    ^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.server.sql - meta.string
+--                     ^^^ meta.statement.alter.sql meta.server.sql meta.string.sql
+--                        ^^^^^^^^ meta.statement.alter.sql meta.server.sql - meta.string
+--                                ^ - meta.statement - meta.server
+--                         ^^^^^^^ keyword.other.sql
+--                                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER STATISTICS statements
 -- ----------------------------------------------------------------------------
@@ -4485,6 +4632,15 @@ ALTER STATISTICS n SET STATISTICS DEFAULT;
 --                                       ^ - meta.statement - meta.statistics
 --                                ^^^^^^^ constant.language.default.sql
 --                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER STATISTICS <name> OWNER TO
+ALTER STATISTICS n OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.statistics
+--^^^^ meta.statement.alter.sql - meta.statistics
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.statistics.sql
+--                         ^ - meta.statement - meta.statistics
+--                       ^^ keyword.other.sql
+--                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER SUBSCRIPTION statements
@@ -4728,6 +4884,16 @@ ALTER SUBSCRIPTION n OWNER TO SESSION_USER;
 --                            ^^^^^^^^^^^^ variable.language.sql
 --                                        ^ punctuation.terminator.statement.sql
 
+-- ALTER SUBSCRIPTION <name> SET PUBLICATION <publication name>,
+-- <publication name> WITH
+ALTER SUBSCRIPTION n SET PUBLICATION p, p WITH;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.subscription
+--^^^^ meta.statement.alter.sql - meta.subscription
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.subscription.sql
+--                                            ^ - meta.statement - meta.subscription
+--                                        ^^^^ keyword.other.sql
+--                                            ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER SYSTEM statements
 -- ----------------------------------------------------------------------------
@@ -4767,6 +4933,14 @@ ALTER SYSTEM SET p TO DEFAULT;
 --                 ^^ keyword.operator.assignment.sql
 --                    ^^^^^^^ constant.language.default.sql
 --                           ^ punctuation.terminator.statement.sql
+
+-- ALTER SYSTEM SET <configuration parameter> TO
+ALTER SYSTEM SET p TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql
+--                   ^ - meta.statement
+--                 ^^ keyword.operator.assignment.sql
+--                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TABLE statements
@@ -6749,6 +6923,15 @@ ALTER TABLESPACE n OWNER TO SESSION_USER;
 --                          ^^^^^^^^^^^^ variable.language.sql
 --                                      ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLESPACE <name> OWNER TO
+ALTER TABLESPACE n OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.tablespace
+--^^^^ meta.statement.alter.sql - meta.tablespace
+--    ^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.tablespace.sql
+--                         ^ - meta.statement - meta.tablespace
+--                       ^^ keyword.other.sql
+--                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TEXT SEARCH statements
 -- ----------------------------------------------------------------------------
@@ -7045,6 +7228,33 @@ ALTER TEXT SEARCH TEMPLATE n SET SCHEMA s;
 --                           ^^^ keyword.other.verb.sql
 --                               ^^^^^^ keyword.other.noun.sql
 --                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER TEXT SEARCH DICTIONARY <name> OWNER TO
+ALTER TEXT SEARCH DICTIONARY n OWNER TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
+--^^^^ meta.statement.alter.sql - meta.text-search
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql
+--                                     ^ - meta.statement - meta.text-search
+--                                   ^^ keyword.other.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- ALTER TEXT SEARCH PARSER <name> RENAME TO
+ALTER TEXT SEARCH PARSER n RENAME TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
+--^^^^ meta.statement.alter.sql - meta.text-search
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql
+--                                  ^ - meta.statement - meta.text-search
+--                                ^^ keyword.other.sql
+--                                  ^ punctuation.terminator.statement.sql
+
+-- ALTER TEXT SEARCH TEMPLATE <name> RENAME TO
+ALTER TEXT SEARCH TEMPLATE n RENAME TO;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.text-search
+--^^^^ meta.statement.alter.sql - meta.text-search
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.text-search.sql
+--                                    ^ - meta.statement - meta.text-search
+--                                  ^^ keyword.other.sql
+--                                    ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
@@ -7417,6 +7627,15 @@ ALTER TYPE n RENAME ATTRIBUTE a TO a RESTRICT;
 --                                   ^^^^^^^^ keyword.other.sql
 --                                           ^ punctuation.terminator.statement.sql
 
+-- ALTER TYPE <name> ADD VALUE
+ALTER TYPE n ADD VALUE;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--                    ^ - meta.statement - meta.type
+--               ^^^^^ keyword.other.noun.sql
+--                    ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER USER MAPPING statements
 -- ----------------------------------------------------------------------------
@@ -7735,6 +7954,16 @@ ANALYZE (VERBOSE, SKIP_LOCKED true) t (a, b), u;
 --                                            ^ meta.table-name.sql
 --                                             ^ punctuation.terminator.statement.sql
 
+-- ANALYZE (VERBOSE, VERBOSE
+ANALYZE (VERBOSE, VERBOSE;
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.maintenance.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                       ^ - meta.statement - meta.group
+--       ^^^^^^^ storage.modifier.psql
+--                ^^^^^^^ variable.parameter.sql
+--                       ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ASSERT statements
 -- ----------------------------------------------------------------------------
@@ -7968,6 +8197,16 @@ CHECKPOINT (FLUSH_UNLOGGED true, MODE FAST);
 --                                        ^ punctuation.section.group.end.sql
 --                                         ^ punctuation.terminator.statement.sql
 
+-- CHECKPOINT (FLUSH_UNLOGGED, FLUSH_UNLOGGED
+CHECKPOINT (FLUSH_UNLOGGED, FLUSH_UNLOGGED;
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^^ meta.statement.maintenance.sql - meta.group
+--         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                        ^ - meta.statement - meta.group
+--          ^^^^^^^^^^^^^^ storage.modifier.psql
+--                          ^^^^^^^^^^^^^^ variable.parameter.sql
+--                                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CLOSE statements
 -- ----------------------------------------------------------------------------
@@ -7998,6 +8237,13 @@ CLOSE ALL CLUSTER;
 --               ^ - meta.statement
 --    ^^^ constant.language.sql
 --        ^^^^^^^ keyword.other.verb.sql
+
+-- CLOSE
+CLOSE;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql
+--^^^ meta.statement.cursor.sql
+--   ^ - meta.statement
+--   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CLUSTER statements
@@ -8057,6 +8303,16 @@ CLUSTER i ON t;
 --        ^^ keyword.other.sql
 --           ^ meta.table-name.sql
 --            ^ punctuation.terminator.statement.sql
+
+-- CLUSTER (VERBOSE, VERBOSE) <table name> USING
+CLUSTER (VERBOSE, VERBOSE) t USING;
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.maintenance.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                        ^^^^^^^^ meta.statement.maintenance.sql - meta.group
+--                                ^ - meta.statement
+--                           ^^^^^ keyword.other.sql
+--                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- COMMENT statements
@@ -9072,6 +9328,14 @@ COMMIT AND NO CHAIN;
 --                 ^ - meta.statement - meta.block
 --         ^^ keyword.other.sql
 --                 ^ punctuation.terminator.statement.sql
+
+-- COMMIT WORK AND NO
+COMMIT WORK AND NO;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
+--                ^ - meta.statement - meta.block
+--              ^^ keyword.other.sql
+--                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CONNECT statements
@@ -10243,6 +10507,17 @@ CREATE CAST (int AS int) WITH FUNCTION f AS IMPLICIT;
 --                                          ^^^^^^^^ storage.modifier.sql
 --                                                  ^ punctuation.terminator.statement.sql
 
+-- CREATE CAST (<source type> AS <target type>) WITH FUNCTION
+CREATE CAST (int AS int) WITH FUNCTION;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.cast
+--^^^^^ meta.statement.create.sql - meta.cast
+--     ^^^^^ meta.statement.create.sql meta.cast.sql - meta.group
+--          ^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql meta.group.sql
+--                      ^^^^^^^^^^^^^^ meta.statement.create.sql meta.cast.sql - meta.group
+--                                    ^ - meta.statement - meta.cast
+--                            ^^^^^^^^ keyword.other.noun.sql
+--                                    ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE CHARACTER SET statements
 -- ----------------------------------------------------------------------------
@@ -10418,6 +10693,16 @@ CREATE CONVERSION c FOR 'a' TO 'b' FROM both;
 --                                          ^ - meta.statement - meta.conversion
 --                                      ^^^^ keyword.other.sql
 
+-- CREATE DEFAULT CONVERSION <name> FOR <source encoding> TO <dest
+-- encoding> FROM
+CREATE DEFAULT CONVERSION n FOR e TO e FROM;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.conversion
+--^^^^^^^^^^^^^ meta.statement.create.sql - meta.conversion
+--             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.conversion.sql
+--                                         ^ - meta.statement - meta.conversion
+--                                     ^^^^ keyword.other.sql
+--                                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE DATABASE statements
 -- ----------------------------------------------------------------------------
@@ -10571,6 +10856,15 @@ CREATE DATABASE n ICU_RULES r LOCALE_PROVIDER p COLLATION_VERSION = v ALLOW_CONN
 --                                                                    ^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                                                        ^^^ variable.parameter.sql
 --                                                                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE DATABASE <name> WITH OWNER = <user name> TEMPLATE
+CREATE DATABASE n WITH OWNER = u TEMPLATE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.schema.sql
+--                                       ^ - meta.statement - meta.schema
+--                               ^^^^^^^^ variable.parameter.sql
+--                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE DOMAIN statements
@@ -10835,6 +11129,15 @@ CREATE DOMAIN d AS text CHECK (regexp_like (x, y, 'i') AND substring (VALUE FOR 
 --                                                                   ^ punctuation.section.arguments.begin.sql
 --                                                                    ^^^^^ variable.language.sql
 
+-- CREATE DOMAIN <name> AS <data type> COLLATE <collation> DEFAULT
+CREATE DOMAIN n AS int COLLATE c DEFAULT;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql
+--                                      ^ - meta.statement - meta.domain
+--                               ^^^^^^^ keyword.other.sql
+--                                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE EVENT TRIGGER statements
 -- ----------------------------------------------------------------------------
@@ -11049,6 +11352,15 @@ CREATE EXTENSION analyse;
 --     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.extension.sql
 --                      ^ - meta.statement - meta.extension
 --               ^^^^^^^ keyword.other.sql
+
+-- CREATE EXTENSION IF NOT EXISTS
+CREATE EXTENSION IF NOT EXISTS;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.extension
+--^^^^^ meta.statement.create.sql - meta.extension
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.extension.sql
+--                            ^ - meta.statement - meta.extension
+--                      ^^^^^^ support.function.sql
+--                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE FOREIGN DATA WRAPPER statements
@@ -15560,6 +15872,15 @@ CREATE PROCEDURE n () SET p TO a;
 --                          ^^ keyword.operator.assignment.sql
 --                              ^ punctuation.terminator.statement.sql
 
+-- CREATE OR REPLACE PROCEDURE
+CREATE OR REPLACE PROCEDURE;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.function
+--^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.function
+--                ^^^^^^^^^ meta.statement.create.sql meta.function.sql
+--                         ^ - meta.statement - meta.function
+--                ^^^^^^^^^ keyword.other.noun.sql
+--                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE PROPERTY GRAPH statements
 -- ----------------------------------------------------------------------------
@@ -15883,6 +16204,16 @@ CREATE PUBLICATION p WITH (publish = 'insert');
 --                                    ^^^^^^ string.quoted.single.sql
 --                                          ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --                                           ^ punctuation.section.group.end.sql
+--                                            ^ punctuation.terminator.statement.sql
+
+-- CREATE PUBLICATION <name> FOR TABLE <table name>, TABLE <table name>
+-- WITH
+CREATE PUBLICATION n FOR TABLE t, TABLE t WITH;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.publication
+--^^^^^ meta.statement.create.sql - meta.publication
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.publication.sql
+--                                            ^ - meta.statement - meta.publication
+--                                        ^^^^ keyword.other.sql
 --                                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
@@ -16218,6 +16549,33 @@ CREATE ROLE n WITH ADMIN r;
 --                 ^^^^^ variable.parameter.sql
 --                        ^ punctuation.terminator.statement.sql
 
+-- CREATE GROUP <name> WITH
+CREATE GROUP n WITH;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                 ^ - meta.statement - meta.role
+--             ^^^^ keyword.other.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- CREATE ROLE <name> WITH ADMIN
+CREATE ROLE n WITH ADMIN;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                      ^ - meta.statement - meta.role
+--                 ^^^^^ variable.parameter.sql
+--                      ^ punctuation.terminator.statement.sql
+
+-- CREATE USER <name> WITH
+CREATE USER n WITH;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.role
+--^^^^^ meta.statement.create.sql - meta.role
+--     ^^^^^^^^^^^ meta.statement.create.sql meta.role.sql
+--                ^ - meta.statement - meta.role
+--            ^^^^ keyword.other.sql
+--                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE RULE statements
 -- ----------------------------------------------------------------------------
@@ -16497,6 +16855,15 @@ CREATE SCHEMA IF NOT EXISTS s AUTHORIZATION SESSION_USER;
 --                                          ^^^^^^^^^^^^ variable.language.sql
 --                                                      ^ punctuation.terminator.statement.sql
 
+-- CREATE SCHEMA
+CREATE SCHEMA;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.schema
+--^^^^^ meta.statement.create.sql - meta.schema
+--     ^^^^^^ meta.statement.create.sql meta.schema.sql
+--           ^ - meta.statement - meta.schema
+--     ^^^^^^ keyword.other.noun.sql
+--           ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE SEQUENCE statements
 -- ----------------------------------------------------------------------------
@@ -16638,6 +17005,15 @@ CREATE TEMP SEQUENCE n INCREMENT BY 1;
 --                               ^^ variable.parameter.sql
 --                                   ^ punctuation.terminator.statement.sql
 
+-- CREATE TEMPORARY SEQUENCE IF NOT EXISTS
+CREATE TEMPORARY SEQUENCE IF NOT EXISTS;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.sequence
+--^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.sequence
+--               ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.sequence.sql
+--                                     ^ - meta.statement - meta.sequence
+--                               ^^^^^^ support.function.sql
+--                                     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE SERVER statements
 -- ----------------------------------------------------------------------------
@@ -16697,6 +17073,15 @@ CREATE SERVER IF NOT EXISTS s TYPE 'oracle' VERSION '19' FOREIGN DATA WRAPPER w;
 --                                                                    ^^^^^^^ keyword.other.noun.sql
 --                                                                            ^ meta.other-name.sql
 --                                                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE SERVER IF NOT EXISTS <server name> FOREIGN DATA WRAPPER
+CREATE SERVER IF NOT EXISTS s FOREIGN DATA WRAPPER;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.server
+--^^^^^ meta.statement.create.sql - meta.server
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql
+--                                                ^ - meta.statement - meta.server
+--                                         ^^^^^^^ keyword.other.noun.sql
+--                                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE STATISTICS statements
@@ -16782,6 +17167,16 @@ CREATE STATISTICS ON c FROM t;
 --                     ^^^^ keyword.other.sql
 --                           ^ punctuation.terminator.statement.sql
 
+-- CREATE STATISTICS IF NOT EXISTS <statistics name> ON <column name>,
+-- <column name> FROM
+CREATE STATISTICS IF NOT EXISTS s ON c, c FROM;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.statistics
+--^^^^^ meta.statement.create.sql - meta.statistics
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.statistics.sql
+--                                            ^ - meta.statement - meta.statistics
+--                                        ^^^^ keyword.other.sql
+--                                            ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE SUBSCRIPTION statements
 -- ----------------------------------------------------------------------------
@@ -16834,6 +17229,17 @@ CREATE SUBSCRIPTION s SERVER s PUBLICATION p WITH (p);
 --                                                   ^ - meta.statement - meta.subscription - meta.group
 --                                           ^^^^ keyword.other.sql
 --                                                   ^ punctuation.terminator.statement.sql
+
+-- CREATE SUBSCRIPTION <subscription name> CONNECTION 'x' PUBLICATION
+CREATE SUBSCRIPTION s CONNECTION 'x' PUBLICATION;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.subscription
+--^^^^^ meta.statement.create.sql - meta.subscription
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.subscription.sql - meta.string
+--                               ^^^ meta.statement.create.sql meta.subscription.sql meta.string.sql
+--                                  ^^^^^^^^^^^^ meta.statement.create.sql meta.subscription.sql - meta.string
+--                                              ^ - meta.statement - meta.subscription
+--                                   ^^^^^^^^^^^ keyword.other.noun.sql
+--                                              ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TABLE statements
@@ -19128,6 +19534,15 @@ CREATE TABLESPACE t OWNER SESSION_USER LOCATION 'x';
 --                        ^^^^^^^^^^^^ variable.language.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
+-- CREATE TABLESPACE <tablespace name> OWNER CURRENT_ROLE LOCATION
+CREATE TABLESPACE t OWNER CURRENT_ROLE LOCATION;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.tablespace
+--^^^^^ meta.statement.create.sql - meta.tablespace
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.tablespace.sql
+--                                             ^ - meta.statement - meta.tablespace
+--                                     ^^^^^^^^ keyword.other.sql
+--                                             ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE TEXT SEARCH statements
 -- ----------------------------------------------------------------------------
@@ -19367,6 +19782,18 @@ CREATE TRANSFORM FOR hstore LANGUAGE plpython3u (FROM SQL WITH FUNCTION f(intern
 --                                                                                                                  ^ punctuation.section.group.end.sql
 --                                                                                                                   ^ punctuation.section.group.end.sql
 --                                                                                                                    ^ punctuation.terminator.statement.sql
+
+-- CREATE TRANSFORM FOR <type name> LANGUAGE <lang name> (FROM SQL WITH
+-- FUNCTION <from sql function name>, TO SQL WITH FUNCTION
+CREATE TRANSFORM FOR int LANGUAGE l (FROM SQL WITH FUNCTION f, TO SQL WITH FUNCTION;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.transform
+--^^^^^ meta.statement.create.sql - meta.transform
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.transform.sql - meta.group
+--                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.transform.sql meta.group.sql
+--                                                                                 ^ - meta.statement - meta.transform - meta.group
+--                                                 ^^^^^^^^ keyword.other.noun.sql
+--                                                                         ^^^^^^^^ keyword.other.noun.sql
+--                                                                                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- CREATE TRANSLATION statements
@@ -20593,6 +21020,15 @@ CREATE USER MAPPING FOR CURRENT_ROLE SERVER s;
 --                      ^^^^^^^^^^^^ variable.language.sql
 --                                           ^ punctuation.terminator.statement.sql
 
+-- CREATE USER MAPPING IF NOT EXISTS FOR <user name> SERVER
+CREATE USER MAPPING IF NOT EXISTS FOR u SERVER;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.user-mapping
+--^^^^^ meta.statement.create.sql - meta.user-mapping
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.user-mapping.sql
+--                                            ^ - meta.statement - meta.user-mapping
+--                                      ^^^^^^ keyword.other.noun.sql
+--                                            ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------
@@ -20797,6 +21233,15 @@ CREATE RECURSIVE VIEW v (n) AS SELECT n;
 --                             ^^^^^^ keyword.other.verb.sql
 --                                     ^ punctuation.terminator.statement.sql
 
+-- CREATE OR REPLACE TEMP VIEW <name> AS
+CREATE OR REPLACE TEMP VIEW n AS;
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.view
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql - meta.view
+--                     ^^^^^^^^^ meta.statement.create.sql meta.view.sql
+--                              ^ - meta.statement - meta.view
+--                            ^^ keyword.operator.assignment.as.sql
+--                              ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -20815,6 +21260,13 @@ DEALLOCATE PREPARE ALL ;
 --                     ^ - meta.statement
 --         ^^^^^^^ keyword.other.sql
 --                 ^^^ keyword.other.sql
+
+-- DEALLOCATE
+DEALLOCATE;
+-- <- meta.statement.deallocate.sql keyword.other.verb.sql
+--^^^^^^^^ meta.statement.deallocate.sql
+--        ^ - meta.statement
+--        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DECLARE statements
@@ -21086,6 +21538,14 @@ DELETE FROM t USING ROWS FROM (f ()) AS a RETURNING WITH (NEW AS a) a AS o;
 --                                                            ^^ keyword.operator.assignment.as.sql
 --                                                                    ^^ keyword.operator.assignment.as.sql
 --                                                                        ^ punctuation.terminator.statement.sql
+
+-- WITH RECURSIVE <with query name> AS
+WITH RECURSIVE q AS;
+-- <- meta.statement.with.sql keyword.other.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.with.sql
+--                 ^ - meta.statement
+--               ^^ keyword.operator.assignment.as.sql
+--                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DISCARD statements
@@ -23123,6 +23583,12 @@ DO $$ BEGIN UPDATE t SET SET WHERE CURRENT OF c; END $$;
 --                       ^^^ keyword.other.verb.sql
 --                                                     ^ punctuation.terminator.statement.sql
 
+-- DO
+DO;
+-- <- keyword.other.sql
+--^ - meta.statement
+--^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP ACCESS METHOD statements
 -- ----------------------------------------------------------------------------
@@ -23306,6 +23772,16 @@ DROP CAST (int AS int) CASCADE;
 --                     ^^^^^^^ keyword.other.sql
 --                            ^ punctuation.terminator.statement.sql
 
+-- DROP CAST IF EXISTS (<source type> AS
+DROP CAST IF EXISTS (int AS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.cast
+--^^^ meta.statement.drop.sql - meta.cast
+--   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.cast.sql - meta.group
+--                  ^^^^^^^ meta.statement.drop.sql meta.cast.sql meta.group.sql
+--                         ^ - meta.statement - meta.cast - meta.group
+--                       ^^ keyword.operator.assignment.as.sql
+--                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP CHARACTER SET statements
 -- ----------------------------------------------------------------------------
@@ -23353,6 +23829,15 @@ DROP COLLATION n RESTRICT;
 --                       ^ - meta.statement
 --               ^^^^^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- DROP COLLATION IF EXISTS
+DROP COLLATION IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.collation
+--^^^ meta.statement.drop.sql - meta.collation
+--   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.collation.sql
+--                      ^ - meta.statement - meta.collation
+--                ^^^^^^ support.function.sql
+--                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP COLUMN statements
@@ -23414,6 +23899,15 @@ DROP CONVERSION n RESTRICT;
 --                ^^^^^^^^ keyword.other.sql
 --                        ^ punctuation.terminator.statement.sql
 
+-- DROP CONVERSION IF EXISTS
+DROP CONVERSION IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.conversion
+--^^^ meta.statement.drop.sql - meta.conversion
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.conversion.sql
+--                       ^ - meta.statement - meta.conversion
+--                 ^^^^^^ support.function.sql
+--                       ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP DATABASE statements
 -- ----------------------------------------------------------------------------
@@ -23451,6 +23945,16 @@ DROP DATABASE d (FORCE);
 --                    ^ punctuation.section.group.end.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- DROP DATABASE IF EXISTS <name> (FORCE
+DROP DATABASE IF EXISTS n (FORCE;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.schema
+--^^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql - meta.group
+--                        ^^^^^^ meta.statement.drop.sql meta.schema.sql meta.group.sql
+--                              ^ - meta.statement - meta.schema - meta.group
+--                         ^^^^^ variable.parameter.sql
+--                              ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP DOMAIN statements
 -- ----------------------------------------------------------------------------
@@ -23481,6 +23985,15 @@ DROP DOMAIN n RESTRICT;
 --                    ^ - meta.statement
 --            ^^^^^^^^ keyword.other.sql
 --                    ^ punctuation.terminator.statement.sql
+
+-- DROP DOMAIN IF EXISTS
+DROP DOMAIN IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.domain
+--^^^ meta.statement.drop.sql - meta.domain
+--   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.domain.sql
+--                   ^ - meta.statement - meta.domain
+--             ^^^^^^ support.function.sql
+--                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP EVENT TRIGGER statements
@@ -23599,6 +24112,15 @@ DROP EXTENSION both;
 --   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.extension.sql
 --                 ^ - meta.statement - meta.extension
 --             ^^^^ keyword.other.sql
+
+-- DROP EXTENSION IF EXISTS
+DROP EXTENSION IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.extension
+--^^^ meta.statement.drop.sql - meta.extension
+--   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.extension.sql
+--                      ^ - meta.statement - meta.extension
+--                ^^^^^^ support.function.sql
+--                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP FOREIGN DATA WRAPPER statements
@@ -23857,6 +24379,24 @@ DROP ROUTINE n RESTRICT;
 --             ^^^^^^^^ keyword.other.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- DROP FUNCTION IF EXISTS
+DROP FUNCTION IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                     ^ - meta.statement - meta.function
+--               ^^^^^^ support.function.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- DROP ROUTINE IF EXISTS
+DROP ROUTINE IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                    ^ - meta.statement - meta.function
+--              ^^^^^^ support.function.sql
+--                    ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP INDEX statements
 -- ----------------------------------------------------------------------------
@@ -23931,6 +24471,15 @@ DROP INDEX user;
 --             ^ - meta.statement - meta.index
 --         ^^^^ keyword.other.sql - meta.index-name
 
+-- DROP INDEX CONCURRENTLY IF EXISTS
+DROP INDEX CONCURRENTLY IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.index
+--^^^ meta.statement.drop.sql - meta.index
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.index.sql
+--                               ^ - meta.statement - meta.index
+--                         ^^^^^^ support.function.sql
+--                               ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP LANGUAGE statements
 -- ----------------------------------------------------------------------------
@@ -23967,6 +24516,15 @@ DROP LANGUAGE n RESTRICT;
 --                      ^ - meta.statement
 --              ^^^^^^^^ keyword.other.sql
 --                      ^ punctuation.terminator.statement.sql
+
+-- DROP PROCEDURAL LANGUAGE IF EXISTS
+DROP PROCEDURAL LANGUAGE IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.language
+--^^^^^^^^^^^^^^ meta.statement.drop.sql - meta.language
+--              ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.language.sql
+--                                ^ - meta.statement - meta.language
+--                          ^^^^^^ support.function.sql
+--                                ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP MATERIALIZED VIEW statements
@@ -24261,6 +24819,15 @@ DROP OPERATOR @@ (int, int) RESTRICT;
 --                          ^^^^^^^^ keyword.other.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- DROP OPERATOR IF EXISTS
+DROP OPERATOR IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.operator
+--^^^ meta.statement.drop.sql - meta.operator
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.operator.sql
+--                     ^ - meta.statement - meta.operator
+--               ^^^^^^ support.function.sql
+--                     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP ORDERING statements
 -- ----------------------------------------------------------------------------
@@ -24301,6 +24868,14 @@ DROP OWNED BY CURRENT_ROLE, SESSION_USER RESTRICT;
 --                                       ^^^^^^^^ keyword.other.sql
 --                                               ^ punctuation.terminator.statement.sql
 
+-- DROP OWNED BY
+DROP OWNED BY;
+-- <- meta.statement.drop.sql keyword.other.verb.sql
+--^^^^^^^^^^^ meta.statement.drop.sql
+--           ^ - meta.statement
+--         ^^ keyword.other.sql
+--           ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP POLICY statements
 -- ----------------------------------------------------------------------------
@@ -24331,6 +24906,15 @@ DROP POLICY n ON t RESTRICT;
 --                         ^ - meta.statement
 --                 ^^^^^^^^ keyword.other.sql
 --                         ^ punctuation.terminator.statement.sql
+
+-- DROP POLICY IF EXISTS <name> ON
+DROP POLICY IF EXISTS n ON;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.policy
+--^^^ meta.statement.drop.sql - meta.policy
+--   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.policy.sql
+--                        ^ - meta.statement - meta.policy
+--                      ^^ keyword.other.sql
+--                        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP PROCEDURE statements
@@ -24380,6 +24964,15 @@ DROP PROCEDURE n RESTRICT;
 --                       ^ - meta.statement
 --               ^^^^^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- DROP PROCEDURE IF EXISTS
+DROP PROCEDURE IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.function
+--^^^ meta.statement.drop.sql - meta.function
+--   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.function.sql
+--                      ^ - meta.statement - meta.function
+--                ^^^^^^ support.function.sql
+--                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP PROPERTY GRAPH statements
@@ -24431,6 +25024,15 @@ DROP PUBLICATION n RESTRICT;
 --                 ^^^^^^^^ keyword.other.sql
 --                         ^ punctuation.terminator.statement.sql
 
+-- DROP PUBLICATION IF EXISTS
+DROP PUBLICATION IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.publication
+--^^^ meta.statement.drop.sql - meta.publication
+--   ^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.publication.sql
+--                        ^ - meta.statement - meta.publication
+--                  ^^^^^^ support.function.sql
+--                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP ROLE statements
 -- ----------------------------------------------------------------------------
@@ -24475,6 +25077,33 @@ DROP USER IF EXISTS n;
 --           ^^^^^^ support.function.sql
 --                   ^ punctuation.terminator.statement.sql
 
+-- DROP GROUP IF EXISTS
+DROP GROUP IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
+--                  ^ - meta.statement - meta.role
+--            ^^^^^^ support.function.sql
+--                  ^ punctuation.terminator.statement.sql
+
+-- DROP ROLE IF EXISTS
+DROP ROLE IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
+--                 ^ - meta.statement - meta.role
+--           ^^^^^^ support.function.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- DROP USER IF EXISTS
+DROP USER IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.role
+--^^^ meta.statement.drop.sql - meta.role
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.role.sql
+--                 ^ - meta.statement - meta.role
+--           ^^^^^^ support.function.sql
+--                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP RULE statements
 -- ----------------------------------------------------------------------------
@@ -24516,6 +25145,15 @@ DROP RULE n ON t RESTRICT;
 --               ^^^^^^^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
 
+-- DROP RULE IF EXISTS <name> ON
+DROP RULE IF EXISTS n ON;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.rule
+--^^^ meta.statement.drop.sql - meta.rule
+--   ^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.rule.sql
+--                      ^ - meta.statement - meta.rule
+--                    ^^ keyword.other.sql
+--                      ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP SCHEMA statements
 -- ----------------------------------------------------------------------------
@@ -24555,6 +25193,15 @@ DROP SCHEMA IF EXISTS n;
 --             ^^^^^^ support.function.sql
 --                     ^ punctuation.terminator.statement.sql
 
+-- DROP SCHEMA IF EXISTS
+DROP SCHEMA IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.schema
+--^^^ meta.statement.drop.sql - meta.schema
+--   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.schema.sql
+--                   ^ - meta.statement - meta.schema
+--             ^^^^^^ support.function.sql
+--                   ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP SEQUENCE statements
 -- ----------------------------------------------------------------------------
@@ -24582,6 +25229,15 @@ DROP SEQUENCE n RESTRICT;
 --                      ^ - meta.statement
 --              ^^^^^^^^ keyword.other.sql
 --                      ^ punctuation.terminator.statement.sql
+
+-- DROP SEQUENCE IF EXISTS
+DROP SEQUENCE IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.sequence
+--^^^ meta.statement.drop.sql - meta.sequence
+--   ^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.sequence.sql
+--                     ^ - meta.statement - meta.sequence
+--               ^^^^^^ support.function.sql
+--                     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP SERVER statements
@@ -24618,6 +25274,15 @@ DROP SERVER n RESTRICT;
 --                    ^ - meta.statement
 --            ^^^^^^^^ keyword.other.sql
 --                    ^ punctuation.terminator.statement.sql
+
+-- DROP SERVER IF EXISTS
+DROP SERVER IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.server
+--^^^ meta.statement.drop.sql - meta.server
+--   ^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.server.sql
+--                   ^ - meta.statement - meta.server
+--             ^^^^^^ support.function.sql
+--                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP STATISTICS statements
@@ -24657,6 +25322,15 @@ DROP STATISTICS n RESTRICT;
 --                ^^^^^^^^ keyword.other.sql
 --                        ^ punctuation.terminator.statement.sql
 
+-- DROP STATISTICS IF EXISTS
+DROP STATISTICS IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.statistics
+--^^^ meta.statement.drop.sql - meta.statistics
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.statistics.sql
+--                       ^ - meta.statement - meta.statistics
+--                 ^^^^^^ support.function.sql
+--                       ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP SUBSCRIPTION statements
 -- ----------------------------------------------------------------------------
@@ -24692,6 +25366,15 @@ DROP SUBSCRIPTION n RESTRICT;
 --                          ^ - meta.statement
 --                  ^^^^^^^^ keyword.other.sql
 --                          ^ punctuation.terminator.statement.sql
+
+-- DROP SUBSCRIPTION IF EXISTS
+DROP SUBSCRIPTION IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.subscription
+--^^^ meta.statement.drop.sql - meta.subscription
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.subscription.sql
+--                         ^ - meta.statement - meta.subscription
+--                   ^^^^^^ support.function.sql
+--                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TABLE statements
@@ -24782,6 +25465,15 @@ DROP TABLE n RESTRICT;
 --           ^^^^^^^^ keyword.other.sql
 --                   ^ punctuation.terminator.statement.sql
 
+-- DROP TABLE IF EXISTS
+DROP TABLE IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.table
+--^^^ meta.statement.drop.sql - meta.table
+--   ^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.table.sql
+--                  ^ - meta.statement - meta.table
+--            ^^^^^^ support.function.sql
+--                  ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP TABLESPACE statements
 -- ----------------------------------------------------------------------------
@@ -24805,6 +25497,15 @@ DROP TABLESPACE IF EXISTS t /* c */;
 --              ^^ keyword.control.conditional.if.sql
 --                 ^^^^^^ support.function.sql
 --                        ^ meta.other-name.sql
+
+-- DROP TABLESPACE IF EXISTS
+DROP TABLESPACE IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.tablespace
+--^^^ meta.statement.drop.sql - meta.tablespace
+--   ^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.tablespace.sql
+--                       ^ - meta.statement - meta.tablespace
+--                 ^^^^^^ support.function.sql
+--                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TEXT SEARCH statements
@@ -24954,6 +25655,42 @@ DROP TEXT SEARCH TEMPLATE n RESTRICT;
 --                          ^^^^^^^^ keyword.other.sql
 --                                  ^ punctuation.terminator.statement.sql
 
+-- DROP TEXT SEARCH CONFIGURATION IF EXISTS
+DROP TEXT SEARCH CONFIGURATION IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.text-search
+--^^^ meta.statement.drop.sql - meta.text-search
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.text-search.sql
+--                                      ^ - meta.statement - meta.text-search
+--                                ^^^^^^ support.function.sql
+--                                      ^ punctuation.terminator.statement.sql
+
+-- DROP TEXT SEARCH DICTIONARY IF EXISTS
+DROP TEXT SEARCH DICTIONARY IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.text-search
+--^^^ meta.statement.drop.sql - meta.text-search
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.text-search.sql
+--                                   ^ - meta.statement - meta.text-search
+--                             ^^^^^^ support.function.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- DROP TEXT SEARCH PARSER IF EXISTS
+DROP TEXT SEARCH PARSER IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.text-search
+--^^^ meta.statement.drop.sql - meta.text-search
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.text-search.sql
+--                               ^ - meta.statement - meta.text-search
+--                         ^^^^^^ support.function.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- DROP TEXT SEARCH TEMPLATE IF EXISTS
+DROP TEXT SEARCH TEMPLATE IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.text-search
+--^^^ meta.statement.drop.sql - meta.text-search
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.text-search.sql
+--                                 ^ - meta.statement - meta.text-search
+--                           ^^^^^^ support.function.sql
+--                                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -24985,6 +25722,15 @@ DROP TRANSFORM FOR int LANGUAGE l RESTRICT;
 --                                        ^ - meta.statement
 --                                ^^^^^^^^ keyword.other.sql
 --                                        ^ punctuation.terminator.statement.sql
+
+-- DROP TRANSFORM IF EXISTS FOR <type name> LANGUAGE
+DROP TRANSFORM IF EXISTS FOR int LANGUAGE;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.transform
+--^^^ meta.statement.drop.sql - meta.transform
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.transform.sql
+--                                       ^ - meta.statement - meta.transform
+--                               ^^^^^^^^ keyword.other.noun.sql
+--                                       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP TRANSLATION statements
@@ -25084,6 +25830,15 @@ DROP TRIGGER IF EXISTS tr
 --  ^^^^^^^ keyword.other.sql
 --         ^ punctuation.terminator.statement.sql
 
+-- DROP TRIGGER IF EXISTS <name> ON
+DROP TRIGGER IF EXISTS n ON;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.trigger
+--^^^ meta.statement.drop.sql - meta.trigger
+--   ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.trigger.sql
+--                         ^ - meta.statement - meta.trigger
+--                       ^^ keyword.other.sql
+--                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- DROP TYPE statements
 -- ----------------------------------------------------------------------------
@@ -25111,6 +25866,15 @@ DROP TYPE n RESTRICT;
 --                  ^ - meta.statement
 --          ^^^^^^^^ keyword.other.sql
 --                  ^ punctuation.terminator.statement.sql
+
+-- DROP TYPE IF EXISTS
+DROP TYPE IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.type
+--^^^ meta.statement.drop.sql - meta.type
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.type.sql
+--                 ^ - meta.statement - meta.type
+--           ^^^^^^ support.function.sql
+--                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP USER MAPPING statements
@@ -25188,6 +25952,15 @@ DROP USER MAPPING FOR CURRENT_USER SERVER s;
 --                                         ^ - meta.statement - meta.user-mapping
 --                    ^^^^^^^^^^^^ variable.language.sql
 --                                         ^ punctuation.terminator.statement.sql
+
+-- DROP USER MAPPING IF EXISTS FOR <user name> SERVER
+DROP USER MAPPING IF EXISTS FOR u SERVER;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.user-mapping
+--^^^ meta.statement.drop.sql - meta.user-mapping
+--   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.drop.sql meta.user-mapping.sql
+--                                      ^ - meta.statement - meta.user-mapping
+--                                ^^^^^^ keyword.other.noun.sql
+--                                      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- DROP USER statements
@@ -25274,6 +26047,15 @@ DROP VIEW n RESTRICT;
 --          ^^^^^^^^ keyword.other.sql
 --                  ^ punctuation.terminator.statement.sql
 
+-- DROP VIEW IF EXISTS
+DROP VIEW IF EXISTS;
+-- <- meta.statement.drop.sql keyword.other.verb.sql - meta.view
+--^^^ meta.statement.drop.sql - meta.view
+--   ^^^^^^^^^^^^^^ meta.statement.drop.sql meta.view.sql
+--                 ^ - meta.statement - meta.view
+--           ^^^^^^ support.function.sql
+--                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- END statements
 -- ----------------------------------------------------------------------------
@@ -25312,6 +26094,14 @@ END AND NO CHAIN;
 --              ^ - meta.statement - meta.block
 --      ^^ keyword.other.sql
 --              ^ punctuation.terminator.statement.sql
+
+-- END WORK AND NO
+END WORK AND NO;
+-- <- meta.block.sql meta.statement.commit.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.block.sql meta.statement.commit.sql
+--             ^ - meta.statement - meta.block
+--           ^^ keyword.other.sql
+--             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- EXECUTE statements
@@ -25394,6 +26184,13 @@ DO $$ BEGIN EXECUTE 'SELECT ' || r.a || b; END; $$;
 --                                 ^ meta.column-name.sql
 --                                      ^ meta.column-name.sql
 --                                       ^ punctuation.terminator.statement.sql
+
+-- EXECUTE
+EXECUTE;
+-- <- meta.statement.execute.sql keyword.other.verb.sql
+--^^^^^ meta.statement.execute.sql
+--     ^ - meta.statement
+--     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- EXPLAIN statements
@@ -25861,6 +26658,13 @@ EXPLAIN (FORMAT XML) SELECT 1;
 --                           ^ - meta.statement
 --              ^^^ constant.language.psql
 --                           ^ punctuation.terminator.statement.sql
+
+-- EXPLAIN
+EXPLAIN;
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+--^^^^^ meta.statement.explain.sql
+--     ^ - meta.statement
+--     ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- FOR statements
@@ -26972,6 +27776,14 @@ GRANT REFERENCES (c) ON t TO r;
 --    ^^^^^^^^^^ keyword.other.sql
 --                            ^ punctuation.terminator.statement.sql
 
+-- GRANT SELECT, INSERT ON <table name> TO
+GRANT SELECT, INSERT ON t TO;
+-- <- meta.statement.grant.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.grant.sql
+--                          ^ - meta.statement
+--                        ^^ keyword.other.sql
+--                          ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- FETCH statements
 -- ----------------------------------------------------------------------------
@@ -27087,6 +27899,14 @@ FETCH ABSOLUTE 1 c;
 --                ^ - meta.statement
 --    ^^^^^^^^ keyword.other.sql
 --                ^ punctuation.terminator.statement.sql
+
+-- FETCH FROM
+FETCH FROM;
+-- <- meta.statement.cursor.sql keyword.other.verb.sql
+--^^^^^^^^ meta.statement.cursor.sql
+--        ^ - meta.statement
+--    ^^^^ keyword.other.sql
+--        ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- IF statements
@@ -28205,6 +29025,13 @@ UNLISTEN *;
 --       ^ constant.other.wildcard.asterisk.sql
 --        ^ punctuation.terminator.statement.sql
 
+-- LISTEN
+LISTEN;
+-- <- meta.statement.notify.sql keyword.other.verb.sql
+--^^^^ meta.statement.notify.sql
+--    ^ - meta.statement
+--    ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- LOAD statements
 -- ----------------------------------------------------------------------------
@@ -28399,6 +29226,14 @@ LOCK TABLE a COMMENT ON TABLE b IS 'x';
 --                                 ^^^ meta.statement.comment.sql meta.string.sql
 --                                    ^ - meta.statement - meta.string
 --           ^^^^^^^ keyword.other.verb.sql
+
+-- LOCK TABLE ONLY <name> *, IN SHARE
+LOCK TABLE ONLY n *, IN SHARE;
+-- <- meta.statement.lock.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.lock.sql
+--                           ^ - meta.statement
+--                      ^^^^^ keyword.other.sql
+--                           ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- LOOP statements
@@ -28646,6 +29481,17 @@ MOVE LAST FROM;
 --            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- NOTIFY statements
+-- ----------------------------------------------------------------------------
+
+-- NOTIFY
+NOTIFY;
+-- <- meta.statement.notify.sql keyword.other.verb.sql
+--^^^^ meta.statement.notify.sql
+--    ^ - meta.statement
+--    ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- OPEN statements
 -- ----------------------------------------------------------------------------
 
@@ -28849,6 +29695,24 @@ PREPARE TRANSACTION CLUSTER t;
 --      ^^^^^^^^^^^ keyword.other.noun.sql
 --                  ^^^^^^^ keyword.other.verb.sql
 --                          ^ meta.table-name.sql
+
+-- PREPARE <name> (<data type>, <data type>) AS
+PREPARE n (int, int) AS;
+-- <- meta.statement.prepare.sql keyword.other.verb.sql - meta.group
+--^^^^^^^^ meta.statement.prepare.sql - meta.group
+--        ^^^^^^^^^^ meta.statement.prepare.sql meta.group.sql
+--                  ^^^ meta.statement.prepare.sql - meta.group
+--                     ^ - meta.statement
+--                   ^^ keyword.operator.assignment.as.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- PREPARE TRANSACTION
+PREPARE TRANSACTION;
+-- <- meta.statement.prepare.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
+--                 ^ - meta.statement
+--      ^^^^^^^^^^^ keyword.other.noun.sql
+--                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- RAISE statements
@@ -29160,6 +30024,14 @@ REFRESH MATERIALIZED
 --       ^^ meta.table-name.sql
 --         ^ punctuation.terminator.statement.sql
 
+-- REFRESH MATERIALIZED VIEW CONCURRENTLY <name> WITH
+REFRESH MATERIALIZED VIEW CONCURRENTLY n WITH;
+-- <- meta.statement.refresh.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.refresh.sql
+--                                           ^ - meta.statement
+--                                       ^^^^ keyword.other.sql
+--                                           ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- REINDEX statements
 -- ----------------------------------------------------------------------------
@@ -29227,6 +30099,27 @@ REINDEX DATABASE CONCURRENTLY;
 --               ^^^^^^^^^^^^ storage.modifier.psql
 --                           ^ punctuation.terminator.statement.sql
 
+-- REINDEX (CONCURRENTLY, CONCURRENTLY) INDEX
+REINDEX (CONCURRENTLY, CONCURRENTLY) INDEX;
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^^ meta.statement.maintenance.sql - meta.group
+--      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                                  ^^^^^^ meta.statement.maintenance.sql - meta.group
+--                                        ^ - meta.statement
+--                                   ^^^^^ keyword.other.noun.sql
+--                                        ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- RELEASE SAVEPOINT statements
+-- ----------------------------------------------------------------------------
+
+-- RELEASE
+RELEASE;
+-- <- meta.statement.release.sql keyword.other.verb.sql
+--^^^^^ meta.statement.release.sql
+--     ^ - meta.statement
+--     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- RELEASE statements
 -- ----------------------------------------------------------------------------
@@ -29291,6 +30184,16 @@ REPACK;
 --^^^^ keyword.other.verb.sql
 --    ^ punctuation.terminator.statement.sql
 
+-- REPACK (VERBOSE, VERBOSE) <table name> USING
+REPACK (VERBOSE, VERBOSE) t USING;
+-- <- meta.statement.maintenance.sql keyword.other.verb.sql - meta.group
+--^^^^^ meta.statement.maintenance.sql - meta.group
+--     ^^^^^^^^^^^^^^^^^^ meta.statement.maintenance.sql meta.group.sql
+--                       ^^^^^^^^ meta.statement.maintenance.sql - meta.group
+--                               ^ - meta.statement
+--                          ^^^^^ keyword.other.sql
+--                               ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- RESET statements
 -- ----------------------------------------------------------------------------
@@ -29303,6 +30206,13 @@ RESET search_path;
 --^^^ keyword.other.verb.sql
 --    ^^^^^^^^^^^ variable.other.sql
 --               ^ punctuation.terminator.statement.sql
+
+-- RESET
+RESET;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+--^^^ meta.statement.show.sql
+--   ^ - meta.statement
+--   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- RETURN statements
@@ -30189,6 +31099,41 @@ ROLLBACK AND NO CHAIN;
 --           ^^ keyword.other.sql
 --              ^^^^^ keyword.other.sql
 --                   ^ punctuation.terminator.statement.sql
+
+-- ROLLBACK PREPARED
+ROLLBACK PREPARED;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
+--               ^ - meta.statement - meta.block
+--       ^^^^^^^^ keyword.other.sql
+--               ^ punctuation.terminator.statement.sql
+
+-- ROLLBACK WORK AND NO
+ROLLBACK WORK AND NO;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
+--                  ^ - meta.statement - meta.block
+--                ^^ keyword.other.sql
+--                  ^ punctuation.terminator.statement.sql
+
+-- ROLLBACK WORK TO
+ROLLBACK WORK TO;
+-- <- meta.block.sql meta.statement.rollback.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^ meta.block.sql meta.statement.rollback.sql
+--              ^ - meta.statement - meta.block
+--            ^^ keyword.other.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- SAVEPOINT statements
+-- ----------------------------------------------------------------------------
+
+-- SAVEPOINT
+SAVEPOINT;
+-- <- meta.statement.savepoint.sql keyword.other.verb.sql
+--^^^^^^^ meta.statement.savepoint.sql
+--       ^ - meta.statement
+--       ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- SECURITY LABEL statements
@@ -39681,6 +40626,14 @@ SELECT c WITH ORDINALITY CROSS JOIN UNNEST (a) WITH ORDINALITY;
 --                                                  ^^^^^^^^^^ storage.modifier.sql
 --                                                            ^ punctuation.terminator.statement.sql
 
+-- WITH RECURSIVE <with query name> AS
+WITH RECURSIVE q AS;
+-- <- meta.statement.with.sql keyword.other.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.with.sql
+--                 ^ - meta.statement
+--               ^^ keyword.operator.assignment.as.sql
+--                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -40054,6 +41007,38 @@ SET SESSION TIME ZONE DEFAULT;
 --                    ^^^^^^^ constant.language.default.sql
 --                           ^ punctuation.terminator.statement.sql
 
+-- SET CONSTRAINTS ALL
+SET CONSTRAINTS ALL;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                 ^ - meta.statement
+--              ^^^ constant.language.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- SET SESSION ROLE
+SET SESSION ROLE;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^ meta.statement.set.sql
+--              ^ - meta.statement
+--          ^^^^ variable.parameter.sql
+--              ^ punctuation.terminator.statement.sql
+
+-- SET SESSION SESSION AUTHORIZATION
+SET SESSION SESSION AUTHORIZATION;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                               ^ - meta.statement
+--                  ^^^^^^^^^^^^^ variable.parameter.sql
+--                               ^ punctuation.terminator.statement.sql
+
+-- SET SESSION CHARACTERISTICS AS TRANSACTION
+SET SESSION CHARACTERISTICS AS TRANSACTION;
+-- <- meta.statement.set.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                        ^ - meta.statement
+--                             ^^^^^^^^^^^ keyword.other.noun.sql
+--                                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SHOW statements
 -- ----------------------------------------------------------------------------
@@ -40113,6 +41098,13 @@ SHOW TIME
 --  ^^^^ variable.parameter.sql
 --      ^ punctuation.terminator.statement.sql
 
+-- SHOW
+SHOW;
+-- <- meta.statement.show.sql keyword.other.verb.sql
+--^^ meta.statement.show.sql
+--  ^ - meta.statement
+--  ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- START statements
 -- ----------------------------------------------------------------------------
@@ -40145,6 +41137,27 @@ START TRANSACTION ISOLATION LEVEL SERIALIZABLE READ ONLY;
 --                                             ^^^^ constant.language.transaction.sql
 --                                                  ^^^^ constant.language.transaction.sql
 --                                                      ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- START TRANSACTION statements
+-- ----------------------------------------------------------------------------
+
+-- START
+START;
+-- <- meta.block.sql keyword.other.verb.sql - meta.statement
+--^^^ meta.block.sql - meta.statement
+--   ^ - meta.statement - meta.block
+--   ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- TABLE statements
+-- ----------------------------------------------------------------------------
+
+-- TABLE
+TABLE;
+-- <- keyword.other.noun.sql
+--   ^ - meta.statement
+--   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- TRUNCATE statements
@@ -40209,6 +41222,17 @@ TRUNCATE n CONTINUE IDENTITY;
 --         ^^^^^^^^ storage.modifier.sql
 --                  ^^^^^^^^ storage.modifier.sql
 --                          ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
+-- UNLISTEN statements
+-- ----------------------------------------------------------------------------
+
+-- UNLISTEN
+UNLISTEN;
+-- <- meta.statement.notify.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.notify.sql
+--      ^ - meta.statement
+--      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- UPDATE statements
@@ -40334,6 +41358,14 @@ UPDATE t SET c = a RETURNING WITH (NEW AS a) *;
 --                                            ^ - meta.statement
 --                                 ^^^ variable.language.transition.sql
 --                                            ^ punctuation.terminator.statement.sql
+
+-- WITH RECURSIVE <with query name> AS
+WITH RECURSIVE q AS;
+-- <- meta.statement.with.sql keyword.other.sql
+--^^^^^^^^^^^^^^^^^ meta.statement.with.sql
+--                 ^ - meta.statement
+--               ^^ keyword.operator.assignment.as.sql
+--                 ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- VACUUM statements
@@ -40598,6 +41630,13 @@ VALUES (a) OFFSET 1 ROWS FETCH NEXT ROWS ONLY;
 --                                  ^^^^ keyword.other.sql
 --                                           ^ punctuation.terminator.statement.sql
 
+-- VALUES
+VALUES;
+-- <- meta.statement.values.sql keyword.other.verb.sql
+--^^^^ meta.statement.values.sql
+--    ^ - meta.statement
+--    ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- WAIT statements
 -- ----------------------------------------------------------------------------
@@ -40672,6 +41711,17 @@ WAIT FOR
 --         ^ string.quoted.single.sql
 --          ^ string.quoted.single.sql punctuation.definition.string.end.sql
 --           ^ punctuation.terminator.statement.sql
+
+-- WAIT FOR LSN 'x' WITH (NO_THROW
+WAIT FOR LSN 'x' WITH (NO_THROW;
+-- <- meta.statement.wait.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^ meta.statement.wait.sql - meta.string
+--           ^^^ meta.statement.wait.sql meta.string.sql
+--              ^^^^^^ meta.statement.wait.sql - meta.string - meta.group
+--                    ^^^^^^^^^ meta.statement.wait.sql meta.group.sql
+--                             ^ - meta.statement - meta.group
+--                     ^^^^^^^^ variable.parameter.sql
+--                             ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- WHILE statements
