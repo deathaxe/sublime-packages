@@ -37263,9 +37263,9 @@ SELECT a FROM PREDICT(MODEL = @m, DATA = t AS d) WITH (s FLOAT) AS p;
 --                              ^ punctuation.separator.arguments.sql
 --                                ^^^^ variable.parameter.sql
 --                                     ^ keyword.operator.assignment.sql
---                                       ^ meta.column-name.sql
+--                                       ^ meta.table-name.sql
 --                                         ^^ keyword.operator.assignment.as.sql
---                                            ^ meta.column-name.sql
+--                                            ^ meta.table-name.sql
 --                                             ^ punctuation.section.arguments.end.sql
 --                                               ^^^^ keyword.other.sql
 --                                                    ^ punctuation.section.group.begin.sql
@@ -39456,6 +39456,58 @@ SELECT a FROM t qualify GROUP BY a;
 --                                ^ - meta.statement
 --              ^^^^^^^ meta.table-name.sql
 --                      ^^^^^ keyword.other.sql
+
+-- <vector search function> ::= VECTOR_SEARCH ( TABLE = <table name> [ AS <table alias> ] , ... )
+SELECT * FROM VECTOR_SEARCH(TABLE = dbo.t AS s, COLUMN = c, SIMILAR_TO = @q, METRIC = 'dot') AS r;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                                                                    ^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                                                                         ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                                                          ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                                                               ^ - meta.statement
+--                                  ^^^ meta.database-name.sql
+--                                      ^ meta.table-name.sql
+--                                        ^^ keyword.operator.assignment.as.sql
+--                                           ^ meta.table-name.sql
+
+-- PREDICT ( MODEL = <model variable> , DATA = <temporary table name> <table alias> )
+SELECT * FROM PREDICT(MODEL = @m, DATA = #t d) WITH (s FLOAT) AS p;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                   ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                            ^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                  ^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                           ^^^^^ meta.statement.select.sql - meta.group
+--                                                                ^ - meta.statement
+--                                       ^ meta.table-name.sql punctuation.definition.variable.tsql
+--                                          ^ meta.table-name.sql
+
+-- VECTOR_SEARCH ( TABLE = <table variable> ) (no object name)
+SELECT * FROM VECTOR_SEARCH(TABLE = @t AS s, COLUMN = c) AS r;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                      ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                           ^ - meta.statement
+--                                  ^ meta.table-name.sql variable.other.sql punctuation.definition.variable.sql
+--                                        ^ meta.table-name.sql
+--                                           ^^^^^^ variable.parameter.sql
+
+-- VECTOR_SEARCH ( TABLE = (incomplete) , ... )
+SELECT * FROM VECTOR_SEARCH(TABLE = , COLUMN = c) AS r;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                         ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                               ^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                                    ^ - meta.statement
+--                          ^^^^^ variable.parameter.sql
+--                                    ^^^^^^ variable.parameter.sql
+--                                             ^ meta.column-name.sql
 
 -- ----------------------------------------------------------------------------
 -- SEND statements

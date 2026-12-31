@@ -9279,6 +9279,14 @@ contexts:
       push:
         - tsql-maybe-argument-constant
         - maybe-equals-assignment-operator
+    # see <predict function>, <vector search function>: { DATA | TABLE } = <table name>
+    #   [ AS <table alias> ]
+    - match: \b(?i:data|table)\b(?=\s*=)
+      scope: variable.parameter.sql
+      push:
+        - maybe-table-alias
+        - tsql-maybe-argument-table-name
+        - maybe-equals-assignment-operator
     - include: tsql-named-arguments
     - include: inside-function-call-argument-list
 
@@ -9286,6 +9294,11 @@ contexts:
     - match: \b(?i:fixed|onnx)\b
       scope: constant.language.tsql
       pop: 1
+    - include: else-pop
+
+  tsql-maybe-argument-table-name:
+    - match: (?={{name_begin}}|[#@])
+      set: expect-table-name
     - include: else-pop
 
   tsql-named-arguments:
