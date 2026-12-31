@@ -1121,9 +1121,30 @@ contexts:
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
+  inside-function-parameter-list:
+    - meta_prepend: true
+    # <generic table parameter type> ::= TABLE [ <pass through option> ]
+    #   [ <generic table semantics> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-parameter-type
+    - match: \b(?i:table)\b
+      scope: keyword.other.sql
+      push: maybe-generic-table-option-list
+
   expect-parameter-name:
     - meta_prepend: true
     - include: unnamed-parameters
+
+  maybe-generic-table-option-list:
+    # <pass through option> ::= PASS THROUGH | NO PASS THROUGH
+    # <generic table semantics> ::= WITH ROW SEMANTICS
+    #   | WITH SET SEMANTICS [ <generic table pruning> ]
+    # <generic table pruning> ::= PRUNE ON EMPTY | KEEP ON EMPTY
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#pass-through-option
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-semantics
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#generic-table-pruning
+    - match: \b(?i:empty|keep|no|on|pass|prune|row|semantics|set|through|with)\b
+      scope: keyword.other.sql
+    - include: else-pop
 
 ###[ GROUPS EXPRESSIONS ]######################################################
 

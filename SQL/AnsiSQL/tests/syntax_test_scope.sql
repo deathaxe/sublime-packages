@@ -4985,6 +4985,57 @@ CREATE FUNCTION abs(acos int) RETURNS int RETURN 1;
 --                  ^^^^ keyword.other.sql
 --                       ^^^ storage.type.sql
 
+-- CREATE FUNCTION <name> ( <parameter name> TABLE PASS THROUGH
+--   WITH SET SEMANTICS PRUNE ON EMPTY ) RETURNS TABLE
+CREATE FUNCTION f (t TABLE PASS THROUGH WITH SET SEMANTICS PRUNE ON EMPTY) RETURNS TABLE;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                                                        ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                                                         ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                                                                      ^ - meta.statement - meta.function.return-value
+--                   ^^^^^ keyword.other.sql
+--                         ^^^^ keyword.other.sql
+--                              ^^^^^^^ keyword.other.sql
+--                                      ^^^^ keyword.other.sql
+--                                           ^^^ keyword.other.sql
+--                                               ^^^^^^^^^ keyword.other.sql
+--                                                         ^^^^^ keyword.other.sql
+--                                                               ^^ keyword.other.sql
+--                                                                  ^^^^^ keyword.other.sql
+--                                                                       ^ punctuation.section.group.end.sql
+
+-- CREATE FUNCTION <name> ( <parameter name> TABLE NO PASS THROUGH
+--   WITH ROW SEMANTICS , <parameter name> TABLE WITH SET SEMANTICS KEEP ON EMPTY )
+CREATE FUNCTION f (t TABLE NO PASS THROUGH WITH ROW SEMANTICS, u TABLE WITH SET SEMANTICS KEEP ON EMPTY);
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                                                                                      ^ - meta.statement - meta.group - meta.function.parameters
+--                         ^^ keyword.other.sql
+--                                              ^^^ keyword.other.sql
+--                                                           ^ punctuation.separator.sequence.sql
+--                                                             ^ variable.parameter.sql
+--                                                                                        ^^^^ keyword.other.sql
+
+-- CREATE FUNCTION <name> ( <parameter name> TABLE WITH SET
+CREATE FUNCTION f (t TABLE WITH SET;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                 ^ - meta.statement - meta.group - meta.function.parameters
+--                              ^^^ keyword.other.sql
+--                                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------
