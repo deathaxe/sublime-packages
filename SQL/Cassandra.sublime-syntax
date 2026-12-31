@@ -27,6 +27,7 @@ contexts:
     - include: cql-list-statement
     - include: cql-add-identity-statement
     - include: comment-statement
+    - include: security-label-statement
 
 ###[ DDL CREATE STATEMENTS ]###################################################
 

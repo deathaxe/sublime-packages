@@ -6812,6 +6812,69 @@ REVOKE ALL PERMISSIONS ON MBEANS 'x' FROM r;
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- SECURITY LABEL statements
+-- ----------------------------------------------------------------------------
+
+-- SECURITY LABEL ON TABLE <table name> IS <string literal>
+SECURITY LABEL ON TABLE ks.t IS 'label';
+-- <- meta.statement.security-label.sql keyword.other.verb.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.security-label.sql - meta.string
+--                              ^^^^^^^ meta.statement.security-label.sql meta.string.sql
+--                                     ^ - meta.statement - meta.string
+--       ^^^^^ keyword.other.verb.sql
+--             ^^ keyword.other.sql
+--                ^^^^^ keyword.other.noun.sql
+--                         ^ meta.table-name.sql
+--                           ^^ keyword.operator.assignment.is.sql
+--                                     ^ punctuation.terminator.statement.sql
+
+-- SECURITY LABEL FOR <provider> ON COLUMN <table name> . <column name> IS NULL
+SECURITY LABEL FOR p ON COLUMN t.c IS NULL;
+-- <- meta.statement.security-label.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.security-label.sql
+--                                        ^ - meta.statement
+--             ^^^ keyword.other.sql
+--                 ^ meta.other-name.sql
+--                      ^^^^^^ keyword.other.noun.sql
+--                               ^ meta.column-name.sql
+--                                    ^^^^ constant.language.null.sql
+
+-- SECURITY LABEL ON KEYSPACE <keyspace name> IS <string literal>
+SECURITY LABEL ON KEYSPACE ks IS 'label';
+-- <- meta.statement.security-label.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.security-label.sql - meta.string
+--                               ^^^^^^^ meta.statement.security-label.sql meta.string.sql
+--                                      ^ - meta.statement - meta.string
+--                ^^^^^^^^ keyword.other.noun.sql
+--                         ^^ meta.database-name.sql
+
+-- SECURITY LABEL ON FIELD <udt name> . <field name> IS <string literal>
+SECURITY LABEL ON FIELD ks.ty.f IS 'label';
+-- <- meta.statement.security-label.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.security-label.sql - meta.string
+--                                 ^^^^^^^ meta.statement.security-label.sql meta.string.sql
+--                                        ^ - meta.statement - meta.string
+--                ^^^^^ keyword.other.noun.sql
+--                            ^ meta.column-name.sql
+--                              ^^ keyword.operator.assignment.is.sql
+
+-- SECURITY LABEL FOR
+SECURITY LABEL FOR;
+-- <- meta.statement.security-label.sql
+--^^^^^^^^^^^^^^^^ meta.statement.security-label.sql
+--                ^ - meta.statement
+--             ^^^ keyword.other.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- SECURITY LABEL
+SECURITY LABEL;
+-- <- meta.statement.security-label.sql keyword.other.verb.sql
+--^^^^^^^^^^^^ meta.statement.security-label.sql
+--            ^ - meta.statement
+--       ^^^^^ keyword.other.verb.sql
+--            ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- SELECT statements
 -- ----------------------------------------------------------------------------
 

@@ -4789,6 +4789,43 @@ contexts:
     - include: pop-before-statement-end
     - include: expressions
 
+###[ SECURITY LABEL STATEMENTS ]###############################################
+
+  security-label-statement:
+    # used by Cassandra and PostgreSQL
+    # <security label statement> ::= SECURITY LABEL [ FOR <provider name> ]
+    #   ON <security label target> IS { <string literal> | NULL }
+    # <provider name> ::= <other name>
+    # <security label target> ::= <comment target>
+    # https://www.postgresql.org/docs/current/sql-security-label.html
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
+    # (SECURITY can be a name)
+    - match: \b(?i:security)\b(?=\s*(?:\b(?i:label)\b|$))
+      scope: keyword.other.verb.sql
+      set:
+        - inside-security-label-statement
+        - maybe-comment-target
+        - maybe-comment-on-keyword
+        - maybe-security-provider-clause
+        - maybe-label-keyword
+
+  inside-security-label-statement:
+    - meta_scope: meta.statement.security-label.sql
+    - include: pop-before-statement-end
+    - include: expressions
+
+  maybe-label-keyword:
+    - match: \b(?i:label)\b
+      scope: keyword.other.verb.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-security-provider-clause:
+    - match: \b(?i:for)\b
+      scope: keyword.other.sql
+      set: maybe-other-name
+    - include: else-pop
+
 ###[ SET STATEMENTS ]##########################################################
 
   set-statement:
