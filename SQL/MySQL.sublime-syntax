@@ -4961,6 +4961,14 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
+  built-in-scalar-function-calls:
+    - meta_prepend: true
+    # <utc datetime function> ::= { UTC_DATE | UTC_TIME | UTC_TIMESTAMP } [ ( [ <precision> ] ) ]
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_utc-date
+    - match: \b(?i:utc_(?:date|time(?:stamp)?))\b
+      scope: meta.function-call.identifier.sql support.function.scalar.sql
+      push: maybe-function-call-argument-list
+
   built-in-aggregate-function-call:
     - meta_prepend: true
     # <group concat function> ::= GROUP_CONCAT ( [ DISTINCT ] <expression> [ , ... ]
@@ -4983,7 +4991,7 @@ contexts:
       scope: keyword.other.sql
     - include: inside-function-call-argument-list
 
-  built-in-bracketed-function-call:
+  built-in-bracketed-scalar-function-call:
     - meta_prepend: true
     # <regexp function> ::=
     #     REGEXP_LIKE ( <expression> , <pattern> [ , <match type> ] )
@@ -5139,14 +5147,6 @@ contexts:
       scope: keyword.other.unit.sql
       pop: 1
     - include: else-pop
-
-  built-in-scalar-function-calls:
-    - meta_prepend: true
-    # <utc datetime function> ::= { UTC_DATE | UTC_TIME | UTC_TIMESTAMP } [ ( [ <precision> ] ) ]
-    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_utc-date
-    - match: \b(?i:utc_(?:date|time(?:stamp)?))\b
-      scope: meta.function-call.identifier.sql support.function.scalar.sql
-      push: maybe-function-call-argument-list
 
   mysql-maybe-char-argument-list:
     # <char function> ::= CHAR ( <expression> [ , ... ] [ USING <character set name> ] )

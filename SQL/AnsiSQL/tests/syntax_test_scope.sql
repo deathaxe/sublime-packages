@@ -4637,6 +4637,20 @@ CREATE DOMAIN d AS text CHECK (NORMALIZE(VALUE, NFC) = VALUE);
 --                                                     ^^^^^ variable.language.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( VALUE <comp op> <general value specification> )
+CREATE DOMAIN d AS text CHECK (VALUE <> CURRENT_SCHEMA);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                            ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql
+--                                                     ^ - meta.statement - meta.domain - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^ keyword.other.noun.sql
+--                             ^^^^^ variable.language.sql
+--                                   ^^ keyword.operator.comparison.sql
+--                                      ^^^^^^^^^^^^^^ variable.language.sql
+--                                                     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements
 -- ----------------------------------------------------------------------------
@@ -13993,6 +14007,20 @@ EXECUTE s USING CURRENT_SCHEMA INDICATOR :i;
 --              ^^^^^^^^^^^^^^ variable.language.sql
 --                             ^^^^^^^^^ keyword.other.sql
 --                                         ^ punctuation.terminator.statement.sql
+
+-- EXECUTE <SQL statement name> USING <user value> ( )
+EXECUTE s USING CURRENT_USER();
+-- <- meta.statement.execute.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^ meta.statement.execute.sql - meta.function-call.identifier
+--              ^^^^^^^^^^^^ meta.statement.execute.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                          ^^ meta.statement.execute.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                            ^ - meta.statement - meta.group - meta.function-call.arguments
+--^^^^^ keyword.other.verb.sql
+--        ^^^^^ keyword.other.sql
+--              ^^^^^^^^^^^^ support.function.user.sql
+--                          ^ punctuation.section.arguments.begin.sql
+--                           ^ punctuation.section.arguments.end.sql
+--                            ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- FETCH statements
@@ -28529,6 +28557,21 @@ UPDATE t SET (between, between.a) = (1, 2);
 --            ^^^^^^^ keyword.other.sql
 --                     ^^^^^^^ keyword.other.sql
 --                             ^ meta.column-name.sql
+
+-- UPDATE <target table> FOR PORTION OF <period name> FROM <general value specification> TO <point in time>
+--   SET <set clause list>
+UPDATE t FOR PORTION OF p FROM CURRENT_USER TO CURRENT_DATE SET a = 1;
+-- <- meta.statement.update.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.update.sql - meta.function-call.identifier
+--                                             ^^^^^^^^^^^^^ meta.statement.update.sql meta.function-call.identifier.sql
+--                                                          ^^^^^^^^^ meta.statement.update.sql - meta.function-call.identifier
+--                                                                   ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--                        ^^^^ keyword.operator.comparison.sql
+--                             ^^^^^^^^^^^^ variable.language.sql
+--                                          ^^ keyword.operator.comparison.sql
+--                                             ^^^^^^^^^^^^ support.function.scalar.sql
+--                                                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- VALUES statements

@@ -5066,7 +5066,19 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
-  built-in-bracketed-function-call:
+  built-in-scalar-function-calls:
+    - meta_prepend: true
+    # (two words before the bracket: the name contexts do not reach it)
+    # <collation for expression> ::= COLLATION FOR ( <expression> )
+    # https://www.postgresql.org/docs/current/functions-info.html#FUNCTIONS-INFO-CATALOG-TABLE
+    - match: \b(?i:(collation)\s+(for))(?=\s*\()
+      scope: meta.function-call.identifier.sql
+      captures:
+        1: support.function.psql
+        2: support.function.psql
+      push: maybe-function-call-argument-list
+
+  built-in-bracketed-scalar-function-call:
     - meta_prepend: true
     - include: pgsql-xml-function-call
     # <substring function> ::=
@@ -5261,18 +5273,6 @@ contexts:
       push:
         - maybe-regexp-replacement-string
         - maybe-named-argument-operator
-
-  built-in-scalar-function-calls:
-    - meta_prepend: true
-    # (two words before the bracket: the name contexts do not reach it)
-    # <collation for expression> ::= COLLATION FOR ( <expression> )
-    # https://www.postgresql.org/docs/current/functions-info.html#FUNCTIONS-INFO-CATALOG-TABLE
-    - match: \b(?i:(collation)\s+(for))(?=\s*\()
-      scope: meta.function-call.identifier.sql
-      captures:
-        1: support.function.psql
-        2: support.function.psql
-      push: maybe-function-call-argument-list
 
   inside-function-call-argument-list:
     # <function call> ::= <function name> ( [ <argument> , ... ] [ VARIADIC <argument> ] ... )

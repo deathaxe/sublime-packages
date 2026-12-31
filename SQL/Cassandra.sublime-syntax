@@ -1089,7 +1089,7 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
-  built-in-bracketed-function-call:
+  built-in-bracketed-scalar-function-call:
     - meta_append: true
     # <function call> ::= <identifier> ( [ <term> [ , <term> ... ] ] )
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions

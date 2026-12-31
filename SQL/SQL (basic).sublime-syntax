@@ -361,6 +361,7 @@ contexts:
       scope: keyword.control.conditional.case.sql
       push: inside-domain-check-case-expression
     - include: expressions-except-calls
+    - include: general-values
     - include: built-in-scalar-function-calls
     # see <routine invocation>
     - match: '{{literal_call_lookahead}}'
@@ -390,7 +391,7 @@ contexts:
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-domain-check-regex-argument-list
     # (the remaining ones keep their argument lists, VALUE is a name there)
-    - include: built-in-bracketed-function-call
+    - include: built-in-bracketed-scalar-function-call
     - match: (?={{simple_identifier}}\s*\()
       set: [maybe-domain-check-argument-list, routine-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
@@ -3040,6 +3041,7 @@ contexts:
     - include: operators
     - include: interval-literals
     - include: literals-and-variables
+    - include: general-values
     - include: function-calls
     - include: else-pop
 
@@ -5365,7 +5367,8 @@ contexts:
   expressions-except-names:
     # (all but the names of columns and user-defined functions; dialects add their expressions)
     - include: expressions-except-calls
-    - include: built-in-function-calls
+    - include: general-values
+    - include: built-in-scalar-function-calls
     - include: host-parameter-names
     - include: dynamic-parameters
     - include: illegal-stray-brackets
@@ -6261,20 +6264,59 @@ contexts:
     # <function call> ::= <aggregate function> | <routine invocation> | ...
     # (the built-in functions document their own productions)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#nonparenthesized-value-expression-primary
-    - include: built-in-function-calls
+    - include: built-in-scalar-function-calls
     - include: user-defined-function-calls
 
-  built-in-function-calls:
-    - include: built-in-scalar-function-calls
-    - include: built-in-user-function-calls
+  built-in-scalar-function-calls:
+    # <datetime value function> ::= CURRENT_DATE | CURRENT_TIME [ ( <precision> ) ]
+    #   | CURRENT_TIMESTAMP [ ( <precision> ) ] | LOCALTIME [ ( <precision> ) ]
+    #   | LOCALTIMESTAMP [ ( <precision> ) ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#datetime-value-function
+    # (their brackets are optional, so the gate of built-in calls can't take them)
+    - match: \b{{builtin_scalar_functions}}\b
+      scope: meta.function-call.identifier.sql support.function.scalar.sql
+      push: maybe-function-call-argument-list
 
-  built-in-function-call:
+  built-in-scalar-function-call:
+    # see <datetime value function>
+    - match: \b{{builtin_scalar_functions}}\b
+      scope: meta.function-call.identifier.sql support.function.scalar.sql
+      set: maybe-function-call-argument-list
+
+  user-defined-function-calls:
+    # <routine invocation> ::= <routine name> <SQL argument list>
+    # <SQL argument list> ::= ( [ { <expression> | <named argument specification> } [ , ... ] ] )
+    # <routine name> ::= [ <schema name> . ] <identifier>
+    # <direct invocation> ::= <expression> . <method name> [ <SQL argument list> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-name
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#direct-invocation
+    # (built-in functions have literal names: no placeholder of a host spans them)
+    - match: '{{literal_call_lookahead}}'
+      push: unqualified-function-call
+    - match: \b(?={{simple_identifier}}\s*\()
+      push: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
+    # (qualified routine names and methods look alike)
+    - match: (?={{identifier_for_lookahead}}\s*\()
+      push:
+        - maybe-function-call-argument-list
+        - function-call-name-meta
+        - namespace-qualified-identifier
+
+  unqualified-function-call:
+    # a built-in function, else a user defined one
+    - meta_include_prototype: false
+    - include: built-in-bracketed-function-call
+    - include: function-call-names
+    - include: else-pop
+
+  built-in-bracketed-function-call:
     # calls of built-in functions which require a bracket: only contexts reached
     # through {{literal_call_lookahead}} include them, so their word lists are
     # compiled a few times instead of once per expression context; their rules
     # end at a word boundary and need no lookahead for the bracket
     - include: built-in-aggregate-function-call
-    - include: built-in-bracketed-function-call
+    - include: built-in-bracketed-scalar-function-call
 
   built-in-aggregate-function-call:
     # <aggregate function> ::= COUNT ( * ) [ <aggregate filter clause> ]
@@ -6385,11 +6427,8 @@ contexts:
     - include: single-quoted-string
     - include: else-pop
 
-  built-in-bracketed-function-call:
-    # (without brackets these are values, see built-in-user-function-calls)
-    - match: \b{{builtin_user_functions}}\b
-      scope: meta.function-call.identifier.sql support.function.user.sql
-      set: maybe-function-call-argument-list
+  built-in-bracketed-scalar-function-call:
+    - include: built-in-user-function-call
     # see <cast specification>
     # <subtype treatment> ::= TREAT ( <subtype operand> AS <target subtype> )
     # <subtype operand> ::= <expression>
@@ -6522,6 +6561,12 @@ contexts:
     - match: \b{{regex_functions}}\b
       scope: meta.function-call.identifier.sql support.function.sql
       set: maybe-regex-function-argument-list
+
+  built-in-user-function-call:
+    # see <general value specification>: the user values called with brackets
+    - match: \b{{builtin_user_functions}}\b
+      scope: meta.function-call.identifier.sql support.function.user.sql
+      set: maybe-function-call-argument-list
 
   maybe-cast-argument-list:
     # <cast specification> ::=
@@ -6837,76 +6882,6 @@ contexts:
     - match: ','
       scope: punctuation.separator.arguments.sql
       pop: 1
-    - include: else-pop
-
-  built-in-scalar-function-calls:
-    # <datetime value function> ::= CURRENT_DATE | CURRENT_TIME [ ( <precision> ) ]
-    #   | CURRENT_TIMESTAMP [ ( <precision> ) ] | LOCALTIME [ ( <precision> ) ]
-    #   | LOCALTIMESTAMP [ ( <precision> ) ]
-    # (CURRENT_CATALOG, CURRENT_SCHEMA, CURRENT_PATH, CURRENT_DEFAULT_TRANSFORM_GROUP and
-    # CURRENT_TRANSFORM_GROUP_FOR_TYPE <user-defined type name> are
-    # <general value specification>s)
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#datetime-value-function
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
-    # (values without brackets are no calls)
-    - match: \b{{session_values}}\b(?!\s*\()
-      scope: variable.language.sql
-    - match: \b{{builtin_scalar_functions}}\b
-      scope: meta.function-call.identifier.sql support.function.scalar.sql
-      push: maybe-function-call-argument-list
-    - include: current-transform-group-functions
-
-  built-in-scalar-function-call:
-    # see <general value specification>
-    - match: \b{{session_values}}\b(?!\s*\()
-      scope: variable.language.sql
-      pop: 1
-    - match: \b{{builtin_scalar_functions}}\b
-      scope: meta.function-call.identifier.sql support.function.scalar.sql
-      set: maybe-function-call-argument-list
-
-  current-transform-group-functions:
-    - match: \b(?i:current_transform_group_for_type)\b
-      scope: variable.language.sql
-      push: expect-user-defined-type-name
-
-  built-in-user-function-calls:
-    - match: \b{{builtin_user_functions}}\b(?!\s*\()
-      scope: variable.language.sql
-
-  built-in-user-function-call:
-    - match: \b{{builtin_user_functions}}\b(?!\s*\()
-      scope: variable.language.sql
-      pop: 1
-    - match: \b{{builtin_user_functions}}\b
-      scope: meta.function-call.identifier.sql support.function.user.sql
-      set: maybe-function-call-argument-list
-
-  user-defined-function-calls:
-    # <routine invocation> ::= <routine name> <SQL argument list>
-    # <SQL argument list> ::= ( [ { <expression> | <named argument specification> } [ , ... ] ] )
-    # <routine name> ::= [ <schema name> . ] <identifier>
-    # <direct invocation> ::= <expression> . <method name> [ <SQL argument list> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-invocation
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#routine-name
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#direct-invocation
-    # (built-in functions have literal names: no placeholder of a host spans them)
-    - match: '{{literal_call_lookahead}}'
-      push: unqualified-function-call
-    - match: \b(?={{simple_identifier}}\s*\()
-      push: [maybe-function-call-argument-list, routine-name-meta, inside-unquoted-identifier-part]
-    # (qualified routine names and methods look alike)
-    - match: (?={{identifier_for_lookahead}}\s*\()
-      push:
-        - maybe-function-call-argument-list
-        - function-call-name-meta
-        - namespace-qualified-identifier
-
-  unqualified-function-call:
-    # a built-in function, else a user defined one
-    - meta_include_prototype: false
-    - include: built-in-function-call
-    - include: function-call-names
     - include: else-pop
 
   function-call-names:
@@ -9928,6 +9903,27 @@ contexts:
 
 ###[ VALUES ]##################################################################
 
+  general-values:
+    # see <general value specification>
+    # (with brackets they are calls of functions of the same names)
+    - include: user-values
+    - match: \b{{session_values}}\b(?!\s*\()
+      scope: variable.language.sql
+    - match: \b(?i:current_transform_group_for_type)\b
+      scope: variable.language.sql
+      push: expect-user-defined-type-name
+
+  user-values:
+    # see <general value specification>
+    - match: \b{{builtin_user_functions}}\b(?!\s*\()
+      scope: variable.language.sql
+
+  user-value:
+    # see <general value specification>
+    - match: \b{{builtin_user_functions}}\b(?!\s*\()
+      scope: variable.language.sql
+      pop: 1
+
   maybe-general-value-sequence:
     - match: ','
       scope: punctuation.separator.sequence.sql
@@ -9953,10 +9949,14 @@ contexts:
     #   | USER
     #   | VALUE
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#general-value-specification
+    # (general values are scoped like in expressions)
+    - include: user-value
+    - match: \b{{session_values}}\b(?!\s*\()
+      scope: variable.language.sql
+      pop: 1
     - match: \b(?i:current_transform_group_for_type)\b
       scope: variable.language.sql
       set: expect-user-defined-type-name
-    # (general values are scoped like in expressions)
     - include: built-in-scalar-function-call
     - include: built-in-user-function-call
     - match: \b(?i:value)\b
@@ -10314,7 +10314,7 @@ contexts:
     # most calls: a name no host interpolates into is consumed at once, which
     # saves the steps below (dialects and hosts add characters to simple_identifier)
     - match: '{{literal_call_lookahead}}'
-      set: simple-function-call
+      set: column-position-function-call
     # (a word which is no name, though it starts no statement or clause: behind the calls,
     # as a function may have such a name)
     - include: never-name
@@ -10323,20 +10323,20 @@ contexts:
     - match: (?=\S)
       set: [column-name-meta, identifier-part]
 
+  column-position-function-call:
+    # a built-in function, else a user defined one in the place of a column
+    - meta_include_prototype: false
+    - include: built-in-bracketed-function-call
+    - match: \b[[:alpha:]_][[:alnum:]_]*
+      scope: meta.function-call.identifier.sql support.function.sql
+      set: maybe-function-call-argument-list
+    - include: else-pop
+
   qualified-column-name-or-function-call:
     - meta_include_prototype: false
     - include: function-call-names
     - match: (?=\S)
       set: [column-name-meta, table-qualified-identifier]
-
-  simple-function-call:
-    # a built-in function, else a user defined one in the place of a column
-    - meta_include_prototype: false
-    - include: built-in-function-call
-    - match: \b[[:alpha:]_][[:alnum:]_]*
-      scope: meta.function-call.identifier.sql support.function.sql
-      set: maybe-function-call-argument-list
-    - include: else-pop
 
   field-references:
     # <field reference> ::= <expression> . <field name>
@@ -10814,6 +10814,7 @@ contexts:
     # prevent prototypes from inheriting syntaxes
     - meta_include_prototype: false
     - include: comments
+    - include: user-value
     - include: built-in-user-function-call
     - include: never-function-name
     - match: (?=\S)
