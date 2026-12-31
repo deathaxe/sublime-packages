@@ -3027,6 +3027,23 @@ contexts:
     - include: while-statement
     - include: psm-control-statement
 
+  procedural-statement-list-item:
+    # a statement of a routine body or compound statement
+    - meta_prepend: true
+    - include: angle-statement-labels
+
+  maybe-statement-label-name:
+    - meta_prepend: true
+    - match: '`'
+      set: mysql-inside-backtick-label-name
+
+  mysql-inside-backtick-label-name:
+    - meta_include_prototype: false
+    - include: identifier-prototype
+    - match: '``'
+    - match: '`'
+      pop: 1
+
   mysql-goto-statement:
     # <goto statement> ::= GOTO <statement label> (MariaDB, sql_mode=ORACLE)
     # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/goto

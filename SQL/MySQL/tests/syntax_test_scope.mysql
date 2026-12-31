@@ -27428,6 +27428,78 @@ goto = 1;
 --      ^ - meta.statement
 -- ^ meta.column-name.sql
 
+-- << <label name> >> LOOP <statement list> END LOOP <label name> (MariaDB, sql_mode=ORACLE)
+BEGIN NOT ATOMIC
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^^^^^^^^ meta.block.sql - meta.statement
+  <<lbl>>
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^ meta.block.sql - meta.statement
+-- ^ entity.name.label.sql punctuation.definition.label.begin.sql
+--  ^^^ entity.name.label.sql
+--     ^^ entity.name.label.sql punctuation.definition.label.end.sql
+  LOOP
+-- <- meta.block.sql - meta.statement
+-- ^^^ meta.block.sql meta.statement.loop.sql
+-- ^^^ keyword.control.loop.begin.sql
+    GOTO lbl;
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^^^^^ meta.block.sql - meta.statement
+--       ^^^ meta.label-name.sql
+  END LOOP lbl;
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^^^^^^^ meta.block.sql - meta.statement
+--         ^^^ meta.label-name.sql
+END;
+-- <- meta.block.sql - meta.statement
+-- ^ - meta.statement - meta.block
+
+-- << <delimited label name> >> (MariaDB, sql_mode=ORACLE)
+BEGIN NOT ATOMIC
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^^^^^^^^ meta.block.sql - meta.statement
+  <<"a""b">> NULL;
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+-- ^ entity.name.label.sql punctuation.definition.label.begin.sql
+--        ^^ entity.name.label.sql punctuation.definition.label.end.sql
+  <<`a``b`>> NULL;
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^^^^^^^^^^ meta.block.sql - meta.statement
+-- ^ entity.name.label.sql punctuation.definition.label.begin.sql
+--        ^^ entity.name.label.sql punctuation.definition.label.end.sql
+END;
+-- <- meta.block.sql - meta.statement
+-- ^ - meta.statement - meta.block
+
+-- << <label name> >> (incomplete)
+BEGIN NOT ATOMIC
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^^^^^^^^ meta.block.sql - meta.statement
+  <<
+-- <- meta.block.sql - meta.statement
+-- ^ meta.block.sql - meta.statement
+-- ^ punctuation.definition.label.begin.sql
+  <<lbl
+-- <- meta.block.sql - meta.statement
+-- ^^^^ meta.block.sql - meta.statement
+--  ^^^ entity.name.label.sql
+  SELECT 1;
+-- <- meta.block.sql - meta.statement
+-- ^^^^^^^ meta.block.sql meta.statement.select.sql
+--        ^ meta.block.sql - meta.statement
+-- ^^^^^ keyword.other.verb.sql
+END;
+-- <- meta.block.sql - meta.statement
+-- ^ - meta.statement - meta.block
+
+-- <expression> << <expression> (no label)
+SET a = b << 1;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^ meta.statement.set.sql
+--            ^ - meta.statement
+--        ^^ keyword.operator.bitwise.sql
+
 -- ----------------------------------------------------------------------------
 -- GRANT statements
 -- ----------------------------------------------------------------------------

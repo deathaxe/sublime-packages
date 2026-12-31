@@ -1811,3 +1811,25 @@ ALTER PROCEDURE p USING (lib1 /* c */ AS {{a}});
 --                            ^^ comment.block.sql punctuation.definition.comment.begin.sql
 --                                    ^^ keyword.operator.assignment.as.sql
 --                                       ^^^^^ meta.other-name.sql
+
+-- comments and outputs behind a name in << <label name> >>
+CREATE PROCEDURE p() BEGIN << a {{x}} /* c */ >> BEGIN END; <<`b_{{y}}`>> BEGIN END; END;
+-- <- meta.statement.create.sql - meta.function
+-- ^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--               ^ meta.statement.create.sql meta.function.identifier.sql - meta.group - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql - meta.function.identifier
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.block - meta.function.parameters - meta.function.body
+--                   ^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.interpolation
+--                              ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.interpolation.test
+--                                   ^^^^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.interpolation - meta.block meta.block
+--                                               ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.block.sql
+--                                                        ^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.interpolation - meta.block meta.block
+--                                                               ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.interpolation.test
+--                                                                    ^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.interpolation - meta.block meta.block
+--                                                                        ^^^^^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql meta.block.sql
+--                                                                                 ^^^^^ meta.statement.create.sql meta.function.body.sql meta.block.sql - meta.block meta.block
+--                                                                                      ^ - meta.statement - meta.block - meta.function.body
+--                                    ^^ comment.block.sql punctuation.definition.comment.begin.sql
+--                                            ^^ entity.name.label.sql punctuation.definition.label.end.sql
+--                                                                     ^^ entity.name.label.sql punctuation.definition.label.end.sql

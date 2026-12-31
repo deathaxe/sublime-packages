@@ -951,7 +951,7 @@ DO $$ << a {x} /* c */ >> BEGIN END; $$;
 --                                 ^^^^ meta.statement.do.sql meta.block.psql
 --                                     ^ - meta.statement - meta.block
 --         ^^^ entity.name.label.sql
---                     ^^ entity.name.label.sql punctuation.definition.label.end.psql
+--                     ^^ entity.name.label.sql punctuation.definition.label.end.sql
 
 -- an output beginning a <label name>
 DO $$ <<{a}_b>> BEGIN END; $$;
@@ -963,4 +963,4 @@ DO $$ <<{a}_b>> BEGIN END; $$;
 --                           ^ - meta.statement - meta.block
 --      ^^^ entity.name.label.sql
 --         ^^ entity.name.label.sql
---           ^^ entity.name.label.sql punctuation.definition.label.end.psql
+--           ^^ entity.name.label.sql punctuation.definition.label.end.sql

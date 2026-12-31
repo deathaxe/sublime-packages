@@ -3975,6 +3975,46 @@ contexts:
     - include: statement
     - include: expressions
 
+  angle-statement-labels:
+    # used by MySQL and PostgreSQL
+    # see <statement label>: << <label name> >> (PL/pgSQL, MariaDB with sql_mode=ORACLE)
+    # (labels precede blocks and loops, which they name)
+    # https://mariadb.com/docs/server/reference/sql-statements/programmatic-compound-statements/goto
+    # https://www.postgresql.org/docs/current/plpgsql-structure.html
+    - match: <<
+      scope: punctuation.definition.label.begin.sql
+      push:
+        - maybe-statement-label-end
+        - maybe-statement-label-name
+
+  maybe-statement-label-end:
+    - meta_include_prototype: false
+    - meta_scope: entity.name.label.sql
+    - include: comments
+    - include: identifier-prototype
+    - match: '>>'
+      scope: punctuation.definition.label.end.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-statement-label-name:
+    # (a label is one token: the quotes of a delimited name have no scopes)
+    - meta_include_prototype: false
+    - include: comments
+    - include: never-variable-name
+    - match: '{{double_quote}}'
+      set: inside-double-quoted-label-name
+    - match: '{{identifier_begin}}'
+      set: inside-unquoted-identifier-part
+    - include: else-pop
+
+  inside-double-quoted-label-name:
+    - meta_include_prototype: false
+    - include: identifier-prototype
+    - match: (?:{{double_quote}}){2}
+    - match: '{{double_quote}}'
+      pop: 1
+
   maybe-after-atomic-keyword:
     # hook for the options of dialect atomic blocks
     - include: else-pop

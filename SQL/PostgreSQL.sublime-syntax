@@ -3781,7 +3781,7 @@ contexts:
   procedural-statement-list-item:
     # a statement of a function body or of a PL/pgSQL block
     - meta_prepend: true
-    - include: pgsql-statement-labels
+    - include: angle-statement-labels
     # <assignment> ::= <variable name> { := | = } <expression> ;
     # https://www.postgresql.org/docs/current/plpgsql-statements.html#PLPGSQL-STATEMENTS-ASSIGNMENT
     # (the expression runs as SELECT <expression>: FROM, WHERE … may follow)
@@ -3791,6 +3791,11 @@ contexts:
         - pgsql-maybe-assignment-operator
         - pgsql-assignment-target
     - include: pgsql-exception-section
+
+  maybe-statement-label-name:
+    - meta_prepend: true
+    - match: (?i:U&){{double_quote}}
+      set: inside-double-quoted-label-name
 
   pgsql-exception-section:
     # <exception section> ::= EXCEPTION <exception handler> ...
@@ -3826,43 +3831,6 @@ contexts:
     - match: '{{simple_identifier_begin}}'
       push: [pgsql-condition-name-meta, inside-unquoted-identifier-part]
     - include: else-pop
-
-  pgsql-statement-labels:
-    # see <block>, <loop statement>: << <label name> >>
-    # (labels precede blocks and loops, which they name)
-    - match: <<
-      scope: punctuation.definition.label.begin.psql
-      push:
-        - pgsql-maybe-statement-label-end
-        - pgsql-maybe-statement-label-name
-
-  pgsql-maybe-statement-label-end:
-    - meta_include_prototype: false
-    - meta_scope: entity.name.label.sql
-    - include: comments
-    - include: identifier-prototype
-    - match: '>>'
-      scope: punctuation.definition.label.end.psql
-      pop: 1
-    - include: else-pop
-
-  pgsql-maybe-statement-label-name:
-    # (a label is one token: the quotes of a delimited name have no scopes)
-    - meta_include_prototype: false
-    - include: comments
-    - include: never-variable-name
-    - match: (?i:U&)?{{double_quote}}
-      set: pgsql-inside-double-quoted-label-name
-    - match: '{{identifier_begin}}'
-      set: inside-unquoted-identifier-part
-    - include: else-pop
-
-  pgsql-inside-double-quoted-label-name:
-    - meta_include_prototype: false
-    - include: identifier-prototype
-    - match: (?:{{double_quote}}){2}
-    - match: '{{double_quote}}'
-      pop: 1
 
   for-loop-range:
     # see <integer for loop>: [ BY <expression> ]
