@@ -8798,7 +8798,7 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
-  built-in-scalar-function-calls:
+  built-in-bracketed-function-call:
     - meta_prepend: true
     # <regexp function> ::=
     #     { REGEXP_LIKE | REGEXP_MATCHES | REGEXP_SPLIT_TO_TABLE }
@@ -8813,36 +8813,36 @@ contexts:
     # <start>, <occurrence>, <return option>, <group> ::= <expression>
     # <regexp flags> ::= <string literal> of the flags c, i, m and s
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/regular-expressions-functions-transact-sql
-    - include: regexp-function-calls
+    - include: regexp-function-call
     # <patindex function> ::= PATINDEX ( <pattern> , <expression> )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/patindex-transact-sql
-    - match: \b(?i:patindex)(?=\s*\()
+    - match: \b(?i:patindex)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: tsql-maybe-patindex-argument-list
+      set: tsql-maybe-patindex-argument-list
     # <try cast function> ::= TRY_CAST ( <expression> AS <data type> [ ( <length> ) ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/try-cast-transact-sql
-    - match: \b(?i:try_cast)(?=\s*\()
+    - match: \b(?i:try_cast)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: maybe-cast-argument-list
+      set: maybe-cast-argument-list
     # <parse function> ::= { PARSE | TRY_PARSE }
     #   ( <expression> AS <data type> [ USING <culture> ] )
     # <culture> ::= <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/parse-transact-sql
-    - match: \b(?i:(?:try_)?parse)(?=\s*\()
+    - match: \b(?i:(?:try_)?parse)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: maybe-cast-argument-list
+      set: maybe-cast-argument-list
     # <contains predicate>, <freetext predicate> ::= { CONTAINS | FREETEXT }
     #   ( { <column name> | ( <column name list> ) | * } , <search condition>
     #   [ , LANGUAGE <language term> ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/contains-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/freetext-transact-sql
-    - match: \b(?i:contains|freetext)(?=\s*\()
+    - match: \b(?i:contains|freetext)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: tsql-maybe-table-function-argument-list
+      set: tsql-maybe-table-function-argument-list
     # see <convert function>
-    - match: \b(?i:convert)(?=\s*\()
+    - match: \b(?i:convert)\b
       scope: meta.function-call.identifier.sql support.function.scalar.sql
-      push: tsql-maybe-convert-argument-list
+      set: tsql-maybe-convert-argument-list
     # <ai function> ::= AI_ANALYZE_SENTIMENT ( <text> [ <ai error behavior> ] )
     #   | AI_CLASSIFY ( <text> , <class> , <class> [ , ... ] [ <ai error behavior> ] )
     #   | AI_EXTRACT ( <text> , <class> , <class> [ , ... ] [ <ai error behavior> ] )
@@ -8862,21 +8862,21 @@ contexts:
     # <request body parameters> ::= <expression>
     # <value> ::= <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/ai-functions-transact-sql
-    - match: \b{{tsql_ai_functions}}(?=\s*\()
+    - match: \b{{tsql_ai_functions}}\b
       scope: meta.function-call.identifier.sql support.function.tsql
-      push: tsql-maybe-ai-function-argument-list
+      set: tsql-maybe-ai-function-argument-list
     # <date and time function> ::=
     #   { DATEADD | DATEDIFF | DATEDIFF_BIG | DATENAME | DATEPART | DATETRUNC | DATE_BUCKET }
     #     ( <datepart> , <expression> [ , ... ] )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/date-and-time-data-types-and-functions-transact-sql
-    - match: \b(?i:date(?:_bucket|add|diff(?:_big)?|name|part|trunc))(?=\s*\()
+    - match: \b(?i:date(?:_bucket|add|diff(?:_big)?|name|part|trunc))\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: tsql-maybe-datepart-argument-list
+      set: tsql-maybe-datepart-argument-list
     # <getdate function> ::= GETDATE ( )
     # https://learn.microsoft.com/en-us/sql/t-sql/functions/getdate-transact-sql
-    - match: \b(?i:getdate)(?=\s*\()
+    - match: \b(?i:getdate)\b
       scope: meta.function-call.identifier.sql support.function.scalar.sql
-      push: maybe-function-call-argument-list
+      set: maybe-function-call-argument-list
 
   inside-cast-argument-list:
     # see <parse function>: USING <culture>

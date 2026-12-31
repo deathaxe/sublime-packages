@@ -4616,6 +4616,27 @@ CREATE DOMAIN d AS text CHECK (POSITION_REGEX ('a' IN VALUE, 1) = 1);
 --                                                    ^^^^^ variable.language.sql
 --                                                         ^ punctuation.separator.arguments.sql
 
+-- CREATE DOMAIN <domain name> AS <data type> CHECK ( <normalize function> <comp op> VALUE )
+CREATE DOMAIN d AS text CHECK (NORMALIZE(VALUE, NFC) = VALUE);
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.domain
+--^^^^^ meta.statement.create.sql - meta.domain
+--     ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql - meta.group
+--                            ^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.identifier
+--                             ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                      ^^^^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                  ^^^^^^^^^ meta.statement.create.sql meta.domain.sql meta.group.sql - meta.function-call.arguments
+--                                                           ^ - meta.statement - meta.domain - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^ keyword.other.noun.sql
+--                      ^^^^^ keyword.other.verb.sql
+--                             ^^^^^^^^^ support.function.sql
+--                                      ^ punctuation.section.arguments.begin.sql
+--                                            ^ punctuation.separator.arguments.sql
+--                                              ^^^ constant.language.normal-form.sql
+--                                                 ^ punctuation.section.arguments.end.sql
+--                                                     ^^^^^ variable.language.sql
+--                                                           ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE FUNCTION statements
 -- ----------------------------------------------------------------------------
@@ -17885,6 +17906,23 @@ SELECT ARRAY[1, 2], ROW(1, 'a'), MULTISET[1, 2], CARDINALITY(arr), arr[1] FROM t
 --                                                                        ^^^^ keyword.other.sql
 --                                                                             ^ meta.table-name.sql
 --                                                                              ^ punctuation.terminator.statement.sql
+
+-- <array element reference> of a <set function specification>
+SELECT ARRAY_AGG(a)[1] FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--              ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.brackets - meta.function-call.identifier
+--                 ^^^ meta.statement.select.sql meta.brackets.sql - meta.group - meta.function-call.arguments
+--                    ^^^^^^^ meta.statement.select.sql - meta.brackets
+--                           ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^^ support.function.aggregate.sql
+--              ^ punctuation.section.arguments.begin.sql
+--                ^ punctuation.section.arguments.end.sql
+--                 ^ punctuation.section.brackets.begin.sql
+--                   ^ punctuation.section.brackets.end.sql
+--                           ^ punctuation.terminator.statement.sql
 
 -- <general value specification> ::= CURRENT_USER | SESSION_USER | CURRENT_ROLE | CURRENT_SCHEMA ...
 SELECT CURRENT_USER, SESSION_USER, CURRENT_ROLE, CURRENT_SCHEMA, CURRENT_DATE, LOCALTIMESTAMP;

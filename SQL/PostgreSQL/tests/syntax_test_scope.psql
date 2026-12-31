@@ -19110,6 +19110,26 @@ CREATE TABLE t (a text DEFAULT USER NOT NULL, b int);
 --                                  ^^^ keyword.operator.logical.sql
 --                                            ^ variable.other.member.declaration.sql
 
+-- CREATE TABLE <table name> ( <column name> <data type> DEFAULT COLLATION FOR ( <expression> ) )
+CREATE TABLE t (a text DEFAULT COLLATION FOR ('a'));
+-- <- meta.statement.create.sql keyword.other.verb.sql - meta.table
+--^^^^^ meta.statement.create.sql - meta.table
+--     ^^^^^^^^ meta.statement.create.sql meta.table.sql - meta.group
+--             ^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call.identifier
+--                             ^^^^^^^^^^^^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                           ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                                            ^^^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                               ^ meta.statement.create.sql meta.table.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                                ^ meta.statement.create.sql meta.table.sql meta.group.sql - meta.function-call.arguments
+--                                                 ^ - meta.statement - meta.table - meta.group
+--^^^^ keyword.other.verb.sql
+--     ^^^^^ keyword.other.noun.sql
+--                             ^^^^^^^^^ support.function.psql
+--                                       ^^^ support.function.psql
+--                                           ^ punctuation.section.arguments.begin.sql
+--                                               ^ punctuation.section.arguments.end.sql
+--                                                 ^ punctuation.terminator.statement.sql
+
 -- <schema qualified name> ::= [ [ <catalog name> . ] <schema name> . ] <identifier>
 CREATE TABLE c.s.t (a s.ty);
 -- <- meta.statement.create.sql - meta.table

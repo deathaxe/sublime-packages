@@ -3859,7 +3859,9 @@ contexts:
     # <show count statement> ::= SHOW COUNT ( * ) { ERRORS | WARNINGS }
     # https://dev.mysql.com/doc/refman/26.10/en/show-errors.html
     # https://dev.mysql.com/doc/refman/26.10/en/show-warnings.html
-    - include: built-in-aggregate-function-calls
+    - match: \b(?i:count)(?=\s*\()
+      scope: meta.function-call.identifier.sql support.function.aggregate.sql
+      push: maybe-function-call-argument-list
     # <show routine code statement> ::= SHOW { PROCEDURE | FUNCTION } CODE <routine name>
     # https://dev.mysql.com/doc/refman/26.10/en/show-procedure-code.html
     # https://dev.mysql.com/doc/refman/26.10/en/show-function-code.html
@@ -4959,14 +4961,14 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
-  built-in-aggregate-function-calls:
+  built-in-aggregate-function-call:
     - meta_prepend: true
     # <group concat function> ::= GROUP_CONCAT ( [ DISTINCT ] <expression> [ , ... ]
     #   [ ORDER BY <sort specification list> ] [ SEPARATOR <string literal> ] )
     # https://dev.mysql.com/doc/refman/26.10/en/aggregate-functions.html#function_group-concat
-    - match: \b(?i:group_concat)(?=\s*\()
+    - match: \b(?i:group_concat)\b
       scope: meta.function-call.identifier.sql support.function.aggregate.sql
-      push: mysql-maybe-group-concat-argument-list
+      set: mysql-maybe-group-concat-argument-list
 
   mysql-maybe-group-concat-argument-list:
     - meta_content_scope: meta.function-call.identifier.sql
@@ -4981,7 +4983,7 @@ contexts:
       scope: keyword.other.sql
     - include: inside-function-call-argument-list
 
-  built-in-scalar-function-calls:
+  built-in-bracketed-function-call:
     - meta_prepend: true
     # <regexp function> ::=
     #     REGEXP_LIKE ( <expression> , <pattern> [ , <match type> ] )
@@ -4994,41 +4996,36 @@ contexts:
     # <position>, <occurrence>, <return option> ::= <expression>
     # <match type> ::= <string literal>
     # https://dev.mysql.com/doc/refman/26.10/en/regexp.html
-    - include: regexp-function-calls
+    - include: regexp-function-call
     # <weight string function> ::= WEIGHT_STRING ( <expression>
     #   [ AS { CHAR | BINARY } ( <length> ) ] ) (arguments like those of CAST)
     # https://dev.mysql.com/doc/refman/26.10/en/string-functions.html#function_weight-string
-    - match: \b(?i:weight_string)(?=\s*\()
+    - match: \b(?i:weight_string)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: maybe-cast-argument-list
-    # <utc datetime function> ::= { UTC_DATE | UTC_TIME | UTC_TIMESTAMP } [ ( [ <precision> ] ) ]
-    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_utc-date
-    - match: \b(?i:utc_(?:date|time(?:stamp)?))\b
-      scope: meta.function-call.identifier.sql support.function.scalar.sql
-      push: maybe-function-call-argument-list
+      set: maybe-cast-argument-list
     # <timestamp function> ::= { TIMESTAMPADD | TIMESTAMPDIFF } ( <unit> , <expression> ,
     #   <expression> )
     # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_timestampadd
-    - match: \b(?i:timestampadd|timestampdiff)(?=\s*\()
+    - match: \b(?i:timestampadd|timestampdiff)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: mysql-maybe-timestamp-argument-list
+      set: mysql-maybe-timestamp-argument-list
     # <json duality object expression> ::= JSON_DUALITY_OBJECT (
     #   [ WITH <table annotations expression> ] <json duality key value pair> [ , ... ] )
     # https://dev.mysql.com/doc/refman/26.10/en/create-json-duality-view.html
-    - match: \b(?i:json_duality_object)(?=\s*\()
+    - match: \b(?i:json_duality_object)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: mysql-maybe-json-duality-object-argument-list
+      set: mysql-maybe-json-duality-object-argument-list
     # <full-text search expression> ::= MATCH ( <column name> [ , ... ] )
     #   AGAINST ( <expression> [ <search modifier> ] )
     # https://dev.mysql.com/doc/refman/26.10/en/fulltext-search.html
-    - match: \b(?i:against)(?=\s*\()
+    - match: \b(?i:against)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: mysql-maybe-against-argument-list
+      set: mysql-maybe-against-argument-list
     # see <current role or user in>
     # https://dev.mysql.com/doc/refman/26.10/en/create-masking-policy.html
-    - match: \b(?i:current_role_in|current_user_in)(?=\s*\()
+    - match: \b(?i:current_role_in|current_user_in)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: mysql-maybe-current-user-in-argument-list
+      set: mysql-maybe-current-user-in-argument-list
 
   inside-cast-argument-list:
     - meta_prepend: true
@@ -5142,6 +5139,14 @@ contexts:
       scope: keyword.other.unit.sql
       pop: 1
     - include: else-pop
+
+  built-in-scalar-function-calls:
+    - meta_prepend: true
+    # <utc datetime function> ::= { UTC_DATE | UTC_TIME | UTC_TIMESTAMP } [ ( [ <precision> ] ) ]
+    # https://dev.mysql.com/doc/refman/26.10/en/date-and-time-functions.html#function_utc-date
+    - match: \b(?i:utc_(?:date|time(?:stamp)?))\b
+      scope: meta.function-call.identifier.sql support.function.scalar.sql
+      push: maybe-function-call-argument-list
 
   mysql-maybe-char-argument-list:
     # <char function> ::= CHAR ( <expression> [ , ... ] [ USING <character set name> ] )

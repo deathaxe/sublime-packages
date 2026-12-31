@@ -5066,24 +5066,16 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
-  built-in-scalar-function-calls:
+  built-in-bracketed-function-call:
     - meta_prepend: true
-    - include: pgsql-xml-function-calls
-    # <collation for expression> ::= COLLATION FOR ( <expression> )
-    # https://www.postgresql.org/docs/current/functions-info.html#FUNCTIONS-INFO-CATALOG-TABLE
-    - match: \b(?i:(collation)\s+(for))(?=\s*\()
-      scope: meta.function-call.identifier.sql
-      captures:
-        1: support.function.psql
-        2: support.function.psql
-      push: maybe-function-call-argument-list
+    - include: pgsql-xml-function-call
     # <substring function> ::=
     #     SUBSTRING ( <expression> { FROM | , } <pattern> [ { FOR | , } <escape character> ] )
     #   | SUBSTRING ( <expression> SIMILAR <pattern> ESCAPE <escape character> ) | ...
     # https://www.postgresql.org/docs/current/functions-matching.html#FUNCTIONS-POSIX-REGEXP
-    - match: \b(?i:substring)(?=\s*\()
+    - match: \b(?i:substring)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: pgsql-maybe-substring-argument-list
+      set: pgsql-maybe-substring-argument-list
     # <regexp function> ::=
     #     { REGEXP_LIKE | REGEXP_MATCH | REGEXP_MATCHES | REGEXP_SPLIT_TO_ARRAY
     #       | REGEXP_SPLIT_TO_TABLE } ( <expression> , <pattern> [ , <regexp flags> ] )
@@ -5098,10 +5090,10 @@ contexts:
     # <start>, <occurrence>, <return option>, <group> ::= <expression>
     # <regexp flags> ::= <string literal> of the <embedded option>s and the flag g
     # https://www.postgresql.org/docs/current/functions-string.html#FUNCTIONS-STRING-OTHER
-    - include: regexp-function-calls
-    - match: \b(?i:regexp_replace)(?=\s*\()
+    - include: regexp-function-call
+    - match: \b(?i:regexp_replace)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: pgsql-maybe-regexp-replace-argument-list
+      set: pgsql-maybe-regexp-replace-argument-list
 
   pgsql-maybe-regexp-replace-argument-list:
     # see <regexp function>: <regexp flags> are the fourth or sixth argument
@@ -5142,7 +5134,7 @@ contexts:
       pop: 1
     - include: inside-function-call-argument
 
-  pgsql-xml-function-calls:
+  pgsql-xml-function-call:
     # <xml function> ::= XMLELEMENT ( NAME <element name>
     #     [ , XMLATTRIBUTES ( <expression> [ AS <attribute name> ] [ , ... ] ) ]
     #     [ , <expression> ] ... )
@@ -5156,15 +5148,15 @@ contexts:
     # <element name>, <attribute name> ::= <identifier>
     # https://www.postgresql.org/docs/current/functions-xml.html#FUNCTIONS-PRODUCING-XML
     # https://www.postgresql.org/docs/current/datatype-xml.html#DATATYPE-XML-CREATING
-    - match: \b(?i:xmlelement|xmlpi)(?=\s*\()
+    - match: \b(?i:xmlelement|xmlpi)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: pgsql-maybe-xml-element-argument-list
-    - match: \b(?i:xmlparse|xmlserialize)(?=\s*\()
+      set: pgsql-maybe-xml-element-argument-list
+    - match: \b(?i:xmlparse|xmlserialize)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: pgsql-maybe-xml-content-argument-list
-    - match: \b(?i:xmlexists|xmlroot)(?=\s*\()
+      set: pgsql-maybe-xml-content-argument-list
+    - match: \b(?i:xmlexists|xmlroot)\b
       scope: meta.function-call.identifier.sql support.function.sql
-      push: pgsql-maybe-xml-argument-list
+      set: pgsql-maybe-xml-argument-list
 
   pgsql-maybe-xml-argument-list:
     - meta_content_scope: meta.function-call.identifier.sql
@@ -5269,6 +5261,18 @@ contexts:
       push:
         - maybe-regexp-replacement-string
         - maybe-named-argument-operator
+
+  built-in-scalar-function-calls:
+    - meta_prepend: true
+    # (two words before the bracket: the name contexts do not reach it)
+    # <collation for expression> ::= COLLATION FOR ( <expression> )
+    # https://www.postgresql.org/docs/current/functions-info.html#FUNCTIONS-INFO-CATALOG-TABLE
+    - match: \b(?i:(collation)\s+(for))(?=\s*\()
+      scope: meta.function-call.identifier.sql
+      captures:
+        1: support.function.psql
+        2: support.function.psql
+      push: maybe-function-call-argument-list
 
   inside-function-call-argument-list:
     # <function call> ::= <function name> ( [ <argument> , ... ] [ VARIADIC <argument> ] ... )

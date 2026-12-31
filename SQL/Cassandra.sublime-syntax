@@ -1089,14 +1089,14 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
-  built-in-scalar-function-calls:
+  built-in-bracketed-function-call:
     - meta_append: true
     # <function call> ::= <identifier> ( [ <term> [ , <term> ... ] ] )
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/functions.html#scalar-native-functions
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html#writetime-and-ttl-function
-    - match: \b(?i:now|tojson|token|ttl|uuid|writetime)(?=\s*\()
+    - match: \b(?i:now|tojson|token|ttl|uuid|writetime)\b
       scope: meta.function-call.identifier.sql support.function.scalar.cql
-      push: maybe-function-call-argument-list
+      set: maybe-function-call-argument-list
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
