@@ -2494,7 +2494,9 @@ contexts:
     # ON DUPLICATE KEY UPDATE, RETURNING)
     - match: \b(?i:table)\b
       scope: keyword.other.noun.sql
-      push: expect-table-name
+      push:
+        - maybe-wildcard-identifier
+        - expect-target-table-name
     - include: dml-clauses
     - include: expressions
 
@@ -2891,7 +2893,9 @@ contexts:
       pop: 1
     - match: \b(?i:table)\b(?!\s*\()
       scope: keyword.other.noun.sql
-      set: expect-table-name
+      set:
+        - maybe-wildcard-identifier
+        - expect-target-table-name
     - include: else-pop
 
   maybe-set-quantifier-keyword:
@@ -9681,13 +9685,15 @@ contexts:
 
   explicit-table:
     # <explicit table> ::= TABLE <table name>
+    #   | TABLE [ ONLY ] <table name> [ * ]  (PostgreSQL)
     # (a <query primary>: the <query expression> goes on behind it)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#explicit-table
     - match: \b(?i:table)\b(?!\s*\()
       scope: keyword.other.noun.sql
       set:
         - inside-query-expression
-        - expect-table-name
+        - maybe-wildcard-identifier
+        - expect-target-table-name
 
   maybe-table-name-clause:
     - include: table-name-clause
