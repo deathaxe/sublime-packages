@@ -2633,18 +2633,15 @@ contexts:
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
-  select-into-clauses:
-    # used by ANSI SQL, MySQL and PostgreSQL
-    # <select into clause> ::= INTO <fetch target list>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#select-statement-single-row
-    - match: \b(?i:into)\b
-      scope: keyword.other.sql
-      push: select-into-target
-
-  select-into-target:
-    # hook: dialects prepend other kinds of targets (tables, files)
-    - meta_include_prototype: false
-    - include: fetch-target-list
+  inside-query-expression:
+    # <query expression> ::= [ <with clause> ] <query expression body> [ <order by clause> ]
+    #   [ <result offset clause> ] [ <fetch first clause> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
+    - include: pop-before-query-end
+    # (behind a bracketed query; SELECT statements take the next SELECT themselves)
+    - include: select-statements
+    - include: dml-clauses
+    - include: expressions
 
   select-statements:
     # a SELECT nested in a construct continuing after it (INSERT ... SELECT ... ON CONFLICT,
@@ -2672,25 +2669,18 @@ contexts:
     #   [ <having clause> ] [ <window clause> ]
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-specification
     - meta_scope: meta.statement.select.sql
-    # UNION/INTERSECT/EXCEPT SELECT ... is part of the same statement
+    - include: select-operands
+    # (GROUP BY ALL)
+    - include: all-quantifiers
+    - include: inside-query-expression
+
+  select-operands:
+    # a <query specification> which is part of a statement (UNION, INTERSECT, EXCEPT)
     - match: \b(?i:select)\b
       scope: keyword.other.verb.sql
       push:
         - maybe-select-list
         - maybe-select-modifier-list
-    # (GROUP BY ALL)
-    - include: all-quantifiers
-    - include: inside-query-expression
-
-  inside-query-expression:
-    # <query expression> ::= [ <with clause> ] <query expression body> [ <order by clause> ]
-    #   [ <result offset clause> ] [ <fetch first clause> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-expression
-    - include: pop-before-query-end
-    # (behind a bracketed query; SELECT statements take the next SELECT themselves)
-    - include: select-statements
-    - include: dml-clauses
-    - include: expressions
 
   maybe-select-list:
     # hook: dialects prepend rules which need to know the operands of a <select list>
@@ -2703,6 +2693,19 @@ contexts:
     - include: distinct-quantifiers
     - include: all-quantifiers
     - include: else-pop
+
+  select-into-clauses:
+    # used by ANSI SQL, MySQL and PostgreSQL
+    # <select into clause> ::= INTO <fetch target list>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#select-statement-single-row
+    - match: \b(?i:into)\b
+      scope: keyword.other.sql
+      push: select-into-target
+
+  select-into-target:
+    # hook: dialects prepend other kinds of targets (tables, files)
+    - meta_include_prototype: false
+    - include: fetch-target-list
 
 ###[ DML TRUNCATE STATEMENTS ]#################################################
 
@@ -2877,7 +2880,12 @@ contexts:
     - include: else-pop
 
   maybe-set-operand:
-    - include: values-clause
+    # the <table value constructor> or <explicit table> operand of a set operator: the
+    # <query expression> around it takes what follows (other operands are matched by the host)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#query-primary
+    - match: \b(?i:values)\b
+      scope: keyword.other.verb.sql
+      pop: 1
     - include: maybe-table-name-clause
 
   maybe-set-quantifier-keyword:
@@ -3314,7 +3322,7 @@ contexts:
     # <table value constructor> ::= VALUES <row value expression list>
     # <row value expression list> ::= <expression>
     #   [ { , <expression> }... ]
-    # (a <query expression body> like a SELECT statement)
+    # (a <query primary>, no statement of its own)
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#table-value-constructor
     # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#row-value-expression-list
     - match: \b(?i:values)\b
@@ -3322,8 +3330,8 @@ contexts:
       set: inside-values-clause
 
   inside-values-clause:
-    - meta_scope: meta.statement.values.sql
-    - include: inside-select-statement
+    # hook: MySQL and PostgreSQL have a VALUES statement
+    - include: inside-query-expression
 
 ###[ DML WINDOW CLAUSES ]######################################################
 

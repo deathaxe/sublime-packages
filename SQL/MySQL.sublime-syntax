@@ -2028,22 +2028,6 @@ contexts:
 
 ###[ DML SELECT STATEMENTS ]###################################################
 
-  select-into-target:
-    - meta_prepend: true
-    - match: \b(?i:outfile)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-import-export-file-param-list
-        - mysql-meta-filepath
-        - maybe-single-string
-    - match: \b(?i:dumpfile)\b
-      scope: keyword.other.sql
-      set:
-        - mysql-meta-filepath
-        - maybe-single-string
-    # LOAD XML ... INTO TABLE
-    - include: table-name-clause
-
   inside-query-expression:
     # see <insert statement>: [ ON DUPLICATE KEY UPDATE <assignment list> ] follows the query
     # of INSERT ... SELECT, which it ends
@@ -2113,6 +2097,22 @@ contexts:
     # adjacent strings are one literal
     - include: strings
     - include: else-pop
+
+  select-into-target:
+    - meta_prepend: true
+    - match: \b(?i:outfile)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-import-export-file-param-list
+        - mysql-meta-filepath
+        - maybe-single-string
+    - match: \b(?i:dumpfile)\b
+      scope: keyword.other.sql
+      set:
+        - mysql-meta-filepath
+        - maybe-single-string
+    # LOAD XML ... INTO TABLE
+    - include: table-name-clause
 
 ###[ DML SET STATEMENTS ]######################################################
 
@@ -2458,6 +2458,15 @@ contexts:
     - match: \b(?i:in|mode|share)\b
       scope: keyword.other.sql
     - include: else-pop
+
+###[ DML VALUES CLAUSES ]######################################################
+
+  inside-values-clause:
+    # <values clause> ::= <table value constructor>
+    # (MySQL documents VALUES as a statement)
+    - meta_prepend: true
+    - meta_scope: meta.statement.values.sql
+    - include: select-operands
 
 ###[ DML WITH CLAUSES ]########################################################
 

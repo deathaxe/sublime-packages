@@ -13235,11 +13235,9 @@ FETCH c INTO abs, acos;
 -- FOR <table value constructor> DO <statement> END FOR (a query is no cursor name)
 FOR VALUES (1) DO SELECT 1; END FOR;
 -- <- meta.statement.loop.for.sql - meta.statement.values
---^^ meta.statement.loop.for.sql - meta.statement.values
---  ^^^^^^^ meta.statement.loop.for.sql meta.statement.values.sql - meta.group
---         ^^^ meta.statement.loop.for.sql meta.statement.values.sql meta.group.sql
---            ^ meta.statement.loop.for.sql meta.statement.values.sql - meta.group
---             ^^ meta.statement.loop.for.sql - meta.statement.values
+--^^^^^^^^^ meta.statement.loop.for.sql - meta.statement.values - meta.group
+--         ^^^ meta.statement.loop.for.sql meta.group.sql
+--            ^^^ meta.statement.loop.for.sql - meta.group - meta.statement.values
 --               ^ - meta.statement
 --                ^^^^^^^^ meta.statement.select.sql
 --                        ^^^^^^^^^^ - meta.statement
@@ -21826,6 +21824,52 @@ TABLE t ORDER BY a OFFSET 1 ROW FETCH FIRST 2 ROWS ONLY;
 --                              ^^^^^ keyword.other.sql
 --                                                 ^^^^ storage.modifier.sql
 
+-- <query expression body> ::= <explicit table> UNION <explicit table> EXCEPT
+--   <table value constructor> <fetch first clause>
+TABLE t UNION TABLE u EXCEPT VALUES (1) FETCH NEXT ROW ONLY;
+-- <- - meta.statement - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.group
+--                                  ^^^ meta.group.sql - meta.statement
+--                                     ^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.group
+--      ^^^^^ keyword.other.sql
+--            ^^^^^ keyword.other.noun.sql
+--                  ^ meta.table-name.sql
+--                           ^^^^^^ keyword.other.verb.sql
+--                                      ^^^^^ keyword.other.sql
+
+-- <cursor specification> ::= <table value constructor> <order by clause> FOR READ ONLY
+VALUES (1) ORDER BY 1 FOR READ ONLY;
+-- <- keyword.other.verb.sql - meta.statement - meta.group
+--^^^^^ - meta.statement - meta.group
+--     ^^^ meta.group.sql - meta.statement
+--        ^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.group
+--^^^^ keyword.other.verb.sql
+--                    ^^^ keyword.other.sql
+--                        ^^^^ keyword.other.sql
+
+-- <query expression body> ::= <query specification> UNION <table value constructor>
+--   <fetch first clause>
+SELECT 1 UNION VALUES (2) FETCH FIRST ROW ONLY;
+-- <- meta.statement.select.sql - meta.group - meta.statement.values
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.values
+--                    ^^^ meta.statement.select.sql meta.group.sql - meta.statement.values
+--                       ^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group - meta.statement.values
+--                                            ^ - meta.statement
+--             ^^^^^^ keyword.other.verb.sql
+--                        ^^^^^ keyword.other.sql
+
+-- <query expression> ::= <with clause> <table value constructor> <fetch first clause>
+WITH w AS (TABLE t) VALUES (1) FETCH FIRST ROW ONLY;
+-- <- meta.statement.with.sql - meta.group
+--^^^^^^^^ meta.statement.with.sql - meta.group
+--        ^^^^^^^^^ meta.statement.with.sql meta.group.sql
+--                 ^ meta.statement.with.sql - meta.group
+--                  ^^^^^^^ - meta.statement - meta.group
+--                         ^^^ meta.group.sql - meta.statement
+--                            ^^^^^^^^^^^^^^^^^^^^^^ - meta.statement - meta.group
+--                  ^^^^^^ keyword.other.verb.sql
+--                             ^^^^^ keyword.other.sql
+
 -- <query expression body> ::= <explicit table> <unfinished>
 TABLE;
 --^^^ keyword.other.noun.sql
@@ -26124,6 +26168,16 @@ SELECT * FROM f /* c */ (1) AS y, t /* c */ , u;
 --                                ^ meta.table-name.sql
 --                                            ^ meta.table-name.sql
 
+-- <query expression body> ::= <table value constructor> UNION <query specification>
+VALUES (1) UNION SELECT 2;
+-- <- - meta.statement - meta.group
+--^^^^^ - meta.statement - meta.group
+--     ^^^ meta.group.sql - meta.statement
+--        ^^^^^^^ - meta.statement - meta.group
+--               ^^^^^^^^ meta.statement.select.sql
+--                       ^ - meta.statement
+--         ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
@@ -26981,15 +27035,15 @@ UPDATE t SET (between, between.a) = (1, 2);
 
 -- VALUES <row value expression list>
 VALUES (1, 'a'), (2, 'b');
--- <- meta.statement.values.sql keyword.other.verb.sql - meta.group - meta.string
---^^^^^ meta.statement.values.sql - meta.group - meta.string
---     ^^^^ meta.statement.values.sql meta.group.sql - meta.string
---         ^^^ meta.statement.values.sql meta.group.sql meta.string.sql
---            ^ meta.statement.values.sql meta.group.sql - meta.string
---             ^^ meta.statement.values.sql - meta.group - meta.string
---               ^^^^ meta.statement.values.sql meta.group.sql - meta.string
---                   ^^^ meta.statement.values.sql meta.group.sql meta.string.sql
---                      ^ meta.statement.values.sql meta.group.sql - meta.string
+-- <- keyword.other.verb.sql - meta.statement - meta.group - meta.string
+--^^^^^ - meta.statement - meta.group - meta.string
+--     ^^^^ meta.group.sql - meta.string
+--         ^^^ meta.group.sql meta.string.sql
+--            ^ meta.group.sql - meta.string
+--             ^^ - meta.group - meta.string
+--               ^^^^ meta.group.sql - meta.string
+--                   ^^^ meta.group.sql meta.string.sql
+--                      ^ meta.group.sql - meta.string
 --                       ^ - meta.statement - meta.group
 --^^^^ keyword.other.verb.sql
 --     ^ punctuation.section.group.begin.sql

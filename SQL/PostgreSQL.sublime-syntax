@@ -3759,6 +3759,16 @@ contexts:
     - meta_prepend: true
     - include: locking-of-table-clause
 
+###[ DML VALUES CLAUSES ]######################################################
+
+  inside-values-clause:
+    # <values clause> ::= <table value constructor>
+    # (PostgreSQL documents VALUES as a statement)
+    # https://www.postgresql.org/docs/current/sql-values.html
+    - meta_prepend: true
+    - meta_scope: meta.statement.values.sql
+    - include: select-operands
+
 ###[ DML WITH CLAUSES ]########################################################
 
   maybe-cte-query-group:
