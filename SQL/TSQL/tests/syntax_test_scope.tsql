@@ -2661,6 +2661,19 @@ ALTER DATABASE d ADD SECONDARY;
 --                   ^^^^^^^^^ keyword.other.noun.sql
 --                            ^ punctuation.terminator.statement.sql
 
+-- ALTER DATABASE <database name> MODIFY BACKUP STORAGE REDUNDANCY = '<redundancy>'
+ALTER DATABASE d MODIFY BACKUP STORAGE REDUNDANCY = 'ZONE';
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.string
+--                                                  ^^^^^^ meta.statement.alter.sql meta.schema.sql meta.string.sql
+--                                                        ^ - meta.statement - meta.schema - meta.string
+--                      ^^^^^^ variable.parameter.sql
+--                             ^^^^^^^ variable.parameter.sql
+--                                     ^^^^^^^^^^ variable.parameter.sql
+--                                                ^ keyword.operator.assignment.sql
+--                                                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE AUDIT SPECIFICATION statements
 -- ----------------------------------------------------------------------------

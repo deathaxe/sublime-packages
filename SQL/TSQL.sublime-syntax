@@ -5902,6 +5902,7 @@ contexts:
     # <alter database modify action> ::= MODIFY NAME = <database name> | MODIFY FILE <filespec>
     #   | MODIFY FILEGROUP <filegroup name> <modify filegroup option>
     #   | MODIFY ( <edition options> ) [ WITH MANUAL_CUTOVER ]
+    #   | MODIFY BACKUP STORAGE REDUNDANCY = <string literal>
     # <edition options> ::= <option> [ , ... ]
     # see <alter database statement>, <add or modify files>, <add or modify filegroups>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql
@@ -5923,6 +5924,12 @@ contexts:
     - match: \b(?i:with)\b
       scope: keyword.other.sql
       set: tsql-inside-alter-database-with-clause
+    - match: \b(?i:(backup)\s+(storage)\s+(redundancy))\b
+      captures:
+        1: variable.parameter.sql
+        2: variable.parameter.sql
+        3: variable.parameter.sql
+      set: maybe-equals-assignment-operator
     - include: else-pop
 
   tsql-modify-filegroup-option-list:
