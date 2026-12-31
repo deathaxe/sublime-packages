@@ -2642,19 +2642,22 @@ contexts:
         - mysql-inside-import-statement
         - mysql-maybe-import-target
     # <restart statement> ::= RESTART
-    # <shutdown statement> ::= SHUTDOWN
     # https://dev.mysql.com/doc/refman/26.10/en/restart.html
-    # https://dev.mysql.com/doc/refman/26.10/en/shutdown.html
     - match: \b(?i:restart)\b(?=\s*(?:;|$))
       scope: keyword.other.verb.sql
       set:
         - mysql-restart-statement-meta
         - pop-before-next-token
-    - match: \b(?i:shutdown)\b(?=\s*(?:;|$))
+    # <shutdown statement> ::= SHUTDOWN [ <shutdown wait clause> ]
+    # (<shutdown wait clause> is MariaDB)
+    # https://dev.mysql.com/doc/refman/26.10/en/shutdown.html
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/shutdown
+    - match: \b(?i:shutdown)\b(?=\s*(?:;|$)|\s+(?i:wait)\b)
       scope: keyword.other.verb.sql
       set:
         - shutdown-meta
         - pop-before-next-token
+        - mysql-maybe-shutdown-wait
     # <kill statement> ::= KILL [ HARD | SOFT ] [ CONNECTION | QUERY ]
     #     { <processlist id> | USER <user name> }
     #   | KILL [ HARD | SOFT ] QUERY ID <query id>
@@ -2834,6 +2837,20 @@ contexts:
     - match: \b(?i:user)\b
       scope: keyword.other.noun.sql
       set: expect-role-name
+    - include: else-pop
+
+  mysql-maybe-shutdown-wait:
+    # <shutdown wait clause> ::= WAIT FOR ALL { SLAVES | REPLICAS }
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/shutdown
+    - match: \b(?i:wait)\b
+      scope: keyword.other.sql
+      set: mysql-inside-shutdown-wait-clause
+    - include: else-pop
+
+  mysql-inside-shutdown-wait-clause:
+    # see <shutdown wait clause>: FOR ALL { SLAVES | REPLICAS }
+    - match: \b(?i:all|for|replicas|slaves)\b
+      scope: keyword.other.sql
     - include: else-pop
 
   mysql-restart-statement-meta:
@@ -3397,7 +3414,8 @@ contexts:
     # https://dev.mysql.com/doc/refman/26.10/en/start-group-replication.html
     # https://dev.mysql.com/doc/refman/26.10/en/stop-group-replication.html
     # (START TRANSACTION is a transaction statement, hence the lookahead)
-    - match: \b(?i:start)\b(?=\s+{{replication_targets}}\b)
+    # (ALL: START ALL SLAVES of MariaDB)
+    - match: \b(?i:start)\b(?=\s+(?:(?i:all)\s+)?{{replication_targets}}\b)
       scope: keyword.other.verb.sql
       set:
         - mysql-inside-start-statement
@@ -3556,7 +3574,9 @@ contexts:
   mysql-maybe-replication-target:
     # CHANGE REPLICATION { SOURCE TO | FILTER } | { START | STOP } { REPLICA | GROUP_REPLICATION }
     #   | PURGE BINARY LOGS
-    - match: \b{{replication_targets}}\b
+    # (MariaDB: CHANGE MASTER, { START | STOP } ALL { SLAVES | REPLICAS })
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/replication-statements/start-replica
+    - match: \b(?:(?i:all)|{{replication_targets}})\b
       scope: keyword.other.sql
     - include: else-pop
 
@@ -6674,8 +6694,8 @@ variables:
     (?xi: binary | engine | error | general | hosts | logs | optimizer_costs
     | privileges | relay | slow | status | user_resources )
   replication_targets: |-
-    (?xi: binary | filter | group_replication | logs | replica | replication
-    | slave | source | to )
+    (?xi: binary | filter | group_replication | logs | master | replica(?: s )?
+    | replication | slave(?: s )? | source | to )
   profile_types: |-
     (?xi: all | block | context | cpu | faults | io | ipc | memory | page
     | source | swaps | switches )

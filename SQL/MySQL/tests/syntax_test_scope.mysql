@@ -12352,6 +12352,20 @@ CHANGE REPLICATION SOURCE TO IGNORE_SERVER_IDS = ();
 --                           ^^^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                                 ^ punctuation.terminator.statement.sql
 
+-- CHANGE MASTER [ <connection name> ] TO <master definition> (MariaDB)
+CHANGE MASTER 'c' TO MASTER_HOST = 'h', MASTER_USE_GTID = slave_pos;
+-- <- meta.statement.change.sql - meta.string
+-- ^^^^^^^^^^^ meta.statement.change.sql - meta.string
+--            ^^^ meta.statement.change.sql meta.string.sql
+--               ^^^^^^^^^^^^^^^^^^ meta.statement.change.sql - meta.string
+--                                 ^^^ meta.statement.change.sql meta.string.sql
+--                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.change.sql - meta.string
+--                                                                 ^ - meta.statement
+--     ^^^^^^ keyword.other.sql
+--                ^^ keyword.other.sql
+--                   ^^^^^^^^^^^ variable.parameter.sql
+--                                                                 ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CHECK statements
 -- ----------------------------------------------------------------------------
@@ -40213,6 +40227,25 @@ SHUTDOWN ;
 -- ^^^^^ keyword.other.verb.sql
 --       ^ punctuation.terminator.statement.sql
 
+-- SHUTDOWN WAIT FOR ALL { SLAVES | REPLICAS } (MariaDB)
+SHUTDOWN WAIT FOR ALL SLAVES;
+-- <- meta.statement.shutdown.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.shutdown.sql
+--                          ^ - meta.statement
+--       ^^^^ keyword.other.sql
+--            ^^^ keyword.other.sql
+--                ^^^ keyword.other.sql
+--                    ^^^^^^ keyword.other.sql
+--                          ^ punctuation.terminator.statement.sql
+
+-- SHUTDOWN WAIT (incomplete)
+SHUTDOWN WAIT;
+-- <- meta.statement.shutdown.sql
+-- ^^^^^^^^^^ meta.statement.shutdown.sql
+--           ^ - meta.statement
+--       ^^^^ keyword.other.sql
+--           ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- START statements
 -- ----------------------------------------------------------------------------
@@ -40429,6 +40462,16 @@ START SLAVE UNTIL MASTER_GTID_POS = 'x';
 --                ^^^^^^^^^^^^^^^ variable.parameter.sql
 --                                     ^ punctuation.terminator.statement.sql
 
+-- START ALL { SLAVES | REPLICAS } [ <thread type> ] (MariaDB)
+START ALL SLAVES IO_THREAD;
+-- <- meta.statement.start.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.start.sql
+--                        ^ - meta.statement
+--    ^^^ keyword.other.sql
+--        ^^^^^^ keyword.other.sql
+--               ^^^^^^^^^ keyword.other.sql
+--                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- STOP statements
 -- ----------------------------------------------------------------------------
@@ -40468,6 +40511,16 @@ STOP GROUP_REPLICATION;
 -- ^ keyword.other.verb.sql
 --   ^^^^^^^^^^^^^^^^^ keyword.other.sql
 --                    ^ punctuation.terminator.statement.sql
+
+-- STOP ALL { SLAVES | REPLICAS } [ <thread type> ] (MariaDB)
+STOP ALL REPLICAS SQL_THREAD;
+-- <- meta.statement.stop.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.stop.sql
+--                          ^ - meta.statement
+--   ^^^ keyword.other.sql
+--       ^^^^^^^^ keyword.other.sql
+--                ^^^^^^^^^^ keyword.other.sql
+--                          ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
 -- TABLE statements
