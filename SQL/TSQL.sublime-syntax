@@ -10453,7 +10453,8 @@ variables:
     | datefirst | dateformat | fips_flagger | fmtonly | forceplan
     | implicit_transactions | language | lock_timeout | nocount | noexec
     | numeric_roundabort | parseonly | query_governor_cost_limit
-    | quoted_identifier | remote_proc_transactions | result_set_caching
-    | rowcount | showplan_(?: all | text | xml ) | textsize | xact_abort )
+    | quoted_identifier | recommendations | remote_proc_transactions
+    | result_set_caching | rowcount | showplan_(?: all | text | xml )
+    | textsize | xact_abort )
   # (TRAN[SACTION] of BEGIN, COMMIT and ROLLBACK precedes a transaction name)
   transaction_work_keywords: (?i:work)

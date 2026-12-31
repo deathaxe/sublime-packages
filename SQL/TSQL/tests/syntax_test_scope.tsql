@@ -39518,6 +39518,15 @@ SET @h = hierarchyid::GetRoot();
 --                  ^^ punctuation.accessor.double-colon.sql
 --                    ^^^^^^^ support.function.sql
 
+-- SET RECOMMENDATIONS { ON | OFF }
+SET RECOMMENDATIONS ON;
+-- <- meta.statement.set.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                    ^ - meta.statement
+--  ^^^^^^^^^^^^^^^ variable.parameter.sql
+--                  ^^ constant.language.boolean.true.sql
+--                    ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SETUSER statements
 -- ----------------------------------------------------------------------------
