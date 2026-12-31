@@ -7816,7 +7816,7 @@ contexts:
   tsql-explain-statement:
     # <explain statement> ::= EXPLAIN [ WITH_RECOMMENDATIONS ] <statement>
     # https://learn.microsoft.com/en-us/sql/t-sql/queries/explain-transact-sql
-    - match: \b(?i:explain)\b(?=\s+(?i:delete|insert|select|update|with(?:_recommendations)?)\b)
+    - match: \b(?i:explain)\b
       scope: keyword.other.verb.sql
       set:
         - explain-meta
@@ -10475,11 +10475,10 @@ variables:
     (?xi: add(?= \s+
       (?: (?:counter\s+)?signature\s+to | sensitivity\s+classification )\b )
     | backup | begin | break | bulk | checkpoint | continue | dbcc | declare
-    | deny | else | end | exec(?:ute)?
-    | explain(?= \s+ (?: select | with(?:_recommendations)? ) \b ) | go | goto
-    | if | kill | print | raiserror | readtext | reconfigure | restore | return
-    | revert | save | setuser | shutdown | throw | updatetext | use | waitfor
-    | while | writetext )
+    | deny | else | end | exec(?:ute)? | go | goto | if | kill | print
+    | raiserror | readtext | reconfigure | restore | return | revert | save
+    | setuser | shutdown | throw | updatetext | use | waitfor | while
+    | writetext )
   # (base: HAVING, WHERE; QUALIFY of <select qualify clause>)
   filter_keywords: |-
     (?xi: having | {{qualify_clause_keyword}} | where )
@@ -10491,6 +10490,8 @@ variables:
   line_statement_begin: |-
     (?xi: deallocate \s+ (?: global \s+ )? @?{{line_name}} \s*
       {{statement_terminator}}
+    | explain \s+ (?: delete | insert | select | update
+      | with (?: _recommendations \b | \b (?! \s* \( ) ) )
     | (?: get | move ) \s+ conversation \b | receive \s+ top \b
     | rename \s+ (?: database | object ) \b | send \s+ on \s+ conversation \b )
   # words which are no names (the reserved keywords)

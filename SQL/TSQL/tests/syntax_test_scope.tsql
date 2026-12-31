@@ -25925,6 +25925,56 @@ SELECT explain FROM t;
 --                   ^ - meta.statement
 --     ^^^^^^^ meta.column-name.sql
 
+-- EXPLAIN <statement> (split over lines)
+EXPLAIN
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+--^^^^^ meta.statement.explain.sql
+--^^^^^ keyword.other.verb.sql
+
+-- EXPLAIN <statement> (the statement on the next line)
+SELECT a FROM t;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+--             ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+
+-- EXPLAIN is no reserved word: a table alias before table hints, also on its own line
+SELECT a FROM t
+    explain WITH (NOLOCK);
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--               ^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                       ^ - meta.statement - meta.group
+--  ^^^^^^^ meta.table-name.sql
+--          ^^^^ keyword.other.sql
+--                ^^^^^^ storage.modifier.tsql
+--                       ^ punctuation.terminator.statement.sql
+
+-- EXPLAIN WITH <common table expression> (ends an unterminated statement)
+SELECT b FROM u
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+EXPLAIN WITH c AS (SELECT 1 AS d) SELECT d FROM c;
+-- <- meta.statement.explain.sql keyword.other.verb.sql - meta.statement.with
+--^^^^^^ meta.statement.explain.sql - meta.statement.with
+--      ^^^^^^^^^^ meta.statement.with.sql - meta.group - meta.statement.explain
+--                ^ meta.statement.with.sql meta.group.sql - meta.statement.select
+--                 ^^^^^^^^^^^^^ meta.statement.with.sql meta.group.sql meta.statement.select.sql
+--                              ^ meta.statement.with.sql meta.group.sql - meta.statement.select
+--                               ^ meta.statement.with.sql - meta.group - meta.statement.select
+--                                ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.with
+--                                               ^ - meta.statement
+--^^^^^ keyword.other.verb.sql
+--      ^^^^ keyword.other.sql
+
+-- EXPLAIN (incomplete)
+EXPLAIN;
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+--^^^^^ meta.statement.explain.sql
+--     ^ - meta.statement
+--^^^^^ keyword.other.verb.sql
+--     ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- FETCH statements
 -- ----------------------------------------------------------------------------
