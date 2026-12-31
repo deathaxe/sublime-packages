@@ -31456,6 +31456,26 @@ RESTORE SYMMETRIC KEY k FROM URL = 'u' DECRYPTION BY PASSWORD = 'p';
 --                           ^^^ variable.parameter.sql
 --                                     ^^^^^^^^^^ keyword.other.tsql
 
+-- RESTORE REWINDONLY FROM <backup device> ;
+RESTORE REWINDONLY FROM TAPE = 'x';
+-- <- meta.statement.restore.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.restore.sql - meta.string
+--                             ^^^ meta.statement.restore.sql meta.string.sql
+--                                ^ - meta.statement - meta.string
+--      ^^^^^^^^^^ keyword.other.tsql
+--                      ^^^^ variable.parameter.sql
+--                                ^ punctuation.terminator.statement.sql
+
+-- RESTORE DATABASE <database name> FROM DATABASE_SNAPSHOT = <snapshot name> ;
+RESTORE DATABASE d FROM DATABASE_SNAPSHOT = 's';
+-- <- meta.statement.restore.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.restore.sql - meta.string
+--                                          ^^^ meta.statement.restore.sql meta.string.sql
+--                                             ^ - meta.statement - meta.string
+--                      ^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                        ^ keyword.operator.assignment.sql
+--                                             ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- RETURN statements
 -- ----------------------------------------------------------------------------

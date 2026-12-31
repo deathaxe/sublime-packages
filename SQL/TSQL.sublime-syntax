@@ -7205,7 +7205,7 @@ contexts:
     #   [ WITH { RECOVERY | NORECOVERY | STANDBY = <file name> } [ , ... ]
     #   [ , <option> [ , ... ] ] ]
     # <restore information statement> ::= RESTORE { FILELISTONLY | HEADERONLY | LABELONLY
-    #   | VERIFYONLY } FROM <backup device> [ WITH <option> [ , ... ] ]
+    #   | REWINDONLY | VERIFYONLY } FROM <backup device> [ WITH <option> [ , ... ] ]
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
     # <restore key statement> ::= RESTORE
     #   { [ SERVICE ] MASTER KEY | SYMMETRIC KEY <symmetric key name> }
@@ -7242,13 +7242,15 @@ contexts:
   tsql-backup-clause-list:
     # <backup device> ::= <backup device name> | <local variable>
     #   | { DISK | TAPE | URL } = { <file name> | <local variable> | 'NUL' }
+    #   | DATABASE_SNAPSHOT = <database snapshot name>
+    # <database snapshot name> ::= <identifier> | <string literal>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     # <file or filegroup> ::= FILE = { <string literal> | <local variable> }
     #   | FILEGROUP = { <string literal> | <local variable> } | READ_WRITE_FILEGROUPS
     #   | PAGE = <string literal> (RESTORE only)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-transact-sql
-    - match: \b(?i:disk|file|filegroup|page|tape|url)\b
+    - match: \b(?i:database_snapshot|disk|file|filegroup|page|tape|url)\b
       scope: variable.parameter.sql
       push: maybe-equals-assignment-operator
     - match: \b(?i:read_write_filegroups)\b
@@ -7277,7 +7279,7 @@ contexts:
 
   tsql-maybe-restore-target:
     # see <restore information statement>
-    - match: \b(?i:filelistonly|headeronly|labelonly|verifyonly)\b
+    - match: \b(?i:filelistonly|headeronly|labelonly|rewindonly|verifyonly)\b
       scope: keyword.other.tsql
       pop: 1
     - include: tsql-maybe-backup-target
