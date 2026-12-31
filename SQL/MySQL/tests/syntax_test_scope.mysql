@@ -26164,6 +26164,34 @@ EXECUTE IMMEDIATE SELECT 1 USING IGNORE, DEFAULT;
 --                                       ^^^^^^^ constant.language.default.sql
 --                                              ^ punctuation.terminator.statement.sql
 
+-- EXECUTE LOCAL <statement name> [ USING <parameter> [ , ... ] ] (MariaDB)
+EXECUTE LOCAL s USING a;
+-- <- meta.statement.execute.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                     ^ - meta.statement
+--      ^^^^^ storage.modifier.mysql
+--            ^ meta.other-name.sql
+--              ^^^^^ keyword.other.sql
+
+-- EXECUTE LOCAL <statement name> (ends an unterminated statement)
+SELECT 1
+-- <- meta.statement.select.sql
+-- ^^^^^ meta.statement.select.sql
+EXECUTE LOCAL s;
+-- <- meta.statement.execute.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^ meta.statement.execute.sql
+--             ^ - meta.statement
+-- ^^^^ keyword.other.verb.sql
+--      ^^^^^ storage.modifier.mysql
+
+-- EXECUTE <statement name> (a statement named local)
+EXECUTE local USING a;
+-- <- meta.statement.execute.sql
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                   ^ - meta.statement
+--      ^^^^^ meta.other-name.sql
+--            ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- EXPLAIN statements
 -- ----------------------------------------------------------------------------
@@ -30079,6 +30107,36 @@ PREPARE /* c */ stmt FROM @sql;
 --      ^^^^^^^ comment.block.sql - entity.name
 --              ^^^^ entity.name.function.statement.sql
 --                        ^ variable.other.sql punctuation.definition.variable.sql
+
+-- PREPARE LOCAL <statement name> FROM <preparable statement> (MariaDB)
+PREPARE LOCAL s FROM 'x';
+-- <- meta.statement.prepare.sql - meta.string
+-- ^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql - meta.string
+--                   ^^^ meta.statement.prepare.sql meta.string.sql
+--                      ^ - meta.statement - meta.string
+--      ^^^^^ storage.modifier.mysql
+--            ^ entity.name.function.statement.sql
+--              ^^^^ keyword.other.sql
+
+-- PREPARE LOCAL <statement name> FROM <preparable statement> (ends an unterminated statement)
+SELECT 1
+-- <- meta.statement.select.sql
+-- ^^^^^ meta.statement.select.sql
+PREPARE LOCAL s FROM @q;
+-- <- meta.statement.prepare.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^^^^^^ meta.statement.prepare.sql
+--                     ^ - meta.statement
+-- ^^^^ keyword.other.verb.sql
+--      ^^^^^ storage.modifier.mysql
+
+-- PREPARE <statement name> (a statement named local)
+PREPARE local FROM 'x';
+-- <- meta.statement.prepare.sql - meta.string
+-- ^^^^^^^^^^^^^^^^ meta.statement.prepare.sql - meta.string
+--                 ^^^ meta.statement.prepare.sql meta.string.sql
+--                    ^ - meta.statement - meta.string
+--      ^^^^^ entity.name.function.statement.sql
+--            ^^^^ keyword.other.sql
 
 -- ----------------------------------------------------------------------------
 -- PURGE statements

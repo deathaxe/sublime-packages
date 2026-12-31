@@ -3165,6 +3165,22 @@ contexts:
     - meta_scope: meta.statement.do.sql
     - include: inside-expression-statement
 
+###[ DYNAMIC STATEMENTS ]######################################################
+
+  maybe-sql-statement-name:
+    # EXECUTE LOCAL <statement name> takes the name from a variable (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/prepared-statements/execute-statement
+    - meta_prepend: true
+    - match: \b(?i:local)\b(?!\s*(?:{{statement_terminator}}|(?i:using)\b))
+      scope: storage.modifier.mysql
+
+  prepare-target:
+    # PREPARE LOCAL <statement name> takes the name from a variable (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/prepared-statements/prepare-statement
+    - meta_prepend: true
+    - match: \b(?i:local)\b(?!\s*(?:{{statement_terminator}}|(?i:from)\b))
+      scope: storage.modifier.mysql
+
 ###[ FLUSH STATEMENTS ]########################################################
 
   mysql-flush-statement:
@@ -6820,7 +6836,7 @@ variables:
       \s+ {{line_name}} \s* {{statement_terminator}}
     | deny \s+ (?: all | alter | create | delete | drop | execute | insert
       | select | update ) \b
-    | execute \s+ (?: immediate \b | {{line_name}} \s+ using \b )
+    | execute \s+ (?: (?: immediate | local ) \b | {{line_name}} \s+ using \b )
     | fetch \s+ (?: (?: next \s+ )? from \s+ )? {{line_name}} \s+ into \b
     | flush \s+ (?: (?: local | no_write_to_binlog ) \s+ )? (?: binary | engine
       | error | general | hosts | logs | privileges | relay | slow | status
@@ -6831,7 +6847,7 @@ variables:
     | (?: install | uninstall ) \s+ (?: component | plugin | soname ) \b
     | kill \s+ (?: \d | connection \b | query \b )
     | load \s+ (?: data | index | xml ) \b
-    | prepare \s+ {{line_name}} \s+ from \b
+    | prepare \s+ (?: local \s+ )? {{line_name}} \s+ from \b
     | purge \s+ (?: binary | master ) \s+ logs \b
     | replace \s+ (?: (?: delayed | low_priority ) \s+ )? into \b
     | reset \s+ (?: binary | master | persist | replica | slave ) \b
