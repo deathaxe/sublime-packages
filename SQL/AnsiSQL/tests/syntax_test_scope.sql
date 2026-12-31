@@ -5345,6 +5345,74 @@ CREATE FUNCTION f (t TABLE WITH SET;
 --                              ^^^ keyword.other.sql
 --                                 ^ punctuation.terminator.statement.sql
 
+-- CREATE FUNCTION <name> ( <table parameter> ) RETURNS TABLE PRIVATE DATA
+--   ( <private parameter> ) DESCRIBE WITH <routine> START WITH <routine>
+--   FULFILL WITH <routine> FINISH WITH <routine>
+CREATE FUNCTION f (t TABLE) RETURNS TABLE PRIVATE DATA (d INT) DESCRIBE WITH PROCEDURE p START WITH SPECIFIC PROCEDURE q FULFILL WITH PROCEDURE r FINISH WITH PROCEDURE s;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                         ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                          ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                        ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.return-value - meta.function.parameters
+--                                                     ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                                                                                                                                                                       ^ - meta.statement - meta.function
+--                                        ^^^^^^^ keyword.other.sql
+--                                                ^^^^ keyword.other.sql
+--                                                      ^ variable.parameter.sql
+--                                                        ^^^ storage.type.sql
+--                                                             ^^^^^^^^ keyword.other.sql
+--                                                                      ^^^^ keyword.other.sql
+--                                                                           ^^^^^^^^^ keyword.other.noun.sql
+--                                                                                       ^^^^^ keyword.other.sql
+--                                                                                                  ^^^^^^^^ keyword.other.noun.sql
+--                                                                                                                       ^^^^^^^ keyword.other.sql
+--                                                                                                                               ^^^^ keyword.other.sql
+--                                                                                                                                                ^^^^^^ keyword.other.sql
+--                                                                                                                                                                       ^ punctuation.terminator.statement.sql
+
+-- CREATE FUNCTION <name> () RETURNS TABLE PRIVATE ( <private parameter> ) FULFILL WITH
+CREATE FUNCTION f () RETURNS TABLE PRIVATE (d INT) FULFILL WITH;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                  ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                   ^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                 ^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.return-value - meta.function.parameters
+--                                         ^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                                                ^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters
+--                                                             ^ - meta.statement - meta.function
+--                                 ^^^^^^^ keyword.other.sql
+--                                                 ^^^^^^^ keyword.other.sql
+--                                                         ^^^^ keyword.other.sql
+--                                                             ^ punctuation.terminator.statement.sql
+
+-- CREATE FUNCTION <name> ( <table parameter> ) RETURNS ONLY PASS THROUGH FULFILL WITH <routine>
+CREATE FUNCTION f (t TABLE) RETURNS ONLY PASS THROUGH FULFILL WITH PROCEDURE p;
+-- <- meta.statement.create.sql - meta.function
+--^^^^^ meta.statement.create.sql - meta.function
+--     ^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.identifier
+--              ^ meta.statement.create.sql meta.function.identifier.sql
+--               ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                ^^^^^^^^^ meta.statement.create.sql meta.function.parameters.sql meta.group.sql
+--                         ^ meta.statement.create.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                          ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.return-value.sql
+--                                                    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.function.sql - meta.function.return-value
+--                                                                            ^ - meta.statement - meta.function
+--                                  ^^^^ keyword.other.sql
+--                                       ^^^^ keyword.other.sql
+--                                            ^^^^^^^ keyword.other.sql
+--                                                    ^^^^^^^ keyword.other.sql
+--                                                                 ^^^^^^^^^ keyword.other.noun.sql
+--                                                                            ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE INDEX statements
 -- ----------------------------------------------------------------------------

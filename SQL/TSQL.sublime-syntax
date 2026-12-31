@@ -8504,6 +8504,51 @@ contexts:
     # see <create procedure statement>: FOR REPLICATION
     - include: tsql-for-replication-clauses
 
+  maybe-function-parameter-list:
+    # see <create procedure statement>: CREATE [ OR ALTER ] { PROC | PROCEDURE }
+    #   [ <schema name> . ] <procedure name> [ ; <numeric literal> ] [ <procedure parameter>
+    #   [ , ... ] ]
+    #   [ WITH <procedure option> [ , ... ] ] [ FOR REPLICATION ]
+    #   AS { [ BEGIN ] <statement> [ ; ] [ ... ] [ END ] }
+    # (parameters without parentheses)
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
+    - meta_prepend: true
+    - match: (;)\s*(\d+)
+      captures:
+        1: punctuation.separator.sequence.tsql
+        2: meta.number.integer.decimal.sql constant.numeric.value.sql
+    - match: (?=@)
+      set: tsql-maybe-unparenthesized-function-parameter-list
+
+  expect-parameter-name:
+    # <procedure parameter> ::= <parameter name> [ <database name> . ] <data type>
+    #   [ VARYING ] [ NULL ] [ = <default> ] [ OUT | OUTPUT | READONLY ]
+    # <default> ::= <literal> | NULL
+    # <function parameter> ::= <parameter name> [ AS ] [ <database name> . ] <data type>
+    #   [ NULL ] [ = <default> ] [ READONLY ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
+    - meta_prepend: true
+    - match: (@){{simple_identifier_begin}}
+      captures:
+        1: punctuation.definition.variable.tsql
+      set:
+        - maybe-assignment-as
+        - parameter-name-meta
+        - inside-unquoted-identifier-part
+
+  tsql-maybe-unparenthesized-function-parameter-list:
+    - clear_scopes: 1
+    - meta_scope: meta.function.parameters.sql
+    - include: comma-separators
+    - match: (?=@)
+      push:
+        - maybe-default-value
+        - maybe-type-modifier
+        - expect-type
+        - expect-parameter-name
+    - include: else-pop
+
   expect-returns-type:
     # <function return> ::= RETURNS <data type> | RETURNS TABLE
     #   | RETURNS <local variable> TABLE <table type definition>
@@ -8578,51 +8623,6 @@ contexts:
       scope: constant.language.tsql
       pop: 1
     - include: maybe-single-string
-
-  maybe-function-parameter-list:
-    # see <create procedure statement>: CREATE [ OR ALTER ] { PROC | PROCEDURE }
-    #   [ <schema name> . ] <procedure name> [ ; <numeric literal> ] [ <procedure parameter>
-    #   [ , ... ] ]
-    #   [ WITH <procedure option> [ , ... ] ] [ FOR REPLICATION ]
-    #   AS { [ BEGIN ] <statement> [ ; ] [ ... ] [ END ] }
-    # (parameters without parentheses)
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
-    - meta_prepend: true
-    - match: (;)\s*(\d+)
-      captures:
-        1: punctuation.separator.sequence.tsql
-        2: meta.number.integer.decimal.sql constant.numeric.value.sql
-    - match: (?=@)
-      set: tsql-maybe-unparenthesized-function-parameter-list
-
-  expect-parameter-name:
-    # <procedure parameter> ::= <parameter name> [ <database name> . ] <data type>
-    #   [ VARYING ] [ NULL ] [ = <default> ] [ OUT | OUTPUT | READONLY ]
-    # <default> ::= <literal> | NULL
-    # <function parameter> ::= <parameter name> [ AS ] [ <database name> . ] <data type>
-    #   [ NULL ] [ = <default> ] [ READONLY ]
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
-    # https://learn.microsoft.com/en-us/sql/t-sql/statements/create-function-transact-sql
-    - meta_prepend: true
-    - match: (@){{simple_identifier_begin}}
-      captures:
-        1: punctuation.definition.variable.tsql
-      set:
-        - maybe-assignment-as
-        - parameter-name-meta
-        - inside-unquoted-identifier-part
-
-  tsql-maybe-unparenthesized-function-parameter-list:
-    - clear_scopes: 1
-    - meta_scope: meta.function.parameters.sql
-    - include: comma-separators
-    - match: (?=@)
-      push:
-        - maybe-default-value
-        - maybe-type-modifier
-        - expect-type
-        - expect-parameter-name
-    - include: else-pop
 
 ###[ GRAPH PATTERN EXPRESSIONS ]###############################################
 

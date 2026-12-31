@@ -7067,6 +7067,102 @@ contexts:
       set: maybe-security-value
     - include: else-pop
 
+  maybe-function-parameter-list:
+    # <SQL parameter declaration list> ::=
+    #   ( [ <SQL parameter declaration> [ { , <SQL parameter declaration> }... ] ] )
+    # <SQL parameter declaration> ::= [ <parameter mode> ] [ <parameter name> ]
+    #   <parameter type> [ RESULT ] [ DEFAULT <parameter default> ]
+    # <parameter default> ::= <expression>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration-list
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-function-parameter-list
+    - include: else-pop
+
+  inside-function-parameter-list:
+    - clear_scopes: 1
+    - meta_include_prototype: false
+    - meta_scope: meta.function.parameters.sql meta.group.sql
+    - include: comments
+    - include: group-end
+    - include: pop-before-statement-end
+    - include: comma-separators
+    # see <SQL parameter declaration>
+    # <parameter type> ::= <data type> [ <locator indication> ]
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-type
+    - include: reserved-words
+    - match: '{{declaration_begin}}'
+      push:
+        - maybe-default-value
+        - maybe-result-keyword
+        - maybe-locator-indication
+        - maybe-type-modifier
+        - expect-type
+        - expect-parameter-name
+        - maybe-parameter-modifier
+
+  expect-parameter-name:
+    # <parameter name> ::= <identifier>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-name
+    - meta_include_prototype: false
+    - include: comments
+    - include: never-function-name
+    - match: (?=\S)
+      set:
+        - variable-parameter
+        - single-identifier
+
+  parameter-name-meta:
+    # used by Cassandra, PostgreSQL and T-SQL
+    - meta_include_prototype: false
+    - meta_scope: variable.parameter.sql
+    - include: maybe-further-identifier
+
+  unnamed-parameters:
+    # used by ANSI SQL and PostgreSQL
+    # (the <parameter name> is optional: a name is followed by its data type on the same line,
+    # else the first word belongs to the data type)
+    - include: comments
+    - match: (?!{{named_parameter}})(?=\S)
+      pop: 1
+
+  variable-parameter:
+    - meta_include_prototype: false
+    - meta_content_scope: variable.parameter.sql
+    - include: maybe-further-identifier
+
+  maybe-locator-indication:
+    # <locator indication> ::= AS LOCATOR
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#locator-indication
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      set: maybe-locator-keyword
+    - include: else-pop
+
+  maybe-locator-keyword:
+    - match: \b(?i:locator)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-parameter-modifier:
+    # <parameter mode> ::= IN | OUT | INOUT
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-mode
+    - meta_include_prototype: false
+    - include: comments
+    - match: \b{{parameter_modes}}\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
+  maybe-result-keyword:
+    - match: \b(?i:result)\b
+      scope: storage.modifier.sql
+      pop: 1
+    - include: else-pop
+
   maybe-null-call-keyword:
     # see <null-call clause>: ... NULL INPUT
     - include: null-constants
@@ -7251,102 +7347,6 @@ contexts:
     - meta_include_prototype: false
     - meta_scope: meta.function.sql
     - include: immediately-pop
-
-  maybe-function-parameter-list:
-    # <SQL parameter declaration list> ::=
-    #   ( [ <SQL parameter declaration> [ { , <SQL parameter declaration> }... ] ] )
-    # <SQL parameter declaration> ::= [ <parameter mode> ] [ <parameter name> ]
-    #   <parameter type> [ RESULT ] [ DEFAULT <parameter default> ]
-    # <parameter default> ::= <expression>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration-list
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
-    - match: \(
-      scope: punctuation.section.group.begin.sql
-      set: inside-function-parameter-list
-    - include: else-pop
-
-  inside-function-parameter-list:
-    - clear_scopes: 1
-    - meta_include_prototype: false
-    - meta_scope: meta.function.parameters.sql meta.group.sql
-    - include: comments
-    - include: group-end
-    - include: pop-before-statement-end
-    - include: comma-separators
-    # see <SQL parameter declaration>
-    # <parameter type> ::= <data type> [ <locator indication> ]
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-declaration
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-type
-    - include: reserved-words
-    - match: '{{declaration_begin}}'
-      push:
-        - maybe-default-value
-        - maybe-result-keyword
-        - maybe-locator-indication
-        - maybe-type-modifier
-        - expect-type
-        - expect-parameter-name
-        - maybe-parameter-modifier
-
-  expect-parameter-name:
-    # <parameter name> ::= <identifier>
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#SQL-parameter-name
-    - meta_include_prototype: false
-    - include: comments
-    - include: never-function-name
-    - match: (?=\S)
-      set:
-        - variable-parameter
-        - single-identifier
-
-  parameter-name-meta:
-    # used by Cassandra, PostgreSQL and T-SQL
-    - meta_include_prototype: false
-    - meta_scope: variable.parameter.sql
-    - include: maybe-further-identifier
-
-  unnamed-parameters:
-    # used by ANSI SQL and PostgreSQL
-    # (the <parameter name> is optional: a name is followed by its data type on the same line,
-    # else the first word belongs to the data type)
-    - include: comments
-    - match: (?!{{named_parameter}})(?=\S)
-      pop: 1
-
-  variable-parameter:
-    - meta_include_prototype: false
-    - meta_content_scope: variable.parameter.sql
-    - include: maybe-further-identifier
-
-  maybe-locator-indication:
-    # <locator indication> ::= AS LOCATOR
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#locator-indication
-    - match: \b(?i:as)\b
-      scope: keyword.operator.assignment.as.sql
-      set: maybe-locator-keyword
-    - include: else-pop
-
-  maybe-locator-keyword:
-    - match: \b(?i:locator)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-parameter-modifier:
-    # <parameter mode> ::= IN | OUT | INOUT
-    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#parameter-mode
-    - meta_include_prototype: false
-    - include: comments
-    - match: \b{{parameter_modes}}\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
-
-  maybe-result-keyword:
-    - match: \b(?i:result)\b
-      scope: storage.modifier.sql
-      pop: 1
-    - include: else-pop
 
 ###[ GRAPH PATTERN EXPRESSIONS ]###############################################
 

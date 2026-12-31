@@ -1121,6 +1121,25 @@ contexts:
 
 ###[ FUNCTION DEFINITION EXPRESSIONS ]#########################################
 
+  routine-characteristics:
+    - meta_prepend: true
+    # <polymorphic table function body> ::= [ <PTF private parameters> ]
+    #   [ DESCRIBE WITH <specific routine designator> ]
+    #   [ START WITH <specific routine designator> ] FULFILL WITH <specific routine designator>
+    #   [ FINISH WITH <specific routine designator> ]
+    # <PTF private parameters> ::= PRIVATE [ DATA ] ( [ <SQL parameter declaration> [ , ... ] ] )
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#polymorphic-table-function-body
+    - match: \b(?i:(private)(?:\s+(data))?)\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      push: maybe-function-parameter-list
+    - match: \b(?i:(describe|finish|fulfill|start)\s+(with))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      push: inside-cast-with-clause
+
   inside-function-parameter-list:
     - meta_prepend: true
     # <generic table parameter type> ::= TABLE [ <pass through option> ]
@@ -1145,6 +1164,17 @@ contexts:
     - match: \b(?i:empty|keep|no|on|pass|prune|row|semantics|set|through|with)\b
       scope: keyword.other.sql
     - include: else-pop
+
+  expect-returns-type:
+    - meta_prepend: true
+    # <returns type> ::= ONLY PASS THROUGH (of polymorphic table functions)
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#returns-clause
+    - match: \b(?i:(only)\s+(pass)\s+(through))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+        3: keyword.other.sql
+      pop: 1
 
 ###[ GROUPS EXPRESSIONS ]######################################################
 
