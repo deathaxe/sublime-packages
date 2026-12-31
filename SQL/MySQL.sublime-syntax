@@ -6995,6 +6995,11 @@ variables:
     | order | outer | returning | right | union | where | window )
   conditional_keywords: |-
     (?xi: else(?:if)? | if | then )
+  # the language of the base one, ordered to compile to a far smaller automaton
+  # with MySQL's identifiers (the line statement heads hold it several times)
+  line_name: |-
+    (?xi: (?! (?: asc | desc )\b ) {{identifier_part_for_lookahead}}
+      (?: \s* \. \s* {{identifier_part_for_lookahead}} )* )
   line_statement_begin: |-
     (?xi: (?: analyze | optimize | repair ) \s+
       (?: (?: local | no_write_to_binlog ) \s+ )? tables? \b
