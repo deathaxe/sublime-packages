@@ -7575,6 +7575,9 @@ contexts:
       scope: keyword.other.sql
       push: maybe-other-name
     - include: pop-before-statement-end
+    # see <execute statement>: <variable name> [ OUT | OUTPUT ] (OUTPUT: <output clause>)
+    - match: \b(?i:out)\b
+      scope: storage.modifier.output.tsql
     # see <execute statement>: <parameter name> = <expression>
     - include: assignment-operators
     - include: expressions
@@ -7646,6 +7649,9 @@ contexts:
   tsql-maybe-execute-as-context-keyword:
     - match: \b(?i:login|user)\b
       scope: keyword.other.noun.sql
+      pop: 1
+    - match: \b(?i:caller)\b
+      scope: constant.language.tsql
       pop: 1
     - include: else-pop
 

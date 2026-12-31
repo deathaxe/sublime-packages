@@ -25418,6 +25418,27 @@ EXECUTE AS LOGIN = 'l' WITH NO REVERT;
 --                                   ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- EXECUTE statements
+-- ----------------------------------------------------------------------------
+
+-- EXEC <procedure name> <parameter> OUT [ , ... ]
+EXEC p @a OUT, @b = @c out;
+-- <- meta.statement.execute.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--                        ^ - meta.statement
+--        ^^^ storage.modifier.output.tsql
+--                     ^^^ storage.modifier.output.tsql
+--                        ^ punctuation.terminator.statement.sql
+
+-- EXECUTE AS CALLER [ WITH ... ]
+EXECUTE AS CALLER;
+-- <- meta.statement.execute.sql
+--^^^^^^^^^^^^^^^ meta.statement.execute.sql
+--               ^ - meta.statement
+--         ^^^^^^ constant.language.tsql
+--               ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- FETCH statements
 -- ----------------------------------------------------------------------------
 
