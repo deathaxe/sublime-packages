@@ -10367,7 +10367,7 @@ variables:
 ###[ RESERVED WORDS AND STATEMENT ENDS ]#######################################
 
   additional_clause_begin: |-
-    (?xi: for | option | when | with )
+    (?xi: for | option | when | with | {{qualify_clause_keyword}} )
   # statements are rarely terminated in T-SQL scripts
   additional_insert_statement_end: (?i:set)
   additional_select_statement_end: |-
@@ -10387,6 +10387,9 @@ variables:
     | raiserror | readtext | reconfigure | restore | return | revert | save
     | setuser | shutdown | throw | updatetext | use | waitfor | while
     | writetext )
+  # (base: HAVING, WHERE; QUALIFY of <select qualify clause>)
+  filter_keywords: |-
+    (?xi: having | {{qualify_clause_keyword}} | where )
   # (base without LIMIT, NATURAL and RETURNING: they are names)
   clause_begin: |-
     (?xi: cross | except | fetch | from | full | group | having | inner
@@ -10436,6 +10439,11 @@ variables:
   parameter_modifiers: |-
     (?xi: out(?:put)? | readonly | varying )
   # (APPEND: <create trigger statement> WITH APPEND)
+  # QUALIFY is no reserved word: a clause if a condition follows it
+  qualify_clause_keyword: |-
+    (?xi: qualify (?! \s* (?: $ | [,;.)=] | (?: cross | except | for | from
+    | full | group | having | inner | intersect | join | left | on | option
+    | order | outer | right | union | where | window ) \b ) ) )
   routine_options: |-
     (?xi: append | encryption | native_compilation | recompile | schemabinding
     | view_metadata )

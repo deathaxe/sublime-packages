@@ -38787,6 +38787,36 @@ BEGIN (SELECT 1) OPTION (MAXDOP 1) END;
 --               ^^^^^^ keyword.other.sql
 --                       ^^^^^^ variable.parameter.sql
 
+-- SELECT <select list> FROM <table source> QUALIFY <search condition> [ ORDER BY ... ]
+SELECT a FROM t QUALIFY ROW_NUMBER() OVER (ORDER BY a) = 1;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--                      ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                                ^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                  ^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                        ^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql
+--                                                    ^^^^ meta.statement.select.sql - meta.group
+--                                                        ^ - meta.statement
+--              ^^^^^^^ keyword.other.sql
+--                                                        ^ punctuation.terminator.statement.sql
+
+-- SELECT ... (a table and a column alias named qualify)
+SELECT a qualify FROM t qualify WHERE a > 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                         ^ - meta.statement
+--       ^^^^^^^ meta.column-name.sql
+--                      ^^^^^^^ meta.table-name.sql
+--                              ^^^^^ keyword.other.sql
+
+-- SELECT ... FROM <table name> [ AS ] qualify GROUP BY ... (a table alias named qualify)
+SELECT a FROM t qualify GROUP BY a;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                ^ - meta.statement
+--              ^^^^^^^ meta.table-name.sql
+--                      ^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
