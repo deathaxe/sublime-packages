@@ -16179,6 +16179,89 @@ SELECT * FROM UNNEST(ARRAY[1, 2]) WITH ORDINALITY AS x (v, n);
 --                                                          ^ punctuation.section.group.end.sql
 --                                                           ^ punctuation.terminator.statement.sql
 
+-- <data change delta table> ::= FINAL TABLE ( <insert statement> ) AS <correlation name>
+SELECT * FROM FINAL TABLE (INSERT INTO t (a) VALUES (1)) AS x;
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                        ^ meta.statement.select.sql meta.group.sql - meta.statement.insert
+--                         ^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.insert.sql
+--                                       ^^^ meta.statement.select.sql meta.group.sql meta.statement.insert.sql meta.group.sql
+--                                          ^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.insert.sql
+--                                                  ^^^ meta.statement.select.sql meta.group.sql meta.statement.insert.sql meta.group.sql
+--                                                     ^ meta.statement.select.sql meta.group.sql - meta.statement.insert
+--                                                      ^^^^^ meta.statement.select.sql - meta.group
+--                                                           ^ - meta.statement
+--            ^^^^^ keyword.other.sql
+--                  ^^^^^ keyword.other.sql
+--                         ^^^^^^ keyword.other.verb.sql
+--                                     ^ meta.table-name.sql
+--                                                       ^^ keyword.operator.assignment.as.sql
+--                                                          ^ meta.table-name.sql
+
+-- <data change delta table> ::= { OLD | NEW } TABLE ( { <delete statement: searched>
+--   | <update statement: searched> } ) <correlation name>
+SELECT * FROM OLD TABLE (DELETE FROM t WHERE a = 1) d, NEW TABLE (UPDATE t SET a = 1) u, v;
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                      ^ meta.statement.select.sql meta.group.sql - meta.statement.delete
+--                       ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.delete.sql
+--                                                ^ meta.statement.select.sql meta.group.sql - meta.statement.delete
+--                                                 ^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                                                               ^ meta.statement.select.sql meta.group.sql - meta.statement.update
+--                                                                ^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.update.sql
+--                                                                                  ^ meta.statement.select.sql meta.group.sql - meta.statement.update
+--                                                                                   ^^^^^ meta.statement.select.sql - meta.group
+--                                                                                        ^ - meta.statement
+--            ^^^ keyword.other.sql
+--                       ^^^^^^ keyword.other.verb.sql
+--                                                  ^ meta.table-name.sql
+--                                                     ^^^ keyword.other.sql
+--                                                                ^^^^^^ keyword.other.verb.sql
+--                                                                                    ^ meta.table-name.sql
+--                                                                                       ^ meta.table-name.sql
+
+-- <data change delta table> ::= FINAL TABLE ( <merge statement> ) <correlation name>
+SELECT * FROM FINAL TABLE (MERGE INTO t USING s ON t.a = s.a WHEN MATCHED THEN DELETE) m, v;
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                        ^ meta.statement.select.sql meta.group.sql - meta.statement.merge
+--                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.group.sql meta.statement.merge.sql
+--                                                                                   ^ meta.statement.select.sql meta.group.sql - meta.statement.merge
+--                                                                                    ^^^^^ meta.statement.select.sql - meta.group
+--                                                                                         ^ - meta.statement
+--            ^^^^^ keyword.other.sql
+--                         ^^^^^ keyword.other.verb.sql
+--                                                                                     ^ meta.table-name.sql
+--                                                                                        ^ meta.table-name.sql
+
+-- <data change delta table> ::= FINAL TABLE <unfinished>
+SELECT * FROM FINAL TABLE;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                       ^ - meta.statement
+--                  ^^^^^ keyword.other.sql
+--                       ^ punctuation.terminator.statement.sql
+
+-- <data change delta table> ::= FINAL TABLE <unfinished> <select statement>
+SELECT * FROM FINAL TABLE (
+-- <- meta.statement.select.sql - meta.group
+--^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.group
+--                        ^ meta.statement.select.sql meta.group.sql
+--                        ^ punctuation.section.group.begin.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+--^^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+
+-- <table name> : FINAL is a name
+SELECT * FROM final WHERE a = 1;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                             ^ - meta.statement
+--            ^^^^^ meta.table-name.sql
+--                  ^^^^^ keyword.other.sql
+
 -- SELECT <select list> FROM <table name> GROUP BY <grouping sets specification> ,
 --   <rollup list> , <cube list>
 SELECT a, b, SUM(c) FROM t GROUP BY GROUPING SETS ((a), (b), ()), ROLLUP (a, b), CUBE (a);

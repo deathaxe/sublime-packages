@@ -1133,6 +1133,41 @@ contexts:
     - meta_prepend: true
     - include: join-clauses
 
+  maybe-table-reference:
+    # <data change delta table> ::= { FINAL | NEW | OLD } TABLE ( <data change statement> )
+    # <data change statement> ::= <delete statement> | <insert statement>
+    #   | <merge statement> | <update statement>
+    # https://jakewheat.github.io/sql-overview/sql-2016-foundation-grammar.html#data-change-delta-table
+    - meta_prepend: true
+    - match: \b(?i:(final|new|old)\s+(table))\b
+      captures:
+        1: keyword.other.sql
+        2: keyword.other.sql
+      set:
+        - maybe-table-alias
+        - maybe-data-change-group
+
+  maybe-data-change-group:
+    - match: \(
+      scope: punctuation.section.group.begin.sql
+      set: inside-data-change-group
+    - include: else-pop
+
+  inside-data-change-group:
+    - meta_scope: meta.group.sql
+    - include: group-end
+    # (statements replace their context)
+    - match: (?=\b(?i:delete|insert|merge|update)\b)
+      push: maybe-data-change-statement
+    - include: pop-before-statement-end
+
+  maybe-data-change-statement:
+    - include: delete-statement
+    - include: insert-statement
+    - include: merge-statement
+    - include: update-statement
+    - include: else-pop
+
   table-function-call:
     - meta_prepend: true
     - include: json-table-function
