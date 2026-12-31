@@ -9230,6 +9230,16 @@ BACKUP SYMMETRIC KEY k TO FILE = 'f' ENCRYPTION BY PASSWORD = 'p';
 --                     ^^ keyword.other.sql
 --                                   ^^^^^^^^^^ keyword.other.tsql
 
+-- BACKUP SERVER TO <backup device> ;
+BACKUP SERVER TO DISK = 'x';
+-- <- meta.statement.backup.sql - meta.string
+--^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql - meta.string
+--                      ^^^ meta.statement.backup.sql meta.string.sql
+--                         ^ - meta.statement - meta.string
+--     ^^^^^^ keyword.other.noun.sql
+--               ^^^^ variable.parameter.sql
+--                         ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- BEGIN statements
 -- ----------------------------------------------------------------------------

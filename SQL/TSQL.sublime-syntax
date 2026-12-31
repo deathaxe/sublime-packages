@@ -7289,7 +7289,9 @@ contexts:
     - include: tsql-certificate-or-key
     - match: \b(?i:master|service)\b
       scope: keyword.other.noun.sql
-    - match: \b(?i:key)\b
+    # <backup server statement> ::= BACKUP SERVER TO <backup device> [ , ... ]
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/backup-transact-sql
+    - match: \b(?i:key|server)\b
       scope: keyword.other.noun.sql
       pop: 1
     - include: else-pop
