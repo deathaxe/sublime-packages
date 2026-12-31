@@ -5791,7 +5791,10 @@ contexts:
     # <alter database statement> ::= ALTER DATABASE { <database name> | CURRENT }
     #   { MODIFY NAME = <database name> | COLLATE <collation name>
     #   | <add or modify files> | <add or modify filegroups>
-    #   | SET <option> [ , ... ] [ WITH <termination> ] }
+    #   | SET <option> [ , ... ] [ WITH <termination> ]
+    #   | { ADD | REMOVE } SECONDARY ON SERVER <server name> [ WITH ( <option> [ , ... ] ) ]
+    #   | MODIFY ( <edition options> ) [ WITH MANUAL_CUTOVER ]
+    #   | FAILOVER | FORCE_FAILOVER_ALLOW_DATA_LOSS | PERFORM_CUTOVER }
     # (DATABASE and SCHEMA share the tree: SCHEMA accepts the DATABASE actions)
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql
     - meta_prepend: true
@@ -5807,6 +5810,8 @@ contexts:
     - match: \b(?i:remove)\b
       scope: keyword.other.verb.sql
       push: tsql-inside-alter-database-remove-action
+    - match: \b(?i:failover|force_failover_allow_data_loss|perform_cutover)\b
+      scope: keyword.other.verb.sql
     - include: collate-clauses
     # (SET ends the statement: its options end before the next statement, e.g. SET NOCOUNT ON)
     - match: \b(?i:set)\b
@@ -5828,6 +5833,9 @@ contexts:
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
     - match: \b(?i:file|log)\b
       scope: keyword.other.noun.sql
+    - match: \b(?i:secondary)\b
+      scope: keyword.other.noun.sql
+      push: tsql-maybe-alter-database-on-server
     - include: tsql-filegroup-clauses
     - include: tsql-filegroup-contains-clauses
     - include: tsql-to-keywords
@@ -5838,6 +5846,8 @@ contexts:
   tsql-inside-alter-database-modify-action:
     # <alter database modify action> ::= MODIFY NAME = <database name> | MODIFY FILE <filespec>
     #   | MODIFY FILEGROUP <filegroup name> <modify filegroup option>
+    #   | MODIFY ( <edition options> ) [ WITH MANUAL_CUTOVER ]
+    # <edition options> ::= <option> [ , ... ]
     # see <alter database statement>, <add or modify files>, <add or modify filegroups>
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-file-and-filegroup-options
@@ -5854,6 +5864,10 @@ contexts:
       set:
         - tsql-modify-filegroup-option-list
         - tsql-expect-filegroup-name
+    - include: tsql-option-groups
+    - match: \b(?i:with)\b
+      scope: keyword.other.sql
+      set: tsql-inside-alter-database-with-clause
     - include: else-pop
 
   tsql-modify-filegroup-option-list:
@@ -5879,6 +5893,18 @@ contexts:
     - match: \b(?i:filegroup)\b
       scope: keyword.other.noun.sql
       set: tsql-expect-filegroup-name
+    - match: \b(?i:secondary)\b
+      scope: keyword.other.noun.sql
+      push: tsql-maybe-alter-database-on-server
+    - include: else-pop
+
+  tsql-maybe-alter-database-on-server:
+    # see <alter database statement>: ON SERVER <server name>
+    - match: \b(?i:on)\b
+      scope: keyword.other.sql
+    - match: \b(?i:server)\b
+      scope: keyword.other.noun.sql
+      set: maybe-other-name
     - include: else-pop
 
   tsql-maybe-alter-database-with-clause:
@@ -5891,7 +5917,7 @@ contexts:
     # <alter database with clause> ::= WITH <termination>
     # <termination> ::= ROLLBACK AFTER <numeric literal> [ SECONDS ] | ROLLBACK IMMEDIATE | NO_WAIT
     # https://learn.microsoft.com/en-us/sql/t-sql/statements/alter-database-transact-sql-set-options
-    - match: \b(?i:after|immediate|no_wait|rollback)\b
+    - match: \b(?i:after|immediate|manual_cutover|no_wait|rollback)\b
       scope: storage.modifier.tsql
     - match: \b(?i:seconds)\b
       scope: keyword.other.unit.sql

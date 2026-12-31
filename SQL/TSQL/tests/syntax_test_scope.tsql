@@ -2433,6 +2433,76 @@ ALTER DATABASE d SET CHANGE_TRACKING = ON (CHANGE_RETENTION = 12 HOURS);
 --                                                            ^^ constant.numeric.value.sql
 --                                                               ^^^^^ keyword.other.unit.sql
 
+-- ALTER DATABASE <database name> ADD SECONDARY ON SERVER <server name>
+--   [ WITH ( <option> [ , ... ] ) ]
+ALTER DATABASE d ADD SECONDARY ON SERVER s WITH (ALLOW_CONNECTIONS = ALL);
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                                                       ^ - meta.statement - meta.schema
+--                   ^^^^^^^^^ keyword.other.noun.sql
+--                             ^^ keyword.other.sql
+--                                ^^^^^^ keyword.other.noun.sql
+--                                       ^ meta.other-name.sql
+--                                               ^^^^^^^^^^^^^^^^^ variable.parameter.sql
+--                                                                       ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> REMOVE SECONDARY ON SERVER <server name>
+ALTER DATABASE d REMOVE SECONDARY ON SERVER s;
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                           ^ - meta.statement - meta.schema
+--                      ^^^^^^^^^ keyword.other.noun.sql
+--                                   ^^^^^^ keyword.other.noun.sql
+
+-- ALTER DATABASE <database name> { FAILOVER | FORCE_FAILOVER_ALLOW_DATA_LOSS
+--   | PERFORM_CUTOVER }
+ALTER DATABASE d FAILOVER;
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                       ^ - meta.statement - meta.schema
+--               ^^^^^^^^ keyword.other.verb.sql
+--                       ^ punctuation.terminator.statement.sql
+ALTER DATABASE d FORCE_FAILOVER_ALLOW_DATA_LOSS;
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                                             ^ - meta.statement - meta.schema
+--               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ keyword.other.verb.sql
+ALTER DATABASE d PERFORM_CUTOVER;
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                              ^ - meta.statement - meta.schema
+--               ^^^^^^^^^^^^^^^ keyword.other.verb.sql
+
+-- ALTER DATABASE <database name> MODIFY ( <edition options> ) [ WITH MANUAL_CUTOVER ]
+ALTER DATABASE d MODIFY (MAXSIZE = 500 MB, SERVICE_OBJECTIVE = ELASTIC_POOL (name = p)) WITH MANUAL_CUTOVER;
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql - meta.function-call.identifier
+--                                                             ^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql meta.function-call.identifier.sql - meta.function-call.arguments
+--                                                                          ^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql meta.group.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                                                                                    ^ meta.statement.alter.sql meta.schema.sql meta.group.sql - meta.function-call.arguments
+--                                                                                     ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql - meta.group
+--                                                                                                         ^ - meta.statement - meta.schema
+--                       ^^^^^^^ variable.parameter.sql
+--                                                                                      ^^^^ keyword.other.sql
+--                                                                                           ^^^^^^^^^^^^^^ storage.modifier.tsql
+--                                                                                                         ^ punctuation.terminator.statement.sql
+
+-- ALTER DATABASE <database name> ADD SECONDARY (incomplete)
+ALTER DATABASE d ADD SECONDARY;
+-- <- meta.statement.alter.sql - meta.schema
+--^^^^ meta.statement.alter.sql - meta.schema
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.schema.sql
+--                            ^ - meta.statement - meta.schema
+--                   ^^^^^^^^^ keyword.other.noun.sql
+--                            ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER DATABASE AUDIT SPECIFICATION statements
 -- ----------------------------------------------------------------------------
