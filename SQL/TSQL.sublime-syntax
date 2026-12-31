@@ -24,6 +24,7 @@ contexts:
     - include: tsql-administration-statement
     - include: tsql-backup-statement
     - include: tsql-add-statement
+    - include: tsql-rename-statement
     - include: tsql-explain-statement
     - include: tsql-deny-statement
     - include: tsql-execute-statement
@@ -7839,6 +7840,48 @@ contexts:
     - include: pop-before-statement-end
     - include: expressions
 
+  tsql-rename-statement:
+    # <rename statement> ::= RENAME { OBJECT [ :: ] <table name> | DATABASE [ :: ] <database name> }
+    #   TO <new name>
+    # <new name> ::= <identifier>
+    # https://learn.microsoft.com/en-us/sql/t-sql/statements/rename-transact-sql
+    - match: \b(?i:(rename)\s+(object))\b
+      captures:
+        1: keyword.other.verb.sql
+        2: keyword.other.noun.sql
+      set:
+        - tsql-rename-meta
+        - tsql-inside-rename-statement
+        - expect-table-name
+        - tsql-maybe-double-colon
+    - match: \b(?i:(rename)\s+(database))\b
+      captures:
+        1: keyword.other.verb.sql
+        2: keyword.other.noun.sql
+      set:
+        - tsql-rename-meta
+        - tsql-inside-rename-statement
+        - expect-database-name
+        - tsql-maybe-double-colon
+
+  tsql-inside-rename-statement:
+    # see <rename statement>: TO <new name>
+    - match: \b(?i:to)\b
+      scope: keyword.other.sql
+      set: maybe-other-name
+    - include: else-pop
+
+  tsql-maybe-double-colon:
+    - match: '::'
+      scope: punctuation.accessor.double-colon.tsql
+      pop: 1
+    - include: else-pop
+
+  tsql-rename-meta:
+    - meta_include_prototype: false
+    - meta_scope: meta.statement.rename.sql
+    - include: immediately-pop
+
 ###[ RAISERROR STATEMENTS ]####################################################
 
   tsql-raiserror-statement:
@@ -10449,7 +10492,7 @@ variables:
     (?xi: deallocate \s+ (?: global \s+ )? @?{{line_name}} \s*
       {{statement_terminator}}
     | (?: get | move ) \s+ conversation \b | receive \s+ top \b
-    | send \s+ on \s+ conversation \b )
+    | rename \s+ (?: database | object ) \b | send \s+ on \s+ conversation \b )
   # words which are no names (the reserved keywords)
   never_names: |-
     (?xi: add | all | alter | and | any | as | asc | authorization | backup

@@ -31417,6 +31417,73 @@ SELECT 1;
 --      ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- RENAME statements
+-- ----------------------------------------------------------------------------
+
+-- RENAME OBJECT [ :: ] <table name> TO <new table name>
+RENAME OBJECT::s.t TO u;
+-- <- meta.statement.rename.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.rename.sql
+--                     ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^ keyword.other.noun.sql
+--           ^^ punctuation.accessor.double-colon.tsql
+--               ^ meta.table-name.sql
+--                 ^^ keyword.other.sql
+--                    ^ meta.other-name.sql
+--                     ^ punctuation.terminator.statement.sql
+
+-- RENAME DATABASE [ :: ] <database name> TO <new database name>
+RENAME DATABASE d TO e;
+-- <- meta.statement.rename.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^ meta.statement.rename.sql
+--                    ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--     ^^^^^^^^ keyword.other.noun.sql
+--              ^ meta.database-name.sql
+--                   ^ meta.other-name.sql
+--                    ^ punctuation.terminator.statement.sql
+
+-- RENAME OBJECT (ends an unterminated statement)
+SELECT a FROM t
+RENAME OBJECT t TO;
+-- <- meta.statement.rename.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^ meta.statement.rename.sql
+--                ^ - meta.statement
+--^^^^ keyword.other.verb.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- rename is no reserved word: a column name elsewhere
+SELECT rename FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                  ^ - meta.statement
+--     ^^^^^^ meta.column-name.sql
+
+-- RENAME DATABASE :: <database name> TO <new database name>
+RENAME DATABASE::d TO e;
+-- <- meta.statement.rename.sql
+--^^^^^^^^^^^^^^^^^^^^^ meta.statement.rename.sql
+--                     ^ - meta.statement
+--             ^^ punctuation.accessor.double-colon.tsql
+--               ^ meta.database-name.sql
+
+-- RENAME OBJECT <table name> (incomplete)
+RENAME OBJECT t;
+-- <- meta.statement.rename.sql
+--^^^^^^^^^^^^^ meta.statement.rename.sql
+--             ^ - meta.statement
+--            ^ meta.table-name.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- RENAME (a comment behind the statement)
+
+-- RENAME (a comment behind the statement)
+RENAME OBJECT t TO u/* c */;
+--                  ^^^^^^^ - meta.statement
+--                 ^ meta.other-name.sql
+
+-- ----------------------------------------------------------------------------
 -- RESTORE statements
 -- ----------------------------------------------------------------------------
 
