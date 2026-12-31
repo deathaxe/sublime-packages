@@ -10111,6 +10111,10 @@ variables:
   # (TOP, OFFSET … FETCH)
   limit_keywords: (?!x)x
   only_keywords: (?!x)x
+  # (also OPTION, see maybe-query-tail)
+  query_tail_begin: |-
+    (?xi: except | fetch | for \s+ {{locking_clause_keywords}} | intersect
+    | limit | offset | option | order | union )
   # words of multi-word option names followed by further name words
   option_name_heads: |-
     (?xi: active | affinity | buffer | cluster | diagnostics | failover | for

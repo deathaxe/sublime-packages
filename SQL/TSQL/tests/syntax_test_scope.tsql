@@ -38233,6 +38233,20 @@ SELECT * FROM only WHERE a = 1;
 --         ^^^^^^ keyword.other.sql
 --                 ^^^^^^^^^ storage.modifier.tsql
 
+-- BEGIN ( <query expression> ) OPTION ( <query hint> ) END
+BEGIN (SELECT 1) OPTION (MAXDOP 1) END;
+-- <- meta.block.sql - meta.statement - meta.group
+--^^^^ meta.block.sql - meta.statement - meta.group
+--    ^ meta.block.sql meta.group.sql - meta.statement
+--     ^^^^^^^^ meta.block.sql meta.group.sql meta.statement.select.sql
+--             ^ meta.block.sql meta.group.sql - meta.statement
+--              ^^^^^^^^ meta.block.sql - meta.statement - meta.group
+--                      ^^^^^^^^^^ meta.block.sql meta.group.sql - meta.statement
+--                                ^^^^ meta.block.sql - meta.statement - meta.group
+--                                    ^ - meta.statement - meta.block
+--               ^^^^^^ keyword.other.sql
+--                       ^^^^^^ variable.parameter.sql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------
