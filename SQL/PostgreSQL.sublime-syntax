@@ -3065,9 +3065,7 @@ contexts:
     # <compression method>, <attribute option> ::= <identifier>
     # https://www.postgresql.org/docs/current/sql-altertable.html
     - meta_prepend: true
-    - match: \b(?i:type)\b
-      scope: keyword.other.sql
-      push: expect-type
+    - include: alter-column-type-clauses
     - match: \b(?i:using)\b
       scope: keyword.other.sql
       push: conditional-expression

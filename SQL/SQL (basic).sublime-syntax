@@ -2127,6 +2127,13 @@ contexts:
     - include: pop-before-reserved-word
     - include: expressions-except-column-names
 
+  alter-column-type-clauses:
+    # used by PostgreSQL and Cassandra
+    # TYPE <data type> (vendor extension, not ISO)
+    - match: \b(?i:type)\b
+      scope: keyword.other.sql
+      push: expect-type
+
   inside-alter-column-action:
     # <set column default clause> ::= SET <default clause>
     # <drop column default clause> ::= DROP DEFAULT

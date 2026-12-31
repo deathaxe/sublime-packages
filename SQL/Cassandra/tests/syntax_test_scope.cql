@@ -837,6 +837,27 @@ ALTER TABLE t DROP IF EXISTS (a, b);
 --                                ^ punctuation.section.group.end.sql
 --                                 ^ punctuation.terminator.statement.sql
 
+-- ALTER TABLE <table name> ALTER <column name> TYPE <cql type>
+ALTER TABLE t ALTER c TYPE int;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                            ^ - meta.statement - meta.table
+--            ^^^^^ keyword.other.verb.sql
+--                  ^ meta.column-name.sql
+--                    ^^^^ keyword.other.sql
+--                         ^^^ storage.type.sql
+--                            ^ punctuation.terminator.statement.sql
+
+-- ALTER TABLE <table name> ALTER <column name> TYPE
+ALTER TABLE t ALTER c TYPE;
+-- <- meta.statement.alter.sql - meta.table
+--^^^^ meta.statement.alter.sql - meta.table
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql
+--                        ^ - meta.statement - meta.table
+--                    ^^^^ keyword.other.sql
+--                        ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALTER TRANSFORM statements
 -- ----------------------------------------------------------------------------
@@ -966,6 +987,47 @@ ALTER TYPE ty RENAME a TO;
 --                   ^ meta.column-name.sql
 --                     ^^ keyword.other.sql
 --                       ^ punctuation.terminator.statement.sql
+
+-- ALTER TYPE <udt name> ALTER <field name> TYPE <cql type>
+ALTER TYPE ty ALTER c TYPE text;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--                             ^ - meta.statement - meta.type
+--            ^^^^^ keyword.other.verb.sql
+--                  ^ meta.column-name.sql
+--                    ^^^^ keyword.other.sql
+--                         ^^^^ storage.type.sql
+--                             ^ punctuation.terminator.statement.sql
+
+-- ALTER TYPE <udt name> ALTER <field name> TYPE
+ALTER TYPE ty ALTER c TYPE;
+-- <- meta.statement.alter.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--                        ^ - meta.statement - meta.type
+--                    ^^^^ keyword.other.sql
+--                        ^ punctuation.terminator.statement.sql
+
+-- ALTER TYPE <udt name> ALTER
+ALTER TYPE ty ALTER;
+-- <- meta.statement.alter.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^^^^^^^ meta.statement.alter.sql meta.type.sql
+--                 ^ - meta.statement - meta.type
+--            ^^^^^ keyword.other.verb.sql
+--                 ^ punctuation.terminator.statement.sql
+
+-- ALTER TYPE <udt name>
+ALTER TYPE ty
+-- <- meta.statement.alter.sql - meta.type
+--^^^^ meta.statement.alter.sql - meta.type
+--    ^^^^^^^ meta.statement.alter.sql meta.type.sql
+ALTER TABLE t DROP c;
+-- <- meta.statement.alter.sql keyword.other.verb.sql - meta.table - meta.type
+--^^^^ meta.statement.alter.sql - meta.table - meta.type
+--    ^^^^^^^^^^^^^^ meta.statement.alter.sql meta.table.sql - meta.type
+--                  ^ - meta.statement - meta.table
 
 -- ----------------------------------------------------------------------------
 -- ALTER USER statements

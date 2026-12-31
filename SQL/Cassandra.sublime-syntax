@@ -362,9 +362,11 @@ contexts:
 
   alter-column-action:
     # <alter column action> ::= <column mask> | DROP MASKED
-    #   | <column constraints> | DROP CHECK
+    #   | <column constraints> | DROP CHECK | TYPE <data type>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/ddl.html#alter-table-statement
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
     - meta_prepend: true
+    - include: alter-column-type-clauses
     - include: cql-column-masks
     - include: cql-column-constraints
 
@@ -380,8 +382,16 @@ contexts:
     #   [ IF EXISTS ] <user-defined type name> <alter type modification>
     # <alter type modification> ::= ADD [ IF NOT EXISTS ] <field definition>
     #   | RENAME [ IF EXISTS ] <identifier> TO <identifier> [ AND <identifier> TO <identifier> ... ]
+    #   | ALTER <field name> TYPE <data type>
     # https://cassandra.apache.org/doc/latest/cassandra/developing/cql/types.html#altering-a-udt
+    # https://github.com/apache/cassandra/blob/trunk/src/antlr/Parser.g
     - meta_prepend: true
+    # (ALTER <object type> starts a new statement)
+    - match: \b(?i:alter{{alter_clause_lookahead}})\b
+      scope: keyword.other.verb.sql
+      push:
+        - cql-maybe-field-type-clause
+        - expect-column-name
     - match: \b(?i:add)\b
       scope: keyword.other.verb.sql
       push:
@@ -389,6 +399,11 @@ contexts:
         - expect-column-declaration-name
         - maybe-if-exists-clause
     - include: alter-rename-clause
+
+  cql-maybe-field-type-clause:
+    # see <alter type modification>: ALTER <field name> TYPE <data type>
+    - include: alter-column-type-clauses
+    - include: else-pop
 
 ###[ DDL ALTER USER STATEMENTS ]###############################################
 
