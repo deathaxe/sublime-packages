@@ -4344,6 +4344,10 @@ contexts:
     # https://dev.mysql.com/doc/heatwave/en/mys-hw-lakehouse-table-syntax-sql.html
     # https://dev.mysql.com/doc/refman/26.10/en/spatial-type-overview.html
     - include: json-table-column-keywords
+    # see <column definition>: AS ( <expression> ), GENERATED ALWAYS is optional
+    - match: \b(?i:as)\b
+      scope: keyword.operator.assignment.as.sql
+      push: maybe-group
     # (NOT SECONDARY: column-modifiers)
     - match: \b(?i:{{charset_shorthands}}|auto_increment|secondary)\b
       scope: storage.modifier.sql
