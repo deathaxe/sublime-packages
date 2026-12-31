@@ -1378,6 +1378,11 @@ contexts:
     # (inline: the function scope ends with the last word, not with the whitespace after it)
     - match: (?=\s*[,;)])
       pop: 1
+    # see <locator indication> (of the returns type)
+    - match: \b(?i:(as)\s+(locator))\b
+      captures:
+        1: keyword.operator.assignment.as.sql
+        2: storage.modifier.sql
     - match: \b(?i:self)\b
       scope: keyword.other.sql
       push:

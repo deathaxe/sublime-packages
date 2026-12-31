@@ -11578,6 +11578,28 @@ CREATE TYPE abs AS (a int);
 --                        ^ - meta.statement - meta.type - meta.group
 --          ^^^ keyword.other.sql
 
+-- CREATE TYPE <name> AS ( <attribute> ) NOT FINAL METHOD <method name>
+--   ( <parameter> ) RETURNS <data type> AS LOCATOR SELF AS RESULT
+CREATE TYPE t AS (a INT) NOT FINAL METHOD m (x CLOB) RETURNS CLOB AS LOCATOR SELF AS RESULT;
+-- <- meta.statement.create.sql - meta.type
+--^^^^^ meta.statement.create.sql - meta.type
+--     ^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.group
+--               ^^^^^^^ meta.statement.create.sql meta.type.sql meta.group.sql
+--                      ^^^^^^^^^^^ meta.statement.create.sql meta.type.sql - meta.group - meta.function
+--                                 ^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql - meta.function.identifier
+--                                        ^ meta.statement.create.sql meta.type.sql meta.function.identifier.sql
+--                                         ^ meta.statement.create.sql meta.type.sql meta.function.sql - meta.group - meta.function.identifier - meta.function.parameters
+--                                          ^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.parameters.sql meta.group.sql
+--                                                  ^ meta.statement.create.sql meta.type.sql meta.function.sql - meta.group - meta.function.parameters - meta.function.return-value
+--                                                   ^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.return-value.sql
+--                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.type.sql meta.function.sql - meta.function.return-value
+--                                                                                         ^ - meta.statement - meta.type - meta.function
+--                                                                ^^ keyword.operator.assignment.as.sql
+--                                                                   ^^^^^^^ storage.modifier.sql
+--                                                                           ^^^^ keyword.other.sql
+--                                                                                ^^ keyword.operator.assignment.as.sql
+--                                                                                   ^^^^^^ storage.modifier.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE VIEW statements
 -- ----------------------------------------------------------------------------
