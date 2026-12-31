@@ -24,6 +24,7 @@ contexts:
     - include: tsql-administration-statement
     - include: tsql-backup-statement
     - include: tsql-add-statement
+    - include: tsql-explain-statement
     - include: tsql-deny-statement
     - include: tsql-execute-statement
     - include: tsql-print-statement
@@ -7811,6 +7812,21 @@ contexts:
 
 ###[ PRINT STATEMENTS ]########################################################
 
+  tsql-explain-statement:
+    # <explain statement> ::= EXPLAIN [ WITH_RECOMMENDATIONS ] <statement>
+    # https://learn.microsoft.com/en-us/sql/t-sql/queries/explain-transact-sql
+    - match: \b(?i:explain)\b(?=\s+(?i:delete|insert|select|update|with(?:_recommendations)?)\b)
+      scope: keyword.other.verb.sql
+      set:
+        - explain-meta
+        - tsql-maybe-explain-modifier
+
+  tsql-maybe-explain-modifier:
+    - match: \b(?i:with_recommendations)\b
+      scope: storage.modifier.tsql
+      pop: 1
+    - include: else-pop
+
   tsql-print-statement:
     # <print statement> ::= PRINT <message> | <local variable> | <expression>
     # https://learn.microsoft.com/en-us/sql/t-sql/language-elements/print-transact-sql
@@ -10416,10 +10432,11 @@ variables:
     (?xi: add(?= \s+
       (?: (?:counter\s+)?signature\s+to | sensitivity\s+classification )\b )
     | backup | begin | break | bulk | checkpoint | continue | dbcc | declare
-    | deny | else | end | exec(?:ute)? | go | goto | if | kill | print
-    | raiserror | readtext | reconfigure | restore | return | revert | save
-    | setuser | shutdown | throw | updatetext | use | waitfor | while
-    | writetext )
+    | deny | else | end | exec(?:ute)?
+    | explain(?= \s+ (?: select | with(?:_recommendations)? ) \b ) | go | goto
+    | if | kill | print | raiserror | readtext | reconfigure | restore | return
+    | revert | save | setuser | shutdown | throw | updatetext | use | waitfor
+    | while | writetext )
   # (base: HAVING, WHERE; QUALIFY of <select qualify clause>)
   filter_keywords: |-
     (?xi: having | {{qualify_clause_keyword}} | where )

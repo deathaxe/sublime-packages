@@ -25891,6 +25891,41 @@ EXECUTE AS CALLER;
 --               ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- EXPLAIN statements
+-- ----------------------------------------------------------------------------
+
+-- EXPLAIN [ WITH_RECOMMENDATIONS ] <statement>
+EXPLAIN WITH_RECOMMENDATIONS SELECT a FROM t;
+-- <- meta.statement.explain.sql keyword.other.verb.sql
+--^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.explain.sql
+--                          ^ - meta.statement
+--                           ^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                                          ^ - meta.statement
+--^^^^^ keyword.other.verb.sql
+--      ^^^^^^^^^^^^^^^^^^^^ storage.modifier.tsql
+--                           ^^^^^^ keyword.other.verb.sql
+--                                          ^ punctuation.terminator.statement.sql
+
+-- EXPLAIN <statement> (ends an unterminated statement)
+SELECT b FROM u
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^ meta.statement.select.sql
+EXPLAIN SELECT a FROM t;
+-- <- meta.statement.explain.sql keyword.other.verb.sql - meta.statement.select
+--^^^^^^ meta.statement.explain.sql - meta.statement.select
+--      ^^^^^^^^^^^^^^^ meta.statement.select.sql - meta.statement.explain
+--                     ^ - meta.statement
+--^^^^^ keyword.other.verb.sql
+--      ^^^^^^ keyword.other.verb.sql
+
+-- EXPLAIN is no reserved word: a column name elsewhere
+SELECT explain FROM t;
+-- <- meta.statement.select.sql
+--^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+--                   ^ - meta.statement
+--     ^^^^^^^ meta.column-name.sql
+
+-- ----------------------------------------------------------------------------
 -- FETCH statements
 -- ----------------------------------------------------------------------------
 
