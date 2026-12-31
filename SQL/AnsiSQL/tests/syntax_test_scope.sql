@@ -23471,7 +23471,7 @@ SELECT * FROM JSON_TABLE ( j , '$' COLUMNS ( b BOOLEAN EXISTS PATH '$.b' TRUE ON
 --                                                                                                                                                                                                   ^ - meta.statement
 --                                           ^ meta.column-name.sql variable.other.member.declaration.sql
 --                                             ^^^^^^^ storage.type.sql
---                                                     ^^^^^^ support.function.sql
+--                                                     ^^^^^^ keyword.other.sql
 --                                                            ^^^^ keyword.other.sql
 --                                                                       ^^^^ constant.language.boolean.true.sql
 --                                                                            ^^ keyword.other.sql

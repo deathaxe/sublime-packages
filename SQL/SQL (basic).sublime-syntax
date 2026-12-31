@@ -9630,8 +9630,15 @@ contexts:
     # https://www.postgresql.org/docs/current/functions-json.html#FUNCTIONS-SQLJSON-TABLE
     - include: pop-before-terminator
     - include: pop-before-next-item
+    - include: json-table-column-keywords
     - include: json-clauses
     - include: expressions-except-column-names
+
+  json-table-column-keywords:
+    # see <JSON table exists column definition>
+    # (no <exists predicate>, which takes a query in brackets)
+    - match: \b(?i:exists)\b(?!\s*\()
+      scope: keyword.other.sql
 
   maybe-json-table-plan-clause:
     - match: \b(?i:default)\b

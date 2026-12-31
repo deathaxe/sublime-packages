@@ -31876,6 +31876,26 @@ SELECT 1 UNION TABLE u * ORDER BY 1;
 --                     ^ constant.other.wildcard.asterisk.sql
 --                       ^^^^^ keyword.other.sql
 
+-- SELECT * FROM JSON_TABLE ( <context item> , <path expression> COLUMNS (
+--   <column name> <data type> EXISTS [ PATH <path expression> ]
+--   [ { ERROR | TRUE | FALSE | UNKNOWN } ON ERROR ] ) )
+SELECT * FROM JSON_TABLE(d, '$' COLUMNS (a int EXISTS PATH '$' UNKNOWN ON ERROR, b int EXISTS));
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^^^^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--            ^^^^^^^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--                      ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.function-call.identifier
+--                          ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                             ^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string - meta.group meta.group
+--                                      ^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                         ^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql meta.string.sql
+--                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.group.sql - meta.string
+--                                                                                            ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.group meta.group
+--                                                                                             ^ - meta.statement - meta.group - meta.function-call.arguments
+--                                             ^^^^^^ keyword.other.sql - support
+--                                                    ^^^^ keyword.other.sql
+--                                                                                     ^^^^^^ keyword.other.sql - support
+--                                                                                             ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
