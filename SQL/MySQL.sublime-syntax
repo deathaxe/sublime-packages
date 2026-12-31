@@ -2749,7 +2749,7 @@ contexts:
       scope: keyword.other.verb.sql
       push: expect-table-name
     - match: \b(?i:stage)\b
-      scope: keyword.other.sql
+      scope: keyword.other.noun.sql
       push: mysql-maybe-backup-stage
     - match: \b(?i:unlock)\b
       scope: keyword.other.verb.sql

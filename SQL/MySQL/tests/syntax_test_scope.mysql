@@ -11658,7 +11658,7 @@ BACKUP STAGE START;
 -- ^^^^^^^^^^^^^^^ meta.statement.backup.sql
 --                ^ - meta.statement
 -- ^^^ keyword.other.verb.sql
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --           ^^^^^ constant.language.sql
 --                ^ punctuation.terminator.statement.sql
 
@@ -11701,9 +11701,9 @@ BACKUP
 -- ^^^ meta.statement.backup.sql
 -- ^^^ keyword.other.verb.sql
 STAGE
--- <- meta.statement.backup.sql keyword.other.sql
+-- <- meta.statement.backup.sql keyword.other.noun.sql
 -- ^^ meta.statement.backup.sql
--- ^^ keyword.other.sql
+-- ^^ keyword.other.noun.sql
 END
 -- <- meta.statement.backup.sql
 ;
@@ -11745,7 +11745,7 @@ BACKUP STAGE;
 -- <- meta.statement.backup.sql
 -- ^^^^^^^^^ meta.statement.backup.sql
 --          ^ - meta.statement
---     ^^^^^ keyword.other.sql
+--     ^^^^^ keyword.other.noun.sql
 --          ^ punctuation.terminator.statement.sql
 
 -- BACKUP (incomplete: ends before the next statement)
