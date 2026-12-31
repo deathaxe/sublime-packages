@@ -1048,6 +1048,13 @@ contexts:
 
 ###[ FUNCTION CALL EXPRESSIONS ]###############################################
 
+  inside-cast-argument-list:
+    - meta_prepend: true
+    # see <cast specification>: CAST ( <cast operand> AS <cast target> [ FORMAT <cast template> ] )
+    # (a column may be named format)
+    - match: \b(?i:format)\b(?=\s*{{single_quote}})
+      scope: keyword.other.sql
+
   inside-function-call-argument-list:
     - meta_prepend: true
     - include: table-arguments

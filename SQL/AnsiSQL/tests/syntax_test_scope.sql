@@ -1185,6 +1185,32 @@ SELECT a SIMILAR TO CONCAT ('x\%', b) ESCAPE '\';
 --                                 ^ meta.column-name.sql
 --                                  ^ punctuation.section.arguments.end.sql
 
+-- CAST ( <cast operand> AS <data type> FORMAT <cast template> )
+SELECT CAST(d AS char(10) FORMAT 'YYYY') FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--         ^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens - meta.function-call.identifier
+--                   ^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.parens.sql
+--                       ^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.parens - meta.string
+--                               ^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql meta.string.sql
+--                                     ^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.string
+--                                      ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                                             ^ - meta.statement
+--                        ^^^^^^ keyword.other.sql
+--                                             ^ punctuation.terminator.statement.sql
+
+-- CAST ( <column name> AS <data type> ) (a column named format)
+SELECT CAST(format AS int) FROM t;
+-- <- meta.statement.select.sql - meta.function-call.identifier
+--^^^^^ meta.statement.select.sql - meta.function-call.identifier
+--     ^^^^ meta.statement.select.sql meta.function-call.identifier.sql - meta.group - meta.function-call.arguments
+--         ^^^^^^^^^^^^^^^ meta.statement.select.sql meta.function-call.arguments.sql meta.group.sql - meta.function-call.identifier
+--                        ^^^^^^^ meta.statement.select.sql - meta.group - meta.function-call.arguments
+--                               ^ - meta.statement
+--          ^^^^^^ meta.column-name.sql - keyword
+--                               ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- ALLOCATE statements
 -- ----------------------------------------------------------------------------
