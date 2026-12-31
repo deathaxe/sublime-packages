@@ -416,16 +416,19 @@ contexts:
 ###[ DDL CREATE SERVER STATEMENTS ]############################################
 
   mysql-create-server:
-    # <create server statement> ::= CREATE SERVER <server name>
+    # <create server statement> ::= CREATE SERVER [ IF NOT EXISTS ] <server name>
     #   FOREIGN DATA WRAPPER <foreign data wrapper name> OPTIONS ( <server option> [ , ... ] )
     # <foreign data wrapper name> ::= <other name>
+    # (IF NOT EXISTS is MariaDB)
     # https://dev.mysql.com/doc/refman/26.10/en/create-server.html
+    # https://mariadb.com/docs/server/reference/sql-statements/data-definition/create/create-server
     - match: \b(?i:server)\b
       scope: keyword.other.noun.sql
       set:
         - server-meta
         - mysql-inside-create-server-statement
         - expect-other-creation-name
+        - maybe-if-exists-clause
 
   mysql-inside-create-server-statement:
     - include: mysql-server-clauses

@@ -18255,6 +18255,30 @@ CREATE SERVER s OPTIONS (USER 'a' SELECT);
 --                                      ^ punctuation.section.group.end.sql
 --                                       ^ punctuation.terminator.statement.sql
 
+-- CREATE SERVER IF NOT EXISTS <server name> FOREIGN DATA WRAPPER <foreign data wrapper name> OPTIONS ( <server option> ) (MariaDB)
+CREATE SERVER IF NOT EXISTS s FOREIGN DATA WRAPPER mysql OPTIONS (HOST 'x');
+-- <- meta.statement.create.sql - meta.server
+-- ^^^^ meta.statement.create.sql - meta.server
+--     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.create.sql meta.server.sql - meta.group
+--                                                               ^^^^^^ meta.statement.create.sql meta.server.sql meta.group.sql - meta.string
+--                                                                     ^^^ meta.statement.create.sql meta.server.sql meta.group.sql meta.string.sql
+--                                                                        ^ meta.statement.create.sql meta.server.sql meta.group.sql - meta.string
+--                                                                         ^ - meta.statement - meta.server - meta.group
+--            ^^ keyword.control.conditional.if.sql
+--               ^^^ keyword.operator.logical.sql
+--                   ^^^^^^ support.function.sql
+--                          ^ entity.name.struct.other.sql
+--                            ^^^^^^^ keyword.other.noun.sql
+
+-- CREATE SERVER IF (incomplete)
+CREATE SERVER IF;
+-- <- meta.statement.create.sql - meta.server
+-- ^^^^ meta.statement.create.sql - meta.server
+--     ^^^^^^^^^ meta.statement.create.sql meta.server.sql
+--              ^ - meta.statement - meta.server
+--            ^^ keyword.control.conditional.if.sql
+--              ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- CREATE SPATIAL REFERENCE SYSTEM statements
 -- ----------------------------------------------------------------------------
