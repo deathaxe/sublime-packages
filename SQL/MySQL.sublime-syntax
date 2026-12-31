@@ -2655,9 +2655,13 @@ contexts:
       set:
         - shutdown-meta
         - pop-before-next-token
-    # <kill statement> ::= KILL [ CONNECTION | QUERY ] <processlist id>
-    # <processlist id> ::= <expression>
+    # <kill statement> ::= KILL [ HARD | SOFT ] [ CONNECTION | QUERY ]
+    #     { <processlist id> | USER <user name> }
+    #   | KILL [ HARD | SOFT ] QUERY ID <query id>
+    # <processlist id>, <query id> ::= <expression>
+    # (HARD, SOFT, USER and QUERY ID are MariaDB)
     # https://dev.mysql.com/doc/refman/26.10/en/kill.html
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/kill
     - match: \b(?i:kill)\b
       scope: keyword.other.verb.sql
       set:
@@ -2812,9 +2816,24 @@ contexts:
     - include: else-pop
 
   mysql-maybe-kill-target:
+    # see <kill statement>
+    - match: \b(?i:hard|soft)\b
+      scope: storage.modifier.mysql
+    - match: \b(?i:(query)\s+(id))\b
+      captures:
+        1: keyword.other.noun.sql
+        2: keyword.other.noun.sql
+      pop: 1
     - match: \b(?i:connection|query)\b
       scope: keyword.other.noun.sql
-      pop: 1
+      set: mysql-maybe-kill-user
+    - include: mysql-maybe-kill-user
+
+  mysql-maybe-kill-user:
+    # see <kill statement>: USER <user name>
+    - match: \b(?i:user)\b
+      scope: keyword.other.noun.sql
+      set: expect-role-name
     - include: else-pop
 
   mysql-restart-statement-meta:

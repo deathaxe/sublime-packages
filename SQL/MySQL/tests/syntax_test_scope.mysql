@@ -28614,6 +28614,56 @@ SELECT 1;
 -- ^^^^^ meta.statement.select.sql
 --      ^ - meta.statement
 
+-- KILL [ HARD | SOFT ] [ CONNECTION | QUERY ] USER <user name> (MariaDB)
+KILL HARD USER u;
+-- <- meta.statement.kill.sql
+-- ^^^^^^^^^^^^^ meta.statement.kill.sql
+--              ^ - meta.statement
+--   ^^^^ storage.modifier.mysql
+--        ^^^^ keyword.other.noun.sql
+--             ^ meta.role-name.sql
+--              ^ punctuation.terminator.statement.sql
+KILL SOFT CONNECTION USER u;
+-- <- meta.statement.kill.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.kill.sql
+--                         ^ - meta.statement
+--   ^^^^ storage.modifier.mysql
+--        ^^^^^^^^^^ keyword.other.noun.sql
+--                   ^^^^ keyword.other.noun.sql
+--                        ^ meta.role-name.sql
+
+-- KILL [ HARD | SOFT ] QUERY ID <query id> (MariaDB)
+KILL HARD QUERY ID 5;
+-- <- meta.statement.kill.sql
+-- ^^^^^^^^^^^^^^^^^ meta.statement.kill.sql
+--                  ^ - meta.statement
+--        ^^^^^ keyword.other.noun.sql
+--              ^^ keyword.other.noun.sql
+--                 ^ constant.numeric.value.sql
+
+-- KILL USER (incomplete)
+KILL USER;
+-- <- meta.statement.kill.sql
+-- ^^^^^^ meta.statement.kill.sql
+--       ^ - meta.statement
+--   ^^^^ keyword.other.noun.sql
+--       ^ punctuation.terminator.statement.sql
+
+-- KILL <processlist id> (user and hard are variable names behind the target)
+KILL QUERY user_id;
+-- <- meta.statement.kill.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.kill.sql
+--                ^ - meta.statement
+--         ^^^^^^^ - keyword
+
+-- KILL QUERY ID <query id> (a variable name, no modifier)
+KILL QUERY ID hard;
+-- <- meta.statement.kill.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.kill.sql
+--                ^ - meta.statement
+--            ^^^^ - storage
+--                ^ punctuation.terminator.statement.sql
+
 -- ----------------------------------------------------------------------------
 -- LOAD statements
 -- ----------------------------------------------------------------------------
