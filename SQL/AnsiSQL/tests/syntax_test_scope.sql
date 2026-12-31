@@ -21815,6 +21815,22 @@ FETCH NEXT
 --          ^^^^ storage.modifier.sql
 --              ^ punctuation.terminator.statement.sql
 
+-- <query expression> ::= <explicit table> <order by clause> <result offset clause>
+--   <fetch first clause>
+TABLE t ORDER BY a OFFSET 1 ROW FETCH FIRST 2 ROWS ONLY;
+--^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ - meta.statement
+--^^^ keyword.other.noun.sql
+--    ^ meta.table-name.sql
+--      ^^^^^ keyword.other.sql
+--                 ^^^^^^ keyword.other.sql
+--                              ^^^^^ keyword.other.sql
+--                                                 ^^^^ storage.modifier.sql
+
+-- <query expression body> ::= <explicit table> <unfinished>
+TABLE;
+--^^^ keyword.other.noun.sql
+--   ^ punctuation.terminator.statement.sql
+
 -- ( <query expression> ) FETCH FIRST <fetch first row count> ROW ONLY
 (SELECT a FROM t) FETCH FIRST 1 ROW ONLY;
 -- <- meta.group.sql punctuation.section.group.begin.sql - meta.statement

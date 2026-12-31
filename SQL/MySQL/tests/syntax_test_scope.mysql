@@ -17414,6 +17414,21 @@ CREATE VIEW v (between, b) AS SELECT 1, 2;
 --             ^^^^^^^ keyword.other.sql
 --                      ^ meta.column-name.sql
 
+-- CREATE VIEW <table name> AS ( <query expression> ) INTERSECT ( <query expression> )
+CREATE VIEW v AS (SELECT 1) INTERSECT (SELECT 2);
+-- <- meta.statement.create.sql - meta.view
+-- ^^^^ meta.statement.create.sql - meta.view
+--     ^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.group
+--               ^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select
+--                ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.group.sql meta.statement.select.sql
+--                        ^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select
+--                         ^^^^^^^^^^^ meta.statement.create.sql meta.view.sql - meta.group
+--                                    ^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select
+--                                     ^^^^^^^^ meta.statement.create.sql meta.view.sql meta.group.sql meta.statement.select.sql
+--                                             ^ meta.statement.create.sql meta.view.sql meta.group.sql - meta.statement.select
+--                                              ^ - meta.statement - meta.view - meta.group
+--                          ^^^^^^^^^ keyword.other.sql
+
 -- ----------------------------------------------------------------------------
 -- DEALLOCATE statements
 -- ----------------------------------------------------------------------------
@@ -30404,6 +30419,36 @@ SELECT * FROM only WHERE a = 1;
 --                            ^ - meta.statement
 --            ^^^^ meta.table-name.sql
 --                 ^^^^^ keyword.other.sql
+
+-- ( <query expression body> ) INTO OUTFILE <file name>
+(SELECT 1) INTO OUTFILE 'x';
+-- <- meta.group.sql - meta.statement
+-- ^^^^^^ meta.group.sql meta.statement.select.sql
+--       ^ meta.group.sql - meta.statement
+--        ^^^^^^^^^^^^^^ - meta.statement - meta.group - meta.string
+--                      ^^^ meta.string.sql - meta.statement
+--                         ^ - meta.statement - meta.string
+--         ^^^^ keyword.other.sql
+--              ^^^^^^^ keyword.other.sql
+
+-- ( <query expression body> ) FOR SHARE
+(SELECT 1) FOR SHARE;
+-- <- meta.group.sql - meta.statement
+-- ^^^^^^ meta.group.sql meta.statement.select.sql
+--       ^ meta.group.sql - meta.statement
+--        ^^^^^^^^^^^ - meta.statement - meta.group
+--         ^^^ keyword.other.sql
+--             ^^^^^ keyword.other.sql
+
+-- <values statement> UNION <query specification>
+VALUES (1) UNION SELECT 2;
+-- <- meta.statement.values.sql - meta.group
+-- ^^^^ meta.statement.values.sql - meta.group
+--     ^^^ meta.statement.values.sql meta.group.sql
+--        ^^^^^^^^^^^^^^^ meta.statement.values.sql - meta.group - meta.statement.select
+--                       ^ - meta.statement
+--         ^^^^^ keyword.other.sql
+--               ^^^^^^ keyword.other.verb.sql
 
 -- ----------------------------------------------------------------------------
 -- SET statements

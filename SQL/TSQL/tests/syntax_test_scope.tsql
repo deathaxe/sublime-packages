@@ -38214,6 +38214,26 @@ SELECT * FROM only WHERE a = 1;
 --            ^^^^ meta.table-name.sql
 --                 ^^^^^ keyword.other.sql
 
+-- ( <query expression> ) FOR XML AUTO
+(SELECT 1) FOR XML AUTO;
+-- <- meta.group.sql - meta.statement
+--^^^^^^^ meta.group.sql meta.statement.select.sql
+--       ^ meta.group.sql - meta.statement
+--        ^^^^^^^^^^^^^^ - meta.statement - meta.group
+--         ^^^ keyword.other.sql
+--             ^^^ keyword.other.sql
+
+-- ( <query expression> ) OPTION ( <query hint> )
+(SELECT 1) OPTION (RECOMPILE);
+-- <- meta.group.sql - meta.statement
+--^^^^^^^ meta.group.sql meta.statement.select.sql
+--       ^ meta.group.sql - meta.statement
+--        ^^^^^^^^ - meta.statement - meta.group
+--                ^^^^^^^^^^^ meta.group.sql - meta.statement
+--                           ^ - meta.statement - meta.group
+--         ^^^^^^ keyword.other.sql
+--                 ^^^^^^^^^ storage.modifier.tsql
+
 -- ----------------------------------------------------------------------------
 -- SEND statements
 -- ----------------------------------------------------------------------------

@@ -31802,6 +31802,25 @@ SELECT 1;
 --^^^^^^ meta.statement.select.sql - meta.group
 --      ^ - meta.statement
 
+-- VALUES <row value expression list> FOR UPDATE
+VALUES (1) FOR UPDATE;
+-- <- meta.statement.values.sql - meta.group
+--^^^^^ meta.statement.values.sql - meta.group
+--     ^^^ meta.statement.values.sql meta.group.sql
+--        ^^^^^^^^^^^ meta.statement.values.sql - meta.group
+--                   ^ - meta.statement
+--         ^^^ keyword.other.sql
+
+-- <values statement> UNION <query specification>
+VALUES (1) UNION SELECT 2;
+-- <- meta.statement.values.sql - meta.group - meta.statement.select
+--^^^^^ meta.statement.values.sql - meta.group - meta.statement.select
+--     ^^^ meta.statement.values.sql meta.group.sql
+--        ^^^^^^^^^^^^^^^ meta.statement.values.sql - meta.group - meta.statement.select
+--                       ^ - meta.statement
+--         ^^^^^ keyword.other.sql
+--               ^^^^^^ keyword.other.verb.sql
+
 -- ----------------------------------------------------------------------------
 -- SET statements
 -- ----------------------------------------------------------------------------
