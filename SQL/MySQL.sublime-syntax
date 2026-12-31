@@ -2626,6 +2626,14 @@ contexts:
 ###[ ADMINISTRATION STATEMENTS ]###############################################
 
   mysql-administration-statement:
+    # <backup statement> ::= BACKUP { STAGE <backup stage> | LOCK <table name> | UNLOCK }
+    # <backup stage> ::= START | FLUSH | BLOCK_DDL | BLOCK_COMMIT | END
+    # (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/backup-commands/backup-stage
+    # https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/backup-commands/backup-lock
+    - match: \b(?i:backup)\b
+      scope: keyword.other.verb.sql
+      set: mysql-inside-backup-statement
     # <clone statement> ::= CLONE <clone action>
     # <clone action> ::= LOCAL DATA DIRECTORY [ = ] <string literal>
     #   | INSTANCE FROM <role name> : <port number> IDENTIFIED BY <string literal>
@@ -2720,6 +2728,25 @@ contexts:
       set:
         - mysql-inside-cache-statement
         - mysql-maybe-cache-index-keyword
+
+  mysql-inside-backup-statement:
+    # see <backup statement>
+    - meta_scope: meta.statement.backup.sql
+    - include: pop-before-statement-end
+    - match: \b(?i:lock)\b
+      scope: keyword.other.verb.sql
+      push: expect-table-name
+    - match: \b(?i:stage)\b
+      scope: keyword.other.sql
+      push: mysql-maybe-backup-stage
+    - match: \b(?i:unlock)\b
+      scope: keyword.other.verb.sql
+
+  mysql-maybe-backup-stage:
+    - match: \b(?i:block_commit|block_ddl|end|flush|start)\b
+      scope: constant.language.sql
+      pop: 1
+    - include: else-pop
 
   mysql-inside-binlog-statement:
     # see <binlog statement>
@@ -6783,6 +6810,7 @@ variables:
   line_statement_begin: |-
     (?xi: (?: analyze | optimize | repair ) \s+
       (?: (?: local | no_write_to_binlog ) \s+ )? tables? \b
+    | backup \s+ (?: lock | stage | unlock ) \b
     | (?: binlog | help ) \s+ {{single_quote}} | cache \s+ index \b
     | call \s+ {{line_name}} \s* (?: \( | {{statement_terminator}} )
     | clone \s+ (?: instance | local ) \b

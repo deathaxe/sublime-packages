@@ -11649,6 +11649,117 @@ ANALYZE TABLE t PERSISTENT FOR COLUMNS ALL INDEXES ();
 --                                         ^^^^^^^ keyword.other.noun.sql
 
 -- ----------------------------------------------------------------------------
+-- BACKUP statements
+-- ----------------------------------------------------------------------------
+
+-- BACKUP STAGE START
+BACKUP STAGE START;
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--                ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+--     ^^^^^ keyword.other.sql
+--           ^^^^^ constant.language.sql
+--                ^ punctuation.terminator.statement.sql
+
+-- BACKUP STAGE { FLUSH | BLOCK_DDL | BLOCK_COMMIT | END }
+BACKUP STAGE FLUSH; BACKUP STAGE BLOCK_DDL; BACKUP STAGE BLOCK_COMMIT; BACKUP STAGE END;
+-- <- meta.statement.backup.sql
+-- ^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--                ^^ - meta.statement
+--                  ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--                                        ^^ - meta.statement
+--                                          ^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--                                                                   ^^ - meta.statement
+--                                                                     ^^^^^^^^^^^^^^^^ meta.statement.backup.sql
+--                                                                                     ^ - meta.statement
+--           ^^^^^ constant.language.sql
+--                               ^^^^^^^^^ constant.language.sql
+--                                                       ^^^^^^^^^^^^ constant.language.sql
+--                                                                                  ^^^ constant.language.sql
+
+-- BACKUP LOCK <table name>
+BACKUP LOCK d.t;
+-- <- meta.statement.backup.sql
+-- ^^^^^^^^^^^^ meta.statement.backup.sql
+--             ^ - meta.statement
+--     ^^^^ keyword.other.verb.sql
+--          ^ meta.database-name.sql
+--            ^ meta.table-name.sql
+--             ^ punctuation.terminator.statement.sql
+
+-- BACKUP UNLOCK
+BACKUP UNLOCK;
+-- <- meta.statement.backup.sql
+-- ^^^^^^^^^^ meta.statement.backup.sql
+--           ^ - meta.statement
+--     ^^^^^^ keyword.other.verb.sql
+
+-- BACKUP STAGE <stage> (words on several lines)
+BACKUP
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+-- ^^^ meta.statement.backup.sql
+-- ^^^ keyword.other.verb.sql
+STAGE
+-- <- meta.statement.backup.sql keyword.other.sql
+-- ^^ meta.statement.backup.sql
+-- ^^ keyword.other.sql
+END
+-- <- meta.statement.backup.sql
+;
+
+-- BACKUP (ends an unterminated statement)
+SELECT 1
+-- <- meta.statement.select.sql
+-- ^^^^^ meta.statement.select.sql
+BACKUP STAGE END
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+-- ^^^^^^^^^^^^^ meta.statement.backup.sql
+-- ^^^ keyword.other.verb.sql
+BACKUP LOCK t
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+-- ^^^^^^^^^^ meta.statement.backup.sql
+-- ^^^ keyword.other.verb.sql
+BACKUP UNLOCK
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+-- ^^^^^^^^^^ meta.statement.backup.sql
+-- ^^^ keyword.other.verb.sql
+SELECT 2;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+
+-- BACKUP is no reserved word: a column name at the start of a line
+SELECT a FROM t WHERE b = 1 AND
+-- <- meta.statement.select.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.select.sql
+backup = 1;
+-- <- meta.statement.select.sql meta.column-name.sql
+-- ^^^^^^^ meta.statement.select.sql
+--        ^ - meta.statement
+-- ^^^ meta.column-name.sql
+
+-- BACKUP STAGE (incomplete)
+BACKUP STAGE;
+-- <- meta.statement.backup.sql
+-- ^^^^^^^^^ meta.statement.backup.sql
+--          ^ - meta.statement
+--     ^^^^^ keyword.other.sql
+--          ^ punctuation.terminator.statement.sql
+
+-- BACKUP (incomplete: ends before the next statement)
+BACKUP
+-- <- meta.statement.backup.sql keyword.other.verb.sql
+-- ^^^ meta.statement.backup.sql
+-- ^^^ keyword.other.verb.sql
+SELECT 1;
+-- <- meta.statement.select.sql keyword.other.verb.sql
+-- ^^^^^ meta.statement.select.sql
+--      ^ - meta.statement
+-- ^^^ keyword.other.verb.sql
+
+-- ----------------------------------------------------------------------------
 -- BEGIN statements
 -- ----------------------------------------------------------------------------
 
