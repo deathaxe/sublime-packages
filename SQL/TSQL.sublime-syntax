@@ -5502,6 +5502,12 @@ contexts:
     - match: \b(?i:value)\b
       scope: keyword.other.sql
       push: tsql-maybe-with-group
+    # see <alter asymmetric key statement>: REMOVE PRIVATE KEY
+    - match: \b(?i:(remove)\s+(private)\s+(key))\b
+      captures:
+        1: keyword.other.verb.sql
+        2: keyword.other.noun.sql
+        3: keyword.other.noun.sql
     - include: tsql-encryption-clauses
     - include: inside-alter-common-statement
 

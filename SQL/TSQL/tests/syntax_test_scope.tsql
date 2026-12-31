@@ -903,6 +903,21 @@ ALTER ASSEMBLY a WITH PERMISSION_SET = SAFE;
 --                                         ^ punctuation.terminator.statement.sql
 
 -- ----------------------------------------------------------------------------
+-- ALTER ASYMMETRIC KEY statements
+-- ----------------------------------------------------------------------------
+
+-- ALTER ASYMMETRIC KEY <key name> REMOVE PRIVATE KEY
+ALTER ASYMMETRIC KEY k REMOVE PRIVATE KEY;
+-- <- meta.statement.alter.sql - meta.key
+--^^^^ meta.statement.alter.sql - meta.key
+--    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.alter.sql meta.key.sql
+--                                       ^ - meta.statement - meta.key
+--                     ^^^^^^ keyword.other.verb.sql
+--                            ^^^^^^^ keyword.other.noun.sql
+--                                    ^^^ keyword.other.noun.sql
+--                                       ^ punctuation.terminator.statement.sql
+
+-- ----------------------------------------------------------------------------
 -- ALTER AUTHORIZATION statements
 -- ----------------------------------------------------------------------------
 
