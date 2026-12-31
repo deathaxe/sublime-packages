@@ -2169,6 +2169,11 @@ contexts:
     - match: \b(?i:transaction)\b
       scope: keyword.other.noun.sql
       push: maybe-transaction-characteristics
+    # SET SESSION AUTHORIZATION <role name> (MariaDB)
+    # https://mariadb.com/docs/server/reference/sql-statements/account-management-sql-statements/set-session-authorization
+    - match: \b(?i:authorization)\b(?!\s*:?=)
+      scope: variable.parameter.sql
+      set: expect-role-name
     # a plain variable behind a modifier, a member behind @@SESSION.
     - match: (?={{non_reserved_begin}}{{identifier_for_lookahead}}\s*:?=)
       push: expect-variable-name

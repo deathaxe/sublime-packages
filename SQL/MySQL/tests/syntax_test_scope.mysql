@@ -39248,6 +39248,45 @@ SET @@GLOBAL.v = a, @@SESSION.v = a;
 --                    ^^^^^^^ variable.language.sql
 --                                 ^ punctuation.terminator.statement.sql
 
+-- SET SESSION AUTHORIZATION <role name> (MariaDB)
+SET SESSION AUTHORIZATION u@localhost;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                                   ^ - meta.statement
+--  ^^^^^^^ storage.modifier.mysql
+--          ^^^^^^^^^^^^^ variable.parameter.sql
+--                        ^ meta.role-name.sql
+--                         ^ meta.role-name.sql punctuation.accessor.at.sql
+--                                   ^ punctuation.terminator.statement.sql
+
+-- SET SESSION AUTHORIZATION <role name> (words on several lines)
+SET SESSION
+-- <- meta.statement.set.sql
+-- ^^^^^^^^ meta.statement.set.sql
+AUTHORIZATION
+-- <- meta.statement.set.sql variable.parameter.sql
+-- ^^^^^^^^^^ meta.statement.set.sql
+-- ^^^^^^^^^^ variable.parameter.sql
+'u'@'%';
+-- <- meta.statement.set.sql
+-- ^^^^ meta.statement.set.sql
+--     ^ - meta.statement
+
+-- SET SESSION AUTHORIZATION (incomplete)
+SET SESSION AUTHORIZATION;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                       ^ - meta.statement
+--          ^^^^^^^^^^^^^ variable.parameter.sql
+--                       ^ punctuation.terminator.statement.sql
+
+-- SET SESSION <variable name> = <expression> (a variable named authorization)
+SET SESSION authorization = 1;
+-- <- meta.statement.set.sql
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.statement.set.sql
+--                           ^ - meta.statement
+--          ^^^^^^^^^^^^^ variable.other.sql
+
 -- ----------------------------------------------------------------------------
 -- SHOW statements
 -- ----------------------------------------------------------------------------
